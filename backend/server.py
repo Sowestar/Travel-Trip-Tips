@@ -86,11 +86,13 @@ async def generate_activities(request: GenerateActivitiesRequest):
         children_text = "avec enfants" if request.profile.has_children else "sans enfants"
         
         prompt = f"""
+        IMPORTANT: Réponds UNIQUEMENT avec du JSON valide, sans texte explicatif.
+
         Génère exactement 6 activités touristiques pour {request.destination}.
         Profil: {request.profile.travelers_count} voyageur(s), {children_text}
         Intérêts: {interests_text}
         
-        Réponds en JSON valide avec ce format exact:
+        Format JSON requis (réponds SEULEMENT avec ce JSON):
         {{
             "activities": [
                 {{
@@ -103,11 +105,12 @@ async def generate_activities(request: GenerateActivitiesRequest):
             ]
         }}
         
-        Assure-toi que:
-        - Les coordonnées sont réelles pour {request.destination}
-        - Les catégories correspondent aux intérêts utilisateur
-        - Les activités sont adaptées au profil (enfants si nécessaire)
+        Contraintes:
+        - Coordonnées réelles pour {request.destination}
+        - Catégories correspondant aux intérêts: {interests_text}
+        - Activités adaptées au profil (enfants: {children_text})
         - Distance en km du centre-ville
+        - RÉPONSE UNIQUEMENT EN JSON, PAS DE TEXTE SUPPLÉMENTAIRE
         """
         
         message = UserMessage(text=prompt)
