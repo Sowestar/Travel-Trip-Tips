@@ -295,9 +295,15 @@ const ResultsPage = () => {
 
       const profile = JSON.parse(profileStr);
       
+      // Convert "4+" to integer 4 for backend compatibility
+      const sanitizedProfile = {
+        ...profile,
+        travelers_count: profile.travelers_count === '4+' ? 4 : profile.travelers_count
+      };
+      
       const response = await axios.post(`${API}/generate-activities`, {
         destination,
-        profile
+        profile: sanitizedProfile
       });
 
       setActivities(response.data.activities);
