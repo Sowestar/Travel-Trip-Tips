@@ -453,7 +453,7 @@ async def get_favorites(user_session: str):
 async def get_search_history(user_session: str):
     try:
         history = await db.search_history.find(
-            {"user_session": user_session}
+            {"user_session": user_session}, {"_id": 0}
         ).sort("search_date", -1).limit(10).to_list(10)
         
         return {"history": history}
