@@ -65,7 +65,10 @@ class TripteaseAPITester:
         test_profile = {
             "travelers_count": 2,
             "has_children": False,
-            "interests": ["culture", "gastronomie"]
+            "interests": ["culture", "gastronomie"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": self.user_session
         }
         
         request_data = {
