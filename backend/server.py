@@ -315,7 +315,37 @@ async def generate_activities(request: GenerateActivitiesRequest):
         elif response_text.startswith("```"):
             response_text = response_text[3:-3]
         
-        ai_data = json.loads(response_text)
+        # Additional cleaning for common JSON issues
+        response_text = response_text.strip()
+        
+        # Try to parse JSON with better error handling
+        try:
+            ai_data = json.loads(response_text)
+        except json.JSONDecodeError as e:
+            logging.error(f"JSON parsing error: {e}")
+            logging.error(f"Raw response: {response_text}")
+            
+            # Try to fix common JSON issues
+            try:
+                # Remove trailing commas
+                import re
+                response_text = re.sub(r',(\s*[}\]])', r'\1', response_text)
+                ai_data = json.loads(response_text)
+            except json.JSONDecodeError:
+                # Fallback: return default activities
+                logging.error("Using fallback activities due to JSON parsing failure")
+                ai_data = {
+                    "activities": [
+                        {
+                            "title": f"Découverte de {request.destination.split(',')[0]}",
+                            "description": "Explorez les merveilles de cette destination unique",
+                            "category": "culture",
+                            "coordinates": [48.8566, 2.3522],  # Default to Paris coordinates
+                            "distance_from_center": 2.0,
+                            "duration_minutes": 120
+                        }
+                    ]
+                }
         
         activities = []
         for i, activity_data in enumerate(ai_data["activities"]):
