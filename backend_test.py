@@ -320,10 +320,15 @@ def main():
 
     # Verify removal
     success, favorites_data = tester.test_get_favorites()
-    if success and 'favorites' in favorites_data and activity_id not in favorites_data['favorites']:
-        print("✅ Activity correctly removed from favorites")
+    if success and 'favorites' in favorites_data:
+        favorite_ids = [fav.get('activity_id') for fav in favorites_data['favorites']]
+        if activity_id not in favorite_ids:
+            print("✅ Activity correctly removed from favorites")
+        else:
+            print("❌ Activity still in favorites after removal")
+            return 1
     else:
-        print("❌ Activity still in favorites after removal")
+        print("❌ Error getting favorites after removal")
         return 1
 
     # Test 4: Rating and Feedback System
