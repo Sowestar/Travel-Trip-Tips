@@ -1,0 +1,325 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+
+const resources = {
+  fr: {
+    translation: {
+      // Navigation
+      "welcome": "Bienvenue sur TRIPTEASE",
+      "tagline": "Découvrez des expériences uniques adaptées à vos envies de voyage",
+      "where_travel": "Où souhaitez-vous voyager ?",
+      "enter_destination": "Entrez votre destination de rêve ou utilisez votre position",
+      "destination_placeholder": "Ex: Paris, France ou Tokyo, Japon",
+      "use_location": "Utiliser ma position",
+      "continue_adventure": "Continuer l'aventure",
+      "new_search": "Nouvelle recherche",
+      
+      // Profile
+      "tell_about_you": "Parlez-nous de vous",
+      "personalize_experience": "Personnalisons votre expérience de voyage",
+      "number_travelers": "Nombre de voyageurs",
+      "travel_with_children": "Voyagez-vous avec des enfants ?",
+      "yes": "Oui",
+      "no": "Non",
+      "interests": "Centres d'intérêt (sélection multiple)",
+      "discover_activities": "Découvrir mes activités",
+      
+      // Interests
+      "culture": "Culture & Histoire",
+      "gastronomy": "Gastronomie",
+      "sport": "Sport & Aventure", 
+      "nature": "Nature & Paysages",
+      "relaxation": "Détente & Spa",
+      "nightlife": "Vie Nocturne",
+      
+      // Results
+      "personalized_activities": "Vos activités personnalisées",
+      "activities_found": "activités trouvées",
+      "generating_activities": "Génération de vos activités personnalisées...",
+      "activity_locations": "Localisation des activités",
+      "my_favorites": "Mes favoris",
+      "km_from_center": "km du centre-ville",
+      "add_to_favorites": "Ajouter aux favoris",
+      "remove_from_favorites": "Retirer des favoris",
+      "share": "Partager",
+      "rate_activity": "Noter cette activité",
+      "book_now": "Réserver maintenant",
+      "book_with": "Réserver avec",
+      
+      // Feedback
+      "rate_experience": "Évaluez votre expérience",
+      "rate_stars": "Notez de 1 à 5 étoiles",
+      "add_comment": "Ajouter un commentaire (optionnel)",
+      "comment_placeholder": "Partagez votre expérience...",
+      "submit_rating": "Envoyer la note",
+      "average_rating": "Note moyenne",
+      "based_on_reviews": "basée sur {count} avis",
+      
+      // Errors
+      "error_destination": "Veuillez entrer une destination",
+      "error_interests": "Veuillez sélectionner au moins un centre d'intérêt",
+      "error_geolocation": "Géolocalisation non disponible",
+      "error_loading": "Erreur lors du chargement des activités",
+      
+      // Success messages
+      "location_detected": "Position détectée !",
+      "added_to_favorites": "Ajouté aux favoris",
+      "removed_from_favorites": "Retiré des favoris",
+      "rating_submitted": "Note enregistrée !",
+      "link_copied": "Lien copié dans le presse-papier",
+      
+      // Share
+      "share_activity": "Partager cette activité",
+      "share_via_email": "Partager par email",
+      "share_via_facebook": "Partager sur Facebook",
+      "share_via_twitter": "Partager sur Twitter",
+      "share_via_whatsapp": "Partager sur WhatsApp",
+      "copy_link": "Copier le lien"
+    }
+  },
+  en: {
+    translation: {
+      // Navigation
+      "welcome": "Welcome to TRIPTEASE",
+      "tagline": "Discover unique experiences tailored to your travel desires",
+      "where_travel": "Where would you like to travel?",
+      "enter_destination": "Enter your dream destination or use your location",
+      "destination_placeholder": "Ex: Paris, France or Tokyo, Japan",
+      "use_location": "Use my location",
+      "continue_adventure": "Continue the adventure",
+      "new_search": "New search",
+      
+      // Profile
+      "tell_about_you": "Tell us about yourself",
+      "personalize_experience": "Let's personalize your travel experience",
+      "number_travelers": "Number of travelers",
+      "travel_with_children": "Are you traveling with children?",
+      "yes": "Yes",
+      "no": "No",
+      "interests": "Interests (multiple selection)",
+      "discover_activities": "Discover my activities",
+      
+      // Interests
+      "culture": "Culture & History",
+      "gastronomy": "Gastronomy",
+      "sport": "Sports & Adventure",
+      "nature": "Nature & Landscapes", 
+      "relaxation": "Relaxation & Spa",
+      "nightlife": "Nightlife",
+      
+      // Results
+      "personalized_activities": "Your personalized activities",
+      "activities_found": "activities found",
+      "generating_activities": "Generating your personalized activities...",
+      "activity_locations": "Activity locations",
+      "my_favorites": "My favorites",
+      "km_from_center": "km from city center",
+      "add_to_favorites": "Add to favorites",
+      "remove_from_favorites": "Remove from favorites",
+      "share": "Share",
+      "rate_activity": "Rate this activity",
+      "book_now": "Book now",
+      "book_with": "Book with",
+      
+      // Feedback
+      "rate_experience": "Rate your experience",
+      "rate_stars": "Rate from 1 to 5 stars",
+      "add_comment": "Add a comment (optional)",
+      "comment_placeholder": "Share your experience...",
+      "submit_rating": "Submit rating",
+      "average_rating": "Average rating",
+      "based_on_reviews": "based on {count} reviews",
+      
+      // Errors
+      "error_destination": "Please enter a destination",
+      "error_interests": "Please select at least one interest",
+      "error_geolocation": "Geolocation not available",
+      "error_loading": "Error loading activities",
+      
+      // Success messages
+      "location_detected": "Location detected!",
+      "added_to_favorites": "Added to favorites",
+      "removed_from_favorites": "Removed from favorites",
+      "rating_submitted": "Rating submitted!",
+      "link_copied": "Link copied to clipboard",
+      
+      // Share
+      "share_activity": "Share this activity",
+      "share_via_email": "Share via email",
+      "share_via_facebook": "Share on Facebook",
+      "share_via_twitter": "Share on Twitter",
+      "share_via_whatsapp": "Share on WhatsApp", 
+      "copy_link": "Copy link"
+    }
+  },
+  es: {
+    translation: {
+      // Navigation
+      "welcome": "Bienvenido a TRIPTEASE",
+      "tagline": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
+      "where_travel": "¿Dónde te gustaría viajar?",
+      "enter_destination": "Ingresa tu destino soñado o usa tu ubicación",
+      "destination_placeholder": "Ej: París, Francia o Tokio, Japón",
+      "use_location": "Usar mi ubicación",
+      "continue_adventure": "Continuar la aventura",
+      "new_search": "Nueva búsqueda",
+      
+      // Profile
+      "tell_about_you": "Háblanos de ti",
+      "personalize_experience": "Personalicemos tu experiencia de viaje",
+      "number_travelers": "Número de viajeros",
+      "travel_with_children": "¿Viajas con niños?",
+      "yes": "Sí",
+      "no": "No",
+      "interests": "Intereses (selección múltiple)",
+      "discover_activities": "Descubrir mis actividades",
+      
+      // Interests
+      "culture": "Cultura e Historia",
+      "gastronomy": "Gastronomía",
+      "sport": "Deporte y Aventura",
+      "nature": "Naturaleza y Paisajes",
+      "relaxation": "Relajación y Spa",
+      "nightlife": "Vida Nocturna",
+      
+      // Results
+      "personalized_activities": "Tus actividades personalizadas",
+      "activities_found": "actividades encontradas",
+      "generating_activities": "Generando tus actividades personalizadas...",
+      "activity_locations": "Ubicaciones de actividades",
+      "my_favorites": "Mis favoritos",
+      "km_from_center": "km del centro de la ciudad",
+      "add_to_favorites": "Agregar a favoritos",
+      "remove_from_favorites": "Quitar de favoritos",
+      "share": "Compartir",
+      "rate_activity": "Calificar esta actividad",
+      "book_now": "Reservar ahora",
+      "book_with": "Reservar con",
+      
+      // Feedback
+      "rate_experience": "Califica tu experiencia",
+      "rate_stars": "Califica de 1 a 5 estrellas",
+      "add_comment": "Agregar un comentario (opcional)",
+      "comment_placeholder": "Comparte tu experiencia...",
+      "submit_rating": "Enviar calificación",
+      "average_rating": "Calificación promedio",
+      "based_on_reviews": "basada en {count} reseñas",
+      
+      // Errors
+      "error_destination": "Por favor ingresa un destino",
+      "error_interests": "Por favor selecciona al menos un interés",
+      "error_geolocation": "Geolocalización no disponible",
+      "error_loading": "Error al cargar actividades",
+      
+      // Success messages
+      "location_detected": "¡Ubicación detectada!",
+      "added_to_favorites": "Agregado a favoritos",
+      "removed_from_favorites": "Quitado de favoritos",
+      "rating_submitted": "¡Calificación enviada!",
+      "link_copied": "Enlace copiado al portapapeles",
+      
+      // Share
+      "share_activity": "Compartir esta actividad",
+      "share_via_email": "Compartir por email",
+      "share_via_facebook": "Compartir en Facebook",
+      "share_via_twitter": "Compartir en Twitter",
+      "share_via_whatsapp": "Compartir en WhatsApp",
+      "copy_link": "Copiar enlace"
+    }
+  },
+  de: {
+    translation: {
+      // Navigation
+      "welcome": "Willkommen bei TRIPTEASE",
+      "tagline": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
+      "where_travel": "Wohin möchten Sie reisen?",
+      "enter_destination": "Geben Sie Ihr Traumziel ein oder verwenden Sie Ihren Standort",
+      "destination_placeholder": "Z.B.: Paris, Frankreich oder Tokyo, Japan",
+      "use_location": "Meinen Standort verwenden",
+      "continue_adventure": "Abenteuer fortsetzen",
+      "new_search": "Neue Suche",
+      
+      // Profile
+      "tell_about_you": "Erzählen Sie uns von sich",
+      "personalize_experience": "Lassen Sie uns Ihr Reiseerlebnis personalisieren",
+      "number_travelers": "Anzahl der Reisenden",
+      "travel_with_children": "Reisen Sie mit Kindern?",
+      "yes": "Ja",
+      "no": "Nein",
+      "interests": "Interessen (Mehrfachauswahl)",
+      "discover_activities": "Meine Aktivitäten entdecken",
+      
+      // Interests
+      "culture": "Kultur & Geschichte",
+      "gastronomy": "Gastronomie",
+      "sport": "Sport & Abenteuer",
+      "nature": "Natur & Landschaften",
+      "relaxation": "Entspannung & Spa",
+      "nightlife": "Nachtleben",
+      
+      // Results
+      "personalized_activities": "Ihre personalisierten Aktivitäten",
+      "activities_found": "Aktivitäten gefunden",
+      "generating_activities": "Generiere Ihre personalisierten Aktivitäten...",
+      "activity_locations": "Aktivitätenstandorte",
+      "my_favorites": "Meine Favoriten",
+      "km_from_center": "km vom Stadtzentrum",
+      "add_to_favorites": "Zu Favoriten hinzufügen",
+      "remove_from_favorites": "Aus Favoriten entfernen",
+      "share": "Teilen",
+      "rate_activity": "Diese Aktivität bewerten",
+      "book_now": "Jetzt buchen",
+      "book_with": "Buchen mit",
+      
+      // Feedback
+      "rate_experience": "Bewerten Sie Ihr Erlebnis",
+      "rate_stars": "Bewerten Sie von 1 bis 5 Sternen",
+      "add_comment": "Einen Kommentar hinzufügen (optional)",
+      "comment_placeholder": "Teilen Sie Ihr Erlebnis...",
+      "submit_rating": "Bewertung senden",
+      "average_rating": "Durchschnittliche Bewertung",
+      "based_on_reviews": "basierend auf {count} Bewertungen",
+      
+      // Errors
+      "error_destination": "Bitte geben Sie ein Ziel ein",
+      "error_interests": "Bitte wählen Sie mindestens ein Interesse aus",
+      "error_geolocation": "Geolocation nicht verfügbar",
+      "error_loading": "Fehler beim Laden der Aktivitäten",
+      
+      // Success messages
+      "location_detected": "Standort erkannt!",
+      "added_to_favorites": "Zu Favoriten hinzugefügt",
+      "removed_from_favorites": "Aus Favoriten entfernt",
+      "rating_submitted": "Bewertung gesendet!",
+      "link_copied": "Link in die Zwischenablage kopiert",
+      
+      // Share
+      "share_activity": "Diese Aktivität teilen",
+      "share_via_email": "Per E-Mail teilen",
+      "share_via_facebook": "Auf Facebook teilen",
+      "share_via_twitter": "Auf Twitter teilen",
+      "share_via_whatsapp": "Auf WhatsApp teilen",
+      "copy_link": "Link kopieren"
+    }
+  }
+};
+
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources,
+    fallbackLng: 'fr',
+    
+    detection: {
+      order: ['navigator', 'localStorage', 'htmlTag'],
+      caches: ['localStorage'],
+    },
+    
+    interpolation: {
+      escapeValue: false,
+    },
+  });
+
+export default i18n;
