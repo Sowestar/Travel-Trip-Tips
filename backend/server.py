@@ -630,6 +630,8 @@ async def get_premium_status(user_session: str):
         end_date = subscription["end_date"]
         if isinstance(end_date, str):
             end_date = datetime.fromisoformat(end_date.replace('Z', '+00:00'))
+        elif not hasattr(end_date, 'tzinfo') or end_date.tzinfo is None:
+            end_date = end_date.replace(tzinfo=timezone.utc)
         
         is_active = end_date > datetime.now(timezone.utc) and subscription.get("is_active", True)
         
