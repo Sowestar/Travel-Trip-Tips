@@ -230,7 +230,9 @@ class TripteaseAPITester:
                 "travelers_count": 2,
                 "has_children": False,
                 "interests": ["culture", "gastronomie"],
-                "language": lang
+                "language": lang,
+                "transport_mode": "walking",
+                "user_session": self.user_session
             }
             
             request_data = {
