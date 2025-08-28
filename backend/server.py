@@ -464,11 +464,12 @@ async def get_search_history(user_session: str):
 @api_router.get("/user-preferences/{user_session}")
 async def get_user_preferences(user_session: str):
     try:
-        preferences = await db.user_preferences.find_one({"user_session": user_session})
+        preferences = await db.user_preferences.find_one({"user_session": user_session}, {"_id": 0})
         if not preferences:
             # Create default preferences
             preferences = UserPreferences(user_session=user_session)
             await db.user_preferences.insert_one(preferences.dict())
+            return preferences.dict()
         
         return preferences
     
