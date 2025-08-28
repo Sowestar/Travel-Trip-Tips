@@ -1,14 +1,28 @@
 import React, { useState, useEffect } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import { useTranslation } from 'react-i18next';
 import axios from "axios";
 import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./components/ui/card";
 import { Badge } from "./components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./components/ui/dialog";
+import { Textarea } from "./components/ui/textarea";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import { MapPin, Heart, Users, Baby, Compass, Star } from "lucide-react";
+import { MapPin, Heart, Users, Baby, Compass, Star, Share2, ExternalLink, Globe, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
+import { 
+  FacebookShareButton, 
+  TwitterShareButton, 
+  WhatsappShareButton, 
+  EmailShareButton,
+  FacebookIcon,
+  TwitterIcon,
+  WhatsappIcon,
+  EmailIcon
+} from 'react-share';
+import './i18n';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -23,7 +37,251 @@ const getUserSession = () => {
   return session;
 };
 
+// Language selector component
+const LanguageSelector = () => {
+  const { i18n } = useTranslation();
+  
+  const languages = [
+    { code: 'fr', name: 'Français', flag: '🇫🇷' },
+    { code: 'en', name: 'English', flag: '🇺🇸' },
+    { code: 'es', name: 'Español', flag: '🇪🇸' },
+    { code: 'de', name: 'Deutsch', flag: '🇩🇪' }
+  ];
+
+  return (
+    <div className="absolute top-4 right-4">
+      <select 
+        value={i18n.language} 
+        onChange={(e) => i18n.changeLanguage(e.target.value)}
+        className="bg-white/80 backdrop-blur-sm border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+      >
+        {languages.map(lang => (
+          <option key={lang.code} value={lang.code}>
+            {lang.flag} {lang.name}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+};
+
+// Star Rating Component
+const StarRating = ({ rating, onRatingChange, readonly = false }) => {
+  const [hoverRating, setHoverRating] = useState(0);
+
+  return (
+    <div className="flex gap-1">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <Star
+          key={star}
+          className={`h-6 w-6 cursor-pointer transition-colors ${
+            (hoverRating || rating) >= star
+              ? 'text-yellow-400 fill-yellow-400'
+              : 'text-gray-300'
+          }`}
+          onMouseEnter={() => !readonly && setHoverRating(star)}
+          onMouseLeave={() => !readonly && setHoverRating(0)}
+          onClick={() => !readonly && onRatingChange && onRatingChange(star)}
+        />
+      ))}
+    </div>
+  );
+};
+
+// Share Component
+const ShareActivity = ({ activity, url }) => {
+  const { t } = useTranslation();
+  const shareUrl = url || window.location.href;
+  const shareText = `${t('share_activity')}: ${activity.title}`;
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(shareUrl);
+    toast.success(t('link_copied'));
+  };
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm" className="flex items-center gap-2">
+          <Share2 className="h-4 w-4" />
+          {t('share')}
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t('share_activity')}</DialogTitle>
+        </DialogHeader>
+        <div className="grid grid-cols-2 gap-4">
+          <FacebookShareButton url={shareUrl} quote={shareText}>
+            <div className="flex items-center gap-2 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer w-full">
+              <FacebookIcon size={24} round />
+              <span className="text-sm">{t('share_via_facebook')}</span>
+            </div>
+          </FacebookShareButton>
+
+          <TwitterShareButton url={shareUrl} title={shareText}>
+            <div className="flex items-center gap-2 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer w-full">
+              <TwitterIcon size={24} round />
+              <span className="text-sm">{t('share_via_twitter')}</span>
+            </div>
+          </TwitterShareButton>
+
+          <WhatsappShareButton url={shareUrl} title={shareText}>
+            <div className="flex items-center gap-2 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer w-full">
+              <WhatsappIcon size={24} round />
+              <span className="text-sm">{t('share_via_whatsapp')}</span>
+            </div>
+          </WhatsappShareButton>
+
+          <EmailShareButton url={shareUrl} subject={shareText}>
+            <div className="flex items-center gap-2 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer w-full">
+              <EmailIcon size={24} round />
+              <span className="text-sm">{t('share_via_email')}</span>
+            </div>
+          </EmailShareButton>
+
+          <button
+            onClick={copyToClipboard}
+            className="col-span-2 flex items-center justify-center gap-2 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer w-full"
+          >
+            <ExternalLink size={24} />
+            <span className="text-sm">{t('copy_link')}</span>
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+// Rating/Feedback Component
+const ActivityFeedback = ({ activity, userSession }) => {
+  const { t } = useTranslation();
+  const [rating, setRating] = useState(0);
+  const [comment, setComment] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [activityRating, setActivityRating] = useState({ average_rating: 0, rating_count: 0 });
+
+  useEffect(() => {
+    loadActivityRating();
+  }, [activity.id]);
+
+  const loadActivityRating = async () => {
+    try {
+      const response = await axios.get(`${API}/activity-rating/${activity.id}`);
+      setActivityRating(response.data);
+    } catch (error) {
+      console.error('Error loading rating:', error);
+    }
+  };
+
+  const submitFeedback = async () => {
+    if (rating === 0) return;
+
+    setIsSubmitting(true);
+    try {
+      await axios.post(
+        `${API}/feedback/${activity.id}?user_session=${userSession}`,
+        { rating, comment }
+      );
+      toast.success(t('rating_submitted'));
+      setRating(0);
+      setComment('');
+      loadActivityRating(); // Refresh rating
+    } catch (error) {
+      toast.error("Erreur lors de l'envoi de la note");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm" className="flex items-center gap-2">
+          <Star className="h-4 w-4" />
+          {t('rate_activity')}
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t('rate_experience')}</DialogTitle>
+        </DialogHeader>
+        <div className="space-y-4">
+          {activityRating.rating_count > 0 && (
+            <div className="text-center p-3 bg-gray-50 rounded-lg">
+              <div className="flex items-center justify-center gap-2 mb-1">
+                <StarRating rating={activityRating.average_rating} readonly />
+                <span className="font-semibold">{activityRating.average_rating}</span>
+              </div>
+              <p className="text-sm text-gray-600">
+                {t('based_on_reviews', { count: activityRating.rating_count })}
+              </p>
+            </div>
+          )}
+          
+          <div>
+            <p className="mb-2 text-sm font-medium">{t('rate_stars')}</p>
+            <StarRating rating={rating} onRatingChange={setRating} />
+          </div>
+          
+          <div>
+            <p className="mb-2 text-sm font-medium">{t('add_comment')}</p>
+            <Textarea
+              placeholder={t('comment_placeholder')}
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              rows={3}
+            />
+          </div>
+          
+          <Button 
+            onClick={submitFeedback} 
+            disabled={rating === 0 || isSubmitting}
+            className="w-full bg-orange-500 hover:bg-orange-600"
+          >
+            {t('submit_rating')}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+// Affiliate Links Component
+const AffiliateLinks = ({ activity }) => {
+  const { t } = useTranslation();
+  
+  const affiliateButtons = [
+    { name: 'GetYourGuide', url: activity.affiliate_links?.getyourguide, color: 'bg-blue-500' },
+    { name: 'Viator', url: activity.affiliate_links?.viator, color: 'bg-red-500' },
+    { name: 'Klook', url: activity.affiliate_links?.klook, color: 'bg-orange-500' },
+    { name: 'Booking.com', url: activity.affiliate_links?.booking, color: 'bg-blue-600' },
+    { name: 'Airbnb', url: activity.affiliate_links?.airbnb, color: 'bg-pink-500' }
+  ];
+
+  return (
+    <div className="space-y-2">
+      <p className="text-sm font-medium text-gray-700">{t('book_with')}:</p>
+      <div className="flex flex-wrap gap-2">
+        {affiliateButtons.map((partner) => (
+          <a
+            key={partner.name}
+            href={partner.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${partner.color} text-white text-xs px-3 py-1 rounded-full hover:opacity-80 transition-opacity flex items-center gap-1`}
+          >
+            {partner.name}
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const HomePage = () => {
+  const { t, i18n } = useTranslation();
   const [destination, setDestination] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -35,30 +293,36 @@ const HomePage = () => {
         async (position) => {
           try {
             const { latitude, longitude } = position.coords;
-            // Reverse geocoding simulation - in real app use proper geocoding service
-            const cityNames = ["Paris, France", "Lyon, France", "Marseille, France", "Nice, France"];
-            const randomCity = cityNames[Math.floor(Math.random() * cityNames.length)];
+            // Reverse geocoding simulation
+            const cityNames = {
+              fr: ["Paris, France", "Lyon, France", "Marseille, France", "Nice, France"],
+              en: ["London, UK", "New York, USA", "Sydney, Australia", "Toronto, Canada"],
+              es: ["Madrid, España", "Barcelona, España", "Valencia, España", "Sevilla, España"],
+              de: ["Berlin, Deutschland", "München, Deutschland", "Hamburg, Deutschland", "Köln, Deutschland"]
+            };
+            const cities = cityNames[i18n.language] || cityNames.fr;
+            const randomCity = cities[Math.floor(Math.random() * cities.length)];
             setDestination(randomCity);
-            toast.success("Position détectée !");
+            toast.success(t('location_detected'));
           } catch (error) {
-            toast.error("Erreur de géolocalisation");
+            toast.error(t('error_geolocation'));
           }
           setLoading(false);
         },
         (error) => {
-          toast.error("Géolocalisation non disponible");
+          toast.error(t('error_geolocation'));
           setLoading(false);
         }
       );
     } else {
-      toast.error("Géolocalisation non supportée");
+      toast.error(t('error_geolocation'));
       setLoading(false);
     }
   };
 
   const handleContinue = () => {
     if (!destination.trim()) {
-      toast.error("Veuillez entrer une destination");
+      toast.error(t('error_destination'));
       return;
     }
     localStorage.setItem('triptease_destination', destination);
@@ -66,14 +330,16 @@ const HomePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-100 via-pink-50 to-purple-100">
+    <div className="min-h-screen bg-gradient-to-br from-orange-100 via-pink-50 to-purple-100 relative">
+      <LanguageSelector />
+      
       <div className="container mx-auto px-4 py-8">
         <div className="text-center mb-12">
           <h1 className="text-6xl font-bold text-gray-800 mb-4 font-serif">
             TRIP<span className="text-orange-500">TEASE</span>
           </h1>
           <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto font-light">
-            Découvrez des expériences uniques adaptées à vos envies de voyage
+            {t('tagline')}
           </p>
         </div>
 
@@ -82,16 +348,16 @@ const HomePage = () => {
             <CardHeader className="text-center pb-4">
               <CardTitle className="text-2xl text-gray-800 flex items-center justify-center gap-2">
                 <Compass className="h-6 w-6 text-orange-500" />
-                Où souhaitez-vous voyager ?
+                {t('where_travel')}
               </CardTitle>
               <CardDescription>
-                Entrez votre destination de rêve ou utilisez votre position
+                {t('enter_destination')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-4">
                 <Input
-                  placeholder="Ex: Paris, France ou Tokyo, Japon"
+                  placeholder={t('destination_placeholder')}
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                   className="text-lg py-6 border-2 border-gray-200 focus:border-orange-400 rounded-xl"
@@ -104,7 +370,7 @@ const HomePage = () => {
                   className="w-full py-6 text-lg border-2 border-orange-200 hover:border-orange-400 hover:bg-orange-50 rounded-xl"
                 >
                   <MapPin className="h-5 w-5 mr-2" />
-                  {loading ? "Localisation en cours..." : "Utiliser ma position"}
+                  {loading ? "..." : t('use_location')}
                 </Button>
               </div>
               
@@ -112,7 +378,7 @@ const HomePage = () => {
                 onClick={handleContinue}
                 className="w-full py-6 text-lg bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 border-0 rounded-xl font-semibold"
               >
-                Continuer l'aventure
+                {t('continue_adventure')}
               </Button>
             </CardContent>
           </Card>
@@ -134,6 +400,12 @@ const HomePage = () => {
               </div>
             ))}
           </div>
+
+          {/* AdMob Ad Placeholder */}
+          <div className="mt-8 p-4 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg text-center">
+            <p className="text-gray-500 text-sm">📱 Google AdMob - Publicité ciblée voyage</p>
+            <p className="text-xs text-gray-400 mt-1">Vols • Hôtels • Activités locales</p>
+          </div>
         </div>
       </div>
     </div>
@@ -141,21 +413,27 @@ const HomePage = () => {
 };
 
 const ProfilePage = () => {
+  const { t, i18n } = useTranslation();
   const [profile, setProfile] = useState({
     travelers_count: 2,
     has_children: false,
-    interests: []
+    interests: [],
+    language: i18n.language
   });
   const navigate = useNavigate();
 
   const interestOptions = [
-    { id: 'culture', label: 'Culture & Histoire', icon: '🏛️' },
-    { id: 'gastronomie', label: 'Gastronomie', icon: '🍴' },
-    { id: 'sport', label: 'Sport & Aventure', icon: '⛷️' },
-    { id: 'nature', label: 'Nature & Paysages', icon: '🌲' },
-    { id: 'détente', label: 'Détente & Spa', icon: '🧘‍♀️' },
-    { id: 'vie nocturne', label: 'Vie Nocturne', icon: '🌃' }
+    { id: 'culture', label: t('culture'), icon: '🏛️' },
+    { id: 'gastronomie', label: t('gastronomy'), icon: '🍴' },
+    { id: 'sport', label: t('sport'), icon: '⛷️' },
+    { id: 'nature', label: t('nature'), icon: '🌲' },
+    { id: 'détente', label: t('relaxation'), icon: '🧘‍♀️' },
+    { id: 'vie nocturne', label: t('nightlife'), icon: '🌃' }
   ];
+
+  useEffect(() => {
+    setProfile(prev => ({ ...prev, language: i18n.language }));
+  }, [i18n.language]);
 
   const handleInterestToggle = (interestId) => {
     setProfile(prev => ({
@@ -168,7 +446,7 @@ const ProfilePage = () => {
 
   const handleSubmit = () => {
     if (profile.interests.length === 0) {
-      toast.error("Veuillez sélectionner au moins un centre d'intérêt");
+      toast.error(t('error_interests'));
       return;
     }
     localStorage.setItem('triptease_profile', JSON.stringify(profile));
@@ -176,12 +454,14 @@ const ProfilePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-100 via-pink-50 to-purple-100">
+    <div className="min-h-screen bg-gradient-to-br from-orange-100 via-pink-50 to-purple-100 relative">
+      <LanguageSelector />
+      
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-gray-800 mb-2">Parlez-nous de vous</h1>
-            <p className="text-gray-600">Personnalisons votre expérience de voyage</p>
+            <h1 className="text-4xl font-bold text-gray-800 mb-2">{t('tell_about_you')}</h1>
+            <p className="text-gray-600">{t('personalize_experience')}</p>
           </div>
 
           <Card className="shadow-2xl border-0 bg-white/80 backdrop-blur-sm">
@@ -190,17 +470,17 @@ const ProfilePage = () => {
               <div>
                 <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                   <Users className="h-5 w-5 text-orange-500" />
-                  Nombre de voyageurs
+                  {t('number_travelers')}
                 </h3>
                 <div className="grid grid-cols-4 gap-3">
-                  {[1, 2, 3, '4+'].map((count) => (
+                  {[1, 2, 3, 4].map((count) => (
                     <Button
                       key={count}
                       variant={profile.travelers_count === count ? "default" : "outline"}
                       onClick={() => setProfile(prev => ({ ...prev, travelers_count: count }))}
                       className={`py-6 ${profile.travelers_count === count ? 'bg-orange-500 hover:bg-orange-600' : 'hover:bg-orange-50'} rounded-xl`}
                     >
-                      {count}
+                      {count === 4 ? '4+' : count}
                     </Button>
                   ))}
                 </div>
@@ -210,7 +490,7 @@ const ProfilePage = () => {
               <div>
                 <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                   <Baby className="h-5 w-5 text-orange-500" />
-                  Voyagez-vous avec des enfants ?
+                  {t('travel_with_children')}
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   <Button
@@ -218,14 +498,14 @@ const ProfilePage = () => {
                     onClick={() => setProfile(prev => ({ ...prev, has_children: true }))}
                     className={`py-6 ${profile.has_children ? 'bg-orange-500 hover:bg-orange-600' : 'hover:bg-orange-50'} rounded-xl`}
                   >
-                    Oui
+                    {t('yes')}
                   </Button>
                   <Button
                     variant={!profile.has_children ? "default" : "outline"}
                     onClick={() => setProfile(prev => ({ ...prev, has_children: false }))}
                     className={`py-6 ${!profile.has_children ? 'bg-orange-500 hover:bg-orange-600' : 'hover:bg-orange-50'} rounded-xl`}
                   >
-                    Non
+                    {t('no')}
                   </Button>
                 </div>
               </div>
@@ -234,7 +514,7 @@ const ProfilePage = () => {
               <div>
                 <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                   <Star className="h-5 w-5 text-orange-500" />
-                  Centres d'intérêt (sélection multiple)
+                  {t('interests')}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {interestOptions.map((interest) => (
@@ -259,7 +539,7 @@ const ProfilePage = () => {
                 onClick={handleSubmit}
                 className="w-full py-6 text-lg bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 border-0 rounded-xl font-semibold"
               >
-                Découvrir mes activités
+                {t('discover_activities')}
               </Button>
             </CardContent>
           </Card>
@@ -270,6 +550,7 @@ const ProfilePage = () => {
 };
 
 const ResultsPage = () => {
+  const { t } = useTranslation();
   const [activities, setActivities] = useState([]);
   const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -295,26 +576,25 @@ const ResultsPage = () => {
 
       const profile = JSON.parse(profileStr);
       
-      // Convert "4+" to integer 4 for backend compatibility
-      const sanitizedProfile = {
-        ...profile,
-        travelers_count: profile.travelers_count === '4+' ? 4 : profile.travelers_count
-      };
+      console.log('Sending request:', { destination, profile }); // Debug log
       
       const response = await axios.post(`${API}/generate-activities`, {
         destination,
-        profile: sanitizedProfile
+        profile
       });
 
-      setActivities(response.data.activities);
+      console.log('Received response:', response.data); // Debug log
+      
+      const activitiesData = response.data.activities || [];
+      setActivities(activitiesData);
       
       // Set map center to first activity location
-      if (response.data.activities.length > 0) {
-        setMapCenter(response.data.activities[0].coordinates);
+      if (activitiesData.length > 0 && activitiesData[0].coordinates) {
+        setMapCenter(activitiesData[0].coordinates);
       }
     } catch (error) {
       console.error('Error loading activities:', error);
-      toast.error("Erreur lors du chargement des activités");
+      toast.error(t('error_loading'));
     } finally {
       setLoading(false);
     }
@@ -323,7 +603,7 @@ const ResultsPage = () => {
   const loadFavorites = async () => {
     try {
       const response = await axios.get(`${API}/favorites/${userSession}`);
-      setFavorites(response.data.favorites);
+      setFavorites(response.data.favorites || []);
     } catch (error) {
       console.error('Error loading favorites:', error);
     }
@@ -336,11 +616,11 @@ const ResultsPage = () => {
       if (isFavorite) {
         await axios.delete(`${API}/favorites/${activityId}?user_session=${userSession}`);
         setFavorites(prev => prev.filter(id => id !== activityId));
-        toast.success("Retiré des favoris");
+        toast.success(t('removed_from_favorites'));
       } else {
         await axios.post(`${API}/favorites/${activityId}?user_session=${userSession}`);
         setFavorites(prev => [...prev, activityId]);
-        toast.success("Ajouté aux favoris");
+        toast.success(t('added_to_favorites'));
       }
     } catch (error) {
       console.error('Error toggling favorite:', error);
@@ -352,58 +632,67 @@ const ResultsPage = () => {
     const colors = {
       culture: 'bg-blue-100 text-blue-800',
       gastronomie: 'bg-red-100 text-red-800',
+      gastronomy: 'bg-red-100 text-red-800',
       sport: 'bg-green-100 text-green-800',
       nature: 'bg-emerald-100 text-emerald-800',
       détente: 'bg-purple-100 text-purple-800',
-      'vie nocturne': 'bg-yellow-100 text-yellow-800'
+      relaxation: 'bg-purple-100 text-purple-800',
+      'vie nocturne': 'bg-yellow-100 text-yellow-800',
+      nightlife: 'bg-yellow-100 text-yellow-800'
     };
     return colors[category] || 'bg-gray-100 text-gray-800';
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-100 via-pink-50 to-purple-100 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-orange-100 via-pink-50 to-purple-100 flex items-center justify-center relative">
+        <LanguageSelector />
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-orange-500 mx-auto mb-4"></div>
-          <p className="text-lg text-gray-600">Génération de vos activités personnalisées...</p>
+          <p className="text-lg text-gray-600">{t('generating_activities')}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-100 via-pink-50 to-purple-100">
+    <div className="min-h-screen bg-gradient-to-br from-orange-100 via-pink-50 to-purple-100 relative">
+      <LanguageSelector />
+      
       <div className="container mx-auto px-4 py-8">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-800 mb-2">Vos activités personnalisées</h1>
+          <h1 className="text-4xl font-bold text-gray-800 mb-2">{t('personalized_activities')}</h1>
           <p className="text-gray-600">
-            {localStorage.getItem('triptease_destination')} • {activities.length} activités trouvées
+            {localStorage.getItem('triptease_destination')} • {activities.length} {t('activities_found')}
           </p>
           <Button
             onClick={() => navigate('/')}
             variant="outline"
             className="mt-4 hover:bg-orange-50 border-orange-200"
           >
-            Nouvelle recherche
+            {t('new_search')}
           </Button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Activities List */}
           <div className="lg:col-span-2 space-y-6">
-            {activities.map((activity) => (
+            {activities.length > 0 ? activities.map((activity) => (
               <Card key={activity.id} className="shadow-xl border-0 bg-white/90 backdrop-blur-sm overflow-hidden">
-                <div className="flex">
-                  <div className="w-48 h-48 flex-shrink-0">
+                <div className="flex flex-col md:flex-row">
+                  <div className="w-full md:w-48 h-48 flex-shrink-0">
                     <img
                       src={activity.image_url}
                       alt={activity.title}
                       className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.target.src = "https://images.unsplash.com/photo-1614088459293-5669fadc3448?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHx0cmF2ZWwlMjBkZXN0aW5hdGlvbnxlbnwwfHx8fDE3NTYzMDc1MjJ8MA&ixlib=rb-4.1.0&q=85";
+                      }}
                     />
                   </div>
                   <div className="flex-1 p-6">
                     <div className="flex justify-between items-start mb-3">
-                      <div>
+                      <div className="flex-1">
                         <h3 className="text-xl font-bold text-gray-800 mb-1">{activity.title}</h3>
                         <Badge className={`${getCategoryColor(activity.category)} mb-2`}>
                           {activity.category}
@@ -412,7 +701,7 @@ const ResultsPage = () => {
                       <Button
                         onClick={() => toggleFavorite(activity.id)}
                         variant="ghost"
-                        className="p-2 hover:bg-red-50"
+                        className="p-2 hover:bg-red-50 ml-2"
                       >
                         <Heart
                           className={`h-6 w-6 ${
@@ -423,45 +712,81 @@ const ResultsPage = () => {
                         />
                       </Button>
                     </div>
+                    
                     <p className="text-gray-600 mb-3">{activity.description}</p>
-                    <div className="flex items-center text-sm text-gray-500">
+                    
+                    <div className="flex items-center text-sm text-gray-500 mb-4">
                       <MapPin className="h-4 w-4 mr-1" />
-                      {activity.distance_from_center} km du centre-ville
+                      {activity.distance_from_center} {t('km_from_center')}
                     </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      <ShareActivity activity={activity} />
+                      <ActivityFeedback activity={activity} userSession={userSession} />
+                    </div>
+
+                    {/* Affiliate Links */}
+                    <AffiliateLinks activity={activity} />
                   </div>
                 </div>
               </Card>
-            ))}
+            )) : (
+              <Card className="p-8 text-center">
+                <p className="text-gray-600">{t('error_loading')}</p>
+                <Button 
+                  onClick={() => navigate('/')}
+                  className="mt-4 bg-orange-500 hover:bg-orange-600"
+                >
+                  {t('new_search')}
+                </Button>
+              </Card>
+            )}
+
+            {/* AdMob Ad Placeholder */}
+            <div className="p-6 bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg text-center">
+              <p className="text-gray-500 text-sm font-medium">📱 Publicité Google AdMob</p>
+              <p className="text-xs text-gray-400 mt-2">Offres spéciales • Réservations d'hôtels • Vols pas chers</p>
+              <div className="mt-3 flex justify-center gap-2 text-xs">
+                <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded">Booking.com</span>
+                <span className="bg-red-100 text-red-800 px-2 py-1 rounded">Expedia</span>
+                <span className="bg-green-100 text-green-800 px-2 py-1 rounded">Kayak</span>
+              </div>
+            </div>
           </div>
 
-          {/* Map */}
+          {/* Map and Sidebar */}
           <div className="lg:col-span-1">
             <Card className="shadow-xl border-0 bg-white/90 backdrop-blur-sm sticky top-8">
               <CardHeader>
-                <CardTitle className="text-lg">Localisation des activités</CardTitle>
+                <CardTitle className="text-lg">{t('activity_locations')}</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
                 <div className="h-96 rounded-b-lg overflow-hidden">
-                  <MapContainer
-                    center={mapCenter}
-                    zoom={12}
-                    className="h-full w-full"
-                  >
-                    <TileLayer
-                      url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                    />
-                    {activities.map((activity) => (
-                      <Marker key={activity.id} position={activity.coordinates}>
-                        <Popup>
-                          <div className="text-center">
-                            <h4 className="font-semibold">{activity.title}</h4>
-                            <p className="text-sm text-gray-600">{activity.category}</p>
-                          </div>
-                        </Popup>
-                      </Marker>
-                    ))}
-                  </MapContainer>
+                  {activities.length > 0 && (
+                    <MapContainer
+                      center={mapCenter}
+                      zoom={12}
+                      className="h-full w-full"
+                    >
+                      <TileLayer
+                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                      />
+                      {activities.map((activity) => (
+                        activity.coordinates && activity.coordinates.length === 2 && (
+                          <Marker key={activity.id} position={activity.coordinates}>
+                            <Popup>
+                              <div className="text-center">
+                                <h4 className="font-semibold">{activity.title}</h4>
+                                <p className="text-sm text-gray-600">{activity.category}</p>
+                              </div>
+                            </Popup>
+                          </Marker>
+                        )
+                      ))}
+                    </MapContainer>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -472,7 +797,7 @@ const ResultsPage = () => {
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Heart className="h-5 w-5 text-red-500" />
-                    Mes favoris ({favorites.length})
+                    {t('my_favorites')} ({favorites.length})
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
