@@ -314,7 +314,31 @@ def main():
         print("❌ Activity still in favorites after removal")
         return 1
 
-    # Test 4: Multiple destinations (AI robustness)
+    # Test 4: Rating and Feedback System
+    print(f"\n⭐ Testing Rating and Feedback System")
+    if not tester.test_feedback_system(activity_id):
+        print("❌ Feedback system test failed")
+        return 1
+
+    # Test 5: Activity Rating Endpoint
+    success, _ = tester.test_activity_rating(activity_id)
+    if not success:
+        print("❌ Activity rating endpoint failed")
+        return 1
+
+    # Test 6: Translation Endpoint
+    print(f"\n🌐 Testing Translation System")
+    if not tester.test_translation_endpoint():
+        print("❌ Translation system test failed")
+        return 1
+
+    # Test 7: Multilingual Activity Generation
+    print(f"\n🗣️ Testing Multilingual Activity Generation")
+    if not tester.test_multilingual_activities():
+        print("❌ Multilingual activities test failed")
+        return 1
+
+    # Test 8: Multiple destinations (AI robustness)
     print(f"\n🌍 Testing Multiple Destinations")
     if not tester.test_generate_activities_different_destinations():
         print("❌ Multiple destinations test failed")
