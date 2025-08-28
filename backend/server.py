@@ -607,9 +607,13 @@ async def subscribe_premium(user_session: str, subscription_type: str = "monthly
         )
         
         # Upsert subscription
+        subscription_dict = subscription.dict()
+        subscription_dict['start_date'] = subscription_dict['start_date'].isoformat()
+        subscription_dict['end_date'] = subscription_dict['end_date'].isoformat()
+        
         await db.premium_subscriptions.replace_one(
             {"user_session": user_session},
-            subscription.dict(),
+            subscription_dict,
             upsert=True
         )
         
