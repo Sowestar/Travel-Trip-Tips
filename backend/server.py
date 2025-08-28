@@ -443,7 +443,7 @@ async def remove_favorite(activity_id: str, user_session: str):
 @api_router.get("/favorites/{user_session}")
 async def get_favorites(user_session: str):
     try:
-        favorites = await db.favorites.find({"user_session": user_session}).to_list(1000)
+        favorites = await db.favorites.find({"user_session": user_session}, {"_id": 0}).to_list(1000)
         return {"favorites": favorites}
     
     except Exception as e:
