@@ -116,7 +116,7 @@ class PremiumSubscription(BaseModel):
 llm_chat = LlmChat(
     api_key=os.environ.get('EMERGENT_LLM_KEY'),
     session_id="triptease-activities",
-    system_message="Tu es un expert en voyage qui génère des activités touristiques personnalisées. Réponds UNIQUEMENT en JSON valide, sans texte explicatif."
+    system_message="Tu es un expert en voyage qui génère des activités touristiques personnalisées avec des noms d'activités très spécifiques et détaillés. Réponds UNIQUEMENT en JSON valide, sans texte explicatif."
 ).with_model("openai", "gpt-4o-mini")
 
 class UnsplashService:
@@ -124,36 +124,57 @@ class UnsplashService:
         self.access_key = access_key
         self.base_url = "https://api.unsplash.com"
     
-    async def search_image(self, query: str) -> str:
+    async def search_specific_image(self, activity_title: str, city: str) -> str:
+        """Search for a very specific image based on activity title and location"""
         try:
             async with httpx.AsyncClient() as client:
-                params = {
-                    "client_id": self.access_key,
-                    "query": f"{query} travel tourism landmark",
-                    "orientation": "landscape",
-                    "per_page": 1
-                }
-                
-                response = await client.get(f"{self.base_url}/search/photos", params=params)
-                
-                if response.status_code == 200:
-                    data = response.json()
-                    if data.get("results"):
-                        return data["results"][0]["urls"]["regular"]
-                
-                # Fallback images
-                fallback_images = [
-                    "https://images.unsplash.com/photo-1614088459293-5669fadc3448",
-                    "https://images.unsplash.com/photo-1584467541268-b040f83be3fd", 
-                    "https://images.unsplash.com/photo-1525849306000-cc26ceb5c1d7",
-                    "https://images.unsplash.com/photo-1682685797857-97de838c192e",
-                    "https://images.unsplash.com/photo-1649895057636-1208a2f9d6dd"
+                # Create specific search queries
+                search_queries = [
+                    f"{activity_title} {city}",
+                    f"{activity_title}",
+                    f"{city} {activity_title}",
+                    f"{activity_title} landmark",
+                    f"{city} tourism"
                 ]
-                return fallback_images[hash(query) % len(fallback_images)]
+                
+                for query in search_queries:
+                    params = {
+                        "client_id": self.access_key,
+                        "query": query,
+                        "orientation": "landscape",
+                        "per_page": 1,
+                        "order_by": "relevant"
+                    }
+                    
+                    try:
+                        response = await client.get(f"{self.base_url}/search/photos", params=params)
+                        
+                        if response.status_code == 200:
+                            data = response.json()
+                            if data.get("results") and len(data["results"]) > 0:
+                                image_url = data["results"][0]["urls"]["regular"]
+                                logging.info(f"Found specific image for '{activity_title}' with query '{query}'")
+                                return image_url
+                    except Exception as e:
+                        logging.warning(f"Failed query '{query}': {e}")
+                        continue
+                
+                # Fallback to high-quality travel images
+                fallback_images = [
+                    "https://images.unsplash.com/photo-1488646953014-85cb44e25828",  # Architecture
+                    "https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e",  # Museum 
+                    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b",  # Food
+                    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4",  # Landscape
+                    "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0",  # Activity
+                    "https://images.unsplash.com/photo-1605540436563-5bca919ae766",  # Urban
+                ]
+                selected_fallback = fallback_images[hash(activity_title) % len(fallback_images)]
+                logging.info(f"Using fallback image for '{activity_title}'")
+                return selected_fallback
                 
         except Exception as e:
             logging.error(f"Unsplash API error: {e}")
-            return "https://images.unsplash.com/photo-1614088459293-5669fadc3448"
+            return "https://images.unsplash.com/photo-1488646953014-85cb44e25828"
 
 unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
 
@@ -174,12 +195,15 @@ AFFILIATE_LINKS = {
     "airbnb": "https://www.airbnb.com/s/{city}/experiences?source=triptease"
 }
 
-def generate_external_ratings():
+def generate_realistic_ratings():
     """Generate realistic external ratings for activities"""
-    tripadvisor_rating = round(random.uniform(3.5, 5.0), 1)
-    tripadvisor_reviews = random.randint(50, 2500)
+    # TripAdvisor tends to have slightly lower ratings
+    tripadvisor_rating = round(random.uniform(3.2, 4.8), 1)
+    tripadvisor_reviews = random.randint(85, 3200)
+    
+    # Google tends to have higher ratings
     google_rating = round(random.uniform(3.8, 4.9), 1) 
-    google_reviews = random.randint(100, 5000)
+    google_reviews = random.randint(150, 8500)
     
     return {
         "tripadvisor_rating": tripadvisor_rating,
@@ -189,16 +213,16 @@ def generate_external_ratings():
     }
 
 async def analyze_user_preferences(user_session: str):
-    """Analyze user behavior to build preferences"""
+    """Analyze user behavior to build preferences for better recommendations"""
     try:
         # Get user's favorites
-        favorites = await db.favorites.find({"user_session": user_session}).to_list(100)
+        favorites = await db.favorites.find({"user_session": user_session}, {"_id": 0}).to_list(100)
         
         # Get search history
-        history = await db.search_history.find({"user_session": user_session}).to_list(20)
+        history = await db.search_history.find({"user_session": user_session}, {"_id": 0}).to_list(20)
         
         # Analyze favorite categories
-        favorite_categories = [fav["activity_category"] for fav in favorites if "activity_category" in fav]
+        favorite_categories = [fav.get("activity_category", "") for fav in favorites if fav.get("activity_category")]
         category_counts = {}
         for cat in favorite_categories:
             category_counts[cat] = category_counts.get(cat, 0) + 1
@@ -235,9 +259,12 @@ async def analyze_user_preferences(user_session: str):
             frequently_travels_with_children=travels_with_children
         )
         
+        preferences_dict = preferences.dict()
+        preferences_dict['updated_at'] = preferences_dict['updated_at'].isoformat()
+        
         await db.user_preferences.replace_one(
             {"user_session": user_session},
-            preferences.dict(),
+            preferences_dict,
             upsert=True
         )
         
@@ -249,7 +276,7 @@ async def analyze_user_preferences(user_session: str):
 
 @api_router.get("/")
 async def root():
-    return {"message": "Bienvenue sur TRIPTEASE Premium - Ton aventure commence ici ✈️"}
+    return {"message": "Bienvenue sur TRIPTEASE - Votre guide de voyage personnalisé"}
 
 @api_router.post("/generate-activities", response_model=GenerateActivitiesResponse)
 async def generate_activities(request: GenerateActivitiesRequest):
@@ -257,7 +284,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
         # Analyze user preferences for personalization
         preferences = await analyze_user_preferences(request.profile.user_session)
         
-        # Build enhanced prompt with user preferences
+        # Build enhanced prompt with user preferences and specific requirements
         interests_text = ", ".join(request.profile.interests)
         children_text = "avec enfants" if request.profile.has_children else "sans enfants"
         transport_mode = request.profile.transport_mode
@@ -266,28 +293,36 @@ async def generate_activities(request: GenerateActivitiesRequest):
         # Add personalization based on preferences
         personalization_hint = ""
         if preferences and preferences.favorite_categories:
-            personalization_hint = f"L'utilisateur montre une préférence pour: {', '.join(preferences.favorite_categories)}. "
+            personalization_hint = f"L'utilisateur préfère particulièrement: {', '.join(preferences.favorite_categories)}. "
         
+        # Adjust language
         if request.profile.language == "en":
             children_text = "with children" if request.profile.has_children else "without children"
-            interests_text = interests_text.replace("culture", "culture").replace("gastronomie", "gastronomy")
+            interests_text = interests_text.replace("gastronomie", "gastronomy").replace("détente", "relaxation").replace("vie nocturne", "nightlife")
         
         prompt = f"""
         IMPORTANT: Respond ONLY with valid JSON, no explanatory text.
 
-        Generate exactly 6 tourist activities for {request.destination}.
+        Generate exactly 6 very specific tourist activities for {request.destination}.
         Profile: {request.profile.travelers_count} traveler(s), {children_text}
         Interests: {interests_text}
         Transport: {transport_mode} (max {max_distance}km from center)
         Language: {request.profile.language}
         {personalization_hint}
         
+        CRITICAL: Activity titles must be VERY SPECIFIC with exact names of landmarks, museums, restaurants, or venues.
+        Examples:
+        - "Visite guidée du Musée du Louvre"
+        - "Tour Eiffel et croisière sur la Seine"
+        - "Dégustation au Marché des Enfants Rouges"
+        - "Balade à vélo dans le Bois de Vincennes"
+        
         Required JSON format:
         {{
             "activities": [
                 {{
-                    "title": "Activity name in {request.profile.language}",
-                    "description": "Short description in {request.profile.language} (max 150 characters)",
+                    "title": "Very specific activity name with landmark/venue in {request.profile.language}",
+                    "description": "Detailed description in {request.profile.language} (max 120 characters)",
                     "category": "culture|gastronomie|sport|nature|détente|vie nocturne",
                     "coordinates": [latitude, longitude],
                     "distance_from_center": 2.5,
@@ -298,27 +333,24 @@ async def generate_activities(request: GenerateActivitiesRequest):
         
         Constraints:
         - Real coordinates for {request.destination}
-        - Categories matching interests: {interests_text}
+        - Specific landmark/venue names in titles
         - Activities within {max_distance}km (transport: {transport_mode})
-        - Activities adapted to profile (children: {children_text})
-        - Duration in minutes (60-300)
+        - Categories matching interests: {interests_text}
+        - Duration 60-300 minutes
         - All text in {request.profile.language}
         """
         
         message = UserMessage(text=prompt)
         response = await llm_chat.send_message(message)
         
-        # Clean response
+        # Clean and parse response
         response_text = response.strip()
         if response_text.startswith("```json"):
             response_text = response_text[7:-3]
         elif response_text.startswith("```"):
             response_text = response_text[3:-3]
         
-        # Additional cleaning for common JSON issues
-        response_text = response_text.strip()
-        
-        # Try to parse JSON with better error handling
+        # Enhanced JSON parsing with error handling
         try:
             ai_data = json.loads(response_text)
         except json.JSONDecodeError as e:
@@ -327,60 +359,55 @@ async def generate_activities(request: GenerateActivitiesRequest):
             
             # Try to fix common JSON issues
             try:
-                # Remove trailing commas
                 import re
                 response_text = re.sub(r',(\s*[}\]])', r'\1', response_text)
                 ai_data = json.loads(response_text)
             except json.JSONDecodeError:
-                # Fallback: return default activities
+                # Fallback with specific activity for the destination
                 logging.error("Using fallback activities due to JSON parsing failure")
+                city_name = request.destination.split(",")[0].strip()
                 ai_data = {
                     "activities": [
                         {
-                            "title": f"Découverte de {request.destination.split(',')[0]}",
-                            "description": "Explorez les merveilles de cette destination unique",
+                            "title": f"Visite guidée du centre historique de {city_name}",
+                            "description": "Découverte des principales attractions et monuments historiques",
                             "category": "culture",
-                            "coordinates": [48.8566, 2.3522],  # Default to Paris coordinates
-                            "distance_from_center": 2.0,
+                            "coordinates": [48.8566, 2.3522] if "paris" in city_name.lower() else [40.7128, -74.0060],
+                            "distance_from_center": 1.5,
                             "duration_minutes": 120
                         }
                     ]
                 }
         
         activities = []
-        for i, activity_data in enumerate(ai_data["activities"]):
+        for i, activity_data in enumerate(ai_data.get("activities", [])):
             # Filter by transport compatibility and distance
-            distance = activity_data["distance_from_center"]
+            distance = activity_data.get("distance_from_center", 2.0)
             if distance > max_distance:
                 continue
                 
-            # Get realistic image
-            image_query = f"{activity_data['title']} {request.destination}"
-            image_url = await unsplash_service.search_image(image_query)
+            # Get very specific image based on activity title
+            image_url = await unsplash_service.search_specific_image(
+                activity_data["title"], 
+                request.destination.split(",")[0].strip()
+            )
             
             # Generate affiliate links
+            activity_title_encoded = activity_data["title"].replace(" ", "%20")
+            city_encoded = request.destination.split(",")[0].replace(" ", "%20")
+            
             affiliate_links = {
-                "getyourguide": AFFILIATE_LINKS["getyourguide"].format(
-                    activity=activity_data["title"].replace(" ", "%20")
-                ),
-                "viator": AFFILIATE_LINKS["viator"].format(
-                    activity=activity_data["title"].replace(" ", "%20")
-                ),
-                "klook": AFFILIATE_LINKS["klook"].format(
-                    activity=activity_data["title"].replace(" ", "%20")
-                ),
-                "booking": AFFILIATE_LINKS["booking"].format(
-                    city=request.destination.split(",")[0].replace(" ", "%20")
-                ),
-                "airbnb": AFFILIATE_LINKS["airbnb"].format(
-                    city=request.destination.split(",")[0].replace(" ", "%20")
-                )
+                "getyourguide": AFFILIATE_LINKS["getyourguide"].format(activity=activity_title_encoded),
+                "viator": AFFILIATE_LINKS["viator"].format(activity=activity_title_encoded),
+                "klook": AFFILIATE_LINKS["klook"].format(activity=activity_title_encoded),
+                "booking": AFFILIATE_LINKS["booking"].format(city=city_encoded),
+                "airbnb": AFFILIATE_LINKS["airbnb"].format(city=city_encoded)
             }
             
-            # Generate external ratings
-            external_ratings = generate_external_ratings()
+            # Generate realistic ratings
+            external_ratings = generate_realistic_ratings()
             
-            # Set transport compatibility based on distance
+            # Set transport compatibility
             transport_compatible = ["walking"] if distance <= 3 else []
             if distance <= 15:
                 transport_compatible.extend(["cycling", "transit", "driving"])
@@ -404,6 +431,26 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 **external_ratings
             )
             activities.append(activity)
+        
+        # Ensure we have at least some activities
+        if not activities:
+            logging.warning("No activities generated, creating fallback")
+            city_name = request.destination.split(",")[0].strip()
+            fallback_activity = Activity(
+                title=f"Découverte de {city_name}",
+                description="Exploration des principales attractions de la ville",
+                category="culture",
+                image_url=await unsplash_service.search_specific_image(f"{city_name} tourism", city_name),
+                city=city_name,
+                country=request.destination.split(",")[-1].strip() if "," in request.destination else request.destination,
+                coordinates=[48.8566, 2.3522],  # Default coordinates
+                distance_from_center=2.0,
+                duration_minutes=120,
+                affiliate_links={},
+                transport_compatible=["walking", "cycling", "driving", "transit"],
+                **generate_realistic_ratings()
+            )
+            activities.append(fallback_activity)
         
         # Save search to history
         search_history = SearchHistory(
@@ -429,7 +476,7 @@ async def add_favorite(activity_id: str, user_session: str, activity_title: str 
         existing = await db.favorites.find_one({
             "activity_id": activity_id,
             "user_session": user_session
-        })
+        }, {"_id": 0})
         
         if existing:
             return {"message": "Déjà dans les favoris", "is_favorite": True}
@@ -484,7 +531,7 @@ async def get_search_history(user_session: str):
     try:
         history = await db.search_history.find(
             {"user_session": user_session}, {"_id": 0}
-        ).sort("search_date", -1).limit(10).to_list(10)
+        ).sort("search_date", -1).limit(20).to_list(20)
         
         return {"history": history}
     
@@ -498,8 +545,10 @@ async def get_user_preferences(user_session: str):
         if not preferences:
             # Create default preferences
             preferences = UserPreferences(user_session=user_session)
-            await db.user_preferences.insert_one(preferences.dict())
-            return preferences.dict()
+            preferences_dict = preferences.dict()
+            preferences_dict['updated_at'] = preferences_dict['updated_at'].isoformat()
+            await db.user_preferences.insert_one(preferences_dict)
+            return preferences_dict
         
         return preferences
     
@@ -553,7 +602,7 @@ async def get_feedback(activity_id: str):
 
 async def update_activity_rating(activity_id: str):
     try:
-        feedback_list = await db.feedback.find({"activity_id": activity_id}).to_list(1000)
+        feedback_list = await db.feedback.find({"activity_id": activity_id}, {"_id": 0}).to_list(1000)
         
         if feedback_list:
             ratings = [f["rating"] for f in feedback_list]
@@ -576,7 +625,7 @@ async def update_activity_rating(activity_id: str):
 @api_router.get("/activity-rating/{activity_id}")
 async def get_activity_rating(activity_id: str):
     try:
-        rating_data = await db.activity_ratings.find_one({"activity_id": activity_id})
+        rating_data = await db.activity_ratings.find_one({"activity_id": activity_id}, {"_id": 0})
         
         if rating_data:
             return {
@@ -589,15 +638,18 @@ async def get_activity_rating(activity_id: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+# REALISTIC Premium subscription with lower prices
 @api_router.post("/premium/subscribe")
 async def subscribe_premium(user_session: str, subscription_type: str = "monthly"):
     try:
-        # Calculate end date
+        # Calculate end date - REALISTIC PRICING
         start_date = datetime.now(timezone.utc)
         if subscription_type == "monthly":
             end_date = start_date + timedelta(days=30)
+            price = "2.99€"
         else:  # yearly
             end_date = start_date + timedelta(days=365)
+            price = "24.99€"  # 30% savings
         
         subscription = PremiumSubscription(
             user_session=user_session,
@@ -606,7 +658,6 @@ async def subscribe_premium(user_session: str, subscription_type: str = "monthly
             end_date=end_date
         )
         
-        # Upsert subscription
         subscription_dict = subscription.dict()
         subscription_dict['start_date'] = subscription_dict['start_date'].isoformat()
         subscription_dict['end_date'] = subscription_dict['end_date'].isoformat()
@@ -617,7 +668,7 @@ async def subscribe_premium(user_session: str, subscription_type: str = "monthly
             upsert=True
         )
         
-        return {"message": "Abonnement Premium activé", "end_date": end_date.isoformat()}
+        return {"message": f"Abonnement Premium activé ({price})", "end_date": end_date.isoformat()}
     
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -625,7 +676,7 @@ async def subscribe_premium(user_session: str, subscription_type: str = "monthly
 @api_router.get("/premium/status/{user_session}")
 async def get_premium_status(user_session: str):
     try:
-        subscription = await db.premium_subscriptions.find_one({"user_session": user_session})
+        subscription = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
         
         if not subscription:
             return {"is_premium": False}
