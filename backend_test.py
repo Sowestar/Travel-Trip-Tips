@@ -299,10 +299,17 @@ def main():
         return 1
     
     # Verify activity was added
-    if 'favorites' in favorites_data and activity_id in favorites_data['favorites']:
-        print("✅ Activity correctly added to favorites")
+    if 'favorites' in favorites_data:
+        favorite_ids = [fav.get('activity_id') for fav in favorites_data['favorites']]
+        if activity_id in favorite_ids:
+            print("✅ Activity correctly added to favorites")
+        else:
+            print("❌ Activity not found in favorites list")
+            print(f"   Expected: {activity_id}")
+            print(f"   Found IDs: {favorite_ids}")
+            return 1
     else:
-        print("❌ Activity not found in favorites list")
+        print("❌ No favorites key in response")
         return 1
 
     # Remove from favorites
