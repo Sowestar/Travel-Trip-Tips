@@ -502,7 +502,7 @@ async def add_feedback(activity_id: str, user_session: str, feedback_request: Fe
 @api_router.get("/feedback/{activity_id}")
 async def get_feedback(activity_id: str):
     try:
-        feedback_list = await db.feedback.find({"activity_id": activity_id}).to_list(100)
+        feedback_list = await db.feedback.find({"activity_id": activity_id}, {"_id": 0}).to_list(100)
         
         if feedback_list:
             ratings = [f["rating"] for f in feedback_list]
