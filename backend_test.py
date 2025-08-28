@@ -134,7 +134,7 @@ class TripteaseAPITester:
 
     def test_generate_activities_different_destinations(self):
         """Test AI generation with different destinations"""
-        destinations = ["Tokyo, Japon", "New York, USA", "Londres, Royaume-Uni"]
+        destinations = ["Tokyo, Japan", "New York, USA", "Barcelona, Spain"]
         
         for destination in destinations:
             print(f"\n🌍 Testing destination: {destination}")
@@ -144,6 +144,114 @@ class TripteaseAPITester:
                 return False
         
         print("✅ All destinations tested successfully")
+        return True
+
+    def test_feedback_system(self, activity_id):
+        """Test rating and feedback system"""
+        print(f"\n⭐ Testing Feedback System with activity ID: {activity_id}")
+        
+        # Test adding feedback
+        feedback_data = {
+            "rating": 5,
+            "comment": "Amazing experience! Highly recommended."
+        }
+        
+        success, response = self.run_test(
+            "Add Feedback",
+            "POST",
+            f"feedback/{activity_id}",
+            200,
+            data=feedback_data,
+            params={"user_session": self.user_session}
+        )
+        
+        if not success:
+            return False
+        
+        # Test getting feedback
+        success, feedback_response = self.run_test(
+            "Get Activity Feedback",
+            "GET",
+            f"feedback/{activity_id}",
+            200
+        )
+        
+        if success and 'average_rating' in feedback_response:
+            print(f"   Average rating: {feedback_response['average_rating']}")
+            print(f"   Rating count: {feedback_response['rating_count']}")
+            return True
+        
+        return False
+
+    def test_activity_rating(self, activity_id):
+        """Test activity rating endpoint"""
+        return self.run_test(
+            "Get Activity Rating",
+            "GET",
+            f"activity-rating/{activity_id}",
+            200
+        )
+
+    def test_translation_endpoint(self):
+        """Test translation functionality"""
+        test_cases = [
+            {"text": "Hello world", "target_language": "fr"},
+            {"text": "Bonjour le monde", "target_language": "en"},
+            {"text": "Hola mundo", "target_language": "de"}
+        ]
+        
+        for case in test_cases:
+            success, response = self.run_test(
+                f"Translation ({case['target_language']})",
+                "POST",
+                "translate",
+                200,
+                params=case
+            )
+            
+            if not success:
+                return False
+            
+            if 'translated_text' in response:
+                print(f"   Translated: '{case['text']}' -> '{response['translated_text']}'")
+            
+        return True
+
+    def test_multilingual_activities(self):
+        """Test activity generation in different languages"""
+        languages = ["fr", "en", "es", "de"]
+        destination = "Paris, France"
+        
+        for lang in languages:
+            test_profile = {
+                "travelers_count": 2,
+                "has_children": False,
+                "interests": ["culture", "gastronomie"],
+                "language": lang
+            }
+            
+            request_data = {
+                "destination": destination,
+                "profile": test_profile
+            }
+            
+            success, response = self.run_test(
+                f"Generate Activities ({lang.upper()})",
+                "POST",
+                "generate-activities",
+                200,
+                data=request_data
+            )
+            
+            if not success:
+                print(f"❌ Failed for language: {lang}")
+                return False
+            
+            if 'activities' in response and len(response['activities']) > 0:
+                activity = response['activities'][0]
+                print(f"   Sample title ({lang}): {activity['title']}")
+        
+        print("✅ All languages tested successfully")
         return True
 
 def main():
