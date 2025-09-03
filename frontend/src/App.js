@@ -823,13 +823,107 @@ const ProfilePage = () => {
   const [aiRecommendations, setAiRecommendations] = useState([]);
   const [loadingExtras, setLoadingExtras] = useState(false);
 
-  const interestOptions = [
-    { id: 'culture', label: t('culture'), icon: '🏛️', className: 'interest-culture' },
-    { id: 'gastronomie', label: t('gastronomy'), icon: '🍴', className: 'interest-gastronomie' },
-    { id: 'sport', label: t('sport'), icon: '⛷️', className: 'interest-sport' },
-    { id: 'nature', label: t('nature'), icon: '🌲', className: 'interest-nature' },
-    { id: 'détente', label: t('relaxation'), icon: '🧘‍♀️', className: 'interest-détente' },
-    { id: 'vie nocturne', label: t('nightlife'), icon: '🌃', className: 'interest-vie-nocturne' }
+  const detailedInterestOptions = [
+    { 
+      id: 'culture', 
+      label: 'Culture & patrimoine', 
+      icon: '🏛️', 
+      className: 'interest-culture',
+      subcategories: [
+        'Musées & expositions', 'Monuments historiques', 'Architecture', 'Art & design',
+        'Histoire locale', 'Religion & spiritualité', 'Culture geek / pop culture'
+      ]
+    },
+    { 
+      id: 'gastronomie', 
+      label: 'Gastronomie & boissons', 
+      icon: '🍴', 
+      className: 'interest-gastronomie',
+      subcategories: [
+        'Restaurants locaux', 'Street food', 'Vins & vignobles', 'Bières artisanales',
+        'Cours de cuisine locale', 'Marchés traditionnels'
+      ]
+    },
+    { 
+      id: 'nature', 
+      label: 'Nature & plein air', 
+      icon: '🌿', 
+      className: 'interest-nature',
+      subcategories: [
+        'Randonnée / trekking', 'Parcs naturels', 'Plages', 'Montagnes & ski',
+        'Observation de la faune', 'Jardins & botanique', 'Écotourisme'
+      ]
+    },
+    { 
+      id: 'sport', 
+      label: 'Sport & aventure', 
+      icon: '🏋️‍♂️', 
+      className: 'interest-sport',
+      subcategories: [
+        'Vélo / VTT', 'Surf / sports nautiques', 'Plongée / snorkeling', 'Escalade',
+        'Ski / snowboard', 'Kayak / rafting', 'Parapente / activités aériennes', 'Jogging urbain'
+      ]
+    },
+    { 
+      id: 'détente', 
+      label: 'Détente & bien-être', 
+      icon: '😌', 
+      className: 'interest-détente',
+      subcategories: [
+        'Spa & thermes', 'Yoga & méditation', 'Retraites bien-être',
+        'Croisières fluviales', 'Plages privées / détente bord de mer'
+      ]
+    },
+    { 
+      id: 'vie nocturne', 
+      label: 'Vie nocturne & divertissement', 
+      icon: '🌙', 
+      className: 'interest-vie-nocturne',
+      subcategories: [
+        'Bars & pubs', 'Clubs & discothèques', 'Concerts & festivals',
+        'Théâtre & spectacles', 'Casinos'
+      ]
+    },
+    { 
+      id: 'famille', 
+      label: 'Famille & enfants', 
+      icon: '👨‍👩‍👧', 
+      className: 'interest-famille',
+      subcategories: [
+        'Zoos & aquariums', 'Parcs d\'attractions', 'Ateliers créatifs pour enfants',
+        'Espaces de jeux & activités éducatives'
+      ]
+    },
+    { 
+      id: 'shopping', 
+      label: 'Shopping & lifestyle', 
+      icon: '💸', 
+      className: 'interest-shopping',
+      subcategories: [
+        'Boutiques locales', 'Centres commerciaux', 'Artisanat & souvenirs',
+        'Luxe & mode'
+      ]
+    },
+    { 
+      id: 'expériences locales', 
+      label: 'Expériences locales & immersives', 
+      icon: '🚜', 
+      className: 'interest-experiences',
+      subcategories: [
+        'Villages traditionnels', 'Visites guidées par habitants', 
+        'Cours (langue, artisanat, danse)', 'Volontariat & tourisme solidaire'
+      ]
+    },
+    { 
+      id: 'digital nomads', 
+      label: 'Nouveaux profils de voyageurs', 
+      icon: '🧑‍💻', 
+      className: 'interest-digital',
+      subcategories: [
+        'Digital nomads (coworking, cafés)', 'Expériences durables / responsables',
+        'Voyages photographiques', 'Road trips (voiture, van, moto)'
+      ]
+    }
   ];
 
   useEffect(() => {
