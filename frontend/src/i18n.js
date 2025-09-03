@@ -327,7 +327,7 @@ const resources = {
       "continue_adventure": "Abenteuer fortsetzen",
       "new_search": "Neue Suche",
       
-      // Profile
+      // Profile Page Elements
       "tell_about_you": "Erzählen Sie uns von sich",
       "personalize_experience": "Lassen Sie uns Ihr Reiseerlebnis personalisieren",
       "number_travelers": "Anzahl der Reisenden",
@@ -336,6 +336,35 @@ const resources = {
       "no": "Nein",
       "interests": "Interessen (Mehrfachauswahl)",
       "discover_activities": "Meine Aktivitäten entdecken",
+      
+      // Traveler Types
+      "travel_type": "Reiseart",
+      "solo": "Solo",
+      "couple": "Paar",
+      "family": "Familie",
+      "group": "Gruppe",
+      
+      // Transport Mode
+      "preferred_transport": "Bevorzugtes Transportmittel",
+      
+      // Sidebar Information
+      "cultural_tips": "Kulturelle Tipps",
+      "cost_of_living": "Lebenshaltungskosten",
+      "currency": "Währung",
+      "tipping": "Trinkgeld",
+      "good_to_know": "Gut zu wissen",
+      "overall": "Gesamt",
+      "restaurants": "Restaurants",
+      "housing": "Wohnen",
+      "cost_data_unavailable": "Kostendaten nicht verfügbar",
+      "destination_info_loading": "Zielinformationen werden geladen...",
+      
+      // Weather
+      "weather_recommendations": "Wetterempfehlungen",
+      "indoor_activities": "Bevorzugen Sie Museen und Indoor-Aktivitäten",
+      "light_clothing": "Bevorzugen Sie leichte Kleidung und Sonnenschutz",
+      "warm_clothing": "Packen Sie warme Kleidung ein",
+      "windproof_clothing": "Packen Sie winddichte Kleidung ein",
       
       // Interests
       "culture": "Kultur & Geschichte",
