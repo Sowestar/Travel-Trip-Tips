@@ -232,6 +232,17 @@ const AdMobBanner = ({ type = "banner", className = "" }) => {
   );
 };
 
+// TTT Logo component with new branding
+const TTTLogo = () => (
+  <div className="ttt-logo">
+    <div className="ttt-icon">
+      <div className="logo-globe">🌍</div>
+    </div>
+    <span className="logo-text">Travel Trip and Tips</span>
+    <span className="logo-subtext">TTT</span>
+  </div>
+);
+
 // Back button component
 const BackButton = ({ onClick }) => (
   <button className="back-button" onClick={onClick}>
