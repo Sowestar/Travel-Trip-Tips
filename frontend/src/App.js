@@ -674,7 +674,7 @@ const HistoryModal = ({ userSession }) => {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <History className="h-5 w-5" />
-            Mon Historique de Voyage
+            {t('my_travel_history')}
           </DialogTitle>
         </DialogHeader>
         
