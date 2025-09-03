@@ -305,8 +305,15 @@ const resources = {
   },
   es: {
     translation: {
-      // Navigation
-      "welcome": "Bienvenido a TRIPTEASE",
+      // Navigation & Homepage
+      "login": "Iniciar sesión",
+      "logout": "Cerrar sesión",
+      "discover_unique_experiences": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
+      "use_my_location": "Usar mi ubicación",
+      "start_my_journey": "Comenzar mi viaje",
+      "history": "Historial", 
+      "premium": "Premium",
+      "inspiring_destinations": "Destinos inspiradores",
       "tagline": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
       "where_travel": "¿Dónde te gustaría viajar?",
       "enter_destination": "Ingresa tu destino soñado o usa tu ubicación",
