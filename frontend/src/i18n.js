@@ -47,13 +47,42 @@ const resources = {
       "cost_data_unavailable": "Données de coût indisponibles",
       "destination_info_loading": "Informations de destination en cours de chargement...",
       
-      // Weather
-      "weather_recommendations": "Recommandations météo",
-      "indoor_activities": "Privilégiez les musées et activités intérieures",
-      "light_clothing": "Parfait pour les activités en plein air !",
-      "warm_clothing": "N'oubliez pas vos vêtements chauds",
-      "windproof_clothing": "Prévoyez des vêtements coupe-vent",
-      "local_time": "Heure locale",
+      // Transport Modes
+      "walking": "À pied",
+      "cycling": "Vélo", 
+      "driving": "Voiture",
+      "transit": "Transport",
+      
+      // Interest Categories
+      "culture_heritage": "Culture & patrimoine",
+      "gastronomy_drinks": "Gastronomie & boissons",  
+      "nature_outdoors": "Nature & plein air",
+      "sports_adventure": "Sport & aventure",
+      "relaxation_wellness": "Détente & bien-être",
+      "nightlife_entertainment": "Vie nocturne & divertissement",
+      "family_children": "Famille & enfants",
+      "shopping_lifestyle": "Shopping & lifestyle", 
+      "local_experiences": "Expériences locales & immersives",
+      "new_traveler_profiles": "Nouveaux profils de voyageurs",
+      
+      // Weather Terms
+      "weather": "Météo",
+      "humidity": "Humidité", 
+      "wind": "Vent",
+      "forecast": "Prévisions",
+      "today": "Aujourd'hui",
+      "tomorrow": "Demain", 
+      "day_after_tomorrow": "Après-demain",
+      "annual_climate": "Climat annuel",
+      "best_months": "Meilleurs mois",
+      "rainy_season": "Saison des pluies",
+      "temperatures": "Températures",
+      "summer": "Été",
+      "winter": "Hiver",
+      "rainy": "Pluvieux",
+      "sunny": "Ensoleillé",
+      "cloudy": "Nuageux", 
+      "partly_cloudy": "Partiellement nuageux",
       
       // Interests
       "culture": "Culture & Histoire",
