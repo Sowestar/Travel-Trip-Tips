@@ -304,6 +304,23 @@ def generate_realistic_ratings():
         "google_reviews": google_reviews
     }
 
+def generate_google_maps_url(coordinates: List[float], activity_title: str) -> str:
+    """Generate Google Maps URL for an activity location"""
+    try:
+        lat, lng = coordinates
+        # URL encode the activity title for the query parameter
+        import urllib.parse
+        encoded_title = urllib.parse.quote(activity_title)
+        
+        # Generate Google Maps URL with coordinates and search query
+        google_maps_url = f"https://www.google.com/maps/search/{encoded_title}/@{lat},{lng},15z"
+        
+        return google_maps_url
+    except Exception as e:
+        logging.error(f"Error generating Google Maps URL: {e}")
+        # Fallback to basic coordinates URL
+        return f"https://www.google.com/maps/@{coordinates[0]},{coordinates[1]},15z"
+
 async def analyze_user_preferences(user_session: str):
     """Analyze user behavior to build preferences for better recommendations"""
     try:
