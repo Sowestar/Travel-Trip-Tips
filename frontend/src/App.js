@@ -1405,7 +1405,7 @@ const ProfilePage = () => {
                     <div>
                       <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
                         <Users className="h-5 w-5 text-blue-500" />
-                        Type de voyage
+                        {t('travel_type')}
                       </h3>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                         {[
