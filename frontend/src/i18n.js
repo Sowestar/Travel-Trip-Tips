@@ -316,6 +316,7 @@ const resources = {
       "history": "Historial", 
       "premium": "Premium",
       "inspiring_destinations": "Destinos inspiradores",
+      "my_travel_history": "Mi Historial de Viaje",
       "tagline": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
       "where_travel": "¿Dónde te gustaría viajar?",
       "enter_destination": "Ingresa tu destino soñado o usa tu ubicación",
