@@ -1555,15 +1555,15 @@ const ProfilePage = () => {
                     {costOfLiving.comparison_to_origin ? (
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span className="text-sm">Global :</span>
+                          <span className="text-sm">{t('overall')} :</span>
                           <span className="font-medium text-blue-600">{costOfLiving.comparison_to_origin.overall}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-sm">Restaurants :</span>
+                          <span className="text-sm">{t('restaurants')} :</span>
                           <span className="font-medium">{costOfLiving.comparison_to_origin.restaurant}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-sm">Logement :</span>
+                          <span className="text-sm">{t('housing')} :</span>
                           <span className="font-medium">{costOfLiving.comparison_to_origin.rent}</span>
                         </div>
                       </div>
