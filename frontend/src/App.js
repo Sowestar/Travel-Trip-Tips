@@ -1543,6 +1543,7 @@ const ProfilePage = () => {
                   weatherInfo={weatherInfo} 
                   destination={destination} 
                   localTime={localTime}
+                  t={t}
                 />
               )}
 
