@@ -185,16 +185,52 @@ const usePremiumStatus = () => {
   return { isPremium, loading, checkPremiumStatus };
 };
 
-// Clean TTT logo component with new branding
-const TTTLogo = () => (
-  <div className="ttt-logo">
-    <div className="ttt-icon">
-      <div className="logo-globe">🌍</div>
+// Composant AdMob Banner (version test)
+const AdMobBanner = ({ type = "banner", className = "" }) => {
+  const { isPremium } = usePremiumStatus();
+  
+  // Ne pas afficher les pubs aux utilisateurs Premium
+  if (isPremium) return null;
+  
+  const bannerTypes = {
+    banner: {
+      height: "90px",
+      content: "📱 Publicité voyage ciblée - Vols • Hôtels • Activités locales",
+      bgColor: "bg-blue-50",
+      textColor: "text-blue-800"
+    },
+    large: {
+      height: "120px", 
+      content: "🏨 Offres spéciales voyage - Réservations d'hôtels • Vols pas chers • Expériences uniques",
+      bgColor: "bg-green-50",
+      textColor: "text-green-800"
+    },
+    travel: {
+      height: "100px",
+      content: "✈️ Découvrez nos partenaires voyage - GetYourGuide • Viator • Booking.com",
+      bgColor: "bg-purple-50", 
+      textColor: "text-purple-800"
+    }
+  };
+  
+  const banner = bannerTypes[type] || bannerTypes.banner;
+  
+  return (
+    <div className={`admob-banner ${banner.bgColor} ${banner.textColor} ${className}`} 
+         style={{ height: banner.height }}>
+      <div className="flex items-center justify-center h-full px-4">
+        <div className="text-center">
+          <p className="text-sm font-medium">{banner.content}</p>
+          <div className="mt-2 flex justify-center gap-2">
+            <span className="bg-white/20 px-2 py-1 rounded text-xs">Booking.com</span>
+            <span className="bg-white/20 px-2 py-1 rounded text-xs">Expedia</span>
+            <span className="bg-white/20 px-2 py-1 rounded text-xs">GetYourGuide</span>
+          </div>
+        </div>
+      </div>
     </div>
-    <span className="logo-text">Travel Trip and Tips</span>
-    <span className="logo-subtext">TTT</span>
-  </div>
-);
+  );
+};
 
 // Back button component
 const BackButton = ({ onClick }) => (
