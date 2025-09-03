@@ -1294,7 +1294,7 @@ const ProfilePage = () => {
             window.history.replaceState(null, null, window.location.pathname);
           } catch (error) {
             console.error('Authentication error:', error);
-            toast.error('Erreur de connexion');
+            toast.error(t('connection_error'));
           }
         }
       }
