@@ -1296,9 +1296,41 @@ async def get_weather_info(city: str):
             }
         })
         
-        # Add local time information
+        # Add local time information avec logique de fallback
         local_time_info = None
+        
+        # Essayer d'abord avec le nom de la ville
         timezone_name = city_timezones.get(city_key)
+        
+        # Si pas trouvé, essayer avec le code pays depuis la base mondiale
+        if not timezone_name and WORLD_CITIES:
+            # Chercher la ville dans la base mondiale pour obtenir le code pays
+            for world_city in WORLD_CITIES:
+                if world_city.get('name', '').lower() == city_key.lower():
+                    country_code = world_city.get('country', '')
+                    timezone_name = country_timezones.get(country_code)
+                    break
+        
+        # Fallback général selon des mots-clés dans le nom de la ville
+        if not timezone_name:
+            city_lower = city.lower()
+            if any(word in city_lower for word in ['france', 'paris', 'lyon', 'nice']):
+                timezone_name = 'Europe/Paris'
+            elif any(word in city_lower for word in ['italy', 'italia', 'rome', 'milan', 'naples', 'florence']):
+                timezone_name = 'Europe/Rome'
+            elif any(word in city_lower for word in ['spain', 'españa', 'madrid', 'barcelona']):
+                timezone_name = 'Europe/Madrid'
+            elif any(word in city_lower for word in ['germany', 'deutschland', 'berlin', 'munich']):
+                timezone_name = 'Europe/Berlin'
+            elif any(word in city_lower for word in ['uk', 'england', 'london', 'manchester']):
+                timezone_name = 'Europe/London'
+            elif any(word in city_lower for word in ['usa', 'america', 'new york', 'los angeles']):
+                timezone_name = 'America/New_York'
+            elif any(word in city_lower for word in ['japan', 'tokyo', 'osaka']):
+                timezone_name = 'Asia/Tokyo'
+            elif any(word in city_lower for word in ['china', 'beijing', 'shanghai']):
+                timezone_name = 'Asia/Shanghai'
+        
         if timezone_name:
             try:
                 tz = pytz.timezone(timezone_name)
