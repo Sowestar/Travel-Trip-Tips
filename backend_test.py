@@ -606,6 +606,21 @@ def main():
         print("❌ Root endpoint failed, stopping tests")
         return 1
 
+    # ========== TTT ENHANCED FEATURES TESTS (PRIORITY) ==========
+    print(f"\n🌟 PRIORITY: Testing TTT Enhanced Features")
+    print("=" * 60)
+    
+    # Run comprehensive TTT enhanced features test
+    ttt_success = tester.test_ttt_enhanced_features_comprehensive()
+    
+    if not ttt_success:
+        print("❌ TTT Enhanced Features have critical issues")
+        # Continue with other tests but mark as failed
+    
+    # ========== ORIGINAL TRIPTEASE FEATURES TESTS ==========
+    print(f"\n🔄 Testing Original TRIPTEASE Features")
+    print("=" * 60)
+
     # Test 2: Generate activities (main AI feature)
     success, first_activity = tester.test_generate_activities()
     if not success:
@@ -700,9 +715,13 @@ def main():
     print("=" * 50)
     print(f"Tests passed: {tester.tests_passed}/{tester.tests_run}")
     
-    if tester.tests_passed == tester.tests_run:
-        print("🎉 All backend tests passed!")
+    # Check if TTT enhanced features passed
+    if ttt_success and tester.tests_passed == tester.tests_run:
+        print("🎉 All backend tests passed including TTT Enhanced Features!")
         return 0
+    elif not ttt_success:
+        print("❌ TTT Enhanced Features have issues - needs attention")
+        return 1
     else:
         print("❌ Some backend tests failed")
         return 1
