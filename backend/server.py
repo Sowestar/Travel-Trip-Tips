@@ -1758,22 +1758,19 @@ async def get_weather_info(city: str):
                 }
             }
         
-        # Add local time information avec logique de fallback
+        # Add local time information avec logique de fallback améliorée
         local_time_info = None
         
         # Essayer d'abord avec le nom de la ville
         timezone_name = city_timezones.get(city_key)
         
-        # Si pas trouvé, essayer avec le code pays depuis la base mondiale
-        if not timezone_name and WORLD_CITIES:
-            # Chercher la ville dans la base mondiale pour obtenir le code pays
-            for world_city in WORLD_CITIES:
-                if world_city.get('name', '').lower() == city_key.lower():
-                    country_code = world_city.get('country', '')
-                    timezone_name = country_timezones.get(country_code)
-                    break
+        # Si pas trouvé, utiliser le code pays depuis notre fonction améliorée
+        if not timezone_name:
+            country_code = get_country_from_city(city_key)
+            if country_code:
+                timezone_name = country_timezones.get(country_code)
         
-        # Fallback général selon des mots-clés dans le nom de la ville
+        # Fallback général selon des mots-clés dans le nom de la ville (garde compatibilité)
         if not timezone_name:
             city_lower = city.lower()
             if any(word in city_lower for word in ['france', 'paris', 'lyon', 'nice']):
