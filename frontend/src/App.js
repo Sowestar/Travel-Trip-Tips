@@ -1949,6 +1949,30 @@ const ResultsPage = () => {
               </Card>
             )}
 
+            {/* AI Recommendations */}
+            {aiRecommendations && aiRecommendations.length > 0 && (
+              <Card className="card-clean mt-6">
+                <CardHeader>
+                  <CardTitle className="text-lg flex items-center gap-2 text-gray-900">
+                    🤖 Recommandations IA
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {aiRecommendations.slice(0, 3).map((rec, i) => (
+                      <div key={i} className="p-3 bg-blue-50 rounded-lg">
+                        <h4 className="font-medium text-sm text-blue-900">{rec.title}</h4>
+                        <p className="text-xs text-blue-700 mt-1">{rec.description}</p>
+                        {rec.ai_reasoning && (
+                          <p className="text-xs text-blue-600 mt-2 italic">💡 {rec.ai_reasoning}</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
             {/* Premium upgrade card */}
             {!isPremium && (
               <Card className="card-clean mt-6 text-center">
