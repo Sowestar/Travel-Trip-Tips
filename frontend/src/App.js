@@ -853,7 +853,7 @@ const HomePage = () => {
     try {
       await axios.post(`${API}/premium/subscribe?user_session=${userSession}&subscription_type=${type}`);
       const price = type === 'monthly' ? '2.99€' : '24.99€';
-      toast.success(`Abonnement Premium activé (${price}) !`);
+      toast.success(`${t('premium_activated')} (${price}) !`);
       setShowPremium(false);
       checkPremiumStatus();
     } catch (error) {
