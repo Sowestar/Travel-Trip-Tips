@@ -202,6 +202,73 @@ class UnsplashService:
 
 unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
 
+# Authentication utilities
+security = HTTPBearer(auto_error=False)
+
+async def get_session_from_cookie_or_header(request: Request, credentials: HTTPAuthorizationCredentials = Depends(security)):
+    """Get session token from HTTP-only cookie or Authorization header"""
+    session_token = None
+    
+    # Try to get from HTTP-only cookie first
+    session_token = request.cookies.get("session_token")
+    
+    # Fallback to Authorization header
+    if not session_token and credentials:
+        session_token = credentials.credentials
+    
+    return session_token
+
+async def get_current_user(request: Request, credentials: HTTPAuthorizationCredentials = Depends(security)):
+    """Get current authenticated user"""
+    session_token = await get_session_from_cookie_or_header(request, credentials)
+    
+    if not session_token:
+        return None
+    
+    # Find active session
+    session = await db.sessions.find_one({
+        "session_token": session_token,
+        "is_active": True
+    }, {"_id": 0})
+    
+    if not session:
+        return None
+    
+    # Check if session is expired
+    expires_at = session["expires_at"]
+    if isinstance(expires_at, str):
+        expires_at = datetime.fromisoformat(expires_at.replace('Z', '+00:00'))
+    
+    if expires_at < datetime.now(timezone.utc):
+        # Deactivate expired session
+        await db.sessions.update_one(
+            {"session_token": session_token},
+            {"$set": {"is_active": False}}
+        )
+        return None
+    
+    # Get user
+    user = await db.users.find_one({"id": session["user_id"]}, {"_id": 0})
+    return user
+
+async def verify_emergent_session(session_id: str):
+    """Verify session with Emergent Auth API"""
+    try:
+        async with httpx.AsyncClient() as client:
+            response = await client.get(
+                "https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data",
+                headers={"X-Session-ID": session_id}
+            )
+            
+            if response.status_code == 200:
+                return response.json()
+            else:
+                logging.error(f"Emergent auth error: {response.status_code}")
+                return None
+    except Exception as e:
+        logging.error(f"Error verifying emergent session: {e}")
+        return None
+
 # Transport compatibility and distance limits
 TRANSPORT_CONFIG = {
     "walking": {"max_distance": 3, "speed_kmh": 5},
