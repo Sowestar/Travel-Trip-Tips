@@ -968,22 +968,33 @@ const ProfilePage = () => {
               <Card className="card-clean animate-fade-in">
                 <CardContent className="p-8">
                   <form onSubmit={handleSubmit} className="space-y-8">
-                    {/* Travelers Count */}
+                    {/* Travelers Count avec icônes */}
                     <div>
                       <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
                         <Users className="h-5 w-5 text-blue-500" />
-                        {t('number_travelers')}
+                        Type de voyage
                       </h3>
-                      <div className="grid grid-cols-4 gap-3">
-                        {[1, 2, 3, 4].map((count) => (
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        {[
+                          { count: 1, icon: '👤', label: 'Solo', className: 'traveler-solo' },
+                          { count: 2, icon: '❤️', label: 'Couple', className: 'traveler-couple' },
+                          { count: 3, icon: '👨‍👩‍👧', label: 'Famille', className: 'traveler-family' },
+                          { count: 4, icon: '👥', label: 'Groupe', className: 'traveler-group' }
+                        ].map((traveler) => (
                           <Button
-                            key={count}
+                            key={traveler.count}
                             type="button"
-                            variant={profile.travelers_count === count ? "default" : "outline"}
-                            onClick={() => setProfile(prev => ({ ...prev, travelers_count: count }))}
-                            className={`py-4 ${profile.travelers_count === count ? 'btn-cta' : 'btn-secondary'}`}
+                            variant={profile.travelers_count === traveler.count ? "default" : "outline"}
+                            onClick={() => setProfile(prev => ({ ...prev, travelers_count: traveler.count }))}
+                            className={`py-6 flex flex-col items-center gap-2 ${
+                              profile.travelers_count === traveler.count ? 'btn-cta' : 'btn-secondary'
+                            }`}
                           >
-                            {count === 4 ? '4+' : count}
+                            <div className={`traveler-icon ${traveler.className} text-2xl`}>
+                              {traveler.icon}
+                            </div>
+                            <span className="text-sm font-medium">{traveler.label}</span>
+                            {traveler.count >= 4 && <span className="text-xs text-gray-500">4+</span>}
                           </Button>
                         ))}
                       </div>
