@@ -1289,7 +1289,7 @@ const ProfilePage = () => {
         if (sessionId) {
           try {
             await axios.post(`${API}/auth/login?session_id=${sessionId}`);
-            toast.success('Connexion réussie !');
+            toast.success(t('login_successful'));
             // Clear the hash from URL
             window.history.replaceState(null, null, window.location.pathname);
           } catch (error) {
