@@ -273,6 +273,13 @@ body {
 .interest-experiences { background: linear-gradient(135deg, #84CC16, #65A30D); }
 .interest-digital { background: linear-gradient(135deg, #6366F1, #4F46E5); }
 
+/* Traveler type icons */
+.traveler-icon {
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
 /* AdMob Banner Styles */
 .admob-banner {
   border: 2px dashed #D1D5DB;
