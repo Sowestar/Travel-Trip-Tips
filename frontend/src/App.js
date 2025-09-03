@@ -781,7 +781,7 @@ const HomePage = () => {
     try {
       await axios.post(`${API}/auth/logout`);
       setUser(null);
-      toast.success('Déconnecté avec succès');
+      toast.success(t('logout_successful'));
     } catch (error) {
       console.error('Logout error:', error);
     }
