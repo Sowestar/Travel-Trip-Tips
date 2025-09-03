@@ -704,6 +704,58 @@ async def get_cost_of_living(city: str, origin_country: str = "France"):
                     "groceries": "+15%",
                     "rent": "+60%"
                 }
+            },
+            "Barcelona": {
+                "cost_index": 85,
+                "rent_index": 75,
+                "restaurant_price_index": 80,
+                "groceries_index": 85,
+                "local_purchasing_power": 80,
+                "comparison_to_origin": {
+                    "overall": "-15%",
+                    "restaurant": "-20%",
+                    "groceries": "-15%",
+                    "rent": "-25%"
+                }
+            },
+            "Rome": {
+                "cost_index": 90,
+                "rent_index": 85,
+                "restaurant_price_index": 85,
+                "groceries_index": 90,
+                "local_purchasing_power": 85,
+                "comparison_to_origin": {
+                    "overall": "-10%",
+                    "restaurant": "-15%",
+                    "groceries": "-10%",
+                    "rent": "-15%"
+                }
+            },
+            "Sydney": {
+                "cost_index": 140,
+                "rent_index": 180,
+                "restaurant_price_index": 150,
+                "groceries_index": 130,
+                "local_purchasing_power": 125,
+                "comparison_to_origin": {
+                    "overall": "+40%",
+                    "restaurant": "+50%",
+                    "groceries": "+30%",
+                    "rent": "+80%"
+                }
+            },
+            "Dubai": {
+                "cost_index": 120,
+                "rent_index": 140,
+                "restaurant_price_index": 110,
+                "groceries_index": 95,
+                "local_purchasing_power": 130,
+                "comparison_to_origin": {
+                    "overall": "+20%",
+                    "restaurant": "+10%",
+                    "groceries": "-5%",
+                    "rent": "+40%"
+                }
             }
         }
         
