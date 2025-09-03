@@ -721,10 +721,25 @@ const HomePage = () => {
     }
   };
 
-  const handleDestinationClick = (destinationName) => {
+  const handleDestinationClick = async (destinationName) => {
+    // Sauvegarder la destination choisie
     setDestination(destinationName);
     localStorage.setItem('triptease_destination', destinationName);
-    navigate('/profile');
+    
+    // Créer un profil par défaut pour aller directement aux activités populaires
+    const defaultProfile = {
+      travelers_count: 2,
+      has_children: false,
+      interests: ['culture', 'gastronomie', 'nature'], // Intérêts populaires par défaut
+      language: i18n.language,
+      transport_mode: "walking",
+      user_session: userSession
+    };
+    
+    localStorage.setItem('triptease_profile', JSON.stringify(defaultProfile));
+    
+    // Rediriger vers les résultats (activités populaires)
+    navigate('/results');
   };
 
   const handleUseLocation = () => {
