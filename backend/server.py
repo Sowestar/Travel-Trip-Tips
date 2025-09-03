@@ -114,6 +114,28 @@ class PremiumSubscription(BaseModel):
     end_date: datetime
     is_active: bool = True
 
+# Authentication models
+class User(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    email: str
+    name: str
+    picture: Optional[str] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    is_active: bool = True
+
+class Session(BaseModel):
+    session_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    session_token: str
+    user_id: str
+    expires_at: datetime
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    is_active: bool = True
+
+class AuthResponse(BaseModel):
+    user: User
+    session_token: str
+    expires_at: datetime
+
 # Initialize services
 llm_chat = LlmChat(
     api_key=os.environ.get('EMERGENT_LLM_KEY'),
