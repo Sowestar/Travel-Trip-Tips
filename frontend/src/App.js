@@ -534,7 +534,7 @@ const ActivityFeedback = ({ activity, userSession }) => {
       setComment('');
       loadActivityRating();
     } catch (error) {
-      toast.error("Erreur lors de l'envoi de la note");
+      toast.error(t('rating_error'));
     } finally {
       setIsSubmitting(false);
     }
