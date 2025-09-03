@@ -793,6 +793,141 @@ async def get_cultural_tips(city: str):
         logging.error(f"Cultural tips error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+# Weather Information (Mock Implementation)
+@api_router.get("/weather/{city}")
+async def get_weather_info(city: str):
+    """Get weather information for destination"""
+    try:
+        # Mock weather data - in real implementation would use weather API
+        mock_weather = {
+            "Paris": {
+                "current": {
+                    "temperature": 15,
+                    "condition": "partly_cloudy",
+                    "humidity": 65,
+                    "wind_speed": 12
+                },
+                "forecast": [
+                    {"day": "Today", "high": 18, "low": 12, "condition": "cloudy"},
+                    {"day": "Tomorrow", "high": 20, "low": 14, "condition": "sunny"},
+                    {"day": "Day 3", "high": 16, "low": 10, "condition": "rainy"}
+                ],
+                "climate_info": {
+                    "best_months": ["May", "June", "September", "October"],
+                    "rainy_season": ["November", "December", "January"],
+                    "average_temp_range": {"summer": "25°C", "winter": "8°C"}
+                }
+            },
+            "Tokyo": {
+                "current": {
+                    "temperature": 22,
+                    "condition": "sunny",
+                    "humidity": 70,
+                    "wind_speed": 8
+                },
+                "forecast": [
+                    {"day": "Today", "high": 25, "low": 18, "condition": "sunny"},
+                    {"day": "Tomorrow", "high": 24, "low": 17, "condition": "partly_cloudy"},
+                    {"day": "Day 3", "high": 21, "low": 15, "condition": "rainy"}
+                ],
+                "climate_info": {
+                    "best_months": ["March", "April", "May", "October", "November"],
+                    "rainy_season": ["June", "July", "August"],
+                    "average_temp_range": {"summer": "30°C", "winter": "10°C"}
+                }
+            }
+        }
+        
+        city_key = city.split(",")[0].strip()
+        weather = mock_weather.get(city_key, {
+            "current": {
+                "temperature": 20,
+                "condition": "partly_cloudy",
+                "humidity": 60,
+                "wind_speed": 10
+            },
+            "forecast": [
+                {"day": "Today", "high": 23, "low": 17, "condition": "sunny"},
+                {"day": "Tomorrow", "high": 24, "low": 18, "condition": "partly_cloudy"},
+                {"day": "Day 3", "high": 22, "low": 16, "condition": "cloudy"}
+            ],
+            "climate_info": {
+                "best_months": ["Spring", "Fall"],
+                "rainy_season": ["Variable"],
+                "average_temp_range": {"summer": "25°C", "winter": "15°C"}
+            }
+        })
+        
+        return {
+            "city": city,
+            "weather": weather,
+            "last_updated": datetime.now(timezone.utc).isoformat()
+        }
+        
+    except Exception as e:
+        logging.error(f"Weather info error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Enhanced AI-powered activity recommendations
+@api_router.get("/ai-recommendations/{user_session}")
+async def get_ai_recommendations(user_session: str, destination: str):
+    """Get AI-powered personalized recommendations using Emergent LLM key"""
+    try:
+        # Get user preferences and history
+        preferences = await analyze_user_preferences(user_session)
+        
+        # Build AI prompt for personalized recommendations
+        prompt = f"""
+        Based on the user's travel history and preferences, provide 3 personalized recommendations for {destination}.
+        
+        User preferences: 
+        - Favorite categories: {preferences.favorite_categories if preferences else ['culture']}
+        - Preferred transport: {preferences.preferred_transport if preferences else 'walking'}
+        - Group size: {preferences.average_group_size if preferences else 2}
+        - Travels with children: {preferences.frequently_travels_with_children if preferences else False}
+        
+        Provide specific, actionable recommendations in JSON format:
+        {{
+            "recommendations": [
+                {{
+                    "title": "Specific recommendation title",
+                    "description": "Why this is perfect for this user",
+                    "category": "category",
+                    "ai_reasoning": "AI explanation of why this matches user preferences"
+                }}
+            ]
+        }}
+        """
+        
+        message = UserMessage(text=prompt)
+        response = await llm_chat.send_message(message)
+        
+        try:
+            ai_data = json.loads(response.strip())
+            return {
+                "destination": destination,
+                "ai_recommendations": ai_data.get("recommendations", []),
+                "personalization_level": "high" if preferences else "medium"
+            }
+        except json.JSONDecodeError:
+            # Fallback recommendations
+            return {
+                "destination": destination,
+                "ai_recommendations": [
+                    {
+                        "title": f"Personalized exploration of {destination}",
+                        "description": "Curated experience based on your preferences",
+                        "category": "culture",
+                        "ai_reasoning": "Generated to match your travel style"
+                    }
+                ],
+                "personalization_level": "medium"
+            }
+            
+    except Exception as e:
+        logging.error(f"AI recommendations error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @api_router.post("/generate-activities", response_model=GenerateActivitiesResponse)
 async def generate_activities(request: GenerateActivitiesRequest):
     try:
