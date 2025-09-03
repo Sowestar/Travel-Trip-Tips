@@ -1499,21 +1499,9 @@ const ProfilePage = () => {
 
             {/* Destination information sidebar */}
             <div className="lg:col-span-1 space-y-6">
-              {/* Debug information */}
-              {process.env.NODE_ENV === 'development' && (
-                <Card className="card-clean">
-                  <CardHeader>
-                    <CardTitle className="text-sm">Debug Info</CardTitle>
-                  </CardHeader>
-                  <CardContent className="text-xs">
-                    <div>Destination: {destination || 'None'}</div>
-                    <div>Loading: {loadingExtras ? 'Yes' : 'No'}</div>
-                    <div>Weather: {weatherInfo ? 'Loaded' : 'Not loaded'}</div>
-                    <div>Cost: {costOfLiving ? 'Loaded' : 'Not loaded'}</div>
-                    <div>Cultural: {culturalTips ? 'Loaded' : 'Not loaded'}</div>
-                    <div>AI Recs: {aiRecommendations.length}</div>
-                  </CardContent>
-                </Card>
+              {/* Weather Information avancée */}
+              {weatherInfo && (
+                <AdvancedWeatherInfo weatherInfo={weatherInfo} destination={destination} />
               )}
 
               {/* Weather Information */}
