@@ -857,7 +857,7 @@ const HomePage = () => {
       setShowPremium(false);
       checkPremiumStatus();
     } catch (error) {
-      toast.error("Erreur lors de l'abonnement");
+      toast.error(t('subscription_error'));
     }
   };
 
