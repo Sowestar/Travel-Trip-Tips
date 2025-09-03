@@ -1005,7 +1005,7 @@ const HomePage = () => {
 };
 
 // Composant météo avancé avec graphiques
-const AdvancedWeatherInfo = ({ weatherInfo, destination }) => {
+const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime }) => {
   if (!weatherInfo) return null;
 
   const { current, forecast, climate_info } = weatherInfo;
@@ -1036,6 +1036,12 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination }) => {
         <CardTitle className="text-lg flex items-center gap-2">
           ☀️ Météo - {destination}
         </CardTitle>
+        {localTime && (
+          <div className="text-sm text-gray-600 flex items-center gap-2">
+            <Clock className="h-4 w-4" />
+            Heure locale : {localTime.local_time} • {localTime.local_date}
+          </div>
+        )}
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
