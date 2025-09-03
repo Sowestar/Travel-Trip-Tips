@@ -773,7 +773,7 @@ const HomePage = () => {
       window.location.href = response.data.auth_url;
     } catch (error) {
       console.error('Login error:', error);
-      toast.error('Erreur de connexion');
+      toast.error(t('connection_error'));
     }
   };
 
