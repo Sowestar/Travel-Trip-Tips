@@ -1523,9 +1523,6 @@ const ProfilePage = () => {
                 <AdvancedWeatherInfo weatherInfo={weatherInfo} destination={destination} />
               )}
 
-              {/* Weather Information */}
-              <AdvancedWeatherInfo weatherInfo={weatherInfo} destination={destination} />
-
               {/* Cost of Living */}
               {costOfLiving && (
                 <Card className="card-clean">
@@ -1538,15 +1535,15 @@ const ProfilePage = () => {
                     {costOfLiving.comparison_to_origin ? (
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span className="text-sm">Global:</span>
+                          <span className="text-sm">Global :</span>
                           <span className="font-medium text-blue-600">{costOfLiving.comparison_to_origin.overall}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-sm">Restaurants:</span>
+                          <span className="text-sm">Restaurants :</span>
                           <span className="font-medium">{costOfLiving.comparison_to_origin.restaurant}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-sm">Logement:</span>
+                          <span className="text-sm">Logement :</span>
                           <span className="font-medium">{costOfLiving.comparison_to_origin.rent}</span>
                         </div>
                       </div>
@@ -1569,17 +1566,17 @@ const ProfilePage = () => {
                     <div className="space-y-3 text-sm">
                       {culturalTips.currency && (
                         <div>
-                          <strong>Monnaie:</strong> {culturalTips.currency}
+                          <strong>Monnaie :</strong> {culturalTips.currency}
                         </div>
                       )}
                       {culturalTips.tipping && (
                         <div>
-                          <strong>Pourboires:</strong> {culturalTips.tipping}
+                          <strong>Pourboires :</strong> {culturalTips.tipping}
                         </div>
                       )}
                       {culturalTips.cultural_norms && culturalTips.cultural_norms.length > 0 && (
                         <div>
-                          <strong>À savoir:</strong>
+                          <strong>À savoir :</strong>
                           <ul className="mt-1 space-y-1">
                             {culturalTips.cultural_norms.slice(0, 2).map((norm, i) => (
                               <li key={i} className="text-xs text-gray-600">• {norm}</li>
@@ -1628,7 +1625,7 @@ const ProfilePage = () => {
                 <Card className="card-clean">
                   <CardContent className="p-6 text-center">
                     <p className="text-sm text-gray-600">
-                      Aucune information supplémentaire disponible pour cette destination.
+                      Informations de destination en cours de chargement...
                     </p>
                   </CardContent>
                 </Card>
