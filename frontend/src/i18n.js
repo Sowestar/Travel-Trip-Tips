@@ -155,9 +155,10 @@ const resources = {
       // Weather
       "weather_recommendations": "Weather recommendations",
       "indoor_activities": "Favor museums and indoor activities",
-      "light_clothing": "Favor light clothing and sun protection",
-      "warm_clothing": "Pack warm clothing",
+      "light_clothing": "Perfect for outdoor activities!",
+      "warm_clothing": "Don't forget your warm clothes",
       "windproof_clothing": "Pack windproof clothing",
+      "local_time": "Local time",
       
       // Interests
       "culture": "Culture & History",
