@@ -227,6 +227,15 @@ const resources = {
       "cloudy": "Cloudy",
       "partly_cloudy": "Partly Cloudy",
       
+      // Weather Recommendations
+      "weather_recommendations": "Weather recommendations",
+      "indoor_activities": "Favor museums and indoor activities",
+      "light_clothing": "Perfect for outdoor activities!",
+      "warm_clothing": "Don't forget your warm clothes",
+      "windproof_clothing": "Pack windproof clothing",
+      "local_time": "Local time",
+      "city_monument_visits": "Ideal for visiting cities and monuments",
+      
       // Interests
       "culture": "Culture & History",
       "gastronomy": "Gastronomy",
