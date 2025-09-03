@@ -571,12 +571,12 @@ async def get_auth_redirect_url():
         logging.error(f"Error getting auth redirect URL: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-# Google Places Test Implementation (Mock data)
+# Google Places Test Implementation (Mock data + fallback libre)
 @api_router.get("/places/autocomplete")
 async def places_autocomplete(query: str, types: str = "cities"):
-    """Mock Google Places Autocomplete for destination search"""
+    """Mock Google Places Autocomplete pour destination search avec fallback libre"""
     try:
-        # Mock data for testing - simulate real Google Places API response
+        # Mock data pour destinations populaires
         mock_cities = [
             {"place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ", "description": "Paris, France", "structured_formatting": {"main_text": "Paris", "secondary_text": "France"}},
             {"place_id": "ChIJ51cu8IcbXWARiRtXIothAS4", "description": "Tokyo, Japan", "structured_formatting": {"main_text": "Tokyo", "secondary_text": "Japan"}},
@@ -592,7 +592,12 @@ async def places_autocomplete(query: str, types: str = "cities"):
             {"place_id": "ChIJRcbZaklDXz4RYlEphFBu5r0", "description": "Dubai, UAE", "structured_formatting": {"main_text": "Dubai", "secondary_text": "UAE"}},
             {"place_id": "ChIJxR1tRYMPXg8R1TawVnTW3AY", "description": "Mumbai, India", "structured_formatting": {"main_text": "Mumbai", "secondary_text": "India"}},
             {"place_id": "ChIJL8fDPOdwhlQR5wLxtJ3o40w", "description": "Vancouver, BC, Canada", "structured_formatting": {"main_text": "Vancouver", "secondary_text": "BC, Canada"}},
-            {"place_id": "ChIJY5eWtEeEI40RoQ5hzrEjmOs", "description": "Amsterdam, Netherlands", "structured_formatting": {"main_text": "Amsterdam", "secondary_text": "Netherlands"}}
+            {"place_id": "ChIJY5eWtEeEI40RoQ5hzrEjmOs", "description": "Amsterdam, Netherlands", "structured_formatting": {"main_text": "Amsterdam", "secondary_text": "Netherlands"}},
+            {"place_id": "ChIJIQBpAG2ahYAR_6128GcTUEo", "description": "Los Angeles, CA, USA", "structured_formatting": {"main_text": "Los Angeles", "secondary_text": "CA, USA"}},
+            {"place_id": "ChIJrTLr-GyuEmsRBfy61i59si0", "description": "Melbourne VIC, Australia", "structured_formatting": {"main_text": "Melbourne", "secondary_text": "VIC, Australia"}},
+            {"place_id": "ChIJpTvG15DL1IkRd8S0KlIGbII", "description": "Toronto, ON, Canada", "structured_formatting": {"main_text": "Toronto", "secondary_text": "ON, Canada"}},
+            {"place_id": "ChIJ2WrMN9MDDTkRpY9Doiq3PcM", "description": "Bangkok, Thailand", "structured_formatting": {"main_text": "Bangkok", "secondary_text": "Thailand"}},
+            {"place_id": "ChIJWx3w4kwG1zkR0FVfUiuBIIo", "description": "Singapore", "structured_formatting": {"main_text": "Singapore", "secondary_text": "Singapore"}}
         ]
         
         # Filter results based on query
@@ -603,7 +608,32 @@ async def places_autocomplete(query: str, types: str = "cities"):
             if query_lower in city["description"].lower():
                 filtered_results.append(city)
         
-        # If no matches, return some popular destinations
+        # Si aucune correspondance dans les suggestions populaires, 
+        # créer une suggestion personnalisée basée sur la saisie de l'utilisateur
+        if not filtered_results and len(query) >= 2:
+            # Essayer de deviner le format ville, pays
+            if "," in query:
+                city_part, country_part = query.split(",", 1)
+                city_part = city_part.strip().title()
+                country_part = country_part.strip().title()
+                suggestion_text = f"{city_part}, {country_part}"
+            else:
+                # Juste le nom de la ville
+                city_part = query.strip().title()
+                suggestion_text = city_part
+            
+            # Créer une suggestion personnalisée
+            custom_suggestion = {
+                "place_id": f"custom_{query.replace(' ', '_').lower()}",
+                "description": suggestion_text,
+                "structured_formatting": {
+                    "main_text": city_part,
+                    "secondary_text": country_part if "," in query else "Destination personnalisée"
+                }
+            }
+            filtered_results.append(custom_suggestion)
+        
+        # Si toujours rien, retourner quelques destinations populaires
         if not filtered_results:
             filtered_results = mock_cities[:5]
         
