@@ -805,6 +805,72 @@ async def get_cultural_tips(city: str):
                     "Don't block subway doors",
                     "Small talk with strangers is common"
                 ]
+            },
+            "London": {
+                "currency": "British Pound (GBP)",
+                "language": "English",
+                "tipping": "10-15% in restaurants if service charge not included",
+                "dress_code": "Smart casual, dress up for fine dining and theatre",
+                "cultural_norms": [
+                    "Queue politely and wait your turn",
+                    "Say 'please' and 'thank you' frequently",
+                    "Pub culture is central to social life",
+                    "Weather is a common conversation topic"
+                ],
+                "safety_tips": [
+                    "Generally safe, watch for pickpockets in tourist areas",
+                    "Mind the gap on the Underground",
+                    "Emergency number: 999"
+                ],
+                "local_customs": [
+                    "Shake hands when meeting someone",
+                    "Queue for everything, never push in",
+                    "Buy a round of drinks when in a group"
+                ]
+            },
+            "Barcelona": {
+                "currency": "Euro (EUR)",
+                "language": "Spanish/Catalan",
+                "tipping": "5-10% in restaurants, round up for taxis",
+                "dress_code": "Stylish casual, dress up for dinner",
+                "cultural_norms": [
+                    "Late dining - dinner often starts at 9-10 PM",
+                    "Siesta time (2-5 PM) many shops close",
+                    "Catalans are proud of their culture and language",
+                    "Beach culture is important"
+                ],
+                "safety_tips": [
+                    "Watch for pickpockets on Las Ramblas",
+                    "Don't leave bags unattended on the beach", 
+                    "Emergency number: 112"
+                ],
+                "local_customs": [
+                    "Kiss on both cheeks when greeting friends",
+                    "Learn a few words in Catalan",
+                    "Enjoy tapas culture - small plates to share"
+                ]
+            },
+            "Rome": {
+                "currency": "Euro (EUR)",
+                "language": "Italian",
+                "tipping": "Round up the bill, 10% in restaurants",
+                "dress_code": "Cover shoulders and knees in churches",
+                "cultural_norms": [
+                    "Respect historical sites and monuments",
+                    "Lunch break (riposo) 1-4 PM many places close",
+                    "Dinner is typically late, after 8 PM",
+                    "Passionate about food and football"
+                ],
+                "safety_tips": [
+                    "Beware of pickpockets near major attractions",
+                    "Watch for scam artists around tourist sites",
+                    "Emergency number: 112"
+                ],
+                "local_customs": [
+                    "Greet with 'Ciao' or handshake",
+                    "Don't order cappuccino after meals",
+                    "Stand at the bar for cheaper coffee"
+                ]
             }
         }
         
