@@ -924,12 +924,20 @@ const ProfilePage = () => {
     }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault(); // Prevent default form submission
+    console.log('Submit clicked, profile:', profile);
+    
     if (profile.interests.length === 0) {
+      console.log('No interests selected');
       toast.error(t('error_interests'));
       return;
     }
+    
+    console.log('Saving profile and navigating...');
     localStorage.setItem('triptease_profile', JSON.stringify(profile));
+    
+    // Navigate to results page
     navigate('/results');
   };
 
