@@ -1568,7 +1568,7 @@ const ProfilePage = () => {
                         </div>
                       </div>
                     ) : (
-                      <div className="text-center text-gray-500">Données de coût indisponibles</div>
+                      <div className="text-center text-gray-500">{t('cost_data_unavailable')}</div>
                     )}
                   </CardContent>
                 </Card>
