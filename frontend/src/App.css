@@ -246,24 +246,39 @@ body {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
 }
 
-/* Interest icons - colorful */
+/* Interest categories with detailed styling */
+.interest-card {
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
 .interest-icon {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.125rem;
-  margin-right: 0.75rem;
+  font-size: 1rem;
 }
 
-.interest-culture { background: linear-gradient(135deg, #3B82F6, #60A5FA); }
-.interest-gastronomie { background: linear-gradient(135deg, #EF4444, #F87171); }
-.interest-sport { background: linear-gradient(135deg, #10B981, #34D399); }
-.interest-nature { background: linear-gradient(135deg, #059669, #10B981); }
-.interest-détente { background: linear-gradient(135deg, #8B5CF6, #A78BFA); }
-.interest-vie-nocturne { background: linear-gradient(135deg, #F59E0B, #FBBF24); }
+.interest-culture { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+.interest-gastronomie { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.interest-nature { background: linear-gradient(135deg, #10B981, #059669); }
+.interest-sport { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.interest-détente { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+.interest-vie-nocturne { background: linear-gradient(135deg, #3B82F6, #1D4ED8); }
+.interest-famille { background: linear-gradient(135deg, #F97316, #EA580C); }
+.interest-shopping { background: linear-gradient(135deg, #EC4899, #DB2777); }
+.interest-experiences { background: linear-gradient(135deg, #84CC16, #65A30D); }
+.interest-digital { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+
+/* Traveler type icons */
+.traveler-icon {
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
 
 /* Rating system */
 .rating-stars {
