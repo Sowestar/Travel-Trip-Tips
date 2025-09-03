@@ -260,7 +260,9 @@
   run_ui: false
 
 ## test_plan:
-  current_focus: []
+  current_focus:
+    - "Complete data accuracy fallback logic for global destinations"
+    - "Fix internationalization/translation issues"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
