@@ -1488,8 +1488,8 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination }) => {
               {current?.condition === 'rainy' && "☔ Privilégiez les musées et activités intérieures"}
               {current?.condition === 'sunny' && "☀️ Parfait pour les activités en plein air !"}
               {current?.condition === 'cloudy' && "⛅ Idéal pour la visite des villes et monuments"}
-              {current?.temperature > 25 && " • Pensez à vous hydrater et chercher l'ombre"}
-              {current?.temperature < 10 && " • N'oubliez pas vos vêtements chauds"}
+              {current?.temperature && current.temperature > 25 && " • Pensez à vous hydrater et chercher l'ombre"}
+              {current?.temperature && current.temperature < 10 && " • N'oubliez pas vos vêtements chauds"}
             </div>
           </div>
         </div>
