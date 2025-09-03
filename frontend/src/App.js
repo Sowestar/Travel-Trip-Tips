@@ -1019,7 +1019,7 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime, t }) => {
       recommendations.push(`☀️ ${t('light_clothing')}`);
     }
     if (current?.condition === 'cloudy') {
-      recommendations.push("⛅ Idéal pour la visite des villes et monuments");
+      recommendations.push(`⛅ ${t('city_monument_visits')}`);
     }
     if (current?.temperature && current.temperature > 25) {
       recommendations.push("🌡️ Pensez à vous hydrater et chercher l'ombre");
@@ -1031,6 +1031,25 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime, t }) => {
       recommendations.push(`💨 ${t('windproof_clothing')}`);
     }
     return recommendations;
+  };
+
+  const translateWeatherCondition = (condition) => {
+    const conditions = {
+      'rainy': t('rainy'),
+      'sunny': t('sunny'), 
+      'cloudy': t('cloudy'),
+      'partly_cloudy': t('partly_cloudy')
+    };
+    return conditions[condition] || condition;
+  };
+
+  const translateForecastDay = (day) => {
+    const days = {
+      'Aujourd\'hui': t('today'),
+      'Demain': t('tomorrow'),
+      'Après-demain': t('day_after_tomorrow')
+    };
+    return days[day] || day;
   };
 
   return (
