@@ -1579,7 +1579,7 @@ const ProfilePage = () => {
                 <Card className="card-clean">
                   <CardHeader>
                     <CardTitle className="text-lg flex items-center gap-2">
-                      🌍 Conseils culturels
+                      🌍 {t('cultural_tips')}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
