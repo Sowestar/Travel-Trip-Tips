@@ -552,6 +552,145 @@ class TripteaseAPITester:
         print("✅ All AI recommendations tested successfully")
         return True
 
+    def test_global_destinations_fallback_logic(self):
+        """Test enhanced fallback logic for global destinations data accuracy"""
+        print(f"\n🌍 Testing Global Destinations Fallback Logic")
+        print("=" * 60)
+        
+        # Test cities with enhanced fallback logic
+        test_cities = [
+            {"city": "Naples, Italy", "country_code": "IT", "timezone": "Europe/Rome"},
+            {"city": "Valencia, Spain", "country_code": "ES", "timezone": "Europe/Madrid"},
+            {"city": "Munich, Germany", "country_code": "DE", "timezone": "Europe/Berlin"},
+            {"city": "Amsterdam, Netherlands", "country_code": "NL", "timezone": "Europe/Amsterdam"}
+        ]
+        
+        passed_tests = 0
+        total_tests = len(test_cities) * 3  # 3 endpoints per city
+        
+        for city_info in test_cities:
+            city = city_info["city"]
+            expected_country = city_info["country_code"]
+            expected_timezone = city_info["timezone"]
+            
+            print(f"\n🏙️ Testing {city}")
+            print("-" * 40)
+            
+            # Test 1: Weather endpoint with timezone verification
+            print(f"1️⃣ Testing Weather for {city}")
+            success, response = self.run_test(
+                f"Weather - {city}",
+                "GET",
+                f"weather/{city}",
+                200
+            )
+            
+            if success and 'weather' in response:
+                weather = response['weather']
+                timezone_info = weather.get('timezone', {})
+                local_time = weather.get('local_time', '')
+                
+                print(f"   Timezone: {timezone_info}")
+                print(f"   Local time: {local_time}")
+                
+                # Check if timezone matches expected
+                if expected_timezone in str(timezone_info) or expected_country in str(timezone_info):
+                    print(f"   ✅ Correct timezone for {city}")
+                    passed_tests += 1
+                else:
+                    print(f"   ❌ Incorrect timezone for {city}")
+            else:
+                print(f"   ❌ Weather endpoint failed for {city}")
+            
+            # Test 2: Cost of Living endpoint with country-based fallback
+            print(f"2️⃣ Testing Cost of Living for {city}")
+            success, response = self.run_test(
+                f"Cost of Living - {city}",
+                "GET",
+                f"cost-of-living/{city}",
+                200
+            )
+            
+            if success and 'cost_data' in response:
+                cost_data = response['cost_data']
+                cost_index = cost_data.get('cost_index', 0)
+                
+                print(f"   Cost index: {cost_index}")
+                
+                # Verify country-specific data ranges
+                country_ranges = {
+                    "IT": (80, 95),   # Italy range
+                    "ES": (75, 90),   # Spain range  
+                    "DE": (90, 105),  # Germany range
+                    "NL": (110, 125)  # Netherlands range
+                }
+                
+                expected_range = country_ranges.get(expected_country, (0, 200))
+                if expected_range[0] <= cost_index <= expected_range[1]:
+                    print(f"   ✅ Cost data within expected range for {expected_country}")
+                    passed_tests += 1
+                else:
+                    print(f"   ❌ Cost data outside expected range for {expected_country}")
+                    print(f"   Expected: {expected_range}, Got: {cost_index}")
+            else:
+                print(f"   ❌ Cost of living endpoint failed for {city}")
+            
+            # Test 3: Cultural Tips endpoint with country-based fallback
+            print(f"3️⃣ Testing Cultural Tips for {city}")
+            success, response = self.run_test(
+                f"Cultural Tips - {city}",
+                "GET",
+                f"cultural-tips/{city}",
+                200
+            )
+            
+            if success and 'cultural_info' in response:
+                cultural_info = response['cultural_info']
+                currency = cultural_info.get('currency', '')
+                language = cultural_info.get('language', '')
+                
+                print(f"   Currency: {currency}")
+                print(f"   Language: {language}")
+                
+                # Verify country-specific cultural data
+                country_currencies = {
+                    "IT": "Euro",
+                    "ES": "Euro", 
+                    "DE": "Euro",
+                    "NL": "Euro"
+                }
+                
+                country_languages = {
+                    "IT": "Italien",
+                    "ES": "Espagnol",
+                    "DE": "Allemand", 
+                    "NL": "Néerlandais"
+                }
+                
+                expected_currency = country_currencies.get(expected_country, "")
+                expected_language = country_languages.get(expected_country, "")
+                
+                if expected_currency in currency and expected_language in language:
+                    print(f"   ✅ Cultural data correct for {expected_country}")
+                    passed_tests += 1
+                else:
+                    print(f"   ❌ Cultural data incorrect for {expected_country}")
+                    print(f"   Expected currency: {expected_currency}, Got: {currency}")
+                    print(f"   Expected language: {expected_language}, Got: {language}")
+            else:
+                print(f"   ❌ Cultural tips endpoint failed for {city}")
+        
+        print(f"\n📊 Global Destinations Fallback Test Results")
+        print("=" * 60)
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        if passed_tests == total_tests:
+            print("🎉 All global destinations fallback logic working correctly!")
+            return True
+        else:
+            print("❌ Some global destinations fallback logic has issues")
+            return False
+
     def test_ttt_enhanced_features_comprehensive(self):
         """Comprehensive test of all TTT enhanced features"""
         print(f"\n🚀 Running Comprehensive TTT Enhanced Features Test")
@@ -565,7 +704,8 @@ class TripteaseAPITester:
             ("Cost of Living API", self.test_cost_of_living),
             ("Cultural Tips API", self.test_cultural_tips),
             ("Weather Information API", self.test_weather_info),
-            ("AI Recommendations", self.test_ai_recommendations)
+            ("AI Recommendations", self.test_ai_recommendations),
+            ("Global Destinations Fallback Logic", self.test_global_destinations_fallback_logic)
         ]
         
         passed_tests = 0
