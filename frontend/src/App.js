@@ -1679,6 +1679,18 @@ const ResultsPage = () => {
     }
   };
 
+  const loadAiRecommendations = async () => {
+    try {
+      const destination = localStorage.getItem('triptease_destination');
+      if (destination) {
+        const response = await axios.get(`${API}/ai-recommendations/${userSession}?destination=${encodeURIComponent(destination)}`);
+        setAiRecommendations(response.data.ai_recommendations || []);
+      }
+    } catch (error) {
+      console.error('Error loading AI recommendations:', error);
+    }
+  };
+
   const toggleFavorite = async (activity) => {
     const heartButton = document.querySelector(`[data-activity-id="${activity.id}"]`);
     if (heartButton) {
