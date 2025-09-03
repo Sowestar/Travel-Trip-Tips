@@ -1005,7 +1005,7 @@ const HomePage = () => {
 };
 
 // Composant météo avancé avec graphiques
-const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime }) => {
+const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime, t }) => {
   if (!weatherInfo) return null;
 
   const { current, forecast, climate_info } = weatherInfo;
@@ -1013,10 +1013,10 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime }) => {
   const getWeatherRecommendations = (current) => {
     const recommendations = [];
     if (current?.condition === 'rainy') {
-      recommendations.push("☔ Privilégiez les musées et activités intérieures");
+      recommendations.push(`☔ ${t('indoor_activities')}`);
     }
     if (current?.condition === 'sunny') {
-      recommendations.push("☀️ Parfait pour les activités en plein air !");
+      recommendations.push(`☀️ ${t('light_clothing')}`);
     }
     if (current?.condition === 'cloudy') {
       recommendations.push("⛅ Idéal pour la visite des villes et monuments");
@@ -1025,7 +1025,10 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime }) => {
       recommendations.push("🌡️ Pensez à vous hydrater et chercher l'ombre");
     }
     if (current?.temperature && current.temperature < 10) {
-      recommendations.push("🧥 N'oubliez pas vos vêtements chauds");
+      recommendations.push(`🧥 ${t('warm_clothing')}`);
+    }
+    if (current?.wind_speed && current.wind_speed > 15) {
+      recommendations.push(`💨 ${t('windproof_clothing')}`);
     }
     return recommendations;
   };
