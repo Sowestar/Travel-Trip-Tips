@@ -1548,7 +1548,7 @@ const ProfilePage = () => {
                 <Card className="card-clean">
                   <CardHeader>
                     <CardTitle className="text-lg flex items-center gap-2">
-                      💰 Coût de la vie
+                      💰 {t('cost_of_living')}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
