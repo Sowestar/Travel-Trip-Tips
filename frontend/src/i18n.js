@@ -84,6 +84,15 @@ const resources = {
       "cloudy": "Nuageux", 
       "partly_cloudy": "Partiellement nuageux",
       
+      // Weather Recommendations
+      "weather_recommendations": "Recommandations météo",
+      "indoor_activities": "Privilégiez les musées et activités intérieures",
+      "light_clothing": "Parfait pour les activités en plein air !",
+      "warm_clothing": "N'oubliez pas vos vêtements chauds",
+      "windproof_clothing": "Prévoyez des vêtements coupe-vent",
+      "local_time": "Heure locale",
+      "city_monument_visits": "Idéal pour la visite des villes et monuments",
+      
       // Interests
       "culture": "Culture & Histoire",
       "gastronomy": "Gastronomie",
