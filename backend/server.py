@@ -426,6 +426,133 @@ async def get_inspiring_destinations(count: int = 8, user_preferences: str = Non
         logging.error(f"Error getting inspiring destinations: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+# Authentication endpoints
+@api_router.post("/auth/login")
+async def auth_login(session_id: str, response: Response):
+    """Handle authentication callback from Emergent Auth"""
+    try:
+        # Verify session with Emergent Auth API
+        user_data = await verify_emergent_session(session_id)
+        
+        if not user_data:
+            raise HTTPException(status_code=401, detail="Invalid session")
+        
+        # Check if user exists, if not create new user
+        existing_user = await db.users.find_one({"email": user_data["email"]}, {"_id": 0})
+        
+        if existing_user:
+            user = User(**existing_user)
+        else:
+            # Create new user
+            user = User(
+                email=user_data["email"],
+                name=user_data["name"],
+                picture=user_data.get("picture")
+            )
+            user_dict = user.dict()
+            user_dict['created_at'] = user_dict['created_at'].isoformat()
+            await db.users.insert_one(user_dict)
+        
+        # Create session
+        session_token = user_data["session_token"]
+        expires_at = datetime.now(timezone.utc) + timedelta(days=7)
+        
+        session = Session(
+            session_token=session_token,
+            user_id=user.id,
+            expires_at=expires_at
+        )
+        
+        session_dict = session.dict()
+        session_dict['created_at'] = session_dict['created_at'].isoformat()
+        session_dict['expires_at'] = session_dict['expires_at'].isoformat()
+        
+        # Store session (replace if exists)
+        await db.sessions.replace_one(
+            {"session_token": session_token},
+            session_dict,
+            upsert=True
+        )
+        
+        # Set HTTP-only cookie
+        response.set_cookie(
+            key="session_token",
+            value=session_token,
+            max_age=7 * 24 * 60 * 60,  # 7 days
+            httponly=True,
+            secure=True,
+            samesite="none",
+            path="/"
+        )
+        
+        return AuthResponse(
+            user=user,
+            session_token=session_token,
+            expires_at=expires_at
+        )
+        
+    except Exception as e:
+        logging.error(f"Auth login error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/auth/logout")
+async def auth_logout(request: Request, response: Response):
+    """Logout user and invalidate session"""
+    try:
+        session_token = await get_session_from_cookie_or_header(request, None)
+        
+        if session_token:
+            # Invalidate session
+            await db.sessions.update_one(
+                {"session_token": session_token},
+                {"$set": {"is_active": False}}
+            )
+        
+        # Clear cookie
+        response.delete_cookie(
+            key="session_token",
+            path="/",
+            secure=True,
+            samesite="none"
+        )
+        
+        return {"message": "Logged out successfully"}
+        
+    except Exception as e:
+        logging.error(f"Logout error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/auth/me")
+async def auth_me(request: Request):
+    """Get current user information"""
+    try:
+        user = await get_current_user(request, None)
+        
+        if not user:
+            return {"authenticated": False, "user": None}
+        
+        return {"authenticated": True, "user": user}
+        
+    except Exception as e:
+        logging.error(f"Auth me error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/auth/redirect-url")
+async def get_auth_redirect_url():
+    """Get the Emergent Auth redirect URL"""
+    try:
+        # Get the current app URL from environment or use default
+        app_url = os.environ.get('REACT_APP_BACKEND_URL', 'https://triptease.preview.emergentagent.com')
+        redirect_url = f"{app_url}/profile"
+        
+        auth_url = f"https://auth.emergentagent.com/?redirect={redirect_url}"
+        
+        return {"auth_url": auth_url}
+        
+    except Exception as e:
+        logging.error(f"Error getting auth redirect URL: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @api_router.post("/generate-activities", response_model=GenerateActivitiesResponse)
 async def generate_activities(request: GenerateActivitiesRequest):
     try:
