@@ -14,6 +14,7 @@ const resources = {
       "history": "Historique",
       "premium": "Premium",
       "inspiring_destinations": "Destinations inspirantes",
+      "my_travel_history": "Mon Historique de Voyage",
       "tagline": "Découvrez des expériences uniques adaptées à vos envies de voyage",
       "where_travel": "Où souhaitez-vous voyager ?",
       "enter_destination": "Entrez votre destination de rêve ou utilisez votre position",
