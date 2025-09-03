@@ -1091,20 +1091,77 @@ async def get_weather_info(city: str):
         from datetime import datetime, timezone, timedelta
         import pytz
         
-        # Timezone mapping for cities
+        # Timezone mapping élargi pour villes et pays
         city_timezones = {
-            "Paris": "Europe/Paris",
-            "Tokyo": "Asia/Tokyo", 
-            "New York": "America/New_York",
-            "London": "Europe/London",
-            "Barcelona": "Europe/Madrid",
-            "Rome": "Europe/Rome",
-            "Sydney": "Australia/Sydney",
-            "Dubai": "Asia/Dubai",
-            "Bangkok": "Asia/Bangkok",
-            "Singapore": "Asia/Singapore",
-            "Los Angeles": "America/Los_Angeles",
-            "Toronto": "America/Toronto"
+            # France
+            "Paris": "Europe/Paris", "Lyon": "Europe/Paris", "Marseille": "Europe/Paris", 
+            "Nice": "Europe/Paris", "Toulouse": "Europe/Paris", "Bordeaux": "Europe/Paris",
+            
+            # Italie  
+            "Rome": "Europe/Rome", "Milan": "Europe/Rome", "Naples": "Europe/Rome",
+            "Florence": "Europe/Rome", "Venice": "Europe/Rome", "Bologna": "Europe/Rome",
+            
+            # Espagne
+            "Madrid": "Europe/Madrid", "Barcelona": "Europe/Madrid", "Valencia": "Europe/Madrid",
+            "Seville": "Europe/Madrid", "Bilbao": "Europe/Madrid",
+            
+            # Allemagne
+            "Berlin": "Europe/Berlin", "Munich": "Europe/Berlin", "Hamburg": "Europe/Berlin",
+            "Frankfurt": "Europe/Berlin", "Cologne": "Europe/Berlin",
+            
+            # UK
+            "London": "Europe/London", "Manchester": "Europe/London", "Birmingham": "Europe/London",
+            "Edinburgh": "Europe/London", "Liverpool": "Europe/London",
+            
+            # Asie
+            "Tokyo": "Asia/Tokyo", "Osaka": "Asia/Tokyo", "Kyoto": "Asia/Tokyo",
+            "Bangkok": "Asia/Bangkok", "Singapore": "Asia/Singapore",
+            "Mumbai": "Asia/Kolkata", "Delhi": "Asia/Kolkata", "Bangalore": "Asia/Kolkata",
+            "Beijing": "Asia/Shanghai", "Shanghai": "Asia/Shanghai", "Hong Kong": "Asia/Hong_Kong",
+            "Seoul": "Asia/Seoul", "Manila": "Asia/Manila", "Jakarta": "Asia/Jakarta",
+            
+            # Amérique du Nord
+            "New York": "America/New_York", "Los Angeles": "America/Los_Angeles",
+            "Chicago": "America/Chicago", "Toronto": "America/Toronto", 
+            "Vancouver": "America/Vancouver", "Montreal": "America/Toronto",
+            
+            # Amérique du Sud
+            "Buenos Aires": "America/Argentina/Buenos_Aires", "São Paulo": "America/Sao_Paulo",
+            "Rio de Janeiro": "America/Sao_Paulo", "Lima": "America/Lima", "Santiago": "America/Santiago",
+            
+            # Océanie
+            "Sydney": "Australia/Sydney", "Melbourne": "Australia/Melbourne",
+            "Auckland": "Pacific/Auckland",
+            
+            # Moyen-Orient & Afrique
+            "Dubai": "Asia/Dubai", "Istanbul": "Europe/Istanbul", "Cairo": "Africa/Cairo",
+            "Cape Town": "Africa/Johannesburg", "Marrakech": "Africa/Casablanca"
+        }
+        
+        # Fallback par pays (codes ISO)
+        country_timezones = {
+            'FR': 'Europe/Paris', 'IT': 'Europe/Rome', 'ES': 'Europe/Madrid',
+            'DE': 'Europe/Berlin', 'GB': 'Europe/London', 'NL': 'Europe/Amsterdam',
+            'BE': 'Europe/Brussels', 'CH': 'Europe/Zurich', 'AT': 'Europe/Vienna',
+            'PT': 'Europe/Lisbon', 'GR': 'Europe/Athens', 'TR': 'Europe/Istanbul',
+            'RU': 'Europe/Moscow', 'PL': 'Europe/Warsaw', 'CZ': 'Europe/Prague',
+            'HU': 'Europe/Budapest', 'RO': 'Europe/Bucharest', 'BG': 'Europe/Sofia',
+            'HR': 'Europe/Zagreb', 'RS': 'Europe/Belgrade', 'UA': 'Europe/Kiev',
+            'NO': 'Europe/Oslo', 'SE': 'Europe/Stockholm', 'FI': 'Europe/Helsinki',
+            'DK': 'Europe/Copenhagen', 'IE': 'Europe/Dublin', 'IS': 'Atlantic/Reykjavik',
+            'JP': 'Asia/Tokyo', 'CN': 'Asia/Shanghai', 'KR': 'Asia/Seoul',
+            'IN': 'Asia/Kolkata', 'TH': 'Asia/Bangkok', 'SG': 'Asia/Singapore',
+            'MY': 'Asia/Kuala_Lumpur', 'ID': 'Asia/Jakarta', 'PH': 'Asia/Manila',
+            'VN': 'Asia/Ho_Chi_Minh', 'HK': 'Asia/Hong_Kong', 'TW': 'Asia/Taipei',
+            'US': 'America/New_York', 'CA': 'America/Toronto', 'MX': 'America/Mexico_City',
+            'BR': 'America/Sao_Paulo', 'AR': 'America/Argentina/Buenos_Aires',
+            'CL': 'America/Santiago', 'PE': 'America/Lima', 'CO': 'America/Bogota',
+            'VE': 'America/Caracas', 'UY': 'America/Montevideo', 'PY': 'America/Asuncion',
+            'AU': 'Australia/Sydney', 'NZ': 'Pacific/Auckland',
+            'ZA': 'Africa/Johannesburg', 'EG': 'Africa/Cairo', 'MA': 'Africa/Casablanca',
+            'NG': 'Africa/Lagos', 'KE': 'Africa/Nairobi', 'ET': 'Africa/Addis_Ababa',
+            'AE': 'Asia/Dubai', 'SA': 'Asia/Riyadh', 'IL': 'Asia/Jerusalem',
+            'QA': 'Asia/Qatar', 'KW': 'Asia/Kuwait', 'OM': 'Asia/Muscat'
         }
         
         # Mock weather data avec plus de destinations
