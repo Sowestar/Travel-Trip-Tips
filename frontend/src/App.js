@@ -86,6 +86,15 @@ const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className 
     setTimeout(() => setShowSuggestions(false), 200);
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      // Allow user to press Enter to accept their typed destination
+      setShowSuggestions(false);
+      setSuggestions([]);
+      onSelect({ description: value });
+    }
+  };
+
   return (
     <div className="relative">
       <Input
