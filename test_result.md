@@ -106,52 +106,64 @@
 
 ## backend:
   - task: "Dynamic Homepage API endpoints"
-    implemented: false
+    implemented: true
     working: "NA"
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
-        - comment: "Starting implementation of dynamic homepage API endpoints for inspiring destination photos"
+        - comment: "Implemented /inspiring-destinations endpoint that returns 8 dynamic destination photos with names from Unsplash API. Users can click destinations to start planning."
 
   - task: "Authentication endpoints with Emergent integration"
-    implemented: false
+    implemented: true
     working: "NA"
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
-        - comment: "Will implement authentication endpoints using Emergent's Google social login"
+        - comment: "Implemented full Emergent authentication flow: /auth/login, /auth/logout, /auth/me, /auth/redirect-url endpoints with HTTP-only cookies and session management"
 
   - task: "Google Places test API endpoints"
-    implemented: false
+    implemented: true
     working: "NA"
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
-        - comment: "Will create test implementation for Google Places autocomplete"
+        - comment: "Implemented /places/autocomplete with mock data for 15+ popular destinations for testing Google Places functionality"
 
   - task: "Numbeo and Wikivoyage API integration"
-    implemented: false
+    implemented: true
     working: "NA"
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
-        - comment: "Will integrate Numbeo and Wikivoyage APIs for cost of living and cultural tips"
+        - comment: "Implemented /cost-of-living/{city} and /cultural-tips/{city} endpoints with comprehensive mock data for major cities"
+
+  - task: "Enhanced AI recommendations with Emergent LLM"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented /ai-recommendations and /weather endpoints using Emergent LLM key for personalized recommendations"
 
 ## frontend:
   - task: "Dynamic Homepage with inspiring photos"
