@@ -804,6 +804,7 @@ const HomePage = () => {
 const ProfilePage = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const userSession = getUserSession();
   
   const [profile, setProfile] = useState({
@@ -815,6 +816,12 @@ const ProfilePage = () => {
     user_session: userSession
   });
 
+  const [weatherInfo, setWeatherInfo] = useState(null);
+  const [costOfLiving, setCostOfLiving] = useState(null);
+  const [culturalTips, setCulturalTips] = useState(null);
+  const [aiRecommendations, setAiRecommendations] = useState([]);
+  const [loadingExtras, setLoadingExtras] = useState(false);
+
   const interestOptions = [
     { id: 'culture', label: t('culture'), icon: '🏛️', className: 'interest-culture' },
     { id: 'gastronomie', label: t('gastronomy'), icon: '🍴', className: 'interest-gastronomie' },
@@ -825,8 +832,66 @@ const ProfilePage = () => {
   ];
 
   useEffect(() => {
+    // Handle authentication redirect
+    const handleAuthRedirect = async () => {
+      const hash = window.location.hash;
+      if (hash && hash.includes('session_id=')) {
+        const urlParams = new URLSearchParams(hash.substring(1));
+        const sessionId = urlParams.get('session_id');
+        
+        if (sessionId) {
+          try {
+            await axios.post(`${API}/auth/login?session_id=${sessionId}`);
+            toast.success('Connexion réussie !');
+            // Clear the hash from URL
+            window.history.replaceState(null, null, window.location.pathname);
+          } catch (error) {
+            console.error('Authentication error:', error);
+            toast.error('Erreur de connexion');
+          }
+        }
+      }
+    };
+
+    handleAuthRedirect();
     setProfile(prev => ({ ...prev, language: i18n.language }));
+    
+    // Load extra information about destination
+    const destination = localStorage.getItem('triptease_destination');
+    if (destination) {
+      loadDestinationExtras(destination);
+    }
   }, [i18n.language]);
+
+  const loadDestinationExtras = async (destination) => {
+    setLoadingExtras(true);
+    try {
+      // Load weather, cost of living, cultural tips, and AI recommendations in parallel
+      const [weatherRes, costRes, culturalRes, aiRes] = await Promise.allSettled([
+        axios.get(`${API}/weather/${destination}`),
+        axios.get(`${API}/cost-of-living/${destination}`),
+        axios.get(`${API}/cultural-tips/${destination}`),
+        axios.get(`${API}/ai-recommendations/${userSession}?destination=${destination}`)
+      ]);
+
+      if (weatherRes.status === 'fulfilled') {
+        setWeatherInfo(weatherRes.value.data.weather);
+      }
+      if (costRes.status === 'fulfilled') {
+        setCostOfLiving(costRes.value.data.cost_data);
+      }
+      if (culturalRes.status === 'fulfilled') {
+        setCulturalTips(culturalRes.value.data.cultural_info);
+      }
+      if (aiRes.status === 'fulfilled') {
+        setAiRecommendations(aiRes.value.data.ai_recommendations || []);
+      }
+    } catch (error) {
+      console.error('Error loading destination extras:', error);
+    } finally {
+      setLoadingExtras(false);
+    }
+  };
 
   const handleInterestToggle = (interestId) => {
     setProfile(prev => ({
@@ -846,111 +911,244 @@ const ProfilePage = () => {
     navigate('/results');
   };
 
+  const destination = localStorage.getItem('triptease_destination');
+
   return (
     <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
       <BackButton onClick={() => navigate('/')} />
       <LanguageSelector />
       
       <div className="container mx-auto px-4 py-8">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8 animate-slide-in">
             <h1 className="text-3xl font-bold text-gray-900 mb-2">{t('tell_about_you')}</h1>
             <p className="text-gray-600">{t('personalize_experience')}</p>
+            {destination && (
+              <div className="mt-4 inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full">
+                <MapPin className="h-4 w-4" />
+                Destination: {destination}
+              </div>
+            )}
           </div>
 
-          <Card className="card-clean animate-fade-in">
-            <CardContent className="p-8 space-y-8">
-              {/* Travelers Count */}
-              <div>
-                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
-                  <Users className="h-5 w-5 text-blue-500" />
-                  {t('number_travelers')}
-                </h3>
-                <div className="grid grid-cols-4 gap-3">
-                  {[1, 2, 3, 4].map((count) => (
-                    <Button
-                      key={count}
-                      variant={profile.travelers_count === count ? "default" : "outline"}
-                      onClick={() => setProfile(prev => ({ ...prev, travelers_count: count }))}
-                      className={`py-4 ${profile.travelers_count === count ? 'btn-cta' : 'btn-secondary'}`}
-                    >
-                      {count === 4 ? '4+' : count}
-                    </Button>
-                  ))}
-                </div>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Main profile form */}
+            <div className="lg:col-span-2">
+              <Card className="card-clean animate-fade-in">
+                <CardContent className="p-8 space-y-8">
+                  {/* Travelers Count */}
+                  <div>
+                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      {t('number_travelers')}
+                    </h3>
+                    <div className="grid grid-cols-4 gap-3">
+                      {[1, 2, 3, 4].map((count) => (
+                        <Button
+                          key={count}
+                          variant={profile.travelers_count === count ? "default" : "outline"}
+                          onClick={() => setProfile(prev => ({ ...prev, travelers_count: count }))}
+                          className={`py-4 ${profile.travelers_count === count ? 'btn-cta' : 'btn-secondary'}`}
+                        >
+                          {count === 4 ? '4+' : count}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
 
-              {/* Children */}
-              <div>
-                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
-                  <Baby className="h-5 w-5 text-blue-500" />
-                  {t('travel_with_children')}
-                </h3>
-                <div className="grid grid-cols-2 gap-3">
+                  {/* Children */}
+                  <div>
+                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
+                      <Baby className="h-5 w-5 text-blue-500" />
+                      {t('travel_with_children')}
+                    </h3>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Button
+                        variant={profile.has_children ? "default" : "outline"}
+                        onClick={() => setProfile(prev => ({ ...prev, has_children: true }))}
+                        className={`py-4 ${profile.has_children ? 'btn-cta' : 'btn-secondary'}`}
+                      >
+                        {t('yes')}
+                      </Button>
+                      <Button
+                        variant={!profile.has_children ? "default" : "outline"}
+                        onClick={() => setProfile(prev => ({ ...prev, has_children: false }))}
+                        className={`py-4 ${!profile.has_children ? 'btn-cta' : 'btn-secondary'}`}
+                      >
+                        {t('no')}
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Transport Mode */}
+                  <div>
+                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
+                      <Car className="h-5 w-5 text-blue-500" />
+                      Mode de transport préféré
+                    </h3>
+                    <TransportModeSelector 
+                      selectedMode={profile.transport_mode}
+                      onModeChange={(mode) => setProfile(prev => ({ ...prev, transport_mode: mode }))}
+                    />
+                  </div>
+
+                  {/* Interests with colorful icons */}
+                  <div>
+                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
+                      <Star className="h-5 w-5 text-blue-500" />
+                      {t('interests')}
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {interestOptions.map((interest) => (
+                        <Button
+                          key={interest.id}
+                          variant={profile.interests.includes(interest.id) ? "default" : "outline"}
+                          onClick={() => handleInterestToggle(interest.id)}
+                          className={`py-4 text-left justify-start ${
+                            profile.interests.includes(interest.id) 
+                              ? 'btn-cta' 
+                              : 'btn-secondary'
+                          }`}
+                        >
+                          <div className={`interest-icon ${interest.className} text-white mr-3`}>
+                            {interest.icon}
+                          </div>
+                          {interest.label}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+
                   <Button
-                    variant={profile.has_children ? "default" : "outline"}
-                    onClick={() => setProfile(prev => ({ ...prev, has_children: true }))}
-                    className={`py-4 ${profile.has_children ? 'btn-cta' : 'btn-secondary'}`}
+                    onClick={handleSubmit}
+                    className="w-full py-6 text-lg btn-cta font-semibold"
                   >
-                    {t('yes')}
+                    {t('discover_activities')}
                   </Button>
-                  <Button
-                    variant={!profile.has_children ? "default" : "outline"}
-                    onClick={() => setProfile(prev => ({ ...prev, has_children: false }))}
-                    className={`py-4 ${!profile.has_children ? 'btn-cta' : 'btn-secondary'}`}
-                  >
-                    {t('no')}
-                  </Button>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
+            </div>
 
-              {/* Transport Mode */}
-              <div>
-                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
-                  <Car className="h-5 w-5 text-blue-500" />
-                  Mode de transport préféré
-                </h3>
-                <TransportModeSelector 
-                  selectedMode={profile.transport_mode}
-                  onModeChange={(mode) => setProfile(prev => ({ ...prev, transport_mode: mode }))}
-                />
-              </div>
-
-              {/* Interests with colorful icons */}
-              <div>
-                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
-                  <Star className="h-5 w-5 text-blue-500" />
-                  {t('interests')}
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {interestOptions.map((interest) => (
-                    <Button
-                      key={interest.id}
-                      variant={profile.interests.includes(interest.id) ? "default" : "outline"}
-                      onClick={() => handleInterestToggle(interest.id)}
-                      className={`py-4 text-left justify-start ${
-                        profile.interests.includes(interest.id) 
-                          ? 'btn-cta' 
-                          : 'btn-secondary'
-                      }`}
-                    >
-                      <div className={`interest-icon ${interest.className} text-white mr-3`}>
-                        {interest.icon}
+            {/* Destination information sidebar */}
+            <div className="lg:col-span-1 space-y-6">
+              {/* Weather Information */}
+              {weatherInfo && (
+                <Card className="card-clean">
+                  <CardHeader>
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      ☀️ Météo
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="text-center">
+                        <div className="text-3xl font-bold text-blue-600">
+                          {weatherInfo.current.temperature}°C
+                        </div>
+                        <p className="text-sm text-gray-600 capitalize">
+                          {weatherInfo.current.condition.replace('_', ' ')}
+                        </p>
                       </div>
-                      {interest.label}
-                    </Button>
-                  ))}
-                </div>
-              </div>
+                      <div className="grid grid-cols-3 gap-2 text-xs">
+                        {weatherInfo.forecast.map((day, i) => (
+                          <div key={i} className="text-center p-2 bg-gray-50 rounded">
+                            <div className="font-medium">{day.day}</div>
+                            <div className="text-gray-600">{day.high}°/{day.low}°</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
 
-              <Button
-                onClick={handleSubmit}
-                className="w-full py-6 text-lg btn-cta font-semibold"
-              >
-                {t('discover_activities')}
-              </Button>
-            </CardContent>
-          </Card>
+              {/* Cost of Living */}
+              {costOfLiving && (
+                <Card className="card-clean">
+                  <CardHeader>
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      💰 Coût de la vie
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-sm">Global:</span>
+                        <span className="font-medium text-blue-600">{costOfLiving.comparison_to_origin.overall}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm">Restaurants:</span>
+                        <span className="font-medium">{costOfLiving.comparison_to_origin.restaurant}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm">Logement:</span>
+                        <span className="font-medium">{costOfLiving.comparison_to_origin.rent}</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Cultural Tips */}
+              {culturalTips && (
+                <Card className="card-clean">
+                  <CardHeader>
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      🌍 Conseils culturels
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3 text-sm">
+                      <div>
+                        <strong>Monnaie:</strong> {culturalTips.currency}
+                      </div>
+                      <div>
+                        <strong>Pourboires:</strong> {culturalTips.tipping}
+                      </div>
+                      <div>
+                        <strong>À savoir:</strong>
+                        <ul className="mt-1 space-y-1">
+                          {culturalTips.cultural_norms.slice(0, 2).map((norm, i) => (
+                            <li key={i} className="text-xs text-gray-600">• {norm}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* AI Recommendations */}
+              {aiRecommendations.length > 0 && (
+                <Card className="card-clean">
+                  <CardHeader>
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      🤖 Recommandations IA
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {aiRecommendations.slice(0, 2).map((rec, i) => (
+                        <div key={i} className="p-3 bg-blue-50 rounded-lg">
+                          <h4 className="font-medium text-sm text-blue-900">{rec.title}</h4>
+                          <p className="text-xs text-blue-700 mt-1">{rec.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
+              {loadingExtras && (
+                <Card className="card-clean">
+                  <CardContent className="p-6 text-center">
+                    <div className="loading-shimmer rounded h-4 w-20 mx-auto mb-2"></div>
+                    <p className="text-sm text-gray-600">Chargement des informations...</p>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </div>
