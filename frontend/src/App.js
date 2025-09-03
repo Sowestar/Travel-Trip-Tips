@@ -1074,15 +1074,15 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime, t }) => {
                 {current.temperature}°C
               </div>
               <p className="text-sm text-blue-800 capitalize mb-2">
-                {current.condition?.replace('_', ' ') || 'N/A'}
+                {translateWeatherCondition(current.condition) || 'N/A'}
               </p>
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <div className="text-blue-600">💧 Humidité</div>
+                  <div className="text-blue-600">💧 {t('humidity')}</div>
                   <div className="font-medium">{current.humidity}%</div>
                 </div>
                 <div>
-                  <div className="text-blue-600">💨 Vent</div>
+                  <div className="text-blue-600">💨 {t('wind')}</div>
                   <div className="font-medium">{current.wind_speed} km/h</div>
                 </div>
               </div>
