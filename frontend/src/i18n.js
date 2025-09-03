@@ -197,6 +197,15 @@ const resources = {
       "per_year": "/year", 
       "savings": "-30%",
       "maybe_later": "Maybe later",
+      
+      // Toast Messages
+      "login_successful": "Login successful!",
+      "logout_successful": "Successfully logged out",
+      "connection_error": "Connection error", 
+      "rating_error": "Error submitting rating",
+      "premium_activated": "Premium subscription activated", 
+      "subscription_error": "Subscription error",
+      "update_error": "Update error",
       "tagline": "Discover unique experiences tailored to your travel desires",
       "where_travel": "Where would you like to travel?",
       "enter_destination": "Enter your dream destination or use your location",
