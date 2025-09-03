@@ -834,10 +834,14 @@ const HomePage = () => {
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-4">
-                <Input
-                  placeholder={t('destination_placeholder')}
+                <PlacesAutocomplete
                   value={destination}
-                  onChange={(e) => setDestination(e.target.value)}
+                  onChange={setDestination}
+                  onSelect={(suggestion) => {
+                    console.log('Selected place:', suggestion);
+                    setDestination(suggestion.description);
+                  }}
+                  placeholder="Ex: Paris, France ou Tokyo, Japon"
                   className="input-clean text-lg py-6"
                 />
                 
@@ -848,7 +852,7 @@ const HomePage = () => {
                   className="w-full py-6 text-lg btn-secondary"
                 >
                   <MapPin className="h-5 w-5 mr-2" />
-                  {loading ? "..." : t('use_location')}
+                  {loading ? "..." : "Utiliser ma position"}
                 </Button>
               </div>
               
