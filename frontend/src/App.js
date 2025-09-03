@@ -338,7 +338,7 @@ const PremiumModal = ({ isOpen, onClose, onSubscribe }) => {
               className="btn-premium w-full"
             >
               <div className="premium-price">2.99€</div>
-              <div className="text-sm">/mois</div>
+              <div className="text-sm">{t('per_month')}</div>
             </button>
           </div>
           <div className="flex-1 text-center">
@@ -347,8 +347,8 @@ const PremiumModal = ({ isOpen, onClose, onSubscribe }) => {
               className="btn-premium w-full relative"
             >
               <div className="premium-price">24.99€</div>
-              <div className="text-sm">/an</div>
-              <div className="premium-savings">-30%</div>
+              <div className="text-sm">{t('per_year')}</div>
+              <div className="premium-savings">{t('savings')}</div>
             </button>
           </div>
         </div>
