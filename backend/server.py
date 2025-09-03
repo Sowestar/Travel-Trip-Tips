@@ -1327,12 +1327,12 @@ async def get_cultural_tips(city: str):
         city_key = city.split(",")[0].strip()
         tips = mock_cultural_tips.get(city_key)
         
-        # Si pas de données spécifiques pour la ville, fallback par pays
+        # Si pas de données spécifiques pour la ville, fallback par pays amélioré
         if not tips:
-            city_lower = city.lower()
+            # Try to get country code from city
+            country_code = get_country_from_city(city_key)
             
-            # Fallback Italie (Naples, Milan, Florence, etc.)
-            if any(word in city_lower for word in ['italy', 'italia', 'naples', 'milan', 'florence', 'venice', 'bologna', 'turin', 'genoa']):
+            if country_code == 'IT':  # Italy
                 tips = {
                     "currency": "Euro (EUR)",
                     "language": "Italien",
@@ -1355,9 +1355,7 @@ async def get_cultural_tips(city: str):
                         "Rester au bar pour un café moins cher"
                     ]
                 }
-            
-            # Fallback Espagne
-            elif any(word in city_lower for word in ['spain', 'españa', 'valencia', 'seville', 'bilbao', 'granada', 'malaga']):
+            elif country_code == 'ES':  # Spain
                 tips = {
                     "currency": "Euro (EUR)",
                     "language": "Espagnol",
@@ -1380,9 +1378,7 @@ async def get_cultural_tips(city: str):
                         "Profiter de la culture des tapas - petits plats à partager"
                     ]
                 }
-            
-            # Fallback Allemagne
-            elif any(word in city_lower for word in ['germany', 'deutschland', 'munich', 'hamburg', 'frankfurt', 'cologne', 'dresden']):
+            elif country_code == 'DE':  # Germany
                 tips = {
                     "currency": "Euro (EUR)",
                     "language": "Allemand",
@@ -1405,9 +1401,7 @@ async def get_cultural_tips(city: str):
                         "Respecter la Ruhezeit (heures de silence) après 22h"
                     ]
                 }
-            
-            # Fallback Pays-Bas
-            elif any(word in city_lower for word in ['netherlands', 'holland', 'rotterdam', 'utrecht', 'eindhoven', 'groningen']):
+            elif country_code == 'NL':  # Netherlands
                 tips = {
                     "currency": "Euro (EUR)",
                     "language": "Néerlandais/Anglais",
@@ -1420,16 +1414,203 @@ async def get_cultural_tips(city: str):
                         "Ponctualité appréciée"
                     ],
                     "safety_tips": [
-                        "Attention aux vélos et trams",
-                        "Éviter les coffee shops si non autorisé",
+                        "Pays très sûr, attention aux vélos",
+                        "Attention aux pickpockets dans les transports",
                         "Numéro d'urgence : 112"
                     ],
                     "local_customs": [
-                        "Faire la bise (3 fois) entre amis",
-                        "Partager l'addition au restaurant (going Dutch)",
-                        "Respecter les pistes cyclables"
+                        "Saluer avec trois bises",
+                        "Respecter les pistes cyclables",
+                        "Être direct dans la communication"
                     ]
                 }
+            elif country_code == 'BE':  # Belgium
+                tips = {
+                    "currency": "Euro (EUR)",
+                    "language": "Français/Néerlandais/Allemand",
+                    "tipping": "10% dans les restaurants, arrondir ailleurs",
+                    "dress_code": "Élégant décontracté",
+                    "cultural_norms": [
+                        "Mélange de cultures française et néerlandaise",
+                        "Passion pour la bière et le chocolat",
+                        "Formalité dans les relations professionnelles",
+                        "Hospitalité chaleureuse"
+                    ],
+                    "safety_tips": [
+                        "Généralement sûr, attention dans les grandes villes",
+                        "Méfiance habituelle des pickpockets",
+                        "Numéro d'urgence : 112"
+                    ],
+                    "local_customs": [
+                        "Serrer la main en se présentant",
+                        "Goûter les spécialités locales",
+                        "Respecter la langue locale selon la région"
+                    ]
+                }
+            elif country_code == 'GB':  # United Kingdom
+                tips = {
+                    "currency": "Livre Sterling (GBP)",
+                    "language": "Anglais",
+                    "tipping": "10-15% dans les restaurants, arrondir pour les taxis",
+                    "dress_code": "Smart casual, s'habiller selon le temps",
+                    "cultural_norms": [
+                        "Politesse et 'queue' (file d'attente) respectées",
+                        "Parler du temps est courant",
+                        "Pub culture importante",
+                        "Humour et understatement appréciés"
+                    ],
+                    "safety_tips": [
+                        "Généralement très sûr",
+                        "Attention aux pickpockets dans les transports publics",
+                        "Numéro d'urgence : 999"
+                    ],
+                    "local_customs": [
+                        "Dire 'Please' et 'Thank you' fréquemment",
+                        "Respecter les files d'attente",
+                        "Boire le thé avec du lait"
+                    ]
+                }
+            elif country_code == 'US':  # United States
+                tips = {
+                    "currency": "Dollar Américain (USD)",
+                    "language": "Anglais",
+                    "tipping": "18-20% dans les restaurants, 15-20% pour les services",
+                    "dress_code": "Décontracté, varie selon la région",
+                    "cultural_norms": [
+                        "Culture du service et de l'efficacité",
+                        "Individualisme et liberté valorisés",
+                        "Diversité culturelle importante",
+                        "Communication directe et amicale"
+                    ],
+                    "safety_tips": [
+                        "Varie selon les régions et villes",
+                        "Éviter certains quartiers la nuit",
+                        "Numéro d'urgence : 911"
+                    ],
+                    "local_customs": [
+                        "Sourire et être amical",
+                        "Pourboire obligatoire dans les services",
+                        "Respecter l'espace personnel"
+                    ]
+                }
+            elif country_code == 'JP':  # Japan
+                tips = {
+                    "currency": "Yen Japonais (JPY)",
+                    "language": "Japonais",
+                    "tipping": "Pas de pourboire - considéré comme impoli",
+                    "dress_code": "Conservateur, enlever les chaussures dans certains lieux",
+                    "cultural_norms": [
+                        "Respect et politesse extrêmes",
+                        "Harmonie sociale (wa) importante",
+                        "Ponctualité absolue",
+                        "Hiérarchie sociale respectée"
+                    ],
+                    "safety_tips": [
+                        "L'un des pays les plus sûrs au monde",
+                        "Tremblements de terre possibles",
+                        "Numéro d'urgence : 110 (police), 119 (pompiers)"
+                    ],
+                    "local_customs": [
+                        "S'incliner pour saluer",
+                        "Utiliser les deux mains pour donner/recevoir",
+                        "Ne pas manger en marchant"
+                    ]
+                }
+            else:
+                # Legacy fallback based on city name keywords
+                city_lower = city.lower()
+                if any(word in city_lower for word in ['italy', 'italia', 'naples', 'milan', 'florence', 'venice', 'bologna', 'turin', 'genoa']):
+                    tips = {
+                        "currency": "Euro (EUR)",
+                        "language": "Italien",
+                        "tipping": "Arrondir l'addition, 10% dans les restaurants",
+                        "dress_code": "Couvrir épaules et genoux dans les églises",
+                        "cultural_norms": [
+                            "Respecter les sites historiques et monuments",
+                            "Pause déjeuner (riposo) 13h-16h beaucoup d'endroits ferment",
+                            "Le dîner est généralement tardif, après 20h",
+                            "Passionnés de nourriture et de football"
+                        ],
+                        "safety_tips": [
+                            "Attention aux pickpockets près des attractions principales",
+                            "Méfiez-vous des arnaqueurs autour des sites touristiques",
+                            "Numéro d'urgence : 112"
+                        ],
+                        "local_customs": [
+                            "Saluer avec 'Ciao' ou poignée de main",
+                            "Ne pas commander de cappuccino après les repas",
+                            "Rester au bar pour un café moins cher"
+                        ]
+                    }
+                elif any(word in city_lower for word in ['spain', 'españa', 'valencia', 'seville', 'bilbao', 'granada', 'malaga']):
+                    tips = {
+                        "currency": "Euro (EUR)",
+                        "language": "Espagnol",
+                        "tipping": "5-10% dans les restaurants, arrondir pour les taxis",
+                        "dress_code": "Décontracté élégant, s'habiller pour le dîner",
+                        "cultural_norms": [
+                            "Dîner tardif - le dîner commence souvent à 21h-22h",
+                            "Heure de la sieste (14h-17h) beaucoup de magasins ferment",
+                            "Culture de la fête et de la convivialité",
+                            "Importance de la famille et des traditions"
+                        ],
+                        "safety_tips": [
+                            "Attention aux pickpockets dans les zones touristiques",
+                            "Ne pas laisser ses affaires sans surveillance",
+                            "Numéro d'urgence : 112"
+                        ],
+                        "local_customs": [
+                            "Faire la bise sur les deux joues en saluant",
+                            "Apprendre quelques mots en espagnol",
+                            "Profiter de la culture des tapas - petits plats à partager"
+                        ]
+                    }
+                elif any(word in city_lower for word in ['germany', 'deutschland', 'munich', 'hamburg', 'frankfurt', 'cologne', 'dresden']):
+                    tips = {
+                        "currency": "Euro (EUR)",
+                        "language": "Allemand",
+                        "tipping": "10% dans les restaurants, arrondir pour les services",
+                        "dress_code": "Tenue soignée, ponctualité très importante",
+                        "cultural_norms": [
+                            "Ponctualité absolue - arriver à l'heure est essentiel",
+                            "Respect des règles et de l'ordre",
+                            "Communication directe et franche",
+                            "Recyclage très important - séparer les déchets"
+                        ],
+                        "safety_tips": [
+                            "Pays très sûr, criminalité faible",
+                            "Respecter les zones interdites (militaires, privées)",
+                            "Numéro d'urgence : 112"
+                        ],
+                        "local_customs": [
+                            "Poignée de main ferme en se présentant",
+                            "Dire 'Guten Tag' en entrant dans les magasins",
+                            "Respecter la Ruhezeit (heures de silence) après 22h"
+                        ]
+                    }
+                elif any(word in city_lower for word in ['netherlands', 'holland', 'rotterdam', 'utrecht', 'eindhoven', 'groningen']):
+                    tips = {
+                        "currency": "Euro (EUR)",
+                        "language": "Néerlandais/Anglais",
+                        "tipping": "5-10% dans les restaurants si satisfait",
+                        "dress_code": "Décontracté, pratique pour le vélo",
+                        "cultural_norms": [
+                            "Culture du vélo omniprésente",
+                            "Communication directe et honnête",
+                            "Égalité et tolérance valorisées",
+                            "Ponctualité appréciée"
+                        ],
+                        "safety_tips": [
+                            "Pays très sûr, attention aux vélos",
+                            "Attention aux pickpockets dans les transports",
+                            "Numéro d'urgence : 112"
+                        ],
+                        "local_customs": [
+                            "Saluer avec trois bises",
+                            "Respecter les pistes cyclables",
+                            "Être direct dans la communication"
+                        ]
+                    }
         
         # Fallback générique basé sur des mots-clés européens
         if not tips:
