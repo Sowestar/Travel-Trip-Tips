@@ -229,17 +229,29 @@
         - agent: "main"  
         - comment: "✅ FIXED - Enhanced profile page now working correctly. Fixed API data loading with proper error handling and debugging, fixed form submission navigation with preventDefault and proper form structure, added debug panel for development, improved sidebar display with better error handling. Screenshots confirm: destination display working, sidebar loading properly, form structured correctly."
 
-  - task: "Enhanced search with Google Places"
+  - task: "Complete data accuracy fallback logic for global destinations"
     implemented: false
     working: "NA"
-    file: "App.js"
+    file: "server.py"
     stuck_count: 0
-    priority: "medium"
-    needs_retesting: false
+    priority: "high"
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
-        - comment: "Need to implement autocomplete search input using Google Places test API"
+        - comment: "User reported issues with Naples destination: incorrect local time, weather not adapting to city, false cost of living data, unpopulated cultural tips. Need to complete country-based fallback logic implementation for all global destinations."
+
+  - task: "Fix internationalization/translation issues"
+    implemented: false
+    working: "NA"
+    file: "App.js, i18n.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "User tried Spanish translation - only some titles translate, need to ensure ALL content (pages, fields, variable data from backend) translates properly. Many hardcoded French texts not using t() function."
 
 ## metadata:
   created_by: "main_agent"
