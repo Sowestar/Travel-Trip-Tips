@@ -100,6 +100,7 @@ const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className 
       <Input
         value={value}
         onChange={handleInputChange}
+        onKeyDown={handleKeyDown}
         onFocus={() => setShowSuggestions(true)}
         onBlur={handleInputBlur}
         placeholder={placeholder}
