@@ -1277,24 +1277,91 @@ async def get_weather_info(city: str):
         }
         
         city_key = city.split(",")[0].strip()
-        weather = mock_weather.get(city_key, {
-            "current": {
-                "temperature": 20,
-                "condition": "partly_cloudy",
-                "humidity": 60,
-                "wind_speed": 10
-            },
-            "forecast": [
-                {"day": "Aujourd'hui", "high": 23, "low": 17, "condition": "sunny"},
-                {"day": "Demain", "high": 24, "low": 18, "condition": "partly_cloudy"},
-                {"day": "Après-demain", "high": 22, "low": 16, "condition": "cloudy"}
-            ],
-            "climate_info": {
-                "best_months": ["Printemps", "Automne"],
-                "rainy_season": ["Variable"],
-                "average_temp_range": {"summer": "25°C", "winter": "15°C"}
+        weather = mock_weather.get(city_key)
+        
+        # Si pas de données spécifiques pour la ville, fallback par pays/région
+        if not weather:
+            city_lower = city.lower()
+            
+            # Fallback Italie
+            if any(word in city_lower for word in ['italy', 'italia', 'naples', 'milan', 'florence', 'venice', 'bologna']):
+                weather = {
+                    "current": {"temperature": 19, "condition": "sunny", "humidity": 68, "wind_speed": 9},
+                    "forecast": [
+                        {"day": "Aujourd'hui", "high": 23, "low": 16, "condition": "partly_cloudy"},
+                        {"day": "Demain", "high": 25, "low": 18, "condition": "sunny"},
+                        {"day": "Après-demain", "high": 22, "low": 17, "condition": "sunny"}
+                    ],
+                    "climate_info": {
+                        "best_months": ["Avril", "Mai", "Juin", "Septembre", "Octobre"],
+                        "rainy_season": ["Novembre", "Décembre", "Janvier"],
+                        "average_temp_range": {"summer": "28°C", "winter": "13°C"}
+                    }
+                }
+            
+            # Fallback Espagne
+            elif any(word in city_lower for word in ['spain', 'españa', 'valencia', 'seville', 'bilbao', 'granada']):
+                weather = {
+                    "current": {"temperature": 22, "condition": "sunny", "humidity": 62, "wind_speed": 11},
+                    "forecast": [
+                        {"day": "Aujourd'hui", "high": 26, "low": 18, "condition": "sunny"},
+                        {"day": "Demain", "high": 27, "low": 19, "condition": "partly_cloudy"},
+                        {"day": "Après-demain", "high": 25, "low": 17, "condition": "sunny"}
+                    ],
+                    "climate_info": {
+                        "best_months": ["Avril", "Mai", "Juin", "Septembre", "Octobre"],
+                        "rainy_season": ["Octobre", "Novembre", "Décembre"],
+                        "average_temp_range": {"summer": "30°C", "winter": "12°C"}
+                    }
+                }
+            
+            # Fallback Allemagne
+            elif any(word in city_lower for word in ['germany', 'deutschland', 'munich', 'hamburg', 'frankfurt', 'cologne']):
+                weather = {
+                    "current": {"temperature": 14, "condition": "cloudy", "humidity": 75, "wind_speed": 14},
+                    "forecast": [
+                        {"day": "Aujourd'hui", "high": 18, "low": 11, "condition": "rainy"},
+                        {"day": "Demain", "high": 16, "low": 9, "condition": "cloudy"},
+                        {"day": "Après-demain", "high": 19, "low": 12, "condition": "partly_cloudy"}
+                    ],
+                    "climate_info": {
+                        "best_months": ["Mai", "Juin", "Juillet", "Août", "Septembre"],
+                        "rainy_season": ["Novembre", "Décembre", "Janvier", "Février"],
+                        "average_temp_range": {"summer": "24°C", "winter": "4°C"}
+                    }
+                }
+            
+            # Fallback Pays-Bas/Belgique
+            elif any(word in city_lower for word in ['netherlands', 'belgium', 'amsterdam', 'brussels', 'rotterdam', 'antwerp']):
+                weather = {
+                    "current": {"temperature": 13, "condition": "rainy", "humidity": 82, "wind_speed": 16},
+                    "forecast": [
+                        {"day": "Aujourd'hui", "high": 17, "low": 10, "condition": "rainy"},
+                        {"day": "Demain", "high": 15, "low": 8, "condition": "cloudy"},
+                        {"day": "Après-demain", "high": 18, "low": 11, "condition": "partly_cloudy"}
+                    ],
+                    "climate_info": {
+                        "best_months": ["Mai", "Juin", "Juillet", "Août"],
+                        "rainy_season": ["Octobre", "Novembre", "Décembre", "Janvier"],
+                        "average_temp_range": {"summer": "22°C", "winter": "6°C"}
+                    }
+                }
+        
+        # Si toujours pas de données, utiliser un fallback générique
+        if not weather:
+            weather = {
+                "current": {"temperature": 18, "condition": "partly_cloudy", "humidity": 65, "wind_speed": 12},
+                "forecast": [
+                    {"day": "Aujourd'hui", "high": 22, "low": 15, "condition": "partly_cloudy"},
+                    {"day": "Demain", "high": 23, "low": 16, "condition": "sunny"},
+                    {"day": "Après-demain", "high": 21, "low": 14, "condition": "cloudy"}
+                ],
+                "climate_info": {
+                    "best_months": ["Printemps", "Été", "Automne"],
+                    "rainy_season": ["Variable selon région"],
+                    "average_temp_range": {"summer": "25°C", "winter": "10°C"}
+                }
             }
-        })
         
         # Add local time information avec logique de fallback
         local_time_info = None
