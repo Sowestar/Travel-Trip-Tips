@@ -949,12 +949,12 @@ async def get_cost_of_living(city: str, origin_country: str = "France"):
         city_key = city.split(",")[0].strip()
         cost_data = mock_cost_data.get(city_key)
         
-        # Si pas de données spécifiques pour la ville, fallback par pays
+        # Si pas de données spécifiques pour la ville, fallback par pays amélioré
         if not cost_data:
-            city_lower = city.lower()
+            # Try to get country code from city
+            country_code = get_country_from_city(city_key)
             
-            # Fallback Italie (Naples, Milan, Florence, etc.)
-            if any(word in city_lower for word in ['italy', 'italia', 'naples', 'milan', 'florence', 'venice', 'bologna', 'turin']):
+            if country_code == 'IT':  # Italy
                 cost_data = {
                     "cost_index": 88,
                     "rent_index": 82,
@@ -968,9 +968,7 @@ async def get_cost_of_living(city: str, origin_country: str = "France"):
                         "rent": "-18%"
                     }
                 }
-            
-            # Fallback Espagne (autres villes)
-            elif any(word in city_lower for word in ['spain', 'españa', 'valencia', 'seville', 'bilbao', 'granada', 'malaga']):
+            elif country_code == 'ES':  # Spain
                 cost_data = {
                     "cost_index": 82,
                     "rent_index": 72,
@@ -984,41 +982,35 @@ async def get_cost_of_living(city: str, origin_country: str = "France"):
                         "rent": "-28%"
                     }
                 }
-            
-            # Fallback Allemagne
-            elif any(word in city_lower for word in ['germany', 'deutschland', 'munich', 'hamburg', 'frankfurt', 'cologne']):
+            elif country_code == 'DE':  # Germany
                 cost_data = {
-                    "cost_index": 105,
-                    "rent_index": 115,
-                    "restaurant_price_index": 95,
-                    "groceries_index": 98,
-                    "local_purchasing_power": 125,
+                    "cost_index": 95,
+                    "rent_index": 110,
+                    "restaurant_price_index": 92,
+                    "groceries_index": 90,
+                    "local_purchasing_power": 105,
                     "comparison_to_origin": {
-                        "overall": "+5%",
-                        "restaurant": "-5%",
-                        "groceries": "-2%",
-                        "rent": "+15%"
+                        "overall": "-5%",
+                        "restaurant": "-8%",
+                        "groceries": "-10%",
+                        "rent": "+10%"
                     }
                 }
-            
-            # Fallback Pays-Bas
-            elif any(word in city_lower for word in ['netherlands', 'holland', 'rotterdam', 'utrecht', 'eindhoven']):
+            elif country_code == 'NL':  # Netherlands
                 cost_data = {
-                    "cost_index": 118,
+                    "cost_index": 115,
                     "rent_index": 135,
                     "restaurant_price_index": 110,
                     "groceries_index": 108,
-                    "local_purchasing_power": 115,
+                    "local_purchasing_power": 112,
                     "comparison_to_origin": {
-                        "overall": "+18%",
+                        "overall": "+15%",
                         "restaurant": "+10%",
                         "groceries": "+8%",
                         "rent": "+35%"
                     }
                 }
-            
-            # Fallback Belgique
-            elif any(word in city_lower for word in ['belgium', 'brussels', 'antwerp', 'ghent', 'bruges']):
+            elif country_code == 'BE':  # Belgium
                 cost_data = {
                     "cost_index": 108,
                     "rent_index": 125,
@@ -1032,6 +1024,121 @@ async def get_cost_of_living(city: str, origin_country: str = "France"):
                         "rent": "+25%"
                     }
                 }
+            elif country_code == 'GB':  # United Kingdom
+                cost_data = {
+                    "cost_index": 125,
+                    "rent_index": 160,
+                    "restaurant_price_index": 130,
+                    "groceries_index": 115,
+                    "local_purchasing_power": 120,
+                    "comparison_to_origin": {
+                        "overall": "+25%",
+                        "restaurant": "+30%",
+                        "groceries": "+15%",
+                        "rent": "+60%"
+                    }
+                }
+            elif country_code == 'US':  # United States
+                cost_data = {
+                    "cost_index": 150,
+                    "rent_index": 180,
+                    "restaurant_price_index": 160,
+                    "groceries_index": 140,
+                    "local_purchasing_power": 135,
+                    "comparison_to_origin": {
+                        "overall": "+50%",
+                        "restaurant": "+60%",
+                        "groceries": "+40%",
+                        "rent": "+80%"
+                    }
+                }
+            elif country_code == 'JP':  # Japan
+                cost_data = {
+                    "cost_index": 108,
+                    "rent_index": 85,
+                    "restaurant_price_index": 95,
+                    "groceries_index": 120,
+                    "local_purchasing_power": 95,
+                    "comparison_to_origin": {
+                        "overall": "+8%",
+                        "restaurant": "-5%",
+                        "groceries": "+20%",
+                        "rent": "-15%"
+                    }
+                }
+            else:
+                # Legacy fallback based on city name keywords
+                city_lower = city.lower()
+                if any(word in city_lower for word in ['italy', 'italia', 'naples', 'milan', 'florence', 'venice', 'bologna', 'turin']):
+                    cost_data = {
+                        "cost_index": 88,
+                        "rent_index": 82,
+                        "restaurant_price_index": 85,
+                        "groceries_index": 88,
+                        "local_purchasing_power": 82,
+                        "comparison_to_origin": {
+                            "overall": "-12%",
+                            "restaurant": "-15%",
+                            "groceries": "-12%",
+                            "rent": "-18%"
+                        }
+                    }
+                elif any(word in city_lower for word in ['spain', 'españa', 'valencia', 'seville', 'bilbao', 'granada', 'malaga']):
+                    cost_data = {
+                        "cost_index": 82,
+                        "rent_index": 72,
+                        "restaurant_price_index": 78,
+                        "groceries_index": 83,
+                        "local_purchasing_power": 78,
+                        "comparison_to_origin": {
+                            "overall": "-18%",
+                            "restaurant": "-22%",
+                            "groceries": "-17%",
+                            "rent": "-28%"
+                        }
+                    }
+                elif any(word in city_lower for word in ['germany', 'deutschland', 'munich', 'hamburg', 'frankfurt', 'cologne', 'dresden']):
+                    cost_data = {
+                        "cost_index": 95,
+                        "rent_index": 110,
+                        "restaurant_price_index": 92,
+                        "groceries_index": 90,
+                        "local_purchasing_power": 105,
+                        "comparison_to_origin": {
+                            "overall": "-5%",
+                            "restaurant": "-8%",
+                            "groceries": "-10%",
+                            "rent": "+10%"
+                        }
+                    }
+                elif any(word in city_lower for word in ['netherlands', 'holland', 'rotterdam', 'utrecht', 'eindhoven', 'groningen']):
+                    cost_data = {
+                        "cost_index": 115,
+                        "rent_index": 135,
+                        "restaurant_price_index": 110,
+                        "groceries_index": 108,
+                        "local_purchasing_power": 112,
+                        "comparison_to_origin": {
+                            "overall": "+15%",
+                            "restaurant": "+10%",
+                            "groceries": "+8%",
+                            "rent": "+35%"
+                        }
+                    }
+                elif any(word in city_lower for word in ['belgium', 'brussels', 'antwerp', 'ghent', 'bruges']):
+                    cost_data = {
+                        "cost_index": 108,
+                        "rent_index": 125,
+                        "restaurant_price_index": 105,
+                        "groceries_index": 102,
+                        "local_purchasing_power": 110,
+                        "comparison_to_origin": {
+                            "overall": "+8%",
+                            "restaurant": "+5%",
+                            "groceries": "+2%",
+                            "rent": "+25%"
+                        }
+                    }
         
         # Fallback générique pour Europe
         if not cost_data:
