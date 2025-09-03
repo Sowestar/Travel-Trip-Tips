@@ -181,13 +181,42 @@ const resources = {
       "cost_data_unavailable": "Cost data unavailable",
       "destination_info_loading": "Destination information loading...",
       
-      // Weather
-      "weather_recommendations": "Weather recommendations",
-      "indoor_activities": "Favor museums and indoor activities",
-      "light_clothing": "Perfect for outdoor activities!",
-      "warm_clothing": "Don't forget your warm clothes",
-      "windproof_clothing": "Pack windproof clothing",
-      "local_time": "Local time",
+      // Transport Modes
+      "walking": "Walking",
+      "cycling": "Cycling",
+      "driving": "Driving", 
+      "transit": "Transit",
+      
+      // Interest Categories
+      "culture_heritage": "Culture & Heritage",
+      "gastronomy_drinks": "Gastronomy & Drinks",
+      "nature_outdoors": "Nature & Outdoors", 
+      "sports_adventure": "Sports & Adventure",
+      "relaxation_wellness": "Relaxation & Wellness",
+      "nightlife_entertainment": "Nightlife & Entertainment",
+      "family_children": "Family & Children",
+      "shopping_lifestyle": "Shopping & Lifestyle",
+      "local_experiences": "Local & Immersive Experiences", 
+      "new_traveler_profiles": "New Traveler Profiles",
+      
+      // Weather Terms
+      "weather": "Weather",
+      "humidity": "Humidity",
+      "wind": "Wind", 
+      "forecast": "Forecast",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "day_after_tomorrow": "Day after tomorrow", 
+      "annual_climate": "Annual Climate",
+      "best_months": "Best months",
+      "rainy_season": "Rainy season",
+      "temperatures": "Temperatures",
+      "summer": "Summer",
+      "winter": "Winter", 
+      "rainy": "Rainy",
+      "sunny": "Sunny",
+      "cloudy": "Cloudy",
+      "partly_cloudy": "Partly Cloudy",
       
       // Interests
       "culture": "Culture & History",
