@@ -892,7 +892,7 @@ const HomePage = () => {
         <div className="text-center mb-12 animate-slide-in">
           <TTTLogo />
           <p className="tagline max-w-2xl mx-auto">
-            Découvrez des expériences uniques adaptées à vos envies de voyage
+            {t('discover_unique_experiences')}
           </p>
           {isPremium && (
             <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold">
