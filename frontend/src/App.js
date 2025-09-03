@@ -881,7 +881,7 @@ const HomePage = () => {
               </div>
             ) : (
               <Button onClick={handleLogin} className="btn-cta">
-                Se connecter
+                {t('login')}
               </Button>
             )}
           </div>
