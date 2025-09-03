@@ -1402,6 +1402,26 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination }) => {
 
   const { current, forecast, climate_info } = weatherInfo;
 
+  const getWeatherRecommendations = (current) => {
+    const recommendations = [];
+    if (current?.condition === 'rainy') {
+      recommendations.push("☔ Privilégiez les musées et activités intérieures");
+    }
+    if (current?.condition === 'sunny') {
+      recommendations.push("☀️ Parfait pour les activités en plein air !");
+    }
+    if (current?.condition === 'cloudy') {
+      recommendations.push("⛅ Idéal pour la visite des villes et monuments");
+    }
+    if (current?.temperature && current.temperature > 25) {
+      recommendations.push("🌡️ Pensez à vous hydrater et chercher l'ombre");
+    }
+    if (current?.temperature && current.temperature < 10) {
+      recommendations.push("🧥 N'oubliez pas vos vêtements chauds");
+    }
+    return recommendations;
+  };
+
   return (
     <Card className="card-clean">
       <CardHeader>
@@ -1484,12 +1504,10 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination }) => {
           {/* Recommandations basées sur la météo */}
           <div className="p-3 bg-yellow-50 rounded-lg">
             <h4 className="font-medium text-yellow-800 mb-2">💡 Recommandations météo</h4>
-            <div className="text-sm text-yellow-700">
-              {current?.condition === 'rainy' && "☔ Privilégiez les musées et activités intérieures"}
-              {current?.condition === 'sunny' && "☀️ Parfait pour les activités en plein air !"}
-              {current?.condition === 'cloudy' && "⛅ Idéal pour la visite des villes et monuments"}
-              {current?.temperature && current.temperature > 25 && " • Pensez à vous hydrater et chercher l'ombre"}
-              {current?.temperature && current.temperature < 10 && " • N'oubliez pas vos vêtements chauds"}
+            <div className="text-sm text-yellow-700 space-y-1">
+              {getWeatherRecommendations(current).map((rec, i) => (
+                <div key={i}>{rec}</div>
+              ))}
             </div>
           </div>
         </div>
