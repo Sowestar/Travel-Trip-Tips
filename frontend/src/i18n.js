@@ -339,6 +339,17 @@ const resources = {
       "premium": "Premium",
       "inspiring_destinations": "Destinos inspiradores",
       "my_travel_history": "Mi Historial de Viaje",
+      
+      // Premium Modal
+      "unlimited_access_exclusive": "Acceso ilimitado y funciones exclusivas",
+      "no_ads": "Sin anuncios",
+      "daily_itineraries": "Itinerarios diarios",
+      "offline_access": "Acceso sin conexión",
+      "advanced_ai_recommendations": "Recomendaciones de IA avanzadas", 
+      "per_month": "/mes",
+      "per_year": "/año",
+      "savings": "-30%",
+      "maybe_later": "Tal vez más tarde",
       "tagline": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
       "where_travel": "¿Dónde te gustaría viajar?",
       "enter_destination": "Ingresa tu destino soñado o usa tu ubicación",
