@@ -553,6 +553,246 @@ async def get_auth_redirect_url():
         logging.error(f"Error getting auth redirect URL: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+# Google Places Test Implementation (Mock data)
+@api_router.get("/places/autocomplete")
+async def places_autocomplete(query: str, types: str = "cities"):
+    """Mock Google Places Autocomplete for destination search"""
+    try:
+        # Mock data for testing - simulate real Google Places API response
+        mock_cities = [
+            {"place_id": "ChIJD7fiBh9u5kcRYJSMaMOCCwQ", "description": "Paris, France", "structured_formatting": {"main_text": "Paris", "secondary_text": "France"}},
+            {"place_id": "ChIJ51cu8IcbXWARiRtXIothAS4", "description": "Tokyo, Japan", "structured_formatting": {"main_text": "Tokyo", "secondary_text": "Japan"}},
+            {"place_id": "ChIJOwg_06VPwokRYv534QaPC8g", "description": "New York, NY, USA", "structured_formatting": {"main_text": "New York", "secondary_text": "NY, USA"}},
+            {"place_id": "ChIJdd4hrwug2EcRmSrV3Vo6llI", "description": "London, UK", "structured_formatting": {"main_text": "London", "secondary_text": "UK"}},
+            {"place_id": "ChIJ5TCOcRaYpBIRCmZHTz37sEQ", "description": "Barcelona, Spain", "structured_formatting": {"main_text": "Barcelona", "secondary_text": "Spain"}},
+            {"place_id": "ChIJu46S-ZZhLxMROG5lkwZ3D7k", "description": "Rome, Italy", "structured_formatting": {"main_text": "Rome", "secondary_text": "Italy"}},
+            {"place_id": "ChIJP3Sa8ziYEmsRUKgyFmh9AQM", "description": "Sydney NSW, Australia", "structured_formatting": {"main_text": "Sydney", "secondary_text": "NSW, Australia"}},
+            {"place_id": "ChIJayIq3Z9kLw4RiYw0kIBjK7A", "description": "Istanbul, Turkey", "structured_formatting": {"main_text": "Istanbul", "secondary_text": "Turkey"}},
+            {"place_id": "ChIJ674hC6Y_WxQRubyT84ua4AY", "description": "Cairo, Egypt", "structured_formatting": {"main_text": "Cairo", "secondary_text": "Egypt"}},
+            {"place_id": "ChIJj2lrVFM4vUcRKAJ6LdusqzQ", "description": "Marrakech, Morocco", "structured_formatting": {"main_text": "Marrakech", "secondary_text": "Morocco"}},
+            {"place_id": "ChIJoQ8Q6NNOti4RkOYkS7EPTBs", "description": "Bali, Indonesia", "structured_formatting": {"main_text": "Bali", "secondary_text": "Indonesia"}},
+            {"place_id": "ChIJRcbZaklDXz4RYlEphFBu5r0", "description": "Dubai, UAE", "structured_formatting": {"main_text": "Dubai", "secondary_text": "UAE"}},
+            {"place_id": "ChIJxR1tRYMPXg8R1TawVnTW3AY", "description": "Mumbai, India", "structured_formatting": {"main_text": "Mumbai", "secondary_text": "India"}},
+            {"place_id": "ChIJL8fDPOdwhlQR5wLxtJ3o40w", "description": "Vancouver, BC, Canada", "structured_formatting": {"main_text": "Vancouver", "secondary_text": "BC, Canada"}},
+            {"place_id": "ChIJY5eWtEeEI40RoQ5hzrEjmOs", "description": "Amsterdam, Netherlands", "structured_formatting": {"main_text": "Amsterdam", "secondary_text": "Netherlands"}}
+        ]
+        
+        # Filter results based on query
+        filtered_results = []
+        query_lower = query.lower()
+        
+        for city in mock_cities:
+            if query_lower in city["description"].lower():
+                filtered_results.append(city)
+        
+        # If no matches, return some popular destinations
+        if not filtered_results:
+            filtered_results = mock_cities[:5]
+        
+        return {
+            "predictions": filtered_results[:10],  # Limit to 10 results
+            "status": "OK"
+        }
+        
+    except Exception as e:
+        logging.error(f"Places autocomplete error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Numbeo API Integration for Cost of Living
+@api_router.get("/cost-of-living/{city}")
+async def get_cost_of_living(city: str, origin_country: str = "France"):
+    """Get cost of living data using Numbeo-style mock data"""
+    try:
+        # Mock cost of living data - in real implementation, would call Numbeo API
+        mock_cost_data = {
+            "Paris": {
+                "cost_index": 100,  # Base index
+                "rent_index": 100,
+                "restaurant_price_index": 100,
+                "groceries_index": 100,
+                "local_purchasing_power": 100,
+                "comparison_to_origin": {
+                    "overall": "0%",
+                    "restaurant": "0%",
+                    "groceries": "0%",
+                    "rent": "0%"
+                }
+            },
+            "Tokyo": {
+                "cost_index": 108,
+                "rent_index": 85,
+                "restaurant_price_index": 95,
+                "groceries_index": 120,
+                "local_purchasing_power": 95,
+                "comparison_to_origin": {
+                    "overall": "+8%",
+                    "restaurant": "-5%",
+                    "groceries": "+20%",
+                    "rent": "-15%"
+                }
+            },
+            "New York": {
+                "cost_index": 165,
+                "rent_index": 200,
+                "restaurant_price_index": 180,
+                "groceries_index": 150,
+                "local_purchasing_power": 140,
+                "comparison_to_origin": {
+                    "overall": "+65%",
+                    "restaurant": "+80%",
+                    "groceries": "+50%",
+                    "rent": "+100%"
+                }
+            },
+            "London": {
+                "cost_index": 125,
+                "rent_index": 160,
+                "restaurant_price_index": 130,
+                "groceries_index": 115,
+                "local_purchasing_power": 120,
+                "comparison_to_origin": {
+                    "overall": "+25%",
+                    "restaurant": "+30%",
+                    "groceries": "+15%",
+                    "rent": "+60%"
+                }
+            }
+        }
+        
+        city_key = city.split(",")[0].strip()
+        cost_data = mock_cost_data.get(city_key, {
+            "cost_index": 85,
+            "rent_index": 65,
+            "restaurant_price_index": 75,
+            "groceries_index": 80,
+            "local_purchasing_power": 70,
+            "comparison_to_origin": {
+                "overall": "-15%",
+                "restaurant": "-25%",
+                "groceries": "-20%",
+                "rent": "-35%"
+            }
+        })
+        
+        return {
+            "city": city,
+            "origin_country": origin_country,
+            "cost_data": cost_data,
+            "last_updated": datetime.now(timezone.utc).isoformat()
+        }
+        
+    except Exception as e:
+        logging.error(f"Cost of living error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Wikivoyage API Integration for Cultural Tips
+@api_router.get("/cultural-tips/{city}")
+async def get_cultural_tips(city: str):
+    """Get cultural tips and local information using Wikivoyage-style mock data"""
+    try:
+        # Mock cultural tips - in real implementation, would call Wikivoyage API
+        mock_cultural_tips = {
+            "Paris": {
+                "currency": "Euro (EUR)",
+                "language": "French",
+                "tipping": "10-15% in restaurants, round up for taxis",
+                "dress_code": "Smart casual, avoid overly casual clothing in restaurants",
+                "cultural_norms": [
+                    "Greet shopkeepers when entering and leaving stores",
+                    "Say 'Bonjour' before asking questions",
+                    "Dinner is typically served after 8 PM",
+                    "Public displays of affection are common and accepted"
+                ],
+                "safety_tips": [
+                    "Be aware of pickpockets in tourist areas",
+                    "Keep valuables secure on public transport",
+                    "Emergency number: 112"
+                ],
+                "local_customs": [
+                    "Shake hands when meeting someone",
+                    "Kiss on both cheeks among friends",
+                    "Wait to be seated in restaurants"
+                ]
+            },
+            "Tokyo": {
+                "currency": "Japanese Yen (JPY)",
+                "language": "Japanese",
+                "tipping": "Tipping is not customary and can be considered rude",
+                "dress_code": "Conservative, clean and neat appearance is important",
+                "cultural_norms": [
+                    "Bow when greeting people",
+                    "Remove shoes when entering homes and some restaurants",
+                    "Don't eat or drink while walking",
+                    "Keep voices low on public transport"
+                ],
+                "safety_tips": [
+                    "Japan is very safe, low crime rate",
+                    "Carry cash as many places don't accept cards",
+                    "Emergency number: 110 (police), 119 (fire/ambulance)"
+                ],
+                "local_customs": [
+                    "Business cards are exchanged with both hands",
+                    "Don't point with chopsticks",
+                    "Slurping noodles is acceptable"
+                ]
+            },
+            "New York": {
+                "currency": "US Dollar (USD)",
+                "language": "English",
+                "tipping": "18-20% in restaurants, $1-2 per drink at bars",
+                "dress_code": "Varies by neighborhood, generally casual to smart casual",
+                "cultural_norms": [
+                    "Fast-paced lifestyle, people walk quickly",
+                    "Direct communication style",
+                    "Diverse, multicultural environment",
+                    "24/7 city that never sleeps"
+                ],
+                "safety_tips": [
+                    "Stay aware of surroundings, especially at night",
+                    "Use official yellow taxis or ride-sharing apps",
+                    "Emergency number: 911"
+                ],
+                "local_customs": [
+                    "Stand right on escalators, walk left",
+                    "Don't block subway doors",
+                    "Small talk with strangers is common"
+                ]
+            }
+        }
+        
+        city_key = city.split(",")[0].strip()
+        tips = mock_cultural_tips.get(city_key, {
+            "currency": "Local currency",
+            "language": "Local language",
+            "tipping": "Check local customs",
+            "dress_code": "Respect local customs",
+            "cultural_norms": [
+                "Research local customs before visiting",
+                "Be respectful of local traditions",
+                "Learn basic phrases in local language"
+            ],
+            "safety_tips": [
+                "Check current safety recommendations",
+                "Keep emergency contacts handy",
+                "Stay in well-lit areas at night"
+            ],
+            "local_customs": [
+                "Observe and follow local customs",
+                "Ask locals for advice",
+                "Be patient and open-minded"
+            ]
+        })
+        
+        return {
+            "city": city,
+            "cultural_info": tips,
+            "last_updated": datetime.now(timezone.utc).isoformat()
+        }
+        
+    except Exception as e:
+        logging.error(f"Cultural tips error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @api_router.post("/generate-activities", response_model=GenerateActivitiesResponse)
 async def generate_activities(request: GenerateActivitiesRequest):
     try:
