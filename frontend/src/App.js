@@ -1746,7 +1746,7 @@ const ResultsPage = () => {
       }
     } catch (error) {
       console.error('Error toggling favorite:', error);
-      toast.error("Erreur lors de la mise à jour");
+      toast.error(t('update_error'));
     }
   };
 
