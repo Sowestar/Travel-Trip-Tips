@@ -278,6 +278,63 @@ async def analyze_user_preferences(user_session: str):
 async def root():
     return {"message": "Bienvenue sur TRIPTEASE - Votre guide de voyage personnalisé"}
 
+# Dynamic Homepage - Inspiring destination photos
+@api_router.get("/inspiring-destinations")
+async def get_inspiring_destinations(count: int = 8, user_preferences: str = None):
+    """Get inspiring destination photos from Unsplash with city names"""
+    try:
+        # Premium users get personalized destinations
+        destinations = [
+            {"name": "Paris, France", "query": "paris eiffel tower"},
+            {"name": "Tokyo, Japan", "query": "tokyo skyline"},
+            {"name": "New York, USA", "query": "new york city"},
+            {"name": "London, UK", "query": "london big ben"},
+            {"name": "Barcelona, Spain", "query": "barcelona sagrada familia"},
+            {"name": "Rome, Italy", "query": "rome colosseum"},
+            {"name": "Sydney, Australia", "query": "sydney opera house"},
+            {"name": "Istanbul, Turkey", "query": "istanbul hagia sophia"},
+            {"name": "Cairo, Egypt", "query": "cairo pyramids"},
+            {"name": "Marrakech, Morocco", "query": "marrakech morocco"},
+            {"name": "Bali, Indonesia", "query": "bali indonesia temple"},
+            {"name": "Dubai, UAE", "query": "dubai burj khalifa"}
+        ]
+        
+        # Shuffle and select random destinations
+        import random
+        random.shuffle(destinations)
+        selected_destinations = destinations[:count]
+        
+        inspiring_photos = []
+        
+        for dest in selected_destinations:
+            try:
+                # Get high-quality destination image
+                image_url = await unsplash_service.search_specific_image(
+                    dest["query"], 
+                    dest["name"].split(",")[0]
+                )
+                
+                inspiring_photos.append({
+                    "destination_name": dest["name"],
+                    "image_url": image_url,
+                    "clickable": True  # Can click to start planning this destination
+                })
+                
+            except Exception as e:
+                logging.error(f"Error fetching image for {dest['name']}: {e}")
+                # Use fallback image
+                inspiring_photos.append({
+                    "destination_name": dest["name"],
+                    "image_url": "https://images.unsplash.com/photo-1488646953014-85cb44e25828",
+                    "clickable": True
+                })
+        
+        return {"inspiring_destinations": inspiring_photos}
+        
+    except Exception as e:
+        logging.error(f"Error getting inspiring destinations: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @api_router.post("/generate-activities", response_model=GenerateActivitiesResponse)
 async def generate_activities(request: GenerateActivitiesRequest):
     try:
