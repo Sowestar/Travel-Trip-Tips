@@ -1629,10 +1629,12 @@ const ResultsPage = () => {
   const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [mapCenter, setMapCenter] = useState([48.8566, 2.3522]);
+  const [aiRecommendations, setAiRecommendations] = useState([]);
 
   useEffect(() => {
     loadActivities();
     loadFavorites();
+    loadAiRecommendations();
   }, []);
 
   const loadActivities = async () => {
