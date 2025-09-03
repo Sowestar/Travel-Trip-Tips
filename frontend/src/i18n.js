@@ -467,6 +467,7 @@ const resources = {
       "history": "Verlauf",
       "premium": "Premium", 
       "inspiring_destinations": "Inspirierende Reiseziele",
+      "my_travel_history": "Meine Reisegeschichte",
       "tagline": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
       "where_travel": "Wohin möchten Sie reisen?",
       "enter_destination": "Geben Sie Ihr Traumziel ein oder verwenden Sie Ihren Standort",
