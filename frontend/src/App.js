@@ -1290,6 +1290,13 @@ const ProfilePage = () => {
   }, [i18n.language]);
 
   const loadDestinationExtras = async (destination) => {
+    // Reset all states before loading new data
+    setWeatherInfo(null);
+    setLocalTime(null);
+    setCostOfLiving(null);
+    setCulturalTips(null);
+    setAiRecommendations([]);
+    
     setLoadingExtras(true);
     console.log('Starting to load extras for:', destination);
     
@@ -1308,6 +1315,7 @@ const ProfilePage = () => {
 
       if (weatherRes.status === 'fulfilled') {
         console.log('Weather data loaded:', weatherRes.value.data.weather);
+        console.log('Local time data loaded:', weatherRes.value.data.local_time);
         setWeatherInfo(weatherRes.value.data.weather);
         setLocalTime(weatherRes.value.data.local_time);
       } else {
