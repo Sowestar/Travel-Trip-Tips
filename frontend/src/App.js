@@ -1067,6 +1067,23 @@ const ProfilePage = () => {
 
             {/* Destination information sidebar */}
             <div className="lg:col-span-1 space-y-6">
+              {/* Debug information */}
+              {process.env.NODE_ENV === 'development' && (
+                <Card className="card-clean">
+                  <CardHeader>
+                    <CardTitle className="text-sm">Debug Info</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-xs">
+                    <div>Destination: {destination || 'None'}</div>
+                    <div>Loading: {loadingExtras ? 'Yes' : 'No'}</div>
+                    <div>Weather: {weatherInfo ? 'Loaded' : 'Not loaded'}</div>
+                    <div>Cost: {costOfLiving ? 'Loaded' : 'Not loaded'}</div>
+                    <div>Cultural: {culturalTips ? 'Loaded' : 'Not loaded'}</div>
+                    <div>AI Recs: {aiRecommendations.length}</div>
+                  </CardContent>
+                </Card>
+              )}
+
               {/* Weather Information */}
               {weatherInfo && (
                 <Card className="card-clean">
@@ -1076,24 +1093,30 @@ const ProfilePage = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-3">
-                      <div className="text-center">
-                        <div className="text-3xl font-bold text-blue-600">
-                          {weatherInfo.current.temperature}°C
-                        </div>
-                        <p className="text-sm text-gray-600 capitalize">
-                          {weatherInfo.current.condition.replace('_', ' ')}
-                        </p>
-                      </div>
-                      <div className="grid grid-cols-3 gap-2 text-xs">
-                        {weatherInfo.forecast.map((day, i) => (
-                          <div key={i} className="text-center p-2 bg-gray-50 rounded">
-                            <div className="font-medium">{day.day}</div>
-                            <div className="text-gray-600">{day.high}°/{day.low}°</div>
+                    {weatherInfo.current ? (
+                      <div className="space-y-3">
+                        <div className="text-center">
+                          <div className="text-3xl font-bold text-blue-600">
+                            {weatherInfo.current.temperature}°C
                           </div>
-                        ))}
+                          <p className="text-sm text-gray-600 capitalize">
+                            {weatherInfo.current.condition?.replace('_', ' ') || 'N/A'}
+                          </p>
+                        </div>
+                        {weatherInfo.forecast && weatherInfo.forecast.length > 0 && (
+                          <div className="grid grid-cols-3 gap-2 text-xs">
+                            {weatherInfo.forecast.map((day, i) => (
+                              <div key={i} className="text-center p-2 bg-gray-50 rounded">
+                                <div className="font-medium">{day.day}</div>
+                                <div className="text-gray-600">{day.high}°/{day.low}°</div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
-                    </div>
+                    ) : (
+                      <div className="text-center text-gray-500">Données météo indisponibles</div>
+                    )}
                   </CardContent>
                 </Card>
               )}
@@ -1107,20 +1130,24 @@ const ProfilePage = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-2">
-                      <div className="flex justify-between">
-                        <span className="text-sm">Global:</span>
-                        <span className="font-medium text-blue-600">{costOfLiving.comparison_to_origin.overall}</span>
+                    {costOfLiving.comparison_to_origin ? (
+                      <div className="space-y-2">
+                        <div className="flex justify-between">
+                          <span className="text-sm">Global:</span>
+                          <span className="font-medium text-blue-600">{costOfLiving.comparison_to_origin.overall}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-sm">Restaurants:</span>
+                          <span className="font-medium">{costOfLiving.comparison_to_origin.restaurant}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-sm">Logement:</span>
+                          <span className="font-medium">{costOfLiving.comparison_to_origin.rent}</span>
+                        </div>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-sm">Restaurants:</span>
-                        <span className="font-medium">{costOfLiving.comparison_to_origin.restaurant}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-sm">Logement:</span>
-                        <span className="font-medium">{costOfLiving.comparison_to_origin.rent}</span>
-                      </div>
-                    </div>
+                    ) : (
+                      <div className="text-center text-gray-500">Données de coût indisponibles</div>
+                    )}
                   </CardContent>
                 </Card>
               )}
@@ -1135,27 +1162,33 @@ const ProfilePage = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-3 text-sm">
-                      <div>
-                        <strong>Monnaie:</strong> {culturalTips.currency}
-                      </div>
-                      <div>
-                        <strong>Pourboires:</strong> {culturalTips.tipping}
-                      </div>
-                      <div>
-                        <strong>À savoir:</strong>
-                        <ul className="mt-1 space-y-1">
-                          {culturalTips.cultural_norms.slice(0, 2).map((norm, i) => (
-                            <li key={i} className="text-xs text-gray-600">• {norm}</li>
-                          ))}
-                        </ul>
-                      </div>
+                      {culturalTips.currency && (
+                        <div>
+                          <strong>Monnaie:</strong> {culturalTips.currency}
+                        </div>
+                      )}
+                      {culturalTips.tipping && (
+                        <div>
+                          <strong>Pourboires:</strong> {culturalTips.tipping}
+                        </div>
+                      )}
+                      {culturalTips.cultural_norms && culturalTips.cultural_norms.length > 0 && (
+                        <div>
+                          <strong>À savoir:</strong>
+                          <ul className="mt-1 space-y-1">
+                            {culturalTips.cultural_norms.slice(0, 2).map((norm, i) => (
+                              <li key={i} className="text-xs text-gray-600">• {norm}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </div>
                   </CardContent>
                 </Card>
               )}
 
               {/* AI Recommendations */}
-              {aiRecommendations.length > 0 && (
+              {aiRecommendations && aiRecommendations.length > 0 && (
                 <Card className="card-clean">
                   <CardHeader>
                     <CardTitle className="text-lg flex items-center gap-2">
@@ -1175,11 +1208,23 @@ const ProfilePage = () => {
                 </Card>
               )}
 
+              {/* Loading state */}
               {loadingExtras && (
                 <Card className="card-clean">
                   <CardContent className="p-6 text-center">
                     <div className="loading-shimmer rounded h-4 w-20 mx-auto mb-2"></div>
                     <p className="text-sm text-gray-600">Chargement des informations...</p>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* No data message */}
+              {!loadingExtras && !weatherInfo && !costOfLiving && !culturalTips && aiRecommendations.length === 0 && (
+                <Card className="card-clean">
+                  <CardContent className="p-6 text-center">
+                    <p className="text-sm text-gray-600">
+                      Aucune information supplémentaire disponible pour cette destination.
+                    </p>
                   </CardContent>
                 </Card>
               )}
