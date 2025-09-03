@@ -365,12 +365,12 @@ const PremiumModal = ({ isOpen, onClose, onSubscribe }) => {
 };
 
 // Transport mode selector with colorful icons
-const TransportModeSelector = ({ selectedMode, onModeChange }) => {
+const TransportModeSelector = ({ selectedMode, onModeChange, t }) => {
   const transportModes = [
-    { id: 'walking', icon: '🚶', label: 'À pied', className: 'transport-walking' },
-    { id: 'cycling', icon: '🚴', label: 'Vélo', className: 'transport-cycling' },
-    { id: 'driving', icon: '🚗', label: 'Voiture', className: 'transport-driving' },
-    { id: 'transit', icon: '🚌', label: 'Transport', className: 'transport-transit' }
+    { id: 'walking', icon: '🚶', label: t('walking'), className: 'transport-walking' },
+    { id: 'cycling', icon: '🚴', label: t('cycling'), className: 'transport-cycling' },
+    { id: 'driving', icon: '🚗', label: t('driving'), className: 'transport-driving' },
+    { id: 'transit', icon: '🚌', label: t('transit'), className: 'transport-transit' }
   ];
 
   return (
