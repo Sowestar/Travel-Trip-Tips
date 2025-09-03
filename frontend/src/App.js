@@ -315,19 +315,19 @@ const PremiumModal = ({ isOpen, onClose, onSubscribe }) => {
         <div className="space-y-3 mb-6">
           <div className="flex items-center gap-3">
             <CheckCircle className="h-5 w-5 text-green-500" />
-            <span>Sans publicités</span>
+            <span>{t('no_ads')}</span>
           </div>
           <div className="flex items-center gap-3">
             <CheckCircle className="h-5 w-5 text-green-500" />
-            <span>Itinéraires jour par jour</span>
+            <span>{t('daily_itineraries')}</span>
           </div>
           <div className="flex items-center gap-3">
             <CheckCircle className="h-5 w-5 text-green-500" />
-            <span>Accès hors ligne</span>
+            <span>{t('offline_access')}</span>
           </div>
           <div className="flex items-center gap-3">
             <CheckCircle className="h-5 w-5 text-green-500" />
-            <span>Recommandations IA avancées</span>
+            <span>{t('advanced_ai_recommendations')}</span>
           </div>
         </div>
 
