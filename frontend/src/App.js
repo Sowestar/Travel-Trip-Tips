@@ -1396,42 +1396,107 @@ const ProfilePage = () => {
                 </Card>
               )}
 
-              {/* Weather Information */}
-              {weatherInfo && (
-                <Card className="card-clean">
-                  <CardHeader>
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      ☀️ Météo
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    {weatherInfo.current ? (
-                      <div className="space-y-3">
-                        <div className="text-center">
-                          <div className="text-3xl font-bold text-blue-600">
-                            {weatherInfo.current.temperature}°C
-                          </div>
-                          <p className="text-sm text-gray-600 capitalize">
-                            {weatherInfo.current.condition?.replace('_', ' ') || 'N/A'}
-                          </p>
-                        </div>
-                        {weatherInfo.forecast && weatherInfo.forecast.length > 0 && (
-                          <div className="grid grid-cols-3 gap-2 text-xs">
-                            {weatherInfo.forecast.map((day, i) => (
-                              <div key={i} className="text-center p-2 bg-gray-50 rounded">
-                                <div className="font-medium">{day.day}</div>
-                                <div className="text-gray-600">{day.high}°/{day.low}°</div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="text-center text-gray-500">Données météo indisponibles</div>
-                    )}
-                  </CardContent>
-                </Card>
-              )}
+// Composant météo avancé avec graphiques
+const AdvancedWeatherInfo = ({ weatherInfo, destination }) => {
+  if (!weatherInfo) return null;
+
+  const { current, forecast, climate_info } = weatherInfo;
+
+  return (
+    <Card className="card-clean">
+      <CardHeader>
+        <CardTitle className="text-lg flex items-center gap-2">
+          ☀️ Météo - {destination}
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-4">
+          {/* Météo actuelle */}
+          {current && (
+            <div className="text-center p-4 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg">
+              <div className="text-4xl font-bold text-blue-600 mb-2">
+                {current.temperature}°C
+              </div>
+              <p className="text-sm text-blue-800 capitalize mb-2">
+                {current.condition?.replace('_', ' ') || 'N/A'}
+              </p>
+              <div className="grid grid-cols-2 gap-4 text-xs">
+                <div>
+                  <div className="text-blue-600">💧 Humidité</div>
+                  <div className="font-medium">{current.humidity}%</div>
+                </div>
+                <div>
+                  <div className="text-blue-600">💨 Vent</div>
+                  <div className="font-medium">{current.wind_speed} km/h</div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Prévisions 3 jours */}
+          {forecast && forecast.length > 0 && (
+            <div>
+              <h4 className="font-medium text-gray-800 mb-3">Prévisions</h4>
+              <div className="grid grid-cols-3 gap-2">
+                {forecast.map((day, i) => (
+                  <div key={i} className="text-center p-3 bg-gray-50 rounded-lg">
+                    <div className="text-xs font-medium text-gray-600 mb-1">{day.day}</div>
+                    <div className="text-sm font-bold text-gray-800">{day.high}°</div>
+                    <div className="text-xs text-gray-500">{day.low}°</div>
+                    <div className="text-xs mt-1 capitalize">
+                      {day.condition?.replace('_', ' ')}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Informations climatiques */}
+          {climate_info && (
+            <div>
+              <h4 className="font-medium text-gray-800 mb-3">Climat annuel</h4>
+              <div className="space-y-2 text-sm">
+                {climate_info.best_months && (
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Meilleurs mois :</span>
+                    <span className="font-medium text-green-600">{climate_info.best_months.join(', ')}</span>
+                  </div>
+                )}
+                {climate_info.rainy_season && (
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Saison des pluies :</span>
+                    <span className="font-medium text-blue-600">{climate_info.rainy_season.join(', ')}</span>
+                  </div>
+                )}
+                {climate_info.average_temp_range && (
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Températures :</span>
+                    <span className="font-medium">
+                      Été {climate_info.average_temp_range.summer} • Hiver {climate_info.average_temp_range.winter}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Recommandations basées sur la météo */}
+          <div className="p-3 bg-yellow-50 rounded-lg">
+            <h4 className="font-medium text-yellow-800 mb-2">💡 Recommandations météo</h4>
+            <div className="text-sm text-yellow-700">
+              {current?.condition === 'rainy' && "☔ Privilégiez les musées et activités intérieures"}
+              {current?.condition === 'sunny' && "☀️ Parfait pour les activités en plein air !"}
+              {current?.condition === 'cloudy' && "⛅ Idéal pour la visite des villes et monuments"}
+              {current?.temperature > 25 && " • Pensez à vous hydrater et chercher l'ombre"}
+              {current?.temperature < 10 && " • N'oubliez pas vos vêtements chauds"}
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
 
               {/* Cost of Living */}
               {costOfLiving && (
