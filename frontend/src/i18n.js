@@ -177,6 +177,17 @@ const resources = {
       "premium": "Premium",
       "inspiring_destinations": "Inspiring destinations",
       "my_travel_history": "My Travel History",
+      
+      // Premium Modal
+      "unlimited_access_exclusive": "Unlimited access and exclusive features",
+      "no_ads": "No ads",
+      "daily_itineraries": "Daily itineraries",
+      "offline_access": "Offline access", 
+      "advanced_ai_recommendations": "Advanced AI recommendations",
+      "per_month": "/month",
+      "per_year": "/year", 
+      "savings": "-30%",
+      "maybe_later": "Maybe later",
       "tagline": "Discover unique experiences tailored to your travel desires",
       "where_travel": "Where would you like to travel?",
       "enter_destination": "Enter your dream destination or use your location",
