@@ -50,9 +50,10 @@ const resources = {
       // Weather
       "weather_recommendations": "Recommandations météo",
       "indoor_activities": "Privilégiez les musées et activités intérieures",
-      "light_clothing": "Privilégiez les vêtements légers et la protection solaire",
-      "warm_clothing": "Prévoyez des vêtements chauds",
+      "light_clothing": "Parfait pour les activités en plein air !",
+      "warm_clothing": "N'oubliez pas vos vêtements chauds",
       "windproof_clothing": "Prévoyez des vêtements coupe-vent",
+      "local_time": "Heure locale",
       
       // Interests
       "culture": "Culture & Histoire",
