@@ -78,20 +78,23 @@ class GlobalDestinationsTester:
                 200
             )
             
-            if success and 'weather' in response:
-                weather = response['weather']
-                timezone_info = weather.get('timezone', {})
-                local_time = weather.get('local_time', '')
+            if success and 'local_time' in response:
+                local_time_info = response['local_time']
+                timezone_name = local_time_info.get('timezone', '')
+                local_time = local_time_info.get('local_time', '')
+                local_date = local_time_info.get('local_date', '')
                 
-                print(f"   Timezone: {timezone_info}")
+                print(f"   Timezone: {timezone_name}")
                 print(f"   Local time: {local_time}")
+                print(f"   Local date: {local_date}")
                 
                 # Check if timezone matches expected
-                if expected_timezone in str(timezone_info) or expected_country in str(timezone_info):
+                if expected_timezone in timezone_name:
                     print(f"   ✅ Correct timezone for {city}")
                     passed_tests += 1
                 else:
                     print(f"   ❌ Incorrect timezone for {city}")
+                    print(f"   Expected: {expected_timezone}, Got: {timezone_name}")
             else:
                 print(f"   ❌ Weather endpoint failed for {city}")
             
