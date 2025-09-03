@@ -539,6 +539,15 @@ const resources = {
       "per_year": "/Jahr",
       "savings": "-30%",
       "maybe_later": "Vielleicht später",
+      
+      // Toast Messages
+      "login_successful": "Anmeldung erfolgreich!",
+      "logout_successful": "Erfolgreich abgemeldet",
+      "connection_error": "Verbindungsfehler",
+      "rating_error": "Fehler beim Senden der Bewertung", 
+      "premium_activated": "Premium-Abonnement aktiviert",
+      "subscription_error": "Abonnement-Fehler",
+      "update_error": "Aktualisierungsfehler",
       "tagline": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
       "where_travel": "Wohin möchten Sie reisen?",
       "enter_destination": "Geben Sie Ihr Traumziel ein oder verwenden Sie Ihren Standort",
