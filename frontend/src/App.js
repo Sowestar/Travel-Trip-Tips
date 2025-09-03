@@ -1056,7 +1056,7 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime, t }) => {
     <Card className="card-clean">
       <CardHeader>
         <CardTitle className="text-lg flex items-center gap-2">
-          ☀️ Météo - {destination}
+          ☀️ {t('weather')} - {destination}
         </CardTitle>
         {localTime && (
           <div className="text-sm text-gray-600 flex items-center gap-2">
