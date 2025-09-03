@@ -147,7 +147,7 @@ const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className 
           {suggestions.length > 0 && (
             <div className="p-2 border-t border-gray-100 bg-gray-50">
               <div className="text-xs text-gray-500 text-center">
-                💡 Tapez n'importe quelle destination ou sélectionnez ci-dessus
+                💡 Plus de 50 villes mondiales disponibles • Tapez n'importe quelle destination
               </div>
             </div>
           )}
