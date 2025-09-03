@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-## user_problem_statement: "Implement enhanced features for Travel Trip and Tips (TTT): 1. Dynamic Homepage with Unsplash API for inspiring destination photos, 2. Authentication system using Emergent's Google social login, 3. Google Places test implementation for enhanced search, 4. Additional APIs (Numbeo, Wikivoyage), 5. Use Emergent LLM key for AI features. Implement ALL enhanced features in priority order."
+## user_problem_statement: "Continue TTT development: 1. PRIORITY: Complete data accuracy fixes (fallback logic for Naples and global destinations - weather, cost of living, cultural tips), 2. PRIORITY: Fix translation issues - ensure ALL content translates properly (currently only some titles translate to Spanish), 3. No API keys available for third-party integrations yet."
 
 ## backend:
   - task: "Dynamic Homepage API endpoints"
