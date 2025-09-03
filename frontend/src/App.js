@@ -1309,6 +1309,7 @@ const ProfilePage = () => {
       if (weatherRes.status === 'fulfilled') {
         console.log('Weather data loaded:', weatherRes.value.data.weather);
         setWeatherInfo(weatherRes.value.data.weather);
+        setLocalTime(weatherRes.value.data.local_time);
       } else {
         console.error('Weather API failed:', weatherRes.reason);
       }
