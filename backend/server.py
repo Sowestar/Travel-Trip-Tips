@@ -962,9 +962,28 @@ async def get_cultural_tips(city: str):
 # Weather Information (Mock Implementation)
 @api_router.get("/weather/{city}")
 async def get_weather_info(city: str):
-    """Get weather information for destination"""
+    """Get weather information for destination with local time"""
     try:
-        # Mock weather data - in real implementation would use weather API
+        from datetime import datetime, timezone, timedelta
+        import pytz
+        
+        # Timezone mapping for cities
+        city_timezones = {
+            "Paris": "Europe/Paris",
+            "Tokyo": "Asia/Tokyo", 
+            "New York": "America/New_York",
+            "London": "Europe/London",
+            "Barcelona": "Europe/Madrid",
+            "Rome": "Europe/Rome",
+            "Sydney": "Australia/Sydney",
+            "Dubai": "Asia/Dubai",
+            "Bangkok": "Asia/Bangkok",
+            "Singapore": "Asia/Singapore",
+            "Los Angeles": "America/Los_Angeles",
+            "Toronto": "America/Toronto"
+        }
+        
+        # Mock weather data avec plus de destinations
         mock_weather = {
             "Paris": {
                 "current": {
@@ -974,13 +993,13 @@ async def get_weather_info(city: str):
                     "wind_speed": 12
                 },
                 "forecast": [
-                    {"day": "Today", "high": 18, "low": 12, "condition": "cloudy"},
-                    {"day": "Tomorrow", "high": 20, "low": 14, "condition": "sunny"},
-                    {"day": "Day 3", "high": 16, "low": 10, "condition": "rainy"}
+                    {"day": "Aujourd'hui", "high": 18, "low": 12, "condition": "cloudy"},
+                    {"day": "Demain", "high": 20, "low": 14, "condition": "sunny"},
+                    {"day": "Après-demain", "high": 16, "low": 10, "condition": "rainy"}
                 ],
                 "climate_info": {
-                    "best_months": ["May", "June", "September", "October"],
-                    "rainy_season": ["November", "December", "January"],
+                    "best_months": ["Mai", "Juin", "Septembre", "Octobre"],
+                    "rainy_season": ["Novembre", "Décembre", "Janvier"],
                     "average_temp_range": {"summer": "25°C", "winter": "8°C"}
                 }
             },
@@ -992,14 +1011,86 @@ async def get_weather_info(city: str):
                     "wind_speed": 8
                 },
                 "forecast": [
-                    {"day": "Today", "high": 25, "low": 18, "condition": "sunny"},
-                    {"day": "Tomorrow", "high": 24, "low": 17, "condition": "partly_cloudy"},
-                    {"day": "Day 3", "high": 21, "low": 15, "condition": "rainy"}
+                    {"day": "Aujourd'hui", "high": 25, "low": 18, "condition": "sunny"},
+                    {"day": "Demain", "high": 24, "low": 17, "condition": "partly_cloudy"},
+                    {"day": "Après-demain", "high": 21, "low": 15, "condition": "rainy"}
                 ],
                 "climate_info": {
-                    "best_months": ["March", "April", "May", "October", "November"],
-                    "rainy_season": ["June", "July", "August"],
+                    "best_months": ["Mars", "Avril", "Mai", "Octobre", "Novembre"],
+                    "rainy_season": ["Juin", "Juillet", "Août"],
                     "average_temp_range": {"summer": "30°C", "winter": "10°C"}
+                }
+            },
+            "New York": {
+                "current": {
+                    "temperature": 18,
+                    "condition": "sunny",
+                    "humidity": 55,
+                    "wind_speed": 15
+                },
+                "forecast": [
+                    {"day": "Aujourd'hui", "high": 22, "low": 15, "condition": "sunny"},
+                    {"day": "Demain", "high": 19, "low": 12, "condition": "cloudy"},
+                    {"day": "Après-demain", "high": 24, "low": 17, "condition": "partly_cloudy"}
+                ],
+                "climate_info": {
+                    "best_months": ["Avril", "Mai", "Septembre", "Octobre"],
+                    "rainy_season": ["Juillet", "Août"],
+                    "average_temp_range": {"summer": "28°C", "winter": "2°C"}
+                }
+            },
+            "London": {
+                "current": {
+                    "temperature": 12,
+                    "condition": "cloudy",
+                    "humidity": 80,
+                    "wind_speed": 18
+                },
+                "forecast": [
+                    {"day": "Aujourd'hui", "high": 16, "low": 9, "condition": "rainy"},
+                    {"day": "Demain", "high": 14, "low": 8, "condition": "cloudy"},
+                    {"day": "Après-demain", "high": 17, "low": 11, "condition": "partly_cloudy"}
+                ],
+                "climate_info": {
+                    "best_months": ["Mai", "Juin", "Juillet", "Août"],
+                    "rainy_season": ["Octobre", "Novembre", "Décembre", "Janvier"],
+                    "average_temp_range": {"summer": "22°C", "winter": "7°C"}
+                }
+            },
+            "Barcelona": {
+                "current": {
+                    "temperature": 24,
+                    "condition": "sunny",
+                    "humidity": 60,
+                    "wind_speed": 10
+                },
+                "forecast": [
+                    {"day": "Aujourd'hui", "high": 27, "low": 20, "condition": "sunny"},
+                    {"day": "Demain", "high": 26, "low": 19, "condition": "partly_cloudy"},
+                    {"day": "Après-demain", "high": 25, "low": 18, "condition": "sunny"}
+                ],
+                "climate_info": {
+                    "best_months": ["Avril", "Mai", "Juin", "Septembre", "Octobre"],
+                    "rainy_season": ["Octobre", "Novembre"],
+                    "average_temp_range": {"summer": "29°C", "winter": "14°C"}
+                }
+            },
+            "Rome": {
+                "current": {
+                    "temperature": 21,
+                    "condition": "sunny",
+                    "humidity": 65,
+                    "wind_speed": 8
+                },
+                "forecast": [
+                    {"day": "Aujourd'hui", "high": 25, "low": 17, "condition": "sunny"},
+                    {"day": "Demain", "high": 23, "low": 16, "condition": "partly_cloudy"},
+                    {"day": "Après-demain", "high": 26, "low": 18, "condition": "sunny"}
+                ],
+                "climate_info": {
+                    "best_months": ["Avril", "Mai", "Juin", "Septembre", "Octobre"],
+                    "rainy_season": ["Novembre", "Décembre", "Janvier"],
+                    "average_temp_range": {"summer": "31°C", "winter": "12°C"}
                 }
             }
         }
@@ -1013,20 +1104,47 @@ async def get_weather_info(city: str):
                 "wind_speed": 10
             },
             "forecast": [
-                {"day": "Today", "high": 23, "low": 17, "condition": "sunny"},
-                {"day": "Tomorrow", "high": 24, "low": 18, "condition": "partly_cloudy"},
-                {"day": "Day 3", "high": 22, "low": 16, "condition": "cloudy"}
+                {"day": "Aujourd'hui", "high": 23, "low": 17, "condition": "sunny"},
+                {"day": "Demain", "high": 24, "low": 18, "condition": "partly_cloudy"},
+                {"day": "Après-demain", "high": 22, "low": 16, "condition": "cloudy"}
             ],
             "climate_info": {
-                "best_months": ["Spring", "Fall"],
+                "best_months": ["Printemps", "Automne"],
                 "rainy_season": ["Variable"],
                 "average_temp_range": {"summer": "25°C", "winter": "15°C"}
             }
         })
         
+        # Add local time information
+        local_time_info = None
+        timezone_name = city_timezones.get(city_key)
+        if timezone_name:
+            try:
+                tz = pytz.timezone(timezone_name)
+                local_time = datetime.now(tz)
+                local_time_info = {
+                    "local_time": local_time.strftime("%H:%M"),
+                    "local_date": local_time.strftime("%d/%m/%Y"),
+                    "timezone": timezone_name,
+                    "timezone_offset": local_time.strftime("%z")
+                }
+            except Exception as e:
+                logging.error(f"Timezone error for {city_key}: {e}")
+        
+        if not local_time_info:
+            # Fallback to UTC
+            utc_time = datetime.now(timezone.utc)
+            local_time_info = {
+                "local_time": utc_time.strftime("%H:%M"),
+                "local_date": utc_time.strftime("%d/%m/%Y"),
+                "timezone": "UTC",
+                "timezone_offset": "+0000"
+            }
+        
         return {
             "city": city,
             "weather": weather,
+            "local_time": local_time_info,
             "last_updated": datetime.now(timezone.utc).isoformat()
         }
         
