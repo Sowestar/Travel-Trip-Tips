@@ -65,13 +65,14 @@ const usePremiumStatus = () => {
   return { isPremium, loading, checkPremiumStatus };
 };
 
-// Clean logo component
-const TripTeaseLogo = () => (
-  <div className="triptease-logo">
-    <div className="triptease-icon">
-      <Plane className="h-5 w-5" />
+// Clean TTT logo component with new branding
+const TTTLogo = () => (
+  <div className="ttt-logo">
+    <div className="ttt-icon">
+      <div className="logo-globe">🌍</div>
     </div>
-    <span>TRIPTEASE</span>
+    <span className="logo-text">Travel Trip and Tips</span>
+    <span className="logo-subtext">TTT</span>
   </div>
 );
 
