@@ -1132,30 +1132,47 @@ const ProfilePage = () => {
                       />
                     </div>
 
-                    {/* Interests with colorful icons */}
+                    {/* Interests avec catégories détaillées */}
                     <div>
                       <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
                         <Star className="h-5 w-5 text-blue-500" />
-                        {t('interests')}
+                        Centres d'intérêt (sélection multiple)
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {interestOptions.map((interest) => (
-                          <Button
-                            key={interest.id}
-                            type="button"
-                            variant={profile.interests.includes(interest.id) ? "default" : "outline"}
-                            onClick={() => handleInterestToggle(interest.id)}
-                            className={`py-4 text-left justify-start ${
-                              profile.interests.includes(interest.id) 
-                                ? 'btn-cta' 
-                                : 'btn-secondary'
-                            }`}
-                          >
-                            <div className={`interest-icon ${interest.className} text-white mr-3`}>
-                              {interest.icon}
-                            </div>
-                            {interest.label}
-                          </Button>
+                        {detailedInterestOptions.map((interest) => (
+                          <div key={interest.id} className="interest-card">
+                            <Button
+                              type="button"
+                              variant={profile.interests.includes(interest.id) ? "default" : "outline"}
+                              onClick={() => handleInterestToggle(interest.id)}
+                              className={`w-full py-4 text-left justify-start ${
+                                profile.interests.includes(interest.id) 
+                                  ? 'btn-cta' 
+                                  : 'btn-secondary'
+                              }`}
+                            >
+                              <div className={`interest-icon ${interest.className} text-white mr-3`}>
+                                {interest.icon}
+                              </div>
+                              {interest.label}
+                            </Button>
+                            {/* Subcategories pour utilisateurs Premium */}
+                            {isPremium && profile.interests.includes(interest.id) && (
+                              <div className="mt-2 ml-4 space-y-1">
+                                <p className="text-xs font-medium text-gray-600 mb-2">Sous-catégories Premium :</p>
+                                <div className="flex flex-wrap gap-1">
+                                  {interest.subcategories.map((sub, index) => (
+                                    <span 
+                                      key={index}
+                                      className="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full"
+                                    >
+                                      {sub}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         ))}
                       </div>
                     </div>
