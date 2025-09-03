@@ -119,7 +119,7 @@ const resources = {
       "continue_adventure": "Continue the adventure",
       "new_search": "New search",
       
-      // Profile
+      // Profile Page Elements
       "tell_about_you": "Tell us about yourself",
       "personalize_experience": "Let's personalize your travel experience",
       "number_travelers": "Number of travelers",
@@ -128,6 +128,35 @@ const resources = {
       "no": "No",
       "interests": "Interests (multiple selection)",
       "discover_activities": "Discover my activities",
+      
+      // Traveler Types
+      "travel_type": "Travel type",
+      "solo": "Solo",
+      "couple": "Couple",
+      "family": "Family", 
+      "group": "Group",
+      
+      // Transport Mode
+      "preferred_transport": "Preferred transport mode",
+      
+      // Sidebar Information
+      "cultural_tips": "Cultural tips",
+      "cost_of_living": "Cost of living",
+      "currency": "Currency",
+      "tipping": "Tipping",
+      "good_to_know": "Good to know",
+      "overall": "Overall",
+      "restaurants": "Restaurants",
+      "housing": "Housing", 
+      "cost_data_unavailable": "Cost data unavailable",
+      "destination_info_loading": "Destination information loading...",
+      
+      // Weather
+      "weather_recommendations": "Weather recommendations",
+      "indoor_activities": "Favor museums and indoor activities",
+      "light_clothing": "Favor light clothing and sun protection",
+      "warm_clothing": "Pack warm clothing",
+      "windproof_clothing": "Pack windproof clothing",
       
       // Interests
       "culture": "Culture & History",
