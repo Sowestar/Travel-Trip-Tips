@@ -165,6 +165,7 @@ const resources = {
       "history": "History",
       "premium": "Premium",
       "inspiring_destinations": "Inspiring destinations",
+      "my_travel_history": "My Travel History",
       "tagline": "Discover unique experiences tailored to your travel desires",
       "where_travel": "Where would you like to travel?",
       "enter_destination": "Enter your dream destination or use your location",
