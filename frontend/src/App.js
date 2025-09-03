@@ -1528,7 +1528,11 @@ const ProfilePage = () => {
             <div className="lg:col-span-1 space-y-6">
               {/* Weather Information avancée */}
               {weatherInfo && (
-                <AdvancedWeatherInfo weatherInfo={weatherInfo} destination={destination} />
+                <AdvancedWeatherInfo 
+                  weatherInfo={weatherInfo} 
+                  destination={destination} 
+                  localTime={localTime}
+                />
               )}
 
               {/* Cost of Living */}
