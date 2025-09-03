@@ -1520,7 +1520,7 @@ const ProfilePage = () => {
                       type="submit"
                       className="w-full py-6 text-lg btn-cta font-semibold"
                     >
-                      Découvrir mes activités
+                      {t('discover_activities')}
                     </Button>
                   </form>
                 </CardContent>
