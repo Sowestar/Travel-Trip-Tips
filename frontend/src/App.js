@@ -1828,6 +1828,18 @@ const ResultsPage = () => {
                     <div className="flex flex-wrap gap-2 mb-4">
                       <ShareActivity activity={activity} />
                       <ActivityFeedback activity={activity} userSession={userSession} />
+                      {/* Bouton Ajouter à Google Maps */}
+                      {activity.google_maps_url && (
+                        <Button
+                          onClick={() => window.open(activity.google_maps_url, '_blank')}
+                          variant="outline"
+                          size="sm"
+                          className="flex items-center gap-2 text-blue-600 border-blue-200 hover:bg-blue-50"
+                        >
+                          <MapPin className="h-4 w-4" />
+                          Ajouter à Google Maps 🚩
+                        </Button>
+                      )}
                     </div>
 
                     {/* Affiliate Links */}
