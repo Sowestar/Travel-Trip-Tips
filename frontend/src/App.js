@@ -151,6 +151,16 @@ function debounce(func, wait) {
   };
 }
 
+// Generate unique session ID
+const getUserSession = () => {
+  let session = localStorage.getItem('triptease_session');
+  if (!session) {
+    session = 'user_' + Math.random().toString(36).substr(2, 9);
+    localStorage.setItem('triptease_session', session);
+  }
+  return session;
+};
+
 // Premium status hook
 const usePremiumStatus = () => {
   const [isPremium, setIsPremium] = useState(false);
