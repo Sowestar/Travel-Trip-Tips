@@ -5,8 +5,15 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 const resources = {
   fr: {
     translation: {
-      // Navigation
-      "welcome": "Bienvenue sur TRIPTEASE",
+      // Navigation & Homepage
+      "login": "Se connecter",
+      "logout": "Se déconnecter", 
+      "discover_unique_experiences": "Découvrez des expériences uniques adaptées à vos envies de voyage",
+      "use_my_location": "Utiliser ma position",
+      "start_my_journey": "Commencer mon voyage",
+      "history": "Historique",
+      "premium": "Premium",
+      "inspiring_destinations": "Destinations inspirantes",
       "tagline": "Découvrez des expériences uniques adaptées à vos envies de voyage",
       "where_travel": "Où souhaitez-vous voyager ?",
       "enter_destination": "Entrez votre destination de rêve ou utilisez votre position",
