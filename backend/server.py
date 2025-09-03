@@ -34,6 +34,69 @@ def load_world_cities():
     except Exception as e:
         logging.error(f"Error loading world cities database: {e}")
 
+def get_country_from_city(city_name: str) -> Optional[str]:
+    """Get country code from city name using world cities database and fallback logic"""
+    if not city_name:
+        return None
+    
+    city_key = city_name.split(",")[0].strip().lower()
+    
+    # First try exact match in world cities database
+    if WORLD_CITIES:
+        for world_city in WORLD_CITIES:
+            if world_city.get('name', '').lower() == city_key:
+                return world_city.get('country', '')
+    
+    # Fallback with common city-country mappings
+    city_country_map = {
+        # Major Italian cities
+        'naples': 'IT', 'napoli': 'IT', 'milan': 'IT', 'milano': 'IT', 'florence': 'IT', 
+        'firenze': 'IT', 'venice': 'IT', 'venezia': 'IT', 'bologna': 'IT', 'turin': 'IT',
+        'torino': 'IT', 'genoa': 'IT', 'genova': 'IT', 'palermo': 'IT', 'catania': 'IT',
+        
+        # Major French cities
+        'paris': 'FR', 'lyon': 'FR', 'marseille': 'FR', 'nice': 'FR', 'toulouse': 'FR',
+        'bordeaux': 'FR', 'lille': 'FR', 'strasbourg': 'FR', 'nantes': 'FR', 'montpellier': 'FR',
+        
+        # Major Spanish cities
+        'madrid': 'ES', 'barcelona': 'ES', 'valencia': 'ES', 'seville': 'ES', 'sevilla': 'ES',
+        'bilbao': 'ES', 'granada': 'ES', 'malaga': 'ES', 'zaragoza': 'ES', 'murcia': 'ES',
+        
+        # Major German cities
+        'berlin': 'DE', 'munich': 'DE', 'münchen': 'DE', 'hamburg': 'DE', 'frankfurt': 'DE',
+        'cologne': 'DE', 'köln': 'DE', 'dresden': 'DE', 'dortmund': 'DE', 'düsseldorf': 'DE',
+        
+        # Major UK cities
+        'london': 'GB', 'manchester': 'GB', 'birmingham': 'GB', 'liverpool': 'GB', 
+        'edinburgh': 'GB', 'glasgow': 'GB', 'bristol': 'GB', 'leeds': 'GB',
+        
+        # Other European cities
+        'amsterdam': 'NL', 'rotterdam': 'NL', 'utrecht': 'NL', 'eindhoven': 'NL',
+        'brussels': 'BE', 'antwerp': 'BE', 'ghent': 'BE', 'bruges': 'BE',
+        'zurich': 'CH', 'geneva': 'CH', 'basel': 'CH', 'bern': 'CH',
+        'vienna': 'AT', 'salzburg': 'AT', 'innsbruck': 'AT', 'graz': 'AT',
+        
+        # Major Asian cities
+        'tokyo': 'JP', 'osaka': 'JP', 'kyoto': 'JP', 'yokohama': 'JP', 'nagoya': 'JP',
+        'beijing': 'CN', 'shanghai': 'CN', 'guangzhou': 'CN', 'shenzhen': 'CN', 'chengdu': 'CN',
+        'seoul': 'KR', 'busan': 'KR', 'incheon': 'KR', 'daegu': 'KR',
+        'mumbai': 'IN', 'delhi': 'IN', 'bangalore': 'IN', 'chennai': 'IN', 'kolkata': 'IN',
+        'bangkok': 'TH', 'singapore': 'SG', 'hong kong': 'HK', 'taipei': 'TW',
+        
+        # Major US cities
+        'new york': 'US', 'los angeles': 'US', 'chicago': 'US', 'miami': 'US', 'seattle': 'US',
+        'san francisco': 'US', 'boston': 'US', 'washington': 'US', 'philadelphia': 'US',
+        'toronto': 'CA', 'vancouver': 'CA', 'montreal': 'CA', 'calgary': 'CA',
+        
+        # Major cities in other continents
+        'sydney': 'AU', 'melbourne': 'AU', 'brisbane': 'AU', 'perth': 'AU', 'adelaide': 'AU',
+        'auckland': 'NZ', 'wellington': 'NZ', 'christchurch': 'NZ',
+        'cairo': 'EG', 'cape town': 'ZA', 'johannesburg': 'ZA', 'marrakech': 'MA', 'casablanca': 'MA',
+        'dubai': 'AE', 'abu dhabi': 'AE', 'doha': 'QA', 'riyadh': 'SA', 'kuwait city': 'KW'
+    }
+    
+    return city_country_map.get(city_key)
+
 # Load cities on startup
 load_world_cities()
 
