@@ -963,7 +963,7 @@ const HomePage = () => {
           {/* Dynamic inspiring destinations */}
           <div className="mt-16">
             <h2 className="text-2xl font-bold text-center mb-8 text-gray-900">
-              Destinations inspirantes
+              {t('inspiring_destinations')}
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {inspiringDestinations.map((dest, i) => (
