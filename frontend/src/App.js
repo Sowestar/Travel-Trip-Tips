@@ -1409,10 +1409,10 @@ const ProfilePage = () => {
                       </h3>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                         {[
-                          { count: 1, icon: '👤', label: 'Solo', className: 'traveler-solo' },
-                          { count: 2, icon: '❤️', label: 'Couple', className: 'traveler-couple' },
-                          { count: 3, icon: '👨‍👩‍👧', label: 'Famille', className: 'traveler-family' },
-                          { count: 4, icon: '👥', label: 'Groupe', className: 'traveler-group' }
+                          { count: 1, icon: '👤', label: t('solo'), className: 'traveler-solo' },
+                          { count: 2, icon: '❤️', label: t('couple'), className: 'traveler-couple' },
+                          { count: 3, icon: '👨‍👩‍👧', label: t('family'), className: 'traveler-family' },
+                          { count: 4, icon: '👥', label: t('group'), className: 'traveler-group' }
                         ].map((traveler) => (
                           <Button
                             key={traveler.count}
