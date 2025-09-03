@@ -969,13 +969,10 @@ const HomePage = () => {
             </div>
           </div>
 
-          {/* Clean AdMob placeholder (only if not premium) */}
-          {!isPremium && (
-            <div className="admob-placeholder">
-              <p className="text-sm font-medium">📱 Publicité voyage ciblée</p>
-              <p className="text-xs mt-1">Vols • Hôtels • Activités locales</p>
-            </div>
-          )}
+          {/* Bandeau AdMob en bas de la page d'accueil */}
+          <div className="mt-12">
+            <AdMobBanner type="banner" className="rounded-lg" />
+          </div>
         </div>
       </div>
 
