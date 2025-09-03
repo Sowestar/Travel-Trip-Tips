@@ -1586,17 +1586,17 @@ const ProfilePage = () => {
                     <div className="space-y-3 text-sm">
                       {culturalTips.currency && (
                         <div>
-                          <strong>Monnaie :</strong> {culturalTips.currency}
+                          <strong>{t('currency')} :</strong> {culturalTips.currency}
                         </div>
                       )}
                       {culturalTips.tipping && (
                         <div>
-                          <strong>Pourboires :</strong> {culturalTips.tipping}
+                          <strong>{t('tipping')} :</strong> {culturalTips.tipping}
                         </div>
                       )}
                       {culturalTips.cultural_norms && culturalTips.cultural_norms.length > 0 && (
                         <div>
-                          <strong>À savoir :</strong>
+                          <strong>{t('good_to_know')} :</strong>
                           <ul className="mt-1 space-y-1">
                             {culturalTips.cultural_norms.slice(0, 2).map((norm, i) => (
                               <li key={i} className="text-xs text-gray-600">• {norm}</li>
