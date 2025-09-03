@@ -794,134 +794,134 @@ async def get_cultural_tips(city: str):
         mock_cultural_tips = {
             "Paris": {
                 "currency": "Euro (EUR)",
-                "language": "French",
-                "tipping": "10-15% in restaurants, round up for taxis",
-                "dress_code": "Smart casual, avoid overly casual clothing in restaurants",
+                "language": "Français",
+                "tipping": "10-15% dans les restaurants, arrondir pour les taxis",
+                "dress_code": "Tenue décontractée chic, éviter les vêtements trop décontractés dans les restaurants",
                 "cultural_norms": [
-                    "Greet shopkeepers when entering and leaving stores",
-                    "Say 'Bonjour' before asking questions",
-                    "Dinner is typically served after 8 PM",
-                    "Public displays of affection are common and accepted"
+                    "Saluer les commerçants en entrant et sortant des magasins",
+                    "Dire 'Bonjour' avant de poser une question",
+                    "Le dîner est généralement servi après 20h",
+                    "Les démonstrations d'affection en public sont courantes et acceptées"
                 ],
                 "safety_tips": [
-                    "Be aware of pickpockets in tourist areas",
-                    "Keep valuables secure on public transport",
-                    "Emergency number: 112"
+                    "Attention aux pickpockets dans les zones touristiques",
+                    "Gardez vos objets de valeur en sécurité dans les transports",
+                    "Numéro d'urgence : 112"
                 ],
                 "local_customs": [
-                    "Shake hands when meeting someone",
-                    "Kiss on both cheeks among friends",
-                    "Wait to be seated in restaurants"
+                    "Se serrer la main en rencontrant quelqu'un",
+                    "Faire la bise sur les deux joues entre amis",
+                    "Attendre d'être placé dans les restaurants"
                 ]
             },
             "Tokyo": {
-                "currency": "Japanese Yen (JPY)",
-                "language": "Japanese",
-                "tipping": "Tipping is not customary and can be considered rude",
-                "dress_code": "Conservative, clean and neat appearance is important",
+                "currency": "Yen japonais (JPY)",
+                "language": "Japonais",
+                "tipping": "Le pourboire n'est pas coutumier et peut être considéré comme impoli",
+                "dress_code": "Conservateur, apparence propre et soignée importante",
                 "cultural_norms": [
-                    "Bow when greeting people",
-                    "Remove shoes when entering homes and some restaurants",
-                    "Don't eat or drink while walking",
-                    "Keep voices low on public transport"
+                    "S'incliner en saluant les gens",
+                    "Enlever ses chaussures en entrant dans les maisons et certains restaurants",
+                    "Ne pas manger ou boire en marchant",
+                    "Garder la voix basse dans les transports publics"
                 ],
                 "safety_tips": [
-                    "Japan is very safe, low crime rate",
-                    "Carry cash as many places don't accept cards",
-                    "Emergency number: 110 (police), 119 (fire/ambulance)"
+                    "Le Japon est très sûr, taux de criminalité faible",
+                    "Avoir de l'argent liquide car beaucoup d'endroits n'acceptent pas les cartes",
+                    "Numéros d'urgence : 110 (police), 119 (pompiers/ambulance)"
                 ],
                 "local_customs": [
-                    "Business cards are exchanged with both hands",
-                    "Don't point with chopsticks",
-                    "Slurping noodles is acceptable"
+                    "Les cartes de visite s'échangent avec les deux mains",
+                    "Ne pas pointer avec les baguettes",
+                    "Aspirer les nouilles bruyamment est acceptable"
                 ]
             },
             "New York": {
-                "currency": "US Dollar (USD)",
-                "language": "English",
-                "tipping": "18-20% in restaurants, $1-2 per drink at bars",
-                "dress_code": "Varies by neighborhood, generally casual to smart casual",
+                "currency": "Dollar américain (USD)",
+                "language": "Anglais",
+                "tipping": "18-20% dans les restaurants, 1-2$ par verre dans les bars",
+                "dress_code": "Varie selon le quartier, généralement décontracté à décontracté chic",
                 "cultural_norms": [
-                    "Fast-paced lifestyle, people walk quickly",
-                    "Direct communication style",
-                    "Diverse, multicultural environment",
-                    "24/7 city that never sleeps"
+                    "Mode de vie rapide, les gens marchent vite",
+                    "Style de communication direct",
+                    "Environnement diversifié et multiculturel",
+                    "Ville qui ne dort jamais, active 24h/24"
                 ],
                 "safety_tips": [
-                    "Stay aware of surroundings, especially at night",
-                    "Use official yellow taxis or ride-sharing apps",
-                    "Emergency number: 911"
+                    "Rester conscient de son environnement, surtout la nuit",
+                    "Utiliser les taxis jaunes officiels ou les apps de covoiturage",
+                    "Numéro d'urgence : 911"
                 ],
                 "local_customs": [
-                    "Stand right on escalators, walk left",
-                    "Don't block subway doors",
-                    "Small talk with strangers is common"
+                    "Se tenir à droite sur les escalators, marcher à gauche",
+                    "Ne pas bloquer les portes du métro",
+                    "Les conversations avec les inconnus sont courantes"
                 ]
             },
             "London": {
-                "currency": "British Pound (GBP)",
-                "language": "English",
-                "tipping": "10-15% in restaurants if service charge not included",
-                "dress_code": "Smart casual, dress up for fine dining and theatre",
+                "currency": "Livre sterling (GBP)",
+                "language": "Anglais",
+                "tipping": "10-15% dans les restaurants si frais de service non inclus",
+                "dress_code": "Tenue décontractée chic, s'habiller pour les restaurants fins et théâtres",
                 "cultural_norms": [
-                    "Queue politely and wait your turn",
-                    "Say 'please' and 'thank you' frequently",
-                    "Pub culture is central to social life",
-                    "Weather is a common conversation topic"
+                    "Faire la queue poliment et attendre son tour",
+                    "Dire 'please' et 'thank you' fréquemment",
+                    "La culture pub est centrale dans la vie sociale",
+                    "La météo est un sujet de conversation courant"
                 ],
                 "safety_tips": [
-                    "Generally safe, watch for pickpockets in tourist areas",
-                    "Mind the gap on the Underground",
-                    "Emergency number: 999"
+                    "Généralement sûr, attention aux pickpockets dans les zones touristiques",
+                    "Attention à l'écart dans le métro (Mind the gap)",
+                    "Numéro d'urgence : 999"
                 ],
                 "local_customs": [
-                    "Shake hands when meeting someone",
-                    "Queue for everything, never push in",
-                    "Buy a round of drinks when in a group"
+                    "Se serrer la main en rencontrant quelqu'un",
+                    "Faire la queue pour tout, ne jamais resquiller",
+                    "Payer une tournée quand on est en groupe"
                 ]
             },
             "Barcelona": {
                 "currency": "Euro (EUR)",
-                "language": "Spanish/Catalan",
-                "tipping": "5-10% in restaurants, round up for taxis",
-                "dress_code": "Stylish casual, dress up for dinner",
+                "language": "Espagnol/Catalan",
+                "tipping": "5-10% dans les restaurants, arrondir pour les taxis",
+                "dress_code": "Décontracté élégant, s'habiller pour le dîner",
                 "cultural_norms": [
-                    "Late dining - dinner often starts at 9-10 PM",
-                    "Siesta time (2-5 PM) many shops close",
-                    "Catalans are proud of their culture and language",
-                    "Beach culture is important"
+                    "Dîner tardif - le dîner commence souvent à 21h-22h",
+                    "Heure de la sieste (14h-17h) beaucoup de magasins ferment",
+                    "Les Catalans sont fiers de leur culture et langue",
+                    "La culture de plage est importante"
                 ],
                 "safety_tips": [
-                    "Watch for pickpockets on Las Ramblas",
-                    "Don't leave bags unattended on the beach", 
-                    "Emergency number: 112"
+                    "Attention aux pickpockets sur Las Ramblas",
+                    "Ne pas laisser ses affaires sans surveillance sur la plage",
+                    "Numéro d'urgence : 112"
                 ],
                 "local_customs": [
-                    "Kiss on both cheeks when greeting friends",
-                    "Learn a few words in Catalan",
-                    "Enjoy tapas culture - small plates to share"
+                    "Faire la bise sur les deux joues en saluant les amis",
+                    "Apprendre quelques mots en catalan",
+                    "Profiter de la culture des tapas - petits plats à partager"
                 ]
             },
             "Rome": {
                 "currency": "Euro (EUR)",
-                "language": "Italian",
-                "tipping": "Round up the bill, 10% in restaurants",
-                "dress_code": "Cover shoulders and knees in churches",
+                "language": "Italien",
+                "tipping": "Arrondir l'addition, 10% dans les restaurants",
+                "dress_code": "Couvrir épaules et genoux dans les églises",
                 "cultural_norms": [
-                    "Respect historical sites and monuments",
-                    "Lunch break (riposo) 1-4 PM many places close",
-                    "Dinner is typically late, after 8 PM",
-                    "Passionate about food and football"
+                    "Respecter les sites historiques et monuments",
+                    "Pause déjeuner (riposo) 13h-16h beaucoup d'endroits ferment",
+                    "Le dîner est généralement tardif, après 20h",
+                    "Passionnés de nourriture et de football"
                 ],
                 "safety_tips": [
-                    "Beware of pickpockets near major attractions",
-                    "Watch for scam artists around tourist sites",
-                    "Emergency number: 112"
+                    "Attention aux pickpockets près des attractions principales",
+                    "Méfiez-vous des arnaqueurs autour des sites touristiques",
+                    "Numéro d'urgence : 112"
                 ],
                 "local_customs": [
-                    "Greet with 'Ciao' or handshake",
-                    "Don't order cappuccino after meals",
-                    "Stand at the bar for cheaper coffee"
+                    "Saluer avec 'Ciao' ou poignée de main",
+                    "Ne pas commander de cappuccino après les repas",
+                    "Rester au bar pour un café moins cher"
                 ]
             }
         }
