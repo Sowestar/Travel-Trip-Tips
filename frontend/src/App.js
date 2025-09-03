@@ -1471,6 +1471,7 @@ const ProfilePage = () => {
                       <TransportModeSelector 
                         selectedMode={profile.transport_mode}
                         onModeChange={(mode) => setProfile(prev => ({ ...prev, transport_mode: mode }))}
+                        t={t}
                       />
                     </div>
 
