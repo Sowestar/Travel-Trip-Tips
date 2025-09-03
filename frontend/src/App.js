@@ -1365,11 +1365,16 @@ const ProfilePage = () => {
                       type="submit"
                       className="w-full py-6 text-lg btn-cta font-semibold"
                     >
-                      {t('discover_activities')}
+                      Découvrir mes activités
                     </Button>
                   </form>
                 </CardContent>
               </Card>
+              
+              {/* Bandeau AdMob sur la page de qualification */}
+              <div className="mt-6">
+                <AdMobBanner type="large" className="rounded-lg" />
+              </div>
             </div>
 
             {/* Destination information sidebar */}
