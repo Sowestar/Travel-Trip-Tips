@@ -673,20 +673,30 @@ async def places_autocomplete(query: str, types: str = "cities"):
             
             # Recherche dans la base mondiale (optimisée pour performance)
             matches = []
-            for city in WORLD_CITIES[:50000]:  # Limiter pour performance (top 50k villes)
-                city_name_lower = city.get('name', '').lower()
+            query_words = query_lower.split()
+            
+            # Recherche plus efficace avec plusieurs passes
+            for city in WORLD_CITIES:  # Recherche dans toute la base
+                city_name = city.get('name', '')
+                city_name_lower = city_name.lower()
                 country_code = city.get('country', '')
                 country_name = COUNTRY_NAMES.get(country_code, country_code)
                 
-                # Correspondance exacte (priorité haute)
+                # Pass 1: Correspondance exacte de début (priorité maximale)
                 if city_name_lower.startswith(query_lower):
-                    matches.append((city, 1))  # Priorité 1 (exacte)
+                    matches.append((city, 1))
+                # Pass 2: Correspondance exacte partielle (priorité haute)
                 elif query_lower in city_name_lower:
-                    matches.append((city, 2))  # Priorité 2 (contient)
+                    matches.append((city, 2))
+                # Pass 3: Correspondance de mots (priorité moyenne)
                 elif any(word.startswith(query_lower) for word in city_name_lower.split()):
-                    matches.append((city, 3))  # Priorité 3 (mot commence par)
+                    matches.append((city, 3))
+                # Pass 4: Recherche fuzzy dans les mots (priorité basse)
+                elif any(any(query_word in word for query_word in query_words) for word in city_name_lower.split()):
+                    matches.append((city, 4))
                     
-                if len(matches) >= 50:  # Limiter les résultats
+                # Arrêter après 100 résultats pour performance
+                if len(matches) >= 100:
                     break
             
             # Trier par priorité et formater les résultats
