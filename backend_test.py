@@ -259,6 +259,340 @@ class TripteaseAPITester:
         print("✅ All languages tested successfully")
         return True
 
+    # ========== NEW TTT ENHANCED FEATURES TESTS ==========
+    
+    def test_inspiring_destinations(self):
+        """Test Dynamic Homepage API - inspiring destinations endpoint"""
+        print(f"\n🏞️ Testing Dynamic Homepage - Inspiring Destinations")
+        
+        success, response = self.run_test(
+            "Dynamic Homepage - Inspiring Destinations",
+            "GET",
+            "inspiring-destinations",
+            200,
+            params={"count": 8}
+        )
+        
+        if success and 'inspiring_destinations' in response:
+            destinations = response['inspiring_destinations']
+            print(f"   Retrieved {len(destinations)} inspiring destinations")
+            
+            # Validate structure
+            if len(destinations) > 0:
+                dest = destinations[0]
+                required_fields = ['destination_name', 'image_url', 'clickable']
+                missing_fields = [field for field in required_fields if field not in dest]
+                
+                if missing_fields:
+                    print(f"   ⚠️  Missing fields in destination: {missing_fields}")
+                    return False
+                else:
+                    print(f"   ✅ Destination structure valid")
+                    print(f"   Sample destination: {dest['destination_name']}")
+                    return True
+        
+        return success
+
+    def test_auth_redirect_url(self):
+        """Test Authentication - Get redirect URL endpoint"""
+        print(f"\n🔐 Testing Authentication - Redirect URL")
+        
+        success, response = self.run_test(
+            "Authentication - Get Redirect URL",
+            "GET",
+            "auth/redirect-url",
+            200
+        )
+        
+        if success and 'auth_url' in response:
+            auth_url = response['auth_url']
+            print(f"   Auth URL: {auth_url}")
+            
+            # Validate URL structure
+            if 'auth.emergentagent.com' in auth_url and 'redirect=' in auth_url:
+                print(f"   ✅ Auth URL structure valid")
+                return True
+            else:
+                print(f"   ❌ Invalid auth URL structure")
+                return False
+        
+        return success
+
+    def test_auth_me(self):
+        """Test Authentication - Current user endpoint"""
+        print(f"\n👤 Testing Authentication - Current User")
+        
+        success, response = self.run_test(
+            "Authentication - Current User",
+            "GET",
+            "auth/me",
+            200
+        )
+        
+        if success and 'authenticated' in response:
+            is_authenticated = response['authenticated']
+            print(f"   Authenticated: {is_authenticated}")
+            
+            # For unauthenticated users, should return false
+            if not is_authenticated and response.get('user') is None:
+                print(f"   ✅ Unauthenticated user response valid")
+                return True
+            elif is_authenticated and 'user' in response:
+                print(f"   ✅ Authenticated user response valid")
+                return True
+            else:
+                print(f"   ❌ Invalid auth response structure")
+                return False
+        
+        return success
+
+    def test_places_autocomplete(self):
+        """Test Google Places Test API - autocomplete endpoint"""
+        print(f"\n🔍 Testing Google Places - Autocomplete")
+        
+        test_queries = ["Paris", "Tokyo", "New York", "London"]
+        
+        for query in test_queries:
+            success, response = self.run_test(
+                f"Places Autocomplete - {query}",
+                "GET",
+                "places/autocomplete",
+                200,
+                params={"query": query, "types": "cities"}
+            )
+            
+            if not success:
+                print(f"❌ Failed for query: {query}")
+                return False
+            
+            if 'predictions' in response and 'status' in response:
+                predictions = response['predictions']
+                status = response['status']
+                print(f"   Query '{query}': {len(predictions)} results, status: {status}")
+                
+                # Validate prediction structure
+                if len(predictions) > 0:
+                    prediction = predictions[0]
+                    required_fields = ['place_id', 'description', 'structured_formatting']
+                    missing_fields = [field for field in required_fields if field not in prediction]
+                    
+                    if missing_fields:
+                        print(f"   ⚠️  Missing fields in prediction: {missing_fields}")
+                        return False
+                    else:
+                        print(f"   Sample result: {prediction['description']}")
+            else:
+                print(f"   ❌ Invalid response structure for query: {query}")
+                return False
+        
+        print("✅ All autocomplete queries tested successfully")
+        return True
+
+    def test_cost_of_living(self):
+        """Test Enhanced APIs - Cost of Living endpoint"""
+        print(f"\n💰 Testing Enhanced APIs - Cost of Living")
+        
+        test_cities = ["Paris", "Tokyo", "New York", "London"]
+        
+        for city in test_cities:
+            success, response = self.run_test(
+                f"Cost of Living - {city}",
+                "GET",
+                f"cost-of-living/{city}",
+                200,
+                params={"origin_country": "France"}
+            )
+            
+            if not success:
+                print(f"❌ Failed for city: {city}")
+                return False
+            
+            if 'city' in response and 'cost_data' in response:
+                cost_data = response['cost_data']
+                print(f"   {city} cost index: {cost_data.get('cost_index', 'N/A')}")
+                
+                # Validate cost data structure
+                required_fields = ['cost_index', 'rent_index', 'restaurant_price_index', 'comparison_to_origin']
+                missing_fields = [field for field in required_fields if field not in cost_data]
+                
+                if missing_fields:
+                    print(f"   ⚠️  Missing fields in cost data: {missing_fields}")
+                    return False
+                else:
+                    comparison = cost_data['comparison_to_origin']
+                    print(f"   Overall comparison: {comparison.get('overall', 'N/A')}")
+            else:
+                print(f"   ❌ Invalid response structure for city: {city}")
+                return False
+        
+        print("✅ All cost of living queries tested successfully")
+        return True
+
+    def test_cultural_tips(self):
+        """Test Enhanced APIs - Cultural Tips endpoint"""
+        print(f"\n🌍 Testing Enhanced APIs - Cultural Tips")
+        
+        test_cities = ["Paris", "Tokyo", "New York", "London"]
+        
+        for city in test_cities:
+            success, response = self.run_test(
+                f"Cultural Tips - {city}",
+                "GET",
+                f"cultural-tips/{city}",
+                200
+            )
+            
+            if not success:
+                print(f"❌ Failed for city: {city}")
+                return False
+            
+            if 'city' in response and 'cultural_info' in response:
+                cultural_info = response['cultural_info']
+                print(f"   {city} currency: {cultural_info.get('currency', 'N/A')}")
+                
+                # Validate cultural info structure
+                required_fields = ['currency', 'language', 'tipping', 'cultural_norms', 'safety_tips']
+                missing_fields = [field for field in required_fields if field not in cultural_info]
+                
+                if missing_fields:
+                    print(f"   ⚠️  Missing fields in cultural info: {missing_fields}")
+                    return False
+                else:
+                    norms_count = len(cultural_info.get('cultural_norms', []))
+                    print(f"   Cultural norms provided: {norms_count}")
+            else:
+                print(f"   ❌ Invalid response structure for city: {city}")
+                return False
+        
+        print("✅ All cultural tips queries tested successfully")
+        return True
+
+    def test_weather_info(self):
+        """Test Enhanced APIs - Weather Information endpoint"""
+        print(f"\n🌤️ Testing Enhanced APIs - Weather Information")
+        
+        test_cities = ["Paris", "Tokyo", "London"]
+        
+        for city in test_cities:
+            success, response = self.run_test(
+                f"Weather Info - {city}",
+                "GET",
+                f"weather/{city}",
+                200
+            )
+            
+            if not success:
+                print(f"❌ Failed for city: {city}")
+                return False
+            
+            if 'city' in response and 'weather' in response:
+                weather = response['weather']
+                current = weather.get('current', {})
+                print(f"   {city} current temp: {current.get('temperature', 'N/A')}°C")
+                
+                # Validate weather structure
+                required_fields = ['current', 'forecast', 'climate_info']
+                missing_fields = [field for field in required_fields if field not in weather]
+                
+                if missing_fields:
+                    print(f"   ⚠️  Missing fields in weather: {missing_fields}")
+                    return False
+                else:
+                    forecast_days = len(weather.get('forecast', []))
+                    print(f"   Forecast days: {forecast_days}")
+            else:
+                print(f"   ❌ Invalid response structure for city: {city}")
+                return False
+        
+        print("✅ All weather info queries tested successfully")
+        return True
+
+    def test_ai_recommendations(self):
+        """Test AI Recommendations with Emergent LLM endpoint"""
+        print(f"\n🤖 Testing AI Recommendations - Emergent LLM Integration")
+        
+        test_destinations = ["Paris", "Tokyo", "London"]
+        
+        for destination in test_destinations:
+            success, response = self.run_test(
+                f"AI Recommendations - {destination}",
+                "GET",
+                f"ai-recommendations/{self.user_session}",
+                200,
+                params={"destination": destination}
+            )
+            
+            if not success:
+                print(f"❌ Failed for destination: {destination}")
+                return False
+            
+            if 'destination' in response and 'ai_recommendations' in response:
+                recommendations = response['ai_recommendations']
+                personalization_level = response.get('personalization_level', 'unknown')
+                print(f"   {destination}: {len(recommendations)} recommendations, level: {personalization_level}")
+                
+                # Validate recommendation structure
+                if len(recommendations) > 0:
+                    rec = recommendations[0]
+                    required_fields = ['title', 'description', 'category']
+                    missing_fields = [field for field in required_fields if field not in rec]
+                    
+                    if missing_fields:
+                        print(f"   ⚠️  Missing fields in recommendation: {missing_fields}")
+                        return False
+                    else:
+                        print(f"   Sample recommendation: {rec['title']}")
+                else:
+                    print(f"   ⚠️  No recommendations returned for {destination}")
+                    return False
+            else:
+                print(f"   ❌ Invalid response structure for destination: {destination}")
+                return False
+        
+        print("✅ All AI recommendations tested successfully")
+        return True
+
+    def test_ttt_enhanced_features_comprehensive(self):
+        """Comprehensive test of all TTT enhanced features"""
+        print(f"\n🚀 Running Comprehensive TTT Enhanced Features Test")
+        print("=" * 60)
+        
+        tests = [
+            ("Dynamic Homepage", self.test_inspiring_destinations),
+            ("Auth Redirect URL", self.test_auth_redirect_url),
+            ("Auth Current User", self.test_auth_me),
+            ("Google Places Autocomplete", self.test_places_autocomplete),
+            ("Cost of Living API", self.test_cost_of_living),
+            ("Cultural Tips API", self.test_cultural_tips),
+            ("Weather Information API", self.test_weather_info),
+            ("AI Recommendations", self.test_ai_recommendations)
+        ]
+        
+        passed_tests = 0
+        total_tests = len(tests)
+        
+        for test_name, test_func in tests:
+            print(f"\n📋 Running: {test_name}")
+            try:
+                if test_func():
+                    passed_tests += 1
+                    print(f"✅ {test_name} - PASSED")
+                else:
+                    print(f"❌ {test_name} - FAILED")
+            except Exception as e:
+                print(f"❌ {test_name} - ERROR: {str(e)}")
+        
+        print(f"\n📊 TTT Enhanced Features Test Results")
+        print("=" * 60)
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        if passed_tests == total_tests:
+            print("🎉 All TTT enhanced features are working correctly!")
+            return True
+        else:
+            print("❌ Some TTT enhanced features have issues")
+            return False
+
 def main():
     print("🚀 Starting TRIPTEASE API Tests")
     print("=" * 50)
