@@ -1084,6 +1084,12 @@ async def generate_activities(request: GenerateActivitiesRequest):
             else:
                 transport_compatible.append("driving")
             
+            # Generate Google Maps URL
+            google_maps_url = generate_google_maps_url(
+                activity_data.get("coordinates", [48.8566, 2.3522]),
+                activity_data["title"]
+            )
+            
             activity = Activity(
                 title=activity_data["title"],
                 description=activity_data["description"],
@@ -1095,6 +1101,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 distance_from_center=distance,
                 duration_minutes=activity_data.get("duration_minutes", 120),
                 affiliate_links=affiliate_links,
+                google_maps_url=google_maps_url,
                 transport_compatible=transport_compatible,
                 **external_ratings
             )
