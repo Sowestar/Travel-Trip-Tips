@@ -807,6 +807,7 @@ const ProfilePage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const userSession = getUserSession();
+  const { isPremium } = usePremiumStatus();
   
   const [profile, setProfile] = useState({
     travelers_count: 2,
