@@ -965,96 +965,102 @@ const ProfilePage = () => {
             {/* Main profile form */}
             <div className="lg:col-span-2">
               <Card className="card-clean animate-fade-in">
-                <CardContent className="p-8 space-y-8">
-                  {/* Travelers Count */}
-                  <div>
-                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
-                      <Users className="h-5 w-5 text-blue-500" />
-                      {t('number_travelers')}
-                    </h3>
-                    <div className="grid grid-cols-4 gap-3">
-                      {[1, 2, 3, 4].map((count) => (
+                <CardContent className="p-8">
+                  <form onSubmit={handleSubmit} className="space-y-8">
+                    {/* Travelers Count */}
+                    <div>
+                      <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
+                        <Users className="h-5 w-5 text-blue-500" />
+                        {t('number_travelers')}
+                      </h3>
+                      <div className="grid grid-cols-4 gap-3">
+                        {[1, 2, 3, 4].map((count) => (
+                          <Button
+                            key={count}
+                            type="button"
+                            variant={profile.travelers_count === count ? "default" : "outline"}
+                            onClick={() => setProfile(prev => ({ ...prev, travelers_count: count }))}
+                            className={`py-4 ${profile.travelers_count === count ? 'btn-cta' : 'btn-secondary'}`}
+                          >
+                            {count === 4 ? '4+' : count}
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Children */}
+                    <div>
+                      <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
+                        <Baby className="h-5 w-5 text-blue-500" />
+                        {t('travel_with_children')}
+                      </h3>
+                      <div className="grid grid-cols-2 gap-3">
                         <Button
-                          key={count}
-                          variant={profile.travelers_count === count ? "default" : "outline"}
-                          onClick={() => setProfile(prev => ({ ...prev, travelers_count: count }))}
-                          className={`py-4 ${profile.travelers_count === count ? 'btn-cta' : 'btn-secondary'}`}
+                          type="button"
+                          variant={profile.has_children ? "default" : "outline"}
+                          onClick={() => setProfile(prev => ({ ...prev, has_children: true }))}
+                          className={`py-4 ${profile.has_children ? 'btn-cta' : 'btn-secondary'}`}
                         >
-                          {count === 4 ? '4+' : count}
+                          {t('yes')}
                         </Button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Children */}
-                  <div>
-                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
-                      <Baby className="h-5 w-5 text-blue-500" />
-                      {t('travel_with_children')}
-                    </h3>
-                    <div className="grid grid-cols-2 gap-3">
-                      <Button
-                        variant={profile.has_children ? "default" : "outline"}
-                        onClick={() => setProfile(prev => ({ ...prev, has_children: true }))}
-                        className={`py-4 ${profile.has_children ? 'btn-cta' : 'btn-secondary'}`}
-                      >
-                        {t('yes')}
-                      </Button>
-                      <Button
-                        variant={!profile.has_children ? "default" : "outline"}
-                        onClick={() => setProfile(prev => ({ ...prev, has_children: false }))}
-                        className={`py-4 ${!profile.has_children ? 'btn-cta' : 'btn-secondary'}`}
-                      >
-                        {t('no')}
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Transport Mode */}
-                  <div>
-                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
-                      <Car className="h-5 w-5 text-blue-500" />
-                      Mode de transport préféré
-                    </h3>
-                    <TransportModeSelector 
-                      selectedMode={profile.transport_mode}
-                      onModeChange={(mode) => setProfile(prev => ({ ...prev, transport_mode: mode }))}
-                    />
-                  </div>
-
-                  {/* Interests with colorful icons */}
-                  <div>
-                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
-                      <Star className="h-5 w-5 text-blue-500" />
-                      {t('interests')}
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {interestOptions.map((interest) => (
                         <Button
-                          key={interest.id}
-                          variant={profile.interests.includes(interest.id) ? "default" : "outline"}
-                          onClick={() => handleInterestToggle(interest.id)}
-                          className={`py-4 text-left justify-start ${
-                            profile.interests.includes(interest.id) 
-                              ? 'btn-cta' 
-                              : 'btn-secondary'
-                          }`}
+                          type="button"
+                          variant={!profile.has_children ? "default" : "outline"}
+                          onClick={() => setProfile(prev => ({ ...prev, has_children: false }))}
+                          className={`py-4 ${!profile.has_children ? 'btn-cta' : 'btn-secondary'}`}
                         >
-                          <div className={`interest-icon ${interest.className} text-white mr-3`}>
-                            {interest.icon}
-                          </div>
-                          {interest.label}
+                          {t('no')}
                         </Button>
-                      ))}
+                      </div>
                     </div>
-                  </div>
 
-                  <Button
-                    onClick={handleSubmit}
-                    className="w-full py-6 text-lg btn-cta font-semibold"
-                  >
-                    {t('discover_activities')}
-                  </Button>
+                    {/* Transport Mode */}
+                    <div>
+                      <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
+                        <Car className="h-5 w-5 text-blue-500" />
+                        Mode de transport préféré
+                      </h3>
+                      <TransportModeSelector 
+                        selectedMode={profile.transport_mode}
+                        onModeChange={(mode) => setProfile(prev => ({ ...prev, transport_mode: mode }))}
+                      />
+                    </div>
+
+                    {/* Interests with colorful icons */}
+                    <div>
+                      <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900">
+                        <Star className="h-5 w-5 text-blue-500" />
+                        {t('interests')}
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {interestOptions.map((interest) => (
+                          <Button
+                            key={interest.id}
+                            type="button"
+                            variant={profile.interests.includes(interest.id) ? "default" : "outline"}
+                            onClick={() => handleInterestToggle(interest.id)}
+                            className={`py-4 text-left justify-start ${
+                              profile.interests.includes(interest.id) 
+                                ? 'btn-cta' 
+                                : 'btn-secondary'
+                            }`}
+                          >
+                            <div className={`interest-icon ${interest.className} text-white mr-3`}>
+                              {interest.icon}
+                            </div>
+                            {interest.label}
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <Button
+                      type="submit"
+                      className="w-full py-6 text-lg btn-cta font-semibold"
+                    >
+                      {t('discover_activities')}
+                    </Button>
+                  </form>
                 </CardContent>
               </Card>
             </div>
