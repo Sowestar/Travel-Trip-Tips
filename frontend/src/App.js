@@ -1120,7 +1120,7 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime, t }) => {
 
           {/* Recommandations basées sur la météo */}
           <div className="p-3 bg-yellow-50 rounded-lg">
-            <h4 className="font-medium text-yellow-800 mb-2">💡 Recommandations météo</h4>
+            <h4 className="font-medium text-yellow-800 mb-2">💡 {t('weather_recommendations')}</h4>
             <div className="text-sm text-yellow-700 space-y-1">
               {getWeatherRecommendations(current).map((rec, i) => (
                 <div key={i}>{rec}</div>
