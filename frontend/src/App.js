@@ -546,9 +546,65 @@ const HomePage = () => {
   const [destination, setDestination] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPremium, setShowPremium] = useState(false);
+  const [inspiringDestinations, setInspiringDestinations] = useState([]);
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const { isPremium, checkPremiumStatus } = usePremiumStatus();
   const navigate = useNavigate();
   const userSession = getUserSession();
+
+  useEffect(() => {
+    checkAuthStatus();
+    loadInspiringDestinations();
+  }, []);
+
+  const checkAuthStatus = async () => {
+    try {
+      const response = await axios.get(`${API}/auth/me`);
+      if (response.data.authenticated) {
+        setUser(response.data.user);
+      }
+    } catch (error) {
+      console.error('Auth check error:', error);
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const loadInspiringDestinations = async () => {
+    try {
+      const response = await axios.get(`${API}/inspiring-destinations?count=8`);
+      setInspiringDestinations(response.data.inspiring_destinations || []);
+    } catch (error) {
+      console.error('Error loading inspiring destinations:', error);
+    }
+  };
+
+  const handleLogin = async () => {
+    try {
+      const response = await axios.get(`${API}/auth/redirect-url`);
+      window.location.href = response.data.auth_url;
+    } catch (error) {
+      console.error('Login error:', error);
+      toast.error('Erreur de connexion');
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await axios.post(`${API}/auth/logout`);
+      setUser(null);
+      toast.success('Déconnecté avec succès');
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
+
+  const handleDestinationClick = (destinationName) => {
+    setDestination(destinationName);
+    localStorage.setItem('triptease_destination', destinationName);
+    navigate('/profile');
+  };
 
   const handleUseLocation = () => {
     setLoading(true);
@@ -605,7 +661,30 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
-      <LanguageSelector />
+      <div className="flex justify-between items-center p-4">
+        <LanguageSelector />
+        {!authLoading && (
+          <div className="flex items-center gap-4">
+            {user ? (
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
+                  {user.picture && (
+                    <img src={user.picture} alt={user.name} className="w-8 h-8 rounded-full" />
+                  )}
+                  <span className="text-sm font-medium text-gray-700">Bonjour, {user.name}</span>
+                </div>
+                <Button onClick={handleLogout} variant="outline" size="sm" className="btn-secondary">
+                  Déconnexion
+                </Button>
+              </div>
+            ) : (
+              <Button onClick={handleLogin} className="btn-cta">
+                Se connecter
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
       
       <div className="container mx-auto px-4 py-12">
         <div className="text-center mb-12 animate-slide-in">
@@ -675,22 +754,32 @@ const HomePage = () => {
             )}
           </div>
 
-          {/* Clean hero images */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
-            {[
-              "https://images.unsplash.com/photo-1488646953014-85cb44e25828",
-              "https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e", 
-              "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b",
-              "https://images.unsplash.com/photo-1506905925346-21bda4d32df4"
-            ].map((img, i) => (
-              <div key={i} className="card-clean h-32 overflow-hidden">
-                <img
-                  src={img}
-                  alt={`Destination ${i + 1}`}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-            ))}
+          {/* Dynamic inspiring destinations */}
+          <div className="mt-16">
+            <h2 className="text-2xl font-bold text-center mb-8 text-gray-900">
+              Destinations inspirantes
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {inspiringDestinations.map((dest, i) => (
+                <div 
+                  key={i} 
+                  className="card-clean h-32 overflow-hidden cursor-pointer group"
+                  onClick={() => handleDestinationClick(dest.destination_name)}
+                >
+                  <div className="relative h-full">
+                    <img
+                      src={dest.image_url}
+                      alt={dest.destination_name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-10 transition-colors duration-300"></div>
+                    <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+                      <p className="text-white text-sm font-semibold">{dest.destination_name}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Clean AdMob placeholder (only if not premium) */}
