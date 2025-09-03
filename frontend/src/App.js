@@ -941,7 +941,7 @@ const HomePage = () => {
                 onClick={handleContinue}
                 className="w-full py-6 text-lg btn-cta font-semibold"
               >
-                Commencer mon voyage
+                {t('start_my_journey')}
               </Button>
             </CardContent>
           </Card>
