@@ -1614,7 +1614,7 @@ const ProfilePage = () => {
                 <Card className="card-clean">
                   <CardContent className="p-6 text-center">
                     <p className="text-sm text-gray-600">
-                      Informations de destination en cours de chargement...
+                      {t('destination_info_loading')}
                     </p>
                   </CardContent>
                 </Card>
