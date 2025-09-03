@@ -1147,6 +1147,7 @@ const ProfilePage = () => {
   });
 
   const [weatherInfo, setWeatherInfo] = useState(null);
+  const [localTime, setLocalTime] = useState(null);
   const [costOfLiving, setCostOfLiving] = useState(null);
   const [culturalTips, setCulturalTips] = useState(null);
   const [aiRecommendations, setAiRecommendations] = useState([]);
