@@ -31,15 +31,125 @@ import './i18n';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-// Generate unique session ID
-const getUserSession = () => {
-  let session = localStorage.getItem('triptease_session');
-  if (!session) {
-    session = 'user_' + Math.random().toString(36).substr(2, 9);
-    localStorage.setItem('triptease_session', session);
-  }
-  return session;
+// Composant d'autocomplétion Google Places
+const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className }) => {
+  const [suggestions, setSuggestions] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  const debouncedSearch = useCallback(
+    debounce(async (query) => {
+      if (query.length < 2) {
+        setSuggestions([]);
+        return;
+      }
+      
+      setIsLoading(true);
+      try {
+        const response = await axios.get(`${API}/places/autocomplete`, {
+          params: { query, types: 'cities' }
+        });
+        setSuggestions(response.data.predictions || []);
+      } catch (error) {
+        console.error('Places autocomplete error:', error);
+        setSuggestions([]);
+      } finally {
+        setIsLoading(false);
+      }
+    }, 300), 
+    []
+  );
+
+  useEffect(() => {
+    if (value) {
+      debouncedSearch(value);
+    } else {
+      setSuggestions([]);
+    }
+  }, [value, debouncedSearch]);
+
+  const handleInputChange = (e) => {
+    const newValue = e.target.value;
+    onChange(newValue);
+    setShowSuggestions(true);
+  };
+
+  const handleSuggestionClick = (suggestion) => {
+    onChange(suggestion.description);
+    onSelect(suggestion);
+    setShowSuggestions(false);
+    setSuggestions([]);
+  };
+
+  const handleInputBlur = () => {
+    // Delay hiding suggestions to allow clicks
+    setTimeout(() => setShowSuggestions(false), 200);
+  };
+
+  return (
+    <div className="relative">
+      <Input
+        value={value}
+        onChange={handleInputChange}
+        onFocus={() => setShowSuggestions(true)}
+        onBlur={handleInputBlur}
+        placeholder={placeholder}
+        className={className}
+      />
+      
+      {showSuggestions && (suggestions.length > 0 || isLoading) && (
+        <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+          {isLoading && (
+            <div className="p-3 text-center text-gray-500">
+              Recherche en cours...
+            </div>
+          )}
+          
+          {suggestions.map((suggestion) => (
+            <div
+              key={suggestion.place_id}
+              className="p-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-b-0"
+              onClick={() => handleSuggestionClick(suggestion)}
+            >
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-gray-400" />
+                <div>
+                  <div className="font-medium text-gray-900">
+                    {suggestion.structured_formatting?.main_text || suggestion.description}
+                  </div>
+                  {suggestion.structured_formatting?.secondary_text && (
+                    <div className="text-sm text-gray-500">
+                      {suggestion.structured_formatting.secondary_text}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+          
+          {!isLoading && suggestions.length === 0 && value && (
+            <div className="p-3 text-center text-gray-500">
+              Aucune destination trouvée
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
 };
+
+// Fonction debounce
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+}
 
 // Premium status hook
 const usePremiumStatus = () => {
