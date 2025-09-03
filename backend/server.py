@@ -54,6 +54,7 @@ class Activity(BaseModel):
     coordinates: List[float]  # [lat, lng]
     distance_from_center: float  # in km
     affiliate_links: Dict[str, str] = Field(default_factory=dict)
+    google_maps_url: str = ""
     average_rating: float = 0.0
     rating_count: int = 0
     tripadvisor_rating: float = 0.0
