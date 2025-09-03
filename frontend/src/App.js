@@ -1601,39 +1601,8 @@ const ProfilePage = () => {
                 </Card>
               )}
 
-              {/* AI Recommendations */}
-              {aiRecommendations && aiRecommendations.length > 0 && (
-                <Card className="card-clean">
-                  <CardHeader>
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      🤖 Recommandations IA
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {aiRecommendations.slice(0, 2).map((rec, i) => (
-                        <div key={i} className="p-3 bg-blue-50 rounded-lg">
-                          <h4 className="font-medium text-sm text-blue-900">{rec.title}</h4>
-                          <p className="text-xs text-blue-700 mt-1">{rec.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-
-              {/* Loading state */}
-              {loadingExtras && (
-                <Card className="card-clean">
-                  <CardContent className="p-6 text-center">
-                    <div className="loading-shimmer rounded h-4 w-20 mx-auto mb-2"></div>
-                    <p className="text-sm text-gray-600">Chargement des informations...</p>
-                  </CardContent>
-                </Card>
-              )}
-
               {/* No data message */}
-              {!loadingExtras && !weatherInfo && !costOfLiving && !culturalTips && aiRecommendations.length === 0 && (
+              {!loadingExtras && !weatherInfo && !costOfLiving && !culturalTips && (
                 <Card className="card-clean">
                   <CardContent className="p-6 text-center">
                     <p className="text-sm text-gray-600">
