@@ -1111,6 +1111,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
         if not activities:
             logging.warning("No activities generated, creating fallback")
             city_name = request.destination.split(",")[0].strip()
+            fallback_coordinates = [48.8566, 2.3522]  # Default coordinates
+            fallback_google_maps_url = generate_google_maps_url(
+                fallback_coordinates,
+                f"Découverte de {city_name}"
+            )
             fallback_activity = Activity(
                 title=f"Découverte de {city_name}",
                 description="Exploration des principales attractions de la ville",
@@ -1118,10 +1123,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 image_url=await unsplash_service.search_specific_image(f"{city_name} tourism", city_name),
                 city=city_name,
                 country=request.destination.split(",")[-1].strip() if "," in request.destination else request.destination,
-                coordinates=[48.8566, 2.3522],  # Default coordinates
+                coordinates=fallback_coordinates,
                 distance_from_center=2.0,
                 duration_minutes=120,
                 affiliate_links={},
+                google_maps_url=fallback_google_maps_url,
                 transport_compatible=["walking", "cycling", "driving", "transit"],
                 **generate_realistic_ratings()
             )
