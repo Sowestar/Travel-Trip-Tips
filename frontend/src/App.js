@@ -667,7 +667,7 @@ const HistoryModal = ({ userSession }) => {
       <DialogTrigger asChild>
         <Button variant="outline" className="btn-secondary">
           <History className="h-4 w-4 mr-2" />
-          Historique
+          {t('history')}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl">
