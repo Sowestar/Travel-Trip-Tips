@@ -309,7 +309,7 @@ const PremiumModal = ({ isOpen, onClose, onSubscribe }) => {
         <Crown className="h-12 w-12 text-blue-600 mx-auto mb-4" />
         <h2 className="text-2xl font-bold mb-4">TRIPTEASE Premium</h2>
         <p className="text-gray-600 mb-6">
-          Accès illimité et fonctionnalités exclusives
+          {t('unlimited_access_exclusive')}
         </p>
         
         <div className="space-y-3 mb-6">
