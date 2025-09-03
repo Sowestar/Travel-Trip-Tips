@@ -1159,7 +1159,7 @@ const ProfilePage = () => {
   const detailedInterestOptions = [
     { 
       id: 'culture', 
-      label: 'Culture & patrimoine', 
+      label: t('culture_heritage'), 
       icon: '🏛️', 
       className: 'interest-culture',
       subcategories: [
@@ -1169,7 +1169,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'gastronomie', 
-      label: 'Gastronomie & boissons', 
+      label: t('gastronomy_drinks'), 
       icon: '🍴', 
       className: 'interest-gastronomie',
       subcategories: [
@@ -1179,7 +1179,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'nature', 
-      label: 'Nature & plein air', 
+      label: t('nature_outdoors'), 
       icon: '🌿', 
       className: 'interest-nature',
       subcategories: [
@@ -1189,7 +1189,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'sport', 
-      label: 'Sport & aventure', 
+      label: t('sports_adventure'), 
       icon: '🏋️‍♂️', 
       className: 'interest-sport',
       subcategories: [
@@ -1199,7 +1199,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'détente', 
-      label: 'Détente & bien-être', 
+      label: t('relaxation_wellness'), 
       icon: '😌', 
       className: 'interest-détente',
       subcategories: [
@@ -1209,7 +1209,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'vie nocturne', 
-      label: 'Vie nocturne & divertissement', 
+      label: t('nightlife_entertainment'), 
       icon: '🌙', 
       className: 'interest-vie-nocturne',
       subcategories: [
@@ -1219,7 +1219,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'famille', 
-      label: 'Famille & enfants', 
+      label: t('family_children'), 
       icon: '👨‍👩‍👧', 
       className: 'interest-famille',
       subcategories: [
@@ -1229,7 +1229,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'shopping', 
-      label: 'Shopping & lifestyle', 
+      label: t('shopping_lifestyle'), 
       icon: '💸', 
       className: 'interest-shopping',
       subcategories: [
@@ -1239,7 +1239,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'expériences locales', 
-      label: 'Expériences locales & immersives', 
+      label: t('local_experiences'), 
       icon: '🚜', 
       className: 'interest-experiences',
       subcategories: [
@@ -1249,7 +1249,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'digital nomads', 
-      label: 'Nouveaux profils de voyageurs', 
+      label: t('new_traveler_profiles'), 
       icon: '🧑‍💻', 
       className: 'interest-digital',
       subcategories: [
