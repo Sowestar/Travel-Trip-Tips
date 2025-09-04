@@ -2016,9 +2016,9 @@ const ResultsPage = () => {
                     {t('exclusive_features_no_ads')}
                   </p>
                   <div className="text-2xl font-bold text-purple-600 mb-1">2.99€</div>
-                  <div className="text-sm text-gray-500 mb-4">/mois</div>
+                  <div className="text-sm text-gray-500 mb-4">{t('per_month')}</div>
                   <Button className="btn-premium w-full">
-                    Essayer Premium
+                    {t('try_premium')}
                   </Button>
                 </CardContent>
               </Card>
