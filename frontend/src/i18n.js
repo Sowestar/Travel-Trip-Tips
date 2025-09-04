@@ -364,6 +364,8 @@ const resources = {
       
       // Premium Modal
       "unlimited_access_exclusive": "Acceso ilimitado y funciones exclusivas",
+      "exclusive_features_no_ads": "Funciones exclusivas + Sin anuncios",
+      "try_premium": "Probar Premium",
       "no_ads": "Sin anuncios",
       "daily_itineraries": "Itinerarios diarios",
       "offline_access": "Acceso sin conexión",
