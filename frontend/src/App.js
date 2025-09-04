@@ -1984,7 +1984,7 @@ const ResultsPage = () => {
 
             {/* AI Recommendations */}
             {aiRecommendations && aiRecommendations.length > 0 && (
-              <Card className="card-clean mt-6">
+              <Card className="card-clean floating-card mt-6"> {/* Added floating-card class */}
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2 text-gray-900">
                     🤖 Recommandations IA
