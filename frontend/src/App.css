@@ -455,28 +455,74 @@ body {
 .results-sidebar {
   position: sticky;
   top: 2rem;
-  z-index: 100; /* Ensure sidebar stays above map */
+  z-index: 200; /* Increased further to ensure visibility */
   max-height: calc(100vh - 4rem);
   overflow-y: auto;
 }
 
-/* Cards that should float above maps */
-.floating-card {
+/* All cards should float above maps */
+.card-clean {
   position: relative;
-  z-index: 150;
+  z-index: 300 !important; /* Force all cards to stay on top */
   background: white;
   box-shadow: var(--shadow-medium);
   border-radius: 0.75rem;
 }
 
-/* Maps should have lower z-index */
+/* Specific cards that need even higher z-index */
+.floating-card {
+  position: relative;
+  z-index: 400;
+  background: white;
+  box-shadow: var(--shadow-medium);
+  border-radius: 0.75rem;
+}
+
+/* Maps should have the lowest z-index */
 .leaflet-container {
   z-index: 1 !important;
+  position: relative !important;
 }
 
 .leaflet-pane,
-.leaflet-map-pane {
+.leaflet-map-pane,
+.leaflet-tile-pane,
+.leaflet-overlay-pane,
+.leaflet-shadow-pane,
+.leaflet-marker-pane,
+.leaflet-tooltip-pane,
+.leaflet-popup-pane {
   z-index: 1 !important;
+}
+
+/* Force all map controls to stay behind cards */
+.leaflet-control-container {
+  z-index: 50 !important;
+}
+
+.leaflet-control {
+  z-index: 50 !important;
+}
+
+/* Results page layout fix */
+.results-grid {
+  position: relative;
+  z-index: 100;
+}
+
+/* Activities list should stay above map */
+.activities-list {
+  position: relative;
+  z-index: 250;
+  background: white;
+}
+
+/* Map container should be contained */
+.map-container {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 0.75rem;
 }
 
 /* Ensure modals and dialogs stay on top */
