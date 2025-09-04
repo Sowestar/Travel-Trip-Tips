@@ -825,11 +825,72 @@ async def get_auth_redirect_url():
         raise HTTPException(status_code=500, detail=str(e))
 
 # Google Places Test Implementation avec ATLAS MONDIAL (1.2+ million de villes)
+# Enhanced Places Autocomplete with real Google Places API
 @api_router.get("/places/autocomplete")
 async def places_autocomplete(query: str, types: str = "cities"):
-    """Autocomplétion ATLAS MONDIAL - Plus de 1.2 million de villes"""
+    """Enhanced places autocomplete using real Google Places API with fallback"""
+    
+    if not query or len(query) < 2:
+        return {"predictions": [], "status": "OK", "source": "none"}
+    
+    google_api_key = os.environ.get('GOOGLE_CLOUD_API_KEY')
+    
+    # Try Google Places API first if key is available
+    if google_api_key:
+        try:
+            # Use Google Places API (New) Text Search
+            url = "https://places.googleapis.com/v1/places:searchText"
+            
+            headers = {
+                "Content-Type": "application/json",
+                "X-Goog-Api-Key": google_api_key,
+                "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location,places.types,places.id"
+            }
+            
+            payload = {
+                "textQuery": query,
+                "maxResultCount": 10,
+                "includedType": "locality"  # Focus on cities and localities
+            }
+            
+            async with aiohttp.ClientSession() as session:
+                async with session.post(url, headers=headers, json=payload) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        
+                        predictions = []
+                        for place in data.get('places', []):
+                            prediction = {
+                                "place_id": place.get('id', ''),
+                                "description": place.get('formattedAddress', ''),
+                                "structured_formatting": {
+                                    "main_text": place.get('displayName', {}).get('text', ''),
+                                    "secondary_text": place.get('formattedAddress', '').replace(place.get('displayName', {}).get('text', '') + ', ', '')
+                                },
+                                "coordinates": {
+                                    "lat": place.get('location', {}).get('latitude', 0),
+                                    "lng": place.get('location', {}).get('longitude', 0)
+                                },
+                                "types": place.get('types', []),
+                                "source": "google_places"
+                            }
+                            predictions.append(prediction)
+                        
+                        if predictions:
+                            return {
+                                "predictions": predictions,
+                                "status": "OK",
+                                "source": "google_places_api",
+                                "search_coverage": "Google Places global database"
+                            }
+                    else:
+                        logging.warning(f"Google Places API error: {response.status}")
+                        
+        except Exception as e:
+            logging.error(f"Error calling Google Places API: {e}")
+    
+    # Fallback to world cities database
     try:
-        # Si la base mondiale est chargée, l'utiliser
         if WORLD_CITIES:
             filtered_results = []
             query_lower = query.lower()
@@ -880,7 +941,8 @@ async def places_autocomplete(query: str, types: str = "cities"):
                     "coordinates": {
                         "lat": float(city.get('lat', 0)),
                         "lng": float(city.get('lng', 0))
-                    }
+                    },
+                    "source": "world_cities"
                 }
                 filtered_results.append(formatted_city)
             
@@ -893,19 +955,20 @@ async def places_autocomplete(query: str, types: str = "cities"):
                     "structured_formatting": {
                         "main_text": city_part,
                         "secondary_text": "Destination personnalisée"
-                    }
+                    },
+                    "source": "custom"
                 }
                 filtered_results.append(custom_suggestion)
             
             return {
                 "predictions": filtered_results,
                 "status": "OK",
-                "source": "world_atlas",
+                "source": "world_atlas_fallback",
                 "total_cities_available": len(WORLD_CITIES),
                 "search_coverage": "1.2+ million cities worldwide"
             }
         
-        # Fallback vers l'ancienne base si la mondiale n'est pas disponible
+        # Final fallback vers l'ancienne base si la mondiale n'est pas disponible
         else:
             # Base de sauvegarde avec villes principales
             fallback_cities = [
