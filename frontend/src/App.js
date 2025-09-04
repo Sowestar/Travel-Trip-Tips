@@ -1918,7 +1918,7 @@ const ResultsPage = () => {
           </div>
 
           {/* Map and Sidebar */}
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-1 results-sidebar">
             <Card className="card-clean sticky top-8">
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2 text-gray-900">
