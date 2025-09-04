@@ -2258,6 +2258,30 @@ async def get_weather_info(city: str, lang: str = "fr"):
                         }
                     }
         
+        # Try to get coordinates and real weather data first
+        coordinates = None
+        
+        # Try to get coordinates from recent autocomplete calls or world cities database
+        if WORLD_CITIES:
+            for city_data in WORLD_CITIES:
+                if city_data.get('name', '').lower() == city_key.lower():
+                    coordinates = {
+                        'lat': float(city_data.get('lat', 0)),
+                        'lng': float(city_data.get('lng', 0))
+                    }
+                    break
+        
+        # Try to get enhanced weather data using coordinates
+        if coordinates:
+            real_weather = await get_real_weather_data(
+                city, 
+                coordinates['lat'], 
+                coordinates['lng'], 
+                lang
+            )
+            if real_weather:
+                weather = real_weather
+        
         # Si toujours pas de données, utiliser un fallback générique
         if not weather:
             weather = {
