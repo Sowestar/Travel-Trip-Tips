@@ -1919,7 +1919,7 @@ const ResultsPage = () => {
 
           {/* Map and Sidebar */}
           <div className="lg:col-span-1 results-sidebar">
-            <Card className="card-clean sticky top-8">
+            <Card className="card-clean floating-card sticky top-8"> {/* Added floating-card class */}
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2 text-gray-900">
                   <MapPin className="h-5 w-5 text-blue-500" />
