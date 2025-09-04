@@ -1987,7 +1987,7 @@ const ResultsPage = () => {
               <Card className="card-clean floating-card mt-6"> {/* Added floating-card class */}
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2 text-gray-900">
-                    🤖 Recommandations IA
+                    🤖 {t('ai_recommendations')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
