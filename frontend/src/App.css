@@ -432,21 +432,60 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: 2000; /* Increased z-index */
 }
 
 .premium-modal {
-  background: var(--background-secondary);
+  background: white;
   padding: 2rem;
-  border-radius: 20px;
+  border-radius: 1rem;
   max-width: 400px;
+  width: 90%;
   text-align: center;
   box-shadow: var(--shadow-large);
-  border: 1px solid var(--border-light);
+  z-index: 2001; /* Higher than overlay */
+  position: relative;
+}
+
+/* AI Recommendations and Premium Cards - Fix z-index issues */
+.results-sidebar {
+  position: sticky;
+  top: 2rem;
+  z-index: 100; /* Ensure sidebar stays above map */
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+}
+
+/* Cards that should float above maps */
+.floating-card {
+  position: relative;
+  z-index: 150;
+  background: white;
+  box-shadow: var(--shadow-medium);
+  border-radius: 0.75rem;
+}
+
+/* Maps should have lower z-index */
+.leaflet-container {
+  z-index: 1 !important;
+}
+
+.leaflet-pane,
+.leaflet-map-pane {
+  z-index: 1 !important;
+}
+
+/* Ensure modals and dialogs stay on top */
+[data-radix-dialog-overlay] {
+  z-index: 1500 !important;
+}
+
+[data-radix-dialog-content] {
+  z-index: 1501 !important;
 }
 
 .premium-price {
