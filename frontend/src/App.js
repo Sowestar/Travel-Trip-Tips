@@ -1801,7 +1801,7 @@ const ResultsPage = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 results-grid"> {/* Added results-grid class */}
           {/* Activities List */}
           <div className="lg:col-span-2 activities-list space-y-6"> {/* Added activities-list class */}
             {activities.length > 0 ? activities.map((activity, index) => (
