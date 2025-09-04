@@ -1324,7 +1324,8 @@ const ProfilePage = () => {
     
     try {
       // Load weather, cost of living, cultural tips, and AI recommendations in parallel
-      const weatherPromise = axios.get(`${API}/weather/${encodeURIComponent(destination)}`);
+      const currentLang = i18n.language || 'fr';
+      const weatherPromise = axios.get(`${API}/weather/${encodeURIComponent(destination)}?lang=${currentLang}`);
       const costPromise = axios.get(`${API}/cost-of-living/${encodeURIComponent(destination)}`);
       const culturalPromise = axios.get(`${API}/cultural-tips/${encodeURIComponent(destination)}`);
       const aiPromise = axios.get(`${API}/ai-recommendations/${userSession}?destination=${encodeURIComponent(destination)}`);
