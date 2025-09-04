@@ -1672,7 +1672,7 @@ async def get_cultural_tips(city: str):
 
 # Weather Information (Mock Implementation)
 @api_router.get("/weather/{city}")
-async def get_weather_info(city: str):
+async def get_weather_info(city: str, lang: str = "fr"):
     """Get weather information for destination with local time"""
     try:
         from datetime import datetime, timezone, timedelta
