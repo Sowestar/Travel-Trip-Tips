@@ -42,6 +42,9 @@ const resources = {
       "january": "Janvier", "february": "Février", "march": "Mars", "april": "Avril",
       "may": "Mai", "june": "Juin", "july": "Juillet", "august": "Août", 
       "september": "Septembre", "october": "Octobre", "november": "Novembre", "december": "Décembre",
+      
+      // AI Recommendations
+      "ai_recommendations": "Recommandations IA",
       "tagline": "Découvrez des expériences uniques adaptées à vos envies de voyage",
       "where_travel": "Où souhaitez-vous voyager ?",
       "enter_destination": "Entrez votre destination de rêve ou utilisez votre position",
