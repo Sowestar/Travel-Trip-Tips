@@ -2199,9 +2199,12 @@ async def get_weather_info(city: str, lang: str = "fr"):
                 "timezone_offset": "+0000"
             }
         
+        # Translate weather data based on language
+        translated_weather = translate_weather_data(weather, lang)
+        
         return {
             "city": city,
-            "weather": weather,
+            "weather": translated_weather,
             "local_time": local_time_info,
             "last_updated": datetime.now(timezone.utc).isoformat()
         }
