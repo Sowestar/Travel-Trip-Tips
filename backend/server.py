@@ -97,6 +97,104 @@ def get_country_from_city(city_name: str) -> Optional[str]:
     
     return city_country_map.get(city_key)
 
+def translate_weather_data(weather_data, lang="fr"):
+    """Translate weather data based on language"""
+    
+    # Translations for weather conditions
+    condition_translations = {
+        "fr": {"rainy": "Pluvieux", "sunny": "Ensoleillé", "cloudy": "Nuageux", "partly_cloudy": "Partiellement nuageux"},
+        "en": {"rainy": "Rainy", "sunny": "Sunny", "cloudy": "Cloudy", "partly_cloudy": "Partly Cloudy"},
+        "es": {"rainy": "Lluvioso", "sunny": "Soleado", "cloudy": "Nublado", "partly_cloudy": "Parcialmente nublado"},
+        "de": {"rainy": "Regnerisch", "sunny": "Sonnig", "cloudy": "Bewölkt", "partly_cloudy": "Teilweise bewölkt"}
+    }
+    
+    # Translations for forecast days
+    day_translations = {
+        "fr": {"Aujourd'hui": "Aujourd'hui", "Demain": "Demain", "Après-demain": "Après-demain"},
+        "en": {"Aujourd'hui": "Today", "Demain": "Tomorrow", "Après-demain": "Day after tomorrow"},
+        "es": {"Aujourd'hui": "Hoy", "Demain": "Mañana", "Après-demain": "Pasado mañana"},
+        "de": {"Aujourd'hui": "Heute", "Demain": "Morgen", "Après-demain": "Übermorgen"}
+    }
+    
+    # Translations for months
+    month_translations = {
+        "fr": {"Avril": "Avril", "Mai": "Mai", "Juin": "Juin", "Septembre": "Septembre", "Octobre": "Octobre", 
+               "Novembre": "Novembre", "Décembre": "Décembre", "Janvier": "Janvier", "Février": "Février"},
+        "en": {"Avril": "April", "Mai": "May", "Juin": "June", "Septembre": "September", "Octobre": "October",
+               "Novembre": "November", "Décembre": "December", "Janvier": "January", "Février": "February"},
+        "es": {"Avril": "Abril", "Mai": "Mayo", "Juin": "Junio", "Septembre": "Septiembre", "Octobre": "Octubre",
+               "Novembre": "Noviembre", "Décembre": "Diciembre", "Janvier": "Enero", "Février": "Febrero"},
+        "de": {"Avril": "April", "Mai": "Mai", "Juin": "Juni", "Septembre": "September", "Octobre": "Oktober",
+               "Novembre": "November", "Décembre": "Dezember", "Janvier": "Januar", "Février": "Februar"}
+    }
+    
+    # Translations for seasons
+    season_translations = {
+        "fr": {"Été": "Été", "Hiver": "Hiver"},
+        "en": {"Été": "Summer", "Hiver": "Winter"},
+        "es": {"Été": "Verano", "Hiver": "Invierno"},
+        "de": {"Été": "Sommer", "Hiver": "Winter"}
+    }
+    
+    if not weather_data:
+        return weather_data
+    
+    # Get translation dictionaries for the specified language
+    conditions = condition_translations.get(lang, condition_translations["en"])
+    days = day_translations.get(lang, day_translations["en"])
+    months = month_translations.get(lang, month_translations["en"])
+    seasons = season_translations.get(lang, season_translations["en"])
+    
+    # Translate current condition
+    if weather_data.get("current", {}).get("condition"):
+        original_condition = weather_data["current"]["condition"]
+        weather_data["current"]["condition"] = conditions.get(original_condition, original_condition)
+    
+    # Translate forecast
+    if weather_data.get("forecast"):
+        for day_forecast in weather_data["forecast"]:
+            # Translate day name
+            if day_forecast.get("day"):
+                original_day = day_forecast["day"]
+                day_forecast["day"] = days.get(original_day, original_day)
+            
+            # Translate condition
+            if day_forecast.get("condition"):
+                original_condition = day_forecast["condition"]
+                day_forecast["condition"] = conditions.get(original_condition, original_condition)
+    
+    # Translate climate info
+    if weather_data.get("climate_info"):
+        climate = weather_data["climate_info"]
+        
+        # Translate best months
+        if climate.get("best_months"):
+            translated_months = []
+            for month in climate["best_months"]:
+                translated_months.append(months.get(month, month))
+            climate["best_months"] = translated_months
+        
+        # Translate rainy season
+        if climate.get("rainy_season"):
+            translated_rainy = []
+            for month in climate["rainy_season"]:
+                translated_rainy.append(months.get(month, month))
+            climate["rainy_season"] = translated_rainy
+        
+        # Translate temperature range
+        if climate.get("average_temp_range"):
+            temp_range = climate["average_temp_range"]
+            if temp_range.get("summer"):
+                for season_fr, season_translated in seasons.items():
+                    if season_fr in str(temp_range.get("summer", "")):
+                        temp_range["summer"] = temp_range["summer"].replace(season_fr, season_translated)
+            if temp_range.get("winter"):
+                for season_fr, season_translated in seasons.items():
+                    if season_fr in str(temp_range.get("winter", "")):
+                        temp_range["winter"] = temp_range["winter"].replace(season_fr, season_translated)
+    
+    return weather_data
+
 # Load cities on startup
 load_world_cities()
 
