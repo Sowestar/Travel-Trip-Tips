@@ -571,6 +571,11 @@ const resources = {
       "premium_activated": "Premium-Abonnement aktiviert",
       "subscription_error": "Abonnement-Fehler",
       "update_error": "Aktualisierungsfehler",
+      
+      // Months
+      "january": "Januar", "february": "Februar", "march": "März", "april": "April",
+      "may": "Mai", "june": "Juni", "july": "Juli", "august": "August",
+      "september": "September", "october": "Oktober", "november": "November", "december": "Dezember",
       "tagline": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
       "where_travel": "Wohin möchten Sie reisen?",
       "enter_destination": "Geben Sie Ihr Traumziel ein oder verwenden Sie Ihren Standort",
