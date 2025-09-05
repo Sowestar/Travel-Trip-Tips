@@ -318,12 +318,13 @@
 
 ## test_plan:
   current_focus:
-    - "Google AdSense integration with real identifiers"
+    - "Simplified Unsplash image matching system testing"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
   review_request_completed: true
   adsense_integration_completed: true
+  unsplash_image_matching_tested: true
 
 ## agent_communication:
     - agent: "main"
