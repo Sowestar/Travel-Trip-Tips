@@ -204,57 +204,115 @@ const usePremiumStatus = () => {
   return { isPremium, loading, checkPremiumStatus };
 };
 
-// Composant AdMob Banner (version test)
+// Google AdSense Banner Component (Real Implementation)
 const AdMobBanner = ({ type = "banner", className = "", position = "" }) => {
   const { isPremium } = usePremiumStatus();
+  const adRef = useRef(null);
+  const [adLoaded, setAdLoaded] = useState(false);
+  const [adError, setAdError] = useState(false);
   
   // Ne pas afficher les pubs aux utilisateurs Premium
   if (isPremium) return null;
   
-  const bannerTypes = {
+  const bannerConfigs = {
     banner: {
       height: "90px",
-      content: "📱 Publicité voyage ciblée - Vols • Hôtels • Activités locales",
-      bgColor: "bg-blue-50",
-      textColor: "text-blue-800"
+      style: { minHeight: "90px" },
+      adFormat: "auto",
+      displayStyle: "block"
     },
     large: {
       height: "150px", 
-      content: "🌍 Découvrez des offres de voyage exclusives adaptées à votre profil",
-      bgColor: "bg-green-50",
-      textColor: "text-green-800"
+      style: { minHeight: "150px" },
+      adFormat: "auto",
+      displayStyle: "block"
     },
     "top-mobile": {
       height: "50px",
-      content: "🏖️ Offres voyage",
-      bgColor: "bg-gradient-to-r from-blue-100 to-indigo-100",
-      textColor: "text-blue-900"
+      style: { minHeight: "50px" },
+      adFormat: "auto",
+      displayStyle: "block"
     },
     "bottom-mobile": {
       height: "60px", 
-      content: "✈️ Réservez maintenant - Meilleurs prix",
-      bgColor: "bg-gradient-to-r from-green-100 to-teal-100",
-      textColor: "text-green-900"
+      style: { minHeight: "60px" },
+      adFormat: "auto",
+      displayStyle: "block"
     }
   };
 
-  const bannerConfig = bannerTypes[type] || bannerTypes.banner;
+  const config = bannerConfigs[type] || bannerConfigs.banner;
   
   // Style spécial pour mobile
   const isMobilePosition = position.includes('mobile');
   const mobileStyles = isMobilePosition ? "sticky top-0 z-50 shadow-sm" : "";
 
-  return (
-    <div className={`${bannerConfig.bgColor} ${bannerConfig.textColor} rounded-lg border border-opacity-20 overflow-hidden ${className} ${mobileStyles}`} 
-         style={{ minHeight: bannerConfig.height }}>
-      <div className="flex items-center justify-center h-full px-4 py-2">
-        <div className="text-center">
-          <p className="font-medium text-sm md:text-base">{bannerConfig.content}</p>
-          {type === "large" && (
-            <p className="text-xs md:text-sm mt-1 opacity-75">Publicité - Partenaires certifiés</p>
-          )}
+  useEffect(() => {
+    const loadAd = () => {
+      if (!adRef.current || adLoaded || adError) return;
+      
+      try {
+        // Vérifier que adsbygoogle est disponible
+        if (typeof window !== 'undefined' && window.adsbygoogle) {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+          setAdLoaded(true);
+        } else {
+          // Attendre que le script soit chargé
+          let attempts = 0;
+          const checkAdsByGoogle = setInterval(() => {
+            attempts++;
+            if (window.adsbygoogle) {
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+              setAdLoaded(true);
+              clearInterval(checkAdsByGoogle);
+            } else if (attempts >= 50) { // 5 secondes max
+              setAdError(true);
+              clearInterval(checkAdsByGoogle);
+            }
+          }, 100);
+        }
+      } catch (error) {
+        console.error('AdSense loading error:', error);
+        setAdError(true);
+      }
+    };
+
+    // Délai pour s'assurer que le DOM est prêt
+    const timer = setTimeout(loadAd, 100);
+    return () => clearTimeout(timer);
+  }, [adLoaded, adError]);
+
+  // Fallback si erreur de chargement
+  if (adError) {
+    return (
+      <div className={`ad-fallback bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg ${className} ${mobileStyles}`} 
+           style={config.style}>
+        <div className="flex items-center justify-center h-full text-center p-4">
+          <div className="text-blue-600">
+            <p className="text-sm font-medium">🌍 Découvrez nos partenaires voyage</p>
+            <p className="text-xs mt-1 opacity-75">Offres spéciales disponibles</p>
+          </div>
         </div>
       </div>
+    );
+  }
+
+  return (
+    <div className={`adsense-container bg-white border border-gray-200 rounded-lg overflow-hidden ${className} ${mobileStyles}`} 
+         style={config.style}>
+      <ins
+        ref={adRef}
+        className="adsbygoogle"
+        style={{
+          display: config.displayStyle,
+          width: '100%',
+          height: '100%'
+        }}
+        data-ad-client="ca-pub-9482993566608598"
+        data-ad-slot="4035629418"
+        data-ad-format={config.adFormat}
+        data-full-width-responsive="true"
+      />
     </div>
   );
 };
