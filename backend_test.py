@@ -1142,13 +1142,32 @@ class TripteaseAPITester:
             # Test 6: Verify Ad Unit ID Format
             print(f"\n6️⃣ Verifying Ad Unit ID Format")
             
-            # Check if ad unit ID follows Google AdSense format
-            if ad_unit_id.isdigit() and len(ad_unit_id) == 10:
-                print(f"   ✅ Ad Unit ID format is correct (10-digit numeric)")
+            # Check if ad unit ID follows Google AdSense format (ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX)
+            if ad_unit_id.startswith('ca-app-pub-') and '/' in ad_unit_id:
+                parts = ad_unit_id.split('/')
+                if len(parts) == 2:
+                    publisher_part = parts[0]  # ca-app-pub-9482993566608598
+                    unit_part = parts[1]       # 4035629418
+                    
+                    # Extract publisher ID from ca-app-pub-XXXXXXXXXXXXXXXX
+                    if publisher_part.startswith('ca-app-pub-'):
+                        publisher_id = publisher_part.replace('ca-app-pub-', '')
+                        
+                        if publisher_id.isdigit() and len(publisher_id) == 16 and unit_part.isdigit() and len(unit_part) == 10:
+                            print(f"   ✅ Ad Unit ID format is correct (Google AdSense format)")
+                        else:
+                            print(f"   ❌ Ad Unit ID format components are incorrect")
+                            print(f"   Publisher ID: {publisher_id} (length: {len(publisher_id)}, numeric: {publisher_id.isdigit()})")
+                            print(f"   Unit ID: {unit_part} (length: {len(unit_part)}, numeric: {unit_part.isdigit()})")
+                            return False
+                    else:
+                        print(f"   ❌ Ad Unit ID format is incorrect (invalid publisher prefix)")
+                        return False
+                else:
+                    print(f"   ❌ Ad Unit ID format is incorrect (missing / separator)")
+                    return False
             else:
-                print(f"   ❌ Ad Unit ID format is incorrect")
-                print(f"   Expected: 10-digit numeric format")
-                print(f"   Received: {ad_unit_id} (length: {len(ad_unit_id)})")
+                print(f"   ❌ Ad Unit ID format is incorrect (not Google AdSense format)")
                 return False
             
             # Test 7: Verify App ID Format
