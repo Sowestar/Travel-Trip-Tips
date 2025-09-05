@@ -1430,7 +1430,7 @@ const ProfilePage = () => {
                         <Users className="h-5 w-5 text-blue-500" />
                         {t('travel_type')}
                       </h3>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                      <div className="traveler-icons-grid">
                         {[
                           { count: 1, icon: '👤', label: t('solo'), className: 'traveler-solo' },
                           { count: 2, icon: '❤️', label: t('couple'), className: 'traveler-couple' },
@@ -1442,11 +1442,12 @@ const ProfilePage = () => {
                             type="button"
                             variant={profile.travelers_count === traveler.count ? "default" : "outline"}
                             onClick={() => setProfile(prev => ({ ...prev, travelers_count: traveler.count }))}
-                            className={`py-6 flex flex-col items-center justify-center gap-2 ${
-                              profile.travelers_count === traveler.count ? 'btn-cta' : 'btn-secondary'
-                            }`}
+                            className={`
+                              ${traveler.className} 
+                              ${profile.travelers_count === traveler.count ? 'selected' : ''}
+                            `}
                           >
-                            <div className={`traveler-icon ${traveler.className} text-2xl mb-2`}>
+                            <div className="traveler-icon">
                               {traveler.icon}
                             </div>
                             <span className="text-sm font-medium">{traveler.label}</span>
