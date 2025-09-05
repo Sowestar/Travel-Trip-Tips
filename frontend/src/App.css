@@ -273,11 +273,68 @@ body {
 .interest-experiences { background: linear-gradient(135deg, #84CC16, #65A30D); }
 .interest-digital { background: linear-gradient(135deg, #6366F1, #4F46E5); }
 
-/* Traveler type icons */
+/* Traveler icon styles */
 .traveler-icon {
-  background: rgba(59, 130, 246, 0.1);
-  border-radius: 8px;
-  padding: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.traveler-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Traveler type selection - Enhanced mobile responsive */
+.traveler-icons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .traveler-icons-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.traveler-solo, .traveler-couple, .traveler-family, .traveler-group {
+  transition: all 0.2s ease;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 2px solid #e5e7eb;
+  background: white;
+}
+
+.traveler-solo:hover, .traveler-couple:hover, .traveler-family:hover, .traveler-group:hover {
+  border-color: #93c5fd;
+  background-color: #f9fafb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.traveler-solo.selected, .traveler-couple.selected, .traveler-family.selected, .traveler-group.selected {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* Mobile optimizations for traveler selection */
+@media (max-width: 767px) {
+  .traveler-icons-grid {
+    gap: 0.75rem;
+  }
+  
+  .traveler-solo, .traveler-couple, .traveler-family, .traveler-group {
+    min-height: 90px;
+    padding: 0.75rem;
+  }
+  
+  .traveler-icon {
+    font-size: 1.5rem;
+  }
 }
 
 /* AdMob Banner Styles */
