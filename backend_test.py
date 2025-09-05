@@ -1264,10 +1264,13 @@ def main():
     print("=" * 50)
     print(f"Tests passed: {tester.tests_passed}/{tester.tests_run}")
     
-    # Check if TTT enhanced features passed
-    if ttt_success and tester.tests_passed == tester.tests_run:
-        print("🎉 All backend tests passed including TTT Enhanced Features!")
+    # Check if review request corrections and TTT enhanced features passed
+    if review_success and ttt_success and tester.tests_passed == tester.tests_run:
+        print("🎉 All backend tests passed including Review Request Corrections!")
         return 0
+    elif not review_success:
+        print("❌ Review Request Corrections have issues - TOP PRIORITY to fix")
+        return 1
     elif not ttt_success:
         print("❌ TTT Enhanced Features have issues - needs attention")
         return 1
