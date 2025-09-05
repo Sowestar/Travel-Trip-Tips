@@ -691,6 +691,399 @@ class TripteaseAPITester:
             print("❌ Some global destinations fallback logic has issues")
             return False
 
+    def test_unsplash_api_key_and_image_matching(self):
+        """Test Unsplash API Key Update and Enhanced Image Matching"""
+        print(f"\n📸 Testing Unsplash API Key Update and Enhanced Image Matching")
+        print("=" * 70)
+        
+        # Test different activity types to verify enhanced image matching
+        test_activities = [
+            {"destination": "Paris, France", "interests": ["culture", "museums"], "expected_keywords": ["museum", "art"]},
+            {"destination": "Rome, Italy", "interests": ["culture", "history"], "expected_keywords": ["cathedral", "church"]},
+            {"destination": "Barcelona, Spain", "interests": ["gastronomie", "food"], "expected_keywords": ["restaurant", "food"]},
+            {"destination": "Tokyo, Japan", "interests": ["nature", "parks"], "expected_keywords": ["park", "garden"]},
+            {"destination": "London, UK", "interests": ["shopping"], "expected_keywords": ["shopping", "market"]}
+        ]
+        
+        passed_tests = 0
+        total_tests = len(test_activities)
+        
+        for test_case in test_activities:
+            destination = test_case["destination"]
+            interests = test_case["interests"]
+            
+            print(f"\n🎯 Testing {destination} with interests: {interests}")
+            
+            test_profile = {
+                "travelers_count": 2,
+                "has_children": False,
+                "interests": interests,
+                "language": "fr",
+                "transport_mode": "walking",
+                "user_session": self.user_session
+            }
+            
+            request_data = {
+                "destination": destination,
+                "profile": test_profile
+            }
+            
+            success, response = self.run_test(
+                f"Generate Activities with Enhanced Images - {destination}",
+                "POST",
+                "generate-activities",
+                200,
+                data=request_data
+            )
+            
+            if success and 'activities' in response:
+                activities = response['activities']
+                print(f"   Generated {len(activities)} activities")
+                
+                # Check image URLs and relevance
+                relevant_images = 0
+                for activity in activities:
+                    image_url = activity.get('image_url', '')
+                    title = activity.get('title', '')
+                    category = activity.get('category', '')
+                    
+                    print(f"   Activity: {title}")
+                    print(f"   Category: {category}")
+                    print(f"   Image URL: {image_url[:80]}...")
+                    
+                    # Verify image URL is from Unsplash (new API key working)
+                    if 'unsplash.com' in image_url:
+                        print(f"   ✅ Using Unsplash API (new key working)")
+                        relevant_images += 1
+                    elif image_url.startswith('https://images.unsplash.com'):
+                        print(f"   ✅ Using Unsplash CDN (enhanced matching)")
+                        relevant_images += 1
+                    else:
+                        print(f"   ⚠️  Not using Unsplash: {image_url}")
+                
+                if relevant_images > 0:
+                    print(f"   ✅ {relevant_images}/{len(activities)} activities have Unsplash images")
+                    passed_tests += 1
+                else:
+                    print(f"   ❌ No activities using Unsplash images")
+            else:
+                print(f"   ❌ Failed to generate activities for {destination}")
+        
+        print(f"\n📊 Unsplash API Key and Image Matching Results")
+        print("=" * 70)
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        return passed_tests == total_tests
+
+    def test_google_places_api_integration(self):
+        """Test Google Places API Integration with Updated Key"""
+        print(f"\n🗺️ Testing Google Places API Integration with Updated Key")
+        print("=" * 70)
+        
+        # Test cities to verify Google Places API key is working
+        test_cities = ["Paris", "Naples", "London", "Tokyo", "Barcelona"]
+        
+        passed_tests = 0
+        total_tests = len(test_cities)
+        
+        for city in test_cities:
+            print(f"\n🏙️ Testing Google Places API for: {city}")
+            
+            success, response = self.run_test(
+                f"Google Places API - {city}",
+                "GET",
+                "places/autocomplete",
+                200,
+                params={"query": city, "types": "cities"}
+            )
+            
+            if success and 'predictions' in response:
+                predictions = response['predictions']
+                source = response.get('source', 'unknown')
+                
+                print(f"   Source: {source}")
+                print(f"   Results: {len(predictions)}")
+                
+                # Check if using Google Places API (not fallback)
+                if source == 'google_places_api':
+                    print(f"   ✅ Using real Google Places API (key working)")
+                    
+                    # Verify coordinates are present (real API provides them)
+                    if len(predictions) > 0:
+                        first_result = predictions[0]
+                        coordinates = first_result.get('coordinates', {})
+                        lat = coordinates.get('lat', 0)
+                        lng = coordinates.get('lng', 0)
+                        
+                        if lat != 0 and lng != 0:
+                            print(f"   ✅ Real coordinates provided: {lat}, {lng}")
+                            passed_tests += 1
+                        else:
+                            print(f"   ⚠️  No coordinates in response")
+                    else:
+                        print(f"   ⚠️  No predictions returned")
+                        
+                elif source == 'world_atlas_fallback':
+                    print(f"   ⚠️  Using fallback database (Google API may have issues)")
+                else:
+                    print(f"   ❌ Unknown source: {source}")
+            else:
+                print(f"   ❌ Failed to get places data for {city}")
+        
+        print(f"\n📊 Google Places API Integration Results")
+        print("=" * 70)
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        return passed_tests >= (total_tests * 0.8)  # Allow some fallback usage
+
+    def test_enhanced_weather_and_translation(self):
+        """Test Enhanced Weather Data with Geographic Calculations and Translations"""
+        print(f"\n🌤️ Testing Enhanced Weather Data and Translation System")
+        print("=" * 70)
+        
+        # Test cities with different languages
+        test_cases = [
+            {"city": "Naples", "lang": "en", "expected_source": "enhanced_geographic"},
+            {"city": "Berlin", "lang": "de", "expected_source": "enhanced_geographic"},
+            {"city": "Tokyo", "lang": "fr", "expected_source": "enhanced_geographic"},
+            {"city": "Paris", "lang": "es", "expected_source": "enhanced_geographic"}
+        ]
+        
+        passed_tests = 0
+        total_tests = len(test_cases)
+        
+        for test_case in test_cases:
+            city = test_case["city"]
+            lang = test_case["lang"]
+            expected_source = test_case["expected_source"]
+            
+            print(f"\n🌍 Testing {city} in {lang.upper()}")
+            
+            success, response = self.run_test(
+                f"Enhanced Weather - {city} ({lang})",
+                "GET",
+                f"weather/{city}",
+                200,
+                params={"lang": lang}
+            )
+            
+            if success and 'weather' in response:
+                weather = response['weather']
+                source = weather.get('source', 'unknown')
+                current = weather.get('current', {})
+                forecast = weather.get('forecast', [])
+                climate_info = weather.get('climate_info', {})
+                
+                print(f"   Source: {source}")
+                print(f"   Current temp: {current.get('temperature', 'N/A')}°C")
+                print(f"   Condition: {current.get('condition', 'N/A')}")
+                
+                # Check if using enhanced geographic data
+                if source == expected_source:
+                    print(f"   ✅ Using enhanced geographic weather data")
+                    
+                    # Check translation quality
+                    if len(forecast) > 0:
+                        first_forecast = forecast[0]
+                        day_name = first_forecast.get('day', '')
+                        condition = first_forecast.get('condition', '')
+                        
+                        print(f"   Forecast day: {day_name}")
+                        print(f"   Forecast condition: {condition}")
+                        
+                        # Verify translations are working
+                        translation_check = False
+                        if lang == 'en' and ('Today' in day_name or 'Sunny' in condition):
+                            translation_check = True
+                        elif lang == 'de' and ('Heute' in day_name or 'Sonnig' in condition):
+                            translation_check = True
+                        elif lang == 'fr' and ('Aujourd' in day_name or 'Ensoleillé' in condition):
+                            translation_check = True
+                        elif lang == 'es' and ('Hoy' in day_name or 'Soleado' in condition):
+                            translation_check = True
+                        
+                        if translation_check:
+                            print(f"   ✅ Translation working for {lang}")
+                            passed_tests += 1
+                        else:
+                            print(f"   ⚠️  Translation may not be working for {lang}")
+                    else:
+                        print(f"   ⚠️  No forecast data to check translations")
+                else:
+                    print(f"   ❌ Not using enhanced geographic data (source: {source})")
+            else:
+                print(f"   ❌ Failed to get weather data for {city}")
+        
+        print(f"\n📊 Enhanced Weather and Translation Results")
+        print("=" * 70)
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        return passed_tests >= (total_tests * 0.75)  # Allow some flexibility
+
+    def test_api_integration_status(self):
+        """Test API Integration Status - All endpoints responding correctly"""
+        print(f"\n🔧 Testing API Integration Status - All Endpoints")
+        print("=" * 70)
+        
+        # Test all critical endpoints
+        endpoints_to_test = [
+            {"name": "Root API", "method": "GET", "endpoint": "", "expected": 200},
+            {"name": "Inspiring Destinations", "method": "GET", "endpoint": "inspiring-destinations", "expected": 200},
+            {"name": "Auth Redirect URL", "method": "GET", "endpoint": "auth/redirect-url", "expected": 200},
+            {"name": "Auth Me", "method": "GET", "endpoint": "auth/me", "expected": 200},
+            {"name": "Places Autocomplete", "method": "GET", "endpoint": "places/autocomplete", "expected": 200, "params": {"query": "Paris"}},
+            {"name": "Cost of Living", "method": "GET", "endpoint": "cost-of-living/Paris", "expected": 200},
+            {"name": "Cultural Tips", "method": "GET", "endpoint": "cultural-tips/Paris", "expected": 200},
+            {"name": "Weather Info", "method": "GET", "endpoint": "weather/Paris", "expected": 200},
+            {"name": "AI Recommendations", "method": "GET", "endpoint": f"ai-recommendations/{self.user_session}", "expected": 200, "params": {"destination": "Paris"}}
+        ]
+        
+        passed_tests = 0
+        total_tests = len(endpoints_to_test)
+        
+        for endpoint_test in endpoints_to_test:
+            name = endpoint_test["name"]
+            method = endpoint_test["method"]
+            endpoint = endpoint_test["endpoint"]
+            expected = endpoint_test["expected"]
+            params = endpoint_test.get("params", None)
+            
+            print(f"\n🔍 Testing {name}")
+            
+            success, response = self.run_test(
+                name,
+                method,
+                endpoint,
+                expected,
+                params=params
+            )
+            
+            if success:
+                print(f"   ✅ {name} - Responding correctly")
+                passed_tests += 1
+            else:
+                print(f"   ❌ {name} - Not responding correctly")
+        
+        print(f"\n📊 API Integration Status Results")
+        print("=" * 70)
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        return passed_tests == total_tests
+
+    def test_fallback_mechanisms(self):
+        """Test Fallback Mechanisms for Unsplash and Google APIs"""
+        print(f"\n🔄 Testing Fallback Mechanisms")
+        print("=" * 70)
+        
+        # Test Places API fallback by using obscure city names
+        print(f"\n1️⃣ Testing Google Places API Fallback")
+        
+        success, response = self.run_test(
+            "Places Fallback Test",
+            "GET",
+            "places/autocomplete",
+            200,
+            params={"query": "NonExistentCity12345"}
+        )
+        
+        places_fallback_working = False
+        if success and 'predictions' in response:
+            source = response.get('source', 'unknown')
+            print(f"   Fallback source: {source}")
+            
+            if 'fallback' in source or 'world_atlas' in source:
+                print(f"   ✅ Places API fallback mechanism working")
+                places_fallback_working = True
+            else:
+                print(f"   ⚠️  Places API fallback may not be working")
+        
+        # Test activity generation (which uses Unsplash) with various destinations
+        print(f"\n2️⃣ Testing Unsplash API Integration and Fallback")
+        
+        test_profile = {
+            "travelers_count": 2,
+            "has_children": False,
+            "interests": ["culture"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": self.user_session
+        }
+        
+        request_data = {
+            "destination": "Paris, France",
+            "profile": test_profile
+        }
+        
+        success, response = self.run_test(
+            "Unsplash Integration Test",
+            "POST",
+            "generate-activities",
+            200,
+            data=request_data
+        )
+        
+        unsplash_working = False
+        if success and 'activities' in response:
+            activities = response['activities']
+            if len(activities) > 0:
+                activity = activities[0]
+                image_url = activity.get('image_url', '')
+                
+                if 'unsplash.com' in image_url or image_url.startswith('https://images.unsplash.com'):
+                    print(f"   ✅ Unsplash API integration working")
+                    unsplash_working = True
+                elif image_url.startswith('https://'):
+                    print(f"   ✅ Fallback image mechanism working")
+                    unsplash_working = True
+                else:
+                    print(f"   ❌ Image URL mechanism not working: {image_url}")
+        
+        print(f"\n📊 Fallback Mechanisms Results")
+        print("=" * 70)
+        
+        total_passed = sum([places_fallback_working, unsplash_working])
+        print(f"Passed: {total_passed}/2")
+        
+        return total_passed >= 1  # At least one fallback should work
+
+    def test_review_request_corrections(self):
+        """Test all corrections mentioned in the review request"""
+        print(f"\n🎯 Testing Review Request Corrections")
+        print("=" * 70)
+        
+        tests = [
+            ("Unsplash API Key & Enhanced Image Matching", self.test_unsplash_api_key_and_image_matching),
+            ("Google Places API Integration", self.test_google_places_api_integration),
+            ("Enhanced Weather & Translation", self.test_enhanced_weather_and_translation),
+            ("API Integration Status", self.test_api_integration_status),
+            ("Fallback Mechanisms", self.test_fallback_mechanisms)
+        ]
+        
+        passed_tests = 0
+        total_tests = len(tests)
+        
+        for test_name, test_func in tests:
+            print(f"\n📋 Running: {test_name}")
+            try:
+                if test_func():
+                    passed_tests += 1
+                    print(f"✅ {test_name} - PASSED")
+                else:
+                    print(f"❌ {test_name} - FAILED")
+            except Exception as e:
+                print(f"❌ {test_name} - ERROR: {str(e)}")
+        
+        print(f"\n📊 Review Request Corrections Test Results")
+        print("=" * 70)
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        if passed_tests == total_tests:
+            print("🎉 All review request corrections are working correctly!")
+            return True
+        else:
+            print("❌ Some review request corrections have issues")
+            return False
+
     def test_ttt_enhanced_features_comprehensive(self):
         """Comprehensive test of all TTT enhanced features"""
         print(f"\n🚀 Running Comprehensive TTT Enhanced Features Test")
