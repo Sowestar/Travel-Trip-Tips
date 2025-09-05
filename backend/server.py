@@ -775,6 +775,27 @@ async def analyze_user_preferences(user_session: str):
 async def root():
     return {"message": "Bienvenue sur TRIPTEASE - Votre guide de voyage personnalisé"}
 
+# AdSense Configuration
+@api_router.get("/adsense-config")
+async def get_adsense_config():
+    """Get AdSense configuration for frontend"""
+    try:
+        adsense_config = {
+            "client_id": os.environ.get('ADSENSE_APP_ID', 'ca-pub-9482993566608598'),
+            "ad_unit_id": os.environ.get('ADSENSE_AD_UNIT_ID', '4035629418'),
+            "enabled": True,
+            "app_name": "Travel Trip & Tips"
+        }
+        
+        return {
+            "config": adsense_config,
+            "status": "active",
+            "last_updated": datetime.now(timezone.utc).isoformat()
+        }
+    except Exception as e:
+        logging.error(f"AdSense config error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # Dynamic Homepage - Inspiring destination photos
 @api_router.get("/inspiring-destinations")
 async def get_inspiring_destinations(count: int = 8, user_preferences: str = None):
