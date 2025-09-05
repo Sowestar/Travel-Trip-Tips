@@ -2653,17 +2653,22 @@ async def generate_activities(request: GenerateActivitiesRequest):
             if distance > max_distance:
                 continue
                 
-            # Get very specific image based on activity title
+            # Get very specific image based on activity title - FORCE NEW SEARCH
             try:
-                logging.info(f"Searching image for activity: '{activity_data['title']}' in {request.destination}")
+                logging.info(f"🔍 FORCING NEW IMAGE SEARCH for activity: '{activity_data['title']}' in {request.destination}")
                 image_url = await unsplash_service.search_specific_image(
                     activity_data["title"], 
                     request.destination.split(",")[0].strip()
                 )
-                logging.info(f"Found image URL: {image_url}")
+                # Add cache-busting parameter to ensure fresh images
+                if "?" not in image_url:
+                    image_url += f"?v={int(time.time())}"
+                else:
+                    image_url += f"&v={int(time.time())}"
+                logging.info(f"✅ NEW IMAGE FOUND: {image_url}")
             except Exception as e:
-                logging.error(f"Error getting image for '{activity_data['title']}': {e}")
-                image_url = "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800"
+                logging.error(f"❌ Error getting image for '{activity_data['title']}': {e}")
+                image_url = f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}"
             
             # Generate affiliate links
             activity_title_encoded = activity_data["title"].replace(" ", "%20")
