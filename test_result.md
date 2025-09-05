@@ -312,11 +312,12 @@
 
 ## test_plan:
   current_focus:
-    - "Fix internationalization/translation issues"
+    - "Google AdSense integration with real identifiers"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
   review_request_completed: true
+  adsense_integration_completed: true
 
 ## agent_communication:
     - agent: "main"
