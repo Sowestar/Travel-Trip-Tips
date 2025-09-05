@@ -468,71 +468,112 @@ class UnsplashService:
         self.base_url = "https://api.unsplash.com"
     
     async def search_specific_image(self, activity_title: str, city: str) -> str:
-        """Search for a very specific image based on activity title and location"""
+        """Search for a very specific image based on exact activity title and location"""
         try:
             async with httpx.AsyncClient() as client:
-                # Extract key keywords from activity title for better matching
+                # Clean and prepare search terms
                 title_lower = activity_title.lower()
-                
-                # Enhanced keyword extraction
-                activity_keywords = []
-                
-                # Detect activity type keywords
-                if "musée" in title_lower or "museum" in title_lower:
-                    activity_keywords.extend(["museum", "art", "exhibition"])
-                elif "cathédrale" in title_lower or "cathedral" in title_lower or "église" in title_lower:
-                    activity_keywords.extend(["cathedral", "church", "architecture"])
-                elif "château" in title_lower or "castle" in title_lower or "palais" in title_lower:
-                    activity_keywords.extend(["castle", "palace", "historic"])
-                elif "parc" in title_lower or "park" in title_lower or "jardin" in title_lower:
-                    activity_keywords.extend(["park", "garden", "nature"])
-                elif "plage" in title_lower or "beach" in title_lower:
-                    activity_keywords.extend(["beach", "ocean", "sand"])
-                elif "marché" in title_lower or "market" in title_lower:
-                    activity_keywords.extend(["market", "food", "local"])
-                elif "restaurant" in title_lower or "café" in title_lower:
-                    activity_keywords.extend(["restaurant", "food", "dining"])
-                elif "shopping" in title_lower or "boutique" in title_lower:
-                    activity_keywords.extend(["shopping", "store", "boutique"])
-                elif "vue" in title_lower or "panorama" in title_lower or "viewpoint" in title_lower:
-                    activity_keywords.extend(["viewpoint", "panorama", "city view"])
-                elif "balade" in title_lower or "walk" in title_lower or "promenade" in title_lower:
-                    activity_keywords.extend(["walking", "street", "urban"])
-                elif "spectacle" in title_lower or "show" in title_lower or "théâtre" in title_lower:
-                    activity_keywords.extend(["theater", "performance", "show"])
-                elif "sport" in title_lower or "activité" in title_lower:
-                    activity_keywords.extend(["sport", "activity", "recreation"])
-                elif "cours" in title_lower or "atelier" in title_lower or "class" in title_lower:
-                    activity_keywords.extend(["workshop", "class", "learning"])
-                elif "visite" in title_lower or "tour" in title_lower:
-                    activity_keywords.extend(["tour", "sightseeing", "visit"])
-                else:
-                    # Extract key words from title
-                    title_words = [word.strip() for word in activity_title.split() if len(word) > 3]
-                    activity_keywords.extend(title_words[:2])  # Take first 2 meaningful words
-                
-                # Clean city name
                 city_clean = city.split(",")[0].strip()
                 
-                # Create optimized search queries
-                search_queries = [
-                    f"{' '.join(activity_keywords[:2])} {city_clean}",  # Most specific
-                    f"{activity_keywords[0]} {city_clean}" if activity_keywords else f"{city_clean} tourism",
-                    f"{city_clean} {activity_keywords[0]}" if activity_keywords else f"{city_clean} architecture",
-                    f"{' '.join(activity_keywords[:2])}" if len(activity_keywords) >= 2 else f"{city_clean} landmark"
-                ]
+                # Extract precise keywords from the activity title
+                precise_keywords = []
                 
-                # Remove duplicates and filter
-                search_queries = list(dict.fromkeys([q for q in search_queries if q.strip()]))
+                # Direct keyword extraction from title (most important)
+                title_words = [word.strip('.,!?;:()[]{}') for word in activity_title.split() if len(word) > 2]
+                # Remove common words but keep important ones
+                stop_words = {'le', 'la', 'les', 'de', 'du', 'des', 'un', 'une', 'dans', 'sur', 'avec', 'pour', 'par', 'en', 'à', 'au', 'aux', 'et', 'ou', 'mais', 'donc', 'or', 'ni', 'car'}
+                meaningful_words = [word for word in title_words if word.lower() not in stop_words and len(word) > 2]
                 
-                for query in search_queries:
+                # Take the most meaningful words from the title
+                precise_keywords.extend(meaningful_words[:3])  # Top 3 words from title
+                
+                # Add specific activity type keywords based on title content
+                activity_type_keywords = {
+                    # Museums and cultural sites
+                    'musée': ['museum', 'art', 'exhibition'], 'museum': ['museum', 'art'],
+                    'galerie': ['gallery', 'art'], 'exposition': ['exhibition', 'art'],
+                    
+                    # Religious and historic sites  
+                    'cathédrale': ['cathedral', 'church'], 'cathedral': ['cathedral', 'church'],
+                    'église': ['church', 'cathedral'], 'church': ['church'], 
+                    'basilique': ['basilica', 'church'], 'basilica': ['basilica'],
+                    'château': ['castle', 'palace'], 'castle': ['castle'], 'palais': ['palace'],
+                    'temple': ['temple'], 'monastery': ['monastery'], 'monastère': ['monastery'],
+                    
+                    # Nature and outdoor
+                    'parc': ['park', 'garden'], 'park': ['park'], 'jardin': ['garden', 'park'],
+                    'garden': ['garden'], 'plage': ['beach', 'ocean'], 'beach': ['beach'],
+                    'montagne': ['mountain'], 'mountain': ['mountain'], 'lac': ['lake'],
+                    'rivière': ['river'], 'river': ['river'], 'forêt': ['forest'], 'forest': ['forest'],
+                    
+                    # Food and dining
+                    'restaurant': ['restaurant', 'food'], 'café': ['cafe', 'coffee'],
+                    'marché': ['market', 'food'], 'market': ['market'], 'cuisine': ['cooking', 'food'],
+                    'gastronomie': ['gastronomy', 'food'], 'bistrot': ['bistro', 'restaurant'],
+                    
+                    # Activities
+                    'visite': ['tour', 'sightseeing'], 'tour': ['tour'], 'balade': ['walk', 'stroll'],
+                    'promenade': ['walk', 'stroll'], 'shopping': ['shopping', 'store'],
+                    'spectacle': ['show', 'performance'], 'concert': ['concert', 'music'],
+                    'festival': ['festival', 'celebration'], 'sport': ['sport', 'activity'],
+                    
+                    # Architecture and landmarks
+                    'architecture': ['architecture', 'building'], 'monument': ['monument', 'landmark'],
+                    'fontaine': ['fountain'], 'fountain': ['fountain'], 'pont': ['bridge'], 
+                    'bridge': ['bridge'], 'tour': ['tower'], 'tower': ['tower'],
+                    'plaza': ['plaza', 'square'], 'place': ['square', 'plaza'],
+                    
+                    # Specific landmarks
+                    'louvre': ['louvre', 'museum'], 'eiffel': ['eiffel', 'tower'],
+                    'colosseum': ['colosseum', 'rome'], 'colisée': ['colosseum'],
+                    'sagrada': ['sagrada', 'familia', 'barcelona'], 'famiglia': ['sagrada', 'familia'],
+                }
+                
+                # Add activity-specific keywords
+                for word_key, keywords in activity_type_keywords.items():
+                    if word_key in title_lower:
+                        precise_keywords.extend(keywords)
+                        break  # Only add one category to avoid dilution
+                
+                # Create multiple search strategies - start with most specific
+                search_strategies = []
+                
+                # Strategy 1: Exact activity name + city (most specific)
+                if len(meaningful_words) >= 1:
+                    strategy1 = f"{' '.join(meaningful_words[:2])} {city_clean}"
+                    search_strategies.append(strategy1)
+                
+                # Strategy 2: Activity type + specific landmark + city  
+                if precise_keywords:
+                    strategy2 = f"{precise_keywords[0]} {city_clean}"
+                    search_strategies.append(strategy2)
+                
+                # Strategy 3: Key activity words without city (for specific activities)
+                if len(meaningful_words) >= 2:
+                    strategy3 = f"{' '.join(meaningful_words[:2])}"
+                    search_strategies.append(strategy3)
+                
+                # Strategy 4: Single most important word + city
+                if meaningful_words:
+                    strategy4 = f"{meaningful_words[0]} {city_clean}"
+                    search_strategies.append(strategy4)
+                
+                # Strategy 5: Activity category + city
+                if precise_keywords and len(precise_keywords) > 1:
+                    strategy5 = f"{precise_keywords[1]} {city_clean}"
+                    search_strategies.append(strategy5)
+                
+                logging.info(f"Searching images for '{activity_title}' with strategies: {search_strategies[:3]}")
+                
+                # Try each strategy
+                for i, query in enumerate(search_strategies):
                     try:
                         response = await client.get(
                             f"{self.base_url}/search/photos",
                             params={
                                 "client_id": self.access_key,
                                 "query": query,
-                                "per_page": 5,  # Get multiple options
+                                "per_page": 8,  # Get more options for better matching
                                 "orientation": "landscape",
                                 "content_filter": "high",
                                 "order_by": "relevance"
@@ -543,50 +584,81 @@ class UnsplashService:
                             data = response.json()
                             results = data.get("results", [])
                             if results:
-                                # Try to find the most relevant image based on description
+                                # Enhanced image selection logic
                                 best_image = None
-                                for result in results:
-                                    description = (result.get("description", "") or result.get("alt_description", "")).lower()
-                                    # Prefer images with matching keywords in description
-                                    if any(keyword in description for keyword in activity_keywords):
-                                        best_image = result
-                                        break
+                                best_score = 0
                                 
-                                # Use first result if no perfect match
+                                for result in results:
+                                    description = (result.get("description", "") or result.get("alt_description", "") or "").lower()
+                                    tags = [tag.get("title", "").lower() for tag in result.get("tags", [])]
+                                    all_text = f"{description} {' '.join(tags)}"
+                                    
+                                    # Score based on keyword matches
+                                    score = 0
+                                    
+                                    # Higher score for exact title words in description
+                                    for word in meaningful_words:
+                                        if word.lower() in all_text:
+                                            score += 3
+                                    
+                                    # Score for activity keywords
+                                    for keyword in precise_keywords:
+                                        if keyword.lower() in all_text:
+                                            score += 2
+                                    
+                                    # Score for city name
+                                    if city_clean.lower() in all_text:
+                                        score += 1
+                                    
+                                    # Prefer images with higher scores
+                                    if score > best_score:
+                                        best_score = score
+                                        best_image = result
+                                
+                                # Use best scored image or first result if no good match
                                 selected_image = best_image or results[0]
                                 image_url = selected_image["urls"]["regular"]
-                                logging.info(f"Found specific image for '{activity_title}' with query '{query}'")
+                                
+                                logging.info(f"Found image for '{activity_title}' using strategy {i+1}: '{query}' (score: {best_score})")
                                 return image_url
+                                
                     except Exception as e:
-                        logging.warning(f"Failed query '{query}': {e}")
+                        logging.warning(f"Failed search strategy '{query}': {e}")
                         continue
                 
-                # Enhanced fallback with category-specific images
+                # Enhanced category-specific fallbacks if all searches fail
                 category_fallbacks = {
                     "museum": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800",
-                    "cathedral": "https://images.unsplash.com/photo-1542266519-72710c4d6e4c?w=800", 
+                    "cathedral": "https://images.unsplash.com/photo-1542266519-72710c4d6e4c?w=800",
+                    "church": "https://images.unsplash.com/photo-1542266519-72710c4d6e4c?w=800", 
                     "castle": "https://images.unsplash.com/photo-1531152669845-4e79acb56180?w=800",
+                    "palace": "https://images.unsplash.com/photo-1531152669845-4e79acb56180?w=800",
                     "park": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800",
+                    "garden": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800",
                     "beach": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
                     "market": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=800",
                     "restaurant": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800",
-                    "shopping": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=800",
-                    "viewpoint": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
-                    "walking": "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800"
+                    "cafe": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800",
+                    "shopping": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800",
+                    "tower": "https://images.unsplash.com/photo-1549180030-48bf079fb38a?w=800",
+                    "bridge": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800",
+                    "fountain": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800",
+                    "walk": "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800",
+                    "tour": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800"
                 }
                 
-                # Use category-specific fallback if available
+                # Find best category match
                 for category, url in category_fallbacks.items():
-                    if any(keyword in category for keyword in activity_keywords):
-                        logging.info(f"Using category fallback for '{activity_title}' -> {category}")
+                    if any(category in keyword.lower() for keyword in precise_keywords):
+                        logging.info(f"Using enhanced category fallback for '{activity_title}' -> {category}")
                         return url
                 
-                # Default high-quality travel fallback
-                logging.info(f"Using default fallback for '{activity_title}'")
+                # Final fallback - high quality travel image
+                logging.info(f"Using default travel fallback for '{activity_title}'")
                 return "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800"
                 
         except Exception as e:
-            logging.error(f"Unsplash API error: {e}")
+            logging.error(f"Unsplash API error for '{activity_title}': {e}")
             return "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800"
 
 unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
