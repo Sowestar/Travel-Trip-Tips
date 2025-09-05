@@ -205,7 +205,7 @@ const usePremiumStatus = () => {
 };
 
 // Composant AdMob Banner (version test)
-const AdMobBanner = ({ type = "banner", className = "" }) => {
+const AdMobBanner = ({ type = "banner", className = "", position = "" }) => {
   const { isPremium } = usePremiumStatus();
   
   // Ne pas afficher les pubs aux utilisateurs Premium
@@ -219,32 +219,40 @@ const AdMobBanner = ({ type = "banner", className = "" }) => {
       textColor: "text-blue-800"
     },
     large: {
-      height: "120px", 
-      content: "🏨 Offres spéciales voyage - Réservations d'hôtels • Vols pas chers • Expériences uniques",
+      height: "150px", 
+      content: "🌍 Découvrez des offres de voyage exclusives adaptées à votre profil",
       bgColor: "bg-green-50",
       textColor: "text-green-800"
     },
-    travel: {
-      height: "100px",
-      content: "✈️ Découvrez nos partenaires voyage - GetYourGuide • Viator • Booking.com",
-      bgColor: "bg-purple-50", 
-      textColor: "text-purple-800"
+    "top-mobile": {
+      height: "50px",
+      content: "🏖️ Offres voyage",
+      bgColor: "bg-gradient-to-r from-blue-100 to-indigo-100",
+      textColor: "text-blue-900"
+    },
+    "bottom-mobile": {
+      height: "60px", 
+      content: "✈️ Réservez maintenant - Meilleurs prix",
+      bgColor: "bg-gradient-to-r from-green-100 to-teal-100",
+      textColor: "text-green-900"
     }
   };
+
+  const bannerConfig = bannerTypes[type] || bannerTypes.banner;
   
-  const banner = bannerTypes[type] || bannerTypes.banner;
-  
+  // Style spécial pour mobile
+  const isMobilePosition = position.includes('mobile');
+  const mobileStyles = isMobilePosition ? "sticky top-0 z-50 shadow-sm" : "";
+
   return (
-    <div className={`admob-banner ${banner.bgColor} ${banner.textColor} ${className}`} 
-         style={{ height: banner.height }}>
-      <div className="flex items-center justify-center h-full px-4">
+    <div className={`${bannerConfig.bgColor} ${bannerConfig.textColor} rounded-lg border border-opacity-20 overflow-hidden ${className} ${mobileStyles}`} 
+         style={{ minHeight: bannerConfig.height }}>
+      <div className="flex items-center justify-center h-full px-4 py-2">
         <div className="text-center">
-          <p className="text-sm font-medium">{banner.content}</p>
-          <div className="mt-2 flex justify-center gap-2">
-            <span className="bg-white/20 px-2 py-1 rounded text-xs">Booking.com</span>
-            <span className="bg-white/20 px-2 py-1 rounded text-xs">Expedia</span>
-            <span className="bg-white/20 px-2 py-1 rounded text-xs">GetYourGuide</span>
-          </div>
+          <p className="font-medium text-sm md:text-base">{bannerConfig.content}</p>
+          {type === "large" && (
+            <p className="text-xs md:text-sm mt-1 opacity-75">Publicité - Partenaires certifiés</p>
+          )}
         </div>
       </div>
     </div>
