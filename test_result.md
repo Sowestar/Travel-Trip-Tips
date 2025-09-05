@@ -336,13 +336,14 @@
 
 ## test_plan:
   current_focus:
-    - "Simplified Unsplash image matching system testing"
+    - "Final Unsplash image matching system with forced new search and cache-busting testing"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
   review_request_completed: true
   adsense_integration_completed: true
   unsplash_image_matching_tested: true
+  forced_new_search_cache_busting_tested: true
 
 ## agent_communication:
     - agent: "main"
