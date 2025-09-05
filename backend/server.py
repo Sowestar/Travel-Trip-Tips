@@ -2642,6 +2642,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
         
         activities = []
         for i, activity_data in enumerate(ai_data.get("activities", [])):
+            # IMPORTANT: Remove any image_url that might come from AI to force Unsplash search
+            if "image_url" in activity_data:
+                logging.info(f"Removing AI-provided image_url for '{activity_data['title']}' to force Unsplash search")
+                del activity_data["image_url"]
+            
             # Filter by transport compatibility and distance
             distance = activity_data.get("distance_from_center", 2.0)
             if distance > max_distance:
