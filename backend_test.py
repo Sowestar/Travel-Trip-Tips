@@ -1127,8 +1127,8 @@ class TripteaseAPITester:
             return False
 
 def main():
-    print("🚀 Starting TRIPTEASE API Tests")
-    print("=" * 50)
+    print("🚀 Starting TRIPTEASE API Tests - Review Request Focus")
+    print("=" * 60)
     
     # Setup
     tester = TripteaseAPITester()
@@ -1139,8 +1139,24 @@ def main():
         print("❌ Root endpoint failed, stopping tests")
         return 1
 
-    # ========== TTT ENHANCED FEATURES TESTS (PRIORITY) ==========
-    print(f"\n🌟 PRIORITY: Testing TTT Enhanced Features")
+    # ========== REVIEW REQUEST CORRECTIONS TESTS (TOP PRIORITY) ==========
+    print(f"\n🎯 TOP PRIORITY: Testing Review Request Corrections")
+    print("=" * 70)
+    print("Testing specific corrections:")
+    print("1. Unsplash API Key Update and Enhanced Image Matching")
+    print("2. Enhanced Translation and Weather Data")
+    print("3. API Integration Status")
+    print("=" * 70)
+    
+    # Run review request corrections test
+    review_success = tester.test_review_request_corrections()
+    
+    if not review_success:
+        print("❌ Review Request Corrections have critical issues")
+        # Continue with other tests but mark as failed
+
+    # ========== TTT ENHANCED FEATURES TESTS (SECONDARY PRIORITY) ==========
+    print(f"\n🌟 SECONDARY: Testing TTT Enhanced Features")
     print("=" * 60)
     
     # Run comprehensive TTT enhanced features test
