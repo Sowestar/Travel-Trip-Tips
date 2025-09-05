@@ -1442,15 +1442,15 @@ const ProfilePage = () => {
                             type="button"
                             variant={profile.travelers_count === traveler.count ? "default" : "outline"}
                             onClick={() => setProfile(prev => ({ ...prev, travelers_count: traveler.count }))}
-                            className={`py-6 flex flex-col items-center gap-2 ${
+                            className={`py-6 flex flex-col items-center justify-center gap-2 ${
                               profile.travelers_count === traveler.count ? 'btn-cta' : 'btn-secondary'
                             }`}
                           >
-                            <div className={`traveler-icon ${traveler.className} text-2xl`}>
+                            <div className={`traveler-icon ${traveler.className} text-2xl mb-2`}>
                               {traveler.icon}
                             </div>
                             <span className="text-sm font-medium">{traveler.label}</span>
-                            {traveler.count >= 4 && <span className="text-xs text-gray-500">4+</span>}
+                            <span className="text-xs text-gray-500 mt-1">{traveler.count}+</span>
                           </Button>
                         ))}
                       </div>
