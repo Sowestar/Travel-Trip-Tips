@@ -1216,6 +1216,115 @@ class TripteaseAPITester:
             print("❌ AdSense configuration has issues")
             return False
 
+    def test_adsense_integration_comprehensive(self):
+        """Comprehensive test of Google AdSense integration"""
+        print(f"\n📺 Testing Complete Google AdSense Integration")
+        print("=" * 70)
+        
+        tests = [
+            ("AdSense Configuration", self.test_adsense_configuration),
+            ("Backend Services Integration", self.test_backend_services_after_adsense),
+            ("Other Endpoints Functionality", self.test_other_endpoints_after_adsense)
+        ]
+        
+        passed_tests = 0
+        total_tests = len(tests)
+        
+        for test_name, test_func in tests:
+            print(f"\n📋 Running: {test_name}")
+            try:
+                if test_func():
+                    passed_tests += 1
+                    print(f"✅ {test_name} - PASSED")
+                else:
+                    print(f"❌ {test_name} - FAILED")
+            except Exception as e:
+                print(f"❌ {test_name} - ERROR: {str(e)}")
+        
+        print(f"\n📊 Google AdSense Integration Test Results")
+        print("=" * 70)
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        if passed_tests == total_tests:
+            print("🎉 Complete Google AdSense integration working perfectly!")
+            return True
+        else:
+            print("❌ Google AdSense integration has issues")
+            return False
+
+    def test_backend_services_after_adsense(self):
+        """Test that all backend services still work properly after AdSense integration"""
+        print(f"\n🔧 Testing Backend Services After AdSense Integration")
+        
+        # Test core backend endpoints to ensure no conflicts
+        core_endpoints = [
+            {"name": "Root API", "method": "GET", "endpoint": "", "expected": 200},
+            {"name": "Inspiring Destinations", "method": "GET", "endpoint": "inspiring-destinations", "expected": 200},
+            {"name": "Auth Me", "method": "GET", "endpoint": "auth/me", "expected": 200},
+            {"name": "Places Autocomplete", "method": "GET", "endpoint": "places/autocomplete", "expected": 200, "params": {"query": "Paris"}},
+        ]
+        
+        passed_tests = 0
+        total_tests = len(core_endpoints)
+        
+        for endpoint_test in core_endpoints:
+            name = endpoint_test["name"]
+            method = endpoint_test["method"]
+            endpoint = endpoint_test["endpoint"]
+            expected = endpoint_test["expected"]
+            params = endpoint_test.get("params", None)
+            
+            success, response = self.run_test(
+                f"Post-AdSense {name}",
+                method,
+                endpoint,
+                expected,
+                params=params
+            )
+            
+            if success:
+                print(f"   ✅ {name} - Still working after AdSense integration")
+                passed_tests += 1
+            else:
+                print(f"   ❌ {name} - Broken after AdSense integration")
+        
+        return passed_tests == total_tests
+
+    def test_other_endpoints_after_adsense(self):
+        """Test that other endpoints remain functional after AdSense integration"""
+        print(f"\n🔍 Testing Other Endpoints After AdSense Integration")
+        
+        # Test additional endpoints
+        other_endpoints = [
+            {"name": "Cost of Living", "method": "GET", "endpoint": "cost-of-living/Paris", "expected": 200},
+            {"name": "Cultural Tips", "method": "GET", "endpoint": "cultural-tips/Paris", "expected": 200},
+            {"name": "Weather Info", "method": "GET", "endpoint": "weather/Paris", "expected": 200},
+        ]
+        
+        passed_tests = 0
+        total_tests = len(other_endpoints)
+        
+        for endpoint_test in other_endpoints:
+            name = endpoint_test["name"]
+            method = endpoint_test["method"]
+            endpoint = endpoint_test["endpoint"]
+            expected = endpoint_test["expected"]
+            
+            success, response = self.run_test(
+                f"Post-AdSense {name}",
+                method,
+                endpoint,
+                expected
+            )
+            
+            if success:
+                print(f"   ✅ {name} - No conflicts with AdSense integration")
+                passed_tests += 1
+            else:
+                print(f"   ❌ {name} - Conflicts detected with AdSense integration")
+        
+        return passed_tests == total_tests
+
     def test_review_request_corrections(self):
         """Test all corrections mentioned in the review request"""
         print(f"\n🎯 Testing Review Request Corrections")
