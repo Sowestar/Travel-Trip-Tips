@@ -1406,8 +1406,8 @@ class TripteaseAPITester:
             return False
 
 def main():
-    print("🚀 Starting TRIPTEASE API Tests - Review Request Focus")
-    print("=" * 60)
+    print("🚀 Starting TRIPTEASE API Tests - Google AdSense Integration Focus")
+    print("=" * 70)
     
     # Setup
     tester = TripteaseAPITester()
@@ -1418,8 +1418,27 @@ def main():
         print("❌ Root endpoint failed, stopping tests")
         return 1
 
-    # ========== REVIEW REQUEST CORRECTIONS TESTS (TOP PRIORITY) ==========
-    print(f"\n🎯 TOP PRIORITY: Testing Review Request Corrections")
+    # ========== GOOGLE ADSENSE INTEGRATION TESTS (TOP PRIORITY) ==========
+    print(f"\n📺 TOP PRIORITY: Testing Google AdSense Integration")
+    print("=" * 70)
+    print("Testing complete Google AdSense integration with real identifiers:")
+    print("1. AdSense Configuration Endpoint (/api/adsense-config)")
+    print("2. Real AdSense App ID: ca-app-pub-9482993566608598~4325034332")
+    print("3. Real Ad Unit ID: ca-app-pub-9482993566608598/4035629418")
+    print("4. Environment Variables Loading")
+    print("5. Backend Services Integration")
+    print("6. Production Readiness")
+    print("=" * 70)
+    
+    # Run Google AdSense integration test
+    adsense_success = tester.test_adsense_integration_comprehensive()
+    
+    if not adsense_success:
+        print("❌ Google AdSense Integration has critical issues")
+        # Continue with other tests but mark as failed
+
+    # ========== REVIEW REQUEST CORRECTIONS TESTS (SECONDARY PRIORITY) ==========
+    print(f"\n🎯 SECONDARY: Testing Review Request Corrections")
     print("=" * 70)
     print("Testing specific corrections:")
     print("1. Unsplash API Key Update and Enhanced Image Matching")
@@ -1434,8 +1453,8 @@ def main():
         print("❌ Review Request Corrections have critical issues")
         # Continue with other tests but mark as failed
 
-    # ========== TTT ENHANCED FEATURES TESTS (SECONDARY PRIORITY) ==========
-    print(f"\n🌟 SECONDARY: Testing TTT Enhanced Features")
+    # ========== TTT ENHANCED FEATURES TESTS (TERTIARY PRIORITY) ==========
+    print(f"\n🌟 TERTIARY: Testing TTT Enhanced Features")
     print("=" * 60)
     
     # Run comprehensive TTT enhanced features test
@@ -1543,12 +1562,15 @@ def main():
     print("=" * 50)
     print(f"Tests passed: {tester.tests_passed}/{tester.tests_run}")
     
-    # Check if review request corrections and TTT enhanced features passed
-    if review_success and ttt_success and tester.tests_passed == tester.tests_run:
-        print("🎉 All backend tests passed including Review Request Corrections!")
+    # Check priority order: AdSense > Review Request > TTT Enhanced > Original
+    if adsense_success and review_success and ttt_success and tester.tests_passed == tester.tests_run:
+        print("🎉 All backend tests passed including Google AdSense Integration!")
         return 0
+    elif not adsense_success:
+        print("❌ Google AdSense Integration has issues - TOP PRIORITY to fix")
+        return 1
     elif not review_success:
-        print("❌ Review Request Corrections have issues - TOP PRIORITY to fix")
+        print("❌ Review Request Corrections have issues - SECONDARY PRIORITY to fix")
         return 1
     elif not ttt_success:
         print("❌ TTT Enhanced Features have issues - needs attention")
