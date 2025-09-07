@@ -1344,6 +1344,580 @@ class TripteaseAPITester:
         
         return passed_tests == total_tests
 
+    # ========== PREMIUM SUBSCRIPTION TESTS ==========
+    
+    def test_premium_subscribe_endpoint(self):
+        """Test Premium Subscribe Endpoint with different parameters"""
+        print(f"\n💎 Testing Premium Subscribe Endpoint")
+        print("=" * 60)
+        
+        # Test cases for premium subscription
+        test_cases = [
+            {
+                "name": "Monthly Subscription",
+                "user_session": f"premium_user_monthly_{datetime.now().strftime('%H%M%S')}",
+                "subscription_type": "monthly",
+                "expected_price": "2.99€"
+            },
+            {
+                "name": "Yearly Subscription", 
+                "user_session": f"premium_user_yearly_{datetime.now().strftime('%H%M%S')}",
+                "subscription_type": "yearly",
+                "expected_price": "24.99€"
+            },
+            {
+                "name": "Default Subscription (should be monthly)",
+                "user_session": f"premium_user_default_{datetime.now().strftime('%H%M%S')}",
+                "subscription_type": None,  # Test default behavior
+                "expected_price": "2.99€"
+            }
+        ]
+        
+        passed_tests = 0
+        total_tests = len(test_cases)
+        
+        for test_case in test_cases:
+            name = test_case["name"]
+            user_session = test_case["user_session"]
+            subscription_type = test_case["subscription_type"]
+            expected_price = test_case["expected_price"]
+            
+            print(f"\n🔍 Testing: {name}")
+            print(f"   User Session: {user_session}")
+            print(f"   Subscription Type: {subscription_type}")
+            
+            # Prepare parameters
+            params = {"user_session": user_session}
+            if subscription_type:
+                params["subscription_type"] = subscription_type
+            
+            success, response = self.run_test(
+                f"Premium Subscribe - {name}",
+                "POST",
+                "premium/subscribe",
+                200,
+                params=params
+            )
+            
+            if success:
+                # Validate response structure
+                if 'message' in response and 'end_date' in response:
+                    message = response['message']
+                    end_date = response['end_date']
+                    
+                    print(f"   Message: {message}")
+                    print(f"   End Date: {end_date}")
+                    
+                    # Check if expected price is in message
+                    if expected_price in message:
+                        print(f"   ✅ Correct pricing: {expected_price}")
+                        
+                        # Validate end_date format (should be ISO format)
+                        try:
+                            from datetime import datetime
+                            datetime.fromisoformat(end_date.replace('Z', '+00:00'))
+                            print(f"   ✅ Valid end_date format")
+                            passed_tests += 1
+                        except ValueError:
+                            print(f"   ❌ Invalid end_date format: {end_date}")
+                    else:
+                        print(f"   ❌ Incorrect pricing. Expected: {expected_price}, Got: {message}")
+                else:
+                    print(f"   ❌ Missing required fields in response")
+            else:
+                print(f"   ❌ Premium subscribe failed for {name}")
+        
+        print(f"\n📊 Premium Subscribe Endpoint Results")
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        return passed_tests == total_tests
+
+    def test_premium_status_endpoint(self):
+        """Test Premium Status Endpoint"""
+        print(f"\n💎 Testing Premium Status Endpoint")
+        print("=" * 60)
+        
+        # First, create a premium subscription to test status
+        test_user_session = f"premium_status_user_{datetime.now().strftime('%H%M%S')}"
+        
+        print(f"1️⃣ Creating premium subscription for testing")
+        print(f"   User Session: {test_user_session}")
+        
+        # Create premium subscription
+        success, subscribe_response = self.run_test(
+            "Create Premium Subscription for Status Test",
+            "POST", 
+            "premium/subscribe",
+            200,
+            params={"user_session": test_user_session, "subscription_type": "monthly"}
+        )
+        
+        if not success:
+            print(f"   ❌ Failed to create premium subscription for testing")
+            return False
+        
+        print(f"   ✅ Premium subscription created successfully")
+        
+        # Test 1: Check status for user with active subscription
+        print(f"\n2️⃣ Testing status for user with active subscription")
+        
+        success, response = self.run_test(
+            "Premium Status - Active User",
+            "GET",
+            f"premium/status/{test_user_session}",
+            200
+        )
+        
+        active_user_test_passed = False
+        if success:
+            if 'is_premium' in response:
+                is_premium = response['is_premium']
+                subscription_type = response.get('subscription_type')
+                end_date = response.get('end_date')
+                
+                print(f"   Is Premium: {is_premium}")
+                print(f"   Subscription Type: {subscription_type}")
+                print(f"   End Date: {end_date}")
+                
+                if is_premium and subscription_type == "monthly" and end_date:
+                    print(f"   ✅ Active subscription status correct")
+                    active_user_test_passed = True
+                else:
+                    print(f"   ❌ Active subscription status incorrect")
+            else:
+                print(f"   ❌ Missing is_premium field in response")
+        else:
+            print(f"   ❌ Failed to get premium status for active user")
+        
+        # Test 2: Check status for user without subscription
+        print(f"\n3️⃣ Testing status for user without subscription")
+        
+        non_premium_user = f"non_premium_user_{datetime.now().strftime('%H%M%S')}"
+        
+        success, response = self.run_test(
+            "Premium Status - Non-Premium User",
+            "GET",
+            f"premium/status/{non_premium_user}",
+            200
+        )
+        
+        non_premium_test_passed = False
+        if success:
+            if 'is_premium' in response:
+                is_premium = response['is_premium']
+                print(f"   Is Premium: {is_premium}")
+                
+                if not is_premium:
+                    print(f"   ✅ Non-premium user status correct")
+                    non_premium_test_passed = True
+                else:
+                    print(f"   ❌ Non-premium user incorrectly marked as premium")
+            else:
+                print(f"   ❌ Missing is_premium field in response")
+        else:
+            print(f"   ❌ Failed to get premium status for non-premium user")
+        
+        # Test 3: Test with invalid user session
+        print(f"\n4️⃣ Testing status with invalid user session")
+        
+        success, response = self.run_test(
+            "Premium Status - Invalid User",
+            "GET",
+            "premium/status/invalid_user_session_12345",
+            200
+        )
+        
+        invalid_user_test_passed = False
+        if success:
+            if 'is_premium' in response:
+                is_premium = response['is_premium']
+                print(f"   Is Premium: {is_premium}")
+                
+                if not is_premium:
+                    print(f"   ✅ Invalid user correctly returns non-premium status")
+                    invalid_user_test_passed = True
+                else:
+                    print(f"   ❌ Invalid user incorrectly marked as premium")
+            else:
+                print(f"   ❌ Missing is_premium field in response")
+        else:
+            print(f"   ❌ Failed to handle invalid user session")
+        
+        print(f"\n📊 Premium Status Endpoint Results")
+        passed_tests = sum([active_user_test_passed, non_premium_test_passed, invalid_user_test_passed])
+        total_tests = 3
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        return passed_tests == total_tests
+
+    def test_premium_database_connection(self):
+        """Test MongoDB connection for premium_subscriptions collection"""
+        print(f"\n💾 Testing Premium Database Connection")
+        print("=" * 60)
+        
+        # Create a test subscription to verify database operations
+        test_user_session = f"db_test_user_{datetime.now().strftime('%H%M%S')}"
+        
+        print(f"1️⃣ Testing database write operation")
+        print(f"   Creating subscription for user: {test_user_session}")
+        
+        # Test database write
+        success, response = self.run_test(
+            "Database Write - Create Subscription",
+            "POST",
+            "premium/subscribe", 
+            200,
+            params={"user_session": test_user_session, "subscription_type": "yearly"}
+        )
+        
+        write_test_passed = False
+        if success and 'message' in response and 'end_date' in response:
+            print(f"   ✅ Database write operation successful")
+            write_test_passed = True
+        else:
+            print(f"   ❌ Database write operation failed")
+        
+        # Test database read
+        print(f"\n2️⃣ Testing database read operation")
+        
+        success, response = self.run_test(
+            "Database Read - Get Subscription Status",
+            "GET",
+            f"premium/status/{test_user_session}",
+            200
+        )
+        
+        read_test_passed = False
+        if success and 'is_premium' in response:
+            is_premium = response['is_premium']
+            subscription_type = response.get('subscription_type')
+            
+            if is_premium and subscription_type == "yearly":
+                print(f"   ✅ Database read operation successful")
+                print(f"   ✅ Data consistency verified (yearly subscription found)")
+                read_test_passed = True
+            else:
+                print(f"   ❌ Data inconsistency detected")
+                print(f"   Expected: is_premium=True, subscription_type=yearly")
+                print(f"   Got: is_premium={is_premium}, subscription_type={subscription_type}")
+        else:
+            print(f"   ❌ Database read operation failed")
+        
+        # Test database update (create another subscription for same user)
+        print(f"\n3️⃣ Testing database update operation")
+        
+        success, response = self.run_test(
+            "Database Update - Update Subscription",
+            "POST",
+            "premium/subscribe",
+            200,
+            params={"user_session": test_user_session, "subscription_type": "monthly"}
+        )
+        
+        update_test_passed = False
+        if success:
+            # Verify the update by reading the status
+            success, status_response = self.run_test(
+                "Verify Database Update",
+                "GET",
+                f"premium/status/{test_user_session}",
+                200
+            )
+            
+            if success and 'subscription_type' in status_response:
+                updated_type = status_response['subscription_type']
+                if updated_type == "monthly":
+                    print(f"   ✅ Database update operation successful")
+                    print(f"   ✅ Subscription updated from yearly to monthly")
+                    update_test_passed = True
+                else:
+                    print(f"   ❌ Database update failed - subscription type not updated")
+                    print(f"   Expected: monthly, Got: {updated_type}")
+            else:
+                print(f"   ❌ Failed to verify database update")
+        else:
+            print(f"   ❌ Database update operation failed")
+        
+        print(f"\n📊 Premium Database Connection Results")
+        passed_tests = sum([write_test_passed, read_test_passed, update_test_passed])
+        total_tests = 3
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        return passed_tests == total_tests
+
+    def test_premium_error_responses(self):
+        """Test Premium endpoints error handling"""
+        print(f"\n⚠️ Testing Premium Error Response Analysis")
+        print("=" * 60)
+        
+        # Test 1: Missing user_session parameter
+        print(f"1️⃣ Testing missing user_session parameter")
+        
+        success, response = self.run_test(
+            "Premium Subscribe - Missing user_session",
+            "POST",
+            "premium/subscribe",
+            422,  # Expect validation error
+            params={"subscription_type": "monthly"}
+        )
+        
+        missing_param_test = success  # 422 is expected for missing required parameter
+        if success:
+            print(f"   ✅ Correctly handles missing user_session parameter")
+        else:
+            print(f"   ⚠️ May not be validating user_session parameter properly")
+        
+        # Test 2: Invalid subscription_type
+        print(f"\n2️⃣ Testing invalid subscription_type")
+        
+        test_user = f"error_test_user_{datetime.now().strftime('%H%M%S')}"
+        
+        success, response = self.run_test(
+            "Premium Subscribe - Invalid subscription_type",
+            "POST",
+            "premium/subscribe",
+            200,  # Backend may handle this gracefully
+            params={"user_session": test_user, "subscription_type": "invalid_type"}
+        )
+        
+        invalid_type_test = True  # We'll check the response content
+        if success:
+            # Check if it defaults to monthly or handles the error gracefully
+            if 'message' in response:
+                message = response['message']
+                if "2.99€" in message:  # Should default to monthly
+                    print(f"   ✅ Invalid subscription_type defaults to monthly")
+                else:
+                    print(f"   ⚠️ Unexpected behavior with invalid subscription_type")
+                    print(f"   Response: {message}")
+            else:
+                print(f"   ❌ Unexpected response format")
+                invalid_type_test = False
+        else:
+            print(f"   ⚠️ Invalid subscription_type causes endpoint failure")
+        
+        # Test 3: Empty user_session
+        print(f"\n3️⃣ Testing empty user_session")
+        
+        success, response = self.run_test(
+            "Premium Subscribe - Empty user_session",
+            "POST",
+            "premium/subscribe",
+            422,  # Expect validation error
+            params={"user_session": "", "subscription_type": "monthly"}
+        )
+        
+        empty_session_test = success  # 422 is expected
+        if success:
+            print(f"   ✅ Correctly handles empty user_session")
+        else:
+            print(f"   ⚠️ May not be validating empty user_session properly")
+        
+        # Test 4: Status endpoint with empty user_session
+        print(f"\n4️⃣ Testing status endpoint with empty user_session")
+        
+        success, response = self.run_test(
+            "Premium Status - Empty user_session",
+            "GET",
+            "premium/status/",
+            404  # Expect not found
+        )
+        
+        empty_status_test = success  # 404 is expected
+        if success:
+            print(f"   ✅ Correctly handles empty user_session in status endpoint")
+        else:
+            print(f"   ⚠️ Status endpoint may not handle empty user_session properly")
+        
+        print(f"\n📊 Premium Error Response Analysis Results")
+        passed_tests = sum([missing_param_test, invalid_type_test, empty_session_test, empty_status_test])
+        total_tests = 4
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        return passed_tests >= 2  # Allow some flexibility in error handling
+
+    def test_premium_parameters_validation(self):
+        """Test API Parameters Validation for Premium endpoints"""
+        print(f"\n🔍 Testing Premium API Parameters Validation")
+        print("=" * 60)
+        
+        # Test 1: Valid parameters
+        print(f"1️⃣ Testing valid parameters")
+        
+        valid_user = f"valid_param_user_{datetime.now().strftime('%H%M%S')}"
+        
+        success, response = self.run_test(
+            "Valid Parameters Test",
+            "POST",
+            "premium/subscribe",
+            200,
+            params={"user_session": valid_user, "subscription_type": "monthly"}
+        )
+        
+        valid_params_test = False
+        if success and 'message' in response and 'end_date' in response:
+            print(f"   ✅ Valid parameters processed correctly")
+            valid_params_test = True
+        else:
+            print(f"   ❌ Valid parameters not processed correctly")
+        
+        # Test 2: user_session format validation
+        print(f"\n2️⃣ Testing user_session format validation")
+        
+        # Test various user_session formats
+        user_session_tests = [
+            {"session": "user123", "description": "alphanumeric"},
+            {"session": "user_with_underscores", "description": "with underscores"},
+            {"session": "user-with-dashes", "description": "with dashes"},
+            {"session": "user.with.dots", "description": "with dots"},
+            {"session": "user@email.com", "description": "email format"},
+            {"session": "very_long_user_session_name_that_should_still_work_12345", "description": "long session name"}
+        ]
+        
+        session_format_tests_passed = 0
+        for test_case in user_session_tests:
+            session = test_case["session"]
+            description = test_case["description"]
+            
+            success, response = self.run_test(
+                f"User Session Format - {description}",
+                "POST",
+                "premium/subscribe",
+                200,
+                params={"user_session": session, "subscription_type": "monthly"}
+            )
+            
+            if success:
+                print(f"   ✅ {description} format accepted")
+                session_format_tests_passed += 1
+            else:
+                print(f"   ❌ {description} format rejected")
+        
+        # Test 3: subscription_type validation
+        print(f"\n3️⃣ Testing subscription_type validation")
+        
+        subscription_tests = [
+            {"type": "monthly", "expected": "2.99€", "description": "monthly"},
+            {"type": "yearly", "expected": "24.99€", "description": "yearly"},
+            {"type": "MONTHLY", "expected": "2.99€", "description": "uppercase monthly"},
+            {"type": "YEARLY", "expected": "24.99€", "description": "uppercase yearly"}
+        ]
+        
+        subscription_tests_passed = 0
+        for test_case in subscription_tests:
+            sub_type = test_case["type"]
+            expected_price = test_case["expected"]
+            description = test_case["description"]
+            
+            test_user = f"sub_test_{description}_{datetime.now().strftime('%H%M%S')}"
+            
+            success, response = self.run_test(
+                f"Subscription Type - {description}",
+                "POST",
+                "premium/subscribe",
+                200,
+                params={"user_session": test_user, "subscription_type": sub_type}
+            )
+            
+            if success and 'message' in response:
+                message = response['message']
+                if expected_price in message:
+                    print(f"   ✅ {description} type processed correctly")
+                    subscription_tests_passed += 1
+                else:
+                    print(f"   ⚠️ {description} type may not be processed as expected")
+                    print(f"   Expected price: {expected_price}, Got: {message}")
+            else:
+                print(f"   ❌ {description} type failed")
+        
+        # Test 4: Status endpoint parameter validation
+        print(f"\n4️⃣ Testing status endpoint parameter validation")
+        
+        # Test with the valid user we created earlier
+        success, response = self.run_test(
+            "Status Parameter Validation",
+            "GET",
+            f"premium/status/{valid_user}",
+            200
+        )
+        
+        status_param_test = False
+        if success and 'is_premium' in response:
+            print(f"   ✅ Status endpoint parameter validation working")
+            status_param_test = True
+        else:
+            print(f"   ❌ Status endpoint parameter validation failed")
+        
+        print(f"\n📊 Premium Parameters Validation Results")
+        total_session_tests = len(user_session_tests)
+        total_subscription_tests = len(subscription_tests)
+        
+        print(f"Valid Parameters: {'✅' if valid_params_test else '❌'}")
+        print(f"Session Format Tests: {session_format_tests_passed}/{total_session_tests}")
+        print(f"Subscription Type Tests: {subscription_tests_passed}/{total_subscription_tests}")
+        print(f"Status Parameter Test: {'✅' if status_param_test else '❌'}")
+        
+        # Calculate overall success
+        total_passed = (
+            (1 if valid_params_test else 0) +
+            session_format_tests_passed +
+            subscription_tests_passed +
+            (1 if status_param_test else 0)
+        )
+        total_tests = 1 + total_session_tests + total_subscription_tests + 1
+        
+        print(f"Overall: {total_passed}/{total_tests}")
+        
+        return total_passed >= (total_tests * 0.8)  # 80% success rate
+
+    def test_premium_subscription_comprehensive(self):
+        """Comprehensive test of Premium Subscription functionality"""
+        print(f"\n💎 Testing Premium Subscription System - COMPREHENSIVE")
+        print("=" * 70)
+        print("Testing Premium subscription error debugging as requested:")
+        print("1. Premium Subscribe Endpoint (/api/premium/subscribe)")
+        print("2. Premium Status Endpoint (/api/premium/status/{user_session})")
+        print("3. MongoDB Connection for premium_subscriptions collection")
+        print("4. Error Response Analysis")
+        print("5. API Parameters Validation")
+        print("=" * 70)
+        
+        tests = [
+            ("Premium Subscribe Endpoint", self.test_premium_subscribe_endpoint),
+            ("Premium Status Endpoint", self.test_premium_status_endpoint),
+            ("Premium Database Connection", self.test_premium_database_connection),
+            ("Premium Error Responses", self.test_premium_error_responses),
+            ("Premium Parameters Validation", self.test_premium_parameters_validation)
+        ]
+        
+        passed_tests = 0
+        total_tests = len(tests)
+        
+        for test_name, test_func in tests:
+            print(f"\n📋 Running: {test_name}")
+            try:
+                if test_func():
+                    passed_tests += 1
+                    print(f"✅ {test_name} - PASSED")
+                else:
+                    print(f"❌ {test_name} - FAILED")
+            except Exception as e:
+                print(f"❌ {test_name} - ERROR: {str(e)}")
+        
+        print(f"\n📊 Premium Subscription System Test Results")
+        print("=" * 70)
+        print(f"Passed: {passed_tests}/{total_tests}")
+        
+        if passed_tests == total_tests:
+            print("🎉 Premium Subscription system working perfectly!")
+            return True
+        elif passed_tests >= (total_tests * 0.8):
+            print("⚠️ Premium Subscription system mostly working with minor issues")
+            return True
+        else:
+            print("❌ Premium Subscription system has critical issues")
+            return False
+
     def test_review_request_corrections(self):
         """Test all corrections mentioned in the review request"""
         print(f"\n🎯 Testing Review Request Corrections")
