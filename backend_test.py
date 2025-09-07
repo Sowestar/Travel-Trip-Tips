@@ -2173,15 +2173,18 @@ def main():
     print("=" * 50)
     print(f"Tests passed: {tester.tests_passed}/{tester.tests_run}")
     
-    # Check priority order: AdSense > Review Request > TTT Enhanced > Original
-    if adsense_success and review_success and ttt_success and tester.tests_passed == tester.tests_run:
-        print("🎉 All backend tests passed including Google AdSense Integration!")
+    # Check priority order: Premium > AdSense > Review Request > TTT Enhanced > Original
+    if premium_success and adsense_success and review_success and ttt_success and tester.tests_passed == tester.tests_run:
+        print("🎉 All backend tests passed including Premium Subscription System!")
         return 0
+    elif not premium_success:
+        print("❌ Premium Subscription System has issues - TOP PRIORITY to fix")
+        return 1
     elif not adsense_success:
-        print("❌ Google AdSense Integration has issues - TOP PRIORITY to fix")
+        print("❌ Google AdSense Integration has issues - SECONDARY PRIORITY to fix")
         return 1
     elif not review_success:
-        print("❌ Review Request Corrections have issues - SECONDARY PRIORITY to fix")
+        print("❌ Review Request Corrections have issues - TERTIARY PRIORITY to fix")
         return 1
     elif not ttt_success:
         print("❌ TTT Enhanced Features have issues - needs attention")
