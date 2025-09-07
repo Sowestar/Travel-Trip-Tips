@@ -1999,7 +1999,7 @@ class TripteaseAPITester:
             return False
 
 def main():
-    print("🚀 Starting TRIPTEASE API Tests - Google AdSense Integration Focus")
+    print("🚀 Starting TRIPTEASE API Tests - Premium Subscription Debug Focus")
     print("=" * 70)
     
     # Setup
@@ -2011,8 +2011,26 @@ def main():
         print("❌ Root endpoint failed, stopping tests")
         return 1
 
-    # ========== GOOGLE ADSENSE INTEGRATION TESTS (TOP PRIORITY) ==========
-    print(f"\n📺 TOP PRIORITY: Testing Google AdSense Integration")
+    # ========== PREMIUM SUBSCRIPTION DEBUG TESTS (TOP PRIORITY) ==========
+    print(f"\n💎 TOP PRIORITY: Testing Premium Subscription System")
+    print("=" * 70)
+    print("Debugging Premium subscription error as requested:")
+    print("1. Premium Subscribe Endpoint (/api/premium/subscribe)")
+    print("2. Premium Status Endpoint (/api/premium/status/{user_session})")
+    print("3. MongoDB Connection for premium_subscriptions collection")
+    print("4. Error Response Analysis")
+    print("5. API Parameters Validation")
+    print("=" * 70)
+    
+    # Run Premium Subscription comprehensive test
+    premium_success = tester.test_premium_subscription_comprehensive()
+    
+    if not premium_success:
+        print("❌ Premium Subscription System has critical issues")
+        # Continue with other tests but mark as failed
+
+    # ========== GOOGLE ADSENSE INTEGRATION TESTS (SECONDARY PRIORITY) ==========
+    print(f"\n📺 SECONDARY: Testing Google AdSense Integration")
     print("=" * 70)
     print("Testing complete Google AdSense integration with real identifiers:")
     print("1. AdSense Configuration Endpoint (/api/adsense-config)")
@@ -2030,8 +2048,8 @@ def main():
         print("❌ Google AdSense Integration has critical issues")
         # Continue with other tests but mark as failed
 
-    # ========== REVIEW REQUEST CORRECTIONS TESTS (SECONDARY PRIORITY) ==========
-    print(f"\n🎯 SECONDARY: Testing Review Request Corrections")
+    # ========== REVIEW REQUEST CORRECTIONS TESTS (TERTIARY PRIORITY) ==========
+    print(f"\n🎯 TERTIARY: Testing Review Request Corrections")
     print("=" * 70)
     print("Testing specific corrections:")
     print("1. Unsplash API Key Update and Enhanced Image Matching")
@@ -2046,8 +2064,8 @@ def main():
         print("❌ Review Request Corrections have critical issues")
         # Continue with other tests but mark as failed
 
-    # ========== TTT ENHANCED FEATURES TESTS (TERTIARY PRIORITY) ==========
-    print(f"\n🌟 TERTIARY: Testing TTT Enhanced Features")
+    # ========== TTT ENHANCED FEATURES TESTS (QUATERNARY PRIORITY) ==========
+    print(f"\n🌟 QUATERNARY: Testing TTT Enhanced Features")
     print("=" * 60)
     
     # Run comprehensive TTT enhanced features test
