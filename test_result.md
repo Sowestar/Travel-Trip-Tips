@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-## user_problem_statement: "Continue TTT development: 1. PRIORITY: Complete data accuracy fixes (fallback logic for Naples and global destinations - weather, cost of living, cultural tips), 2. PRIORITY: Fix translation issues - ensure ALL content translates properly (currently only some titles translate to Spanish), 3. No API keys available for third-party integrations yet."
+## user_problem_statement: "Continue TTT development: 1. PRIORITY: Complete data accuracy fixes (fallback logic for Naples and global destinations - weather, cost of living, cultural tips), 2. PRIORITY: Fix translation issues - ensure ALL content translates properly (currently only some titles translate to Spanish), 3. No API keys available for third-party integrations yet. NEW FEATURE: Implement 'Nos conseils exclusifs 🌟' button that leads to a consolidated page displaying weather, cost of living, and cultural tips with visual charts (histograms)."
 
 ## backend:
   - task: "Dynamic Homepage API endpoints"
