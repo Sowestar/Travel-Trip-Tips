@@ -2507,66 +2507,100 @@ const ConseilsExclusifsPage = () => {
           </Card>
         </div>
 
-        {/* Conseils culturels - largeur complète */}
+        {/* Conseils culturels - largeur complète avec cartes visuelles améliorées */}
         {culturalTips && (
           <Card className="card-clean mt-8">
             <CardHeader>
-              <CardTitle className="text-xl flex items-center gap-2">
+              <CardTitle className="text-xl flex items-center gap-2" style={{ color: '#f97316' }}>
                 🌍 {t('cultural_tips')}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {/* Informations principales en cartes colorées */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 {culturalTips.currency && (
-                  <div className="bg-yellow-50 p-4 rounded-lg">
-                    <h4 className="font-semibold text-yellow-800 mb-2 flex items-center gap-2">
-                      💱 {t('currency')}
-                    </h4>
-                    <p className="text-yellow-700">{culturalTips.currency}</p>
+                  <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 p-4 rounded-xl border-2 border-yellow-200 hover:shadow-lg transition-shadow">
+                    <div className="text-center">
+                      <div className="text-3xl mb-2">💶</div>
+                      <h4 className="font-semibold text-yellow-800 mb-1">
+                        {t('currency')}
+                      </h4>
+                      <p className="text-yellow-700 font-medium">{culturalTips.currency}</p>
+                    </div>
                   </div>
                 )}
                 
                 {culturalTips.language && (
-                  <div className="bg-purple-50 p-4 rounded-lg">
-                    <h4 className="font-semibold text-purple-800 mb-2 flex items-center gap-2">
-                      🗣️ Langue
-                    </h4>
-                    <p className="text-purple-700">{culturalTips.language}</p>
+                  <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-xl border-2 border-purple-200 hover:shadow-lg transition-shadow">
+                    <div className="text-center">
+                      <div className="text-3xl mb-2">🗣️</div>
+                      <h4 className="font-semibold text-purple-800 mb-1">
+                        Langue
+                      </h4>
+                      <p className="text-purple-700 font-medium">{culturalTips.language}</p>
+                    </div>
                   </div>
                 )}
                 
                 {culturalTips.tipping && (
-                  <div className="bg-green-50 p-4 rounded-lg">
-                    <h4 className="font-semibold text-green-800 mb-2 flex items-center gap-2">
-                      💵 {t('tipping')}
-                    </h4>
-                    <p className="text-green-700 text-sm">{culturalTips.tipping}</p>
+                  <div className="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-xl border-2 border-green-200 hover:shadow-lg transition-shadow">
+                    <div className="text-center">
+                      <div className="text-3xl mb-2">💁</div>
+                      <h4 className="font-semibold text-green-800 mb-1">
+                        {t('tipping')}
+                      </h4>
+                      <p className="text-green-700 font-medium text-sm">{culturalTips.tipping}</p>
+                    </div>
                   </div>
                 )}
                 
                 {culturalTips.safety_info && (
-                  <div className="bg-red-50 p-4 rounded-lg">
-                    <h4 className="font-semibold text-red-800 mb-2 flex items-center gap-2">
-                      🛡️ Sécurité
-                    </h4>
-                    <p className="text-red-700 text-sm">{culturalTips.safety_info}</p>
+                  <div className="bg-gradient-to-br from-red-50 to-red-100 p-4 rounded-xl border-2 border-red-200 hover:shadow-lg transition-shadow">
+                    <div className="text-center">
+                      <div className="text-3xl mb-2">🛡️</div>
+                      <h4 className="font-semibold text-red-800 mb-1">
+                        Sécurité
+                      </h4>
+                      <p className="text-red-700 font-medium text-sm">{culturalTips.safety_info}</p>
+                    </div>
                   </div>
                 )}
               </div>
               
+              {/* Section "À savoir" avec pictogrammes */}
               {culturalTips.cultural_norms && culturalTips.cultural_norms.length > 0 && (
-                <div className="mt-6 bg-blue-50 p-4 rounded-lg">
-                  <h4 className="font-semibold text-blue-800 mb-3 flex items-center gap-2">
+                <div className="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl border-2 border-orange-200">
+                  <h4 className="font-semibold text-orange-800 mb-4 flex items-center gap-2 text-lg">
                     📚 {t('good_to_know')}
                   </h4>
-                  <ul className="space-y-2">
-                    {culturalTips.cultural_norms.map((norm, i) => (
-                      <li key={i} className="text-blue-700 text-sm flex items-start gap-2">
-                        <span className="text-blue-500 mt-1">•</span>
-                        {norm}
-                      </li>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {culturalTips.cultural_norms.map((norm, i) => {
+                      const icon = getCulturalIcon(norm, i);
+                      return (
+                        <div key={i} className="flex items-start gap-3 p-3 bg-white rounded-lg border border-orange-200">
+                          <span className="text-xl flex-shrink-0 mt-0.5">{icon}</span>
+                          <p className="text-orange-800 text-sm leading-relaxed">{norm}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Conseils de sécurité détaillés si disponibles */}
+              {culturalTips.safety_tips && culturalTips.safety_tips.length > 0 && (
+                <div className="mt-6 bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-4 flex items-center gap-2 text-lg">
+                    🛡️ Conseils de sécurité
+                  </h4>
+                  <div className="space-y-3">
+                    {culturalTips.safety_tips.map((tip, i) => (
+                      <div key={i} className="flex items-start gap-3 p-3 bg-white rounded-lg border border-blue-200">
+                        <span className="text-xl flex-shrink-0 mt-0.5">🔒</span>
+                        <p className="text-blue-800 text-sm leading-relaxed">{tip}</p>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               )}
             </CardContent>
