@@ -2537,7 +2537,7 @@ const ConseilsExclusifsPage = () => {
                   </div>
 
                   {/* Graphiques météo */}
-                  <WeatherChart weatherData={weatherInfo} t={t} />
+                  <WeatherChart weatherData={weatherInfo} t={t} destination={destination} />
                 </div>
               ) : (
                 <div className="text-center text-gray-500 py-8">
