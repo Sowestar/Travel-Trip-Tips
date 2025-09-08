@@ -2627,14 +2627,16 @@ async def get_weather_info(city: str, lang: str = "fr"):
         
         # Try to get enhanced weather data using coordinates
         if coordinates:
-            real_weather = await get_real_weather_data(
-                city, 
-                coordinates['lat'], 
-                coordinates['lng'], 
-                lang
-            )
-            if real_weather:
-                weather = real_weather
+            # TEMPORAIREMENT DÉSACTIVÉ pour forcer l'utilisation des données mockées distinctives
+            # real_weather = await get_real_weather_data(
+            #     city, 
+            #     coordinates['lat'], 
+            #     coordinates['lng'], 
+            #     lang
+            # )
+            # if real_weather:
+            #     weather = real_weather
+            logging.info(f"Coordinates found for {city}: lat={coordinates['lat']}, lng={coordinates['lng']}, but using mock data for better differentiation")
         
         # Si toujours pas de données, utiliser un fallback générique
         if not weather:
