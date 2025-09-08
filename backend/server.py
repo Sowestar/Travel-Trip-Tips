@@ -2299,7 +2299,7 @@ async def get_weather_info(city: str, lang: str = "fr"):
             'QA': 'Asia/Qatar', 'KW': 'Asia/Kuwait', 'OM': 'Asia/Muscat'
         }
         
-        # Mock weather data avec plus de destinations
+        # Mock weather data avec plus de destinations et variations réalistes
         mock_weather = {
             "Paris": {
                 "current": {
@@ -2321,38 +2321,38 @@ async def get_weather_info(city: str, lang: str = "fr"):
             },
             "Tokyo": {
                 "current": {
-                    "temperature": 22,
-                    "condition": "sunny",
-                    "humidity": 70,
-                    "wind_speed": 8
+                    "temperature": 26,
+                    "condition": "partly_cloudy",
+                    "humidity": 75,
+                    "wind_speed": 14
                 },
                 "forecast": [
-                    {"day": "Aujourd'hui", "high": 25, "low": 18, "condition": "sunny"},
-                    {"day": "Demain", "high": 24, "low": 17, "condition": "partly_cloudy"},
-                    {"day": "Après-demain", "high": 21, "low": 15, "condition": "rainy"}
+                    {"day": "Aujourd'hui", "high": 28, "low": 22, "condition": "partly_cloudy"},
+                    {"day": "Demain", "high": 30, "low": 24, "condition": "sunny"},
+                    {"day": "Après-demain", "high": 27, "low": 21, "condition": "cloudy"}
                 ],
                 "climate_info": {
                     "best_months": ["Mars", "Avril", "Mai", "Octobre", "Novembre"],
                     "rainy_season": ["Juin", "Juillet", "Août"],
-                    "average_temp_range": {"summer": "30°C", "winter": "10°C"}
+                    "average_temp_range": {"summer": "32°C", "winter": "8°C"}
                 }
             },
-            "New York": {
+            "Cairo": {
                 "current": {
-                    "temperature": 18,
+                    "temperature": 35,
                     "condition": "sunny",
-                    "humidity": 55,
-                    "wind_speed": 15
+                    "humidity": 25,
+                    "wind_speed": 8
                 },
                 "forecast": [
-                    {"day": "Aujourd'hui", "high": 22, "low": 15, "condition": "sunny"},
-                    {"day": "Demain", "high": 19, "low": 12, "condition": "cloudy"},
-                    {"day": "Après-demain", "high": 24, "low": 17, "condition": "partly_cloudy"}
+                    {"day": "Aujourd'hui", "high": 38, "low": 28, "condition": "sunny"},
+                    {"day": "Demain", "high": 40, "low": 30, "condition": "sunny"},
+                    {"day": "Après-demain", "high": 36, "low": 26, "condition": "sunny"}
                 ],
                 "climate_info": {
-                    "best_months": ["Avril", "Mai", "Septembre", "Octobre"],
-                    "rainy_season": ["Juillet", "Août"],
-                    "average_temp_range": {"summer": "28°C", "winter": "2°C"}
+                    "best_months": ["Octobre", "Novembre", "Décembre", "Janvier", "Février", "Mars"],
+                    "rainy_season": [],
+                    "average_temp_range": {"summer": "42°C", "winter": "18°C"}
                 }
             },
             "London": {
@@ -2371,6 +2371,24 @@ async def get_weather_info(city: str, lang: str = "fr"):
                     "best_months": ["Mai", "Juin", "Juillet", "Août"],
                     "rainy_season": ["Octobre", "Novembre", "Décembre", "Janvier"],
                     "average_temp_range": {"summer": "22°C", "winter": "7°C"}
+                }
+            },
+            "New York": {
+                "current": {
+                    "temperature": 18,
+                    "condition": "sunny",
+                    "humidity": 55,
+                    "wind_speed": 15
+                },
+                "forecast": [
+                    {"day": "Aujourd'hui", "high": 22, "low": 15, "condition": "sunny"},
+                    {"day": "Demain", "high": 19, "low": 12, "condition": "cloudy"},
+                    {"day": "Après-demain", "high": 24, "low": 17, "condition": "partly_cloudy"}
+                ],
+                "climate_info": {
+                    "best_months": ["Avril", "Mai", "Septembre", "Octobre"],
+                    "rainy_season": ["Juillet", "Août"],
+                    "average_temp_range": {"summer": "28°C", "winter": "2°C"}
                 }
             },
             "Barcelona": {
