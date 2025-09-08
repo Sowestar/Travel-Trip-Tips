@@ -1954,182 +1954,338 @@ const ResultsPage = () => {
   );
 };
 
-// Composants graphiques pour les données météo
+// Composants graphiques améliorés pour les données météo
 const WeatherChart = ({ weatherData, t }) => {
   if (!weatherData) return null;
 
-  // Préparer les données pour le graphique des températures
+  // Préparer les données pour le graphique des températures avec couleurs
   const forecastData = weatherData.forecast?.map((day, index) => ({
     day: day.day,
     high: day.high,
     low: day.low,
-    condition: day.condition
+    condition: day.condition,
+    icon: getWeatherIcon(day.condition)
   })) || [];
 
-  // Préparer les données pour les meilleurs mois (en utilisant un système de scores)
-  const monthsData = weatherData.climate_info?.best_months?.map((month, index) => ({
-    month: month,
-    score: 100 - (index * 15), // Score décroissant pour les meilleurs mois
-    category: 'excellent'
-  })) || [];
-
-  // Ajouter les mois pluvieux avec un score plus bas
-  const rainyMonthsData = weatherData.climate_info?.rainy_season?.map((month, index) => ({
-    month: month,
-    score: 30 + (index * 5), // Score plus bas pour les mois pluvieux
-    category: 'rainy'
-  })) || [];
-
-  const allMonthsData = [...monthsData, ...rainyMonthsData];
+  // Données pour le calendrier circulaire des mois
+  const monthsData = [
+    'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+    'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
+  ].map((month, index) => {
+    let status = 'neutral';
+    let color = '#d1d5db'; // gris neutre
+    
+    if (weatherData.climate_info?.best_months?.includes(month)) {
+      status = 'best';
+      color = '#10b981'; // vert
+    } else if (weatherData.climate_info?.rainy_season?.includes(month)) {
+      status = 'rainy';
+      color = '#3b82f6'; // bleu
+    }
+    
+    return {
+      month: month.slice(0, 3), // Abréviation pour mobile
+      fullMonth: month,
+      status,
+      color,
+      value: status === 'best' ? 90 : status === 'rainy' ? 30 : 50,
+      icon: status === 'best' ? '☀️' : status === 'rainy' ? '🌧️' : '☁️'
+    };
+  });
 
   return (
-    <div className="space-y-6">
-      {/* Graphique des prévisions météo */}
+    <div className="space-y-8">
+      {/* Prévisions en cartes illustrées */}
       <div>
         <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
           📅 {t('forecast')}
         </h3>
-        <ResponsiveContainer width="100%" height={250}>
-          <BarChart data={forecastData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="day" />
-            <YAxis />
-            <Tooltip 
-              formatter={(value, name) => [
-                `${value}°C`, 
-                name === 'high' ? 'Maximum' : 'Minimum'
-              ]}
-            />
-            <Bar dataKey="high" fill="#f59e0b" name="high" />
-            <Bar dataKey="low" fill="#3b82f6" name="low" />
-          </BarChart>
-        </ResponsiveContainer>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {forecastData.map((day, index) => (
+            <div key={index} className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-xl border border-blue-200">
+              <div className="text-center">
+                <div className="text-3xl mb-2">{day.icon}</div>
+                <h4 className="font-semibold text-blue-900 mb-2">{day.day}</h4>
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-2xl font-bold text-red-500">{day.high}°</span>
+                  <span className="text-lg text-blue-600">{day.low}°</span>
+                </div>
+                <p className="text-sm text-blue-700 capitalize">{day.condition}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Graphique climatique annuel */}
-      {allMonthsData.length > 0 && (
-        <div>
-          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-            🌍 {t('annual_climate')}
-          </h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={allMonthsData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="month" />
-              <YAxis />
-              <Tooltip 
-                formatter={(value, name, props) => [
-                  `${value}%`, 
-                  props.payload.category === 'excellent' ? 'Excellent' : 'Pluvieux'
-                ]}
-              />
-              <Bar 
-                dataKey="score" 
-                fill={(entry) => entry.category === 'excellent' ? '#10b981' : '#6b7280'}
-                name="score"
-              />
-            </BarChart>
-          </ResponsiveContainer>
-          <div className="flex gap-4 mt-2 text-sm">
+      {/* Calendrier circulaire des mois */}
+      <div>
+        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+          🗓️ {t('annual_climate')}
+        </h3>
+        
+        {/* Version barres horizontales pour mobile */}
+        <div className="space-y-3">
+          <div className="grid grid-cols-4 md:grid-cols-6 gap-2">
+            {monthsData.map((month, index) => (
+              <div 
+                key={index} 
+                className="text-center p-2 rounded-lg border-2 transition-all hover:scale-105"
+                style={{ 
+                  backgroundColor: month.color + '20',
+                  borderColor: month.color,
+                }}
+              >
+                <div className="text-xl mb-1">{month.icon}</div>
+                <div className="text-xs font-medium" style={{ color: month.color }}>
+                  {month.month}
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          {/* Légende claire */}
+          <div className="flex flex-wrap gap-4 justify-center mt-4 p-3 bg-gray-50 rounded-lg">
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-green-500 rounded"></div>
-              <span>{t('best_months')}</span>
+              <div className="w-4 h-4 bg-green-500 rounded-full"></div>
+              <span className="text-sm">☀️ Période idéale</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-gray-500 rounded"></div>
-              <span>{t('rainy_season')}</span>
+              <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
+              <span className="text-sm">🌧️ Saison des pluies</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-4 h-4 bg-gray-400 rounded-full"></div>
+              <span className="text-sm">☁️ Neutre</span>
             </div>
           </div>
         </div>
-      )}
+
+        {/* Graphique en barres colorées avec tendance */}
+        <div className="mt-6">
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart data={monthsData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis 
+                dataKey="month" 
+                tick={{ fontSize: 12 }}
+                interval={0}
+              />
+              <YAxis hide />
+              <Tooltip 
+                formatter={(value, name, props) => [
+                  props.payload.status === 'best' ? 'Période idéale' : 
+                  props.payload.status === 'rainy' ? 'Saison des pluies' : 'Neutre',
+                  props.payload.fullMonth
+                ]}
+                labelFormatter={(label, payload) => payload?.[0]?.payload?.fullMonth || label}
+              />
+              <Bar 
+                dataKey="value" 
+                fill={(entry) => entry.color}
+                radius={[4, 4, 0, 0]}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Informations climatiques détaillées */}
+        {weatherData.climate_info && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+            <div className="bg-green-50 p-4 rounded-lg border border-green-200">
+              <h4 className="font-semibold text-green-800 mb-2 flex items-center gap-2">
+                ☀️ {t('best_months')}
+              </h4>
+              <p className="text-green-700 text-sm">
+                {weatherData.climate_info.best_months?.join(', ')}
+              </p>
+            </div>
+            
+            <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+              <h4 className="font-semibold text-blue-800 mb-2 flex items-center gap-2">
+                🌧️ {t('rainy_season')}
+              </h4>
+              <p className="text-blue-700 text-sm">
+                {weatherData.climate_info.rainy_season?.join(', ')}
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
 
-// Composant graphique pour le coût de la vie
+// Fonction helper pour les icônes météo
+const getWeatherIcon = (condition) => {
+  const icons = {
+    'sunny': '☀️',
+    'ensoleillé': '☀️',
+    'partly_cloudy': '⛅', 
+    'partiellement nuageux': '⛅',
+    'cloudy': '☁️',
+    'nuageux': '☁️',
+    'rainy': '🌧️',
+    'pluvieux': '🌧️',
+    'snowy': '❄️',
+    'neigeux': '❄️'
+  };
+  return icons[condition?.toLowerCase()] || '⛅';
+};
+
+// Composant graphique amélioré pour le coût de la vie
 const CostOfLivingChart = ({ costData, t }) => {
   if (!costData) return null;
 
-  // Préparer les données pour le graphique en secteurs
-  const costBreakdown = [
-    { name: t('overall'), value: costData.cost_index, color: '#3b82f6' },
-    { name: t('restaurants'), value: costData.restaurant_price_index, color: '#f59e0b' },
-    { name: t('housing'), value: costData.rent_index, color: '#10b981' },
-    { name: 'Groceries', value: costData.groceries_index, color: '#ef4444' }
+  // Données pour le graphique en barres avec icônes
+  const costCategories = [
+    { 
+      name: 'Global', 
+      value: costData.cost_index, 
+      comparison: costData.comparison_to_origin?.overall || '0%',
+      icon: '🌍',
+      color: '#3b82f6'
+    },
+    { 
+      name: t('restaurants'), 
+      value: costData.restaurant_price_index, 
+      comparison: costData.comparison_to_origin?.restaurant || '0%',
+      icon: '🍴',
+      color: '#f59e0b'
+    },
+    { 
+      name: t('housing'), 
+      value: costData.rent_index, 
+      comparison: costData.comparison_to_origin?.rent || '0%',
+      icon: '🏠',
+      color: '#10b981'
+    },
+    { 
+      name: 'Courses', 
+      value: costData.groceries_index, 
+      comparison: costData.comparison_to_origin?.groceries || '0%',
+      icon: '🛒',
+      color: '#ef4444'
+    }
   ];
 
-  // Données pour le graphique en barres des comparaisons
-  const comparisonData = Object.entries(costData.comparison_to_origin || {}).map(([key, value]) => ({
-    category: key === 'overall' ? t('overall') : 
-              key === 'restaurant' ? t('restaurants') : 
-              key === 'groceries' ? 'Groceries' :
-              key === 'rent' ? t('housing') : key,
-    percentage: parseInt(value.toString().replace(/[+\-%]/g, '')) || 0,
-    value: value,
-    color: value.startsWith('+') ? '#ef4444' : value.startsWith('-') ? '#10b981' : '#6b7280'
-  }));
+  // Détermine la couleur selon si c'est plus cher ou moins cher
+  const getComparisonColor = (comparison) => {
+    if (comparison.startsWith('+')) return '#ef4444'; // Rouge = plus cher
+    if (comparison.startsWith('-')) return '#10b981'; // Vert = moins cher
+    return '#6b7280'; // Gris = égal
+  };
 
-  const COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#ef4444'];
+  // Texte de résumé principal
+  const mainComparison = costData.comparison_to_origin?.overall || '0%';
+  const isMoreExpensive = mainComparison.startsWith('+');
+  const isLessExpensive = mainComparison.startsWith('-');
 
   return (
     <div className="space-y-6">
-      {/* Graphique en secteurs des indices */}
-      <div>
-        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-          💰 Indices de coût de la vie
-        </h3>
-        <ResponsiveContainer width="100%" height={300}>
-          <PieChart>
-            <Pie
-              data={costBreakdown}
-              cx="50%"
-              cy="50%"
-              labelLine={false}
-              label={({ name, value }) => `${name}: ${value}`}
-              outerRadius={80}
-              fill="#8884d8"
-              dataKey="value"
-            >
-              {costBreakdown.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-              ))}
-            </Pie>
-            <Tooltip formatter={(value) => [`${value}`, 'Indice']} />
-          </PieChart>
-        </ResponsiveContainer>
+      {/* Résumé textuel principal */}
+      <div className={`p-4 rounded-lg border-2 ${
+        isMoreExpensive ? 'bg-red-50 border-red-200' : 
+        isLessExpensive ? 'bg-green-50 border-green-200' : 
+        'bg-gray-50 border-gray-200'
+      }`}>
+        <div className="text-center">
+          <div className="text-2xl mb-2">
+            {isMoreExpensive ? '📈' : isLessExpensive ? '📉' : '📊'}
+          </div>
+          <p className={`text-lg font-semibold ${
+            isMoreExpensive ? 'text-red-800' : 
+            isLessExpensive ? 'text-green-800' : 
+            'text-gray-800'
+          }`}>
+            {isMoreExpensive ? `${mainComparison.replace('+', '')} plus cher que la France` :
+             isLessExpensive ? `${mainComparison.replace('-', '')} moins cher que la France` :
+             'Coût similaire à la France'}
+          </p>
+        </div>
       </div>
 
-      {/* Graphique en barres des comparaisons */}
+      {/* Graphique en barres colorées avec icônes */}
       <div>
         <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-          📊 Comparaison par rapport à la France
+          📊 Comparaison par catégorie
         </h3>
-        <ResponsiveContainer width="100%" height={250}>
-          <BarChart data={comparisonData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="category" />
-            <YAxis />
-            <Tooltip 
-              formatter={(value, name, props) => [
-                props.payload.value, 
-                'Différence'
-              ]}
-            />
-            <Bar 
-              dataKey="percentage" 
-              fill={(entry) => entry.color}
-              name="percentage"
-            />
-          </BarChart>
-        </ResponsiveContainer>
-        <div className="flex gap-4 mt-2 text-sm">
+        
+        {/* Version barres horizontales pour mobile */}
+        <div className="space-y-3">
+          {costCategories.map((category, index) => (
+            <div key={index} className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">{category.icon}</span>
+                  <span className="font-medium text-gray-800">{category.name}</span>
+                </div>
+                <div className="text-right">
+                  <span className="text-lg font-bold" style={{ color: category.color }}>
+                    {category.value}
+                  </span>
+                  <div 
+                    className="text-sm font-medium"
+                    style={{ color: getComparisonColor(category.comparison) }}
+                  >
+                    {category.comparison}
+                  </div>
+                </div>
+              </div>
+              
+              {/* Barre de progression visuelle */}
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div 
+                  className="h-2 rounded-full transition-all duration-300"
+                  style={{ 
+                    backgroundColor: category.color,
+                    width: `${Math.min(category.value, 200)}%`
+                  }}
+                ></div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Graphique Recharts pour desktop */}
+        <div className="hidden md:block mt-6">
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={costCategories} layout="horizontal">
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis type="number" />
+              <YAxis 
+                type="category" 
+                dataKey="name" 
+                tick={{ fontSize: 12 }}
+                width={80}
+              />
+              <Tooltip 
+                formatter={(value, name, props) => [
+                  `${value} (${props.payload.comparison})`,
+                  'Indice'
+                ]}
+              />
+              <Bar 
+                dataKey="value" 
+                fill={(entry) => entry.color}
+                radius={[0, 4, 4, 0]}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Légende des couleurs */}
+        <div className="flex flex-wrap gap-4 justify-center mt-4 p-3 bg-gray-50 rounded-lg">
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-red-500 rounded"></div>
-            <span>Plus cher</span>
+            <div className="w-4 h-4 bg-red-500 rounded-full"></div>
+            <span className="text-sm">Plus cher</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-green-500 rounded"></div>
-            <span>Moins cher</span>
+            <div className="w-4 h-4 bg-green-500 rounded-full"></div>
+            <span className="text-sm">Moins cher</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-gray-500 rounded-full"></div>
+            <span className="text-sm">Prix similaire</span>
           </div>
         </div>
       </div>
