@@ -2500,6 +2500,7 @@ const ConseilsExclusifsPage = () => {
             Retour aux activités
           </Button>
         </div>
+        </div>
       </div>
     </div>
   );
