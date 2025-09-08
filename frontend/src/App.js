@@ -1368,67 +1368,6 @@ const ProfilePage = () => {
     const destination = localStorage.getItem('triptease_destination');
   }, [i18n.language]);
 
-  const loadDestinationExtras = async (destination) => {
-    // Reset all states before loading new data
-    setWeatherInfo(null);
-    setLocalTime(null);
-    setCostOfLiving(null);
-    setCulturalTips(null);
-    setAiRecommendations([]);
-    
-    setLoadingExtras(true);
-    console.log('Starting to load extras for:', destination);
-    
-    try {
-      // Load weather, cost of living, cultural tips, and AI recommendations in parallel
-      const currentLang = i18n.language || 'fr';
-      const weatherPromise = axios.get(`${API}/weather/${encodeURIComponent(destination)}?lang=${currentLang}`);
-      const costPromise = axios.get(`${API}/cost-of-living/${encodeURIComponent(destination)}`);
-      const culturalPromise = axios.get(`${API}/cultural-tips/${encodeURIComponent(destination)}`);
-      const aiPromise = axios.get(`${API}/ai-recommendations/${userSession}?destination=${encodeURIComponent(destination)}`);
-
-      const [weatherRes, costRes, culturalRes, aiRes] = await Promise.allSettled([
-        weatherPromise, costPromise, culturalPromise, aiPromise
-      ]);
-
-      console.log('API Results:', { weatherRes, costRes, culturalRes, aiRes });
-
-      if (weatherRes.status === 'fulfilled') {
-        console.log('Weather data loaded:', weatherRes.value.data.weather);
-        console.log('Local time data loaded:', weatherRes.value.data.local_time);
-        setWeatherInfo(weatherRes.value.data.weather);
-        setLocalTime(weatherRes.value.data.local_time);
-      } else {
-        console.error('Weather API failed:', weatherRes.reason);
-      }
-      
-      if (costRes.status === 'fulfilled') {
-        console.log('Cost data loaded:', costRes.value.data.cost_data);
-        setCostOfLiving(costRes.value.data.cost_data);
-      } else {
-        console.error('Cost API failed:', costRes.reason);
-      }
-      
-      if (culturalRes.status === 'fulfilled') {
-        console.log('Cultural data loaded:', culturalRes.value.data.cultural_info);
-        setCulturalTips(culturalRes.value.data.cultural_info);
-      } else {
-        console.error('Cultural API failed:', culturalRes.reason);
-      }
-      
-      if (aiRes.status === 'fulfilled') {
-        console.log('AI data loaded:', aiRes.value.data.ai_recommendations);
-        setAiRecommendations(aiRes.value.data.ai_recommendations || []);
-      } else {
-        console.error('AI API failed:', aiRes.reason);
-      }
-    } catch (error) {
-      console.error('Error loading destination extras:', error);
-    } finally {
-      setLoadingExtras(false);
-    }
-  };
-
   const handleInterestToggle = (interestId) => {
     setProfile(prev => ({
       ...prev,
