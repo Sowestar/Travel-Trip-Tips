@@ -15,6 +15,10 @@ import {
   Globe, MessageCircle, ArrowLeft, Car, Bike, FootSteps, Train,
   Crown, Clock, Calendar, TrendingUp, History, Award, CheckCircle, Plane
 } from "lucide-react";
+import { 
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  PieChart, Pie, Cell, LineChart, Line, Area, AreaChart
+} from 'recharts';
 import { toast } from "sonner";
 import { 
   FacebookShareButton, 
