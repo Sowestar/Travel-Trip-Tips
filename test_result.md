@@ -369,7 +369,7 @@
 
 ## test_plan:
   current_focus:
-    - "Premium subscription system testing completed"
+    - "New Exclusive Tips Feature - ConseilsExclusifsPage API endpoints"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -379,6 +379,7 @@
   forced_new_search_cache_busting_tested: true
   ui_verification_completed: true
   premium_subscription_tested: true
+  exclusive_tips_feature_tested: true
 
 ## agent_communication:
     - agent: "main"
