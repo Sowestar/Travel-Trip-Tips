@@ -1878,6 +1878,13 @@ const ResultsPage = () => {
             >
               {t('new_search')}
             </Button>
+            <Button
+              onClick={() => navigate('/conseils-exclusifs')}
+              className="btn-cta flex items-center gap-2"
+            >
+              <Star className="h-4 w-4" />
+              Nos conseils exclusifs 🌟
+            </Button>
             <HistoryModal userSession={userSession} />
           </div>
         </div>
