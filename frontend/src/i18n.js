@@ -567,7 +567,19 @@ const resources = {
       "share_via_facebook": "Compartir en Facebook",
       "share_via_twitter": "Compartir en Twitter",
       "share_via_whatsapp": "Compartir en WhatsApp",
-      "copy_link": "Copiar enlace"
+      "copy_link": "Copiar enlace",
+      
+      // Exclusive Tips
+      "exclusive_tips": "Nuestros consejos exclusivos",
+      "detailed_data_visualizations": "Datos detallados y visualizaciones",
+      "current_conditions": "Condiciones actuales",
+      "detailed_indices": "Índices detallados",
+      "comparison_to_france": "Comparación con Francia",
+      "more_expensive": "Más caro",
+      "less_expensive": "Menos caro",
+      "excellent": "Excelente",
+      "loading_exclusive_tips": "Cargando consejos exclusivos...",
+      "back_to_activities": "Volver a actividades"
     }
   },
   de: {
