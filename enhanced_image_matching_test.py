@@ -4,7 +4,7 @@ import json
 from datetime import datetime
 
 class EnhancedImageMatchingTester:
-    def __init__(self, base_url="https://trip-companion-5.preview.emergentagent.com"):
+    def __init__(self, base_url="https://wanderwise-16.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
