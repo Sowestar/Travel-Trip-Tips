@@ -760,7 +760,19 @@ const resources = {
       "share_via_facebook": "Auf Facebook teilen",
       "share_via_twitter": "Auf Twitter teilen",
       "share_via_whatsapp": "Auf WhatsApp teilen",
-      "copy_link": "Link kopieren"
+      "copy_link": "Link kopieren",
+      
+      // Exclusive Tips
+      "exclusive_tips": "Unsere exklusiven Tipps",
+      "detailed_data_visualizations": "Detaillierte Daten und Visualisierungen",
+      "current_conditions": "Aktuelle Bedingungen",
+      "detailed_indices": "Detaillierte Indizes",
+      "comparison_to_france": "Vergleich zu Frankreich",
+      "more_expensive": "Teurer",
+      "less_expensive": "Günstiger",
+      "excellent": "Ausgezeichnet",
+      "loading_exclusive_tips": "Exklusive Tipps werden geladen...",
+      "back_to_activities": "Zurück zu Aktivitäten"
     }
   }
 };
