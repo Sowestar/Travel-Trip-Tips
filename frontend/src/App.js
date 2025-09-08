@@ -2326,21 +2326,34 @@ const ConseilsExclusifsPage = () => {
       setDestination(storedDestination);
       setLoading(true);
 
-      // Charger toutes les données en parallèle
+      // Charger toutes les données en parallèle avec la vraie destination
+      const destinationForAPI = encodeURIComponent(storedDestination);
+      
+      console.log('Loading data for destination:', storedDestination);
+
       const [weatherResponse, costResponse, culturalResponse] = await Promise.allSettled([
-        axios.get(`${API}/weather/${encodeURIComponent(storedDestination)}?lang=${i18n.language}`),
-        axios.get(`${API}/cost-of-living/${encodeURIComponent(storedDestination)}`),
-        axios.get(`${API}/cultural-tips/${encodeURIComponent(storedDestination)}?lang=${i18n.language}`)
+        axios.get(`${API}/weather/${destinationForAPI}?lang=${i18n.language}`),
+        axios.get(`${API}/cost-of-living/${destinationForAPI}`),
+        axios.get(`${API}/cultural-tips/${destinationForAPI}?lang=${i18n.language}`)
       ]);
 
-      if (weatherResponse.status === 'fulfilled') {
-        setWeatherInfo(weatherResponse.value.data);
+      console.log('API Responses:', {
+        weather: weatherResponse,
+        cost: costResponse,
+        cultural: culturalResponse
+      });
+
+      if (weatherResponse.status === 'fulfilled' && weatherResponse.value.data) {
+        setWeatherInfo(weatherResponse.value.data.weather || weatherResponse.value.data);
+        console.log('Weather data loaded:', weatherResponse.value.data);
       }
-      if (costResponse.status === 'fulfilled') {
-        setCostOfLiving(costResponse.value.data);
+      if (costResponse.status === 'fulfilled' && costResponse.value.data) {
+        setCostOfLiving(costResponse.value.data.cost_data || costResponse.value.data);
+        console.log('Cost data loaded:', costResponse.value.data);
       }
-      if (culturalResponse.status === 'fulfilled') {
-        setCulturalTips(culturalResponse.value.data);
+      if (culturalResponse.status === 'fulfilled' && culturalResponse.value.data) {
+        setCulturalTips(culturalResponse.value.data.cultural_info || culturalResponse.value.data);
+        console.log('Cultural data loaded:', culturalResponse.value.data);
       }
 
     } catch (error) {
