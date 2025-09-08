@@ -2132,6 +2132,34 @@ const getWeatherIcon = (condition) => {
   return icons[condition?.toLowerCase()] || '⛅';
 };
 
+// Fonction helper pour les icônes culturelles avec pictogrammes contextuels
+const getCulturalIcon = (norm, index) => {
+  const text = norm.toLowerCase();
+  
+  // Icônes contextuelles basées sur le contenu
+  if (text.includes('horaire') || text.includes('heure') || text.includes('temps')) return '⏰';
+  if (text.includes('repas') || text.includes('manger') || text.includes('restaurant')) return '🍽️';
+  if (text.includes('transport') || text.includes('metro') || text.includes('bus')) return '🚇';
+  if (text.includes('pourboire') || text.includes('tip') || text.includes('argent')) return '💰';
+  if (text.includes('salutation') || text.includes('bonjour') || text.includes('politesse')) return '🤝';
+  if (text.includes('vêtement') || text.includes('dress') || text.includes('tenue')) return '👕';
+  if (text.includes('religion') || text.includes('église') || text.includes('temple')) return '⛪';
+  if (text.includes('language') || text.includes('langue') || text.includes('parler')) return '💬';
+  if (text.includes('shopping') || text.includes('marché') || text.includes('achat')) return '🛍️';
+  if (text.includes('nuit') || text.includes('night') || text.includes('sortie')) return '🌙';
+  if (text.includes('photo') || text.includes('camera') || text.includes('selfie')) return '📸';
+  if (text.includes('wifi') || text.includes('internet') || text.includes('connexion')) return '📶';
+  if (text.includes('taxi') || text.includes('uber') || text.includes('voiture')) return '🚕';
+  if (text.includes('foot') || text.includes('sport') || text.includes('match')) return '⚽';
+  if (text.includes('musée') || text.includes('art') || text.includes('culture')) return '🎨';
+  if (text.includes('plage') || text.includes('beach') || text.includes('mer')) return '🏖️';
+  if (text.includes('montagne') || text.includes('hiking') || text.includes('randonnée')) return '🏔️';
+  
+  // Icônes par défaut basées sur l'index
+  const defaultIcons = ['ℹ️', '📋', '💡', '🎯', '📌', '⭐', '🔔', '📝', '🎪', '🎭'];
+  return defaultIcons[index % defaultIcons.length];
+};
+
 // Composant graphique amélioré pour le coût de la vie
 const CostOfLivingChart = ({ costData, t }) => {
   if (!costData) return null;
