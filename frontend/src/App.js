@@ -2502,16 +2502,29 @@ const ConseilsExclusifsPage = () => {
       });
 
       if (weatherResponse.status === 'fulfilled' && weatherResponse.value.data) {
-        setWeatherInfo(weatherResponse.value.data.weather || weatherResponse.value.data);
-        console.log('Weather data loaded:', weatherResponse.value.data);
+        // L'API météo retourne { city, weather, local_time }
+        const weatherData = weatherResponse.value.data;
+        console.log('Weather API response structure:', weatherData);
+        
+        // Utiliser directement la structure weather de l'API
+        setWeatherInfo(weatherData.weather || weatherData);
+        console.log('Weather data loaded:', weatherData.weather || weatherData);
       }
       if (costResponse.status === 'fulfilled' && costResponse.value.data) {
-        setCostOfLiving(costResponse.value.data.cost_data || costResponse.value.data);
-        console.log('Cost data loaded:', costResponse.value.data);
+        // L'API coût retourne { cost_data }
+        const costData = costResponse.value.data;
+        console.log('Cost API response structure:', costData);
+        
+        setCostOfLiving(costData.cost_data || costData);
+        console.log('Cost data loaded:', costData.cost_data || costData);
       }
       if (culturalResponse.status === 'fulfilled' && culturalResponse.value.data) {
-        setCulturalTips(culturalResponse.value.data.cultural_info || culturalResponse.value.data);
-        console.log('Cultural data loaded:', culturalResponse.value.data);
+        // L'API culturelle retourne { cultural_info }
+        const culturalData = culturalResponse.value.data;
+        console.log('Cultural API response structure:', culturalData);
+        
+        setCulturalTips(culturalData.cultural_info || culturalData);
+        console.log('Cultural data loaded:', culturalData.cultural_info || culturalData);
       }
 
     } catch (error) {
