@@ -346,6 +346,21 @@
         - agent: "main"
         - comment: "User tried Spanish translation - only some titles translate, need to ensure ALL content (pages, fields, variable data from backend) translates properly. Many hardcoded French texts not using t() function."
 
+  - task: "New Exclusive Tips Feature - ConseilsExclusifsPage API endpoints"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Testing new exclusive tips feature endpoints for ConseilsExclusifsPage that consolidates weather, cost of living, and cultural tips data into a single page with visual charts using Recharts library."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ PASSED - New Exclusive Tips Feature endpoints working perfectly (3/3 tests passed)! ✅ Weather Endpoint (/api/weather/Paris, France) with language parameter returns comprehensive weather data suitable for Recharts: current temperature (22°C), forecast (3 days), climate info (5 best months), all numeric values compatible with charts. ✅ Cost of Living Endpoint (/api/cost-of-living/Paris, France) returns structured data perfect for comparison charts: cost index (100), rent index (100), restaurant index (100), groceries index (100), comparison percentages (0%, 0%, 0%, 0%) - all numeric and percentage format suitable for Recharts. ✅ Cultural Tips Endpoint (/api/cultural-tips/Paris, France) with language parameter provides organized data for sections display: currency (Euro EUR), language (Français), tipping info, cultural norms (4 items), safety tips (3 items) - all properly structured for organized sections. All three endpoints return proper JSON data structures that are fully compatible with Recharts library for chart visualization. Weather data includes numeric temperature/humidity values for histograms, cost data includes numeric indices for comparison charts, cultural data includes organized arrays for sectioned display. The ConseilsExclusifsPage will be able to display weather forecast charts, annual climate data, cost of living comparison charts, and cultural tips in organized sections as requested."
+
 ## metadata:
   created_by: "main_agent"
   version: "1.0"
