@@ -469,45 +469,68 @@ class UnsplashService:
         self.base_url = "https://api.unsplash.com"
     
     async def search_specific_image(self, activity_title: str, city: str) -> str:
-        """Search for a very specific image based on exact activity title and location"""
+        """Search for a very specific image based on exact activity title and location with enhanced relevance"""
         try:
             async with httpx.AsyncClient() as client:
                 # Clean inputs
                 title_clean = activity_title.strip()
                 city_clean = city.split(",")[0].strip()
                 
-                # Create direct search queries - start with most specific
-                search_queries = [
-                    f"{title_clean} {city_clean}",           # Most specific: "Louvre Museum Paris"
-                    f"{title_clean}",                        # Activity only: "Louvre Museum" 
-                    f"{city_clean} {title_clean}",           # City first: "Paris Louvre Museum"
-                ]
+                # Extract key concepts from the activity title for better matching
+                key_concepts = self.extract_activity_concepts(title_clean)
+                location_specific = f"{city_clean}" if city_clean else ""
                 
-                # Extract main keywords from title for backup searches
-                title_words = [word for word in title_clean.split() if len(word) > 3 and word.lower() not in ['dans', 'avec', 'pour', 'par', 'sur', 'sous', 'vers', 'chez']]
+                # Create intelligent search queries with enhanced relevance
+                search_queries = []
                 
-                if title_words:
-                    # Add keyword-based searches
-                    main_keyword = title_words[0]
-                    search_queries.append(f"{main_keyword} {city_clean}")  # Main keyword + city
-                    
-                    if len(title_words) > 1:
-                        second_keyword = title_words[1] 
-                        search_queries.append(f"{main_keyword} {second_keyword}")  # Two main keywords
+                # Primary queries (most specific)
+                if key_concepts['landmark']:
+                    search_queries.extend([
+                        f"{key_concepts['landmark']} {location_specific}",
+                        f"{key_concepts['landmark']} {key_concepts['activity_type']}",
+                        f"{key_concepts['landmark']}"
+                    ])
                 
-                logging.info(f"Searching Unsplash for '{activity_title}' with queries: {search_queries}")
+                # Activity-focused queries
+                if key_concepts['activity_type']:
+                    search_queries.extend([
+                        f"{key_concepts['activity_type']} {location_specific}",
+                        f"{location_specific} {key_concepts['activity_type']}"
+                    ])
                 
-                # Try each search query
+                # Category-based queries for better matches
+                if key_concepts['category']:
+                    search_queries.extend([
+                        f"{key_concepts['category']} {location_specific}",
+                        f"{location_specific} {key_concepts['category']}"
+                    ])
+                
+                # Fallback to original title
+                search_queries.extend([
+                    f"{title_clean} {location_specific}",
+                    f"{title_clean}"
+                ])
+                
+                # Remove duplicates while preserving order
+                search_queries = list(dict.fromkeys(search_queries))
+                
+                logging.info(f"Enhanced Unsplash search for '{activity_title}' with concepts: {key_concepts}")
+                logging.info(f"Search queries: {search_queries[:3]}...")  # Log first 3 queries
+                
+                # Try each search query with enhanced filtering
                 for i, query in enumerate(search_queries):
+                    if i >= 5:  # Limit to 5 queries for performance
+                        break
+                        
                     try:
-                        logging.info(f"Trying search query {i+1}: '{query}'")
+                        logging.info(f"Trying enhanced query {i+1}: '{query}'")
                         
                         response = await client.get(
                             f"{self.base_url}/search/photos",
                             params={
                                 "client_id": self.access_key,
                                 "query": query,
-                                "per_page": 10,
+                                "per_page": 20,  # More results for better selection
                                 "orientation": "landscape",
                                 "content_filter": "high",
                                 "order_by": "relevance"
@@ -520,14 +543,19 @@ class UnsplashService:
                             results = data.get("results", [])
                             
                             if results and len(results) > 0:
-                                # Get the best result
-                                selected_image = results[0]  # Take the most relevant result
-                                image_url = selected_image["urls"]["regular"]
-                                
-                                logging.info(f"✅ Found image for '{activity_title}' using query '{query}': {image_url}")
-                                return image_url
+                                # Enhanced image selection with relevance scoring
+                                best_image = self.select_best_image(results, key_concepts, query)
+                                if best_image:
+                                    image_url = best_image["urls"]["regular"]
+                                    
+                                    # Add cache-busting parameter for freshness
+                                    cache_bust = int(time.time()) % 10000
+                                    image_url += f"&cb={cache_bust}"
+                                    
+                                    logging.info(f"✅ Enhanced match for '{activity_title}' using query '{query}': {image_url}")
+                                    return image_url
                             else:
-                                logging.warning(f"No results for query: '{query}'")
+                                logging.warning(f"No results for enhanced query: '{query}'")
                                 
                         elif response.status_code == 403:
                             logging.warning(f"Unsplash API rate limited or forbidden")
@@ -536,16 +564,195 @@ class UnsplashService:
                             logging.warning(f"Unsplash API returned status {response.status_code} for query: '{query}'")
                             
                     except Exception as e:
-                        logging.error(f"Error with search query '{query}': {e}")
+                        logging.error(f"Error with enhanced search query '{query}': {e}")
                         continue
                 
-                # If no Unsplash results, use smart category-based fallback
-                logging.info(f"No Unsplash results found, using category fallback for '{activity_title}'")
-                return await self.get_category_fallback_image(activity_title)
+                # Enhanced fallback with better categorization
+                logging.info(f"Using enhanced category fallback for '{activity_title}'")
+                return await self.get_enhanced_category_fallback(activity_title, key_concepts)
                 
         except Exception as e:
-            logging.error(f"Unsplash search error for '{activity_title}': {e}")
-            return await self.get_category_fallback_image(activity_title)
+            logging.error(f"Enhanced Unsplash search error for '{activity_title}': {e}")
+            return await self.get_enhanced_category_fallback(activity_title, {})
+    
+    def extract_activity_concepts(self, title: str) -> dict:
+        """Extract key concepts from activity title for better image matching"""
+        title_lower = title.lower()
+        
+        # Landmark detection (specific places/monuments)
+        landmarks = []
+        landmark_keywords = ['louvre', 'tower', 'tour', 'cathedral', 'cathédrale', 'museum', 'musée', 
+                           'palace', 'palais', 'château', 'castle', 'bridge', 'pont', 'arc', 
+                           'basilique', 'basilica', 'opera', 'opéra', 'panthéon', 'pantheon',
+                           'colosseum', 'colisée', 'sagrada', 'notre-dame', 'versailles']
+        
+        for keyword in landmark_keywords:
+            if keyword in title_lower:
+                landmarks.append(keyword)
+        
+        # Activity type detection
+        activity_types = []
+        activity_keywords = {
+            'visite': 'visit tour',
+            'visit': 'visit tour', 
+            'tour': 'tour guide',
+            'balade': 'walk stroll',
+            'walk': 'walk stroll',
+            'dégustation': 'tasting food',
+            'tasting': 'tasting food',
+            'spectacle': 'show performance',
+            'show': 'show performance',
+            'exposition': 'exhibition art',
+            'exhibition': 'exhibition art'
+        }
+        
+        for keyword, enhanced in activity_keywords.items():
+            if keyword in title_lower:
+                activity_types.append(enhanced)
+        
+        # Category detection for better image selection
+        categories = []
+        category_mapping = {
+            'culture': ['museum', 'musée', 'art', 'history', 'historical', 'historique'],
+            'food': ['restaurant', 'café', 'food', 'cuisine', 'market', 'marché', 'tasting', 'dégustation'],
+            'nature': ['park', 'parc', 'garden', 'jardin', 'beach', 'plage', 'nature'],
+            'architecture': ['building', 'church', 'église', 'cathedral', 'cathédrale', 'tower', 'tour'],
+            'entertainment': ['show', 'spectacle', 'performance', 'concert', 'theater', 'théâtre']
+        }
+        
+        for category, keywords in category_mapping.items():
+            if any(keyword in title_lower for keyword in keywords):
+                categories.append(category)
+        
+        return {
+            'landmark': landmarks[0] if landmarks else None,
+            'activity_type': activity_types[0] if activity_types else None,
+            'category': categories[0] if categories else None,
+            'all_concepts': landmarks + activity_types + categories
+        }
+    
+    def select_best_image(self, results: list, concepts: dict, query: str) -> dict:
+        """Select the best image from results based on relevance to activity concepts"""
+        if not results:
+            return None
+        
+        # Score each image based on description and tags relevance
+        scored_images = []
+        
+        for img in results:
+            score = 0
+            description = (img.get('description', '') or '').lower()
+            alt_description = (img.get('alt_description', '') or '').lower()
+            tags = [tag.get('title', '').lower() for tag in img.get('tags', [])]
+            
+            # Combine all text for analysis
+            all_text = f"{description} {alt_description} {' '.join(tags)}"
+            
+            # Score based on concept matches
+            if concepts.get('landmark'):
+                if concepts['landmark'] in all_text:
+                    score += 10
+            
+            if concepts.get('activity_type'):
+                for word in concepts['activity_type'].split():
+                    if word in all_text:
+                        score += 5
+                        
+            if concepts.get('category'):
+                if concepts['category'] in all_text:
+                    score += 3
+            
+            # Bonus for query word matches
+            for word in query.lower().split():
+                if len(word) > 3 and word in all_text:
+                    score += 2
+            
+            # Prefer images with descriptions (usually higher quality)
+            if description or alt_description:
+                score += 1
+                
+            # Prefer images with reasonable dimensions
+            width = img.get('width', 0)
+            height = img.get('height', 0)
+            if width > 800 and height > 400:
+                score += 1
+            
+            scored_images.append((score, img))
+        
+        # Sort by score descending and return best match
+        scored_images.sort(key=lambda x: x[0], reverse=True)
+        
+        if scored_images and scored_images[0][0] > 0:
+            logging.info(f"Selected image with relevance score: {scored_images[0][0]}")
+            return scored_images[0][1]
+        
+        # If no good matches, return first result
+        return results[0]
+    
+    async def get_enhanced_category_fallback(self, activity_title: str, concepts: dict) -> str:
+        """Enhanced category-specific fallback with better image selection"""
+        title_lower = activity_title.lower()
+        
+        # Enhanced category mapping with multiple high-quality options
+        category_images = {
+            # Museums and culture - rotating selection
+            'museum': [
+                'https://images.unsplash.com/photo-1567449303078-57ad995bd846?w=800&q=80',
+                'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?w=800&q=80',
+                'https://images.unsplash.com/photo-1594736797933-d0051ba30260?w=800&q=80'
+            ],
+            'musée': [
+                'https://images.unsplash.com/photo-1567449303078-57ad995bd846?w=800&q=80',
+                'https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?w=800&q=80'
+            ],
+            
+            # Food and dining
+            'restaurant': [
+                'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80',
+                'https://images.unsplash.com/photo-1582253482920-8bb64ac2569e?w=800&q=80'
+            ],
+            'marché': [
+                'https://images.unsplash.com/photo-1560472354-34f6440f8e87?w=800&q=80',
+                'https://images.unsplash.com/photo-1528751014936-863e6e7a319c?w=800&q=80'
+            ],
+            
+            # Architecture
+            'cathedral': [
+                'https://images.unsplash.com/photo-1542266519-72710c4d6e4c?w=800&q=80',
+                'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80'
+            ],
+            'cathédrale': [
+                'https://images.unsplash.com/photo-1542266519-72710c4d6e4c?w=800&q=80'
+            ],
+            
+            # Nature
+            'park': [
+                'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',
+                'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80'
+            ],
+            'parc': [
+                'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80'
+            ]
+        }
+        
+        # Find best matching category
+        for keyword, images in category_images.items():
+            if keyword in title_lower:
+                # Rotate through images for variety
+                import random
+                selected_image = random.choice(images)
+                logging.info(f"Enhanced fallback: Using {keyword} category image for '{activity_title}'")
+                return selected_image
+        
+        # Ultimate fallback - generic but high-quality travel image
+        fallback_images = [
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
+            'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',
+            'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80'
+        ]
+        
+        import random
+        return random.choice(fallback_images)
     
     async def get_category_fallback_image(self, activity_title: str) -> str:
         """Get category-specific fallback image based on activity type"""
