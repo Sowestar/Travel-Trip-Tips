@@ -1366,10 +1366,6 @@ const ProfilePage = () => {
     
     // Load extra information about destination
     const destination = localStorage.getItem('triptease_destination');
-    if (destination) {
-      console.log('Loading destination extras for:', destination);
-      loadDestinationExtras(destination);
-    }
   }, [i18n.language]);
 
   const loadDestinationExtras = async (destination) => {
