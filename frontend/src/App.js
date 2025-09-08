@@ -2589,6 +2589,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/results" element={<ResultsPage />} />
+          <Route path="/conseils-exclusifs" element={<ConseilsExclusifsPage />} />
         </Routes>
       </BrowserRouter>
     </div>
