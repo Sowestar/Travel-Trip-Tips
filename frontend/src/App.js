@@ -1954,58 +1954,31 @@ const ResultsPage = () => {
   );
 };
 
-// Composants graphiques améliorés pour les données météo
-const WeatherChart = ({ weatherData, t }) => {
+// Composants graphiques refondus pour les données météo
+const WeatherChart = ({ weatherData, t, destination }) => {
   if (!weatherData) return null;
-
-  // Préparer les données pour le graphique des températures avec couleurs
-  const forecastData = weatherData.forecast?.map((day, index) => ({
-    day: day.day,
-    high: day.high,
-    low: day.low,
-    condition: day.condition,
-    icon: getWeatherIcon(day.condition)
-  })) || [];
-
-  // Données pour le calendrier circulaire des mois
-  const monthsData = [
-    'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-    'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
-  ].map((month, index) => {
-    let status = 'neutral';
-    let color = '#d1d5db'; // gris neutre
-    
-    if (weatherData.climate_info?.best_months?.includes(month)) {
-      status = 'best';
-      color = '#10b981'; // vert
-    } else if (weatherData.climate_info?.rainy_season?.includes(month)) {
-      status = 'rainy';
-      color = '#3b82f6'; // bleu
-    }
-    
-    return {
-      month: month.slice(0, 3), // Abréviation pour mobile
-      fullMonth: month,
-      status,
-      color,
-      value: status === 'best' ? 90 : status === 'rainy' ? 30 : 50,
-      icon: status === 'best' ? '☀️' : status === 'rainy' ? '🌧️' : '☁️'
-    };
-  });
 
   return (
     <div className="space-y-8">
-      {/* Prévisions en cartes illustrées */}
-      <div>
-        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-          📅 {t('forecast')}
+      {/* Titre principal clair */}
+      <div className="text-center">
+        <h3 className="text-2xl font-bold text-gray-900 mb-2">
+          Climat annuel : {destination}
         </h3>
+        <p className="text-gray-600">Températures et précipitations mois par mois</p>
+      </div>
+
+      {/* Prévisions en cartes illustrées (design conservé mais amélioré) */}
+      <div>
+        <h4 className="text-lg font-semibold mb-4 flex items-center gap-2">
+          📅 {t('forecast')}
+        </h4>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {forecastData.map((day, index) => (
-            <div key={index} className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-xl border border-blue-200">
+          {weatherData.forecast?.map((day, index) => (
+            <div key={index} className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-xl border-2 border-blue-200 hover:shadow-lg transition-shadow">
               <div className="text-center">
-                <div className="text-3xl mb-2">{day.icon}</div>
-                <h4 className="font-semibold text-blue-900 mb-2">{day.day}</h4>
+                <div className="text-4xl mb-2">{getWeatherIcon(day.condition)}</div>
+                <h5 className="font-semibold text-blue-900 mb-2">{day.day}</h5>
                 <div className="flex justify-between items-center mb-2">
                   <span className="text-2xl font-bold text-red-500">{day.high}°</span>
                   <span className="text-lg text-blue-600">{day.low}°</span>
@@ -2013,104 +1986,60 @@ const WeatherChart = ({ weatherData, t }) => {
                 <p className="text-sm text-blue-700 capitalize">{day.condition}</p>
               </div>
             </div>
-          ))}
+          )) || []}
         </div>
       </div>
 
-      {/* Calendrier circulaire des mois */}
+      {/* Graphique combiné température + précipitations */}
       <div>
-        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-          🗓️ {t('annual_climate')}
-        </h3>
-        
-        {/* Version barres horizontales pour mobile */}
-        <div className="space-y-3">
-          <div className="grid grid-cols-4 md:grid-cols-6 gap-2">
-            {monthsData.map((month, index) => (
-              <div 
-                key={index} 
-                className="text-center p-2 rounded-lg border-2 transition-all hover:scale-105"
-                style={{ 
-                  backgroundColor: month.color + '20',
-                  borderColor: month.color,
-                }}
-              >
-                <div className="text-xl mb-1">{month.icon}</div>
-                <div className="text-xs font-medium" style={{ color: month.color }}>
-                  {month.month}
-                </div>
+        <h4 className="text-lg font-semibold mb-4 text-center">
+          📊 Aperçu climatique annuel
+        </h4>
+        <CombinedWeatherChart weatherData={weatherData} t={t} />
+      </div>
+
+      {/* Synthèse des meilleurs mois et saison des pluies améliorée */}
+      {weatherData.climate_info && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl border-2 border-green-200">
+            <div className="text-center">
+              <div className="text-4xl mb-3">☀️</div>
+              <h4 className="font-bold text-green-800 mb-3 text-lg">
+                {t('best_months')}
+              </h4>
+              <div className="space-y-2">
+                {weatherData.climate_info.best_months?.map((month, index) => (
+                  <div key={index} className="bg-white px-3 py-2 rounded-lg border border-green-200">
+                    <span className="font-medium text-green-700">{month}</span>
+                  </div>
+                )) || []}
               </div>
-            ))}
+              <p className="text-green-600 text-sm mt-3">
+                Conditions idéales pour visiter
+              </p>
+            </div>
           </div>
           
-          {/* Légende claire */}
-          <div className="flex flex-wrap gap-4 justify-center mt-4 p-3 bg-gray-50 rounded-lg">
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-green-500 rounded-full"></div>
-              <span className="text-sm">☀️ Période idéale</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
-              <span className="text-sm">🌧️ Saison des pluies</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-gray-400 rounded-full"></div>
-              <span className="text-sm">☁️ Neutre</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Graphique en barres colorées avec tendance */}
-        <div className="mt-6">
-          <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={monthsData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis 
-                dataKey="month" 
-                tick={{ fontSize: 12 }}
-                interval={0}
-              />
-              <YAxis hide />
-              <Tooltip 
-                formatter={(value, name, props) => [
-                  props.payload.status === 'best' ? 'Période idéale' : 
-                  props.payload.status === 'rainy' ? 'Saison des pluies' : 'Neutre',
-                  props.payload.fullMonth
-                ]}
-                labelFormatter={(label, payload) => payload?.[0]?.payload?.fullMonth || label}
-              />
-              <Bar 
-                dataKey="value" 
-                fill={(entry) => entry.color}
-                radius={[4, 4, 0, 0]}
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-
-        {/* Informations climatiques détaillées */}
-        {weatherData.climate_info && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-            <div className="bg-green-50 p-4 rounded-lg border border-green-200">
-              <h4 className="font-semibold text-green-800 mb-2 flex items-center gap-2">
-                ☀️ {t('best_months')}
+          <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl border-2 border-blue-200">
+            <div className="text-center">
+              <div className="text-4xl mb-3">🌧️</div>
+              <h4 className="font-bold text-blue-800 mb-3 text-lg">
+                {t('rainy_season')}
               </h4>
-              <p className="text-green-700 text-sm">
-                {weatherData.climate_info.best_months?.join(', ')}
-              </p>
-            </div>
-            
-            <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-              <h4 className="font-semibold text-blue-800 mb-2 flex items-center gap-2">
-                🌧️ {t('rainy_season')}
-              </h4>
-              <p className="text-blue-700 text-sm">
-                {weatherData.climate_info.rainy_season?.join(', ')}
+              <div className="space-y-2">
+                {weatherData.climate_info.rainy_season?.map((month, index) => (
+                  <div key={index} className="bg-white px-3 py-2 rounded-lg border border-blue-200">
+                    <span className="font-medium text-blue-700">{month}</span>
+                  </div>
+                )) || []}
+              </div>
+              <p className="text-blue-600 text-sm mt-3">
+                Période de fortes précipitations
               </p>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };
