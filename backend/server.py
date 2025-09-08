@@ -2430,7 +2430,23 @@ async def get_weather_info(city: str, lang: str = "fr"):
         }
         
         city_key = city.split(",")[0].strip()
+        logging.info(f"Weather request - Original city: '{city}', Extracted key: '{city_key}'")
+        
         weather = mock_weather.get(city_key)
+        
+        # Si pas trouvé avec le nom exact, essayer des variantes
+        if not weather:
+            city_lower = city_key.lower()
+            for mock_city, mock_data in mock_weather.items():
+                if mock_city.lower() == city_lower:
+                    weather = mock_data
+                    logging.info(f"Found weather data using case-insensitive match: '{mock_city}'")
+                    break
+        
+        if weather:
+            logging.info(f"Using specific weather data for '{city_key}': {weather['current']['temperature']}°C, {weather['current']['condition']}")
+        else:
+            logging.info(f"No specific weather data found for '{city_key}', will use fallback logic")
         
         # Si pas de données spécifiques pour la ville, fallback par pays/région
         if not weather:
