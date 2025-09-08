@@ -2413,121 +2413,70 @@ const ConseilsExclusifsPage = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-8">
-          {/* Météo et climat */}
-          <Card className="card-clean">
-            <CardHeader>
+          {/* Météo et climat avec charte bleue */}
+          <Card className="card-clean border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100">
+            <CardHeader className="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-t-lg">
               <CardTitle className="text-xl flex items-center gap-2">
                 🌤️ {t('weather')} & {t('annual_climate')}
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-6">
               {weatherInfo ? (
                 <div className="space-y-6">
-                  {/* Informations actuelles */}
-                  <div className="bg-blue-50 p-4 rounded-lg">
-                    <h3 className="font-semibold mb-2 flex items-center gap-2">
+                  {/* Informations actuelles avec design amélioré */}
+                  <div className="bg-white p-4 rounded-xl border-2 border-blue-200 shadow-sm">
+                    <h3 className="font-semibold mb-3 flex items-center gap-2 text-blue-900">
                       🌡️ Conditions actuelles
                     </h3>
-                    <div className="grid grid-cols-2 gap-4 text-sm">
-                      <div>
-                        <span className="font-medium">Température:</span> {weatherInfo.current?.temperature}°C
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="text-center p-3 bg-blue-50 rounded-lg">
+                        <div className="text-2xl mb-1">🌡️</div>
+                        <div className="text-sm text-gray-600">Température</div>
+                        <div className="font-bold text-blue-600">{weatherInfo.current?.temperature}°C</div>
                       </div>
-                      <div>
-                        <span className="font-medium">Condition:</span> {weatherInfo.current?.condition}
+                      <div className="text-center p-3 bg-blue-50 rounded-lg">
+                        <div className="text-2xl mb-1">☁️</div>
+                        <div className="text-sm text-gray-600">Condition</div>
+                        <div className="font-medium text-blue-600 text-sm">{weatherInfo.current?.condition}</div>
                       </div>
-                      <div>
-                        <span className="font-medium">{t('humidity')}:</span> {weatherInfo.current?.humidity}%
+                      <div className="text-center p-3 bg-blue-50 rounded-lg">
+                        <div className="text-2xl mb-1">💧</div>
+                        <div className="text-sm text-gray-600">{t('humidity')}</div>
+                        <div className="font-bold text-blue-600">{weatherInfo.current?.humidity}%</div>
                       </div>
-                      <div>
-                        <span className="font-medium">{t('wind')}:</span> {weatherInfo.current?.wind_speed} km/h
+                      <div className="text-center p-3 bg-blue-50 rounded-lg">
+                        <div className="text-2xl mb-1">💨</div>
+                        <div className="text-sm text-gray-600">{t('wind')}</div>
+                        <div className="font-bold text-blue-600">{weatherInfo.current?.wind_speed} km/h</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Graphiques météo */}
                   <WeatherChart weatherData={weatherInfo} t={t} />
-                  
-                  {/* Informations climatiques */}
-                  {weatherInfo.climate_info && (
-                    <div className="space-y-4">
-                      <div className="bg-green-50 p-4 rounded-lg">
-                        <h4 className="font-semibold text-green-800 mb-2">
-                          ✨ {t('best_months')}:
-                        </h4>
-                        <p className="text-green-700 text-sm">
-                          {weatherInfo.climate_info.best_months?.join(', ')}
-                        </p>
-                      </div>
-                      
-                      <div className="bg-gray-50 p-4 rounded-lg">
-                        <h4 className="font-semibold text-gray-800 mb-2">
-                          🌧️ {t('rainy_season')}:
-                        </h4>
-                        <p className="text-gray-700 text-sm">
-                          {weatherInfo.climate_info.rainy_season?.join(', ')}
-                        </p>
-                      </div>
-                      
-                      {weatherInfo.climate_info.average_temp_range && (
-                        <div className="bg-orange-50 p-4 rounded-lg">
-                          <h4 className="font-semibold text-orange-800 mb-2">
-                            🌡️ {t('temperatures')}:
-                          </h4>
-                          <div className="text-orange-700 text-sm space-y-1">
-                            <div>{t('summer')}: {weatherInfo.climate_info.average_temp_range.summer}</div>
-                            <div>{t('winter')}: {weatherInfo.climate_info.average_temp_range.winter}</div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
                 </div>
               ) : (
                 <div className="text-center text-gray-500 py-8">
+                  <div className="text-4xl mb-4">🌤️</div>
                   <p>Données météo indisponibles</p>
                 </div>
               )}
             </CardContent>
           </Card>
 
-          {/* Coût de la vie */}
-          <Card className="card-clean">
-            <CardHeader>
+          {/* Coût de la vie avec charte verte */}
+          <Card className="card-clean border-2 border-green-200 bg-gradient-to-br from-green-50 to-green-100">
+            <CardHeader className="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-t-lg">
               <CardTitle className="text-xl flex items-center gap-2">
                 💰 {t('cost_of_living')}
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-6">
               {costOfLiving ? (
-                <div className="space-y-6">
-                  {/* Graphiques coût de la vie */}
-                  <CostOfLivingChart costData={costOfLiving} t={t} />
-                  
-                  {/* Résumé des indices */}
-                  <div className="bg-blue-50 p-4 rounded-lg">
-                    <h4 className="font-semibold text-blue-800 mb-3">Indices détaillés</h4>
-                    <div className="grid grid-cols-2 gap-3 text-sm">
-                      <div className="flex justify-between">
-                        <span>{t('overall')}:</span>
-                        <span className="font-medium">{costOfLiving.cost_index}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>{t('restaurants')}:</span>
-                        <span className="font-medium">{costOfLiving.restaurant_price_index}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>{t('housing')}:</span>
-                        <span className="font-medium">{costOfLiving.rent_index}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Groceries:</span>
-                        <span className="font-medium">{costOfLiving.groceries_index}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <CostOfLivingChart costData={costOfLiving} t={t} />
               ) : (
                 <div className="text-center text-gray-500 py-8">
+                  <div className="text-4xl mb-4">💰</div>
                   <p>{t('cost_data_unavailable')}</p>
                 </div>
               )}
