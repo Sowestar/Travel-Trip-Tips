@@ -1600,12 +1600,23 @@ const ResultsPage = () => {
       const profile = JSON.parse(profileStr);
       profile.user_session = userSession;
       
+      console.log('Loading activities for destination:', destination);
+      console.log('Profile:', profile);
+      
+      // Ajouter un timestamp pour forcer le rafraîchissement des images
+      const timestamp = Date.now();
+      
       const response = await axios.post(`${API}/generate-activities`, {
         destination,
-        profile
+        profile,
+        refresh_images: true, // Flag pour forcer de nouvelles images
+        timestamp
       });
       
       const activitiesData = response.data.activities || [];
+      console.log('Activities loaded:', activitiesData.length, 'activities');
+      console.log('Sample activity images:', activitiesData.map(a => ({ title: a.title, image: a.image_url })));
+      
       setActivities(activitiesData);
       
       if (activitiesData.length > 0 && activitiesData[0].coordinates) {
