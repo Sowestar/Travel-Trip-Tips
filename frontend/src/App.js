@@ -2604,12 +2604,12 @@ const ConseilsExclusifsPage = () => {
                       <div className="text-center p-3 bg-blue-50 rounded-lg">
                         <div className="text-2xl mb-1">💧</div>
                         <div className="text-sm text-gray-600">{t('humidity')}</div>
-                        <div className="font-bold text-blue-600">{weatherInfo.current?.humidity}%</div>
+                        <div className="font-bold text-blue-600">{Math.round(weatherInfo.current?.humidity || 0)}%</div>
                       </div>
                       <div className="text-center p-3 bg-blue-50 rounded-lg">
                         <div className="text-2xl mb-1">💨</div>
                         <div className="text-sm text-gray-600">{t('wind')}</div>
-                        <div className="font-bold text-blue-600">{weatherInfo.current?.wind_speed} km/h</div>
+                        <div className="font-bold text-blue-600">{Math.round(weatherInfo.current?.wind_speed || 0)} km/h</div>
                       </div>
                     </div>
                   </div>
