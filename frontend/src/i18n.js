@@ -181,7 +181,19 @@ const resources = {
       "share_via_facebook": "Partager sur Facebook",
       "share_via_twitter": "Partager sur Twitter",
       "share_via_whatsapp": "Partager sur WhatsApp",
-      "copy_link": "Copier le lien"
+      "copy_link": "Copier le lien",
+      
+      // Exclusive Tips
+      "exclusive_tips": "Nos conseils exclusifs",
+      "detailed_data_visualizations": "Données détaillées et visualisations",
+      "current_conditions": "Conditions actuelles",
+      "detailed_indices": "Indices détaillés",
+      "comparison_to_france": "Comparaison par rapport à la France",
+      "more_expensive": "Plus cher",
+      "less_expensive": "Moins cher",
+      "excellent": "Excellent",
+      "loading_exclusive_tips": "Chargement des conseils exclusifs...",
+      "back_to_activities": "Retour aux activités"
     }
   },
   en: {
