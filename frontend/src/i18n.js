@@ -374,7 +374,19 @@ const resources = {
       "share_via_facebook": "Share on Facebook",
       "share_via_twitter": "Share on Twitter",
       "share_via_whatsapp": "Share on WhatsApp", 
-      "copy_link": "Copy link"
+      "copy_link": "Copy link",
+      
+      // Exclusive Tips
+      "exclusive_tips": "Our exclusive tips",
+      "detailed_data_visualizations": "Detailed data and visualizations",
+      "current_conditions": "Current conditions",
+      "detailed_indices": "Detailed indices",
+      "comparison_to_france": "Comparison to France",
+      "more_expensive": "More expensive",
+      "less_expensive": "Less expensive",
+      "excellent": "Excellent",
+      "loading_exclusive_tips": "Loading exclusive tips...",
+      "back_to_activities": "Back to activities"
     }
   },
   es: {
