@@ -1233,17 +1233,8 @@ const ProfilePage = () => {
     travelers_count: 2,
     has_children: false,
     interests: [],
-    language: i18n.language,
-    transport_mode: "walking",
-    user_session: userSession
+    transport_mode: "walking"
   });
-
-  const [weatherInfo, setWeatherInfo] = useState(null);
-  const [localTime, setLocalTime] = useState(null);
-  const [costOfLiving, setCostOfLiving] = useState(null);
-  const [culturalTips, setCulturalTips] = useState(null);
-  const [aiRecommendations, setAiRecommendations] = useState([]);
-  const [loadingExtras, setLoadingExtras] = useState(false);
 
   const detailedInterestOptions = [
     { 
