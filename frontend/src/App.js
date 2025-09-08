@@ -2118,6 +2118,469 @@ const ResultsPage = () => {
   );
 };
 
+// Composants graphiques pour les données météo
+const WeatherChart = ({ weatherData, t }) => {
+  if (!weatherData) return null;
+
+  // Préparer les données pour le graphique des températures
+  const forecastData = weatherData.forecast?.map((day, index) => ({
+    day: day.day,
+    high: day.high,
+    low: day.low,
+    condition: day.condition
+  })) || [];
+
+  // Préparer les données pour les meilleurs mois (en utilisant un système de scores)
+  const monthsData = weatherData.climate_info?.best_months?.map((month, index) => ({
+    month: month,
+    score: 100 - (index * 15), // Score décroissant pour les meilleurs mois
+    category: 'excellent'
+  })) || [];
+
+  // Ajouter les mois pluvieux avec un score plus bas
+  const rainyMonthsData = weatherData.climate_info?.rainy_season?.map((month, index) => ({
+    month: month,
+    score: 30 + (index * 5), // Score plus bas pour les mois pluvieux
+    category: 'rainy'
+  })) || [];
+
+  const allMonthsData = [...monthsData, ...rainyMonthsData];
+
+  return (
+    <div className="space-y-6">
+      {/* Graphique des prévisions météo */}
+      <div>
+        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+          📅 {t('forecast')}
+        </h3>
+        <ResponsiveContainer width="100%" height={250}>
+          <BarChart data={forecastData}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="day" />
+            <YAxis />
+            <Tooltip 
+              formatter={(value, name) => [
+                `${value}°C`, 
+                name === 'high' ? 'Maximum' : 'Minimum'
+              ]}
+            />
+            <Bar dataKey="high" fill="#f59e0b" name="high" />
+            <Bar dataKey="low" fill="#3b82f6" name="low" />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+
+      {/* Graphique climatique annuel */}
+      {allMonthsData.length > 0 && (
+        <div>
+          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+            🌍 {t('annual_climate')}
+          </h3>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={allMonthsData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="month" />
+              <YAxis />
+              <Tooltip 
+                formatter={(value, name, props) => [
+                  `${value}%`, 
+                  props.payload.category === 'excellent' ? 'Excellent' : 'Pluvieux'
+                ]}
+              />
+              <Bar 
+                dataKey="score" 
+                fill={(entry) => entry.category === 'excellent' ? '#10b981' : '#6b7280'}
+                name="score"
+              />
+            </BarChart>
+          </ResponsiveContainer>
+          <div className="flex gap-4 mt-2 text-sm">
+            <div className="flex items-center gap-2">
+              <div className="w-4 h-4 bg-green-500 rounded"></div>
+              <span>{t('best_months')}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-4 h-4 bg-gray-500 rounded"></div>
+              <span>{t('rainy_season')}</span>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// Composant graphique pour le coût de la vie
+const CostOfLivingChart = ({ costData, t }) => {
+  if (!costData) return null;
+
+  // Préparer les données pour le graphique en secteurs
+  const costBreakdown = [
+    { name: t('overall'), value: costData.cost_index, color: '#3b82f6' },
+    { name: t('restaurants'), value: costData.restaurant_price_index, color: '#f59e0b' },
+    { name: t('housing'), value: costData.rent_index, color: '#10b981' },
+    { name: 'Groceries', value: costData.groceries_index, color: '#ef4444' }
+  ];
+
+  // Données pour le graphique en barres des comparaisons
+  const comparisonData = Object.entries(costData.comparison_to_origin || {}).map(([key, value]) => ({
+    category: key === 'overall' ? t('overall') : 
+              key === 'restaurant' ? t('restaurants') : 
+              key === 'groceries' ? 'Groceries' :
+              key === 'rent' ? t('housing') : key,
+    percentage: parseInt(value.toString().replace(/[+\-%]/g, '')) || 0,
+    value: value,
+    color: value.startsWith('+') ? '#ef4444' : value.startsWith('-') ? '#10b981' : '#6b7280'
+  }));
+
+  const COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#ef4444'];
+
+  return (
+    <div className="space-y-6">
+      {/* Graphique en secteurs des indices */}
+      <div>
+        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+          💰 Indices de coût de la vie
+        </h3>
+        <ResponsiveContainer width="100%" height={300}>
+          <PieChart>
+            <Pie
+              data={costBreakdown}
+              cx="50%"
+              cy="50%"
+              labelLine={false}
+              label={({ name, value }) => `${name}: ${value}`}
+              outerRadius={80}
+              fill="#8884d8"
+              dataKey="value"
+            >
+              {costBreakdown.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+              ))}
+            </Pie>
+            <Tooltip formatter={(value) => [`${value}`, 'Indice']} />
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
+
+      {/* Graphique en barres des comparaisons */}
+      <div>
+        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+          📊 Comparaison par rapport à la France
+        </h3>
+        <ResponsiveContainer width="100%" height={250}>
+          <BarChart data={comparisonData}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="category" />
+            <YAxis />
+            <Tooltip 
+              formatter={(value, name, props) => [
+                props.payload.value, 
+                'Différence'
+              ]}
+            />
+            <Bar 
+              dataKey="percentage" 
+              fill={(entry) => entry.color}
+              name="percentage"
+            />
+          </BarChart>
+        </ResponsiveContainer>
+        <div className="flex gap-4 mt-2 text-sm">
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-red-500 rounded"></div>
+            <span>Plus cher</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-green-500 rounded"></div>
+            <span>Moins cher</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Page principale des conseils exclusifs
+const ConseilsExclusifsPage = () => {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [weatherInfo, setWeatherInfo] = useState(null);
+  const [costOfLiving, setCostOfLiving] = useState(null);
+  const [culturalTips, setCulturalTips] = useState(null);
+  const [destination, setDestination] = useState('');
+
+  useEffect(() => {
+    loadAllData();
+  }, []);
+
+  const loadAllData = async () => {
+    try {
+      const storedDestination = localStorage.getItem('triptease_destination');
+      if (!storedDestination) {
+        navigate('/');
+        return;
+      }
+
+      setDestination(storedDestination);
+      setLoading(true);
+
+      // Charger toutes les données en parallèle
+      const [weatherResponse, costResponse, culturalResponse] = await Promise.allSettled([
+        axios.get(`${API}/weather/${encodeURIComponent(storedDestination)}?lang=${i18n.language}`),
+        axios.get(`${API}/cost-of-living/${encodeURIComponent(storedDestination)}`),
+        axios.get(`${API}/cultural-tips/${encodeURIComponent(storedDestination)}?lang=${i18n.language}`)
+      ]);
+
+      if (weatherResponse.status === 'fulfilled') {
+        setWeatherInfo(weatherResponse.value.data);
+      }
+      if (costResponse.status === 'fulfilled') {
+        setCostOfLiving(costResponse.value.data);
+      }
+      if (culturalResponse.status === 'fulfilled') {
+        setCulturalTips(culturalResponse.value.data);
+      }
+
+    } catch (error) {
+      console.error('Error loading exclusive tips data:', error);
+      toast.error('Erreur lors du chargement des données');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
+        <div className="text-center">
+          <div className="loading-shimmer rounded-full h-16 w-16 mx-auto mb-4" style={{ backgroundColor: 'var(--cta-blue)' }}></div>
+          <p className="text-lg text-gray-600">Chargement des conseils exclusifs...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
+      <BackButton onClick={() => navigate('/results')} />
+      <LanguageSelector />
+      
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center mb-8 animate-slide-in">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2 flex items-center justify-center gap-3">
+            <Star className="h-8 w-8 text-yellow-500" />
+            Nos conseils exclusifs 🌟
+          </h1>
+          <p className="text-gray-600 text-lg">
+            {destination} • Données détaillées et visualisations
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Météo et climat */}
+          <Card className="card-clean">
+            <CardHeader>
+              <CardTitle className="text-xl flex items-center gap-2">
+                🌤️ {t('weather')} & {t('annual_climate')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {weatherInfo ? (
+                <div className="space-y-6">
+                  {/* Informations actuelles */}
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <h3 className="font-semibold mb-2 flex items-center gap-2">
+                      🌡️ Conditions actuelles
+                    </h3>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <span className="font-medium">Température:</span> {weatherInfo.current?.temperature}°C
+                      </div>
+                      <div>
+                        <span className="font-medium">Condition:</span> {weatherInfo.current?.condition}
+                      </div>
+                      <div>
+                        <span className="font-medium">{t('humidity')}:</span> {weatherInfo.current?.humidity}%
+                      </div>
+                      <div>
+                        <span className="font-medium">{t('wind')}:</span> {weatherInfo.current?.wind_speed} km/h
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Graphiques météo */}
+                  <WeatherChart weatherData={weatherInfo} t={t} />
+                  
+                  {/* Informations climatiques */}
+                  {weatherInfo.climate_info && (
+                    <div className="space-y-4">
+                      <div className="bg-green-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-2">
+                          ✨ {t('best_months')}:
+                        </h4>
+                        <p className="text-green-700 text-sm">
+                          {weatherInfo.climate_info.best_months?.join(', ')}
+                        </p>
+                      </div>
+                      
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <h4 className="font-semibold text-gray-800 mb-2">
+                          🌧️ {t('rainy_season')}:
+                        </h4>
+                        <p className="text-gray-700 text-sm">
+                          {weatherInfo.climate_info.rainy_season?.join(', ')}
+                        </p>
+                      </div>
+                      
+                      {weatherInfo.climate_info.average_temp_range && (
+                        <div className="bg-orange-50 p-4 rounded-lg">
+                          <h4 className="font-semibold text-orange-800 mb-2">
+                            🌡️ {t('temperatures')}:
+                          </h4>
+                          <div className="text-orange-700 text-sm space-y-1">
+                            <div>{t('summer')}: {weatherInfo.climate_info.average_temp_range.summer}</div>
+                            <div>{t('winter')}: {weatherInfo.climate_info.average_temp_range.winter}</div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="text-center text-gray-500 py-8">
+                  <p>Données météo indisponibles</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Coût de la vie */}
+          <Card className="card-clean">
+            <CardHeader>
+              <CardTitle className="text-xl flex items-center gap-2">
+                💰 {t('cost_of_living')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {costOfLiving ? (
+                <div className="space-y-6">
+                  {/* Graphiques coût de la vie */}
+                  <CostOfLivingChart costData={costOfLiving} t={t} />
+                  
+                  {/* Résumé des indices */}
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-3">Indices détaillés</h4>
+                    <div className="grid grid-cols-2 gap-3 text-sm">
+                      <div className="flex justify-between">
+                        <span>{t('overall')}:</span>
+                        <span className="font-medium">{costOfLiving.cost_index}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>{t('restaurants')}:</span>
+                        <span className="font-medium">{costOfLiving.restaurant_price_index}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>{t('housing')}:</span>
+                        <span className="font-medium">{costOfLiving.rent_index}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Groceries:</span>
+                        <span className="font-medium">{costOfLiving.groceries_index}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center text-gray-500 py-8">
+                  <p>{t('cost_data_unavailable')}</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Conseils culturels - largeur complète */}
+        {culturalTips && (
+          <Card className="card-clean mt-8">
+            <CardHeader>
+              <CardTitle className="text-xl flex items-center gap-2">
+                🌍 {t('cultural_tips')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {culturalTips.currency && (
+                  <div className="bg-yellow-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-yellow-800 mb-2 flex items-center gap-2">
+                      💱 {t('currency')}
+                    </h4>
+                    <p className="text-yellow-700">{culturalTips.currency}</p>
+                  </div>
+                )}
+                
+                {culturalTips.language && (
+                  <div className="bg-purple-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-purple-800 mb-2 flex items-center gap-2">
+                      🗣️ Langue
+                    </h4>
+                    <p className="text-purple-700">{culturalTips.language}</p>
+                  </div>
+                )}
+                
+                {culturalTips.tipping && (
+                  <div className="bg-green-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-green-800 mb-2 flex items-center gap-2">
+                      💵 {t('tipping')}
+                    </h4>
+                    <p className="text-green-700 text-sm">{culturalTips.tipping}</p>
+                  </div>
+                )}
+                
+                {culturalTips.safety_info && (
+                  <div className="bg-red-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-red-800 mb-2 flex items-center gap-2">
+                      🛡️ Sécurité
+                    </h4>
+                    <p className="text-red-700 text-sm">{culturalTips.safety_info}</p>
+                  </div>
+                )}
+              </div>
+              
+              {culturalTips.cultural_norms && culturalTips.cultural_norms.length > 0 && (
+                <div className="mt-6 bg-blue-50 p-4 rounded-lg">
+                  <h4 className="font-semibold text-blue-800 mb-3 flex items-center gap-2">
+                    📚 {t('good_to_know')}
+                  </h4>
+                  <ul className="space-y-2">
+                    {culturalTips.cultural_norms.map((norm, i) => (
+                      <li key={i} className="text-blue-700 text-sm flex items-start gap-2">
+                        <span className="text-blue-500 mt-1">•</span>
+                        {norm}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Bouton de retour */}
+        <div className="text-center mt-8">
+          <Button
+            onClick={() => navigate('/results')}
+            className="btn-cta"
+          >
+            Retour aux activités
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 function App() {
   return (
     <div className="App">
