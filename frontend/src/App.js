@@ -1945,22 +1945,6 @@ const ResultsPage = () => {
                 </CardContent>
               </Card>
             )}
-
-            {/* Premium upgrade card */}
-            <Card className="card-clean mt-6 text-center">
-              <CardContent className="p-6">
-                <Crown className="h-8 w-8 text-purple-600 mx-auto mb-3" />
-                <h3 className="font-bold mb-2">TRIPTEASE Premium</h3>
-                <p className="text-sm text-gray-600 mb-4">
-                  {t('exclusive_features_no_ads')}
-                </p>
-                <div className="text-2xl font-bold text-purple-600 mb-1">2.99€</div>
-                <div className="text-sm text-gray-500 mb-4">{t('per_month')}</div>
-                <Button className="btn-premium w-full">
-                  {t('try_premium')}
-                </Button>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </div>
