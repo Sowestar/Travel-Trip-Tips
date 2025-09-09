@@ -115,7 +115,7 @@ const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className 
         <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
           {isLoading && (
             <div className="p-3 text-center text-gray-500">
-              Recherche en cours...
+              {t('searching_in_progress')}
             </div>
           )}
           
