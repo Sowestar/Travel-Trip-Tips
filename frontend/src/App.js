@@ -959,12 +959,6 @@ const HomePage = () => {
           </div>
         </div>
       </div>
-
-      <PremiumModal 
-        isOpen={showPremium} 
-        onClose={() => setShowPremium(false)}
-        onSubscribe={handlePremiumSubscribe}
-      />
     </div>
   );
 };
