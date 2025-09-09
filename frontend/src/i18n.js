@@ -1033,7 +1033,49 @@ const resources = {
       "less_expensive": "Günstiger",
       "excellent": "Ausgezeichnet",
       "loading_exclusive_tips": "Exklusive Tipps werden geladen...",
-      "back_to_activities": "Zurück zu Aktivitäten"
+      "back_to_activities": "Zurück zu Aktivitäten",
+      
+      // Additional Missing Translations
+      "searching_in_progress": "Suche läuft...",
+      "no_suggestions_found": "💡 Keine Vorschläge gefunden",
+      "can_type_any_destination": "Sie können jedes Ziel eingeben und Enter drücken",
+      "world_atlas": "🌍 WELTATLAS: 1.2+ Millionen Städte • Intelligente Suche",
+      "recent_searches": "Letzte Suchen",
+      "hello_user": "Hallo, {name}",
+      "logout_button": "Abmelden",
+      "my_favorites_count": "Meine Favoriten ({count})",
+      "activities_count_found": "{count} Aktivitäten gefunden",
+      "search_date": "am {date}",
+      
+      // Credits and Premium System
+      "credits": "Credits",
+      "remaining_credits": "Verbleibende Credits",
+      "credit_system": "Credit-System",
+      "free_user": "Kostenloser Benutzer",
+      "premium_user": "Premium-Benutzer",
+      "upgrade_to_premium": "Auf Premium upgraden",
+      "buy_credits": "Credits kaufen",
+      "credits_needed": "Benötigte Credits: {count}",
+      "insufficient_credits": "Unzureichende Credits",
+      "credits_consumed": "{count} Credits verbraucht",
+      "refill_credits": "Credits aufladen",
+      "credits_balance": "Guthaben: {count} Credits",
+      "daily_free_credits": "Täglich kostenlose Credits",
+      "credits_recharged": "Credits aufgeladen!",
+      "premium_unlimited": "Premium: unbegrenzt",
+      
+      // Monetization
+      "monetization": "Monetarisierung",
+      "pricing": "Preise",
+      "free_plan": "Kostenloser Plan",
+      "premium_plan": "Premium-Plan",
+      "credits_per_search": "Credits pro Suche",
+      "unlimited_searches": "Unbegrenzte Suchen",
+      "priority_support": "Prioritäts-Support",
+      "advanced_features": "Erweiterte Funktionen",
+      "choose_plan": "Diesen Plan wählen",
+      "current_plan": "Aktueller Plan",
+      "upgrade_now": "Jetzt auf Premium upgraden"
     }
   }
 };
