@@ -144,8 +144,8 @@ const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className 
           
           {!isLoading && suggestions.length === 0 && value && (
             <div className="p-3 text-center text-gray-500">
-              <div className="text-sm">💡 Aucune suggestion trouvée</div>
-              <div className="text-xs mt-1">Vous pouvez taper n'importe quelle destination et appuyer sur Entrée</div>
+              <div className="text-sm">{t('no_suggestions_found')}</div>
+              <div className="text-xs mt-1">{t('can_type_any_destination')}</div>
             </div>
           )}
           
