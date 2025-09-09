@@ -922,6 +922,7 @@ const HomePage = () => {
   const [inspiringDestinations, setInspiringDestinations] = useState([]);
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
   const navigate = useNavigate();
   const userSession = getUserSession();
 
