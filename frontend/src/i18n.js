@@ -844,7 +844,9 @@ const resources = {
       "advanced_features": "Funciones avanzadas",
       "choose_plan": "Elegir este plan",
       "current_plan": "Plan actual",
-      "upgrade_now": "Actualizar a Premium ahora"
+      "upgrade_now": "Actualizar a Premium ahora",
+      "initially": "inicialmente",
+      "basic_features": "Funciones básicas"
     }
   },
   de: {
