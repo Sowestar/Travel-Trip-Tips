@@ -845,7 +845,7 @@ const HomePage = () => {
                   {user.picture && (
                     <img src={user.picture} alt={user.name} className="w-8 h-8 rounded-full" />
                   )}
-                  <span className="text-sm font-medium text-gray-700">Bonjour, {user.name}</span>
+                  <span className="text-sm font-medium text-gray-700">{t('hello_user', { name: user.name })}</span>
                 </div>
                 <Button onClick={handleLogout} variant="outline" size="sm" className="btn-secondary">
                   Déconnexion
