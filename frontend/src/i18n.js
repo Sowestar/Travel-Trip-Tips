@@ -446,7 +446,33 @@ const resources = {
       "less_expensive": "Less expensive",
       "excellent": "Excellent",
       "loading_exclusive_tips": "Loading exclusive tips...",
-      "back_to_activities": "Back to activities"
+      "back_to_activities": "Back to activities",
+      
+      // Weather & Climate
+      "weather": "Weather",
+      "annual_climate": "Annual Climate", 
+      "forecast": "Forecast",
+      "humidity": "Humidity",
+      "wind": "Wind",
+      "temperatures": "Temperatures",
+      "summer": "Summer",
+      "winter": "Winter",
+      "best_months": "Best Months",
+      "rainy_season": "Rainy Season",
+      "safety_tips": "Safety Tips",
+      
+      // Cost of Living
+      "cost_of_living": "Cost of Living",
+      "overall": "Overall",
+      "restaurants": "Restaurants",
+      "housing": "Housing", 
+      "cost_data_unavailable": "Cost data unavailable",
+      
+      // Cultural Tips
+      "cultural_tips": "Cultural Tips",
+      "currency": "Currency",
+      "tipping": "Tipping",
+      "good_to_know": "Good to Know"
     }
   },
   es: {
