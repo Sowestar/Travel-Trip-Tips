@@ -2018,7 +2018,7 @@ const ResultsPage = () => {
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                       />
-                      {activities.map((activity) => (
+                      {displayedActivities.map((activity) => (
                         activity.coordinates && activity.coordinates.length === 2 && (
                           <Marker key={activity.id} position={activity.coordinates}>
                             <Popup>
