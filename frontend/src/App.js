@@ -2757,7 +2757,7 @@ const ConseilsExclusifsPage = () => {
             onClick={() => navigate('/results')}
             className="btn-cta"
           >
-            Retour aux activités
+            {t('back_to_activities')}
           </Button>
         </div>
         </div>
