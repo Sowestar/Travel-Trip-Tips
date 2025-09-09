@@ -678,7 +678,7 @@ const HistoryModal = ({ userSession }) => {
           <div>
             <h3 className="font-semibold flex items-center gap-2 mb-3">
               <Clock className="h-4 w-4 text-blue-500" />
-              Recherches Récentes
+              {t('recent_searches')}
             </h3>
             <div className="space-y-2">
               {history.map((search, index) => (
