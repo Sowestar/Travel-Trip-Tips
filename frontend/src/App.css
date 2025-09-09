@@ -464,33 +464,7 @@ body {
   border-color: var(--cta-blue);
 }
 
-/* Premium modal - realistic pricing */
-.premium-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000; /* Increased z-index */
-}
-
-.premium-modal {
-  background: white;
-  padding: 2rem;
-  border-radius: 1rem;
-  max-width: 400px;
-  width: 90%;
-  text-align: center;
-  box-shadow: var(--shadow-large);
-  z-index: 2001; /* Higher than overlay */
-  position: relative;
-}
-
-/* AI Recommendations and Premium Cards - Fix z-index issues */
+/* Clean cards with white background */
 .results-sidebar {
   position: sticky;
   top: 2rem;
