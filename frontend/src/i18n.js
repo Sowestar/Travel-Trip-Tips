@@ -607,7 +607,9 @@ const resources = {
       "advanced_features": "Advanced features",
       "choose_plan": "Choose this plan",
       "current_plan": "Current plan",
-      "upgrade_now": "Upgrade to Premium now"
+      "upgrade_now": "Upgrade to Premium now",
+      "initially": "initially",
+      "basic_features": "Basic features"
     }
   },
   es: {
