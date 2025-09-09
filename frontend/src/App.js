@@ -2572,10 +2572,10 @@ const ConseilsExclusifsPage = () => {
           <div className="text-center mb-8 animate-slide-in">
             <h1 className="text-3xl font-bold text-gray-900 mb-2 flex items-center justify-center gap-3">
               <Star className="h-8 w-8 text-yellow-500" />
-              Nos conseils exclusifs 🌟
+              {t('exclusive_tips')} 🌟
             </h1>
             <p className="text-gray-600 text-lg">
-              {destination} • Données détaillées et visualisations
+              {destination} • {t('detailed_data_visualizations')}
             </p>
           </div>
 
