@@ -1773,7 +1773,22 @@ const ResultsPage = () => {
     } catch (error) {
       console.error('❌ Error loading optimized activities:', error);
       setLoadingMessage('❌ Erreur lors de la génération');
-      toast.error('Erreur lors du chargement des activités');
+      
+      // Handle insufficient credits error
+      if (error.response && error.response.status === 402) {
+        const errorData = error.response.data;
+        toast.error(`${t('insufficient_credits')} - ${t('credits_needed', { count: errorData.credits_needed })}`);
+        
+        // Show premium upgrade suggestion
+        setTimeout(() => {
+          if (window.confirm(`${t('insufficient_credits')}. ${t('upgrade_now')}?`)) {
+            // Navigate to premium upgrade
+            setShowPremiumModal(true);
+          }
+        }, 1000);
+      } else {
+        toast.error(t('error_loading'));
+      }
     } finally {
       setTimeout(() => {
         setLoading(false);
