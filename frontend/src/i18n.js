@@ -193,7 +193,53 @@ const resources = {
       "less_expensive": "Moins cher",
       "excellent": "Excellent",
       "loading_exclusive_tips": "Chargement des conseils exclusifs...",
-      "back_to_activities": "Retour aux activités"
+      "back_to_activities": "Retour aux activités",
+      
+      // Results Page & Activity Generation
+      "personalized_activities": "Vos activités personnalisées",
+      "activities_found": "activités trouvées",
+      "generation_in_progress": "Génération en cours...",
+      "personalizing_experience": "🧠 Personnalisation de votre expérience...",
+      "ai_analysis": "Analyse IA",
+      "hd_images": "Images HD",
+      "finalization": "Finalisation",
+      "optimized_performance": "Performance optimisée",
+      "parallel_algorithms_text": "Nos algorithmes parallèles génèrent vos activités 3x plus rapidement avec des images ultra-pertinentes !",
+      "exclusive_tips_button": "Nos conseils exclusifs 🌟",
+      
+      // Activity Details
+      "duration": "Durée",
+      "minutes": "minutes",
+      "from": "À partir de",
+      "book_now": "Réserver maintenant",
+      "add_to_favorites": "Ajouter aux favoris",
+      "remove_from_favorites": "Retirer des favoris",
+      "rating": "Note",
+      "distance": "Distance",
+      "transportation": "Transport",
+      "book_with": "Réserver avec",
+      "view_on_map": "Voir sur la carte",
+      "share_activity": "Partager cette activité",
+      "add_to_google_maps": "Ajouter à Google Maps",
+      
+      // Loading Messages
+      "generating_personalized_activities": "🧠 Génération des activités personnalisées...",
+      "optimizing_images": "🖼️ Optimisation des images...",
+      "activities_ready": "✅ Activités prêtes !",
+      "error_loading": "Erreur lors du chargement",
+      "loading_activities": "Chargement des activités...",
+      
+      // Weather & Climate
+      "weather": "Météo",
+      "annual_climate": "Climat annuel",
+      "forecast": "Prévisions",
+      "humidity": "Humidité",
+      "wind": "Vent",
+      "temperatures": "Températures",
+      "summer": "Été",
+      "winter": "Hiver",
+      "best_months": "Meilleurs mois",
+      "rainy_season": "Saison des pluies",
     }
   },
   en: {
