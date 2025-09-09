@@ -1081,7 +1081,9 @@ const resources = {
       "advanced_features": "Erweiterte Funktionen",
       "choose_plan": "Diesen Plan wählen",
       "current_plan": "Aktueller Plan",
-      "upgrade_now": "Jetzt auf Premium upgraden"
+      "upgrade_now": "Jetzt auf Premium upgraden",
+      "initially": "anfangs",
+      "basic_features": "Grundfunktionen"
     }
   }
 };
