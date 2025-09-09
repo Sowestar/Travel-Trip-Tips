@@ -2855,34 +2855,119 @@ async def generate_activities(request: GenerateActivitiesRequest):
         elif response_text.startswith("```"):
             response_text = response_text[3:-3]
         
-        # Enhanced JSON parsing with error handling
+        # Enhanced JSON parsing with better error handling and fixing
         try:
             ai_data = json.loads(response_text)
+            logging.info(f"✅ JSON parsing successful, found {len(ai_data.get('activities', []))} activities")
         except json.JSONDecodeError as e:
-            logging.error(f"JSON parsing error: {e}")
-            logging.error(f"Raw response: {response_text}")
+            logging.error(f"❌ JSON parsing error: {e}")
+            logging.error(f"Raw response length: {len(response_text)} chars")
+            logging.error(f"Raw response preview: {response_text[:200]}...")
             
-            # Try to fix common JSON issues
+            # Try multiple JSON fixing strategies
+            import re
+            fixed_response = response_text
+            
+            # Strategy 1: Remove trailing commas
+            fixed_response = re.sub(r',(\s*[}\]])', r'\1', fixed_response)
+            
+            # Strategy 2: Fix coordinate formatting issues
+            fixed_response = re.sub(r'(\d+)\.(\w+)', r'\1.\2', fixed_response)  # Fix "41.Romeo" type errors
+            fixed_response = re.sub(r'\.(\w+)', r'.0000', fixed_response)  # Replace words with numbers
+            
+            # Strategy 3: Add missing quotes around strings
+            fixed_response = re.sub(r':\s*([A-Za-z][A-Za-z0-9_]*)', r': "\1"', fixed_response)
+            
             try:
-                import re
-                response_text = re.sub(r',(\s*[}\]])', r'\1', response_text)
-                ai_data = json.loads(response_text)
-            except json.JSONDecodeError:
-                # Fallback with specific activity for the destination
-                logging.error("Using fallback activities due to JSON parsing failure")
+                ai_data = json.loads(fixed_response)
+                logging.info(f"✅ JSON fixed successfully, found {len(ai_data.get('activities', []))} activities")
+            except json.JSONDecodeError as e2:
+                logging.error(f"❌ JSON fixing failed: {e2}")
+                
+                # Strategy 4: Create a robust fallback with multiple activities for better experience
+                logging.info("🔧 Creating enhanced fallback activities with Unsplash images")
                 city_name = request.destination.split(",")[0].strip()
-                ai_data = {
-                    "activities": [
+                
+                # Enhanced fallback activities based on destination and interests
+                fallback_activities = []
+                
+                if "rome" in city_name.lower() or "roma" in city_name.lower():
+                    fallback_activities = [
+                        {
+                            "title": "Visite guidée du Colisée",
+                            "description": "Découverte de l'amphithéâtre le plus célèbre du monde",
+                            "category": "culture",
+                            "coordinates": [41.8902, 12.4922],
+                            "distance_from_center": 1.0,
+                            "duration_minutes": 120
+                        },
+                        {
+                            "title": "Exploration du Vatican et Chapelle Sixtine",
+                            "description": "Visite des musées du Vatican et de la chapelle Sixtine",
+                            "category": "culture", 
+                            "coordinates": [41.9029, 12.4534],
+                            "distance_from_center": 2.0,
+                            "duration_minutes": 180
+                        },
+                        {
+                            "title": "Balade dans le quartier de Trastevere",
+                            "description": "Promenade dans les ruelles pittoresques de Trastevere",
+                            "category": "culture",
+                            "coordinates": [41.8890, 12.4659],
+                            "distance_from_center": 2.5,
+                            "duration_minutes": 90
+                        }
+                    ]
+                elif "paris" in city_name.lower():
+                    fallback_activities = [
+                        {
+                            "title": "Visite guidée du Musée du Louvre",
+                            "description": "Découverte des chefs-d'œuvre du plus grand musée du monde",
+                            "category": "culture",
+                            "coordinates": [48.8606, 2.3376],
+                            "distance_from_center": 1.0,
+                            "duration_minutes": 150
+                        },
+                        {
+                            "title": "Montée à la Tour Eiffel",
+                            "description": "Ascension du monument le plus emblématique de Paris",
+                            "category": "culture",
+                            "coordinates": [48.8584, 2.2945],
+                            "distance_from_center": 2.0,
+                            "duration_minutes": 90
+                        },
+                        {
+                            "title": "Balade dans le quartier de Montmartre",
+                            "description": "Exploration artistique de Montmartre et du Sacré-Cœur",
+                            "category": "culture",
+                            "coordinates": [48.8867, 2.3431],
+                            "distance_from_center": 3.0,
+                            "duration_minutes": 120
+                        }
+                    ]
+                else:
+                    # Generic fallback for other cities
+                    fallback_activities = [
                         {
                             "title": f"Visite guidée du centre historique de {city_name}",
                             "description": "Découverte des principales attractions et monuments historiques",
                             "category": "culture",
-                            "coordinates": [48.8566, 2.3522] if "paris" in city_name.lower() else [40.7128, -74.0060],
+                            "coordinates": [48.8566, 2.3522],
                             "distance_from_center": 1.5,
                             "duration_minutes": 120
+                        },
+                        {
+                            "title": f"Exploration des quartiers authentiques de {city_name}",
+                            "description": "Immersion dans la culture locale et les traditions",
+                            "category": "culture",
+                            "coordinates": [48.8566, 2.3522],
+                            "distance_from_center": 2.0,
+                            "duration_minutes": 90
                         }
                     ]
-                }
+                
+                ai_data = {"activities": fallback_activities}
+                logging.info(f"🎯 Enhanced fallback created with {len(fallback_activities)} activities for {city_name}")
         
         # 🚀 OPTIMISATION PERFORMANCE : Traitement parallèle des activités
         logging.info(f"🚀 Starting optimized parallel processing for {len(ai_data.get('activities', []))} activities")
