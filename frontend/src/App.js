@@ -914,13 +914,6 @@ const HomePage = () => {
           {/* Action buttons */}
           <div className="flex gap-4 justify-center mt-8">
             <HistoryModal userSession={userSession} />
-            <Button 
-              onClick={() => setShowPremium(true)}
-              className="btn-premium flex items-center gap-2"
-            >
-              <Crown className="h-4 w-4" />
-              Premium
-            </Button>
           </div>
 
           {/* Dynamic inspiring destinations */}
