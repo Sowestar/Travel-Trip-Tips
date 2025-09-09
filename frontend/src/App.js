@@ -1702,9 +1702,9 @@ const ResultsPage = () => {
             <div className="flex items-start gap-3">
               <div className="text-blue-500 text-xl">💡</div>
               <div>
-                <h3 className="font-semibold text-blue-900 mb-1">Performance optimisée</h3>
+                <h3 className="font-semibold text-blue-900 mb-1">{t('optimized_performance')}</h3>
                 <p className="text-blue-700 text-sm">
-                  Nos algorithmes parallèles génèrent vos activités 3x plus rapidement avec des images ultra-pertinentes !
+                  {t('parallel_algorithms_text')}
                 </p>
               </div>
             </div>
