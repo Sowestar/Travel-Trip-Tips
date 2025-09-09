@@ -687,7 +687,7 @@ const HistoryModal = ({ userSession }) => {
                     <div>
                       <p className="font-medium text-gray-900">{search.destination}</p>
                       <p className="text-sm text-gray-600">
-                        {search.activities_count} activités trouvées
+                        {t('activities_count_found', { count: search.activities_count })}
                       </p>
                     </div>
                     <span className="text-xs text-gray-500">
