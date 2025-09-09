@@ -1081,6 +1081,11 @@ const HomePage = () => {
           </p>
         </div>
 
+        {/* Credits Status Banner */}
+        <div className="max-w-2xl mx-auto mb-6">
+          <CreditsStatusBanner userSession={userSession} />
+        </div>
+
         <div className="max-w-2xl mx-auto">
           <Card className="card-clean animate-fade-in">
             <CardHeader className="text-center pb-4">
