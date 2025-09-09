@@ -1861,6 +1861,21 @@ const ResultsPage = () => {
     return `category-badge ${classes[category] || 'category-culture'}`;
   };
 
+  const handlePremiumSubscribe = async (type) => {
+    try {
+      await axios.post(`${API}/premium/subscribe?user_session=${userSession}&subscription_type=${type}`);
+      const price = type === 'monthly' ? '2.99€' : '24.99€';
+      toast.success(`${t('premium_activated')} (${price}) !`);
+      setShowPremiumModal(false);
+    } catch (error) {
+      toast.error(t('subscription_error'));
+    }
+  };
+
+  const backToProfile = () => {
+    navigate('/profile');
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
