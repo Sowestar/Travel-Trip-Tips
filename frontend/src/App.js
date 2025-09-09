@@ -1603,45 +1603,92 @@ const ResultsPage = () => {
       const profile = JSON.parse(profileStr);
       profile.user_session = userSession;
       
-      console.log('🔄 FORCING FRESH ACTIVITY GENERATION with enhanced images');
-      console.log('Destination:', destination);
-      console.log('Profile:', profile);
+      // 🚀 OPTIMISATION UX : Loading progressif avec messages
+      setLoading(true);
+      setLoadingProgress(10);
+      setLoadingMessage('🧠 Génération des activités personnalisées...');
       
-      // Clear any potential cached data and force fresh generation
-      const freshTimestamp = Date.now();
+      console.log('🚀 PERFORMANCE: Starting optimized activity generation');
+      console.log('Destination:', destination);
+      
+      const startTime = Date.now();
+      
+      // Simuler le progrès pendant la génération LLM
+      const progressInterval = setInterval(() => {
+        setLoadingProgress(prev => {
+          if (prev < 60) return prev + 5;
+          return prev;
+        });
+      }, 300);
       
       const response = await axios.post(`${API}/generate-activities`, {
         destination,
         profile: {
           ...profile,
-          refresh_images: true, // Flag pour forcer de nouvelles images
-          force_fresh: true,    // Flag pour éviter le cache
-          timestamp: freshTimestamp
+          force_fresh: true,
+          timestamp: Date.now()
         }
       });
       
-      const activitiesData = response.data.activities || [];
-      console.log('✅ Fresh activities loaded:', activitiesData.length, 'activities');
+      clearInterval(progressInterval);
+      setLoadingProgress(80);
+      setLoadingMessage('🖼️ Optimisation des images...');
       
-      // Log image URLs for debugging
+      const activitiesData = response.data.activities || [];
+      const endTime = Date.now();
+      const totalTime = (endTime - startTime) / 1000;
+      
+      console.log(`⚡ PERFORMANCE: Activities generated in ${totalTime.toFixed(2)}s`);
+      console.log('✅ Activities loaded:', activitiesData.length, 'activities');
+      
+      // Log détaillé des améliorations d'images
+      let unsplashCount = 0;
+      let cacheBustCount = 0;
+      
       activitiesData.forEach((activity, index) => {
+        const isUnsplash = activity.image_url.includes('unsplash.com');
+        const hasCacheBust = activity.image_url.includes('v=') || activity.image_url.includes('cb=');
+        
+        if (isUnsplash) unsplashCount++;
+        if (hasCacheBust) cacheBustCount++;
+        
         console.log(`🖼️ Activity ${index + 1}: "${activity.title}"`);
-        console.log(`   Image: ${activity.image_url}`);
-        console.log(`   Unsplash: ${activity.image_url.includes('unsplash.com') ? '✅' : '❌'}`);
-        console.log(`   Cache-bust: ${activity.image_url.includes('v=') || activity.image_url.includes('cb=') ? '✅' : '❌'}`);
+        console.log(`   Image: ${activity.image_url.substring(0, 80)}...`);
+        console.log(`   Unsplash: ${isUnsplash ? '✅' : '❌'} | Cache-bust: ${hasCacheBust ? '✅' : '❌'}`);
       });
       
+      console.log(`📊 Image Quality: ${unsplashCount}/${activitiesData.length} Unsplash, ${cacheBustCount}/${activitiesData.length} cache-bust`);
+      
+      setLoadingProgress(100);
+      setLoadingMessage('✅ Activités prêtes !');
+      
+      // 🚀 OPTIMISATION UX : Affichage progressif des activités
       activities.current = activitiesData;
-      setDisplayedActivities(activitiesData);
+      
+      // Afficher les activités une par une pour un effet visuel fluide
+      for (let i = 0; i <= activitiesData.length; i++) {
+        setTimeout(() => {
+          setDisplayedActivities(activitiesData.slice(0, i));
+        }, i * 100); // 100ms entre chaque activité
+      }
       
       if (activitiesData.length > 0 && activitiesData[0].coordinates) {
         setMapCenter(activitiesData[0].coordinates);
       }
+      
+      // Afficher le message de succès performance
+      setTimeout(() => {
+        toast.success(`🎉 ${activitiesData.length} activités générées en ${totalTime.toFixed(1)}s !`);
+      }, activitiesData.length * 100 + 500);
+      
     } catch (error) {
-      console.error('❌ Error loading fresh activities:', error);
-      toast.error(t('error_loading'));
+      console.error('❌ Error loading optimized activities:', error);
+      setLoadingMessage('❌ Erreur lors de la génération');
+      toast.error('Erreur lors du chargement des activités');
     } finally {
-      setLoading(false);
+      setTimeout(() => {
+        setLoading(false);
+      }, 1000);
     }
   };
 
