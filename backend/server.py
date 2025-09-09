@@ -3597,13 +3597,15 @@ async def consume_credits(request: CreditConsumptionRequest):
         
         # Check if user has enough credits
         if current_balance < credits_needed:
-            return {
-                "success": False,
-                "error": "insufficient_credits",
-                "credits_needed": credits_needed,
-                "current_balance": current_balance,
-                "message": "Not enough credits. Please purchase more credits or upgrade to Premium."
-            }
+            raise HTTPException(
+                status_code=402, 
+                detail={
+                    "error": "insufficient_credits",
+                    "credits_needed": credits_needed,
+                    "current_balance": current_balance,
+                    "message": "Not enough credits. Please purchase more credits or upgrade to Premium."
+                }
+            )
         
         # Consume credits
         new_balance = current_balance - credits_needed
