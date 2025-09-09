@@ -2206,6 +2206,14 @@ const ResultsPage = () => {
           </div>
         </div>
       </div>
+      
+      {/* Premium Modal */}
+      <PremiumPricingModal 
+        isOpen={showPremiumModal}
+        onClose={() => setShowPremiumModal(false)}
+        onUpgrade={handlePremiumSubscribe}
+        userSession={userSession}
+      />
     </div>
   );
 };
