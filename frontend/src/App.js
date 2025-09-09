@@ -1451,7 +1451,6 @@ const ResultsPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const userSession = getUserSession();
-  const { isPremium } = usePremiumStatus();
   
   const [loading, setLoading] = useState(true);
   const [loadingProgress, setLoadingProgress] = useState(0);
