@@ -563,7 +563,49 @@ const resources = {
       "cultural_tips": "Cultural Tips",
       "currency": "Currency",
       "tipping": "Tipping",
-      "good_to_know": "Good to Know"
+      "good_to_know": "Good to Know",
+      
+      // Additional Missing Translations
+      "searching_in_progress": "Searching...",
+      "no_suggestions_found": "💡 No suggestions found",
+      "can_type_any_destination": "You can type any destination and press Enter",
+      "world_atlas": "🌍 WORLD ATLAS: 1.2+ million cities • Smart search",
+      "recent_searches": "Recent Searches",
+      "hello_user": "Hello, {name}",
+      "logout_button": "Logout",
+      "my_favorites_count": "My Favorites ({count})",
+      "activities_count_found": "{count} activities found",
+      "search_date": "on {date}",
+      
+      // Credits and Premium System
+      "credits": "Credits",
+      "remaining_credits": "Remaining credits",
+      "credit_system": "Credit system",
+      "free_user": "Free user",
+      "premium_user": "Premium user",
+      "upgrade_to_premium": "Upgrade to Premium",
+      "buy_credits": "Buy credits",
+      "credits_needed": "Credits needed: {count}",
+      "insufficient_credits": "Insufficient credits",
+      "credits_consumed": "{count} credits consumed",
+      "refill_credits": "Refill credits",
+      "credits_balance": "Balance: {count} credits",
+      "daily_free_credits": "Daily free credits",
+      "credits_recharged": "Credits recharged!",
+      "premium_unlimited": "Premium: unlimited",
+      
+      // Monetization
+      "monetization": "Monetization",
+      "pricing": "Pricing",
+      "free_plan": "Free Plan",
+      "premium_plan": "Premium Plan",
+      "credits_per_search": "credits per search",
+      "unlimited_searches": "Unlimited searches",
+      "priority_support": "Priority support",
+      "advanced_features": "Advanced features",
+      "choose_plan": "Choose this plan",
+      "current_plan": "Current plan",
+      "upgrade_now": "Upgrade to Premium now"
     }
   },
   es: {
