@@ -1660,10 +1660,10 @@ const ResultsPage = () => {
             
             {/* Message de loading dynamique */}
             <h2 className="text-2xl font-bold text-gray-900 mb-3">
-              Génération en cours...
+              {t('generation_in_progress')}
             </h2>
             <p className="text-lg text-gray-600 mb-6 min-h-[28px] flex items-center justify-center">
-              {loadingMessage || '🧠 Personnalisation de votre expérience...'}
+              {loadingMessage || t('personalizing_experience')}
             </p>
             
             {/* Barre de progrès linéaire */}
