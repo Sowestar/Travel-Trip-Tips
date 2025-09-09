@@ -3525,10 +3525,7 @@ async def get_user_credits(user_session: str):
                 await give_daily_free_credits(user_session)
                 # Refresh user credits data
                 user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
-        else:
-            # First time user, give free credits
-            await give_daily_free_credits(user_session)
-            user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
+        # Note: For new users, don't give free credits immediately - they start with 50 credits
         
         # Check premium status
         premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
