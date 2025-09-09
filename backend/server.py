@@ -3419,6 +3419,273 @@ async def get_premium_status(user_session: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+# Credits System Endpoints
+@api_router.get("/credits/balance/{user_session}")
+async def get_user_credits(user_session: str):
+    """Get user's current credit balance and premium status"""
+    try:
+        # Get or create user credits record
+        user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
+        
+        if not user_credits:
+            # Create new user credits record with default values
+            user_credits_obj = UserCredits(user_session=user_session)
+            user_credits_dict = user_credits_obj.dict()
+            user_credits_dict['created_at'] = user_credits_dict['created_at'].isoformat()
+            user_credits_dict['updated_at'] = user_credits_dict['updated_at'].isoformat()
+            
+            await db.user_credits.insert_one(user_credits_dict)
+            user_credits = user_credits_dict
+        
+        # Check if user should get daily free credits
+        now = datetime.now(timezone.utc)
+        last_free_date = user_credits.get('last_free_credits_date')
+        
+        if last_free_date:
+            if isinstance(last_free_date, str):
+                last_free_date = datetime.fromisoformat(last_free_date.replace('Z', '+00:00'))
+            
+            # If more than 24 hours since last free credits, give new ones
+            if (now - last_free_date).total_seconds() > 24 * 3600:
+                await give_daily_free_credits(user_session)
+                # Refresh user credits data
+                user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
+        else:
+            # First time user, give free credits
+            await give_daily_free_credits(user_session)
+            user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
+        
+        # Check premium status
+        premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
+        is_premium = False
+        
+        if premium_status and premium_status.get('is_active'):
+            end_date = premium_status.get('end_date')
+            if isinstance(end_date, str):
+                end_date = datetime.fromisoformat(end_date.replace('Z', '+00:00'))
+            
+            if end_date > now:
+                is_premium = True
+        
+        return {
+            "user_session": user_session,
+            "credits_balance": user_credits.get('credits_balance', 50),
+            "is_premium": is_premium,
+            "daily_free_credits": user_credits.get('daily_free_credits', 5),
+            "total_credits_purchased": user_credits.get('total_credits_purchased', 0),
+            "total_credits_consumed": user_credits.get('total_credits_consumed', 0),
+            "last_free_credits_date": user_credits.get('last_free_credits_date'),
+            "can_search": is_premium or user_credits.get('credits_balance', 0) >= 10,  # 10 credits per search
+            "premium_status": "premium" if is_premium else "free"
+        }
+        
+    except Exception as e:
+        logging.error(f"Error getting user credits: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/credits/consume")
+async def consume_credits(request: CreditConsumptionRequest):
+    """Consume user credits for an activity"""
+    try:
+        user_session = request.user_session
+        credits_needed = request.credits_amount
+        
+        # Check if user is premium
+        premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
+        is_premium = False
+        
+        if premium_status and premium_status.get('is_active'):
+            end_date = premium_status.get('end_date')
+            if isinstance(end_date, str):
+                end_date = datetime.fromisoformat(end_date.replace('Z', '+00:00'))
+            
+            if end_date > datetime.now(timezone.utc):
+                is_premium = True
+        
+        # Premium users don't consume credits
+        if is_premium:
+            return {
+                "success": True,
+                "credits_consumed": 0,
+                "remaining_credits": "unlimited",
+                "status": "premium",
+                "message": "Premium user - no credits consumed"
+            }
+        
+        # Get user credits
+        user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
+        
+        if not user_credits:
+            raise HTTPException(status_code=404, detail="User credits not found")
+        
+        current_balance = user_credits.get('credits_balance', 0)
+        
+        # Check if user has enough credits
+        if current_balance < credits_needed:
+            return {
+                "success": False,
+                "error": "insufficient_credits",
+                "credits_needed": credits_needed,
+                "current_balance": current_balance,
+                "message": "Not enough credits. Please purchase more credits or upgrade to Premium."
+            }
+        
+        # Consume credits
+        new_balance = current_balance - credits_needed
+        total_consumed = user_credits.get('total_credits_consumed', 0) + credits_needed
+        
+        await db.user_credits.update_one(
+            {"user_session": user_session},
+            {
+                "$set": {
+                    "credits_balance": new_balance,
+                    "total_credits_consumed": total_consumed,
+                    "updated_at": datetime.now(timezone.utc).isoformat()
+                }
+            }
+        )
+        
+        # Log transaction
+        transaction = CreditTransaction(
+            user_session=user_session,
+            transaction_type="consumption",
+            credits_amount=-credits_needed,
+            description=request.description
+        )
+        
+        transaction_dict = transaction.dict()
+        transaction_dict['created_at'] = transaction_dict['created_at'].isoformat()
+        
+        await db.credit_transactions.insert_one(transaction_dict)
+        
+        return {
+            "success": True,
+            "credits_consumed": credits_needed,
+            "remaining_credits": new_balance,
+            "status": "consumed",
+            "message": f"Successfully consumed {credits_needed} credits"
+        }
+        
+    except Exception as e:
+        logging.error(f"Error consuming credits: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/credits/purchase")
+async def purchase_credits(request: CreditPurchaseRequest):
+    """Purchase credits (simplified version - in production would integrate with Stripe)"""
+    try:
+        user_session = request.user_session
+        credits_to_add = request.credits_amount
+        
+        # Get user credits
+        user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
+        
+        if not user_credits:
+            # Create new user credits record
+            user_credits_obj = UserCredits(user_session=user_session)
+            user_credits_dict = user_credits_obj.dict()
+            user_credits_dict['created_at'] = user_credits_dict['created_at'].isoformat()
+            user_credits_dict['updated_at'] = user_credits_dict['updated_at'].isoformat()
+            
+            await db.user_credits.insert_one(user_credits_dict)
+            user_credits = user_credits_dict
+        
+        # Add credits
+        current_balance = user_credits.get('credits_balance', 0)
+        new_balance = current_balance + credits_to_add
+        total_purchased = user_credits.get('total_credits_purchased', 0) + credits_to_add
+        
+        await db.user_credits.update_one(
+            {"user_session": user_session},
+            {
+                "$set": {
+                    "credits_balance": new_balance,
+                    "total_credits_purchased": total_purchased,
+                    "updated_at": datetime.now(timezone.utc).isoformat()
+                }
+            }
+        )
+        
+        # Log transaction
+        transaction = CreditTransaction(
+            user_session=user_session,
+            transaction_type="purchase",
+            credits_amount=credits_to_add,
+            description=f"Purchased {credits_to_add} credits"
+        )
+        
+        transaction_dict = transaction.dict()
+        transaction_dict['created_at'] = transaction_dict['created_at'].isoformat()
+        
+        await db.credit_transactions.insert_one(transaction_dict)
+        
+        return {
+            "success": True,
+            "credits_purchased": credits_to_add,
+            "new_balance": new_balance,
+            "total_purchased": total_purchased,
+            "message": f"Successfully purchased {credits_to_add} credits"
+        }
+        
+    except Exception as e:
+        logging.error(f"Error purchasing credits: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/credits/transactions/{user_session}")
+async def get_credit_transactions(user_session: str, limit: int = 20):
+    """Get user's credit transaction history"""
+    try:
+        transactions = await db.credit_transactions.find(
+            {"user_session": user_session}, 
+            {"_id": 0}
+        ).sort("created_at", -1).limit(limit).to_list(limit)
+        
+        return {
+            "transactions": transactions,
+            "total_count": len(transactions)
+        }
+        
+    except Exception as e:
+        logging.error(f"Error getting credit transactions: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+async def give_daily_free_credits(user_session: str):
+    """Give daily free credits to a user"""
+    try:
+        free_credits = 5  # Daily free credits
+        now = datetime.now(timezone.utc)
+        
+        # Update user credits
+        result = await db.user_credits.update_one(
+            {"user_session": user_session},
+            {
+                "$inc": {"credits_balance": free_credits},
+                "$set": {
+                    "last_free_credits_date": now.isoformat(),
+                    "updated_at": now.isoformat()
+                }
+            },
+            upsert=True
+        )
+        
+        # Log transaction
+        transaction = CreditTransaction(
+            user_session=user_session,
+            transaction_type="daily_free",
+            credits_amount=free_credits,
+            description="Daily free credits"
+        )
+        
+        transaction_dict = transaction.dict()
+        transaction_dict['created_at'] = transaction_dict['created_at'].isoformat()
+        
+        await db.credit_transactions.insert_one(transaction_dict)
+        
+        logging.info(f"Gave {free_credits} daily free credits to user {user_session}")
+        
+    except Exception as e:
+        logging.error(f"Error giving daily free credits: {e}")
+
 @api_router.post("/translate")
 async def translate_text(text: str, target_language: str = "fr"):
     try:
