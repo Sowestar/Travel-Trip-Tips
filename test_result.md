@@ -336,15 +336,18 @@
 
   - task: "Credits system implementation - Backend"
     implemented: true
-    working: "NA"
+    working: false
     file: "server.py"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
         - comment: "IMPLEMENTED - Added complete credits system backend with models (UserCredits, CreditTransaction, CreditPurchaseRequest, CreditConsumptionRequest) and endpoints: /api/credits/balance/{user_session} for checking balance and premium status, /api/credits/consume for consuming credits on activity generation, /api/credits/purchase for buying credits, /api/credits/transactions/{user_session} for transaction history, give_daily_free_credits() helper function. Integrated credit consumption into /api/generate-activities endpoint with 10 credits per search cost and premium bypass. Default 50 free credits on signup, 5 daily free credits, premium users have unlimited access."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL ISSUES FOUND - Credits system has 3 major problems: 1) New users receive 55 credits instead of 50 (daily free credits being applied immediately), 2) Credits consumption endpoint returns 200 status instead of 402 when insufficient credits (should return HTTP 402 Payment Required), 3) Activity generation with insufficient credits returns 200 status and generates activities instead of blocking with 402 error. Core functionality working: ✅ Credits balance endpoint, ✅ Credits purchase (50/100/200 credits), ✅ Premium user bypass (unlimited access), ✅ Transaction history logging, ✅ Credits consumption calculation. URGENT: Fix HTTP status codes for insufficient credits scenarios."
 
   - task: "Credits system implementation - Frontend"
     implemented: true
@@ -357,6 +360,9 @@
         - working: "NA"
         - agent: "main"
         - comment: "IMPLEMENTED - Added complete frontend credits system: CreditsStatusBanner component showing credits balance, premium status, and upgrade options; PremiumPricingModal with 3 pricing tiers (Free, Monthly Premium 2.99€, Yearly Premium 24.99€); integrated credits banner in HomePage; added premium modal in ResultsPage with insufficient credits error handling (HTTP 402 status); updated translations for all credits/premium related texts in i18n.js (credits, remaining_credits, upgrade_to_premium, buy_credits, insufficient_credits, etc.); proper error handling for activity generation when credits are insufficient."
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Frontend credits system not tested due to backend issues. Backend must be fixed first: HTTP 402 status codes for insufficient credits scenarios. Frontend expects 402 errors for proper error handling but backend returns 200 status codes instead."
 
   - task: "Fix internationalization/translation issues"
     implemented: true
