@@ -411,7 +411,8 @@
 
 ## test_plan:
   current_focus:
-    - "New Exclusive Tips Feature - ConseilsExclusifsPage API endpoints"
+    - "Credits system implementation - Backend"
+    - "Credits system implementation - Frontend"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
