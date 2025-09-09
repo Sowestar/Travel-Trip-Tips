@@ -711,7 +711,6 @@ const HomePage = () => {
   const [inspiringDestinations, setInspiringDestinations] = useState([]);
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const { isPremium, checkPremiumStatus } = usePremiumStatus();
   const navigate = useNavigate();
   const userSession = getUserSession();
 
