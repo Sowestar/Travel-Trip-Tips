@@ -707,7 +707,6 @@ const HomePage = () => {
   const { t, i18n } = useTranslation();
   const [destination, setDestination] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showPremium, setShowPremium] = useState(false);
   const [inspiringDestinations, setInspiringDestinations] = useState([]);
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
