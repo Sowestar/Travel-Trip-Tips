@@ -2556,7 +2556,7 @@ const ConseilsExclusifsPage = () => {
       <div className="min-h-screen flex items-center justify-center font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
         <div className="text-center">
           <div className="loading-shimmer rounded-full h-16 w-16 mx-auto mb-4" style={{ backgroundColor: 'var(--cta-blue)' }}></div>
-          <p className="text-lg text-gray-600">Chargement des conseils exclusifs...</p>
+          <p className="text-lg text-gray-600">{t('loading_exclusive_tips')}</p>
         </div>
       </div>
     );
