@@ -1737,7 +1737,7 @@ const ResultsPage = () => {
               className="btn-cta flex items-center gap-2"
             >
               <Star className="h-4 w-4" />
-              Nos conseils exclusifs 🌟
+              {t('exclusive_tips_button')}
             </Button>
             <HistoryModal userSession={userSession} />
           </div>
