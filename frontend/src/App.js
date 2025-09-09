@@ -1169,6 +1169,14 @@ const HomePage = () => {
           </div>
         </div>
       </div>
+      
+      {/* Premium Pricing Modal */}
+      <PremiumPricingModal 
+        isOpen={showPremiumModal}
+        onClose={() => setShowPremiumModal(false)}
+        onUpgrade={handlePremiumSubscribe}
+        userSession={userSession}
+      />
     </div>
   );
 };
