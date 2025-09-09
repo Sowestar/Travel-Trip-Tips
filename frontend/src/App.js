@@ -1878,7 +1878,7 @@ const ResultsPage = () => {
               </CardHeader>
               <CardContent className="p-0">
                 <div className="h-80 overflow-hidden map-container"> {/* Added map-container class */}
-                  {activities.length > 0 && (
+                  {displayedActivities.length > 0 && (
                     <MapContainer
                       center={mapCenter}
                       zoom={12}
