@@ -2817,6 +2817,81 @@ async def get_ai_recommendations(user_session: str, destination: str):
 @api_router.post("/generate-activities", response_model=GenerateActivitiesResponse)
 async def generate_activities(request: GenerateActivitiesRequest):
     try:
+        user_session = request.profile.user_session
+        
+        # Check credits and premium status before generating activities
+        credits_needed = 10  # Cost for activity generation
+        
+        # Check if user is premium
+        premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
+        is_premium = False
+        
+        if premium_status and premium_status.get('is_active'):
+            end_date = premium_status.get('end_date')
+            if isinstance(end_date, str):
+                end_date = datetime.fromisoformat(end_date.replace('Z', '+00:00'))
+            
+            if end_date > datetime.now(timezone.utc):
+                is_premium = True
+        
+        # If not premium, check and consume credits
+        if not is_premium:
+            user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
+            
+            if not user_credits:
+                # Create new user with default credits
+                user_credits_obj = UserCredits(user_session=user_session)
+                user_credits_dict = user_credits_obj.dict()
+                user_credits_dict['created_at'] = user_credits_dict['created_at'].isoformat()
+                user_credits_dict['updated_at'] = user_credits_dict['updated_at'].isoformat()
+                
+                await db.user_credits.insert_one(user_credits_dict)
+                user_credits = user_credits_dict
+            
+            current_balance = user_credits.get('credits_balance', 0)
+            
+            # Check if user has enough credits
+            if current_balance < credits_needed:
+                raise HTTPException(
+                    status_code=402, 
+                    detail={
+                        "error": "insufficient_credits",
+                        "credits_needed": credits_needed,
+                        "current_balance": current_balance,
+                        "message": "Not enough credits to generate activities. Please purchase more credits or upgrade to Premium."
+                    }
+                )
+            
+            # Consume credits
+            new_balance = current_balance - credits_needed
+            total_consumed = user_credits.get('total_credits_consumed', 0) + credits_needed
+            
+            await db.user_credits.update_one(
+                {"user_session": user_session},
+                {
+                    "$set": {
+                        "credits_balance": new_balance,
+                        "total_credits_consumed": total_consumed,
+                        "updated_at": datetime.now(timezone.utc).isoformat()
+                    }
+                }
+            )
+            
+            # Log transaction
+            transaction = CreditTransaction(
+                user_session=user_session,
+                transaction_type="consumption",
+                credits_amount=-credits_needed,
+                description=f"Activity generation for {request.destination}"
+            )
+            
+            transaction_dict = transaction.dict()
+            transaction_dict['created_at'] = transaction_dict['created_at'].isoformat()
+            
+            await db.credit_transactions.insert_one(transaction_dict)
+            
+            logging.info(f"Consumed {credits_needed} credits for user {user_session}. New balance: {new_balance}")
+        
         # Analyze user preferences for personalization
         preferences = await analyze_user_preferences(request.profile.user_session)
         
