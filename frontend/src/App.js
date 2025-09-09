@@ -305,6 +305,217 @@ const TTTLogo = () => (
   </div>
 );
 
+// Credits and Premium Status Component
+const CreditsStatusBanner = ({ userSession }) => {
+  const { t } = useTranslation();
+  const [creditsInfo, setCreditsInfo] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (userSession) {
+      loadCreditsInfo();
+    }
+  }, [userSession]);
+
+  const loadCreditsInfo = async () => {
+    try {
+      const response = await axios.get(`${API}/credits/balance/${userSession}`);
+      setCreditsInfo(response.data);
+    } catch (error) {
+      console.error('Error loading credits info:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handlePurchaseCredits = async (amount) => {
+    try {
+      await axios.post(`${API}/credits/purchase`, {
+        user_session: userSession,
+        credits_amount: amount,
+        payment_method: "stripe"
+      });
+      toast.success(t('credits_recharged'));
+      loadCreditsInfo(); // Refresh credits info
+    } catch (error) {
+      toast.error(t('subscription_error'));
+    }
+  };
+
+  const handleUpgradeToPremium = async (type) => {
+    try {
+      await axios.post(`${API}/premium/subscribe?user_session=${userSession}&subscription_type=${type}`);
+      const price = type === 'monthly' ? '2.99€' : '24.99€';
+      toast.success(`${t('premium_activated')} (${price}) !`);
+      loadCreditsInfo(); // Refresh credits info
+    } catch (error) {
+      toast.error(t('subscription_error'));
+    }
+  };
+
+  if (loading || !creditsInfo) {
+    return null;
+  }
+
+  const { is_premium, credits_balance, can_search } = creditsInfo;
+
+  return (
+    <div className={`credits-banner p-3 rounded-lg border ${
+      is_premium ? 'bg-gradient-to-r from-yellow-50 to-orange-50 border-yellow-200' : 
+      can_search ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'
+    }`}>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          {is_premium ? (
+            <div className="flex items-center gap-2">
+              <Crown className="h-5 w-5 text-yellow-600" />
+              <span className="font-semibold text-yellow-800">{t('premium_user')}</span>
+              <Badge className="bg-yellow-100 text-yellow-800">{t('premium_unlimited')}</Badge>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <div className="text-sm">
+                <span className="font-medium">{t('credits_balance', { count: credits_balance })}</span>
+                {!can_search && (
+                  <span className="text-red-600 ml-2">{t('insufficient_credits')}</span>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2">
+          {!is_premium && (
+            <>
+              <Button 
+                size="sm" 
+                variant="outline" 
+                onClick={() => handlePurchaseCredits(50)}
+                className="text-xs"
+              >
+                {t('buy_credits')} (+50)
+              </Button>
+              <Button 
+                size="sm" 
+                onClick={() => handleUpgradeToPremium('monthly')}
+                className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white text-xs"
+              >
+                <Crown className="h-3 w-3 mr-1" />
+                {t('upgrade_to_premium')}
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Premium Pricing Modal Component
+const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
+  const { t } = useTranslation();
+
+  const plans = [
+    {
+      name: t('free_plan'),
+      price: '0€',
+      period: '',
+      features: [
+        '50 ' + t('credits') + ' ' + t('initially'),
+        '5 ' + t('daily_free_credits'),
+        '2 ' + t('credits_per_search'),
+        t('basic_features')
+      ],
+      buttonText: t('current_plan'),
+      buttonDisabled: true,
+      current: true
+    },
+    {
+      name: t('premium_plan') + ' ' + t('per_month'),
+      price: '2.99€',
+      period: t('per_month'),
+      features: [
+        t('unlimited_searches'),
+        t('no_ads'),
+        t('priority_support'),
+        t('advanced_features')
+      ],
+      buttonText: t('choose_plan'),
+      buttonDisabled: false,
+      type: 'monthly',
+      popular: true
+    },
+    {
+      name: t('premium_plan') + ' ' + t('per_year'),
+      price: '24.99€',
+      period: t('per_year'),
+      features: [
+        t('unlimited_searches'),
+        t('no_ads'),
+        t('priority_support'),
+        t('advanced_features'),
+        t('savings') + ' (-30%)'
+      ],
+      buttonText: t('choose_plan'),
+      buttonDisabled: false,
+      type: 'yearly'
+    }
+  ];
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-4xl">
+        <DialogHeader>
+          <DialogTitle className="text-2xl text-center">{t('pricing')}</DialogTitle>
+        </DialogHeader>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          {plans.map((plan, index) => (
+            <div key={index} className={`relative p-6 rounded-lg border-2 ${
+              plan.popular ? 'border-yellow-400 bg-gradient-to-b from-yellow-50 to-orange-50' : 
+              plan.current ? 'border-gray-200 bg-gray-50' : 'border-gray-200'
+            }`}>
+              {plan.popular && (
+                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                  <Badge className="bg-yellow-400 text-yellow-900">Populaire</Badge>
+                </div>
+              )}
+              
+              <div className="text-center mb-4">
+                <h3 className="text-lg font-semibold">{plan.name}</h3>
+                <div className="text-3xl font-bold text-gray-900 mt-2">
+                  {plan.price}
+                  <span className="text-sm text-gray-600 font-normal">{plan.period}</span>
+                </div>
+              </div>
+              
+              <ul className="space-y-3 mb-6">
+                {plan.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-center text-sm">
+                    <CheckCircle className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              
+              <Button 
+                className={`w-full ${
+                  plan.popular ? 'bg-gradient-to-r from-yellow-500 to-orange-500 text-white' :
+                  plan.current ? 'bg-gray-300 text-gray-600' : 'bg-blue-600 text-white'
+                }`}
+                disabled={plan.buttonDisabled}
+                onClick={plan.type ? () => onUpgrade(plan.type) : undefined}
+              >
+                {plan.buttonText}
+              </Button>
+            </div>
+          ))}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
 // Back button component
 const BackButton = ({ onClick }) => (
   <button className="back-button" onClick={onClick}>
