@@ -240,6 +240,20 @@ const resources = {
       "winter": "Hiver",
       "best_months": "Meilleurs mois",
       "rainy_season": "Saison des pluies",
+      "safety_tips": "Conseils de sécurité",
+      
+      // Cost of Living
+      "cost_of_living": "Coût de la vie",
+      "overall": "Global",
+      "restaurants": "Restaurants", 
+      "housing": "Logement",
+      "cost_data_unavailable": "Données de coût indisponibles",
+      
+      // Cultural Tips
+      "cultural_tips": "Conseils culturels",
+      "currency": "Devise",
+      "tipping": "Pourboires",
+      "good_to_know": "Bon à savoir"
     }
   },
   en: {
