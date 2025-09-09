@@ -2334,7 +2334,8 @@ const CombinedWeatherChart = ({ weatherData, t }) => {
         </ResponsiveContainer>
       </div>
 
-      {/* Icônes météo au-dessus basées sur données réelles */}
+      {/* Icônes météo au-dessus basées sur données réelles - SUPPRIMÉ car incohérent */}
+      {/* 
       <div className="flex justify-between px-4">
         {monthsData.map((month, index) => (
           <div 
@@ -2351,6 +2352,7 @@ const CombinedWeatherChart = ({ weatherData, t }) => {
           </div>
         ))}
       </div>
+      */}
 
       {/* Légende simplifiée */}
       <div className="flex justify-center gap-6 text-sm">
