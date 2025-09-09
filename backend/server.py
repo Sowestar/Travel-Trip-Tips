@@ -2884,81 +2884,151 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     ]
                 }
         
-        activities = []
-        for i, activity_data in enumerate(ai_data.get("activities", [])):
-            # IMPORTANT: Remove any image_url that might come from AI to force Unsplash search
-            if "image_url" in activity_data:
-                logging.info(f"Removing AI-provided image_url for '{activity_data['title']}' to force Unsplash search")
-                del activity_data["image_url"]
-            
-            # Filter by transport compatibility and distance
-            distance = activity_data.get("distance_from_center", 2.0)
-            if distance > max_distance:
-                continue
-                
-            # Get very specific image based on activity title - FORCE NEW SEARCH
+        # 🚀 OPTIMISATION PERFORMANCE : Traitement parallèle des activités
+        logging.info(f"🚀 Starting optimized parallel processing for {len(ai_data.get('activities', []))} activities")
+        start_time = time.time()
+        
+        # Préparer les tâches de traitement en parallèle
+        async def process_activity_with_image(i, activity_data):
+            """Process a single activity with optimized image search"""
             try:
-                logging.info(f"🔍 FORCING NEW IMAGE SEARCH for activity: '{activity_data['title']}' in {request.destination}")
-                image_url = await unsplash_service.search_specific_image(
+                # Remove AI-provided image_url to force Unsplash search
+                if "image_url" in activity_data:
+                    del activity_data["image_url"]
+                
+                # Filter by transport compatibility
+                distance = activity_data.get("distance_from_center", 2.0)
+                if distance > max_distance:
+                    return None
+                
+                # 🏃‍♂️ PARALLEL IMAGE SEARCH - No await, return coroutine
+                image_search_task = unsplash_service.search_specific_image(
                     activity_data["title"], 
                     request.destination.split(",")[0].strip()
                 )
-                # Add cache-busting parameter to ensure fresh images
-                if "?" not in image_url:
-                    image_url += f"?v={int(time.time())}"
-                else:
-                    image_url += f"&v={int(time.time())}"
-                logging.info(f"✅ NEW IMAGE FOUND: {image_url}")
+                
+                return {
+                    'index': i,
+                    'activity_data': activity_data,
+                    'image_task': image_search_task,
+                    'distance': distance
+                }
             except Exception as e:
-                logging.error(f"❌ Error getting image for '{activity_data['title']}': {e}")
-                image_url = f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}"
-            
-            # Generate affiliate links
-            activity_title_encoded = activity_data["title"].replace(" ", "%20")
-            city_encoded = request.destination.split(",")[0].replace(" ", "%20")
-            
-            affiliate_links = {
-                "getyourguide": AFFILIATE_LINKS["getyourguide"].format(activity=activity_title_encoded),
-                "viator": AFFILIATE_LINKS["viator"].format(activity=activity_title_encoded),
-                "klook": AFFILIATE_LINKS["klook"].format(activity=activity_title_encoded),
-                "booking": AFFILIATE_LINKS["booking"].format(city=city_encoded),
-                "airbnb": AFFILIATE_LINKS["airbnb"].format(city=city_encoded)
-            }
-            
-            # Generate realistic ratings
-            external_ratings = generate_realistic_ratings()
-            
-            # Set transport compatibility
-            transport_compatible = ["walking"] if distance <= 3 else []
-            if distance <= 15:
-                transport_compatible.extend(["cycling", "transit", "driving"])
-            elif distance <= 30:
-                transport_compatible.extend(["transit", "driving"])
-            else:
-                transport_compatible.append("driving")
-            
-            # Generate Google Maps URL
-            google_maps_url = generate_google_maps_url(
-                activity_data.get("coordinates", [48.8566, 2.3522]),
-                activity_data["title"]
+                logging.error(f"Error preparing activity {i}: {e}")
+                return None
+        
+        # 🚀 Phase 1: Préparer toutes les tâches en parallèle
+        prep_tasks = []
+        for i, activity_data in enumerate(ai_data.get("activities", [])):
+            prep_tasks.append(process_activity_with_image(i, activity_data))
+        
+        # Exécuter les préparations
+        prepared_activities = await asyncio.gather(*prep_tasks, return_exceptions=True)
+        valid_activities = [act for act in prepared_activities if act and not isinstance(act, Exception)]
+        
+        logging.info(f"⚡ Prepared {len(valid_activities)} valid activities in {time.time() - start_time:.2f}s")
+        
+        # 🚀 Phase 2: Exécuter toutes les recherches d'images EN PARALLÈLE
+        image_start_time = time.time()
+        
+        # Extraire toutes les tâches d'images
+        image_tasks = []
+        activity_data_list = []
+        
+        for act_info in valid_activities:
+            image_tasks.append(act_info['image_task'])
+            activity_data_list.append({
+                'index': act_info['index'],
+                'data': act_info['activity_data'],
+                'distance': act_info['distance']
+            })
+        
+        # Exécuter toutes les recherches d'images EN PARALLÈLE avec timeout
+        try:
+            image_results = await asyncio.wait_for(
+                asyncio.gather(*image_tasks, return_exceptions=True),
+                timeout=8.0  # Maximum 8 secondes pour toutes les images
             )
-            
-            activity = Activity(
-                title=activity_data["title"],
-                description=activity_data["description"],
-                category=activity_data["category"],
-                image_url=image_url,
-                city=request.destination.split(",")[0].strip(),
-                country=request.destination.split(",")[-1].strip() if "," in request.destination else request.destination,
-                coordinates=activity_data["coordinates"],
-                distance_from_center=distance,
-                duration_minutes=activity_data.get("duration_minutes", 120),
-                affiliate_links=affiliate_links,
-                google_maps_url=google_maps_url,
-                transport_compatible=transport_compatible,
-                **external_ratings
-            )
-            activities.append(activity)
+            logging.info(f"🖼️ All {len(image_results)} images processed in {time.time() - image_start_time:.2f}s")
+        except asyncio.TimeoutError:
+            logging.warning("⏰ Image search timeout, using fallback images")
+            image_results = [f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}" 
+                           for _ in image_tasks]
+        except Exception as e:
+            logging.error(f"❌ Error in parallel image processing: {e}")
+            image_results = [f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}" 
+                           for _ in image_tasks]
+        
+        # 🚀 Phase 3: Construire les activités finales rapidement
+        activities = []
+        for i, (activity_info, image_result) in enumerate(zip(activity_data_list, image_results)):
+            try:
+                activity_data = activity_info['data']
+                distance = activity_info['distance']
+                
+                # Handle image result (could be exception)
+                if isinstance(image_result, Exception):
+                    logging.warning(f"Image search failed for '{activity_data['title']}': {image_result}")
+                    image_url = f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}"
+                else:
+                    image_url = image_result
+                    # Add cache-busting for successful results
+                    if "?" not in image_url:
+                        image_url += f"?v={int(time.time())}"
+                    elif 'v=' not in image_url and 'cb=' not in image_url:
+                        image_url += f"&v={int(time.time())}"
+                
+                # 🚀 Optimized link generation (no external calls)
+                activity_title_encoded = activity_data["title"].replace(" ", "%20")
+                city_encoded = request.destination.split(",")[0].replace(" ", "%20")
+                
+                affiliate_links = {
+                    "getyourguide": AFFILIATE_LINKS["getyourguide"].format(activity=activity_title_encoded),
+                    "viator": AFFILIATE_LINKS["viator"].format(activity=activity_title_encoded),
+                    "klook": AFFILIATE_LINKS["klook"].format(activity=activity_title_encoded),
+                    "booking": AFFILIATE_LINKS["booking"].format(city=city_encoded),
+                    "airbnb": AFFILIATE_LINKS["airbnb"].format(city=city_encoded)
+                }
+                
+                # Fast rating generation (no external calls)
+                external_ratings = generate_realistic_ratings()
+                
+                # Quick transport compatibility
+                transport_compatible = ["walking"] if distance <= 3 else []
+                if distance <= 15:
+                    transport_compatible.extend(["cycling", "transit", "driving"])
+                elif distance <= 30:
+                    transport_compatible.extend(["transit", "driving"])
+                else:
+                    transport_compatible.append("driving")
+                
+                # Quick Google Maps URL
+                google_maps_url = generate_google_maps_url(
+                    activity_data.get("coordinates", [48.8566, 2.3522]),
+                    activity_data["title"]
+                )
+                
+                activity = Activity(
+                    title=activity_data["title"],
+                    description=activity_data["description"],
+                    category=activity_data["category"],
+                    image_url=image_url,
+                    city=request.destination.split(",")[0].strip(),
+                    country=request.destination.split(",")[-1].strip() if "," in request.destination else request.destination,
+                    coordinates=activity_data["coordinates"],
+                    distance_from_center=distance,
+                    duration_minutes=activity_data.get("duration_minutes", 120),
+                    affiliate_links=affiliate_links,
+                    google_maps_url=google_maps_url,
+                    transport_compatible=transport_compatible,
+                    **external_ratings
+                )
+                activities.append(activity)
+            except Exception as e:
+                logging.error(f"Error creating activity {i}: {e}")
+                continue
+        
+        logging.info(f"🎯 Total processing time: {time.time() - start_time:.2f}s for {len(activities)} activities")
         
         # Ensure we have at least some activities
         if not activities:
