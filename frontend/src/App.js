@@ -1754,7 +1754,7 @@ const ResultsPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 results-grid"> {/* Added results-grid class */}
           {/* Activities List */}
           <div className="lg:col-span-2 activities-list space-y-6"> {/* Added activities-list class */}
-            {activities.length > 0 ? activities.map((activity, index) => (
+            {displayedActivities.length > 0 ? displayedActivities.map((activity, index) => (
               <Card key={activity.id} className={`activity-card animate-slide-in`} style={{ animationDelay: `${index * 0.1}s` }}>
                 <div className="flex flex-col md:flex-row">
                   <div className="w-full md:w-64 h-48 flex-shrink-0 relative overflow-hidden">
