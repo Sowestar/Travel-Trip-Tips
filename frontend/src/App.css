@@ -143,24 +143,6 @@ body {
   color: var(--cta-blue);
 }
 
-/* Premium pricing - realistic */
-.btn-premium {
-  background: linear-gradient(135deg, #6366F1, #8B5CF6);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 0.875rem 2rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: var(--shadow-medium);
-}
-
-.btn-premium:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-large);
-}
-
 /* Clean cards with white background */
 .card-clean {
   background: var(--background-secondary);
