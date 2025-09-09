@@ -1973,7 +1973,7 @@ const ResultsPage = () => {
 
   return (
     <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
-      <BackButton onClick={() => navigate('/profile')} />
+      <BackButton onClick={backToProfile} />
       <LanguageSelector />
       
       <div className="container mx-auto px-4 py-8">
