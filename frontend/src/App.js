@@ -1686,7 +1686,7 @@ const ResultsPage = () => {
                 loadingProgress >= 60 ? 'bg-green-50 text-green-700' : 'bg-gray-50 text-gray-400'
               }`}>
                 <div className="text-2xl mb-1">🖼️</div>
-                <span className="font-medium">Images HD</span>
+                <span className="font-medium">{t('hd_images')}</span>
               </div>
               <div className={`flex flex-col items-center p-3 rounded-lg transition-all ${
                 loadingProgress >= 90 ? 'bg-green-50 text-green-700' : 'bg-gray-50 text-gray-400'
