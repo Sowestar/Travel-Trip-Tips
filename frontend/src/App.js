@@ -1415,22 +1415,6 @@ const ProfilePage = () => {
                               </div>
                               {interest.label}
                             </Button>
-                            {/* Subcategories pour utilisateurs Premium */}
-                            {isPremium && profile.interests.includes(interest.id) && (
-                              <div className="mt-2 ml-4 space-y-1">
-                                <p className="text-xs font-medium text-gray-600 mb-2">Sous-catégories Premium :</p>
-                                <div className="flex flex-wrap gap-1">
-                                  {interest.subcategories.map((sub, index) => (
-                                    <span 
-                                      key={index}
-                                      className="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full"
-                                    >
-                                      {sub}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
                           </div>
                         ))}
                       </div>
