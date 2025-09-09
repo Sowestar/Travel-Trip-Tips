@@ -37,6 +37,7 @@ const API = `${BACKEND_URL}/api`;
 
 // Composant d'autocomplétion Google Places
 const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className }) => {
+  const { t } = useTranslation();
   const [suggestions, setSuggestions] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
