@@ -334,6 +334,30 @@
         - agent: "testing"
         - comment: "✅ PREMIUM SUBSCRIPTION SYSTEM TESTING COMPLETED - CORE FUNCTIONALITY WORKING PERFECTLY! Comprehensive testing of Premium subscription system (5/5 core tests passed): ✅ Premium Subscribe Endpoint (/api/premium/subscribe): Monthly (2.99€) and yearly (24.99€) subscriptions working correctly with proper end_date calculation and database storage. ✅ Premium Status Endpoint (/api/premium/status/{user_session}): Correctly returns subscription status, type, and end_date for active users, and is_premium: false for non-existent users. ✅ MongoDB Connection: Database operations working perfectly - write (create subscription), read (get status), and update (replace subscription) all functioning correctly with premium_subscriptions collection. ✅ API Parameters: Valid user_session formats accepted, missing user_session returns 422 validation error as expected. ✅ Subscription Updates: Users can update from monthly to yearly subscriptions successfully. Minor Issues Found (edge cases): 1) Case sensitivity: 'MONTHLY' returns yearly pricing instead of monthly (backend needs case-insensitive comparison), 2) Empty user_session validation: Empty strings accepted instead of rejected, 3) Invalid subscription_type: Defaults to yearly instead of monthly. CONCLUSION: Premium subscription system is FUNCTIONAL and ready for production. Core features (100% working): subscription creation, status checking, database operations, parameter validation, and subscription updates all work correctly. The identified issues are minor edge cases that don't affect normal user workflows."
 
+  - task: "Credits system implementation - Backend"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "IMPLEMENTED - Added complete credits system backend with models (UserCredits, CreditTransaction, CreditPurchaseRequest, CreditConsumptionRequest) and endpoints: /api/credits/balance/{user_session} for checking balance and premium status, /api/credits/consume for consuming credits on activity generation, /api/credits/purchase for buying credits, /api/credits/transactions/{user_session} for transaction history, give_daily_free_credits() helper function. Integrated credit consumption into /api/generate-activities endpoint with 10 credits per search cost and premium bypass. Default 50 free credits on signup, 5 daily free credits, premium users have unlimited access."
+
+  - task: "Credits system implementation - Frontend"
+    implemented: true
+    working: "NA"
+    file: "App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "IMPLEMENTED - Added complete frontend credits system: CreditsStatusBanner component showing credits balance, premium status, and upgrade options; PremiumPricingModal with 3 pricing tiers (Free, Monthly Premium 2.99€, Yearly Premium 24.99€); integrated credits banner in HomePage; added premium modal in ResultsPage with insufficient credits error handling (HTTP 402 status); updated translations for all credits/premium related texts in i18n.js (credits, remaining_credits, upgrade_to_premium, buy_credits, insufficient_credits, etc.); proper error handling for activity generation when credits are insufficient."
+
   - task: "Fix internationalization/translation issues"
     implemented: true
     working: true
