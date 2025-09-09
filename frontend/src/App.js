@@ -1575,9 +1575,12 @@ const ResultsPage = () => {
   const userSession = getUserSession();
   const { isPremium } = usePremiumStatus();
   
-  const [activities, setActivities] = useState([]);
-  const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadingProgress, setLoadingProgress] = useState(0);
+  const [loadingMessage, setLoadingMessage] = useState('');
+  const activities = useRef([]);
+  const [displayedActivities, setDisplayedActivities] = useState([]);
+  const [favorites, setFavorites] = useState([]);
   const [mapCenter, setMapCenter] = useState([48.8566, 2.3522]);
   const [aiRecommendations, setAiRecommendations] = useState([]);
 
