@@ -848,7 +848,7 @@ const HomePage = () => {
                   <span className="text-sm font-medium text-gray-700">{t('hello_user', { name: user.name })}</span>
                 </div>
                 <Button onClick={handleLogout} variant="outline" size="sm" className="btn-secondary">
-                  Déconnexion
+                  {t('logout_button')}
                 </Button>
               </div>
             ) : (
