@@ -2735,7 +2735,7 @@ const ConseilsExclusifsPage = () => {
               {culturalTips.safety_tips && culturalTips.safety_tips.length > 0 && (
                 <div className="mt-6 bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl border-2 border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-4 flex items-center gap-2 text-lg">
-                    🛡️ Conseils de sécurité
+                    🛡️ {t('safety_tips')}
                   </h4>
                   <div className="space-y-3">
                     {culturalTips.safety_tips.map((tip, i) => (
