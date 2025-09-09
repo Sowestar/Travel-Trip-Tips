@@ -1600,22 +1600,33 @@ const ResultsPage = () => {
       const profile = JSON.parse(profileStr);
       profile.user_session = userSession;
       
-      console.log('Loading activities for destination:', destination);
+      console.log('🔄 FORCING FRESH ACTIVITY GENERATION with enhanced images');
+      console.log('Destination:', destination);
       console.log('Profile:', profile);
       
-      // Ajouter un timestamp pour forcer le rafraîchissement des images
-      const timestamp = Date.now();
+      // Clear any potential cached data and force fresh generation
+      const freshTimestamp = Date.now();
       
       const response = await axios.post(`${API}/generate-activities`, {
         destination,
-        profile,
-        refresh_images: true, // Flag pour forcer de nouvelles images
-        timestamp
+        profile: {
+          ...profile,
+          refresh_images: true, // Flag pour forcer de nouvelles images
+          force_fresh: true,    // Flag pour éviter le cache
+          timestamp: freshTimestamp
+        }
       });
       
       const activitiesData = response.data.activities || [];
-      console.log('Activities loaded:', activitiesData.length, 'activities');
-      console.log('Sample activity images:', activitiesData.map(a => ({ title: a.title, image: a.image_url })));
+      console.log('✅ Fresh activities loaded:', activitiesData.length, 'activities');
+      
+      // Log image URLs for debugging
+      activitiesData.forEach((activity, index) => {
+        console.log(`🖼️ Activity ${index + 1}: "${activity.title}"`);
+        console.log(`   Image: ${activity.image_url}`);
+        console.log(`   Unsplash: ${activity.image_url.includes('unsplash.com') ? '✅' : '❌'}`);
+        console.log(`   Cache-bust: ${activity.image_url.includes('v=') || activity.image_url.includes('cb=') ? '✅' : '❌'}`);
+      });
       
       setActivities(activitiesData);
       
@@ -1623,7 +1634,7 @@ const ResultsPage = () => {
         setMapCenter(activitiesData[0].coordinates);
       }
     } catch (error) {
-      console.error('Error loading activities:', error);
+      console.error('❌ Error loading fresh activities:', error);
       toast.error(t('error_loading'));
     } finally {
       setLoading(false);
