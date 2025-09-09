@@ -186,13 +186,9 @@ const getUserSession = () => {
 
 // Google AdSense Banner Component (Real Implementation)
 const AdMobBanner = ({ type = "banner", className = "", position = "" }) => {
-  const { isPremium } = usePremiumStatus();
   const adRef = useRef(null);
   const [adLoaded, setAdLoaded] = useState(false);
   const [adError, setAdError] = useState(false);
-  
-  // Ne pas afficher les pubs aux utilisateurs Premium
-  if (isPremium) return null;
   
   const bannerConfigs = {
     banner: {
