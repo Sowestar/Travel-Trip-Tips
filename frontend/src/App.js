@@ -184,6 +184,30 @@ const getUserSession = () => {
   return session;
 };
 
+// Premium status hook
+const usePremiumStatus = () => {
+  const [isPremium, setIsPremium] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const userSession = getUserSession();
+
+  useEffect(() => {
+    checkPremiumStatus();
+  }, []);
+
+  const checkPremiumStatus = async () => {
+    try {
+      const response = await axios.get(`${API}/premium/status/${userSession}`);
+      setIsPremium(response.data.is_premium);
+    } catch (error) {
+      console.error('Error checking premium status:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return { isPremium, loading, checkPremiumStatus };
+};
+
 // Google AdSense Banner Component (Real Implementation)
 const AdMobBanner = ({ type = "banner", className = "", position = "" }) => {
   const { isPremium } = usePremiumStatus();
