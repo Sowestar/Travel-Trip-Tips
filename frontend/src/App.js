@@ -1730,7 +1730,7 @@ const ResultsPage = () => {
         <div className="text-center mb-8 animate-slide-in">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">{t('personalized_activities')}</h1>
           <p className="text-gray-600">
-            {localStorage.getItem('triptease_destination')} • {activities.length} {t('activities_found')}
+            {localStorage.getItem('triptease_destination')} • {displayedActivities.length} {t('activities_found')}
           </p>
           <div className="flex gap-4 justify-center mt-4">
             <Button
