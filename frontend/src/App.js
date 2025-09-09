@@ -659,7 +659,7 @@ const HistoryModal = ({ userSession }) => {
           <div>
             <h3 className="font-semibold flex items-center gap-2 mb-3">
               <Heart className="h-4 w-4 text-red-500" />
-              Mes Favoris ({favorites.length})
+              {t('my_favorites_count', { count: favorites.length })}
             </h3>
             <div className="space-y-2">
               {favorites.slice(0, 5).map((favorite, index) => (
