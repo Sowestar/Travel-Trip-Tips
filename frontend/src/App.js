@@ -152,7 +152,7 @@ const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className 
           {suggestions.length > 0 && (
             <div className="p-2 border-t border-gray-100 bg-gray-50">
               <div className="text-xs text-gray-500 text-center">
-                🌍 ATLAS MONDIAL : 1.2+ million de villes • Recherche intelligente
+                {t('world_atlas')}
               </div>
             </div>
           )}
