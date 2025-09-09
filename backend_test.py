@@ -3236,8 +3236,8 @@ class TripteaseAPITester:
             return False
 
 def main():
-    print("🚀 Starting TRIPTEASE API Tests - Premium Subscription Debug Focus")
-    print("=" * 70)
+    print("🚀 Starting TRIPTEASE API Tests - Credits & Premium Monetization System Focus")
+    print("=" * 80)
     
     # Setup
     tester = TripteaseAPITester()
@@ -3248,8 +3248,27 @@ def main():
         print("❌ Root endpoint failed, stopping tests")
         return 1
 
-    # ========== PREMIUM SUBSCRIPTION DEBUG TESTS (TOP PRIORITY) ==========
-    print(f"\n💎 TOP PRIORITY: Testing Premium Subscription System")
+    # ========== CREDITS AND PREMIUM MONETIZATION SYSTEM TESTS (TOP PRIORITY) ==========
+    print(f"\n💰 TOP PRIORITY: Testing Credits and Premium Monetization System")
+    print("=" * 80)
+    print("Testing complete credits and premium monetization system:")
+    print("1. Credits Balance Endpoint (/api/credits/balance/{user_session})")
+    print("2. Credits Consumption (/api/credits/consume)")
+    print("3. Credits Purchase (/api/credits/purchase)")
+    print("4. Premium Integration with Credits")
+    print("5. Activity Generation with Credits Consumption")
+    print("6. Transaction History (/api/credits/transactions/{user_session})")
+    print("=" * 80)
+    
+    # Run Credits and Premium Monetization comprehensive test
+    credits_success = tester.test_credits_and_premium_system_comprehensive()
+    
+    if not credits_success:
+        print("❌ Credits and Premium Monetization System has critical issues")
+        # Continue with other tests but mark as failed
+
+    # ========== PREMIUM SUBSCRIPTION TESTS (SECONDARY PRIORITY) ==========
+    print(f"\n💎 SECONDARY: Testing Premium Subscription System")
     print("=" * 70)
     print("Debugging Premium subscription error as requested:")
     print("1. Premium Subscribe Endpoint (/api/premium/subscribe)")
@@ -3266,8 +3285,8 @@ def main():
         print("❌ Premium Subscription System has critical issues")
         # Continue with other tests but mark as failed
 
-    # ========== GOOGLE ADSENSE INTEGRATION TESTS (SECONDARY PRIORITY) ==========
-    print(f"\n📺 SECONDARY: Testing Google AdSense Integration")
+    # ========== GOOGLE ADSENSE INTEGRATION TESTS (TERTIARY PRIORITY) ==========
+    print(f"\n📺 TERTIARY: Testing Google AdSense Integration")
     print("=" * 70)
     print("Testing complete Google AdSense integration with real identifiers:")
     print("1. AdSense Configuration Endpoint (/api/adsense-config)")
@@ -3285,8 +3304,8 @@ def main():
         print("❌ Google AdSense Integration has critical issues")
         # Continue with other tests but mark as failed
 
-    # ========== REVIEW REQUEST CORRECTIONS TESTS (TERTIARY PRIORITY) ==========
-    print(f"\n🎯 TERTIARY: Testing Review Request Corrections")
+    # ========== REVIEW REQUEST CORRECTIONS TESTS (QUATERNARY PRIORITY) ==========
+    print(f"\n🎯 QUATERNARY: Testing Review Request Corrections")
     print("=" * 70)
     print("Testing specific corrections:")
     print("1. Unsplash API Key Update and Enhanced Image Matching")
@@ -3301,8 +3320,8 @@ def main():
         print("❌ Review Request Corrections have critical issues")
         # Continue with other tests but mark as failed
 
-    # ========== TTT ENHANCED FEATURES TESTS (QUATERNARY PRIORITY) ==========
-    print(f"\n🌟 QUATERNARY: Testing TTT Enhanced Features")
+    # ========== TTT ENHANCED FEATURES TESTS (QUINARY PRIORITY) ==========
+    print(f"\n🌟 QUINARY: Testing TTT Enhanced Features")
     print("=" * 60)
     
     # Run comprehensive TTT enhanced features test
@@ -3410,18 +3429,21 @@ def main():
     print("=" * 50)
     print(f"Tests passed: {tester.tests_passed}/{tester.tests_run}")
     
-    # Check priority order: Premium > AdSense > Review Request > TTT Enhanced > Original
-    if premium_success and adsense_success and review_success and ttt_success and tester.tests_passed == tester.tests_run:
-        print("🎉 All backend tests passed including Premium Subscription System!")
+    # Check priority order: Credits > Premium > AdSense > Review Request > TTT Enhanced > Original
+    if credits_success and premium_success and adsense_success and review_success and ttt_success and tester.tests_passed == tester.tests_run:
+        print("🎉 All backend tests passed including Credits and Premium Monetization System!")
         return 0
+    elif not credits_success:
+        print("❌ Credits and Premium Monetization System has issues - TOP PRIORITY to fix")
+        return 1
     elif not premium_success:
-        print("❌ Premium Subscription System has issues - TOP PRIORITY to fix")
+        print("❌ Premium Subscription System has issues - SECONDARY PRIORITY to fix")
         return 1
     elif not adsense_success:
-        print("❌ Google AdSense Integration has issues - SECONDARY PRIORITY to fix")
+        print("❌ Google AdSense Integration has issues - TERTIARY PRIORITY to fix")
         return 1
     elif not review_success:
-        print("❌ Review Request Corrections have issues - TERTIARY PRIORITY to fix")
+        print("❌ Review Request Corrections have issues - QUATERNARY PRIORITY to fix")
         return 1
     elif not ttt_success:
         print("❌ TTT Enhanced Features have issues - needs attention")
