@@ -1631,7 +1631,8 @@ const ResultsPage = () => {
         console.log(`   Cache-bust: ${activity.image_url.includes('v=') || activity.image_url.includes('cb=') ? '✅' : '❌'}`);
       });
       
-      setActivities(activitiesData);
+      activities.current = activitiesData;
+      setDisplayedActivities(activitiesData);
       
       if (activitiesData.length > 0 && activitiesData[0].coordinates) {
         setMapCenter(activitiesData[0].coordinates);
