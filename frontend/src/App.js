@@ -829,7 +829,6 @@ const HomePage = () => {
       const price = type === 'monthly' ? '2.99€' : '24.99€';
       toast.success(`${t('premium_activated')} (${price}) !`);
       setShowPremium(false);
-      checkPremiumStatus();
     } catch (error) {
       toast.error(t('subscription_error'));
     }
