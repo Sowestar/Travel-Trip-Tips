@@ -1860,18 +1860,16 @@ const ResultsPage = () => {
               </Card>
             )}
 
-            {/* Clean AdMob placeholder (only if not premium) */}
-            {!isPremium && (
-              <div className="admob-placeholder">
-                <p className="text-sm font-medium">📱 Publicité voyage ciblée</p>
-                <p className="text-xs mt-2">Offres spéciales • Réservations d'hôtels • Vols pas chers</p>
-                <div className="mt-3 flex justify-center gap-2 text-xs">
-                  <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-md">Booking.com</span>
-                  <span className="bg-red-100 text-red-800 px-2 py-1 rounded-md">Expedia</span>
-                  <span className="bg-green-100 text-green-800 px-2 py-1 rounded-md">Kayak</span>
-                </div>
+            {/* Clean AdMob placeholder */}
+            <div className="admob-placeholder">
+              <p className="text-sm font-medium">📱 Publicité voyage ciblée</p>
+              <p className="text-xs mt-2">Offres spéciales • Réservations d'hôtels • Vols pas chers</p>
+              <div className="mt-3 flex justify-center gap-2 text-xs">
+                <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-md">Booking.com</span>
+                <span className="bg-red-100 text-red-800 px-2 py-1 rounded-md">Expedia</span>
+                <span className="bg-green-100 text-green-800 px-2 py-1 rounded-md">Kayak</span>
               </div>
-            )}
+            </div>
           </div>
 
           {/* Map and Sidebar */}
