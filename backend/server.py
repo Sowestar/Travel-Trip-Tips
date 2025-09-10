@@ -518,6 +518,56 @@ llm_chat = LlmChat(
     system_message="Tu es un expert en voyage qui génère des activités touristiques personnalisées avec des noms d'activités très spécifiques et détaillés. Réponds UNIQUEMENT en JSON valide, sans texte explicatif."
 ).with_model("openai", "gpt-4o-mini")
 
+# Initialize Stripe
+stripe_api_key = os.environ.get('STRIPE_API_KEY')
+if not stripe_api_key:
+    logging.warning("STRIPE_API_KEY not found in environment variables")
+    stripe_checkout = None
+else:
+    stripe_checkout = None  # Will be initialized per request with webhook URL
+
+# Payment packages configuration
+PAYMENT_PACKAGES = {
+    "premium_monthly": {
+        "name": "Premium Monthly",
+        "amount": 9.99,
+        "currency": "eur",
+        "type": "subscription",
+        "description": "Premium access for 1 month"
+    },
+    "premium_yearly": {
+        "name": "Premium Yearly",
+        "amount": 79.99,
+        "currency": "eur", 
+        "type": "subscription",
+        "description": "Premium access for 1 year (-33% discount)"
+    },
+    "ttt_5": {
+        "name": "5 TTT Pack",
+        "amount": 1.99,
+        "currency": "eur",
+        "type": "ttt_purchase",
+        "ttt_amount": 5,
+        "description": "5 TTT tokens for searches"
+    },
+    "ttt_20": {
+        "name": "20 TTT Pack",
+        "amount": 5.99,
+        "currency": "eur",
+        "type": "ttt_purchase", 
+        "ttt_amount": 20,
+        "description": "20 TTT tokens for searches"
+    },
+    "ttt_50": {
+        "name": "50 TTT Pack",
+        "amount": 12.99,
+        "currency": "eur",
+        "type": "ttt_purchase",
+        "ttt_amount": 50,
+        "description": "50 TTT tokens for searches"
+    }
+}
+
 class UnsplashService:
     def __init__(self, access_key: str):
         self.access_key = access_key
