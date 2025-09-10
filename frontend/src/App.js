@@ -763,9 +763,9 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
   };
 
   const tttPacks = [
-    { amount: 5, price: '1.99€', searches: 5 },
-    { amount: 20, price: '6.99€', searches: 20, popular: true },
-    { amount: 50, price: '14.99€', searches: 50 }
+    { amount: 5, price: '1,99€', searches: 5 },
+    { amount: 20, price: '5,99€', searches: 20, popular: true },
+    { amount: 50, price: '12,99€', searches: 50 }
   ];
 
   return (
