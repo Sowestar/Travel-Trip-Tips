@@ -1079,7 +1079,7 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
                 } text-white`}
                 onClick={() => handlePurchaseTTT(pack.amount)}
               >
-                Acheter {pack.amount} TTT
+                {pack.label} – {pack.price}
               </Button>
             </div>
           ))}
