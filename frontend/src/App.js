@@ -305,7 +305,7 @@ const TTTLogo = () => (
   </div>
 );
 
-// Credits and Premium Status Component
+// TTT Credits and Premium Status Component
 const CreditsStatusBanner = ({ userSession }) => {
   const { t } = useTranslation();
   const [creditsInfo, setCreditsInfo] = useState(null);
@@ -322,21 +322,21 @@ const CreditsStatusBanner = ({ userSession }) => {
       const response = await axios.get(`${API}/credits/balance/${userSession}`);
       setCreditsInfo(response.data);
     } catch (error) {
-      console.error('Error loading credits info:', error);
+      console.error('Error loading TTT info:', error);
     } finally {
       setLoading(false);
     }
   };
 
-  const handlePurchaseCredits = async (amount) => {
+  const handlePurchaseTTT = async (amount) => {
     try {
       await axios.post(`${API}/credits/purchase`, {
         user_session: userSession,
-        credits_amount: amount,
+        ttt_amount: amount,
         payment_method: "stripe"
       });
-      toast.success(t('credits_recharged'));
-      loadCreditsInfo(); // Refresh credits info
+      toast.success(t('ttt_recharged'));
+      loadCreditsInfo(); // Refresh TTT info
     } catch (error) {
       toast.error(t('subscription_error'));
     }
@@ -347,7 +347,7 @@ const CreditsStatusBanner = ({ userSession }) => {
       await axios.post(`${API}/premium/subscribe?user_session=${userSession}&subscription_type=${type}`);
       const price = type === 'monthly' ? '2.99€' : '24.99€';
       toast.success(`${t('premium_activated')} (${price}) !`);
-      loadCreditsInfo(); // Refresh credits info
+      loadCreditsInfo(); // Refresh TTT info
     } catch (error) {
       toast.error(t('subscription_error'));
     }
@@ -357,7 +357,7 @@ const CreditsStatusBanner = ({ userSession }) => {
     return null;
   }
 
-  const { is_premium, credits_balance, can_search } = creditsInfo;
+  const { is_premium, ttt_balance, can_search, days_until_reset } = creditsInfo;
 
   return (
     <div className={`credits-banner p-3 rounded-lg border ${
@@ -375,9 +375,12 @@ const CreditsStatusBanner = ({ userSession }) => {
           ) : (
             <div className="flex items-center gap-2">
               <div className="text-sm">
-                <span className="font-medium">{t('credits_balance', { count: credits_balance })}</span>
+                <span className="font-medium">{t('ttt_remaining_this_month', { count: ttt_balance })}</span>
+                <div className="text-xs text-gray-600 mt-1">
+                  {t('search_costs_one_ttt')} • {t('days_until_reset', { count: days_until_reset })}
+                </div>
                 {!can_search && (
-                  <span className="text-red-600 ml-2">{t('insufficient_credits')}</span>
+                  <span className="text-red-600 ml-2">{t('insufficient_ttt')}</span>
                 )}
               </div>
             </div>
@@ -390,10 +393,10 @@ const CreditsStatusBanner = ({ userSession }) => {
               <Button 
                 size="sm" 
                 variant="outline" 
-                onClick={() => handlePurchaseCredits(50)}
+                onClick={() => handlePurchaseTTT(20)}
                 className="text-xs"
               >
-                {t('buy_credits')} (+50)
+                {t('pack_20_ttt')}
               </Button>
               <Button 
                 size="sm" 
