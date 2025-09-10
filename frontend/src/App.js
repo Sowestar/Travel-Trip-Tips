@@ -418,15 +418,29 @@ const CreditsStatusBanner = ({ userSession }) => {
 const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
   const { t } = useTranslation();
 
+  const handlePurchaseTTT = async (amount) => {
+    try {
+      await axios.post(`${API}/credits/purchase`, {
+        user_session: userSession,
+        ttt_amount: amount,
+        payment_method: "stripe"
+      });
+      toast.success(t('ttt_recharged'));
+      onClose();
+    } catch (error) {
+      toast.error(t('subscription_error'));
+    }
+  };
+
   const plans = [
     {
       name: t('free_plan'),
       price: '0€',
       period: '',
       features: [
-        '50 ' + t('credits') + ' ' + t('initially'),
-        '5 ' + t('daily_free_credits'),
-        '2 ' + t('credits_per_search'),
+        '10 ' + t('ttt') + ' ' + t('monthly_ttt_allowance'),
+        t('search_costs_one_ttt'),
+        t('monthly_reset'),
         t('basic_features')
       ],
       buttonText: t('current_plan'),
@@ -441,7 +455,9 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
         t('unlimited_searches'),
         t('no_ads'),
         t('priority_support'),
-        t('advanced_features')
+        t('advanced_features'),
+        'Itinéraires jour par jour',
+        'Accès offline'
       ],
       buttonText: t('choose_plan'),
       buttonDisabled: false,
@@ -457,6 +473,8 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
         t('no_ads'),
         t('priority_support'),
         t('advanced_features'),
+        'Itinéraires jour par jour',
+        'Accès offline',
         t('savings') + ' (-30%)'
       ],
       buttonText: t('choose_plan'),
@@ -465,13 +483,20 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
     }
   ];
 
+  const tttPacks = [
+    { amount: 5, price: '1.99€', popular: false },
+    { amount: 20, price: '6.99€', popular: true },
+    { amount: 50, price: '14.99€', popular: false }
+  ];
+
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl">
+      <DialogContent className="max-w-5xl">
         <DialogHeader>
           <DialogTitle className="text-2xl text-center">{t('pricing')}</DialogTitle>
         </DialogHeader>
         
+        {/* Premium Plans */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
           {plans.map((plan, index) => (
             <div key={index} className={`relative p-6 rounded-lg border-2 ${
@@ -513,6 +538,45 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
               </Button>
             </div>
           ))}
+        </div>
+        
+        {/* TTT Packs Section */}
+        <div className="mt-8 border-t pt-6">
+          <h3 className="text-xl font-semibold text-center mb-4">
+            {t('ttt_packs')} - Rechargez vos TTT
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {tttPacks.map((pack, index) => (
+              <div key={index} className={`relative p-4 rounded-lg border-2 ${
+                pack.popular ? 'border-blue-400 bg-gradient-to-b from-blue-50 to-indigo-50' : 'border-gray-200'
+              }`}>
+                {pack.popular && (
+                  <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
+                    <Badge className="bg-blue-400 text-blue-900 text-xs">Recommandé</Badge>
+                  </div>
+                )}
+                
+                <div className="text-center mb-3">
+                  <h4 className="text-lg font-semibold">{pack.amount} TTT</h4>
+                  <div className="text-2xl font-bold text-blue-600">{pack.price}</div>
+                  <div className="text-xs text-gray-600 mt-1">
+                    {pack.amount} recherches supplémentaires
+                  </div>
+                </div>
+                
+                <Button 
+                  className="w-full bg-blue-600 text-white hover:bg-blue-700"
+                  onClick={() => handlePurchaseTTT(pack.amount)}
+                >
+                  Acheter {pack.amount} TTT
+                </Button>
+              </div>
+            ))}
+          </div>
+          
+          <div className="text-center mt-4 text-sm text-gray-600">
+            💡 {t('recharge_or_upgrade')}
+          </div>
         </div>
       </DialogContent>
     </Dialog>
