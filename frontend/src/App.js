@@ -1959,16 +1959,19 @@ const HomePage = () => {
       </div>
       
       <div className="container mx-auto px-4 py-12">
+        {/* TTT Header Counter */}
+        <div className="flex justify-end mb-4">
+          <TTTHeaderCounter 
+            userSession={userSession}
+            onShowTTTShop={() => setShowTTTShop(true)}
+          />
+        </div>
+
         <div className="text-center mb-12 animate-slide-in">
           <TTTLogo />
           <p className="tagline max-w-2xl mx-auto">
             {t('discover_unique_experiences')}
           </p>
-        </div>
-
-        {/* Credits Status Banner */}
-        <div className="max-w-2xl mx-auto mb-6">
-          <CreditsStatusBanner userSession={userSession} />
         </div>
 
         <div className="max-w-2xl mx-auto">
