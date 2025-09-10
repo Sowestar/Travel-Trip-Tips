@@ -665,7 +665,124 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
   );
 };
 
-// Mobile Navigation Bar Component
+// TTT Header Counter Component
+const TTTHeaderCounter = ({ userSession, onShowTTTShop }) => {
+  const { t } = useTranslation();
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
+
+  useEffect(() => {
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
+
+  const loadUserStatus = async () => {
+    try {
+      const response = await axios.get(`${API}/credits/balance/${userSession}`);
+      setUserStatus({
+        is_premium: response.data.is_premium,
+        ttt_balance: response.data.ttt_balance,
+        loading: false
+      });
+    } catch (error) {
+      console.error('Error loading user status:', error);
+      setUserStatus({ is_premium: false, ttt_balance: 0, loading: false });
+    }
+  };
+
+  if (!userSession || userStatus.loading) {
+    return null;
+  }
+
+  if (userStatus.is_premium) {
+    return (
+      <div className="premium-header-badge">
+        <Crown className="h-4 w-4" />
+        <span className="font-semibold">Premium</span>
+        <span className="text-xs opacity-90">Illimité</span>
+      </div>
+    );
+  }
+
+  return (
+    <button
+      onClick={onShowTTTShop}
+      className="ttt-header-counter group"
+    >
+      <div className="flex items-center gap-2">
+        <div className="w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
+        <span className="font-medium">Crédits : {userStatus.ttt_balance} TTT restants</span>
+      </div>
+      <div className="text-xs text-blue-600 group-hover:text-blue-800 transition-colors">
+        Cliquez pour recharger →
+      </div>
+    </button>
+  );
+};
+
+// Action Bar Component (replaces fixed buttons)
+const ActionBar = ({ userSession, onShowTTTShop, onShowPremiumModal }) => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0 });
+
+  useEffect(() => {
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
+
+  const loadUserStatus = async () => {
+    try {
+      const response = await axios.get(`${API}/credits/balance/${userSession}`);
+      setUserStatus({
+        is_premium: response.data.is_premium,
+        ttt_balance: response.data.ttt_balance
+      });
+    } catch (error) {
+      console.error('Error loading user status:', error);
+    }
+  };
+
+  return (
+    <div className="action-bar">
+      <div className="action-bar-content">
+        {/* TTT Credits Button */}
+        {!userStatus.is_premium && (
+          <button onClick={onShowTTTShop} className="action-btn action-btn-ttt">
+            <div className="action-btn-icon">💰</div>
+            <div className="action-btn-content">
+              <div className="action-btn-title">Acheter des crédits TTT</div>
+              <div className="action-btn-subtitle">1 recherche = 1 TTT</div>
+            </div>
+          </button>
+        )}
+
+        {/* Premium Button */}
+        {!userStatus.is_premium && (
+          <button onClick={onShowPremiumModal} className="action-btn action-btn-premium">
+            <div className="action-btn-icon">👑</div>
+            <div className="action-btn-content">
+              <div className="action-btn-title">Passer en Premium (illimité)</div>
+              <div className="action-btn-subtitle">Pas de limite, pas de pubs, itinéraires avancés</div>
+            </div>
+          </button>
+        )}
+
+        {/* History Button */}
+        <button onClick={() => navigate('/profile')} className="action-btn action-btn-history">
+          <div className="action-btn-icon">🔄</div>
+          <div className="action-btn-content">
+            <div className="action-btn-title">Historique</div>
+            <div className="action-btn-subtitle">Vos recherches récentes</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  );
+};
+
+// Improved Mobile Navigation (4 icons)
 const MobileNavigationBar = ({ userSession }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
