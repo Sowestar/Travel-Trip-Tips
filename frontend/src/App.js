@@ -2023,6 +2023,13 @@ const HomePage = () => {
             <HistoryModal userSession={userSession} />
           </div>
 
+          {/* Action Bar - Grouped CTAs */}
+          <ActionBar 
+            userSession={userSession}
+            onShowTTTShop={() => setShowTTTShop(true)}
+            onShowPremiumModal={() => setShowPremiumModal(true)}
+          />
+
           {/* Dynamic inspiring destinations */}
           <div className="mt-16">
             <h2 className="text-2xl font-bold text-center mb-8 text-gray-900">
