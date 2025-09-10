@@ -434,14 +434,14 @@ class PremiumSubscription(BaseModel):
     end_date: datetime
     is_active: bool = True
 
-# Credits system models
+# TTT Credits system models (Travel Trip and Tips tokens)
 class UserCredits(BaseModel):
     user_session: str
-    credits_balance: int = 50  # Default free credits
-    daily_free_credits: int = 5  # Free credits per day
-    last_free_credits_date: Optional[datetime] = None
-    total_credits_purchased: int = 0
-    total_credits_consumed: int = 0
+    ttt_balance: int = 10  # Default monthly TTT allowance
+    monthly_free_ttt: int = 10  # Free TTT per month
+    last_monthly_reset_date: Optional[datetime] = None
+    total_ttt_purchased: int = 0
+    total_ttt_consumed: int = 0
     is_premium: bool = False
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -449,19 +449,19 @@ class UserCredits(BaseModel):
 class CreditTransaction(BaseModel):
     transaction_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     user_session: str
-    transaction_type: str  # "purchase", "consumption", "daily_free", "premium_activation"
-    credits_amount: int
+    transaction_type: str  # "purchase", "consumption", "monthly_reset", "premium_activation"
+    ttt_amount: int
     description: str
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class CreditPurchaseRequest(BaseModel):
     user_session: str
-    credits_amount: int
+    ttt_amount: int  # 5, 20, or 50
     payment_method: str = "stripe"  # Future expansion
 
 class CreditConsumptionRequest(BaseModel):
     user_session: str
-    credits_amount: int
+    ttt_amount: int
     activity_type: str  # "search", "generation", "premium_feature"
     description: str
 
