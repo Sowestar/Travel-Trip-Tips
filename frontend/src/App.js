@@ -497,15 +497,15 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
     },
     {
       name: t('premium_plan') + ' ' + t('per_month'),
-      price: '2.99€',
+      price: '9,99€',
       period: t('per_month'),
       features: [
         t('unlimited_searches'),
         t('no_ads'),
-        t('priority_support'),
-        t('advanced_features'),
         'Itinéraires jour par jour',
-        'Accès offline'
+        'Accès offline',
+        'Alertes sécurité temps réel',
+        'Centres d\'intérêt détaillés'
       ],
       buttonText: t('choose_plan'),
       buttonDisabled: false,
@@ -514,16 +514,16 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
     },
     {
       name: t('premium_plan') + ' ' + t('per_year'),
-      price: '24.99€',
+      price: '79,99€',
       period: t('per_year'),
       features: [
         t('unlimited_searches'),
         t('no_ads'),
-        t('priority_support'),
-        t('advanced_features'),
         'Itinéraires jour par jour',
         'Accès offline',
-        t('savings') + ' (-30%)'
+        'Alertes sécurité temps réel',
+        'Centres d\'intérêt détaillés',
+        t('savings') + ' (-33%)'
       ],
       buttonText: t('choose_plan'),
       buttonDisabled: false,
