@@ -2,6 +2,914 @@ import requests
 import sys
 import json
 from datetime import datetime
+import time
+
+class TTTSystemTester:
+    def __init__(self, base_url="https://travel-companion-16.preview.emergentagent.com"):
+        self.base_url = base_url
+        self.api_url = f"{base_url}/api"
+        self.tests_run = 0
+        self.tests_passed = 0
+        self.test_user_session = f"test_ttt_user_{datetime.now().strftime('%H%M%S')}"
+        self.premium_user_session = f"premium_ttt_user_{datetime.now().strftime('%H%M%S')}"
+
+    def run_test(self, name, method, endpoint, expected_status, data=None, params=None):
+        """Run a single API test"""
+        url = f"{self.api_url}/{endpoint}"
+        headers = {'Content-Type': 'application/json'}
+
+        self.tests_run += 1
+        print(f"\n🔍 Testing {name}...")
+        print(f"   URL: {url}")
+        
+        try:
+            if method == 'GET':
+                response = requests.get(url, headers=headers, params=params, timeout=30)
+            elif method == 'POST':
+                response = requests.post(url, json=data, headers=headers, params=params, timeout=30)
+            elif method == 'DELETE':
+                response = requests.delete(url, headers=headers, params=params, timeout=30)
+
+            success = response.status_code == expected_status
+            if success:
+                self.tests_passed += 1
+                print(f"✅ Passed - Status: {response.status_code}")
+                try:
+                    response_data = response.json()
+                    print(f"   Response: {json.dumps(response_data, indent=2)[:300]}...")
+                    return True, response_data
+                except:
+                    return True, {}
+            else:
+                print(f"❌ Failed - Expected {expected_status}, got {response.status_code}")
+                try:
+                    error_data = response.json()
+                    print(f"   Error: {error_data}")
+                except:
+                    print(f"   Error: {response.text}")
+                return False, {}
+
+        except Exception as e:
+            print(f"❌ Failed - Error: {str(e)}")
+            return False, {}
+
+    def test_ttt_balance_endpoint_new_user(self):
+        """Test TTT Balance Endpoint - New User Creation with exactly 10 TTT"""
+        print(f"\n💰 Testing TTT Balance Endpoint - New User Creation")
+        print("=" * 70)
+        
+        # Use a unique user session to ensure it's a new user
+        new_user_session = f"test_ttt_user_{int(time.time())}"
+        
+        print(f"Testing with new user session: {new_user_session}")
+        
+        success, response = self.run_test(
+            "TTT Balance - New User Creation",
+            "GET",
+            f"credits/balance/{new_user_session}",
+            200
+        )
+        
+        if success:
+            # Verify new user gets exactly 10 TTT
+            ttt_balance = response.get('ttt_balance', 0)
+            monthly_free_ttt = response.get('monthly_free_ttt', 0)
+            currency = response.get('currency', '')
+            can_search = response.get('can_search', False)
+            
+            print(f"   TTT Balance: {ttt_balance}")
+            print(f"   Monthly Free TTT: {monthly_free_ttt}")
+            print(f"   Currency: {currency}")
+            print(f"   Can Search: {can_search}")
+            
+            # Verify exactly 10 TTT (not more)
+            if ttt_balance == 10:
+                print(f"   ✅ New user created with exactly 10 TTT")
+            else:
+                print(f"   ❌ New user has {ttt_balance} TTT instead of 10")
+                return False
+            
+            # Verify monthly free TTT is 10
+            if monthly_free_ttt == 10:
+                print(f"   ✅ Monthly free TTT is correctly set to 10")
+            else:
+                print(f"   ❌ Monthly free TTT is {monthly_free_ttt} instead of 10")
+                return False
+            
+            # Verify currency is TTT
+            if currency == "TTT":
+                print(f"   ✅ Currency is correctly set to TTT")
+            else:
+                print(f"   ❌ Currency is {currency} instead of TTT")
+                return False
+            
+            # Verify can_search is based on 1 TTT per search
+            if can_search:
+                print(f"   ✅ Can search is true (user has sufficient TTT for 1 TTT per search)")
+            else:
+                print(f"   ❌ Can search is false despite having TTT")
+                return False
+            
+            return True
+        
+        return False
+
+    def test_ttt_monthly_reset_mechanism(self):
+        """Test Monthly Reset Mechanism (30-day cycles)"""
+        print(f"\n📅 Testing TTT Monthly Reset Mechanism")
+        print("=" * 70)
+        
+        success, response = self.run_test(
+            "TTT Balance - Monthly Reset Check",
+            "GET",
+            f"credits/balance/{self.test_user_session}",
+            200
+        )
+        
+        if success:
+            days_until_reset = response.get('days_until_reset', 0)
+            last_monthly_reset_date = response.get('last_monthly_reset_date')
+            
+            print(f"   Days Until Reset: {days_until_reset}")
+            print(f"   Last Monthly Reset Date: {last_monthly_reset_date}")
+            
+            # Verify days_until_reset calculation
+            if 0 <= days_until_reset <= 30:
+                print(f"   ✅ Days until reset is within valid range (0-30)")
+            else:
+                print(f"   ❌ Days until reset is invalid: {days_until_reset}")
+                return False
+            
+            # For new users, days_until_reset should be 30 (full month)
+            if days_until_reset == 30:
+                print(f"   ✅ New user has full 30-day cycle")
+            else:
+                print(f"   ⚠️  User has {days_until_reset} days until reset (may be existing user)")
+            
+            return True
+        
+        return False
+
+    def test_ttt_consumption_sufficient_balance(self):
+        """Test TTT Consumption with sufficient balance (1 TTT)"""
+        print(f"\n🔥 Testing TTT Consumption - Sufficient Balance")
+        print("=" * 70)
+        
+        # First ensure user has TTT balance
+        balance_success, balance_response = self.run_test(
+            "Check TTT Balance Before Consumption",
+            "GET",
+            f"credits/balance/{self.test_user_session}",
+            200
+        )
+        
+        if not balance_success:
+            print("   ❌ Failed to get initial balance")
+            return False
+        
+        initial_balance = balance_response.get('ttt_balance', 0)
+        print(f"   Initial TTT Balance: {initial_balance}")
+        
+        if initial_balance < 1:
+            print("   ❌ User doesn't have sufficient TTT for test")
+            return False
+        
+        # Test consumption of 1 TTT
+        consumption_data = {
+            "user_session": self.test_user_session,
+            "ttt_amount": 1,
+            "activity_type": "search",
+            "description": "Test TTT consumption for search"
+        }
+        
+        success, response = self.run_test(
+            "TTT Consumption - 1 TTT",
+            "POST",
+            "credits/consume",
+            200,
+            data=consumption_data
+        )
+        
+        if success:
+            ttt_consumed = response.get('ttt_consumed', 0)
+            remaining_ttt = response.get('remaining_ttt', 0)
+            status = response.get('status', '')
+            message = response.get('message', '')
+            currency = response.get('currency', '')
+            
+            print(f"   TTT Consumed: {ttt_consumed}")
+            print(f"   Remaining TTT: {remaining_ttt}")
+            print(f"   Status: {status}")
+            print(f"   Message: {message}")
+            print(f"   Currency: {currency}")
+            
+            # Verify 1 TTT was consumed
+            if ttt_consumed == 1:
+                print(f"   ✅ Exactly 1 TTT was consumed")
+            else:
+                print(f"   ❌ {ttt_consumed} TTT consumed instead of 1")
+                return False
+            
+            # Verify remaining balance is correct
+            expected_remaining = initial_balance - 1
+            if remaining_ttt == expected_remaining:
+                print(f"   ✅ Remaining TTT balance is correct")
+            else:
+                print(f"   ❌ Remaining TTT is {remaining_ttt}, expected {expected_remaining}")
+                return False
+            
+            # Verify French message and TTT terminology
+            if "TTT" in message and ("consommé" in message or "reste" in message):
+                print(f"   ✅ French message with TTT terminology")
+            else:
+                print(f"   ❌ Message doesn't contain proper French TTT terminology")
+                return False
+            
+            # Verify currency is TTT
+            if currency == "TTT":
+                print(f"   ✅ Currency is correctly TTT")
+            else:
+                print(f"   ❌ Currency is {currency} instead of TTT")
+                return False
+            
+            return True
+        
+        return False
+
+    def test_ttt_consumption_insufficient_balance(self):
+        """Test TTT Consumption with insufficient balance (should return HTTP 402)"""
+        print(f"\n🚫 Testing TTT Consumption - Insufficient Balance")
+        print("=" * 70)
+        
+        # Create a user with 0 TTT balance by consuming all TTT
+        zero_balance_user = f"zero_ttt_user_{int(time.time())}"
+        
+        # First get initial balance
+        balance_success, balance_response = self.run_test(
+            "Get Initial Balance for Zero TTT Test",
+            "GET",
+            f"credits/balance/{zero_balance_user}",
+            200
+        )
+        
+        if balance_success:
+            initial_balance = balance_response.get('ttt_balance', 0)
+            print(f"   Initial balance: {initial_balance} TTT")
+            
+            # Consume all TTT to create zero balance
+            if initial_balance > 0:
+                consumption_data = {
+                    "user_session": zero_balance_user,
+                    "ttt_amount": initial_balance,
+                    "activity_type": "test",
+                    "description": "Consume all TTT for testing"
+                }
+                
+                consume_success, _ = self.run_test(
+                    "Consume All TTT",
+                    "POST",
+                    "credits/consume",
+                    200,
+                    data=consumption_data
+                )
+                
+                if not consume_success:
+                    print("   ❌ Failed to consume all TTT")
+                    return False
+        
+        # Now test consumption with insufficient balance (should return 402)
+        insufficient_data = {
+            "user_session": zero_balance_user,
+            "ttt_amount": 1,
+            "activity_type": "search",
+            "description": "Test insufficient TTT"
+        }
+        
+        success, response = self.run_test(
+            "TTT Consumption - Insufficient Balance (Expect 402)",
+            "POST",
+            "credits/consume",
+            402,  # Expecting HTTP 402 Payment Required
+            data=insufficient_data
+        )
+        
+        if success:
+            # Verify error response structure
+            error_type = response.get('error', '')
+            message = response.get('message', '')
+            currency = response.get('currency', '')
+            ttt_needed = response.get('ttt_needed', 0)
+            current_balance = response.get('current_balance', 0)
+            
+            print(f"   Error Type: {error_type}")
+            print(f"   Message: {message}")
+            print(f"   Currency: {currency}")
+            print(f"   TTT Needed: {ttt_needed}")
+            print(f"   Current Balance: {current_balance}")
+            
+            # Verify error type is insufficient_ttt
+            if error_type == "insufficient_ttt":
+                print(f"   ✅ Correct error type: insufficient_ttt")
+            else:
+                print(f"   ❌ Wrong error type: {error_type}")
+                return False
+            
+            # Verify French error message
+            if "TTT" in message and ("Pas assez" in message or "Rechargez" in message):
+                print(f"   ✅ French error message with TTT terminology")
+            else:
+                print(f"   ❌ Error message doesn't contain proper French TTT terminology")
+                return False
+            
+            # Verify currency is TTT
+            if currency == "TTT":
+                print(f"   ✅ Currency is correctly TTT")
+            else:
+                print(f"   ❌ Currency is {currency} instead of TTT")
+                return False
+            
+            return True
+        
+        return False
+
+    def test_ttt_purchase_valid_packs(self):
+        """Test TTT Purchase with valid packs (5, 20, 50 TTT)"""
+        print(f"\n🛒 Testing TTT Purchase - Valid Packs")
+        print("=" * 70)
+        
+        valid_packs = [
+            {"ttt_amount": 5, "expected_price": "1.99€"},
+            {"ttt_amount": 20, "expected_price": "6.99€"},
+            {"ttt_amount": 50, "expected_price": "14.99€"}
+        ]
+        
+        purchase_user = f"purchase_test_user_{int(time.time())}"
+        
+        for pack in valid_packs:
+            ttt_amount = pack["ttt_amount"]
+            expected_price = pack["expected_price"]
+            
+            print(f"\n   Testing {ttt_amount} TTT pack (Expected: {expected_price})")
+            
+            # Get initial balance
+            balance_success, balance_response = self.run_test(
+                f"Get Balance Before {ttt_amount} TTT Purchase",
+                "GET",
+                f"credits/balance/{purchase_user}",
+                200
+            )
+            
+            if not balance_success:
+                print(f"   ❌ Failed to get initial balance for {ttt_amount} TTT pack")
+                return False
+            
+            initial_balance = balance_response.get('ttt_balance', 0)
+            
+            # Purchase TTT pack
+            purchase_data = {
+                "user_session": purchase_user,
+                "ttt_amount": ttt_amount,
+                "payment_method": "stripe"
+            }
+            
+            success, response = self.run_test(
+                f"Purchase {ttt_amount} TTT Pack",
+                "POST",
+                "credits/purchase",
+                200,
+                data=purchase_data
+            )
+            
+            if success:
+                ttt_purchased = response.get('ttt_purchased', 0)
+                pack_price = response.get('pack_price', '')
+                new_balance = response.get('new_balance', 0)
+                total_purchased = response.get('total_purchased', 0)
+                message = response.get('message', '')
+                currency = response.get('currency', '')
+                
+                print(f"     TTT Purchased: {ttt_purchased}")
+                print(f"     Pack Price: {pack_price}")
+                print(f"     New Balance: {new_balance}")
+                print(f"     Total Purchased: {total_purchased}")
+                print(f"     Message: {message}")
+                print(f"     Currency: {currency}")
+                
+                # Verify correct amount purchased
+                if ttt_purchased == ttt_amount:
+                    print(f"     ✅ Correct TTT amount purchased")
+                else:
+                    print(f"     ❌ Wrong TTT amount: {ttt_purchased} instead of {ttt_amount}")
+                    return False
+                
+                # Verify correct pricing
+                if pack_price == expected_price:
+                    print(f"     ✅ Correct pricing: {expected_price}")
+                else:
+                    print(f"     ❌ Wrong pricing: {pack_price} instead of {expected_price}")
+                    return False
+                
+                # Verify balance increased correctly
+                expected_new_balance = initial_balance + ttt_amount
+                if new_balance == expected_new_balance:
+                    print(f"     ✅ Balance increased correctly")
+                else:
+                    print(f"     ❌ Balance is {new_balance}, expected {expected_new_balance}")
+                    return False
+                
+                # Verify currency is TTT
+                if currency == "TTT":
+                    print(f"     ✅ Currency is correctly TTT")
+                else:
+                    print(f"     ❌ Currency is {currency} instead of TTT")
+                    return False
+                
+                # Update initial balance for next test
+                initial_balance = new_balance
+            else:
+                print(f"   ❌ Failed to purchase {ttt_amount} TTT pack")
+                return False
+        
+        print(f"\n   ✅ All valid TTT packs tested successfully")
+        return True
+
+    def test_ttt_purchase_invalid_packs(self):
+        """Test TTT Purchase with invalid pack sizes (should return 400 error)"""
+        print(f"\n🚫 Testing TTT Purchase - Invalid Pack Sizes")
+        print("=" * 70)
+        
+        invalid_packs = [1, 3, 10, 15, 25, 100]
+        
+        for invalid_amount in invalid_packs:
+            print(f"\n   Testing invalid pack: {invalid_amount} TTT")
+            
+            purchase_data = {
+                "user_session": f"invalid_pack_user_{int(time.time())}",
+                "ttt_amount": invalid_amount,
+                "payment_method": "stripe"
+            }
+            
+            success, response = self.run_test(
+                f"Purchase Invalid {invalid_amount} TTT Pack (Expect 400)",
+                "POST",
+                "credits/purchase",
+                400,  # Expecting HTTP 400 Bad Request
+                data=purchase_data
+            )
+            
+            if success:
+                error_type = response.get('error', '')
+                message = response.get('message', '')
+                valid_packs = response.get('valid_packs', [])
+                currency = response.get('currency', '')
+                
+                print(f"     Error Type: {error_type}")
+                print(f"     Message: {message}")
+                print(f"     Valid Packs: {valid_packs}")
+                print(f"     Currency: {currency}")
+                
+                # Verify error type
+                if error_type == "invalid_pack_size":
+                    print(f"     ✅ Correct error type: invalid_pack_size")
+                else:
+                    print(f"     ❌ Wrong error type: {error_type}")
+                    return False
+                
+                # Verify valid packs are listed
+                if valid_packs == [5, 20, 50]:
+                    print(f"     ✅ Valid packs correctly listed")
+                else:
+                    print(f"     ❌ Valid packs incorrect: {valid_packs}")
+                    return False
+                
+                # Verify currency is TTT
+                if currency == "TTT":
+                    print(f"     ✅ Currency is correctly TTT")
+                else:
+                    print(f"     ❌ Currency is {currency} instead of TTT")
+                    return False
+            else:
+                print(f"     ❌ Failed to get 400 error for invalid pack {invalid_amount}")
+                return False
+        
+        print(f"\n   ✅ All invalid TTT packs correctly rejected")
+        return True
+
+    def test_activity_generation_with_ttt(self):
+        """Test Activity Generation Integration with TTT (1 TTT cost)"""
+        print(f"\n🎯 Testing Activity Generation with TTT Integration")
+        print("=" * 70)
+        
+        # Test with new user (should have 10 TTT, costs 1 TTT)
+        activity_user = f"activity_ttt_user_{int(time.time())}"
+        
+        # Get initial balance
+        balance_success, balance_response = self.run_test(
+            "Get Initial Balance for Activity Generation",
+            "GET",
+            f"credits/balance/{activity_user}",
+            200
+        )
+        
+        if not balance_success:
+            print("   ❌ Failed to get initial balance")
+            return False
+        
+        initial_balance = balance_response.get('ttt_balance', 0)
+        print(f"   Initial TTT Balance: {initial_balance}")
+        
+        # Test activity generation
+        test_profile = {
+            "travelers_count": 2,
+            "has_children": False,
+            "interests": ["culture", "gastronomie"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": activity_user
+        }
+        
+        request_data = {
+            "destination": "Paris, France",
+            "profile": test_profile
+        }
+        
+        success, response = self.run_test(
+            "Generate Activities with TTT Cost",
+            "POST",
+            "generate-activities",
+            200,
+            data=request_data
+        )
+        
+        if success:
+            activities = response.get('activities', [])
+            print(f"   Generated {len(activities)} activities")
+            
+            # Verify activities were generated
+            if len(activities) > 0:
+                print(f"   ✅ Activities generated successfully")
+            else:
+                print(f"   ❌ No activities generated")
+                return False
+            
+            # Check balance after generation
+            balance_success, balance_response = self.run_test(
+                "Get Balance After Activity Generation",
+                "GET",
+                f"credits/balance/{activity_user}",
+                200
+            )
+            
+            if balance_success:
+                final_balance = balance_response.get('ttt_balance', 0)
+                print(f"   Final TTT Balance: {final_balance}")
+                
+                # Verify 1 TTT was consumed
+                expected_final = initial_balance - 1
+                if final_balance == expected_final:
+                    print(f"   ✅ Exactly 1 TTT consumed for activity generation")
+                else:
+                    print(f"   ❌ Expected {expected_final} TTT, got {final_balance}")
+                    return False
+            else:
+                print(f"   ❌ Failed to get final balance")
+                return False
+            
+            return True
+        
+        return False
+
+    def test_activity_generation_insufficient_ttt(self):
+        """Test Activity Generation with insufficient TTT (should return HTTP 402)"""
+        print(f"\n🚫 Testing Activity Generation - Insufficient TTT")
+        print("=" * 70)
+        
+        # Create user with 0 TTT
+        zero_ttt_user = f"zero_activity_user_{int(time.time())}"
+        
+        # Get initial balance and consume all TTT
+        balance_success, balance_response = self.run_test(
+            "Get Balance for Zero TTT Activity Test",
+            "GET",
+            f"credits/balance/{zero_ttt_user}",
+            200
+        )
+        
+        if balance_success:
+            initial_balance = balance_response.get('ttt_balance', 0)
+            
+            # Consume all TTT
+            if initial_balance > 0:
+                consumption_data = {
+                    "user_session": zero_ttt_user,
+                    "ttt_amount": initial_balance,
+                    "activity_type": "test",
+                    "description": "Consume all TTT for activity test"
+                }
+                
+                consume_success, _ = self.run_test(
+                    "Consume All TTT for Activity Test",
+                    "POST",
+                    "credits/consume",
+                    200,
+                    data=consumption_data
+                )
+                
+                if not consume_success:
+                    print("   ❌ Failed to consume all TTT")
+                    return False
+        
+        # Test activity generation with 0 TTT (should return 402)
+        test_profile = {
+            "travelers_count": 2,
+            "has_children": False,
+            "interests": ["culture"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": zero_ttt_user
+        }
+        
+        request_data = {
+            "destination": "Paris, France",
+            "profile": test_profile
+        }
+        
+        success, response = self.run_test(
+            "Generate Activities with Insufficient TTT (Expect 402)",
+            "POST",
+            "generate-activities",
+            402,  # Expecting HTTP 402 Payment Required
+            data=request_data
+        )
+        
+        if success:
+            error_type = response.get('error', '')
+            message = response.get('message', '')
+            currency = response.get('currency', '')
+            ttt_needed = response.get('ttt_needed', 0)
+            
+            print(f"   Error Type: {error_type}")
+            print(f"   Message: {message}")
+            print(f"   Currency: {currency}")
+            print(f"   TTT Needed: {ttt_needed}")
+            
+            # Verify error type
+            if error_type == "insufficient_ttt":
+                print(f"   ✅ Correct error type: insufficient_ttt")
+            else:
+                print(f"   ❌ Wrong error type: {error_type}")
+                return False
+            
+            # Verify TTT needed is 1
+            if ttt_needed == 1:
+                print(f"   ✅ Correct TTT needed: 1")
+            else:
+                print(f"   ❌ Wrong TTT needed: {ttt_needed}")
+                return False
+            
+            # Verify French error message
+            if "TTT" in message and ("Pas assez" in message or "Rechargez" in message):
+                print(f"   ✅ French error message with TTT terminology")
+            else:
+                print(f"   ❌ Error message doesn't contain proper French TTT terminology")
+                return False
+            
+            return True
+        
+        return False
+
+    def test_premium_user_bypass(self):
+        """Test Premium Users Bypass TTT System (unlimited access)"""
+        print(f"\n👑 Testing Premium User TTT Bypass")
+        print("=" * 70)
+        
+        # First create a premium subscription
+        premium_user = f"premium_bypass_user_{int(time.time())}"
+        
+        # Create premium subscription
+        premium_success, premium_response = self.run_test(
+            "Create Premium Subscription for Bypass Test",
+            "POST",
+            "premium/subscribe",
+            200,
+            params={"user_session": premium_user, "subscription_type": "monthly"}
+        )
+        
+        if not premium_success:
+            print("   ❌ Failed to create premium subscription")
+            return False
+        
+        print("   ✅ Premium subscription created")
+        
+        # Test TTT consumption for premium user (should not consume TTT)
+        consumption_data = {
+            "user_session": premium_user,
+            "ttt_amount": 1,
+            "activity_type": "search",
+            "description": "Premium user TTT test"
+        }
+        
+        success, response = self.run_test(
+            "TTT Consumption - Premium User",
+            "POST",
+            "credits/consume",
+            200,
+            data=consumption_data
+        )
+        
+        if success:
+            ttt_consumed = response.get('ttt_consumed', 0)
+            remaining_ttt = response.get('remaining_ttt', '')
+            status = response.get('status', '')
+            message = response.get('message', '')
+            
+            print(f"   TTT Consumed: {ttt_consumed}")
+            print(f"   Remaining TTT: {remaining_ttt}")
+            print(f"   Status: {status}")
+            print(f"   Message: {message}")
+            
+            # Verify no TTT consumed
+            if ttt_consumed == 0:
+                print(f"   ✅ Premium user consumed 0 TTT")
+            else:
+                print(f"   ❌ Premium user consumed {ttt_consumed} TTT")
+                return False
+            
+            # Verify unlimited access
+            if remaining_ttt == "unlimited":
+                print(f"   ✅ Premium user has unlimited TTT")
+            else:
+                print(f"   ❌ Premium user doesn't have unlimited TTT")
+                return False
+            
+            # Verify premium status
+            if status == "premium":
+                print(f"   ✅ Correct premium status")
+            else:
+                print(f"   ❌ Wrong status: {status}")
+                return False
+            
+            return True
+        
+        return False
+
+    def test_ttt_system_integrity(self):
+        """Test TTT System Integrity - All responses use TTT terminology"""
+        print(f"\n🔍 Testing TTT System Integrity")
+        print("=" * 70)
+        
+        integrity_user = f"integrity_test_user_{int(time.time())}"
+        
+        # Test 1: Balance endpoint uses TTT terminology
+        balance_success, balance_response = self.run_test(
+            "TTT Terminology - Balance Endpoint",
+            "GET",
+            f"credits/balance/{integrity_user}",
+            200
+        )
+        
+        if balance_success:
+            required_fields = ['ttt_balance', 'currency']
+            missing_fields = [field for field in required_fields if field not in balance_response]
+            
+            if not missing_fields:
+                print(f"   ✅ Balance endpoint uses TTT terminology")
+            else:
+                print(f"   ❌ Balance endpoint missing TTT fields: {missing_fields}")
+                return False
+            
+            if balance_response.get('currency') == 'TTT':
+                print(f"   ✅ Currency field is TTT")
+            else:
+                print(f"   ❌ Currency field is not TTT")
+                return False
+        else:
+            return False
+        
+        # Test 2: Purchase endpoint uses TTT terminology
+        purchase_data = {
+            "user_session": integrity_user,
+            "ttt_amount": 5,
+            "payment_method": "stripe"
+        }
+        
+        purchase_success, purchase_response = self.run_test(
+            "TTT Terminology - Purchase Endpoint",
+            "POST",
+            "credits/purchase",
+            200,
+            data=purchase_data
+        )
+        
+        if purchase_success:
+            required_fields = ['ttt_purchased', 'currency']
+            missing_fields = [field for field in required_fields if field not in purchase_response]
+            
+            if not missing_fields:
+                print(f"   ✅ Purchase endpoint uses TTT terminology")
+            else:
+                print(f"   ❌ Purchase endpoint missing TTT fields: {missing_fields}")
+                return False
+            
+            if purchase_response.get('currency') == 'TTT':
+                print(f"   ✅ Purchase currency field is TTT")
+            else:
+                print(f"   ❌ Purchase currency field is not TTT")
+                return False
+        else:
+            return False
+        
+        # Test 3: Consumption endpoint uses TTT terminology
+        consumption_data = {
+            "user_session": integrity_user,
+            "ttt_amount": 1,
+            "activity_type": "search",
+            "description": "Integrity test consumption"
+        }
+        
+        consumption_success, consumption_response = self.run_test(
+            "TTT Terminology - Consumption Endpoint",
+            "POST",
+            "credits/consume",
+            200,
+            data=consumption_data
+        )
+        
+        if consumption_success:
+            required_fields = ['ttt_consumed', 'currency']
+            missing_fields = [field for field in required_fields if field not in consumption_response]
+            
+            if not missing_fields:
+                print(f"   ✅ Consumption endpoint uses TTT terminology")
+            else:
+                print(f"   ❌ Consumption endpoint missing TTT fields: {missing_fields}")
+                return False
+            
+            if consumption_response.get('currency') == 'TTT':
+                print(f"   ✅ Consumption currency field is TTT")
+            else:
+                print(f"   ❌ Consumption currency field is not TTT")
+                return False
+        else:
+            return False
+        
+        print(f"   ✅ All TTT system endpoints use proper TTT terminology")
+        return True
+
+    def run_all_ttt_tests(self):
+        """Run all TTT system tests"""
+        print("🚀 STARTING COMPREHENSIVE TTT (Travel Trip & Tips) TOKEN SYSTEM TESTING")
+        print("=" * 80)
+        
+        tests = [
+            ("TTT Balance Endpoint - New User Creation", self.test_ttt_balance_endpoint_new_user),
+            ("TTT Monthly Reset Mechanism", self.test_ttt_monthly_reset_mechanism),
+            ("TTT Consumption - Sufficient Balance", self.test_ttt_consumption_sufficient_balance),
+            ("TTT Consumption - Insufficient Balance", self.test_ttt_consumption_insufficient_balance),
+            ("TTT Purchase - Valid Packs", self.test_ttt_purchase_valid_packs),
+            ("TTT Purchase - Invalid Packs", self.test_ttt_purchase_invalid_packs),
+            ("Activity Generation with TTT", self.test_activity_generation_with_ttt),
+            ("Activity Generation - Insufficient TTT", self.test_activity_generation_insufficient_ttt),
+            ("Premium User TTT Bypass", self.test_premium_user_bypass),
+            ("TTT System Integrity", self.test_ttt_system_integrity)
+        ]
+        
+        passed_tests = 0
+        total_tests = len(tests)
+        
+        for test_name, test_func in tests:
+            print(f"\n📋 Running: {test_name}")
+            try:
+                if test_func():
+                    passed_tests += 1
+                    print(f"✅ {test_name} - PASSED")
+                else:
+                    print(f"❌ {test_name} - FAILED")
+            except Exception as e:
+                print(f"❌ {test_name} - ERROR: {str(e)}")
+        
+        print(f"\n📊 TTT SYSTEM TEST RESULTS")
+        print("=" * 80)
+        print(f"Tests Run: {self.tests_run}")
+        print(f"Individual API Calls Passed: {self.tests_passed}/{self.tests_run}")
+        print(f"Test Suites Passed: {passed_tests}/{total_tests}")
+        
+        success_rate = (passed_tests / total_tests) * 100
+        print(f"Success Rate: {success_rate:.1f}%")
+        
+        if passed_tests == total_tests:
+            print("🎉 ALL TTT SYSTEM TESTS PASSED!")
+            print("✅ TTT token system is working correctly")
+            print("✅ Monthly reset mechanism implemented")
+            print("✅ 1 TTT per search cost structure working")
+            print("✅ Premium user bypass functioning")
+            print("✅ French error messages and TTT terminology correct")
+            print("✅ All pricing structures (1.99€, 6.99€, 14.99€) verified")
+            return True
+        else:
+            print("❌ SOME TTT SYSTEM TESTS FAILED")
+            print(f"❌ {total_tests - passed_tests} test suite(s) need attention")
+            return False
 
 class TripteaseAPITester:
     def __init__(self, base_url="https://travel-companion-16.preview.emergentagent.com"):
