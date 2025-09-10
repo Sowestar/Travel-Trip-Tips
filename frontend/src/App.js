@@ -805,15 +805,15 @@ const FixedMonetizationButtons = ({ userSession, onShowPremiumModal, onShowTTTSh
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
+    <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3 md:flex md:z-50 hidden md:block">
       {/* TTT Credits Button - Always visible for non-premium users */}
       {!userStatus.is_premium && (
         <Button
           onClick={onShowTTTShop}
-          className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg rounded-full px-4 py-2 text-sm font-medium flex items-center gap-2 transition-all duration-200 hover:scale-105"
+          className="btn-ttt shadow-lg rounded-full px-4 py-3 text-sm font-medium flex items-center gap-2 transition-all duration-200 hover:scale-105"
           size="sm"
         >
-          <span className="bg-white text-blue-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+          <span className="ttt-counter-badge">
             {userStatus.ttt_balance}
           </span>
           TTT
@@ -824,7 +824,7 @@ const FixedMonetizationButtons = ({ userSession, onShowPremiumModal, onShowTTTSh
       {!userStatus.is_premium && (
         <Button
           onClick={onShowPremiumModal}
-          className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white shadow-lg rounded-full px-4 py-2 text-sm font-medium flex items-center gap-2 transition-all duration-200 hover:scale-105"
+          className="btn-premium shadow-lg rounded-full px-4 py-3 text-sm font-medium flex items-center gap-2 transition-all duration-200 hover:scale-105"
           size="sm"
         >
           <Crown className="h-4 w-4" />
@@ -834,7 +834,7 @@ const FixedMonetizationButtons = ({ userSession, onShowPremiumModal, onShowTTTSh
 
       {/* Premium Status Badge - Only visible for premium users */}
       {userStatus.is_premium && (
-        <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-lg rounded-full px-4 py-2 text-sm font-medium flex items-center gap-2">
+        <div className="premium-status-badge shadow-lg rounded-full px-4 py-3 text-sm font-medium flex items-center gap-2">
           <Crown className="h-4 w-4" />
           <span className="text-xs">{t('premium_user')}</span>
         </div>
