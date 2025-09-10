@@ -4049,7 +4049,7 @@ function App() {
         </Routes>
 
         {/* Mobile Navigation Bar */}
-        <MobileNavigationBar userSession={getUserSession()} />
+        <ImprovedMobileNavigation userSession={getUserSession()} />
       </BrowserRouter>
     </div>
   );
