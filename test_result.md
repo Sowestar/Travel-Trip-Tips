@@ -423,8 +423,7 @@
 
 ## test_plan:
   current_focus:
-    - "TTT Credits system implementation - Backend"
-    - "TTT Credits system implementation - Frontend"
+    - "Fix internationalization/translation issues"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -435,6 +434,7 @@
   ui_verification_completed: true
   premium_subscription_tested: true
   exclusive_tips_feature_tested: true
+  ttt_http_status_code_fixes_verified: true
 
 ## agent_communication:
     - agent: "main"
