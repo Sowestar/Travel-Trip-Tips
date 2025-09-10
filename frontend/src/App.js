@@ -1122,7 +1122,7 @@ const NoTTTLeftPage = ({ onUpgrade, onPurchaseTTT, userSession, tttBalance, days
                 className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white hover:from-yellow-600 hover:to-orange-600"
               >
                 <Crown className="h-4 w-4 mr-2" />
-                Passer à Premium - 2.99€/mois
+                Passer à Premium - 9,99€/mois
               </Button>
             </div>
           </div>
