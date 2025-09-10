@@ -456,15 +456,27 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
 
   const handlePurchaseTTT = async (amount) => {
     try {
-      await axios.post(`${API}/credits/purchase`, {
-        user_session: userSession,
-        ttt_amount: amount,
-        payment_method: "stripe"
-      });
-      toast.success(t('ttt_recharged'));
+      const packageTypeMap = {
+        5: 'ttt_5',
+        20: 'ttt_20', 
+        50: 'ttt_50'
+      };
+      
+      const packageType = packageTypeMap[amount];
+      if (!packageType) {
+        throw new Error('Invalid TTT amount');
+      }
+      
+      // Create Stripe checkout session
+      const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
+      
+      // Redirect to Stripe Checkout
+      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      
       onClose();
     } catch (error) {
-      toast.error(t('subscription_error'));
+      console.error('Error purchasing TTT:', error);
+      toast.error('Erreur lors de l\'achat des TTT');
     }
   };
 
