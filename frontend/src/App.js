@@ -36,6 +36,41 @@ import './i18n';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Initialize Stripe
+const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLIC_KEY);
+
+// Stripe Payment Service
+const StripeService = {
+  async createCheckoutSession(packageType, userSession) {
+    try {
+      const response = await axios.post(`${API}/stripe/checkout`, {
+        user_session: userSession,
+        package_type: packageType,
+        origin_url: window.location.origin
+      });
+      
+      return response.data;
+    } catch (error) {
+      console.error('Error creating checkout session:', error);
+      throw error;
+    }
+  },
+
+  async checkPaymentStatus(sessionId) {
+    try {
+      const response = await axios.get(`${API}/stripe/status/${sessionId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error checking payment status:', error);
+      throw error;
+    }
+  },
+
+  async redirectToCheckout(checkoutUrl) {
+    window.location.href = checkoutUrl;
+  }
+};
+
 // Composant d'autocomplétion Google Places
 const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className }) => {
   const { t } = useTranslation();
