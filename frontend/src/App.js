@@ -1283,6 +1283,7 @@ const HomePage = () => {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [showTTTShop, setShowTTTShop] = useState(false);
   const navigate = useNavigate();
   const userSession = getUserSession();
 
