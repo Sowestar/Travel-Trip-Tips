@@ -580,7 +580,16 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
                   plan.current ? 'bg-gray-300 text-gray-600' : 'bg-blue-600 text-white'
                 }`}
                 disabled={plan.buttonDisabled}
-                onClick={plan.type ? () => onUpgrade(plan.type) : undefined}
+                onClick={plan.type ? async () => {
+                  try {
+                    const packageType = plan.type === 'monthly' ? 'premium_monthly' : 'premium_yearly';
+                    const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
+                    await StripeService.redirectToCheckout(checkoutData.checkout_url);
+                  } catch (error) {
+                    console.error('Error subscribing to premium:', error);
+                    toast.error('Erreur lors de l\'abonnement Premium');
+                  }
+                } : undefined}
               >
                 {plan.buttonText}
               </Button>
