@@ -667,7 +667,143 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
   );
 };
 
-// TTT Header Counter Component
+// Universal Header with Premium/TTT CTAs
+const UniversalHeader = ({ userSession }) => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
+  const [showTTTShop, setShowTTTShop] = useState(false);
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
+
+  useEffect(() => {
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
+
+  const loadUserStatus = async () => {
+    try {
+      const response = await axios.get(`${API}/credits/balance/${userSession}`);
+      setUserStatus({
+        is_premium: response.data.is_premium,
+        ttt_balance: response.data.ttt_balance,
+        loading: false
+      });
+    } catch (error) {
+      console.error('Error loading user status:', error);
+      setUserStatus({ is_premium: false, ttt_balance: 0, loading: false });
+    }
+  };
+
+  const handlePremiumSubscribe = async (type) => {
+    try {
+      const packageType = type === 'monthly' ? 'premium_monthly' : 'premium_yearly';
+      const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
+      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      setShowPremiumModal(false);
+    } catch (error) {
+      console.error('Error subscribing to premium:', error);
+      toast.error('Erreur lors de l\'abonnement Premium');
+    }
+  };
+
+  if (!userSession || userStatus.loading) {
+    return null;
+  }
+
+  return (
+    <>
+      {/* Fixed Header */}
+      <div className="universal-header">
+        <div className="universal-header-content">
+          {/* Left side - Logo/Brand */}
+          <div className="universal-header-left">
+            <button 
+              onClick={() => navigate('/')}
+              className="universal-header-logo"
+            >
+              🌍 TTT
+            </button>
+          </div>
+
+          {/* Right side - CTAs */}
+          <div className="universal-header-right">
+            {/* TTT Counter/Button */}
+            {!userStatus.is_premium && (
+              <button
+                onClick={() => setShowTTTShop(true)}
+                className="universal-header-cta universal-header-cta-credits"
+              >
+                <div className="universal-header-cta-icon">💰</div>
+                <div className="universal-header-cta-content">
+                  <div className="universal-header-cta-title">{userStatus.ttt_balance} TTT</div>
+                  <div className="universal-header-cta-subtitle">Acheter des crédits</div>
+                </div>
+              </button>
+            )}
+
+            {/* Premium Button */}
+            {!userStatus.is_premium && (
+              <button
+                onClick={() => setShowPremiumModal(true)}
+                className="universal-header-cta universal-header-cta-premium"
+              >
+                <div className="universal-header-cta-icon">👑</div>
+                <div className="universal-header-cta-content">
+                  <div className="universal-header-cta-title">Premium</div>
+                  <div className="universal-header-cta-subtitle">Accès illimité</div>
+                </div>
+              </button>
+            )}
+
+            {/* Premium Badge */}
+            {userStatus.is_premium && (
+              <div className="universal-header-premium-badge">
+                <Crown className="h-4 w-4" />
+                <span className="font-semibold">Premium Actif</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Modals with proper overlay and z-index */}
+      <ModalOverlay isOpen={showTTTShop || showPremiumModal} onClose={() => {
+        setShowTTTShop(false);
+        setShowPremiumModal(false);
+      }} />
+
+      {/* TTT Shop Modal */}
+      <EnhancedTTTShopModal 
+        isOpen={showTTTShop}
+        onClose={() => setShowTTTShop(false)}
+        userSession={userSession}
+      />
+
+      {/* Premium Modal */}
+      <EnhancedPremiumModal 
+        isOpen={showPremiumModal}
+        onClose={() => setShowPremiumModal(false)}
+        onUpgrade={handlePremiumSubscribe}
+        userSession={userSession}
+      />
+    </>
+  );
+};
+
+// Modal Overlay Component
+const ModalOverlay = ({ isOpen, onClose }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div 
+      className="modal-overlay"
+      onClick={onClose}
+    />
+  );
+};
+
+// Enhanced TTT Shop Modal with better z-index and responsive design
 const TTTHeaderCounter = ({ userSession, onShowTTTShop }) => {
   const { t } = useTranslation();
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
