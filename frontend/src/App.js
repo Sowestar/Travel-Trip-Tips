@@ -583,6 +583,200 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
   );
 };
 
+// Fixed Monetization Buttons Component
+const FixedMonetizationButtons = ({ userSession, onShowPremiumModal, onShowTTTShop }) => {
+  const { t } = useTranslation();
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
+
+  useEffect(() => {
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
+
+  const loadUserStatus = async () => {
+    try {
+      const response = await axios.get(`${API}/credits/balance/${userSession}`);
+      setUserStatus({
+        is_premium: response.data.is_premium,
+        ttt_balance: response.data.ttt_balance,
+        loading: false
+      });
+    } catch (error) {
+      console.error('Error loading user status:', error);
+      setUserStatus({ is_premium: false, ttt_balance: 0, loading: false });
+    }
+  };
+
+  if (!userSession || userStatus.loading) {
+    return null;
+  }
+
+  return (
+    <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
+      {/* TTT Credits Button - Always visible for non-premium users */}
+      {!userStatus.is_premium && (
+        <Button
+          onClick={onShowTTTShop}
+          className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg rounded-full px-4 py-2 text-sm font-medium flex items-center gap-2 transition-all duration-200 hover:scale-105"
+          size="sm"
+        >
+          <span className="bg-white text-blue-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+            {userStatus.ttt_balance}
+          </span>
+          TTT
+        </Button>
+      )}
+
+      {/* Premium Button - Only visible for non-premium users */}
+      {!userStatus.is_premium && (
+        <Button
+          onClick={onShowPremiumModal}
+          className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white shadow-lg rounded-full px-4 py-2 text-sm font-medium flex items-center gap-2 transition-all duration-200 hover:scale-105"
+          size="sm"
+        >
+          <Crown className="h-4 w-4" />
+          Premium
+        </Button>
+      )}
+
+      {/* Premium Status Badge - Only visible for premium users */}
+      {userStatus.is_premium && (
+        <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-lg rounded-full px-4 py-2 text-sm font-medium flex items-center gap-2">
+          <Crown className="h-4 w-4" />
+          <span className="text-xs">{t('premium_user')}</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// TTT Shop Modal Component
+const TTTShopModal = ({ isOpen, onClose, userSession }) => {
+  const { t } = useTranslation();
+  const [userStatus, setUserStatus] = useState({ ttt_balance: 0, days_until_reset: 30 });
+
+  useEffect(() => {
+    if (isOpen && userSession) {
+      loadUserStatus();
+    }
+  }, [isOpen, userSession]);
+
+  const loadUserStatus = async () => {
+    try {
+      const response = await axios.get(`${API}/credits/balance/${userSession}`);
+      setUserStatus({
+        ttt_balance: response.data.ttt_balance,
+        days_until_reset: response.data.days_until_reset
+      });
+    } catch (error) {
+      console.error('Error loading user status:', error);
+    }
+  };
+
+  const handlePurchaseTTT = async (amount) => {
+    try {
+      await axios.post(`${API}/credits/purchase`, {
+        user_session: userSession,
+        ttt_amount: amount,
+        payment_method: "stripe"
+      });
+      toast.success(`Pack ${amount} TTT acheté !`);
+      loadUserStatus(); // Refresh balance
+    } catch (error) {
+      toast.error('Erreur lors de l\'achat');
+    }
+  };
+
+  const tttPacks = [
+    { amount: 5, price: '1.99€', searches: 5 },
+    { amount: 20, price: '6.99€', searches: 20, popular: true },
+    { amount: 50, price: '14.99€', searches: 50 }
+  ];
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-2xl">
+        <DialogHeader>
+          <DialogTitle className="text-2xl text-center flex items-center justify-center gap-2">
+            <div className="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center font-bold">
+              TTT
+            </div>
+            Boutique TTT
+          </DialogTitle>
+        </DialogHeader>
+        
+        {/* Current Status */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+          <div className="text-center">
+            <div className="text-2xl font-bold text-blue-800 mb-1">
+              {userStatus.ttt_balance} TTT restants
+            </div>
+            <div className="text-sm text-blue-600">
+              🔄 Renouvellement dans {userStatus.days_until_reset} jours (10 TTT gratuits)
+            </div>
+            <div className="text-xs text-blue-500 mt-2">
+              💡 1 recherche = 1 TTT consommé
+            </div>
+          </div>
+        </div>
+
+        {/* TTT Packs */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          {tttPacks.map((pack, index) => (
+            <div key={index} className={`relative p-4 rounded-lg border-2 ${
+              pack.popular ? 'border-green-400 bg-gradient-to-b from-green-50 to-emerald-50' : 'border-gray-200'
+            }`}>
+              {pack.popular && (
+                <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
+                  <Badge className="bg-green-500 text-white text-xs">⭐ Populaire</Badge>
+                </div>
+              )}
+              
+              <div className="text-center mb-3">
+                <div className="text-2xl font-bold text-gray-900">{pack.amount} TTT</div>
+                <div className="text-xl font-semibold text-blue-600">{pack.price}</div>
+                <div className="text-sm text-gray-600 mt-1">
+                  = {pack.searches} recherches
+                </div>
+              </div>
+              
+              <Button 
+                className={`w-full ${
+                  pack.popular ? 'bg-green-600 hover:bg-green-700' : 'bg-blue-600 hover:bg-blue-700'
+                } text-white`}
+                onClick={() => handlePurchaseTTT(pack.amount)}
+              >
+                Acheter {pack.amount} TTT
+              </Button>
+            </div>
+          ))}
+        </div>
+
+        {/* Premium Alternative */}
+        <div className="border-t pt-4">
+          <div className="text-center">
+            <p className="text-gray-600 mb-3">
+              💡 Ou passez à <strong>Premium</strong> pour un accès illimité !
+            </p>
+            <Button 
+              variant="outline"
+              className="text-yellow-600 border-yellow-400 hover:bg-yellow-50"
+              onClick={() => {
+                onClose();
+                // This will be handled by parent component
+              }}
+            >
+              <Crown className="h-4 w-4 mr-2" />
+              Découvrir Premium
+            </Button>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
 // No TTT Left Page Component
 const NoTTTLeftPage = ({ onUpgrade, onPurchaseTTT, userSession, tttBalance, daysUntilReset }) => {
   const { t } = useTranslation();
