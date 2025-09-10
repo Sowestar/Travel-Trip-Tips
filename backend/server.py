@@ -4208,6 +4208,58 @@ async def process_successful_payment(payment_transaction: dict, status_response)
     except Exception as e:
         logging.error(f"Error processing successful payment: {e}")
 
+@api_router.delete("/user/reset/{user_session}")
+async def reset_user_account(user_session: str):
+    """Reset user account to default state (development/debug endpoint)"""
+    try:
+        logging.info(f"Resetting user account: {user_session}")
+        
+        # Delete premium subscription
+        await db.premium_subscriptions.delete_many({"user_session": user_session})
+        
+        # Reset user credits to default
+        user_credits_obj = UserCredits(user_session=user_session)
+        user_credits_dict = user_credits_obj.dict()
+        user_credits_dict['created_at'] = user_credits_dict['created_at'].isoformat()
+        user_credits_dict['updated_at'] = user_credits_dict['updated_at'].isoformat()
+        
+        await db.user_credits.replace_one(
+            {"user_session": user_session},
+            user_credits_dict,
+            upsert=True
+        )
+        
+        # Delete payment transactions
+        await db.payment_transactions.delete_many({"user_session": user_session})
+        
+        # Delete credit transactions  
+        await db.credit_transactions.delete_many({"user_session": user_session})
+        
+        # Delete search history
+        await db.search_history.delete_many({"user_session": user_session})
+        
+        # Delete favorites
+        await db.favorites.delete_many({"user_session": user_session})
+        
+        logging.info(f"Successfully reset user account: {user_session}")
+        
+        return {
+            "success": True,
+            "message": f"User account {user_session} has been reset to default state",
+            "reset_data": {
+                "ttt_balance": 10,
+                "is_premium": False,
+                "premium_subscription": "deleted",
+                "payment_history": "cleared",
+                "search_history": "cleared",
+                "favorites": "cleared"
+            }
+        }
+        
+    except Exception as e:
+        logging.error(f"Error resetting user account {user_session}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @api_router.post("/translate")
 async def translate_text(text: str, target_language: str = "fr"):
     try:
