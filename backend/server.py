@@ -3760,6 +3760,43 @@ async def give_daily_free_credits(user_session: str):
     except Exception as e:
         logging.error(f"Error giving daily free credits: {e}")
 
+async def give_monthly_ttt_reset(user_session: str):
+    """Give monthly TTT reset to a user"""
+    try:
+        monthly_ttt = 10  # Monthly TTT allowance
+        now = datetime.now(timezone.utc)
+        
+        # Update user credits with monthly reset
+        result = await db.user_credits.update_one(
+            {"user_session": user_session},
+            {
+                "$set": {
+                    "ttt_balance": monthly_ttt,
+                    "last_monthly_reset_date": now.isoformat(),
+                    "updated_at": now.isoformat()
+                }
+            },
+            upsert=True
+        )
+        
+        # Log transaction
+        transaction = CreditTransaction(
+            user_session=user_session,
+            transaction_type="monthly_reset",
+            ttt_amount=monthly_ttt,
+            description="Monthly TTT reset"
+        )
+        
+        transaction_dict = transaction.dict()
+        transaction_dict['created_at'] = transaction_dict['created_at'].isoformat()
+        
+        await db.credit_transactions.insert_one(transaction_dict)
+        
+        logging.info(f"Reset TTT balance to {monthly_ttt} for user {user_session}")
+        
+    except Exception as e:
+        logging.error(f"Error giving monthly TTT reset: {e}")
+
 @api_router.post("/translate")
 async def translate_text(text: str, target_language: str = "fr"):
     try:
