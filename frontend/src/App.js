@@ -618,7 +618,7 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
                   }
                 } : undefined}
               >
-                {plan.buttonText}
+                {plan.cta || plan.buttonText}
               </Button>
             </div>
           ))}
