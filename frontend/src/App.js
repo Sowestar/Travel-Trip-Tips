@@ -3168,15 +3168,10 @@ const ResultsPage = () => {
           <AdMobBanner type="banner" className="rounded-lg" />
         </div>
 
-        {/* Fixed Monetization Buttons */}
-        <FixedMonetizationButtons 
-          userSession={userSession}
-          onShowPremiumModal={() => setShowPremiumModal(true)}
-          onShowTTTShop={() => setShowTTTShop(true)}
-        />
-          </div>
+        {/* Fixed Monetization Buttons - REMOVED (replaced by Action Bar and Mobile Nav) */}
         </div>
       </div>
+    </div>
       
       {/* Premium Modal */}
       <PremiumPricingModal 
