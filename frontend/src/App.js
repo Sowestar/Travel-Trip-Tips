@@ -851,6 +851,196 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
   );
 };
 
+// Payment Success Page Component
+const PaymentSuccessPage = () => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [paymentStatus, setPaymentStatus] = useState('checking');
+  const [paymentDetails, setPaymentDetails] = useState(null);
+
+  useEffect(() => {
+    checkPaymentStatus();
+  }, []);
+
+  const checkPaymentStatus = async () => {
+    try {
+      // Get session_id from URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const sessionId = urlParams.get('session_id');
+      
+      if (!sessionId) {
+        setPaymentStatus('error');
+        return;
+      }
+
+      // Poll payment status with retry mechanism
+      let attempts = 0;
+      const maxAttempts = 10;
+      const pollInterval = 2000; // 2 seconds
+
+      const pollStatus = async () => {
+        try {
+          const statusData = await StripeService.checkPaymentStatus(sessionId);
+          
+          if (statusData.payment_status === 'paid') {
+            setPaymentStatus('success');
+            setPaymentDetails(statusData);
+            return;
+          } else if (statusData.status === 'expired') {
+            setPaymentStatus('expired');
+            return;
+          }
+
+          // Continue polling if payment is still processing
+          attempts++;
+          if (attempts < maxAttempts) {
+            setTimeout(pollStatus, pollInterval);
+          } else {
+            setPaymentStatus('timeout');
+          }
+        } catch (error) {
+          console.error('Error checking payment status:', error);
+          setPaymentStatus('error');
+        }
+      };
+
+      await pollStatus();
+    } catch (error) {
+      console.error('Error in payment status check:', error);
+      setPaymentStatus('error');
+    }
+  };
+
+  const getStatusMessage = () => {
+    switch (paymentStatus) {
+      case 'checking':
+        return {
+          icon: '⏳',
+          title: 'Vérification du paiement...',
+          message: 'Veuillez patienter pendant que nous confirmons votre paiement.',
+          color: 'text-blue-600'
+        };
+      case 'success':
+        return {
+          icon: '✅',
+          title: 'Paiement réussi !',
+          message: paymentDetails?.metadata?.payment_type === 'ttt_purchase' 
+            ? `Vos TTT ont été ajoutés à votre compte !`
+            : 'Votre abonnement Premium est maintenant actif !',
+          color: 'text-green-600'
+        };
+      case 'expired':
+        return {
+          icon: '⏰',
+          title: 'Session expirée',
+          message: 'La session de paiement a expiré. Veuillez réessayer.',
+          color: 'text-orange-600'
+        };
+      case 'timeout':
+        return {
+          icon: '⏱️',
+          title: 'Délai d\'attente dépassé',
+          message: 'La vérification prend plus de temps que prévu. Vérifiez votre email pour la confirmation.',
+          color: 'text-yellow-600'
+        };
+      default:
+        return {
+          icon: '❌',
+          title: 'Erreur de paiement',
+          message: 'Une erreur est survenue lors du traitement de votre paiement.',
+          color: 'text-red-600'
+        };
+    }
+  };
+
+  const statusInfo = getStatusMessage();
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+      <Card className="w-full max-w-2xl text-center">
+        <CardContent className="p-8">
+          <div className="text-6xl mb-4">{statusInfo.icon}</div>
+          <h1 className={`text-3xl font-bold mb-4 ${statusInfo.color}`}>
+            {statusInfo.title}
+          </h1>
+          <p className="text-lg text-gray-600 mb-8">
+            {statusInfo.message}
+          </p>
+
+          {paymentStatus === 'success' && paymentDetails && (
+            <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+              <div className="text-green-800">
+                <h3 className="font-semibold mb-2">Détails du paiement</h3>
+                <p>Montant : {(paymentDetails.amount_total / 100).toFixed(2)} {paymentDetails.currency.toUpperCase()}</p>
+                {paymentDetails.metadata?.payment_type === 'ttt_purchase' && (
+                  <p>TTT ajoutés : {paymentDetails.metadata?.ttt_amount}</p>
+                )}
+                {paymentDetails.metadata?.payment_type === 'subscription' && (
+                  <p>Type d'abonnement : {paymentDetails.metadata?.package_type}</p>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className="flex gap-4 justify-center">
+            <Button 
+              onClick={() => navigate('/')}
+              className="bg-blue-600 text-white hover:bg-blue-700"
+            >
+              Accueil
+            </Button>
+            {paymentStatus === 'success' && (
+              <Button 
+                onClick={() => navigate('/profile')}
+                className="bg-green-600 text-white hover:bg-green-700"
+              >
+                Mon Profil
+              </Button>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+// Payment Cancelled Page Component  
+const PaymentCancelledPage = () => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-red-50 to-orange-100 flex items-center justify-center p-4">
+      <Card className="w-full max-w-2xl text-center">
+        <CardContent className="p-8">
+          <div className="text-6xl mb-4">❌</div>
+          <h1 className="text-3xl font-bold text-red-600 mb-4">
+            Paiement annulé
+          </h1>
+          <p className="text-lg text-gray-600 mb-8">
+            Votre paiement a été annulé. Aucun montant n'a été débité.
+          </p>
+
+          <div className="flex gap-4 justify-center">
+            <Button 
+              onClick={() => navigate('/')}
+              className="bg-blue-600 text-white hover:bg-blue-700"
+            >
+              Accueil
+            </Button>
+            <Button 
+              onClick={() => window.history.back()}
+              variant="outline"
+            >
+              Retour
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
 // No TTT Left Page Component
 const NoTTTLeftPage = ({ onUpgrade, onPurchaseTTT, userSession, tttBalance, daysUntilReset }) => {
   const { t } = useTranslation();
