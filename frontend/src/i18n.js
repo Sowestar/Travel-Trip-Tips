@@ -623,6 +623,14 @@ const resources = {
       "pack_50_ttt": "50 TTT Pack - $14.99",
       "no_ttt_left": "Out of TTT!",
       "recharge_or_upgrade": "Recharge your TTT or upgrade to Premium for unlimited access",
+      "monthly_ttt_allowance": "10 TTT per month",
+      "ttt_shop": "TTT Shop",
+      "current_ttt_balance": "Current TTT balance",
+      "searches_remaining": "searches remaining",
+      "per_month": "per month",
+      "per_year": "per year",
+      "no_ads": "No ads",
+      "savings": "Savings",
       
       // Monetization
       "monetization": "Monetization",
