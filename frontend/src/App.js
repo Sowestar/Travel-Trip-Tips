@@ -2268,6 +2268,9 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
+      {/* Universal Header */}
+      <UniversalHeader userSession={userSession} />
+      
       <div className="flex justify-between items-center p-4">
         <LanguageSelector />
         {!authLoading && (
@@ -2294,14 +2297,6 @@ const HomePage = () => {
       </div>
       
       <div className="container mx-auto px-4 py-12">
-        {/* TTT Header Counter */}
-        <div className="flex justify-end mb-4">
-          <TTTHeaderCounter 
-            userSession={userSession}
-            onShowTTTShop={() => setShowTTTShop(true)}
-          />
-        </div>
-
         <div className="text-center mb-12 animate-slide-in">
           <TTTLogo />
           <p className="tagline max-w-2xl mx-auto">
