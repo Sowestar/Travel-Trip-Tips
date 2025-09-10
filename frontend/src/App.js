@@ -691,6 +691,7 @@ const FixedMonetizationButtons = ({ userSession, onShowPremiumModal, onShowTTTSh
 const TTTShopModal = ({ isOpen, onClose, userSession }) => {
   const { t } = useTranslation();
   const [userStatus, setUserStatus] = useState({ ttt_balance: 0, days_until_reset: 30 });
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (isOpen && userSession) {
