@@ -336,7 +336,7 @@
 
   - task: "TTT Credits system implementation - Backend"
     implemented: true
-    working: false
+    working: true
     file: "server.py"
     stuck_count: 1
     priority: "high"
@@ -348,6 +348,9 @@
         - working: false
         - agent: "testing"
         - comment: "❌ CRITICAL ISSUE FOUND - TTT system has HTTP status code problems: 1) /api/credits/consume returns 500 instead of 402 for insufficient TTT, 2) /api/credits/purchase returns 500 instead of 400 for invalid pack sizes, 3) /api/generate-activities returns 500 instead of 402 for insufficient TTT. ROOT CAUSE: Generic exception handlers in all three endpoints catch HTTPException and re-raise as 500 errors. CORE FUNCTIONALITY WORKING: ✅ New users get exactly 10 TTT, ✅ Monthly reset mechanism (30-day cycles), ✅ 1 TTT per search cost, ✅ Premium user bypass, ✅ TTT terminology and French messages, ✅ Valid pack pricing (1.99€, 6.99€, 14.99€), ✅ Activity generation consumes 1 TTT. SUCCESS RATE: 70% (7/10 test suites passed). URGENT FIX NEEDED: Modify exception handling in generate_activities(), consume_credits(), and purchase_credits() to let HTTPException pass through while only catching other exceptions."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ FIXED - TTT system HTTP status code issues resolved! Comprehensive testing confirms all requested fixes working correctly: 1) TTT Consumption with insufficient balance now returns HTTP 402 (not 500) with proper insufficient_ttt error and French message, 2) TTT Purchase with invalid pack sizes now returns HTTP 400 (not 500) with invalid_pack_size error listing valid packs [5, 20, 50], 3) Activity Generation with insufficient TTT now returns HTTP 402 (not 500) with proper French error message about insufficient TTT, 4) Complete TTT Flow tested: New user (10 TTT) -> Generate activity (consumes 1 TTT, leaves 9 TTT) -> Multiple searches until depleted -> 402 error -> Purchase TTT pack -> Continue searching, 5) Premium users correctly bypass TTT consumption with unlimited access. All HTTP status codes now correct: 402 for insufficient TTT, 400 for invalid packs, 200 for successful operations. French error messages with TTT terminology working perfectly. Exception handling fixed in all three endpoints (generate_activities, consume_credits, purchase_credits) to preserve HTTPException status codes while catching other exceptions as 500."
 
   - task: "TTT Credits system implementation - Frontend"
     implemented: true
