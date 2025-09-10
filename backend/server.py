@@ -2820,7 +2820,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
         user_session = request.profile.user_session
         
         # Check credits and premium status before generating activities
-        credits_needed = 10  # Cost for activity generation
+        credits_needed = 1  # Cost for activity generation: 1 TTT
         
         # Check if user is premium
         premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
