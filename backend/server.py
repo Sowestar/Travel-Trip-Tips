@@ -3657,10 +3657,23 @@ async def consume_credits(request: CreditConsumptionRequest):
 
 @api_router.post("/credits/purchase")
 async def purchase_credits(request: CreditPurchaseRequest):
-    """Purchase credits (simplified version - in production would integrate with Stripe)"""
+    """Purchase TTT packs (5, 20, or 50 TTT)"""
     try:
         user_session = request.user_session
-        credits_to_add = request.credits_amount
+        ttt_to_add = request.ttt_amount
+        
+        # Validate TTT pack sizes
+        valid_packs = [5, 20, 50]
+        if ttt_to_add not in valid_packs:
+            raise HTTPException(
+                status_code=400,
+                detail={
+                    "error": "invalid_pack_size",
+                    "message": f"Pack TTT invalide. Packs disponibles : {valid_packs}",
+                    "valid_packs": valid_packs,
+                    "currency": "TTT"
+                }
+            )
         
         # Get user credits
         user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
@@ -3675,28 +3688,32 @@ async def purchase_credits(request: CreditPurchaseRequest):
             await db.user_credits.insert_one(user_credits_dict)
             user_credits = user_credits_dict
         
-        # Add credits
-        current_balance = user_credits.get('credits_balance', 0)
-        new_balance = current_balance + credits_to_add
-        total_purchased = user_credits.get('total_credits_purchased', 0) + credits_to_add
+        # Add TTT
+        current_balance = user_credits.get('ttt_balance', 0)
+        new_balance = current_balance + ttt_to_add
+        total_purchased = user_credits.get('total_ttt_purchased', 0) + ttt_to_add
         
         await db.user_credits.update_one(
             {"user_session": user_session},
             {
                 "$set": {
-                    "credits_balance": new_balance,
-                    "total_credits_purchased": total_purchased,
+                    "ttt_balance": new_balance,
+                    "total_ttt_purchased": total_purchased,
                     "updated_at": datetime.now(timezone.utc).isoformat()
                 }
             }
         )
         
+        # Calculate pack pricing (example prices)
+        pack_prices = {5: "1.99€", 20: "6.99€", 50: "14.99€"}
+        pack_price = pack_prices.get(ttt_to_add, "N/A")
+        
         # Log transaction
         transaction = CreditTransaction(
             user_session=user_session,
             transaction_type="purchase",
-            credits_amount=credits_to_add,
-            description=f"Purchased {credits_to_add} credits"
+            ttt_amount=ttt_to_add,
+            description=f"Purchased {ttt_to_add} TTT pack for {pack_price}"
         )
         
         transaction_dict = transaction.dict()
@@ -3706,14 +3723,16 @@ async def purchase_credits(request: CreditPurchaseRequest):
         
         return {
             "success": True,
-            "credits_purchased": credits_to_add,
+            "ttt_purchased": ttt_to_add,
+            "pack_price": pack_price,
             "new_balance": new_balance,
             "total_purchased": total_purchased,
-            "message": f"Successfully purchased {credits_to_add} credits"
+            "message": f"Pack {ttt_to_add} TTT acheté pour {pack_price} ! Nouveau solde : {new_balance} TTT",
+            "currency": "TTT"
         }
         
     except Exception as e:
-        logging.error(f"Error purchasing credits: {e}")
+        logging.error(f"Error purchasing TTT: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @api_router.get("/credits/transactions/{user_session}")
