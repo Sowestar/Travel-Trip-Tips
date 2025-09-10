@@ -3262,6 +3262,8 @@ async def generate_activities(request: GenerateActivitiesRequest):
         
         return GenerateActivitiesResponse(activities=activities)
     
+    except HTTPException:
+        raise  # Re-raise HTTPException to preserve status codes (like 402 for insufficient TTT)
     except Exception as e:
         logging.error(f"Error generating activities: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Erreur lors de la génération des activités: {str(e)}")
