@@ -453,6 +453,7 @@
   premium_subscription_tested: true
   exclusive_tips_feature_tested: true
   ttt_http_status_code_fixes_verified: true
+  stripe_payment_integration_tested: true
 
 ## agent_communication:
     - agent: "main"
