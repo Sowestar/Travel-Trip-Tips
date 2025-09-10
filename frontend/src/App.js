@@ -553,7 +553,8 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
       ],
       buttonText: t('choose_plan'),
       buttonDisabled: false,
-      type: 'yearly'
+      type: 'yearly',
+      cta: "Passer en Premium (illimité) – 79,99€/an"
     }
   ];
 
