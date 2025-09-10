@@ -2453,6 +2453,34 @@ const ProfilePage = () => {
                 </CardContent>
               </Card>
               
+              {/* Debug: Reset Account Button */}
+              <Card className="mt-6">
+                <CardContent className="p-4">
+                  <h3 className="text-sm font-semibold text-gray-700 mb-2">🔧 Debug - Réinitialisation compte</h3>
+                  <Button
+                    onClick={async () => {
+                      if (window.confirm('Êtes-vous sûr de vouloir réinitialiser votre compte ? Cela supprimera toutes vos données (Premium, TTT, historique, favoris).')) {
+                        try {
+                          await resetUserAccount();
+                          toast.success('Compte réinitialisé avec succès !');
+                        } catch (error) {
+                          console.error('Reset error:', error);
+                          toast.error('Erreur lors de la réinitialisation');
+                        }
+                      }
+                    }}
+                    variant="outline"
+                    size="sm"
+                    className="text-red-600 border-red-300 hover:bg-red-50 w-full"
+                  >
+                    🗑️ Réinitialiser mon compte
+                  </Button>
+                  <p className="text-xs text-gray-500 mt-2">
+                    Remet le compte à 0 : 10 TTT, pas de Premium, historique effacé
+                  </p>
+                </CardContent>
+              </Card>
+              
               {/* Desktop AdMob Banner - Only show on desktop */}
               <div className="mt-6 hidden md:block">
                 <AdMobBanner type="large" className="rounded-lg" />
