@@ -637,8 +637,7 @@ const resources = {
       "current_plan": "Current plan",
       "upgrade_now": "Upgrade to Premium now",
       "initially": "initially",
-      "basic_features": "Basic features",
-      "monthly_ttt_allowance": "10 TTT per month"
+      "basic_features": "Basic features"
     }
   },
   es: {
