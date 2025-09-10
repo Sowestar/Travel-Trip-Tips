@@ -2575,6 +2575,18 @@ const ResultsPage = () => {
                 </CardContent>
               </Card>
             )}
+
+        {/* Bandeau AdMob */}
+        <div className="mt-8">
+          <AdMobBanner type="banner" className="rounded-lg" />
+        </div>
+
+        {/* Fixed Monetization Buttons */}
+        <FixedMonetizationButtons 
+          userSession={userSession}
+          onShowPremiumModal={() => setShowPremiumModal(true)}
+          onShowTTTShop={() => setShowTTTShop(true)}
+        />
           </div>
         </div>
       </div>
@@ -2584,6 +2596,13 @@ const ResultsPage = () => {
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
         onUpgrade={handlePremiumSubscribe}
+        userSession={userSession}
+      />
+
+      {/* TTT Shop Modal */}
+      <TTTShopModal 
+        isOpen={showTTTShop}
+        onClose={() => setShowTTTShop(false)}
         userSession={userSession}
       />
     </div>
