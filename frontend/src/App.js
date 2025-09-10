@@ -211,14 +211,39 @@ function debounce(func, wait) {
   };
 }
 
-// Generate unique session ID
+// Helper functions
 const getUserSession = () => {
-  let session = localStorage.getItem('triptease_session');
+  let session = localStorage.getItem('user_session');
   if (!session) {
-    session = 'user_' + Math.random().toString(36).substr(2, 9);
-    localStorage.setItem('triptease_session', session);
+    session = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    localStorage.setItem('user_session', session);
   }
   return session;
+};
+
+const clearUserData = () => {
+  localStorage.removeItem('user_session');
+  localStorage.removeItem('triptease_destination');
+  localStorage.removeItem('user_profile');
+  localStorage.removeItem('premium_status');
+  localStorage.removeItem('user_credits');
+  // Force page reload to reset everything
+  window.location.reload();
+};
+
+// Add debug function for development
+const resetUserAccount = async () => {
+  const userSession = getUserSession();
+  try {
+    // Reset backend data
+    await axios.delete(`${API}/user/reset/${userSession}`);
+    // Clear local storage
+    clearUserData();
+  } catch (error) {
+    console.error('Error resetting account:', error);
+    // Force clear anyway
+    clearUserData();
+  }
 };
 
 // Google AdSense Banner Component (Real Implementation)
