@@ -2047,6 +2047,7 @@ const ResultsPage = () => {
   const [mapCenter, setMapCenter] = useState([48.8566, 2.3522]);
   const [aiRecommendations, setAiRecommendations] = useState([]);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [showTTTShop, setShowTTTShop] = useState(false);
 
   useEffect(() => {
     loadActivities();
