@@ -336,15 +336,18 @@
 
   - task: "TTT Credits system implementation - Backend"
     implemented: true
-    working: "NA"
+    working: false
     file: "server.py"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
         - comment: "UPGRADED TO TTT SYSTEM - Completely revamped credits system to TTT (Travel Trip & Tips) tokens: Changed UserCredits model to use ttt_balance (10 default), monthly_free_ttt (10 per month), last_monthly_reset_date for 30-day cycles instead of daily. Updated all endpoints - /api/credits/balance returns TTT terminology with days_until_reset, can_search based on 1 TTT per search. /api/credits/consume uses ttt_needed, returns French messages, HTTP 402 for insufficient_ttt error. /api/credits/purchase validates TTT packs (5, 20, 50) with pricing (1.99€, 6.99€, 14.99€). /api/generate-activities now costs 1 TTT instead of 10 credits. Added give_monthly_ttt_reset() function for 30-day cycles. All transaction logging updated to use ttt_amount."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL ISSUE FOUND - TTT system has HTTP status code problems: 1) /api/credits/consume returns 500 instead of 402 for insufficient TTT, 2) /api/credits/purchase returns 500 instead of 400 for invalid pack sizes, 3) /api/generate-activities returns 500 instead of 402 for insufficient TTT. ROOT CAUSE: Generic exception handlers in all three endpoints catch HTTPException and re-raise as 500 errors. CORE FUNCTIONALITY WORKING: ✅ New users get exactly 10 TTT, ✅ Monthly reset mechanism (30-day cycles), ✅ 1 TTT per search cost, ✅ Premium user bypass, ✅ TTT terminology and French messages, ✅ Valid pack pricing (1.99€, 6.99€, 14.99€), ✅ Activity generation consumes 1 TTT. SUCCESS RATE: 70% (7/10 test suites passed). URGENT FIX NEEDED: Modify exception handling in generate_activities(), consume_credits(), and purchase_credits() to let HTTPException pass through while only catching other exceptions."
 
   - task: "TTT Credits system implementation - Frontend"
     implemented: true
