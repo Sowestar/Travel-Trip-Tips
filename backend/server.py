@@ -3907,6 +3907,307 @@ async def give_monthly_ttt_reset(user_session: str):
     except Exception as e:
         logging.error(f"Error giving monthly TTT reset: {e}")
 
+# Stripe Payment Endpoints
+@api_router.post("/stripe/checkout", response_model=StripeCheckoutResponse)
+async def create_stripe_checkout(request: StripeCheckoutRequest, http_request: Request):
+    """Create Stripe checkout session for TTT purchase or Premium subscription"""
+    try:
+        user_session = request.user_session
+        package_type = request.package_type
+        origin_url = request.origin_url
+        
+        # Validate package type
+        if package_type not in PAYMENT_PACKAGES:
+            raise HTTPException(status_code=400, detail=f"Invalid package type: {package_type}")
+        
+        package = PAYMENT_PACKAGES[package_type]
+        
+        if not stripe_api_key:
+            raise HTTPException(status_code=500, detail="Stripe not configured")
+        
+        # Initialize Stripe checkout with webhook URL
+        host_url = str(http_request.base_url).rstrip('/')
+        webhook_url = f"{host_url}/api/webhook/stripe"
+        stripe_checkout_instance = StripeCheckout(api_key=stripe_api_key, webhook_url=webhook_url)
+        
+        # Create success and cancel URLs
+        success_url = f"{origin_url}/payment-success?session_id={{CHECKOUT_SESSION_ID}}"
+        cancel_url = f"{origin_url}/payment-cancelled"
+        
+        # Prepare metadata
+        metadata = {
+            "user_session": user_session,
+            "package_type": package_type,
+            "payment_type": package["type"],
+            "source": "ttt_app"
+        }
+        
+        if package["type"] == "ttt_purchase":
+            metadata["ttt_amount"] = str(package["ttt_amount"])
+        
+        # Create checkout session request
+        checkout_request = CheckoutSessionRequest(
+            amount=package["amount"],
+            currency=package["currency"],
+            success_url=success_url,
+            cancel_url=cancel_url,
+            metadata=metadata
+        )
+        
+        # Create checkout session
+        session_response = await stripe_checkout_instance.create_checkout_session(checkout_request)
+        
+        # Create payment transaction record
+        payment_transaction = PaymentTransaction(
+            user_session=user_session,
+            stripe_session_id=session_response.session_id,
+            payment_type=package["type"],
+            amount=package["amount"],
+            currency=package["currency"],
+            status="pending",
+            payment_status="unpaid",
+            metadata=metadata
+        )
+        
+        transaction_dict = payment_transaction.dict()
+        transaction_dict['created_at'] = transaction_dict['created_at'].isoformat()
+        transaction_dict['updated_at'] = transaction_dict['updated_at'].isoformat()
+        
+        await db.payment_transactions.insert_one(transaction_dict)
+        
+        logging.info(f"Created Stripe checkout for user {user_session}, package {package_type}, session {session_response.session_id}")
+        
+        return StripeCheckoutResponse(
+            checkout_url=session_response.url,
+            session_id=session_response.session_id
+        )
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logging.error(f"Error creating Stripe checkout: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/stripe/status/{session_id}")
+async def get_stripe_payment_status(session_id: str):
+    """Get Stripe payment status and update user account"""
+    try:
+        if not stripe_api_key:
+            raise HTTPException(status_code=500, detail="Stripe not configured")
+        
+        # Initialize Stripe checkout (webhook URL not needed for status check)
+        stripe_checkout_instance = StripeCheckout(api_key=stripe_api_key, webhook_url="https://placeholder.com")
+        
+        # Get checkout status from Stripe
+        status_response = await stripe_checkout_instance.get_checkout_status(session_id)
+        
+        # Get payment transaction record
+        payment_transaction = await db.payment_transactions.find_one(
+            {"stripe_session_id": session_id}, 
+            {"_id": 0}
+        )
+        
+        if not payment_transaction:
+            raise HTTPException(status_code=404, detail="Payment transaction not found")
+        
+        # Update transaction status
+        new_status = status_response.status
+        new_payment_status = status_response.payment_status
+        
+        await db.payment_transactions.update_one(
+            {"stripe_session_id": session_id},
+            {
+                "$set": {
+                    "status": new_status,
+                    "payment_status": new_payment_status,
+                    "updated_at": datetime.now(timezone.utc).isoformat()
+                }
+            }
+        )
+        
+        # If payment successful and not already processed
+        if (new_payment_status == "paid" and 
+            payment_transaction.get("payment_status") != "paid"):
+            
+            await process_successful_payment(payment_transaction, status_response)
+        
+        return {
+            "session_id": session_id,
+            "status": new_status,
+            "payment_status": new_payment_status,
+            "amount_total": status_response.amount_total,
+            "currency": status_response.currency,
+            "metadata": status_response.metadata
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logging.error(f"Error checking Stripe payment status: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/webhook/stripe")
+async def stripe_webhook_handler(request: Request):
+    """Handle Stripe webhooks"""
+    try:
+        if not stripe_api_key:
+            raise HTTPException(status_code=500, detail="Stripe not configured")
+        
+        # Get request body and signature
+        body = await request.body()
+        signature = request.headers.get("Stripe-Signature")
+        
+        if not signature:
+            raise HTTPException(status_code=400, detail="Missing Stripe signature")
+        
+        # Initialize Stripe checkout
+        host_url = str(request.base_url).rstrip('/')
+        webhook_url = f"{host_url}/api/webhook/stripe"
+        stripe_checkout_instance = StripeCheckout(api_key=stripe_api_key, webhook_url=webhook_url)
+        
+        # Handle webhook
+        webhook_response = await stripe_checkout_instance.handle_webhook(body, signature)
+        
+        # Process webhook events
+        if webhook_response.event_type in ["checkout.session.completed", "payment_intent.succeeded"]:
+            session_id = webhook_response.session_id
+            
+            # Get payment transaction
+            payment_transaction = await db.payment_transactions.find_one(
+                {"stripe_session_id": session_id}, 
+                {"_id": 0}
+            )
+            
+            if payment_transaction and webhook_response.payment_status == "paid":
+                # Update transaction status
+                await db.payment_transactions.update_one(
+                    {"stripe_session_id": session_id},
+                    {
+                        "$set": {
+                            "status": "completed",
+                            "payment_status": "paid",
+                            "updated_at": datetime.now(timezone.utc).isoformat()
+                        }
+                    }
+                )
+                
+                # Process successful payment if not already processed
+                if payment_transaction.get("payment_status") != "paid":
+                    class MockStatusResponse:
+                        def __init__(self, metadata):
+                            self.metadata = metadata
+                    
+                    mock_status = MockStatusResponse(webhook_response.metadata)
+                    await process_successful_payment(payment_transaction, mock_status)
+        
+        return {"status": "success", "event_type": webhook_response.event_type}
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logging.error(f"Error handling Stripe webhook: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+async def process_successful_payment(payment_transaction: dict, status_response):
+    """Process successful payment and update user account"""
+    try:
+        user_session = payment_transaction["user_session"]
+        payment_type = payment_transaction["payment_type"]
+        metadata = status_response.metadata or payment_transaction.get("metadata", {})
+        
+        if payment_type == "ttt_purchase":
+            # Add TTT tokens to user account
+            ttt_amount = int(metadata.get("ttt_amount", 0))
+            
+            if ttt_amount > 0:
+                # Get current TTT balance
+                user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
+                
+                if not user_credits:
+                    # Create new user credits record
+                    user_credits_obj = UserCredits(user_session=user_session)
+                    user_credits_dict = user_credits_obj.dict()
+                    user_credits_dict['created_at'] = user_credits_dict['created_at'].isoformat()
+                    user_credits_dict['updated_at'] = user_credits_dict['updated_at'].isoformat()
+                    
+                    await db.user_credits.insert_one(user_credits_dict)
+                    user_credits = user_credits_dict
+                
+                # Add purchased TTT
+                current_balance = user_credits.get('ttt_balance', 0)
+                new_balance = current_balance + ttt_amount
+                total_purchased = user_credits.get('total_ttt_purchased', 0) + ttt_amount
+                
+                await db.user_credits.update_one(
+                    {"user_session": user_session},
+                    {
+                        "$set": {
+                            "ttt_balance": new_balance,
+                            "total_ttt_purchased": total_purchased,
+                            "updated_at": datetime.now(timezone.utc).isoformat()
+                        }
+                    }
+                )
+                
+                # Log transaction
+                transaction = CreditTransaction(
+                    user_session=user_session,
+                    transaction_type="purchase",
+                    ttt_amount=ttt_amount,
+                    description=f"Purchased {ttt_amount} TTT via Stripe"
+                )
+                
+                transaction_dict = transaction.dict()
+                transaction_dict['created_at'] = transaction_dict['created_at'].isoformat()
+                
+                await db.credit_transactions.insert_one(transaction_dict)
+                
+                logging.info(f"Added {ttt_amount} TTT to user {user_session} via Stripe payment")
+        
+        elif payment_type == "subscription":
+            # Activate Premium subscription
+            package_type = metadata.get("package_type", "premium_monthly")
+            
+            # Calculate subscription period
+            now = datetime.now(timezone.utc)
+            if package_type == "premium_yearly":
+                end_date = now + timedelta(days=365)
+                subscription_type = "yearly"
+            else:
+                end_date = now + timedelta(days=30)
+                subscription_type = "monthly"
+            
+            # Create or update premium subscription
+            premium_subscription = PremiumSubscription(
+                user_session=user_session,
+                subscription_type=subscription_type,
+                start_date=now,
+                end_date=end_date,
+                is_active=True
+            )
+            
+            subscription_dict = premium_subscription.dict()
+            subscription_dict['start_date'] = subscription_dict['start_date'].isoformat()
+            subscription_dict['end_date'] = subscription_dict['end_date'].isoformat()
+            
+            await db.premium_subscriptions.replace_one(
+                {"user_session": user_session},
+                subscription_dict,
+                upsert=True
+            )
+            
+            # Update user credits to mark as premium
+            await db.user_credits.update_one(
+                {"user_session": user_session},
+                {"$set": {"is_premium": True}},
+                upsert=True
+            )
+            
+            logging.info(f"Activated {subscription_type} Premium subscription for user {user_session} via Stripe payment")
+        
+    except Exception as e:
+        logging.error(f"Error processing successful payment: {e}")
+
 @api_router.post("/translate")
 async def translate_text(text: str, target_language: str = "fr"):
     try:
