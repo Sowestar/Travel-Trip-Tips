@@ -3889,6 +3889,9 @@ function App() {
           <Route path="/payment-success" element={<PaymentSuccessPage />} />
           <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
         </Routes>
+
+        {/* Mobile Navigation Bar */}
+        <MobileNavigationBar userSession={getUserSession()} />
       </BrowserRouter>
     </div>
   );
