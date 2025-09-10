@@ -3783,7 +3783,7 @@ async def purchase_credits(request: CreditPurchaseRequest):
         )
         
         # Calculate pack pricing (example prices)
-        pack_prices = {5: "1.99€", 20: "6.99€", 50: "14.99€"}
+        pack_prices = {5: "1.99€", 20: "5.99€", 50: "12.99€"}
         pack_price = pack_prices.get(ttt_to_add, "N/A")
         
         # Log transaction
