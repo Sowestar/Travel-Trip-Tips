@@ -360,6 +360,9 @@
         - working: "NA"
         - agent: "main"
         - comment: "UPGRADED TO TTT SYSTEM - Complete frontend overhaul for TTT token system: Updated CreditsStatusBanner to show 'Il vous reste X TTT ce mois-ci', days_until_reset, search_costs_one_ttt messaging. Enhanced PremiumPricingModal with TTT packs section (5/20/50 TTT with pricing). Added NoTTTLeftPage component for when users run out of TTT with purchase options and premium upgrade. Updated all translations in i18n.js - replaced credits with TTT, added ttt_remaining_this_month, search_costs_one_ttt, monthly_reset, ttt_packs, pack_5_ttt/20_ttt/50_ttt, no_ttt_left, recharge_or_upgrade for FR/EN/ES/DE. Updated error handling for insufficient_ttt (402 status) with automatic premium modal display."
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Frontend TTT system not tested - backend HTTP status code issues prevent proper frontend testing. Frontend expects 402 errors for insufficient TTT but backend returns 500 errors due to exception handling bug. Frontend testing should be done after backend HTTP status codes are fixed."
 
   - task: "Fix internationalization/translation issues"
     implemented: true
