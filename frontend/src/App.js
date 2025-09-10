@@ -1842,17 +1842,14 @@ const ResultsPage = () => {
       console.error('❌ Error loading optimized activities:', error);
       setLoadingMessage('❌ Erreur lors de la génération');
       
-      // Handle insufficient credits error
+      // Handle insufficient TTT error
       if (error.response && error.response.status === 402) {
         const errorData = error.response.data;
-        toast.error(`${t('insufficient_credits')} - ${t('credits_needed', { count: errorData.credits_needed })}`);
+        toast.error(`${t('insufficient_ttt')} - ${t('ttt_needed', { count: errorData.ttt_needed })}`);
         
-        // Show premium upgrade suggestion
+        // Show TTT upgrade/purchase options
         setTimeout(() => {
-          if (window.confirm(`${t('insufficient_credits')}. ${t('upgrade_now')}?`)) {
-            // Navigate to premium upgrade
-            setShowPremiumModal(true);
-          }
+          setShowPremiumModal(true);
         }, 1000);
       } else {
         toast.error(t('error_loading'));
