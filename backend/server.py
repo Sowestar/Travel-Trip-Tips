@@ -3651,6 +3651,8 @@ async def consume_credits(request: CreditConsumptionRequest):
             "currency": "TTT"
         }
         
+    except HTTPException:
+        raise  # Re-raise HTTPException to preserve status codes
     except Exception as e:
         logging.error(f"Error consuming TTT: {e}")
         raise HTTPException(status_code=500, detail=str(e))
