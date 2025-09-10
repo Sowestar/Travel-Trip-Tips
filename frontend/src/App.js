@@ -1876,6 +1876,17 @@ const ProfilePage = () => {
     navigate('/results');
   };
 
+  const handlePremiumSubscribe = async (type) => {
+    try {
+      await axios.post(`${API}/premium/subscribe?user_session=${userSession}&subscription_type=${type}`);
+      const price = type === 'monthly' ? '2.99€' : '24.99€';
+      toast.success(`${t('premium_activated')} (${price}) !`);
+      setShowPremiumModal(false);
+    } catch (error) {
+      toast.error(t('subscription_error'));
+    }
+  };
+
   const destination = localStorage.getItem('triptease_destination');
 
   return (
