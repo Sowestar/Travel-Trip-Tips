@@ -435,6 +435,29 @@ class PremiumSubscription(BaseModel):
     end_date: datetime
     is_active: bool = True
 
+# Stripe Payment Models
+class PaymentTransaction(BaseModel):
+    transaction_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_session: str
+    stripe_session_id: str
+    payment_type: str  # "premium_subscription", "ttt_purchase"
+    amount: float
+    currency: str = "eur"
+    status: str = "pending"  # pending, completed, failed, expired
+    payment_status: str = "unpaid"  # unpaid, paid, no_payment_required
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class StripeCheckoutRequest(BaseModel):
+    user_session: str
+    package_type: str  # "premium_monthly", "premium_yearly", "ttt_5", "ttt_20", "ttt_50"
+    origin_url: str
+
+class StripeCheckoutResponse(BaseModel):
+    checkout_url: str
+    session_id: str
+
 # TTT Credits system models (Travel Trip and Tips tokens)
 class UserCredits(BaseModel):
     user_session: str
