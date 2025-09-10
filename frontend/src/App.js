@@ -535,7 +535,8 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
       buttonText: t('choose_plan'),
       buttonDisabled: false,
       type: 'monthly',
-      popular: true
+      popular: true,
+      cta: "Passer en Premium (illimité) – 9,99€/mois"
     },
     {
       name: t('premium_plan') + ' ' + t('per_year'),
