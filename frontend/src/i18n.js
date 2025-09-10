@@ -622,7 +622,7 @@ const resources = {
       "pricing": "Pricing",
       "free_plan": "Free Plan",
       "premium_plan": "Premium Plan",
-      "credits_per_search": "credits per search",
+      "ttt_per_search": "TTT per search",
       "unlimited_searches": "Unlimited searches",
       "priority_support": "Priority support",
       "advanced_features": "Advanced features",
@@ -630,7 +630,8 @@ const resources = {
       "current_plan": "Current plan",
       "upgrade_now": "Upgrade to Premium now",
       "initially": "initially",
-      "basic_features": "Basic features"
+      "basic_features": "Basic features",
+      "monthly_ttt_allowance": "10 TTT per month"
     }
   },
   es: {
