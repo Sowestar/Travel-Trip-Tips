@@ -3998,12 +3998,7 @@ const ConseilsExclusifsPage = () => {
           </Button>
         </div>
 
-        {/* Fixed Monetization Buttons */}
-        <FixedMonetizationButtons 
-          userSession={userSession}
-          onShowPremiumModal={() => setShowPremiumModal(true)}
-          onShowTTTShop={() => setShowTTTShop(true)}
-        />
+        {/* Fixed Monetization Buttons - REMOVED (replaced by Action Bar and Mobile Nav) */}
         </div>
       </div>
 
