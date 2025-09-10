@@ -3415,8 +3415,30 @@ const ConseilsExclusifsPage = () => {
             {t('back_to_activities')}
           </Button>
         </div>
+
+        {/* Fixed Monetization Buttons */}
+        <FixedMonetizationButtons 
+          userSession={userSession}
+          onShowPremiumModal={() => setShowPremiumModal(true)}
+          onShowTTTShop={() => setShowTTTShop(true)}
+        />
         </div>
       </div>
+
+      {/* Premium Pricing Modal */}
+      <PremiumPricingModal 
+        isOpen={showPremiumModal}
+        onClose={() => setShowPremiumModal(false)}
+        onUpgrade={handlePremiumSubscribe}
+        userSession={userSession}
+      />
+
+      {/* TTT Shop Modal */}
+      <TTTShopModal 
+        isOpen={showTTTShop}
+        onClose={() => setShowTTTShop(false)}
+        userSession={userSession}
+      />
     </div>
   );
 };
