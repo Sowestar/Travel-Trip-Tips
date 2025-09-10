@@ -3494,10 +3494,10 @@ async def get_premium_status(user_session: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# Credits System Endpoints
+# TTT Credits System Endpoints
 @api_router.get("/credits/balance/{user_session}")
 async def get_user_credits(user_session: str):
-    """Get user's current credit balance and premium status"""
+    """Get user's current TTT balance and premium status"""
     try:
         # Get or create user credits record
         user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
@@ -3512,20 +3512,20 @@ async def get_user_credits(user_session: str):
             await db.user_credits.insert_one(user_credits_dict)
             user_credits = user_credits_dict
         
-        # Check if user should get daily free credits
+        # Check if user should get monthly TTT reset
         now = datetime.now(timezone.utc)
-        last_free_date = user_credits.get('last_free_credits_date')
+        last_reset_date = user_credits.get('last_monthly_reset_date')
         
-        if last_free_date:
-            if isinstance(last_free_date, str):
-                last_free_date = datetime.fromisoformat(last_free_date.replace('Z', '+00:00'))
+        if last_reset_date:
+            if isinstance(last_reset_date, str):
+                last_reset_date = datetime.fromisoformat(last_reset_date.replace('Z', '+00:00'))
             
-            # If more than 24 hours since last free credits, give new ones
-            if (now - last_free_date).total_seconds() > 24 * 3600:
-                await give_daily_free_credits(user_session)
+            # If more than 30 days since last reset, give monthly TTT
+            if (now - last_reset_date).total_seconds() > 30 * 24 * 3600:
+                await give_monthly_ttt_reset(user_session)
                 # Refresh user credits data
                 user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
-        # Note: For new users, don't give free credits immediately - they start with 50 credits
+        # Note: For new users, they start with 10 TTT, no immediate reset needed
         
         # Check premium status
         premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
@@ -3539,28 +3539,36 @@ async def get_user_credits(user_session: str):
             if end_date > now:
                 is_premium = True
         
+        # Calculate days until next monthly reset
+        days_until_reset = 30
+        if last_reset_date:
+            days_since_reset = (now - last_reset_date).days
+            days_until_reset = max(0, 30 - days_since_reset)
+        
         return {
             "user_session": user_session,
-            "credits_balance": user_credits.get('credits_balance', 50),
+            "ttt_balance": user_credits.get('ttt_balance', 10),
             "is_premium": is_premium,
-            "daily_free_credits": user_credits.get('daily_free_credits', 5),
-            "total_credits_purchased": user_credits.get('total_credits_purchased', 0),
-            "total_credits_consumed": user_credits.get('total_credits_consumed', 0),
-            "last_free_credits_date": user_credits.get('last_free_credits_date'),
-            "can_search": is_premium or user_credits.get('credits_balance', 0) >= 10,  # 10 credits per search
-            "premium_status": "premium" if is_premium else "free"
+            "monthly_free_ttt": user_credits.get('monthly_free_ttt', 10),
+            "total_ttt_purchased": user_credits.get('total_ttt_purchased', 0),
+            "total_ttt_consumed": user_credits.get('total_ttt_consumed', 0),
+            "last_monthly_reset_date": user_credits.get('last_monthly_reset_date'),
+            "days_until_reset": days_until_reset,
+            "can_search": is_premium or user_credits.get('ttt_balance', 0) >= 1,  # 1 TTT per search
+            "premium_status": "premium" if is_premium else "free",
+            "currency": "TTT"
         }
         
     except Exception as e:
-        logging.error(f"Error getting user credits: {e}")
+        logging.error(f"Error getting user TTT balance: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @api_router.post("/credits/consume")
 async def consume_credits(request: CreditConsumptionRequest):
-    """Consume user credits for an activity"""
+    """Consume user TTT for an activity"""
     try:
         user_session = request.user_session
-        credits_needed = request.credits_amount
+        ttt_needed = request.ttt_amount
         
         # Check if user is premium
         premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
@@ -3574,46 +3582,47 @@ async def consume_credits(request: CreditConsumptionRequest):
             if end_date > datetime.now(timezone.utc):
                 is_premium = True
         
-        # Premium users don't consume credits
+        # Premium users don't consume TTT
         if is_premium:
             return {
                 "success": True,
-                "credits_consumed": 0,
-                "remaining_credits": "unlimited",
+                "ttt_consumed": 0,
+                "remaining_ttt": "unlimited",
                 "status": "premium",
-                "message": "Premium user - no credits consumed"
+                "message": "Premium user - unlimited access, no TTT consumed"
             }
         
         # Get user credits
         user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
         
         if not user_credits:
-            raise HTTPException(status_code=404, detail="User credits not found")
+            raise HTTPException(status_code=404, detail="User TTT balance not found")
         
-        current_balance = user_credits.get('credits_balance', 0)
+        current_balance = user_credits.get('ttt_balance', 0)
         
-        # Check if user has enough credits
-        if current_balance < credits_needed:
+        # Check if user has enough TTT
+        if current_balance < ttt_needed:
             raise HTTPException(
                 status_code=402, 
                 detail={
-                    "error": "insufficient_credits",
-                    "credits_needed": credits_needed,
+                    "error": "insufficient_ttt",
+                    "ttt_needed": ttt_needed,
                     "current_balance": current_balance,
-                    "message": "Not enough credits. Please purchase more credits or upgrade to Premium."
+                    "message": "Pas assez de TTT pour cette recherche. Rechargez vos TTT ou passez à Premium pour un accès illimité.",
+                    "currency": "TTT"
                 }
             )
         
-        # Consume credits
-        new_balance = current_balance - credits_needed
-        total_consumed = user_credits.get('total_credits_consumed', 0) + credits_needed
+        # Consume TTT
+        new_balance = current_balance - ttt_needed
+        total_consumed = user_credits.get('total_ttt_consumed', 0) + ttt_needed
         
         await db.user_credits.update_one(
             {"user_session": user_session},
             {
                 "$set": {
-                    "credits_balance": new_balance,
-                    "total_credits_consumed": total_consumed,
+                    "ttt_balance": new_balance,
+                    "total_ttt_consumed": total_consumed,
                     "updated_at": datetime.now(timezone.utc).isoformat()
                 }
             }
@@ -3623,7 +3632,7 @@ async def consume_credits(request: CreditConsumptionRequest):
         transaction = CreditTransaction(
             user_session=user_session,
             transaction_type="consumption",
-            credits_amount=-credits_needed,
+            ttt_amount=-ttt_needed,
             description=request.description
         )
         
@@ -3634,14 +3643,15 @@ async def consume_credits(request: CreditConsumptionRequest):
         
         return {
             "success": True,
-            "credits_consumed": credits_needed,
-            "remaining_credits": new_balance,
+            "ttt_consumed": ttt_needed,
+            "remaining_ttt": new_balance,
             "status": "consumed",
-            "message": f"Successfully consumed {credits_needed} credits"
+            "message": f"Recherche effectuée ! {ttt_needed} TTT consommé. Il vous reste {new_balance} TTT ce mois-ci.",
+            "currency": "TTT"
         }
         
     except Exception as e:
-        logging.error(f"Error consuming credits: {e}")
+        logging.error(f"Error consuming TTT: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @api_router.post("/credits/purchase")
