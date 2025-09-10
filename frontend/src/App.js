@@ -1708,6 +1708,8 @@ const ProfilePage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const userSession = getUserSession();
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [showTTTShop, setShowTTTShop] = useState(false);
   
   const [profile, setProfile] = useState({
     travelers_count: 2,
