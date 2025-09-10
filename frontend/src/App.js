@@ -1076,7 +1076,7 @@ const NoTTTLeftPage = ({ onUpgrade, onPurchaseTTT, userSession, tttBalance, days
             >
               <div className="text-center">
                 <div className="text-lg font-bold">5 TTT</div>
-                <div className="text-sm">1.99€</div>
+                <div className="text-sm">1,99€</div>
                 <div className="text-xs">5 recherches</div>
               </div>
             </Button>
@@ -1088,7 +1088,7 @@ const NoTTTLeftPage = ({ onUpgrade, onPurchaseTTT, userSession, tttBalance, days
             >
               <div className="text-center">
                 <div className="text-lg font-bold">20 TTT</div>
-                <div className="text-sm">6.99€</div>
+                <div className="text-sm">5,99€</div>
                 <div className="text-xs">20 recherches</div>
                 <Badge className="bg-green-500 text-white text-xs mt-1">Populaire</Badge>
               </div>
@@ -1101,7 +1101,7 @@ const NoTTTLeftPage = ({ onUpgrade, onPurchaseTTT, userSession, tttBalance, days
             >
               <div className="text-center">
                 <div className="text-lg font-bold">50 TTT</div>
-                <div className="text-sm">14.99€</div>
+                <div className="text-sm">12,99€</div>
                 <div className="text-xs">50 recherches</div>
               </div>
             </Button>
