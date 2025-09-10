@@ -640,6 +640,141 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
   );
 };
 
+// Mobile Navigation Bar Component
+const MobileNavigationBar = ({ userSession }) => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [showTTTShop, setShowTTTShop] = useState(false);
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0 });
+
+  useEffect(() => {
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
+
+  const loadUserStatus = async () => {
+    try {
+      const response = await axios.get(`${API}/credits/balance/${userSession}`);
+      setUserStatus({
+        is_premium: response.data.is_premium,
+        ttt_balance: response.data.ttt_balance
+      });
+    } catch (error) {
+      console.error('Error loading user status:', error);
+    }
+  };
+
+  const handlePremiumSubscribe = async (type) => {
+    try {
+      const packageType = type === 'monthly' ? 'premium_monthly' : 'premium_yearly';
+      const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
+      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      setShowPremiumModal(false);
+    } catch (error) {
+      console.error('Error subscribing to premium:', error);
+      toast.error('Erreur lors de l\'abonnement Premium');
+    }
+  };
+
+  const navItems = [
+    {
+      id: 'home',
+      icon: '🏠',
+      label: 'Accueil',
+      path: '/',
+      show: true
+    },
+    {
+      id: 'history', 
+      icon: '📝',
+      label: 'Historique',
+      path: '/profile',
+      show: true
+    },
+    {
+      id: 'ttt',
+      icon: '⚡',
+      label: `${userStatus.ttt_balance} TTT`,
+      action: () => setShowTTTShop(true),
+      show: !userStatus.is_premium,
+      className: 'bg-blue-600 text-white'
+    },
+    {
+      id: 'premium',
+      icon: '👑',
+      label: userStatus.is_premium ? 'Premium' : 'Premium',
+      action: userStatus.is_premium ? null : () => setShowPremiumModal(true),
+      show: true,
+      className: userStatus.is_premium ? 'bg-yellow-500 text-white' : 'bg-gradient-to-r from-yellow-500 to-orange-500 text-white'
+    },
+    {
+      id: 'profile',
+      icon: '👤',
+      label: 'Profil',
+      path: '/profile',
+      show: true
+    }
+  ];
+
+  const isActive = (path) => {
+    return location.pathname === path;
+  };
+
+  return (
+    <>
+      {/* Mobile Navigation Bar - Only show on mobile */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 md:hidden">
+        <div className="flex items-center justify-around py-2">
+          {navItems.filter(item => item.show).map((item) => (
+            <button
+              key={item.id}
+              onClick={item.path ? () => navigate(item.path) : item.action}
+              className={`flex flex-col items-center justify-center p-2 rounded-lg text-xs font-medium transition-all duration-200 min-w-0 flex-1 mx-1 ${
+                item.className || 
+                (item.path && isActive(item.path) 
+                  ? 'bg-blue-100 text-blue-600' 
+                  : 'text-gray-600 hover:bg-gray-100'
+                )
+              }`}
+              disabled={userStatus.is_premium && item.id === 'premium'}
+            >
+              <span className="text-lg mb-1">{item.icon}</span>
+              <span className="truncate">{item.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Add padding bottom to body content on mobile */}
+      <style jsx>{`
+        @media (max-width: 768px) {
+          body {
+            padding-bottom: 80px;
+          }
+        }
+      `}</style>
+
+      {/* TTT Shop Modal */}
+      <TTTShopModal 
+        isOpen={showTTTShop}
+        onClose={() => setShowTTTShop(false)}
+        userSession={userSession}
+      />
+
+      {/* Premium Modal */}
+      <PremiumPricingModal 
+        isOpen={showPremiumModal}
+        onClose={() => setShowPremiumModal(false)}
+        onUpgrade={handlePremiumSubscribe}
+        userSession={userSession}
+      />
+    </>
+  );
+};
+
 // Fixed Monetization Buttons Component
 const FixedMonetizationButtons = ({ userSession, onShowPremiumModal, onShowTTTShop }) => {
   const { t } = useTranslation();
