@@ -712,15 +712,31 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
 
   const handlePurchaseTTT = async (amount) => {
     try {
-      await axios.post(`${API}/credits/purchase`, {
-        user_session: userSession,
-        ttt_amount: amount,
-        payment_method: "stripe"
-      });
-      toast.success(`Pack ${amount} TTT acheté !`);
-      loadUserStatus(); // Refresh balance
+      setLoading(true);
+      
+      // Determine package type based on amount
+      const packageTypeMap = {
+        5: 'ttt_5',
+        20: 'ttt_20', 
+        50: 'ttt_50'
+      };
+      
+      const packageType = packageTypeMap[amount];
+      if (!packageType) {
+        throw new Error('Invalid TTT amount');
+      }
+      
+      // Create Stripe checkout session
+      const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
+      
+      // Redirect to Stripe Checkout
+      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      
     } catch (error) {
-      toast.error('Erreur lors de l\'achat');
+      console.error('Error purchasing TTT:', error);
+      toast.error('Erreur lors de l\'achat des TTT');
+    } finally {
+      setLoading(false);
     }
   };
 
