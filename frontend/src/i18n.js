@@ -342,6 +342,14 @@ const resources = {
       "pack_50_ttt": "Pack 50 TTT - 14.99€",
       "no_ttt_left": "Plus de TTT !",
       "recharge_or_upgrade": "Rechargez vos TTT ou passez à Premium pour un accès illimité",
+      "monthly_ttt_allowance": "10 TTT par mois",
+      "ttt_shop": "Boutique TTT",
+      "current_ttt_balance": "Solde TTT actuel",
+      "searches_remaining": "recherches restantes",
+      "per_month": "par mois",
+      "per_year": "par an",
+      "no_ads": "Sans publicité",
+      "savings": "Économies",
       
       // Monetization
       "monetization": "Monétisation",
@@ -356,8 +364,7 @@ const resources = {
       "current_plan": "Plan actuel",
       "upgrade_now": "Passer à Premium maintenant",
       "initially": "au départ",
-      "basic_features": "Fonctionnalités de base",
-      "monthly_ttt_allowance": "10 TTT par mois"
+      "basic_features": "Fonctionnalités de base"
     }
   },
   en: {
