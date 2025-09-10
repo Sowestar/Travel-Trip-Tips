@@ -2834,12 +2834,12 @@ async def generate_activities(request: GenerateActivitiesRequest):
             if end_date > datetime.now(timezone.utc):
                 is_premium = True
         
-        # If not premium, check and consume credits
+        # If not premium, check and consume TTT
         if not is_premium:
             user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
             
             if not user_credits:
-                # Create new user with default credits
+                # Create new user with default TTT
                 user_credits_obj = UserCredits(user_session=user_session)
                 user_credits_dict = user_credits_obj.dict()
                 user_credits_dict['created_at'] = user_credits_dict['created_at'].isoformat()
@@ -2848,30 +2848,31 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 await db.user_credits.insert_one(user_credits_dict)
                 user_credits = user_credits_dict
             
-            current_balance = user_credits.get('credits_balance', 0)
+            current_balance = user_credits.get('ttt_balance', 0)
             
-            # Check if user has enough credits
+            # Check if user has enough TTT
             if current_balance < credits_needed:
                 raise HTTPException(
                     status_code=402, 
                     detail={
-                        "error": "insufficient_credits",
-                        "credits_needed": credits_needed,
+                        "error": "insufficient_ttt",
+                        "ttt_needed": credits_needed,
                         "current_balance": current_balance,
-                        "message": "Not enough credits to generate activities. Please purchase more credits or upgrade to Premium."
+                        "message": "Pas assez de TTT pour générer des activités. Rechargez vos TTT ou passez à Premium pour un accès illimité.",
+                        "currency": "TTT"
                     }
                 )
             
-            # Consume credits
+            # Consume TTT
             new_balance = current_balance - credits_needed
-            total_consumed = user_credits.get('total_credits_consumed', 0) + credits_needed
+            total_consumed = user_credits.get('total_ttt_consumed', 0) + credits_needed
             
             await db.user_credits.update_one(
                 {"user_session": user_session},
                 {
                     "$set": {
-                        "credits_balance": new_balance,
-                        "total_credits_consumed": total_consumed,
+                        "ttt_balance": new_balance,
+                        "total_ttt_consumed": total_consumed,
                         "updated_at": datetime.now(timezone.utc).isoformat()
                     }
                 }
@@ -2881,7 +2882,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
             transaction = CreditTransaction(
                 user_session=user_session,
                 transaction_type="consumption",
-                credits_amount=-credits_needed,
+                ttt_amount=-credits_needed,
                 description=f"Activity generation for {request.destination}"
             )
             
@@ -2890,7 +2891,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
             
             await db.credit_transactions.insert_one(transaction_dict)
             
-            logging.info(f"Consumed {credits_needed} credits for user {user_session}. New balance: {new_balance}")
+            logging.info(f"Consumed {credits_needed} TTT for user {user_session}. New balance: {new_balance} TTT")
         
         # Analyze user preferences for personalization
         preferences = await analyze_user_preferences(request.profile.user_session)
