@@ -30,6 +30,7 @@ import {
   WhatsappIcon,
   EmailIcon
 } from 'react-share';
+import { loadStripe } from '@stripe/stripe-js';
 import './i18n';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
