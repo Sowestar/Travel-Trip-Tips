@@ -804,57 +804,256 @@ const ModalOverlay = ({ isOpen, onClose }) => {
 };
 
 // Enhanced TTT Shop Modal with better z-index and responsive design
-const TTTHeaderCounter = ({ userSession, onShowTTTShop }) => {
+// Enhanced TTT Shop Modal with better z-index and responsive design
+const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
   const { t } = useTranslation();
-  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
+  const [userStatus, setUserStatus] = useState({ ttt_balance: 0, days_until_reset: 30 });
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (userSession) {
+    if (isOpen && userSession) {
       loadUserStatus();
     }
-  }, [userSession]);
+  }, [isOpen, userSession]);
 
   const loadUserStatus = async () => {
     try {
       const response = await axios.get(`${API}/credits/balance/${userSession}`);
       setUserStatus({
-        is_premium: response.data.is_premium,
         ttt_balance: response.data.ttt_balance,
-        loading: false
+        days_until_reset: response.data.days_until_reset
       });
     } catch (error) {
       console.error('Error loading user status:', error);
-      setUserStatus({ is_premium: false, ttt_balance: 0, loading: false });
     }
   };
 
-  if (!userSession || userStatus.loading) {
-    return null;
-  }
+  const handlePurchaseTTT = async (amount) => {
+    try {
+      setLoading(true);
+      
+      const packageTypeMap = {
+        5: 'ttt_5',
+        20: 'ttt_20', 
+        50: 'ttt_50'
+      };
+      
+      const packageType = packageTypeMap[amount];
+      if (!packageType) {
+        throw new Error('Invalid TTT amount');
+      }
+      
+      const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
+      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      
+    } catch (error) {
+      console.error('Error purchasing TTT:', error);
+      toast.error('Erreur lors de l\'achat des TTT');
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  if (userStatus.is_premium) {
-    return (
-      <div className="premium-header-badge">
-        <Crown className="h-4 w-4" />
-        <span className="font-semibold">Premium</span>
-        <span className="text-xs opacity-90">Illimité</span>
-      </div>
-    );
-  }
+  const tttPacks = [
+    { amount: 5, price: '1,99€', searches: 5, label: 'Acheter 5 crédits TTT' },
+    { amount: 20, price: '5,99€', searches: 20, popular: true, label: 'Acheter 20 crédits TTT' },
+    { amount: 50, price: '12,99€', searches: 50, label: 'Acheter 50 crédits TTT' }
+  ];
+
+  if (!isOpen) return null;
 
   return (
-    <button
-      onClick={onShowTTTShop}
-      className="ttt-header-counter group"
-    >
-      <div className="flex items-center gap-2">
-        <div className="w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
-        <span className="font-medium">Crédits : {userStatus.ttt_balance} TTT restants</span>
+    <div className="enhanced-modal-container">
+      <div className="enhanced-modal-content">
+        {/* Header */}
+        <div className="enhanced-modal-header">
+          <div className="enhanced-modal-title">
+            <div className="enhanced-modal-icon">💰</div>
+            <h2>Boutique TTT</h2>
+          </div>
+          <button 
+            onClick={onClose}
+            className="enhanced-modal-close"
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Current Status */}
+        <div className="enhanced-modal-status">
+          <div className="status-card status-card-credits">
+            <div className="status-number">{userStatus.ttt_balance}</div>
+            <div className="status-label">TTT restants</div>
+          </div>
+          <div className="status-info">
+            <div>🔄 Renouvellement dans <strong>{userStatus.days_until_reset} jours</strong></div>
+            <div>💡 1 recherche = 1 TTT consommé</div>
+          </div>
+        </div>
+
+        {/* TTT Packs */}
+        <div className="enhanced-modal-body">
+          <h3 className="enhanced-modal-subtitle">Choisissez votre pack :</h3>
+          <div className="ttt-packs-grid">
+            {tttPacks.map((pack, index) => (
+              <div key={index} className={`ttt-pack-card ${pack.popular ? 'ttt-pack-popular' : ''}`}>
+                {pack.popular && <div className="ttt-pack-badge">⭐ Populaire</div>}
+                
+                <div className="ttt-pack-header">
+                  <div className="ttt-pack-amount">{pack.amount} TTT</div>
+                  <div className="ttt-pack-price">{pack.price}</div>
+                </div>
+                
+                <div className="ttt-pack-description">
+                  = {pack.searches} recherches
+                </div>
+                
+                <button 
+                  className={`ttt-pack-btn ${pack.popular ? 'ttt-pack-btn-popular' : ''}`}
+                  onClick={() => handlePurchaseTTT(pack.amount)}
+                  disabled={loading}
+                >
+                  {loading ? 'Traitement...' : pack.label + ' – ' + pack.price}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="enhanced-modal-footer">
+          <div className="premium-alternative">
+            <p>💡 Ou passez à <strong>Premium</strong> pour un accès illimité !</p>
+          </div>
+        </div>
       </div>
-      <div className="text-xs text-blue-600 group-hover:text-blue-800 transition-colors">
-        Cliquez pour recharger →
+    </div>
+  );
+};
+
+// Enhanced Premium Modal
+const EnhancedPremiumModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
+  const { t } = useTranslation();
+
+  const plans = [
+    {
+      name: 'Plan Gratuit',
+      price: '0€',
+      period: '',
+      features: [
+        '10 TTT par mois',
+        '1 recherche = 1 TTT',
+        'Renouvellement mensuel',
+        'Fonctionnalités de base'
+      ],
+      buttonText: 'Plan actuel',
+      buttonDisabled: true,
+      current: true
+    },
+    {
+      name: 'Premium Mensuel',
+      price: '9,99€',
+      period: '/mois',
+      features: [
+        'Recherches illimitées',
+        'Sans publicité',
+        'Itinéraires jour par jour',
+        'Accès offline',
+        'Alertes sécurité temps réel',
+        'Centres d\'intérêt détaillés'
+      ],
+      buttonText: 'Passer en Premium (illimité) – 9,99€/mois',
+      buttonDisabled: false,
+      type: 'monthly',
+      popular: true
+    },
+    {
+      name: 'Premium Annuel',
+      price: '79,99€',
+      period: '/an',
+      features: [
+        'Recherches illimitées',
+        'Sans publicité',
+        'Itinéraires jour par jour',
+        'Accès offline',
+        'Alertes sécurité temps réel',
+        'Centres d\'intérêt détaillés',
+        'Économies (-33%)'
+      ],
+      buttonText: 'Passer en Premium (illimité) – 79,99€/an',
+      buttonDisabled: false,
+      type: 'yearly'
+    }
+  ];
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="enhanced-modal-container">
+      <div className="enhanced-modal-content enhanced-modal-large">
+        {/* Header */}
+        <div className="enhanced-modal-header">
+          <div className="enhanced-modal-title">
+            <div className="enhanced-modal-icon">👑</div>
+            <h2>Passer en Premium</h2>
+          </div>
+          <button 
+            onClick={onClose}
+            className="enhanced-modal-close"
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Plans Grid */}
+        <div className="enhanced-modal-body">
+          <div className="premium-plans-grid">
+            {plans.map((plan, index) => (
+              <div key={index} className={`premium-plan-card ${
+                plan.popular ? 'premium-plan-popular' : 
+                plan.current ? 'premium-plan-current' : ''
+              }`}>
+                {plan.popular && <div className="premium-plan-badge">🔥 Populaire</div>}
+                
+                <div className="premium-plan-header">
+                  <h3 className="premium-plan-name">{plan.name}</h3>
+                  <div className="premium-plan-price">
+                    {plan.price}
+                    <span className="premium-plan-period">{plan.period}</span>
+                  </div>
+                </div>
+                
+                <ul className="premium-plan-features">
+                  {plan.features.map((feature, idx) => (
+                    <li key={idx}>
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                
+                <button 
+                  className={`premium-plan-btn ${
+                    plan.popular ? 'premium-plan-btn-popular' :
+                    plan.current ? 'premium-plan-btn-current' : 'premium-plan-btn-normal'
+                  }`}
+                  disabled={plan.buttonDisabled}
+                  onClick={plan.type ? async () => {
+                    try {
+                      await onUpgrade(plan.type);
+                    } catch (error) {
+                      console.error('Error upgrading:', error);
+                    }
+                  } : undefined}
+                >
+                  {plan.buttonText}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-    </button>
+    </div>
   );
 };
 
