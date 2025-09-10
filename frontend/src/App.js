@@ -3124,7 +3124,10 @@ const ConseilsExclusifsPage = () => {
   const [weatherInfo, setWeatherInfo] = useState(null);
   const [costOfLiving, setCostOfLiving] = useState(null);
   const [culturalTips, setCulturalTips] = useState(null);
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [showTTTShop, setShowTTTShop] = useState(false);
   const [destination, setDestination] = useState('');
+  const userSession = getUserSession();
 
   useEffect(() => {
     loadAllData();
