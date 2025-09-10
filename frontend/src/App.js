@@ -3751,6 +3751,8 @@ function App() {
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/results" element={<ResultsPage />} />
           <Route path="/conseils-exclusifs" element={<ConseilsExclusifsPage />} />
+          <Route path="/payment-success" element={<PaymentSuccessPage />} />
+          <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
         </Routes>
       </BrowserRouter>
     </div>
