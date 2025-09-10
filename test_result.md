@@ -411,8 +411,8 @@
 
 ## test_plan:
   current_focus:
-    - "Credits system implementation - Backend"
-    - "Credits system implementation - Frontend"
+    - "TTT Credits system implementation - Backend"
+    - "TTT Credits system implementation - Frontend"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
