@@ -2600,12 +2600,7 @@ const ProfilePage = () => {
         <AdMobBanner type="bottom-mobile" position="bottom-mobile" />
       </div>
 
-      {/* Fixed Monetization Buttons */}
-      <FixedMonetizationButtons 
-        userSession={userSession}
-        onShowPremiumModal={() => setShowPremiumModal(true)}
-        onShowTTTShop={() => setShowTTTShop(true)}
-      />
+      {/* Fixed Monetization Buttons - REMOVED (replaced by Action Bar and Mobile Nav) */}
 
       {/* Premium Pricing Modal */}
       <PremiumPricingModal 
