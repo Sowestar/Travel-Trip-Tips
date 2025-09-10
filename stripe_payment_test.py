@@ -32,11 +32,11 @@ class StripePaymentTester:
         
         try:
             if method == 'GET':
-                response = requests.get(url, headers=headers, params=params, timeout=30)
+                response = requests.get(url, headers=headers, params=params, timeout=60)
             elif method == 'POST':
-                response = requests.post(url, json=data, headers=headers, params=params, timeout=30)
+                response = requests.post(url, json=data, headers=headers, params=params, timeout=60)
             elif method == 'DELETE':
-                response = requests.delete(url, headers=headers, params=params, timeout=30)
+                response = requests.delete(url, headers=headers, params=params, timeout=60)
 
             success = response.status_code == expected_status
             if success:
