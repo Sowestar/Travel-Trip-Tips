@@ -1193,6 +1193,7 @@ const resources = {
       "start_my_journey": "Comenzar mi viaje",
       "searches": "búsquedas",
       "buy_ttt_credits": "Comprar {amount} créditos TTT",
+      "popular": "Popular",
       "exclusive_premium": "Exclusive Premium",
       "upgrade_to_premium_unlimited": "¡O actualízate a Premium para acceso ilimitado!",
       
