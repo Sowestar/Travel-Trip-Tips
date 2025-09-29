@@ -1204,7 +1204,7 @@ const resources = {
       "off_beaten_path_title": "Fuera de lo común",
       "premium_categories_selected": "Categorías Premium ({count} seleccionadas)",
       "selected": "seleccionadas",
-      "exclusive_premium": "Exclusivo Premium",
+      "exclusive_features": "características exclusivas",
       "upgrade_to_premium_unlimited": "¡O actualízate a Premium para acceso ilimitado!",
       
       // Modos de transporte específicos
