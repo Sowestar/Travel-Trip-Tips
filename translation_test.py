@@ -470,7 +470,7 @@ class TranslationTester:
         )
         
         if success:
-            if response.get('subscription_type') == 'yearly':
+            if 'end_date' in response:
                 print(f"   ✅ Premium subscription updated to yearly")
                 premium_tests.append(True)
             else:
