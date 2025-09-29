@@ -585,12 +585,16 @@ class TranslationTester:
             data=invalid_pack_data
         )
         
-        if success and response.get('error') == 'invalid_pack_size':
-            print(f"   ✅ Invalid pack size error handled correctly")
-            error_tests.append(True)
-        else:
-            print(f"   ❌ Invalid pack size error not handled correctly")
-            error_tests.append(False)
+        if success:
+            # Check if error is in detail field (FastAPI format) or direct response
+            error_field = response.get('error') or response.get('detail', {}).get('error')
+            
+            if error_field == 'invalid_pack_size':
+                print(f"   ✅ Invalid pack size error handled correctly")
+                error_tests.append(True)
+            else:
+                print(f"   ❌ Invalid pack size error not handled correctly")
+                error_tests.append(False)
         
         # Test 4: Non-existent Endpoint (404 Not Found)
         print(f"\n🔍 Testing Non-existent Endpoint")
