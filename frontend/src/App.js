@@ -889,7 +889,7 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
         <div className="enhanced-modal-status">
           <div className="status-card status-card-credits">
             <div className="status-number">{userStatus.ttt_balance}</div>
-            <div className="status-label">TTT restants</div>
+            <div className="status-label">{t('ttt_remaining')}</div>
           </div>
           <div className="status-info">
             <div>🔄 Renouvellement dans <strong>{userStatus.days_until_reset} jours</strong></div>
