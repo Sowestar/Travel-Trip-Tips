@@ -1949,11 +1949,11 @@ i18n
   .init({
     resources,
     lng: (() => {
-      // Détection automatique de la langue
+      // Force le français comme langue par défaut pour TTT
       const userLang = navigator.language || navigator.languages?.[0];
       
       // Extraire le code de langue (ex: "fr-FR" -> "fr")
-      const langCode = userLang ? userLang.split('-')[0] : 'en';
+      const langCode = userLang ? userLang.split('-')[0] : 'fr';
       
       // Vérifier si la langue est supportée
       const supportedLanguages = ['fr', 'en', 'es', 'de'];
@@ -1962,11 +1962,11 @@ i18n
         console.log(`🌍 Langue détectée et supportée: ${langCode}`);
         return langCode;
       } else {
-        console.log(`🌍 Langue détectée (${langCode}) non supportée, fallback vers anglais`);
-        return 'en'; // Fallback vers anglais si langue non supportée
+        console.log(`🌍 Langue détectée (${langCode}) non supportée, fallback vers français`);
+        return 'fr'; // Fallback vers français pour TTT
       }
     })(),
-    fallbackLng: 'en', // Fallback vers anglais par défaut
+    fallbackLng: 'fr', // Fallback vers français par défaut pour TTT
     debug: false,
 
     interpolation: {
