@@ -919,7 +919,7 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
                   onClick={() => handlePurchaseTTT(pack.amount)}
                   disabled={loading}
                 >
-                  {loading ? 'Traitement...' : pack.label + ' – ' + pack.price}
+                  {loading ? 'Traitement...' : t('buy_ttt_credits', { amount: pack.amount }) + ' – ' + pack.price}
                 </button>
               </div>
             ))}
