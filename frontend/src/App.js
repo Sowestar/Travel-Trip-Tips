@@ -929,7 +929,7 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
         {/* Footer */}
         <div className="enhanced-modal-footer">
           <div className="premium-alternative">
-            <p>💡 Ou passez à <strong>Premium</strong> pour un accès illimité !</p>
+            <p>💡 {t('upgrade_to_premium_unlimited')}</p>
           </div>
         </div>
       </div>
