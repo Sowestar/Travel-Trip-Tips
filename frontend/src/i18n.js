@@ -900,6 +900,7 @@ const resources = {
       "start_my_journey": "Start my journey",
       "searches": "searches",
       "buy_ttt_credits": "Buy {amount} TTT credits",
+      "popular": "Popular",
       "exclusive_premium": "Exclusive Premium",
       "upgrade_to_premium_unlimited": "Or upgrade to Premium for unlimited access!",
       
