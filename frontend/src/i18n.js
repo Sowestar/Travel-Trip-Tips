@@ -1495,7 +1495,9 @@ const resources = {
       "searches": "Suchen",
       "buy_ttt_credits": "{amount} TTT-Credits kaufen",
       "popular": "Beliebt",
-      "exclusive_premium": "Exklusiv Premium",
+      "off_beaten_path_title": "Abseits der ausgetretenen Pfade",
+      "premium_categories_selected": "Premium-Kategorien ({count} ausgewählt)",
+      "selected": "ausgewählt",
       "upgrade_to_premium_unlimited": "Oder auf Premium für unbegrenzten Zugang upgraden!",
       
       // Spezifische Transportmodi
