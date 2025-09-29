@@ -1422,7 +1422,7 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
                     <span className="hidden sm:inline">Chargement...</span>
                   </div>
                 ) : (
-                  <span className="truncate">{pack.label} – {pack.price}</span>
+                  <span className="truncate">{t('buy_ttt_credits', { amount: pack.amount })} – {pack.price}</span>
                 )}
               </Button>
             </div>
