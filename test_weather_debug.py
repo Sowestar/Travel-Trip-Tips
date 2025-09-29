@@ -4,7 +4,7 @@ import json
 
 def test_weather_debug():
     """Debug weather endpoint response structure"""
-    base_url = "https://travel-companion-16.preview.emergentagent.com"
+    base_url = "https://journey-buddy-17.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     test_cities = ["Naples, Italy", "Valencia, Spain"]

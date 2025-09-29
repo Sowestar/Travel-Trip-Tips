@@ -18,7 +18,7 @@ def comprehensive_performance_test():
     print("5. Cache-busting and Unsplash image verification")
     print("=" * 80)
     
-    base_url = "https://travel-companion-16.preview.emergentagent.com"
+    base_url = "https://journey-buddy-17.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     results = {

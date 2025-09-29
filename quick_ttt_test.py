@@ -9,7 +9,7 @@ import json
 import time
 
 def test_http_status_codes():
-    base_url = "https://travel-companion-16.preview.emergentagent.com"
+    base_url = "https://journey-buddy-17.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     print("🚀 QUICK TTT HTTP STATUS CODE VERIFICATION")

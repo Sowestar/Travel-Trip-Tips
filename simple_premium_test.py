@@ -5,7 +5,7 @@ import json
 
 def test_premium_endpoints():
     """Simple test of Premium endpoints"""
-    base_url = "https://journey-mate-7.preview.emergentagent.com/api"
+    base_url = "https://journey-buddy-17.preview.emergentagent.com/api"
     
     print("🌟 Testing Premium Features Endpoints")
     print("=" * 50)
