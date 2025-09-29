@@ -132,7 +132,18 @@
             })(document, window.posthog || []);
             posthog.init("phc_yJW1VjHGGwmCbbrtczfqqNxgBDbhlhOWcdzcIJEOTFE", {
                 api_host: "https://us.i.posthog.com",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well
+                person_profiles: "identified_only",
+                // Configuration pour éviter les erreurs cross-origin
+                session_recording: {
+                    recordCrossOriginIframes: false,
+                    maskAllInputs: true,
+                    maskTextContent: true,
+                },
+                // Désactiver les fonctionnalités qui peuvent causer des problèmes CORS
+                capture_pageview: false,
+                disable_session_recording: true,  // Désactiver l'enregistrement de session qui cause l'erreur
+                cross_subdomain_cookie: false,
+                secure_cookie: true,
             });
         </script>
     </body>
