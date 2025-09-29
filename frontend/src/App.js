@@ -1397,7 +1397,7 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
             }`}>
               {pack.popular && (
                 <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
-                  <Badge className="bg-green-500 text-white text-xs px-2 py-1">⭐ Populaire</Badge>
+                  <Badge className="bg-green-500 text-white text-xs px-2 py-1">⭐ {t('popular')}</Badge>
                 </div>
               )}
               
