@@ -249,7 +249,7 @@ const PremiumAdvancedSearch = ({
                   {showOnlyOffBeatenPath && (
                     <Badge variant="secondary" className="bg-orange-100 text-orange-800">
                       <Star className="h-3 w-3 mr-1" />
-                      Hors sentiers battus uniquement
+                      {t('off_beaten_path_only')}
                     </Badge>
                   )}
                   
