@@ -141,10 +141,10 @@ const PremiumAdvancedSearch = ({
               <div className="flex items-center justify-between">
                 <div className="flex-1">
                   <p className="text-sm text-gray-600 mb-2">
-                    Afficher uniquement les expériences authentiques et locales
+                    {t('show_only_authentic_local_experiences')}
                   </p>
                   <p className="text-xs text-gray-500">
-                    Notre algorithme identifie les activités uniques, moins touristiques et plus authentiques
+                    {t('algorithm_identifies_unique_activities')}
                   </p>
                 </div>
                 <Switch
