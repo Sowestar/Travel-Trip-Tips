@@ -1488,6 +1488,7 @@ const resources = {
       "searches": "Suchen",
       "buy_ttt_credits": "{amount} TTT-Credits kaufen",
       "popular": "Beliebt",
+      "exclusive_premium": "Exklusiv Premium",
       "upgrade_to_premium_unlimited": "Oder auf Premium für unbegrenzten Zugang upgraden!",
       
       // Spezifische Transportmodi
