@@ -1433,7 +1433,7 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
         <div className="border-t pt-3 md:pt-4">
           <div className="text-center">
             <p className="text-sm md:text-base text-gray-600 mb-3">
-              💡 Ou passez à <strong>Premium</strong> pour un accès illimité !
+              💡 {t('upgrade_to_premium_unlimited')}
             </p>
             <Button 
               variant="outline"
