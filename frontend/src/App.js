@@ -3525,7 +3525,7 @@ const WeatherChart = ({ weatherData, t, destination }) => {
       {/* Titre principal clair */}
       <div className="text-center">
         <h3 className="text-2xl font-bold text-gray-900 mb-2">
-          Climat annuel : {destination}
+          {t('annual_climate')}: {destination}
         </h3>
         <p className="text-gray-600">Températures et précipitations mois par mois</p>
       </div>
