@@ -120,7 +120,7 @@ const PremiumAdvancedSearch = ({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Crown className="h-5 w-5 text-yellow-500" />
-            <span>Recherche Avancée Premium</span>
+            <span>{t('premium_advanced_search')}</span>
             <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">
               <Sparkles className="h-3 w-3 mr-1" />
               Exclusif Premium
