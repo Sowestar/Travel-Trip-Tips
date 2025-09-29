@@ -1381,7 +1381,7 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
               {userStatus.ttt_balance} {t('ttt_remaining')}
             </div>
             <div className="text-xs md:text-sm text-blue-600">
-              🔄 Renouvellement dans {userStatus.days_until_reset} jours (10 TTT gratuits)
+              🔄 {t('renewal_in_days', { days: userStatus.days_until_reset })} (10 {t('free_ttt_bonus')})
             </div>
             <div className="text-xs text-blue-500 mt-2">
               💡 1 recherche = 1 TTT consommé
