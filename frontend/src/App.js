@@ -1717,7 +1717,7 @@ const NoTTTLeftPage = ({ onUpgrade, onPurchaseTTT, userSession, tttBalance, days
                 {t('premium_plan')}
               </h3>
               <p className="text-yellow-700 text-sm mb-4">
-                Accès illimité + fonctionnalités exclusives
+                {t('unlimited_access')} + fonctionnalités exclusives
               </p>
               <Button 
                 onClick={() => onUpgrade('monthly')}
