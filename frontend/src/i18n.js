@@ -1893,6 +1893,7 @@ const resources = {
       "beware_pickpockets_attractions": "Vorsicht vor Taschendieben bei Hauptattraktionen",
       "beware_tourist_scams": "Hüten Sie sich vor Betrügern rund um Touristenorte",
       "emergency_number": "Notrufnummer: 112",
+      "exclusive_premium": "Exklusiv Premium",
       "upgrade_to_premium_unlimited": "Oder auf Premium für unbegrenzten Zugang upgraden!",
       
       // Spezifische Transportmodi
