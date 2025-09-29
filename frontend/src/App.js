@@ -1095,7 +1095,7 @@ const ActionBar = ({ userSession, onShowTTTShop, onShowPremiumModal }) => {
           <button onClick={onShowTTTShop} className="action-btn action-btn-ttt">
             <div className="action-btn-icon">💰</div>
             <div className="action-btn-content">
-              <div className="action-btn-title">{t('buy_ttt_credits', { amount: '' }).replace(' crédits TTT', ' crédits TTT')}</div>
+              <div className="action-btn-title">{t('buy_ttt_credits_simple')}</div>
               <div className="action-btn-subtitle">{t('one_search_one_ttt')}</div>
             </div>
           </button>
