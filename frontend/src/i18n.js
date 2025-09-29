@@ -566,7 +566,7 @@ const resources = {
       "unlimited_access": "Accès illimité",
       "start_my_journey": "Commencer mon voyage",
       "searches": "recherches",
-      "buy_ttt_credits": "Acheter {amount} crédits TTT",
+      "buy_ttt_credits_simple": "Acheter des crédits TTT",
       "popular": "Populaire",
       "upgrade_to_premium_unlimited": "Ou passez à Premium pour un accès illimité !",
       
