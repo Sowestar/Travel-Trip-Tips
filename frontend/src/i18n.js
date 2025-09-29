@@ -1317,17 +1317,30 @@ const resources = {
 };
 
 i18n
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'fr',
-    
-    detection: {
-      order: ['navigator', 'localStorage', 'htmlTag'],
-      caches: ['localStorage'],
-    },
-    
+    lng: (() => {
+      // Détection automatique de la langue
+      const userLang = navigator.language || navigator.languages?.[0];
+      
+      // Extraire le code de langue (ex: "fr-FR" -> "fr")
+      const langCode = userLang ? userLang.split('-')[0] : 'en';
+      
+      // Vérifier si la langue est supportée
+      const supportedLanguages = ['fr', 'en', 'es', 'de'];
+      
+      if (supportedLanguages.includes(langCode)) {
+        console.log(`🌍 Langue détectée et supportée: ${langCode}`);
+        return langCode;
+      } else {
+        console.log(`🌍 Langue détectée (${langCode}) non supportée, fallback vers anglais`);
+        return 'en'; // Fallback vers anglais si langue non supportée
+      }
+    })(),
+    fallbackLng: 'en', // Fallback vers anglais par défaut
+    debug: false,
+
     interpolation: {
       escapeValue: false,
     },
