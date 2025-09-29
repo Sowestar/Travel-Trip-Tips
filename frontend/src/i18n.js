@@ -1792,7 +1792,104 @@ const resources = {
       "off_beaten_path_title": "Abseits der ausgetretenen Pfade",
       "premium_categories_selected": "Premium-Kategorien ({count} ausgewählt)",
       "selected": "ausgewählt",
-      "exclusive_premium": "Exklusiv Premium",
+      // Premium Advanced Search - Extended translations
+      "show_only_authentic_local_experiences": "Nur authentische und lokale Erfahrungen anzeigen",
+      "algorithm_identifies_unique_activities": "Unser Algorithmus identifiziert einzigartige, weniger touristische und authentischere Aktivitäten",
+      "subcategories": "Unterkategorien",
+      
+      // All Premium Categories and Subcategories
+      "museums_exhibitions": "Museen & Ausstellungen",
+      "historical_monuments": "Historische Denkmäler",
+      "architecture": "Architektur",
+      "art_design": "Kunst & Design",
+      "local_history": "Lokale Geschichte",
+      "religion_spirituality": "Religion & Spiritualität",
+      "geek_pop_culture": "Geek / Pop Kultur",
+      
+      "local_restaurants": "Lokale Restaurants",
+      "street_food": "Straßenessen",
+      "wines_vineyards": "Weine & Weinberge",
+      "craft_beers_breweries": "Craft-Biere / Brauereien",
+      "local_cooking_classes": "Lokale Kochkurse",
+      "traditional_markets": "Traditionelle Märkte",
+      
+      "hiking_trekking": "Wandern / Trekking",
+      "natural_parks": "Naturparks",
+      "beaches": "Strände",
+      "mountains_skiing": "Berge & Ski",
+      "wildlife_observation": "Wildtierbeobachtung / Safaris",
+      "gardens_botanical": "Gärten & Botanik",
+      "ecotourism": "Ökotourismus",
+      
+      "biking_mountain_biking": "Radfahren / Mountainbiking",
+      "surf_water_sports": "Surfen / Wassersport",
+      "diving_snorkeling": "Tauchen / Schnorcheln",
+      "rock_climbing": "Klettern",
+      "ski_snowboard": "Ski / Snowboard",
+      "kayak_rafting": "Kajak / Rafting",
+      "paragliding_aerial": "Paragliding / Luftaktivitäten",
+      "running_urban_jogging": "Laufen / Urban Jogging",
+      
+      "spa_thermal_baths": "Spa & Thermalbäder",
+      "yoga_meditation": "Yoga & Meditation",
+      "wellness_retreats": "Wellness-Retreats",
+      "river_cruises": "Flusskreuzfahrten",
+      "private_beaches": "Privatstrände / Entspannung am Meer",
+      
+      "bars_pubs": "Bars & Pubs",
+      "clubs_nightlife": "Clubs & Nachtleben",
+      "concerts_festivals": "Konzerte & Festivals",
+      "theater_shows": "Theater & Shows",
+      "casinos": "Casinos",
+      
+      "zoos_aquariums": "Zoos & Aquarien",
+      "amusement_parks": "Freizeitparks",
+      "creative_workshops_kids": "Kreativ-Workshops für Kinder",
+      "play_areas_educational": "Spielbereiche & Bildungsaktivitäten",
+      
+      "local_boutiques": "Lokale Boutiquen",
+      "shopping_centers": "Einkaufszentren",
+      "crafts_souvenirs": "Handwerk & Souvenirs",
+      "luxury_fashion": "Luxus & Mode",
+      
+      "traditional_villages": "Traditionelle Dörfer",
+      "local_guided_tours": "Lokale geführte Touren",
+      "classes_language_crafts": "Kurse (Sprache, Handwerk, Tanz)",
+      "volunteering_solidarity": "Freiwilligenarbeit & Solidaritätstourismus",
+      
+      "digital_nomads": "Digitale Nomaden (Coworking-Spaces, vernetzte Cafés)",
+      "sustainable_experiences": "Nachhaltige / verantwortliche Erfahrungen",
+      "photography_trips": "Fotoreisen",
+      "road_trips": "Road Trips (Auto, Van, Motorrad)",
+      
+      // Weather & Climate translations
+      "monthly_temperatures_precipitation": "Monatliche Temperaturen und Niederschlag",
+      "annual_climate_overview_title": "Jährliche Klimaübersicht",
+      "temperature_label": "Temperatur",
+      "precipitation_label": "Niederschlag",
+      "heavy_precipitation_period": "Periode starker Niederschläge",
+      "ideal_visiting_conditions": "Ideale Besuchsbedingungen",
+      
+      // Cost of Living translations
+      "cost_of_living_comparison": "Lebenshaltungskosten: {city} vs Frankreich",
+      "city_is_cheaper": "{city} ist günstiger",
+      "vs_france": "vs Frankreich",
+      "category_comparison": "Kategorienvergleich",
+      "accommodation": "Unterkunft",
+      "groceries": "Lebensmittel",
+      
+      // Cultural Tips translations
+      "italian_language": "Italienisch",
+      "round_up_tip_restaurants": "Aufrunden der Rechnung, 10% in Restaurants",
+      "respect_historical_sites": "Respektieren Sie historische Stätten und Denkmäler",
+      "lunch_break_riposo": "Mittagspause (riposo) 13-16 Uhr viele Orte schließen",
+      "dinner_late_after_8pm": "Das Abendessen ist normalerweise spät, nach 20 Uhr",
+      "food_football_enthusiasts": "Essen- und Fußball-Enthusiasten",
+      
+      // Safety Tips translations
+      "beware_pickpockets_attractions": "Vorsicht vor Taschendieben bei Hauptattraktionen",
+      "beware_tourist_scams": "Hüten Sie sich vor Betrügern rund um Touristenorte",
+      "emergency_number": "Notrufnummer: 112",
       "upgrade_to_premium_unlimited": "Oder auf Premium für unbegrenzten Zugang upgraden!",
       
       // Spezifische Transportmodi
