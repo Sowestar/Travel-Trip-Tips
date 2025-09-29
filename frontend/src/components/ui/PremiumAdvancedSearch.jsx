@@ -287,14 +287,14 @@ const PremiumAdvancedSearch = ({
               disabled={isLoading}
             >
               <Filter className="h-4 w-4 mr-2" />
-              Appliquer les filtres
+              {t('apply_filters')}
             </Button>
             <Button 
               variant="outline" 
               onClick={onClose}
               disabled={isLoading}
             >
-              Annuler
+              {t('cancel')}
             </Button>
           </div>
         </div>
