@@ -555,6 +555,51 @@ const resources = {
       "traditional_markets": "Marchés traditionnels",
       
       // Monetization
+      // Traductions manquantes identifiées dans les captures d'écran
+      "ttt_boutique": "Boutique TTT",
+      "choose_your_pack": "Choisissez votre pack :",
+      "ttt_remaining": "TTT restants",
+      "renewal_in_days": "Renouvellement dans {days} jours",
+      "free_ttt_bonus": "TTT gratuits",
+      "one_search_one_ttt": "1 recherche = 1 TTT consommé",
+      "buy_credits": "Acheter des crédits",
+      "unlimited_access": "Accès illimité",
+      "start_my_journey": "Commencer mon voyage",
+      "searches": "recherches",
+      "buy_ttt_credits": "Acheter {amount} crédits TTT",
+      "popular": "Populaire",
+      "upgrade_to_premium_unlimited": "Ou passez à Premium pour un accès illimité !",
+      
+      // Transport modes spécifiques
+      "on_foot": "À pied",
+      "bike": "Vélo", 
+      "car": "Voiture",
+      "transport": "Transport",
+      
+      // Catégories d'intérêts
+      "interests_multiple_selection": "Centres d'intérêt (sélection multiple)",
+      "culture_heritage": "Culture & patrimoine",
+      "gastronomy_drinks": "Gastronomie & boissons",
+      "nature_outdoors": "Nature & plein air",
+      "sports_adventure": "Sport & aventure",
+      "relaxation_wellness": "Détente & bien-être",
+      "nightlife_entertainment": "Vie nocturne & divertissement",
+      "family_children": "Famille & enfants",
+      "shopping_lifestyle": "Shopping & lifestyle",
+      "local_immersive_experiences": "Expériences locales & immersives",
+      "new_traveler_profiles": "Nouveaux profils de voyageurs",
+      
+      // Premium Advanced Search
+      "premium_advanced_search": "Recherche Avancée Premium",
+      "advanced_filters_off_beaten_path": "Filtres avancés et expériences hors des sentiers battus",
+      "discover_my_activities": "Découvrir mes activités",
+      
+      // Debug (à masquer en production)
+      "debug_account_reset": "Debug - Réinitialisation compte",
+      "premium_test_development": "Premium Test - Développement", 
+      "reset_my_account": "Réinitialiser mon compte",
+      "account_reset_description": "Remet le compte à : 0 TTT, pas de Premium, historique effacé",
+      
       "monetization": "Monétisation",
       "pricing": "Tarifs",
       "free_plan": "Plan Gratuit",
