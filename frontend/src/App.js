@@ -1370,7 +1370,7 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
             <div className="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">
               TTT
             </div>
-            Boutique TTT
+            {t('ttt_boutique')}
           </DialogTitle>
         </DialogHeader>
         
