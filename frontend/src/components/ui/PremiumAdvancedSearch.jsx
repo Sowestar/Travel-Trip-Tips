@@ -123,7 +123,7 @@ const PremiumAdvancedSearch = ({
             <span>{t('premium_advanced_search')}</span>
             <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">
               <Sparkles className="h-3 w-3 mr-1" />
-              Exclusif Premium
+              {t('exclusive_premium')}
             </Badge>
           </DialogTitle>
         </DialogHeader>
