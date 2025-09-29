@@ -911,7 +911,7 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
                 </div>
                 
                 <div className="ttt-pack-description">
-                  = {pack.searches} recherches
+                  = {pack.searches} {t('searches')}
                 </div>
                 
                 <button 
