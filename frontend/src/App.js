@@ -743,7 +743,7 @@ const UniversalHeader = ({ userSession }) => {
                 <div className="universal-header-cta-icon">💰</div>
                 <div className="universal-header-cta-content">
                   <div className="universal-header-cta-title">{userStatus.ttt_balance} TTT</div>
-                  <div className="universal-header-cta-subtitle">Acheter des crédits</div>
+                  <div className="universal-header-cta-subtitle">{t('buy_credits')}</div>
                 </div>
               </button>
             )}
