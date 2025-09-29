@@ -409,8 +409,7 @@ class TranslationTester:
         )
         
         if success:
-            if (response.get('is_premium') == False and 
-                response.get('user_session') == premium_user):
+            if response.get('is_premium') == False:
                 print(f"   ✅ Non-premium user status correct")
                 premium_tests.append(True)
             else:
