@@ -875,7 +875,7 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
         <div className="enhanced-modal-header">
           <div className="enhanced-modal-title">
             <div className="enhanced-modal-icon">💰</div>
-            <h2>Boutique TTT</h2>
+            <h2>{t('ttt_boutique')}</h2>
           </div>
           <button 
             onClick={onClose}
