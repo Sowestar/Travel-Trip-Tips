@@ -757,7 +757,7 @@ const UniversalHeader = ({ userSession }) => {
                 <div className="universal-header-cta-icon">👑</div>
                 <div className="universal-header-cta-content">
                   <div className="universal-header-cta-title">Premium</div>
-                  <div className="universal-header-cta-subtitle">Accès illimité</div>
+                  <div className="universal-header-cta-subtitle">{t('unlimited_access')}</div>
                 </div>
               </button>
             )}
