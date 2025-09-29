@@ -839,16 +839,73 @@ body {
   }
 }
 
-/* Modal Overlay */
+/* Modal and overlay z-index fixes */
 .modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 999;
-  backdrop-filter: blur(4px);
+  z-index: 9999 !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Premium Advanced Search Modal - Highest priority */
+.premium-advanced-search-modal {
+  z-index: 10000 !important;
+}
+
+.premium-advanced-search-modal .modal-content {
+  z-index: 10001 !important;
+  position: relative !important;
+  background: white !important;
+  border-radius: 12px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+}
+
+.premium-advanced-search-modal .modal-overlay {
+  z-index: 10000 !important;
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Mobile responsive modals */
+@media (max-width: 768px) {
+  [data-radix-dialog-content] {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    margin: 1rem !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+  }
+  
+  .premium-advanced-search-modal [data-radix-dialog-content] {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    padding: 1rem !important;
+  }
+  
+  /* TTT Shop Modal responsive */
+  .ttt-shop-modal .grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+  
+  /* Premium Modal responsive */  
+  .premium-modal .grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    gap: 1rem !important;
+  }
+  
+  .premium-modal .text-3xl {
+    font-size: 1.5rem !important;
+  }
+  
+  .premium-modal .text-lg {
+    font-size: 1rem !important;
+  }
 }
 
 /* Enhanced Modal Container */

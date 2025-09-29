@@ -13,7 +13,7 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import { 
   MapPin, Heart, Users, Baby, Compass, Star, Share2, ExternalLink, 
   Globe, MessageCircle, ArrowLeft, Car, Bike, FootSteps, Train,
-  Crown, Clock, Calendar, TrendingUp, History, Award, CheckCircle, Plane
+  Crown, Clock, Calendar, TrendingUp, History, Award, CheckCircle, Plane, Filter, Sparkles
 } from "lucide-react";
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -31,6 +31,8 @@ import {
   EmailIcon
 } from 'react-share';
 import { loadStripe } from '@stripe/stripe-js';
+import PremiumAdvancedSearch from './components/ui/PremiumAdvancedSearch';
+import PremiumActivitiesDisplay from './components/ui/PremiumActivitiesDisplay';
 import './i18n';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -73,7 +75,7 @@ const StripeService = {
 
 // Composant d'autocomplétion Google Places
 const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [suggestions, setSuggestions] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -88,7 +90,11 @@ const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className 
       setIsLoading(true);
       try {
         const response = await axios.get(`${API}/places/autocomplete`, {
-          params: { query, types: 'cities' }
+          params: { 
+            query, 
+            types: 'cities',
+            language: i18n.language // Ajouter la langue de l'utilisateur
+          }
         });
         setSuggestions(response.data.predictions || []);
       } catch (error) {
@@ -98,7 +104,7 @@ const PlacesAutocomplete = ({ value, onChange, onSelect, placeholder, className 
         setIsLoading(false);
       }
     }, 300), 
-    []
+    [i18n.language] // Ajouter la langue dans les dépendances
   );
 
   useEffect(() => {
@@ -566,37 +572,37 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl">
+      <DialogContent className="w-[95vw] max-w-5xl max-h-[90vh] overflow-y-auto mx-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl text-center">{t('pricing')}</DialogTitle>
+          <DialogTitle className="text-xl md:text-2xl text-center">{t('pricing')}</DialogTitle>
         </DialogHeader>
         
-        {/* Premium Plans */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+        {/* Premium Plans - Responsive Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mt-4 md:mt-6">
           {plans.map((plan, index) => (
-            <div key={index} className={`relative p-6 rounded-lg border-2 ${
+            <div key={index} className={`relative p-4 md:p-6 rounded-lg border-2 ${
               plan.popular ? 'border-yellow-400 bg-gradient-to-b from-yellow-50 to-orange-50' : 
               plan.current ? 'border-gray-200 bg-gray-50' : 'border-gray-200'
             }`}>
               {plan.popular && (
                 <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                  <Badge className="bg-yellow-400 text-yellow-900">Populaire</Badge>
+                  <Badge className="bg-yellow-400 text-yellow-900 text-xs px-2 py-1">Populaire</Badge>
                 </div>
               )}
               
-              <div className="text-center mb-4">
-                <h3 className="text-lg font-semibold">{plan.name}</h3>
-                <div className="text-3xl font-bold text-gray-900 mt-2">
+              <div className="text-center mb-3 md:mb-4">
+                <h3 className="text-base md:text-lg font-semibold">{plan.name}</h3>
+                <div className="text-2xl md:text-3xl font-bold text-gray-900 mt-2">
                   {plan.price}
-                  <span className="text-sm text-gray-600 font-normal">{plan.period}</span>
+                  <span className="text-xs md:text-sm text-gray-600 font-normal">{plan.period}</span>
                 </div>
               </div>
               
-              <ul className="space-y-3 mb-6">
+              <ul className="space-y-2 md:space-y-3 mb-4 md:mb-6">
                 {plan.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-center text-sm">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
-                    {feature}
+                  <li key={idx} className="flex items-start text-xs md:text-sm">
+                    <CheckCircle className="h-3 w-3 md:h-4 md:w-4 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="leading-tight">{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -1182,13 +1188,6 @@ const ImprovedMobileNavigation = ({ userSession }) => {
       action: userStatus.is_premium ? null : () => setShowPremiumModal(true),
       show: !userStatus.is_premium,
       className: 'nav-item-premium-upgrade'
-    },
-    {
-      id: 'history',
-      icon: '🔄',
-      label: 'Historique',
-      path: '/profile',
-      show: true
     }
   ];
 
@@ -1365,23 +1364,23 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="w-[95vw] max-w-2xl max-h-[90vh] overflow-y-auto mx-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl text-center flex items-center justify-center gap-2">
-            <div className="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center font-bold">
+          <DialogTitle className="text-xl md:text-2xl text-center flex items-center justify-center gap-2">
+            <div className="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">
               TTT
             </div>
             Boutique TTT
           </DialogTitle>
         </DialogHeader>
         
-        {/* Current Status */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+        {/* Current Status - Mobile Responsive */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 md:p-4 mb-4 md:mb-6">
           <div className="text-center">
-            <div className="text-2xl font-bold text-blue-800 mb-1">
+            <div className="text-xl md:text-2xl font-bold text-blue-800 mb-1">
               {userStatus.ttt_balance} TTT restants
             </div>
-            <div className="text-sm text-blue-600">
+            <div className="text-xs md:text-sm text-blue-600">
               🔄 Renouvellement dans {userStatus.days_until_reset} jours (10 TTT gratuits)
             </div>
             <div className="text-xs text-blue-500 mt-2">
@@ -1390,47 +1389,55 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
           </div>
         </div>
 
-        {/* TTT Packs */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        {/* TTT Packs - Responsive Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 mb-4 md:mb-6">
           {tttPacks.map((pack, index) => (
-            <div key={index} className={`relative p-4 rounded-lg border-2 ${
+            <div key={index} className={`relative p-3 md:p-4 rounded-lg border-2 ${
               pack.popular ? 'border-green-400 bg-gradient-to-b from-green-50 to-emerald-50' : 'border-gray-200'
             }`}>
               {pack.popular && (
                 <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
-                  <Badge className="bg-green-500 text-white text-xs">⭐ Populaire</Badge>
+                  <Badge className="bg-green-500 text-white text-xs px-2 py-1">⭐ Populaire</Badge>
                 </div>
               )}
               
               <div className="text-center mb-3">
-                <div className="text-2xl font-bold text-gray-900">{pack.amount} TTT</div>
-                <div className="text-xl font-semibold text-blue-600">{pack.price}</div>
-                <div className="text-sm text-gray-600 mt-1">
+                <div className="text-xl md:text-2xl font-bold text-gray-900">{pack.amount} TTT</div>
+                <div className="text-lg md:text-xl font-semibold text-blue-600">{pack.price}</div>
+                <div className="text-xs md:text-sm text-gray-600 mt-1">
                   = {pack.searches} recherches
                 </div>
               </div>
               
               <Button 
-                className={`w-full ${
+                className={`w-full text-sm md:text-base py-2 md:py-3 ${
                   pack.popular ? 'bg-green-600 hover:bg-green-700' : 'bg-blue-600 hover:bg-blue-700'
                 } text-white`}
                 onClick={() => handlePurchaseTTT(pack.amount)}
+                disabled={loading}
               >
-                {pack.label} – {pack.price}
+                {loading ? (
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                    <span className="hidden sm:inline">Chargement...</span>
+                  </div>
+                ) : (
+                  <span className="truncate">{pack.label} – {pack.price}</span>
+                )}
               </Button>
             </div>
           ))}
         </div>
 
-        {/* Premium Alternative */}
-        <div className="border-t pt-4">
+        {/* Premium Alternative - Mobile Responsive */}
+        <div className="border-t pt-3 md:pt-4">
           <div className="text-center">
-            <p className="text-gray-600 mb-3">
+            <p className="text-sm md:text-base text-gray-600 mb-3">
               💡 Ou passez à <strong>Premium</strong> pour un accès illimité !
             </p>
             <Button 
               variant="outline"
-              className="text-yellow-600 border-yellow-400 hover:bg-yellow-50"
+              className="w-full sm:w-auto text-yellow-600 border-yellow-400 hover:bg-yellow-50 text-sm md:text-base py-2 md:py-3"
               onClick={() => {
                 onClose();
                 // This will be handled by parent component
@@ -2197,21 +2204,7 @@ const HomePage = () => {
     // Sauvegarder la destination choisie
     setDestination(destinationName);
     localStorage.setItem('triptease_destination', destinationName);
-    
-    // Créer un profil par défaut pour aller directement aux activités populaires
-    const defaultProfile = {
-      travelers_count: 2,
-      has_children: false,
-      interests: ['culture', 'gastronomie', 'nature'], // Intérêts populaires par défaut
-      language: i18n.language,
-      transport_mode: "walking",
-      user_session: userSession
-    };
-    
-    localStorage.setItem('triptease_profile', JSON.stringify(defaultProfile));
-    
-    // Rediriger vers les résultats (activités populaires)
-    navigate('/results');
+    navigate('/profile');
   };
 
   const handleUseLocation = () => {
@@ -2347,11 +2340,6 @@ const HomePage = () => {
               </Button>
             </CardContent>
           </Card>
-
-          {/* Action buttons */}
-          <div className="flex gap-4 justify-center mt-8">
-            <HistoryModal userSession={userSession} />
-          </div>
 
           {/* Action Bar - Grouped CTAs */}
           <ActionBar 
@@ -2569,12 +2557,22 @@ const ProfilePage = () => {
   const userSession = getUserSession();
   const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [showTTTShop, setShowTTTShop] = useState(false);
+  const [showAdvancedSearch, setShowAdvancedSearch] = useState(false);
+  const [premiumFilters, setPremiumFilters] = useState({
+    premium_categories: [],
+    premium_subcategories: [],
+    show_only_off_beaten_path: false
+  });
   
   const [profile, setProfile] = useState({
     travelers_count: 2,
     has_children: false,
     interests: [],
-    transport_mode: "walking"
+    transport_mode: "walking",
+    // Premium features
+    premium_categories: [],
+    premium_subcategories: [],
+    show_only_off_beaten_path: false
   });
 
   const detailedInterestOptions = [
@@ -2729,10 +2727,34 @@ const ProfilePage = () => {
     }
     
     console.log('Saving profile and navigating...');
-    localStorage.setItem('triptease_profile', JSON.stringify(profile));
+    
+    // Include premium filters in profile
+    const finalProfile = {
+      ...profile,
+      ...premiumFilters
+    };
+    
+    localStorage.setItem('triptease_profile', JSON.stringify(finalProfile));
     
     // Navigate to results page
     navigate('/results');
+  };
+
+  // Handle premium filters change
+  const handlePremiumFiltersChange = (filters) => {
+    console.log('🔧 Handling premium filters change:', filters);
+    setPremiumFilters(filters);
+    
+    const updatedProfile = {
+      ...profile,
+      ...filters
+    };
+    
+    setProfile(updatedProfile);
+    
+    // Sauvegarder immédiatement le profil avec les filtres Premium
+    console.log('💾 Saving profile with Premium filters:', updatedProfile);
+    localStorage.setItem('triptease_profile', JSON.stringify(updatedProfile));
   };
 
   const handlePremiumSubscribe = async (type) => {
@@ -2878,6 +2900,23 @@ const ProfilePage = () => {
                       </div>
                     </div>
 
+                    {/* Advanced Search Button for Premium Users */}
+                    <div className="text-center mb-6">
+                      <Button
+                        type="button"
+                        onClick={() => setShowAdvancedSearch(true)}
+                        className="inline-flex items-center gap-3 px-8 py-4 text-lg font-bold bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+                      >
+                        <Crown className="h-6 w-6" />
+                        <Filter className="h-6 w-6" />
+                        <span>{t('premium_advanced_search')}</span>
+                        <Sparkles className="h-6 w-6" />
+                      </Button>
+                      <p className="text-sm text-gray-600 mt-3 font-medium">
+                        ✨ Filtres avancés et expériences hors des sentiers battus
+                      </p>
+                    </div>
+
                     <Button
                       type="submit"
                       className="w-full py-6 text-lg btn-cta font-semibold"
@@ -2888,33 +2927,64 @@ const ProfilePage = () => {
                 </CardContent>
               </Card>
               
-              {/* Debug: Reset Account Button */}
-              <Card className="mt-6">
-                <CardContent className="p-4">
-                  <h3 className="text-sm font-semibold text-gray-700 mb-2">🔧 Debug - Réinitialisation compte</h3>
-                  <Button
-                    onClick={async () => {
-                      if (window.confirm('Êtes-vous sûr de vouloir réinitialiser votre compte ? Cela supprimera toutes vos données (Premium, TTT, historique, favoris).')) {
-                        try {
-                          await resetUserAccount();
-                          toast.success('Compte réinitialisé avec succès !');
-                        } catch (error) {
-                          console.error('Reset error:', error);
-                          toast.error('Erreur lors de la réinitialisation');
+              {/* Debug: Reset Account Button - HIDDEN IN PRODUCTION */}
+              {process.env.NODE_ENV === 'development' && (
+                <Card className="mt-6">
+                  <CardContent className="p-4">
+                    <h3 className="text-sm font-semibold text-gray-700 mb-2">🔧 Debug - Réinitialisation compte</h3>
+                    <Button
+                      onClick={async () => {
+                        if (window.confirm('Êtes-vous sûr de vouloir réinitialiser votre compte ? Cela supprimera toutes vos données (Premium, TTT, historique, favoris).')) {
+                          try {
+                            await resetUserAccount();
+                            toast.success('Compte réinitialisé avec succès !');
+                          } catch (error) {
+                            console.error('Reset error:', error);
+                            toast.error('Erreur lors de la réinitialisation');
+                          }
                         }
-                      }
-                    }}
-                    variant="outline"
-                    size="sm"
-                    className="text-red-600 border-red-300 hover:bg-red-50 w-full"
-                  >
-                    🗑️ Réinitialiser mon compte
-                  </Button>
-                  <p className="text-xs text-gray-500 mt-2">
-                    Remet le compte à 0 : 10 TTT, pas de Premium, historique effacé
-                  </p>
-                </CardContent>
-              </Card>
+                      }}
+                      variant="outline"
+                      size="sm"
+                      className="text-red-600 border-red-300 hover:bg-red-50 w-full"
+                    >
+                      🗑️ Réinitialiser mon compte
+                    </Button>
+                    <p className="text-xs text-gray-500 mt-2">
+                      Remet le compte à 0 : 10 TTT, pas de Premium, historique effacé
+                    </p>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Premium Test Activation (Development Only) - HIDDEN IN PRODUCTION */}
+              {process.env.NODE_ENV === 'development' && (
+                <Card className="mt-6">
+                  <CardContent className="p-4">
+                    <h3 className="text-sm font-semibold text-gray-700 mb-2">🚀 Premium Test - Développement</h3>
+                    <Button
+                      onClick={async () => {
+                        try {
+                          const response = await axios.post(`${API}/premium/activate-test-user?user_session=${userSession}`);
+                          if (response.data.success) {
+                            toast.success('Premium activé pour 30 jours !');
+                            setTimeout(() => window.location.reload(), 1500);
+                          }
+                        } catch (error) {
+                          toast.error('Erreur lors de l\'activation Premium');
+                          console.error('Premium activation error:', error);
+                        }
+                      }}
+                      className="bg-purple-600 hover:bg-purple-700 text-white w-full"
+                    >
+                      🚀 Activer Premium (Test)
+                    </Button>
+                    <p className="text-xs text-gray-500 mt-2">
+                      Développement uniquement - Active Premium pour 30 jours
+                    </p>
+                  </CardContent>
+                </Card>
+              )}
               
               {/* Desktop AdMob Banner - Only show on desktop */}
               <div className="mt-6 hidden md:block">
@@ -2946,6 +3016,15 @@ const ProfilePage = () => {
         onClose={() => setShowTTTShop(false)}
         userSession={userSession}
       />
+
+      {/* Premium Advanced Search Modal */}
+      <PremiumAdvancedSearch
+        isVisible={showAdvancedSearch}
+        onClose={() => setShowAdvancedSearch(false)}
+        onFiltersChange={handlePremiumFiltersChange}
+        userProfile={profile}
+        isAuthenticated={true}
+      />
     </div>
   );
 };
@@ -2965,25 +3044,51 @@ const ResultsPage = () => {
   const [aiRecommendations, setAiRecommendations] = useState([]);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [showTTTShop, setShowTTTShop] = useState(false);
+  const [isPremium, setIsPremium] = useState(false);
 
   useEffect(() => {
     loadActivities();
     loadFavorites();
     loadAiRecommendations();
+    checkPremiumStatus();
   }, []);
 
-  const loadActivities = async () => {
+  const checkPremiumStatus = async () => {
     try {
-      const destination = localStorage.getItem('triptease_destination');
-      const profileStr = localStorage.getItem('triptease_profile');
-      
-      if (!destination || !profileStr) {
-        navigate('/');
-        return;
-      }
+      const response = await axios.get(`${API}/premium/status/${userSession}`);
+      setIsPremium(response.data.is_premium || false);
+    } catch (error) {
+      console.error('Error checking premium status:', error);
+      setIsPremium(false);
+    }
+  };
 
+  const loadActivities = async () => {
+    const destination = localStorage.getItem('triptease_destination');
+    const profileStr = localStorage.getItem('triptease_profile');
+    
+    console.log('🔍 ResultsPage - Loading activities...');
+    console.log('📍 Destination from localStorage:', destination);
+    console.log('👤 Profile from localStorage:', profileStr);
+    
+    if (!destination || !profileStr) {
+      console.warn('⚠️ Missing destination or profile, redirecting to home');
+      console.warn('❌ Destination:', destination);
+      console.warn('❌ Profile:', profileStr);
+      navigate('/');
+      return;
+    }
+
+    try {
       const profile = JSON.parse(profileStr);
       profile.user_session = userSession;
+      
+      console.log('🎯 Final profile for API call:', profile);
+      console.log('🔥 Premium filters in profile:', {
+        premium_categories: profile.premium_categories,
+        premium_subcategories: profile.premium_subcategories, 
+        show_only_off_beaten_path: profile.show_only_off_beaten_path
+      });
       
       // 🚀 OPTIMISATION UX : Loading progressif avec messages
       setLoading(true);
@@ -3243,18 +3348,7 @@ const ResultsPage = () => {
             </div>
           </div>
           
-          {/* Tips pendant le chargement */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <div className="flex items-start gap-3">
-              <div className="text-blue-500 text-xl">💡</div>
-              <div>
-                <h3 className="font-semibold text-blue-900 mb-1">{t('optimized_performance')}</h3>
-                <p className="text-blue-700 text-sm">
-                  {t('parallel_algorithms_text')}
-                </p>
-              </div>
-            </div>
-          </div>
+
         </div>
       </div>
     );
@@ -3281,227 +3375,128 @@ const ResultsPage = () => {
             </Button>
             <Button
               onClick={() => navigate('/conseils-exclusifs')}
-              className="btn-cta flex items-center gap-2"
+              className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center gap-3"
             >
-              <Star className="h-4 w-4" />
-              {t('exclusive_tips_button')}
+              <Star className="h-5 w-5 fill-current" />
+              <span className="text-lg">{t('exclusive_tips_button')}</span>
+              <Sparkles className="h-5 w-5" />
             </Button>
             <HistoryModal userSession={userSession} />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 results-grid"> {/* Added results-grid class */}
-          {/* Activities List */}
-          <div className="lg:col-span-2 activities-list space-y-6"> {/* Added activities-list class */}
-            {displayedActivities.length > 0 ? displayedActivities.map((activity, index) => (
-              <Card key={activity.id} className={`activity-card animate-slide-in`} style={{ animationDelay: `${index * 0.1}s` }}>
-                <div className="flex flex-col md:flex-row">
-                  <div className="w-full md:w-64 h-48 flex-shrink-0 relative overflow-hidden">
-                    <img
-                      src={activity.image_url}
-                      alt={activity.title}
-                      className="activity-image"
-                      onError={(e) => {
-                        e.target.src = "https://images.unsplash.com/photo-1488646953014-85cb44e25828";
-                      }}
-                    />
-                    {activity.duration_minutes && (
-                      <div className="absolute top-2 left-2 bg-black bg-opacity-70 text-white px-2 py-1 rounded-lg text-xs flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
-                        {Math.floor(activity.duration_minutes / 60)}h{activity.duration_minutes % 60 > 0 ? (activity.duration_minutes % 60) : ''}
-                      </div>
+        {/* Premium Activities Display */}
+        <PremiumActivitiesDisplay
+          activities={displayedActivities}
+          onAddToFavorites={async (activity) => {
+            try {
+              await axios.post(`${API}/favorites/${activity.id}?user_session=${userSession}&activity_title=${encodeURIComponent(activity.title)}&activity_category=${encodeURIComponent(activity.category)}`);
+              setFavorites(prev => [...prev, activity.id]);
+              toast.success(t('added_to_favorites'));
+            } catch (error) {
+              console.error('Error adding to favorites:', error);
+              toast.error(t('update_error'));
+            }
+          }}
+          onRemoveFromFavorites={async (activity) => {
+            try {
+              await axios.delete(`${API}/favorites/${activity.id}?user_session=${userSession}`);
+              setFavorites(prev => prev.filter(id => id !== activity.id));
+              toast.success(t('removed_from_favorites'));
+            } catch (error) {
+              console.error('Error removing from favorites:', error);
+              toast.error(t('update_error'));
+            }
+          }}
+          onShare={(activity) => {
+            // Handle share activity
+            if (navigator.share) {
+              navigator.share({
+                title: activity.title,
+                text: activity.description,
+                url: window.location.href
+              });
+            } else {
+              navigator.clipboard.writeText(`${activity.title} - ${window.location.href}`);
+              toast.success(t('link_copied'));
+            }
+          }}
+          onRate={(activity) => {
+            // Handle rate activity - you can implement a rating modal here
+            toast.info('Fonctionnalité de notation bientôt disponible !');
+          }}
+          favorites={favorites}
+          isPremium={isPremium}
+          onShowMap={() => {
+            // Navigate to map view or show map modal
+            toast.info('Carte interactive bientôt disponible !');
+          }}
+        />
+
+        {/* Map with Activity Locations */}
+        {displayedActivities.length > 0 && (
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MapPin className="h-5 w-5 text-blue-600" />
+                {t('activity_locations')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="h-64 bg-gray-100 rounded-b-lg relative overflow-hidden">
+                <MapContainer
+                  center={mapCenter}
+                  zoom={12}
+                  style={{ height: '100%', width: '100%' }}
+                  className="rounded-b-lg"
+                >
+                  <TileLayer
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  />
+                  {displayedActivities.map((activity, index) => (
+                    <Marker
+                      key={activity.id}
+                      position={[activity.coordinates[0], activity.coordinates[1]]}
+                    >
+                      <Popup>
+                        <div className="p-2">
+                          <h3 className="font-semibold text-sm">{activity.title}</h3>
+                          <p className="text-xs text-gray-600 mt-1">{activity.description.substring(0, 100)}...</p>
+                        </div>
+                      </Popup>
+                    </Marker>
+                  ))}
+                </MapContainer>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* AI Recommendations */}
+        {aiRecommendations && aiRecommendations.length > 0 && (
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                🤖 {t('ai_recommendations')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {aiRecommendations.slice(0, 3).map((rec, i) => (
+                  <div key={i} className="p-3 bg-blue-50 rounded-lg">
+                    <h4 className="font-medium text-sm text-blue-900">{rec.title}</h4>
+                    <p className="text-xs text-blue-700 mt-1">{rec.description}</p>
+                    {rec.ai_reasoning && (
+                      <p className="text-xs text-blue-600 mt-2 italic">💡 {rec.ai_reasoning}</p>
                     )}
                   </div>
-                  
-                  <div className="flex-1 p-6">
-                    <div className="flex justify-between items-start mb-3">
-                      <div className="flex-1">
-                        <h3 className="text-xl font-bold text-gray-900 mb-2">{activity.title}</h3>
-                        <div className="flex gap-2 mb-3 flex-wrap">
-                          <span className={getCategoryBadgeClass(activity.category)}>
-                            {activity.category}
-                          </span>
-                          {activity.transport_compatible && (
-                            <div className="flex gap-1">
-                              {activity.transport_compatible.includes('walking') && <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">🚶</span>}
-                              {activity.transport_compatible.includes('cycling') && <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">🚴</span>}
-                              {activity.transport_compatible.includes('driving') && <span className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded-full">🚗</span>}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      
-                      <Button
-                        onClick={() => toggleFavorite(activity)}
-                        variant="ghost"
-                        className="p-2 hover:bg-red-50 ml-2"
-                        data-activity-id={activity.id}
-                      >
-                        <Heart
-                          className={`h-5 w-5 transition-colors ${
-                            favorites.includes(activity.id) 
-                              ? 'fill-red-500 text-red-500' 
-                              : 'text-gray-400'
-                          }`}
-                        />
-                      </Button>
-                    </div>
-                    
-                    <p className="text-gray-600 mb-3 text-sm leading-relaxed">{activity.description}</p>
-                    
-                    <div className="flex items-center text-sm text-gray-500 mb-3">
-                      <MapPin className="h-4 w-4 mr-1" />
-                      {activity.distance_from_center} {t('km_from_center')}
-                    </div>
-
-                    {/* External Ratings */}
-                    <ExternalRatings activity={activity} />
-
-                    {/* Action Buttons */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      <ShareActivity activity={activity} />
-                      <ActivityFeedback activity={activity} userSession={userSession} />
-                      {/* Bouton Ajouter à Google Maps */}
-                      {activity.google_maps_url && (
-                        <Button
-                          onClick={() => window.open(activity.google_maps_url, '_blank')}
-                          variant="outline"
-                          size="sm"
-                          className="flex items-center gap-2 text-blue-600 border-blue-200 hover:bg-blue-50"
-                        >
-                          <MapPin className="h-4 w-4" />
-                          Ajouter à Google Maps 🚩
-                        </Button>
-                      )}
-                    </div>
-
-                    {/* Affiliate Links */}
-                    <AffiliateLinks activity={activity} />
-                  </div>
-                </div>
-              </Card>
-            )) : (
-              <Card className="card-clean p-8 text-center">
-                <p className="text-gray-600">{t('error_loading')}</p>
-                <Button 
-                  onClick={() => navigate('/')}
-                  className="mt-4 btn-cta"
-                >
-                  {t('new_search')}
-                </Button>
-              </Card>
-            )}
-
-            {/* Clean AdMob placeholder */}
-            <div className="admob-placeholder">
-              <p className="text-sm font-medium">📱 Publicité voyage ciblée</p>
-              <p className="text-xs mt-2">Offres spéciales • Réservations d'hôtels • Vols pas chers</p>
-              <div className="mt-3 flex justify-center gap-2 text-xs">
-                <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-md">Booking.com</span>
-                <span className="bg-red-100 text-red-800 px-2 py-1 rounded-md">Expedia</span>
-                <span className="bg-green-100 text-green-800 px-2 py-1 rounded-md">Kayak</span>
+                ))}
               </div>
-            </div>
-          </div>
-
-          {/* Map and Sidebar */}
-          <div className="lg:col-span-1 results-sidebar">
-            <Card className="card-clean floating-card sticky top-8"> {/* Added floating-card class */}
-              <CardHeader>
-                <CardTitle className="text-lg flex items-center gap-2 text-gray-900">
-                  <MapPin className="h-5 w-5 text-blue-500" />
-                  {t('activity_locations')}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-0">
-                <div className="h-80 overflow-hidden map-container"> {/* Added map-container class */}
-                  {displayedActivities.length > 0 && (
-                    <MapContainer
-                      center={mapCenter}
-                      zoom={12}
-                      className="h-full w-full"
-                    >
-                      <TileLayer
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                      />
-                      {displayedActivities.map((activity) => (
-                        activity.coordinates && activity.coordinates.length === 2 && (
-                          <Marker key={activity.id} position={activity.coordinates}>
-                            <Popup>
-                              <div className="text-center">
-                                <h4 className="font-semibold text-sm">{activity.title}</h4>
-                                <p className="text-xs text-gray-600">{activity.category}</p>
-                                <ExternalRatings activity={activity} />
-                              </div>
-                            </Popup>
-                          </Marker>
-                        )
-                      ))}
-                    </MapContainer>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Favorites Summary */}
-            {favorites.length > 0 && (
-              <Card className="card-clean mt-6">
-                <CardHeader>
-                  <CardTitle className="text-lg flex items-center gap-2 text-gray-900">
-                    <Heart className="h-5 w-5 text-red-500" />
-                    {t('my_favorites')} ({favorites.length})
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {activities
-                      .filter(activity => favorites.includes(activity.id))
-                      .map(activity => (
-                        <div key={activity.id} className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg">
-                          <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                          <span className="text-sm font-medium">{activity.title}</span>
-                        </div>
-                      ))
-                    }
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* AI Recommendations */}
-            {aiRecommendations && aiRecommendations.length > 0 && (
-              <Card className="card-clean floating-card mt-6"> {/* Added floating-card class */}
-                <CardHeader>
-                  <CardTitle className="text-lg flex items-center gap-2 text-gray-900">
-                    🤖 {t('ai_recommendations')}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {aiRecommendations.slice(0, 3).map((rec, i) => (
-                      <div key={i} className="p-3 bg-blue-50 rounded-lg">
-                        <h4 className="font-medium text-sm text-blue-900">{rec.title}</h4>
-                        <p className="text-xs text-blue-700 mt-1">{rec.description}</p>
-                        {rec.ai_reasoning && (
-                          <p className="text-xs text-blue-600 mt-2 italic">💡 {rec.ai_reasoning}</p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-        {/* Bandeau AdMob */}
-        <div className="mt-8">
-          <AdMobBanner type="banner" className="rounded-lg" />
-        </div>
-
-        {/* Fixed Monetization Buttons - REMOVED (replaced by Action Bar and Mobile Nav) */}
-        </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
-    </div>
       
       {/* Premium Modal */}
       <PremiumPricingModal 
@@ -3712,7 +3707,7 @@ const RadialGauge = ({ value, comparison, icon, category, color }) => {
 };
 
 // Composant thermomètre principal pour synthèse globale
-const CostThermometer = ({ globalComparison, destination }) => {
+const CostThermometer = ({ globalComparison, destination, t }) => {
   const percentage = parseInt(globalComparison.replace(/[+\-%]/g, '')) || 0;
   const isExpensive = globalComparison.startsWith('+');
   const isCheaper = globalComparison.startsWith('-');
@@ -3735,7 +3730,7 @@ const CostThermometer = ({ globalComparison, destination }) => {
           {globalComparison.replace('+', '')} vs France
         </div>
         <p className="text-sm text-gray-600">
-          Comparaison globale du coût de la vie
+          {t('global_cost_comparison')}
         </p>
       </div>
     </div>
@@ -3847,18 +3842,18 @@ const CombinedWeatherChart = ({ weatherData, t }) => {
               yAxisId="temp"
               orientation="left"
               tick={{ fontSize: 12, fill: '#ef4444' }}
-              label={{ value: 'Température (°C)', angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fill: '#ef4444' } }}
+              label={{ value: t('temperature_celsius'), angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fill: '#ef4444' } }}
             />
             <YAxis 
               yAxisId="rain"
               orientation="right"
               tick={{ fontSize: 12, fill: '#3b82f6' }}
-              label={{ value: 'Précipitations (mm)', angle: 90, position: 'insideRight', style: { textAnchor: 'middle', fill: '#3b82f6' } }}
+              label={{ value: t('precipitation_mm'), angle: 90, position: 'insideRight', style: { textAnchor: 'middle', fill: '#3b82f6' } }}
             />
             <Tooltip 
               formatter={(value, name) => [
                 name === 'temp' ? `${value}°C` : `${value}mm`,
-                name === 'temp' ? 'Température' : 'Précipitations'
+                name === 'temp' ? t('temperature') : t('precipitation_mm')
               ]}
               labelFormatter={(label, payload) => {
                 const data = payload?.[0]?.payload;
@@ -3986,6 +3981,7 @@ const CostOfLivingChart = ({ costData, t, destination }) => {
       <CostThermometer 
         globalComparison={globalComparison} 
         destination={destination}
+        t={t}
       />
 
       {/* Comparaison par catégorie avec jauges radiales */}
@@ -4012,15 +4008,15 @@ const CostOfLivingChart = ({ costData, t, destination }) => {
         <div className="flex flex-wrap gap-6 justify-center text-sm">
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 bg-red-500 rounded-full"></div>
-            <span className="font-medium">Plus cher que la France</span>
+            <span className="font-medium">{t('more_expensive_than_france')}</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 bg-green-500 rounded-full"></div>
-            <span className="font-medium">Moins cher que la France</span>
+            <span className="font-medium">{t('less_expensive_than_france')}</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 bg-yellow-500 rounded-full"></div>
-            <span className="font-medium">Prix similaire à la France</span>
+            <span className="font-medium">{t('similar_price_france')}</span>
           </div>
         </div>
       </div>
@@ -4160,17 +4156,17 @@ const ConseilsExclusifsPage = () => {
                   {/* Informations actuelles avec design amélioré */}
                   <div className="bg-white p-4 rounded-xl border-2 border-blue-200 shadow-sm">
                     <h3 className="font-semibold mb-3 flex items-center gap-2 text-blue-900">
-                      🌡️ Conditions actuelles
+                      🌡️ {t('current_conditions')}
                     </h3>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       <div className="text-center p-3 bg-blue-50 rounded-lg">
                         <div className="text-2xl mb-1">🌡️</div>
-                        <div className="text-sm text-gray-600">Température</div>
+                        <div className="text-sm text-gray-600">{t('temperature')}</div>
                         <div className="font-bold text-blue-600">{weatherInfo.current?.temperature}°C</div>
                       </div>
                       <div className="text-center p-3 bg-blue-50 rounded-lg">
                         <div className="text-2xl mb-1">☁️</div>
-                        <div className="text-sm text-gray-600">Condition</div>
+                        <div className="text-sm text-gray-600">{t('condition')}</div>
                         <div className="font-medium text-blue-600 text-sm">{weatherInfo.current?.condition}</div>
                       </div>
                       <div className="text-center p-3 bg-blue-50 rounded-lg">
@@ -4192,7 +4188,7 @@ const ConseilsExclusifsPage = () => {
               ) : (
                 <div className="text-center text-gray-500 py-8">
                   <div className="text-4xl mb-4">🌤️</div>
-                  <p>Données météo indisponibles</p>
+                  <p>{t('weather_data_unavailable')}</p>
                 </div>
               )}
             </CardContent>
@@ -4246,7 +4242,7 @@ const ConseilsExclusifsPage = () => {
                     <div className="text-center">
                       <div className="text-3xl mb-2">🗣️</div>
                       <h4 className="font-semibold text-purple-800 mb-1">
-                        Langue
+                        {t('language')}
                       </h4>
                       <p className="text-purple-700 font-medium">{culturalTips.language}</p>
                     </div>

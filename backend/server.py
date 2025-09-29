@@ -350,6 +350,270 @@ app = FastAPI()
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# Premium Categories and Subcategories System
+PREMIUM_CATEGORIES = {
+    "culture_heritage": {
+        "icon": "🏛",
+        "name": "Culture & patrimoine",
+        "subcategories": {
+            "museums_exhibitions": "Musées & expositions",
+            "historical_monuments": "Monuments historiques", 
+            "architecture": "Architecture",
+            "art_design": "Art & design",
+            "local_history": "Histoire locale",
+            "religion_spirituality": "Religion & spiritualité (temples, églises, mosquées, lieux sacrés)",
+            "geek_pop_culture": "Culture geek / pop culture (manga, gaming, cinéma)"
+        }
+    },
+    "gastronomy_drinks": {
+        "icon": "🍴",
+        "name": "Gastronomie & boissons",
+        "subcategories": {
+            "local_restaurants": "Restaurants locaux",
+            "street_food": "Street food",
+            "wines_vineyards": "Vins & vignobles",
+            "craft_beers_breweries": "Bières artisanales / brasseries",
+            "cooking_classes": "Cours de cuisine locale",
+            "traditional_markets": "Marchés traditionnels"
+        }
+    },
+    "nature_outdoors": {
+        "icon": "🌿",
+        "name": "Nature & plein air",
+        "subcategories": {
+            "hiking_trekking": "Randonnée / trekking",
+            "natural_parks": "Parcs naturels",
+            "beaches": "Plages",
+            "mountains_skiing": "Montagnes & ski",
+            "wildlife_safaris": "Observation de la faune / safaris",
+            "gardens_botanic": "Jardins & botanique",
+            "ecotourism": "Écotourisme"
+        }
+    },
+    "sports_adventure": {
+        "icon": "🏋️‍♂️",
+        "name": "Sport & aventure",
+        "subcategories": {
+            "cycling_mountain_biking": "Vélo / VTT",
+            "surfing_water_sports": "Surf / sports nautiques",
+            "diving_snorkeling": "Plongée / snorkeling",
+            "climbing": "Escalade",
+            "skiing_snowboarding": "Ski / snowboard",
+            "kayaking_rafting": "Kayak / rafting",
+            "paragliding_aerial": "Parapente / activités aériennes",
+            "running_urban_jogging": "Course à pied / jogging urbain"
+        }
+    },
+    "relaxation_wellness": {
+        "icon": "😌",
+        "name": "Détente & bien-être",
+        "subcategories": {
+            "spas_thermal": "Spa & thermes",
+            "yoga_meditation": "Yoga & méditation",
+            "wellness_retreats": "Retraites bien-être",
+            "river_cruises": "Croisières fluviales",
+            "private_beaches": "Plages privées / détente bord de mer"
+        }
+    },
+    "nightlife_entertainment": {
+        "icon": "🌙",
+        "name": "Vie nocturne & divertissement",
+        "subcategories": {
+            "bars_pubs": "Bars & pubs",
+            "clubs_discotheques": "Clubs & discothèques",
+            "concerts_festivals": "Concerts & festivals",
+            "theater_shows": "Théâtre & spectacles",
+            "casinos": "Casinos"
+        }
+    },
+    "family_children": {
+        "icon": "👨‍👩‍👧",
+        "name": "Famille & enfants",
+        "subcategories": {
+            "zoos_aquariums": "Zoos & aquariums",
+            "amusement_parks": "Parcs d'attractions",
+            "creative_workshops": "Ateliers créatifs pour enfants",
+            "playgrounds_educational": "Espaces de jeux & activités éducatives"
+        }
+    },
+    "shopping_lifestyle": {
+        "icon": "💸",
+        "name": "Shopping & lifestyle",
+        "subcategories": {
+            "local_boutiques": "Boutiques locales",
+            "shopping_centers": "Centres commerciaux",
+            "crafts_souvenirs": "Artisanat & souvenirs",
+            "luxury_fashion": "Luxe & mode"
+        }
+    },
+    "local_immersive": {
+        "icon": "🚜",
+        "name": "Expériences locales & immersives",
+        "subcategories": {
+            "traditional_villages": "Villages traditionnels",
+            "local_guided_tours": "Visites guidées par habitants",
+            "classes_workshops": "Cours (langue, artisanat, danse)",
+            "volunteering_solidarity": "Volontariat & tourisme solidaire"
+        }
+    },
+    "new_traveler_profiles": {
+        "icon": "🧑‍💻",
+        "name": "Nouveaux profils de voyageurs",
+        "subcategories": {
+            "digital_nomads": "Digital nomads (espaces de coworking, cafés connectés)",
+            "sustainable_experiences": "Expériences durables / responsables",
+            "photography_tours": "Voyages photographiques",
+            "road_trips": "Road trips (voiture, van, moto)"
+        }
+    }
+}
+
+# Off the beaten path scoring algorithm
+class OffTheBeatenPathScorer:
+    @staticmethod
+    def calculate_authenticity_score(activity: dict) -> int:
+        """Calculate the authenticity score (0-100) for an activity based on multiple criteria"""
+        score = 0
+        
+        # Popularity score (high weight - 30 points max)
+        popularity_score = OffTheBeatenPathScorer._calculate_popularity_score(activity)
+        score += popularity_score
+        
+        # Location score (medium weight - 20 points max)
+        location_score = OffTheBeatenPathScorer._calculate_location_score(activity)
+        score += location_score
+        
+        # Activity type score (high weight - 30 points max)
+        activity_type_score = OffTheBeatenPathScorer._calculate_activity_type_score(activity)
+        score += activity_type_score
+        
+        # Price score (low weight - 10 points max)
+        price_score = OffTheBeatenPathScorer._calculate_price_score(activity)
+        score += price_score
+        
+        # Keywords score (high weight - 10 points max)
+        keywords_score = OffTheBeatenPathScorer._calculate_keywords_score(activity)
+        score += keywords_score
+        
+        return min(100, max(0, score))
+    
+    @staticmethod
+    def _calculate_popularity_score(activity: dict) -> int:
+        """Calculate popularity-based score (less popular = higher score)"""
+        # Use rating_count and google_reviews as popularity indicators
+        total_reviews = activity.get('rating_count', 0) + activity.get('google_reviews', 0)
+        
+        if total_reviews == 0:
+            return 30  # Very high score for activities with no reviews (could be hidden gems)
+        elif total_reviews < 50:
+            return 25  # High score for low review count
+        elif total_reviews < 200:
+            return 20  # Medium-high score
+        elif total_reviews < 500:
+            return 15  # Medium score
+        else:
+            return 5   # Low score for very popular activities (>500 reviews)
+    
+    @staticmethod
+    def _calculate_location_score(activity: dict) -> int:
+        """Calculate location-based score (further from center = higher score)"""
+        distance = activity.get('distance_from_center', 0)
+        
+        if distance > 10:
+            return 20  # High score for activities far from center
+        elif distance > 5:
+            return 15  # Medium-high score
+        elif distance > 2:
+            return 12  # Medium score
+        else:
+            return 8   # Lower score for central activities (but not 0 - some central places can be authentic)
+    
+    @staticmethod
+    def _calculate_activity_type_score(activity: dict) -> int:
+        """Calculate activity type score based on authenticity indicators"""
+        title = activity.get('title', '').lower()
+        description = activity.get('description', '').lower()
+        category = activity.get('category', '').lower()
+        
+        # Positive indicators (+points)
+        positive_keywords = [
+            'local', 'artisanat', 'authentique', 'traditional', 'workshop', 
+            'atelier', 'guidée par habitants', 'secret', 'caché', 'community',
+            'artisan', 'traditionnel', 'village', 'familial', 'maison',
+            'unique', 'hidden', 'insolite', 'découvrir', 'explorer'
+        ]
+        
+        # Negative indicators (-points) 
+        negative_keywords = [
+            'tour', 'attraction', 'touristique', 'tourist', 'mainstream', 
+            'populaire', 'célèbre', 'famous', 'crowded', 'bondé'
+        ]
+        
+        score = 15  # Base score
+        all_text = f"{title} {description} {category}"
+        
+        # Add points for positive keywords (more generous)
+        for keyword in positive_keywords:
+            if keyword in all_text:
+                score += 4
+        
+        # Subtract points for negative keywords (less harsh)
+        for keyword in negative_keywords:
+            if keyword in all_text:
+                score -= 2
+        
+        return max(0, min(30, score))  # Capped at 30
+    
+    @staticmethod
+    def _calculate_price_score(activity: dict) -> int:
+        """Calculate price-based score (affordable = higher score)"""
+        # This would need actual price data integration
+        # For now, assume based on category and keywords
+        title = activity.get('title', '').lower()
+        description = activity.get('description', '').lower()
+        category = activity.get('category', '').lower()
+        
+        all_text = f"{title} {description} {category}"
+        
+        # High-end indicators
+        if any(keyword in all_text for keyword in ['luxe', 'luxury', 'premium', 'hélico', 'michelin', 'étoile']):
+            return 3  # Low score for luxury activities
+        # Free/affordable indicators  
+        elif any(keyword in all_text for keyword in ['gratuit', 'free', 'marché', 'market', 'balade', 'promenade']):
+            return 10  # High score for free/affordable activities
+        else:
+            return 7  # Medium score for regular activities
+    
+    @staticmethod
+    def _calculate_keywords_score(activity: dict) -> int:
+        """Calculate score based on authenticity keywords in description"""
+        title = activity.get('title', '').lower()
+        description = activity.get('description', '').lower()
+        
+        authenticity_keywords = [
+            'hidden', 'authentic', 'secret', 'local', 'community', 
+            'artisan', 'traditionnel', 'caché', 'authentique', 'insolite',
+            'unique', 'découvrir', 'explorer', 'quartier', 'village'
+        ]
+        
+        all_text = f"{title} {description}"
+        score = 0
+        
+        for keyword in authenticity_keywords:
+            if keyword in all_text:
+                score += 3  # More generous scoring
+        
+        return min(10, score)
+
+# Enhanced Activity model with Premium features
+class PremiumActivityFeatures(BaseModel):
+    authenticity_score: int = 0  # 0-100 score for "off the beaten path"
+    is_off_beaten_path: bool = False  # True if score >= 60
+    premium_category: Optional[str] = None
+    premium_subcategory: Optional[str] = None
+    local_guide_available: bool = False
+    unique_experience: bool = False
+
 # Pydantic models
 class TransportMode(BaseModel):
     mode: str  # "walking", "cycling", "driving", "transit"
@@ -362,6 +626,10 @@ class UserProfile(BaseModel):
     language: str = "fr"
     transport_mode: str = "walking"  # walking, cycling, driving, transit
     user_session: str
+    # Premium features
+    premium_categories: List[str] = Field(default_factory=list)  # Premium category filters
+    premium_subcategories: List[str] = Field(default_factory=list)  # Premium subcategory filters
+    show_only_off_beaten_path: bool = False  # Show only authentic experiences
 
 class Activity(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
@@ -383,6 +651,13 @@ class Activity(BaseModel):
     google_reviews: int = 0
     transport_compatible: List[str] = Field(default_factory=lambda: ["walking", "cycling", "driving", "transit"])
     duration_minutes: int = 120  # estimated duration
+    # Premium features
+    authenticity_score: int = 0  # 0-100 score for "off the beaten path"
+    is_off_beaten_path: bool = False  # True if score >= 60
+    premium_category: Optional[str] = None
+    premium_subcategory: Optional[str] = None
+    local_guide_available: bool = False
+    unique_experience: bool = False
 
 class GenerateActivitiesRequest(BaseModel):
     destination: str
@@ -403,9 +678,10 @@ class SearchHistory(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     user_session: str
     destination: str
-    profile: Dict
-    search_date: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     activities_count: int
+    interests: List[str]
+    transport_mode: str
+    search_date: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class UserPreferences(BaseModel):
     user_session: str
@@ -651,11 +927,9 @@ class UnsplashService:
                                 # Enhanced image selection with relevance scoring
                                 best_image = self.select_best_image(results, key_concepts, query)
                                 if best_image:
-                                    image_url = best_image["urls"]["regular"]
-                                    
-                                    # Add cache-busting parameter for freshness
-                                    cache_bust = int(time.time()) % 10000
-                                    image_url += f"&cb={cache_bust}"
+                                    # Get the best quality image with cache buster
+                                    image_data = best_image
+                                    image_url = f"{image_data['urls']['regular']}?w=800&q=80&fm=jpg&fit=crop&crop=entropy&auto=format&ixlib=rb-4.0.3&t={int(time.time())}"
                                     
                                     logging.info(f"✅ Enhanced match for '{activity_title}' using query '{query}': {image_url}")
                                     return image_url
@@ -1110,7 +1384,49 @@ async def root():
     return {"message": "Bienvenue sur TRIPTEASE - Votre guide de voyage personnalisé"}
 
 # AdSense Configuration
-@api_router.get("/adsense-config")
+@api_router.get("/premium/categories")
+async def get_premium_categories():
+    """Get available premium categories and subcategories for advanced filtering"""
+    return {
+        "categories": PREMIUM_CATEGORIES,
+        "success": True
+    }
+
+@api_router.get("/premium/off-beaten-path-info")
+async def get_off_beaten_path_info():
+    """Get information about the off-the-beaten-path scoring algorithm"""
+    return {
+        "algorithm_info": {
+            "description": "Algorithme qui identifie les activités locales et insolites en complément des offres touristiques classiques",
+            "scoring_criteria": {
+                "popularity": {
+                    "weight": "high",
+                    "description": "Peu d'avis ou de réservations = + points. Trop d'avis (> 500) = activité trop mainstream"
+                },
+                "location": {
+                    "weight": "medium", 
+                    "description": "Activité située en dehors de la zone touristique principale (> X km du centre)"
+                },
+                "activity_type": {
+                    "weight": "high",
+                    "description": "Tags 'local', 'artisanat', 'authentique' = + points. Tags 'tour', 'attraction' = - points"
+                },
+                "price": {
+                    "weight": "low",
+                    "description": "Activités abordables = + points. Activités premium très chères = - points"
+                },
+                "keywords": {
+                    "weight": "high",
+                    "description": "Recherche 'hidden', 'authentic', 'secret', 'local', 'community', 'artisan'"
+                }
+            },
+            "score_interpretation": {
+                "0-59": "Classiques - Activités touristiques traditionnelles",
+                "60-100": "✨ Hors des sentiers battus - Expériences authentiques et locales"
+            }
+        },
+        "success": True
+    }
 async def get_adsense_config():
     """Get AdSense configuration for frontend"""
     try:
@@ -2981,6 +3297,33 @@ async def generate_activities(request: GenerateActivitiesRequest):
         if preferences and preferences.favorite_categories:
             personalization_hint = f"L'utilisateur préfère particulièrement: {', '.join(preferences.favorite_categories)}. "
         
+        # Add premium filtering text
+        premium_filter_text = ""
+        if is_premium and request.profile.premium_categories:
+            # Map category keys to readable names
+            category_names = []
+            for cat_key in request.profile.premium_categories:
+                if cat_key in PREMIUM_CATEGORIES:
+                    category_names.append(PREMIUM_CATEGORIES[cat_key]["name"])
+            
+            if category_names:
+                premium_filter_text = f" FOCUS PREMIUM CATEGORIES: {', '.join(category_names)}."
+        
+        if is_premium and request.profile.premium_subcategories:
+            # Map subcategory keys to readable names
+            subcategory_names = []
+            for subcat_key in request.profile.premium_subcategories:
+                for cat_key, cat_data in PREMIUM_CATEGORIES.items():
+                    if subcat_key in cat_data.get("subcategories", {}):
+                        subcategory_names.append(cat_data["subcategories"][subcat_key])
+                        break
+            
+            if subcategory_names:
+                premium_filter_text += f" FOCUS PREMIUM SUBCATEGORIES: {', '.join(subcategory_names)}."
+        
+        if is_premium and request.profile.show_only_off_beaten_path:
+            premium_filter_text += " CRITICAL: Focus ONLY on local, authentic, hidden, off-the-beaten-path experiences. Avoid mainstream tourist attractions, use words like 'local', 'authentic', 'secret', 'traditional', 'artisan', 'community', 'unique', 'hidden gem'. Prioritize activities in local neighborhoods, away from tourist centers."
+        
         # Adjust language
         if request.profile.language == "en":
             children_text = "with children" if request.profile.has_children else "without children"
@@ -2995,6 +3338,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
         Transport: {transport_mode} (max {max_distance}km from center)
         Language: {request.profile.language}
         {personalization_hint}
+        {premium_filter_text}
         
         CRITICAL: Activity titles must be VERY SPECIFIC with exact names of landmarks, museums, restaurants, or venues.
         Examples:
@@ -3289,12 +3633,98 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     transport_compatible=transport_compatible,
                     **external_ratings
                 )
+                
+                # Calculate authenticity score for all users (but only show full features to premium)
+                activity_dict = activity.dict()
+                activity.authenticity_score = OffTheBeatenPathScorer.calculate_authenticity_score(activity_dict)
+                activity.is_off_beaten_path = activity.authenticity_score >= 60
+                
+                # Premium-only features
+                if is_premium:
+                    # Smart assignment of premium category/subcategory based on activity content
+                    activity_text = f"{activity.title} {activity.description} {activity.category}".lower()
+                    
+                    # Assign best matching premium category
+                    best_category = None
+                    best_subcategory = None
+                    
+                    # If user has selected specific categories, prioritize those
+                    if request.profile.premium_categories:
+                        for cat_key in request.profile.premium_categories:
+                            if cat_key in PREMIUM_CATEGORIES:
+                                # Check if activity matches this category
+                                cat_name = PREMIUM_CATEGORIES[cat_key]["name"].lower()
+                                if any(word in activity_text for word in cat_name.split()):
+                                    best_category = cat_key
+                                    break
+                    
+                    # If no specific match and user selected subcategories, find parent category
+                    if not best_category and request.profile.premium_subcategories:
+                        for subcat_key in request.profile.premium_subcategories:
+                            for cat_key, cat_data in PREMIUM_CATEGORIES.items():
+                                if subcat_key in cat_data.get("subcategories", {}):
+                                    subcat_name = cat_data["subcategories"][subcat_key].lower()
+                                    if any(word in activity_text for word in subcat_name.split()):
+                                        best_category = cat_key
+                                        best_subcategory = subcat_key
+                                        break
+                            if best_category:
+                                break
+                    
+                    # Fallback: smart category detection based on activity content
+                    if not best_category:
+                        # Culture & heritage
+                        if any(word in activity_text for word in ['musée', 'monument', 'histoire', 'culture', 'art', 'église', 'cathédral']):
+                            best_category = "culture_heritage"
+                        # Gastronomy & drinks
+                        elif any(word in activity_text for word in ['restaurant', 'cuisine', 'gastronomie', 'marché', 'food', 'wine']):
+                            best_category = "gastronomy_drinks"
+                        # Nature & outdoors
+                        elif any(word in activity_text for word in ['parc', 'nature', 'jardin', 'plage', 'randonnée', 'outdoor']):
+                            best_category = "nature_outdoors"
+                        # Sports & adventure
+                        elif any(word in activity_text for word in ['sport', 'vélo', 'cycling', 'adventure', 'escalade']):
+                            best_category = "sports_adventure"
+                        # Relaxation & wellness
+                        elif any(word in activity_text for word in ['spa', 'détente', 'wellness', 'relaxation', 'yoga']):
+                            best_category = "relaxation_wellness"
+                        # Default to local immersive for authentic experiences
+                        else:
+                            best_category = "local_immersive"
+                    
+                    activity.premium_category = best_category
+                    activity.premium_subcategory = best_subcategory
+                    
+                    # Mark as unique experience for high authenticity scores
+                    activity.unique_experience = activity.authenticity_score >= 75
+                    activity.local_guide_available = activity.authenticity_score >= 70  # Simulate local guide availability
+                
                 activities.append(activity)
             except Exception as e:
                 logging.error(f"Error creating activity {i}: {e}")
                 continue
         
         logging.info(f"🎯 Total processing time: {time.time() - start_time:.2f}s for {len(activities)} activities")
+        
+        # Apply off-beaten-path filter if requested (Premium only)
+        if is_premium and request.profile.show_only_off_beaten_path:
+            # Filter activities to only include those with authenticity score >= 60
+            filtered_activities = [activity for activity in activities if activity.authenticity_score >= 60]
+            
+            if len(filtered_activities) == 0:
+                logging.warning("⚠️ No off-beaten-path activities found (score >= 60). Returning best scoring activities instead.")
+                # If no activities meet the threshold, return the top 3 highest scoring activities
+                sorted_activities = sorted(activities, key=lambda a: a.authenticity_score, reverse=True)
+                filtered_activities = sorted_activities[:3]
+                
+                # Also log the scores for debugging
+                for activity in sorted_activities:
+                    logging.info(f"Activity: '{activity.title}' - Score: {activity.authenticity_score}")
+            
+            activities = filtered_activities
+            logging.info(f"🌿 Off-beaten-path filter applied: {len(activities)} authentic activities (score >= 60)")
+        
+        logging.info(f"🎯 Final activities count: {len(activities)}")
         
         # Ensure we have at least some activities
         if not activities:
@@ -3320,19 +3750,87 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 transport_compatible=["walking", "cycling", "driving", "transit"],
                 **generate_realistic_ratings()
             )
+            
+            # Calculate authenticity score for all users (but only show full features to premium)
+            activity_dict = fallback_activity.dict()
+            fallback_activity.authenticity_score = OffTheBeatenPathScorer.calculate_authenticity_score(activity_dict)
+            fallback_activity.is_off_beaten_path = fallback_activity.authenticity_score >= 60
+            
+            # Premium-only features
+            if is_premium:
+                # Smart assignment of premium category/subcategory based on activity content  
+                activity_text = f"{fallback_activity.title} {fallback_activity.description} {fallback_activity.category}".lower()
+                
+                # Assign best matching premium category
+                best_category = None
+                best_subcategory = None
+                
+                # If user has selected specific categories, prioritize those
+                if request.profile.premium_categories:
+                    for cat_key in request.profile.premium_categories:
+                        if cat_key in PREMIUM_CATEGORIES:
+                            # Check if activity matches this category
+                            cat_name = PREMIUM_CATEGORIES[cat_key]["name"].lower()
+                            if any(word in activity_text for word in cat_name.split()):
+                                best_category = cat_key
+                                break
+                
+                # If no specific match and user selected subcategories, find parent category
+                if not best_category and request.profile.premium_subcategories:
+                    for subcat_key in request.profile.premium_subcategories:
+                        for cat_key, cat_data in PREMIUM_CATEGORIES.items():
+                            if subcat_key in cat_data.get("subcategories", {}):
+                                subcat_name = cat_data["subcategories"][subcat_key].lower()
+                                if any(word in activity_text for word in subcat_name.split()):
+                                    best_category = cat_key
+                                    best_subcategory = subcat_key
+                                    break
+                        if best_category:
+                            break
+                
+                # Fallback: smart category detection based on activity content
+                if not best_category:
+                    # Culture & heritage
+                    if any(word in activity_text for word in ['musée', 'monument', 'histoire', 'culture', 'art', 'église', 'cathédral']):
+                        best_category = "culture_heritage"
+                    # Gastronomy & drinks
+                    elif any(word in activity_text for word in ['restaurant', 'cuisine', 'gastronomie', 'marché', 'food', 'wine']):
+                        best_category = "gastronomy_drinks"
+                    # Nature & outdoors
+                    elif any(word in activity_text for word in ['parc', 'nature', 'jardin', 'plage', 'randonnée', 'outdoor']):
+                        best_category = "nature_outdoors"
+                    # Sports & adventure
+                    elif any(word in activity_text for word in ['sport', 'vélo', 'cycling', 'adventure', 'escalade']):
+                        best_category = "sports_adventure"
+                    # Relaxation & wellness
+                    elif any(word in activity_text for word in ['spa', 'détente', 'wellness', 'relaxation', 'yoga']):
+                        best_category = "relaxation_wellness"
+                    # Default to local immersive for authentic experiences
+                    else:
+                        best_category = "local_immersive"
+                
+                fallback_activity.premium_category = best_category
+                fallback_activity.premium_subcategory = best_subcategory
+            
+                # Mark as unique experience for high authenticity scores
+                fallback_activity.unique_experience = fallback_activity.authenticity_score >= 75
+                fallback_activity.local_guide_available = fallback_activity.authenticity_score >= 70  # Simulate local guide availability
+            
             activities.append(fallback_activity)
         
         # Save search to history
-        search_history = SearchHistory(
-            user_session=request.profile.user_session,
+        search_record = SearchHistory(
+            user_session=user_session,
             destination=request.destination,
-            profile=request.profile.dict(),
-            activities_count=len(activities)
+            activities_count=len(activities),
+            interests=request.profile.interests,
+            transport_mode=request.profile.transport_mode,
+            search_date=datetime.now(timezone.utc)
         )
         
-        history_dict = search_history.dict()
-        history_dict['search_date'] = history_dict['search_date'].isoformat()
-        await db.search_history.insert_one(history_dict)
+        search_dict = search_record.dict()
+        search_dict['search_date'] = search_dict['search_date'].isoformat()
+        await db.search_history.insert_one(search_dict)
         
         return GenerateActivitiesResponse(activities=activities)
     
@@ -3544,6 +4042,45 @@ async def subscribe_premium(user_session: str, subscription_type: str = "monthly
     
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/premium/activate-test-user")
+async def activate_test_premium_user(user_session: str):
+    """Activate Premium for a test user (development only)"""
+    try:
+        # Create or update premium subscription for test user
+        end_date = datetime.now(timezone.utc) + timedelta(days=30)  # 30 days from now
+        
+        premium_subscription = {
+            "user_session": user_session,
+            "subscription_type": "monthly",
+            "stripe_subscription_id": f"test_sub_{user_session}",
+            "status": "active", 
+            "is_active": True,
+            "start_date": datetime.now(timezone.utc).isoformat(),
+            "end_date": end_date.isoformat(),
+            "amount": 999,
+            "currency": "eur",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        }
+        
+        # Upsert the subscription
+        await db.premium_subscriptions.update_one(
+            {"user_session": user_session},
+            {"$set": premium_subscription},
+            upsert=True
+        )
+        
+        return {
+            "success": True,
+            "message": f"Premium activated for user {user_session} until {end_date.isoformat()}",
+            "user_session": user_session,
+            "premium_until": end_date.isoformat()
+        }
+        
+    except Exception as e:
+        logging.error(f"Error activating test premium user: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to activate premium: {str(e)}")
 
 @api_router.get("/premium/status/{user_session}")
 async def get_premium_status(user_session: str):
