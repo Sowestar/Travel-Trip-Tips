@@ -888,6 +888,51 @@ const resources = {
       "no_ads": "No ads",
       "savings": "Savings",
       
+      // Missing translations identified in screenshots
+      "ttt_boutique": "TTT Shop",
+      "choose_your_pack": "Choose your pack:",
+      "ttt_remaining": "TTT remaining",
+      "renewal_in_days": "Renewal in {days} days",
+      "free_ttt_bonus": "free TTT",
+      "one_search_one_ttt": "1 search = 1 TTT consumed",
+      "buy_credits": "Buy credits",
+      "unlimited_access": "Unlimited access",
+      "start_my_journey": "Start my journey",
+      "searches": "searches",
+      "buy_ttt_credits": "Buy {amount} TTT credits",
+      "popular": "Popular",
+      "upgrade_to_premium_unlimited": "Or upgrade to Premium for unlimited access!",
+      
+      // Transport modes specific
+      "on_foot": "On foot",
+      "bike": "Bike",
+      "car": "Car", 
+      "transport": "Transit",
+      
+      // Interest categories
+      "interests_multiple_selection": "Interests (multiple selection)",
+      "culture_heritage": "Culture & Heritage",
+      "gastronomy_drinks": "Gastronomy & Drinks",
+      "nature_outdoors": "Nature & Outdoors", 
+      "sports_adventure": "Sports & Adventure",
+      "relaxation_wellness": "Relaxation & Wellness",
+      "nightlife_entertainment": "Nightlife & Entertainment",
+      "family_children": "Family & Children",
+      "shopping_lifestyle": "Shopping & Lifestyle",
+      "local_immersive_experiences": "Local & Immersive Experiences",
+      "new_traveler_profiles": "New Traveler Profiles",
+      
+      // Premium Advanced Search
+      "premium_advanced_search": "Premium Advanced Search",
+      "advanced_filters_off_beaten_path": "Advanced filters and off-the-beaten-path experiences",
+      "discover_my_activities": "Discover my activities",
+      
+      // Debug (to hide in production)
+      "debug_account_reset": "Debug - Account Reset",
+      "premium_test_development": "Premium Test - Development",
+      "reset_my_account": "Reset my account", 
+      "account_reset_description": "Resets account to: 0 TTT, no Premium, cleared history",
+      
       // Monetization
       "monetization": "Monetization",
       "pricing": "Pricing",
