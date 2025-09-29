@@ -128,6 +128,11 @@ const resources = {
       "interactive_map_soon": "Carte interactive (bientôt)",
       "premium_view_enabled": "Vue Premium activée",
       "premium_category": "Catégorie Premium",
+      // Modal actions
+      "off_beaten_path_only": "Hors sentiers battus uniquement",
+      "active_filters": "Filtres actifs",
+      "clear_all": "Tout effacer", 
+      "cancel": "Annuler",
       "language": "Langue",
       "currency": "Monnaie",
       "tipping": "Pourboires",
