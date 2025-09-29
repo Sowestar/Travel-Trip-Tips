@@ -134,7 +134,7 @@ const PremiumAdvancedSearch = ({
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Star className="h-5 w-5 text-orange-500" />
-                ✨ Hors des sentiers battus
+                ✨ {t('off_beaten_path_title')}
               </CardTitle>
             </CardHeader>
             <CardContent>
