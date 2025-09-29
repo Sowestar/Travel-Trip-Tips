@@ -184,7 +184,7 @@ const PremiumAdvancedSearch = ({
                           <div className="flex-1">
                             <h3 className="font-medium text-sm">{category.name}</h3>
                             <p className="text-xs text-gray-500">
-                              {Object.keys(category.subcategories || {}).length} sous-catégories
+                              {Object.keys(category.subcategories || {}).length} {t('subcategories')}
                             </p>
                           </div>
                         </div>
