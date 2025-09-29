@@ -892,8 +892,8 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
             <div className="status-label">{t('ttt_remaining')}</div>
           </div>
           <div className="status-info">
-            <div>🔄 Renouvellement dans <strong>{userStatus.days_until_reset} jours</strong></div>
-            <div>💡 1 recherche = 1 TTT consommé</div>
+            <div>🔄 {t('renewal_in_days', { days: userStatus.days_until_reset })} ({userStatus.monthly_free_ttt || 10} {t('free_ttt_bonus')})</div>
+            <div>💡 {t('one_search_one_ttt')}</div>
           </div>
         </div>
 
