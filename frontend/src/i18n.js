@@ -131,6 +131,11 @@ const resources = {
       "language": "Langue",
       "currency": "Monnaie",
       "tipping": "Pourboires",
+      // Modal actions
+      "off_beaten_path_only": "Hors sentiers battus uniquement",
+      "active_filters": "Filtres actifs",
+      "clear_all": "Tout effacer",
+      "cancel": "Annuler",
       "destination_info_loading": "Informations de destination en cours de chargement...",
       
       // Transport Modes
