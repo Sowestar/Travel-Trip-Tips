@@ -861,9 +861,9 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
   };
 
   const tttPacks = [
-    { amount: 5, price: '1,99€', searches: 5, label: 'Acheter 5 crédits TTT' },
-    { amount: 20, price: '5,99€', searches: 20, popular: true, label: 'Acheter 20 crédits TTT' },
-    { amount: 50, price: '12,99€', searches: 50, label: 'Acheter 50 crédits TTT' }
+    { amount: 5, price: '1,99€', searches: 5 },
+    { amount: 20, price: '5,99€', searches: 20, popular: true },
+    { amount: 50, price: '12,99€', searches: 50 }
   ];
 
   if (!isOpen) return null;
@@ -1357,9 +1357,9 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
   };
 
   const tttPacks = [
-    { amount: 5, price: '1,99€', searches: 5, label: 'Acheter 5 crédits TTT' },
-    { amount: 20, price: '5,99€', searches: 20, popular: true, label: 'Acheter 20 crédits TTT' },
-    { amount: 50, price: '12,99€', searches: 50, label: 'Acheter 50 crédits TTT' }
+    { amount: 5, price: '1,99€', searches: 5 },
+    { amount: 20, price: '5,99€', searches: 20, popular: true },
+    { amount: 50, price: '12,99€', searches: 50 }
   ];
 
   return (
