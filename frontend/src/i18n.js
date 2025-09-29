@@ -571,7 +571,104 @@ const resources = {
       "off_beaten_path_title": "Hors des sentiers battus",
       "premium_categories_selected": "Catégories Premium ({count} sélectionnées)",
       "selected": "sélectionnées",
-      "exclusive_premium": "Exclusif Premium",
+      // Premium Advanced Search - Extended translations
+      "show_only_authentic_local_experiences": "Afficher uniquement les expériences authentiques et locales",
+      "algorithm_identifies_unique_activities": "Notre algorithme identifie les activités uniques, moins touristiques et plus authentiques",
+      "subcategories": "sous-catégories",
+      
+      // All Premium Categories and Subcategories
+      "museums_exhibitions": "Musées & expositions",
+      "historical_monuments": "Monuments historiques",
+      "architecture": "Architecture", 
+      "art_design": "Art & design",
+      "local_history": "Histoire locale",
+      "religion_spirituality": "Religion & spiritualité",
+      "geek_pop_culture": "Culture geek / pop culture",
+      
+      "local_restaurants": "Restaurants locaux",
+      "street_food": "Street food",
+      "wines_vineyards": "Vins & vignobles", 
+      "craft_beers_breweries": "Bières artisanales / brasseries",
+      "local_cooking_classes": "Cours de cuisine locale",
+      "traditional_markets": "Marchés traditionnels",
+      
+      "hiking_trekking": "Randonnée / trekking",
+      "natural_parks": "Parcs naturels",
+      "beaches": "Plages",
+      "mountains_skiing": "Montagnes & ski",
+      "wildlife_observation": "Observation de la faune / safaris",
+      "gardens_botanical": "Jardins & botanique",
+      "ecotourism": "Écotourisme",
+      
+      "biking_mountain_biking": "Vélo / VTT",
+      "surf_water_sports": "Surf / sports nautiques",
+      "diving_snorkeling": "Plongée / snorkeling",
+      "rock_climbing": "Escalade",
+      "ski_snowboard": "Ski / snowboard",
+      "kayak_rafting": "Kayak / rafting",
+      "paragliding_aerial": "Parapente / activités aériennes",
+      "running_urban_jogging": "Course à pied / jogging urbain",
+      
+      "spa_thermal_baths": "Spa & thermes",
+      "yoga_meditation": "Yoga & méditation",
+      "wellness_retreats": "Retraites bien-être",
+      "river_cruises": "Croisières fluviales",
+      "private_beaches": "Plages privées / détente bord de mer",
+      
+      "bars_pubs": "Bars & pubs",
+      "clubs_nightlife": "Clubs & discothèques",
+      "concerts_festivals": "Concerts & festivals",
+      "theater_shows": "Théâtre & spectacles",
+      "casinos": "Casinos",
+      
+      "zoos_aquariums": "Zoos & aquariums",
+      "amusement_parks": "Parcs d'attractions",
+      "creative_workshops_kids": "Ateliers créatifs pour enfants",
+      "play_areas_educational": "Espaces de jeux & activités éducatives",
+      
+      "local_boutiques": "Boutiques locales",
+      "shopping_centers": "Centres commerciaux",
+      "crafts_souvenirs": "Artisanat & souvenirs",
+      "luxury_fashion": "Luxe & mode",
+      
+      "traditional_villages": "Villages traditionnels",
+      "local_guided_tours": "Visites guidées par habitants", 
+      "classes_language_crafts": "Cours (langue, artisanat, danse)",
+      "volunteering_solidarity": "Volontariat & tourisme solidaire",
+      
+      "digital_nomads": "Digital nomads (espaces de coworking, cafés connectés)",
+      "sustainable_experiences": "Expériences durables / responsables",
+      "photography_trips": "Voyages photographiques",
+      "road_trips": "Road trips (voiture, van, moto)",
+      
+      // Weather & Climate translations
+      "monthly_temperatures_precipitation": "Températures et précipitations mois par mois",
+      "annual_climate_overview_title": "Aperçu climatique annuel", 
+      "temperature_label": "Température",
+      "precipitation_label": "Précipitations",
+      "heavy_precipitation_period": "Période de fortes précipitations",
+      "ideal_visiting_conditions": "Conditions idéales pour visiter",
+      
+      // Cost of Living translations
+      "cost_of_living_comparison": "Coût de la vie : {city} vs France",
+      "city_is_cheaper": "{city} est moins cher",
+      "vs_france": "vs France",
+      "category_comparison": "Comparaison par catégorie",
+      "accommodation": "Logement",
+      "groceries": "Courses",
+      
+      // Cultural Tips translations  
+      "italian_language": "Italien",
+      "round_up_tip_restaurants": "Arrondir l'addition, 10% dans les restaurants",
+      "respect_historical_sites": "Respecter les sites historiques et monuments",
+      "lunch_break_riposo": "Pause déjeuner (riposo) 13h-16h beaucoup d'endroits ferment",
+      "dinner_late_after_8pm": "Le dîner est généralement tardif, après 20h", 
+      "food_football_enthusiasts": "Passionnés de nourriture et de football",
+      
+      // Safety Tips translations
+      "beware_pickpockets_attractions": "Attention aux pickpockets près des attractions principales",
+      "beware_tourist_scams": "Méfiez-vous des arnaqueurs autour des sites touristiques",
+      "emergency_number": "Numéro d'urgence : 112",
       "upgrade_to_premium_unlimited": "Ou passez à Premium pour un accès illimité !",
       
       // Transport modes spécifiques
