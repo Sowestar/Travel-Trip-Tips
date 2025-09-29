@@ -1378,7 +1378,7 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 md:p-4 mb-4 md:mb-6">
           <div className="text-center">
             <div className="text-xl md:text-2xl font-bold text-blue-800 mb-1">
-              {userStatus.ttt_balance} TTT restants
+              {userStatus.ttt_balance} {t('ttt_remaining')}
             </div>
             <div className="text-xs md:text-sm text-blue-600">
               🔄 Renouvellement dans {userStatus.days_until_reset} jours (10 TTT gratuits)
