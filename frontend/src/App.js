@@ -899,7 +899,7 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
 
         {/* TTT Packs */}
         <div className="enhanced-modal-body">
-          <h3 className="enhanced-modal-subtitle">Choisissez votre pack :</h3>
+          <h3 className="enhanced-modal-subtitle">{t('choose_your_pack')}:</h3>
           <div className="ttt-packs-grid">
             {tttPacks.map((pack, index) => (
               <div key={index} className={`ttt-pack-card ${pack.popular ? 'ttt-pack-popular' : ''}`}>
