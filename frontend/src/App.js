@@ -1405,7 +1405,7 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
                 <div className="text-xl md:text-2xl font-bold text-gray-900">{pack.amount} TTT</div>
                 <div className="text-lg md:text-xl font-semibold text-blue-600">{pack.price}</div>
                 <div className="text-xs md:text-sm text-gray-600 mt-1">
-                  = {pack.searches} recherches
+                  = {pack.searches} {t('searches')}
                 </div>
               </div>
               
