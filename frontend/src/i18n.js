@@ -1948,24 +1948,7 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: (() => {
-      // Force le français comme langue par défaut pour TTT
-      const userLang = navigator.language || navigator.languages?.[0];
-      
-      // Extraire le code de langue (ex: "fr-FR" -> "fr")
-      const langCode = userLang ? userLang.split('-')[0] : 'fr';
-      
-      // Vérifier si la langue est supportée
-      const supportedLanguages = ['fr', 'en', 'es', 'de'];
-      
-      if (supportedLanguages.includes(langCode)) {
-        console.log(`🌍 Langue détectée et supportée: ${langCode}`);
-        return langCode;
-      } else {
-        console.log(`🌍 Langue détectée (${langCode}) non supportée, fallback vers français`);
-        return 'fr'; // Fallback vers français pour TTT
-      }
-    })(),
+    lng: 'fr', // Force le français par défaut pour TTT
     fallbackLng: 'fr', // Fallback vers français par défaut pour TTT
     debug: false,
 
