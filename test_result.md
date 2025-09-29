@@ -375,9 +375,9 @@
 
   - task: "Fix internationalization/translation issues"
     implemented: true
-    working: true
+    working: false
     file: "App.js, i18n.js"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: false
     status_history:
@@ -390,6 +390,9 @@
         - working: true
         - agent: "testing"
         - comment: "✅ TRANSLATION FUNCTIONALITY TESTING COMPLETED - ALL TESTS PASSED (5/5 test suites, 100% success rate)! Comprehensive testing of translation functionality after frontend changes: ✅ Translation Endpoints Consistency (4/4 endpoints) - Weather, Cultural Tips, Premium Categories, and Off-Beaten-Path Info endpoints return consistent data structure across all languages (fr, en, es, de) with proper translations. ✅ Core Functionality Endpoints (4/4 tests) - Credits balance (/api/credits/balance), Premium status (/api/premium/status), Premium categories (/api/premium/categories), and Off-beaten-path info (/api/premium/off-beaten-path-info) all working correctly. ✅ TTT Shop Endpoints (7/7 tests) - All TTT purchase packs (5, 20, 50 TTT) working with correct pricing (1.99€, 5.99€, 12.99€), invalid pack sizes properly rejected with 400 errors. ✅ Premium Subscription Endpoints (4/4 tests) - Premium status, subscription creation, premium user verification, and subscription updates all functioning properly. ✅ Error Handling and Status Codes (4/4 tests) - HTTP 402 for insufficient TTT, HTTP 400 for invalid pack sizes, HTTP 404 for non-existent endpoints all working correctly. CONCLUSION: Backend is completely stable after frontend translation changes. All API endpoints maintain consistent data structure regardless of language parameter. Translation system working perfectly across all supported languages."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL TRANSLATION ISSUES FOUND - Translation system has major problems: 1) MIXED LANGUAGE CONTENT: Homepage displays mix of English and French simultaneously (English: 'Discover unique experiences', 'Where would you like to travel?', 'Start my journey' vs French: 'Passer en Premium', 'Historique', 'Vos recherches récentes'). 2) INCONSISTENT TRANSLATION: Some elements translate properly while others remain in original language. 3) HEADER BUTTONS NOT TRANSLATING: TTT and Premium buttons in header show English 'Buy credits' and 'Unlimited access' even when page is in other languages. 4) PARTIAL MODAL TRANSLATIONS: Premium modal shows proper French translations ('Passer en Premium', 'Plan Gratuit', 'Premium Mensuel') but some elements may still be mixed. 5) LANGUAGE DETECTION ISSUE: Console shows 'Langue détectée et supportée: en' but page displays mixed content. ✅ WORKING ELEMENTS: Language selector found with all 4 languages (🇫🇷 Français, 🇺🇸 English, 🇪🇸 Español, 🇩🇪 Deutsch), language switching functional, Spanish translations working ('Descubre experiencias únicas', '¿Dónde te gustaría viajar?', 'Comenzar mi viaje'), French translations working ('Découvrez des expériences uniques', 'Où souhaitez-vous voyager ?', 'Commencer mon voyage'). URGENT FIX NEEDED: Ensure ALL UI elements use t() function and no hardcoded text remains."
 
   - task: "Performance optimization of activity generation"
     implemented: true
