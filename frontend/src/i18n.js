@@ -1104,6 +1104,7 @@ const resources = {
       "beware_pickpockets_attractions": "Beware of pickpockets near main attractions",
       "beware_tourist_scams": "Beware of scammers around tourist sites",
       "emergency_number": "Emergency number: 112",
+      "exclusive_premium": "Exclusive Premium",
       "upgrade_to_premium_unlimited": "Or upgrade to Premium for unlimited access!",
       
       // Transport modes specific
