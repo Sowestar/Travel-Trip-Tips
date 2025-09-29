@@ -1473,19 +1473,64 @@ const resources = {
       "credits_recharged": "Credits aufgeladen!",
       "premium_unlimited": "Premium: unbegrenzt",
       
+      // Fehlende Übersetzungen aus Screenshots identifiziert
+      "ttt_boutique": "TTT-Shop",
+      "choose_your_pack": "Wählen Sie Ihr Paket:",
+      "ttt_remaining": "Verbleibende TTT",
+      "renewal_in_days": "Erneuerung in {days} Tagen",
+      "free_ttt_bonus": "kostenlose TTT",
+      "one_search_one_ttt": "1 Suche = 1 TTT verbraucht",
+      "buy_credits": "Credits kaufen",
+      "unlimited_access": "Unbegrenzter Zugang",
+      "start_my_journey": "Meine Reise beginnen",
+      "searches": "Suchen",
+      "buy_ttt_credits": "{amount} TTT-Credits kaufen",
+      "popular": "Beliebt",
+      "upgrade_to_premium_unlimited": "Oder auf Premium für unbegrenzten Zugang upgraden!",
+      
+      // Spezifische Transportmodi
+      "on_foot": "Zu Fuß",
+      "bike": "Fahrrad",
+      "car": "Auto",
+      "transport": "Öffentliche Verkehrsmittel",
+      
+      // Interessenkategorien
+      "interests_multiple_selection": "Interessen (Mehrfachauswahl)",
+      "culture_heritage": "Kultur und Erbe",
+      "gastronomy_drinks": "Gastronomie und Getränke",
+      "nature_outdoors": "Natur und Outdoor",
+      "sports_adventure": "Sport und Abenteuer",
+      "relaxation_wellness": "Entspannung und Wellness",
+      "nightlife_entertainment": "Nachtleben und Unterhaltung",
+      "family_children": "Familie und Kinder",
+      "shopping_lifestyle": "Shopping und Lifestyle",
+      "local_immersive_experiences": "Lokale und immersive Erfahrungen",
+      "new_traveler_profiles": "Neue Reiseprofile",
+      
+      // Premium Erweiterte Suche
+      "premium_advanced_search": "Premium Erweiterte Suche",
+      "advanced_filters_off_beaten_path": "Erweiterte Filter und abseits der Touristenpfade",
+      "discover_my_activities": "Meine Aktivitäten entdecken",
+      
+      // Debug (in Produktion ausblenden)
+      "debug_account_reset": "Debug - Konto zurücksetzen",
+      "premium_test_development": "Premium Test - Entwicklung",
+      "reset_my_account": "Mein Konto zurücksetzen",
+      "account_reset_description": "Setzt Konto zurück auf: 0 TTT, kein Premium, gelöschte Historie",
+      
       // Monetization
       "monetization": "Monetarisierung",
-      "pricing": "Preise",
+      "pricing": "Preisgestaltung",
       "free_plan": "Kostenloser Plan",
-      "premium_plan": "Premium-Plan",
-      "credits_per_search": "Credits pro Suche",
+      "premium_plan": "Premium Plan",
+      "ttt_per_search": "TTT pro Suche",
       "unlimited_searches": "Unbegrenzte Suchen",
-      "priority_support": "Prioritäts-Support",
+      "priority_support": "Prioritärer Support",
       "advanced_features": "Erweiterte Funktionen",
       "choose_plan": "Diesen Plan wählen",
       "current_plan": "Aktueller Plan",
       "upgrade_now": "Jetzt auf Premium upgraden",
-      "initially": "anfangs",
+      "initially": "anfänglich",
       "basic_features": "Grundfunktionen"
     }
   }
