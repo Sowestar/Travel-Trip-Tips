@@ -904,7 +904,9 @@ const resources = {
       "searches": "searches",
       "buy_ttt_credits": "Buy {amount} TTT credits",
       "popular": "Popular",
-      "exclusive_premium": "Exclusive Premium",
+      "off_beaten_path_title": "Off the beaten path",
+      "premium_categories_selected": "Premium Categories ({count} selected)",
+      "selected": "selected",
       "upgrade_to_premium_unlimited": "Or upgrade to Premium for unlimited access!",
       
       // Transport modes specific
