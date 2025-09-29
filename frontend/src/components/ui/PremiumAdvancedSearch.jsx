@@ -161,7 +161,7 @@ const PremiumAdvancedSearch = ({
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Filter className="h-5 w-5" />
-                Catégories Premium ({selectedCategories.length} sélectionnées)
+                {t('premium_categories_selected', { count: selectedCategories.length })}
               </CardTitle>
             </CardHeader>
             <CardContent>
