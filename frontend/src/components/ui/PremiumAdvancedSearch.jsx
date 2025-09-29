@@ -233,7 +233,7 @@ const PremiumAdvancedSearch = ({
             <Card className="bg-green-50 border-green-200">
               <CardContent className="pt-4">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-medium text-green-800">Filtres actifs :</h3>
+                  <h3 className="font-medium text-green-800">{t('active_filters')}:</h3>
                   <Button 
                     variant="outline" 
                     size="sm" 
@@ -241,7 +241,7 @@ const PremiumAdvancedSearch = ({
                     className="text-red-600 hover:text-red-700"
                   >
                     <X className="h-4 w-4 mr-1" />
-                    Tout effacer
+                    {t('clear_all')}
                   </Button>
                 </div>
                 
