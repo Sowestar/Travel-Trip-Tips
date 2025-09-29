@@ -570,7 +570,7 @@ const resources = {
       "popular": "Populaire",
       "off_beaten_path_title": "Hors des sentiers battus",
       "premium_categories_selected": "Catégories Premium ({count} sélectionnées)",
-      "exclusive_premium": "Exclusif Premium",
+      "selected": "sélectionnées",
       "upgrade_to_premium_unlimited": "Ou passez à Premium pour un accès illimité !",
       
       // Transport modes spécifiques
