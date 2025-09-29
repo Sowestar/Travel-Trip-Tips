@@ -2509,7 +2509,7 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime, t }) => {
           {/* Informations climatiques */}
           {climate_info && (
             <div>
-              <h4 className="font-medium text-gray-800 mb-3">Climat annuel</h4>
+              <h4 className="font-medium text-gray-800 mb-3">{t('annual_climate')}</h4>
               <div className="space-y-2 text-sm">
                 {climate_info.best_months && (
                   <div className="flex justify-between">
