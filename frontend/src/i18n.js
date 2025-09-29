@@ -1180,20 +1180,65 @@ const resources = {
       "credits_recharged": "¡Créditos recargados!",
       "premium_unlimited": "Premium: ilimitado",
       
-      // Monetization
+      // Traducciones faltantes identificadas en capturas de pantalla
+      "ttt_boutique": "Tienda TTT",
+      "choose_your_pack": "Elige tu paquete:",
+      "ttt_remaining": "TTT restantes",
+      "renewal_in_days": "Renovación en {days} días",
+      "free_ttt_bonus": "TTT gratuitos",
+      "one_search_one_ttt": "1 búsqueda = 1 TTT consumido",
+      "buy_credits": "Comprar créditos",
+      "unlimited_access": "Acceso ilimitado",
+      "start_my_journey": "Comenzar mi viaje",
+      "searches": "búsquedas",
+      "buy_ttt_credits": "Comprar {amount} créditos TTT",
+      "popular": "Popular",
+      "upgrade_to_premium_unlimited": "¡O actualízate a Premium para acceso ilimitado!",
+      
+      // Modos de transporte específicos
+      "on_foot": "A pie",
+      "bike": "Bicicleta",
+      "car": "Coche",
+      "transport": "Transporte",
+      
+      // Categorías de interés
+      "interests_multiple_selection": "Intereses (selección múltiple)",
+      "culture_heritage": "Cultura e Historia",
+      "gastronomy_drinks": "Gastronomía y Bebidas",
+      "nature_outdoors": "Naturaleza y Aire Libre",
+      "sports_adventure": "Deportes y Aventura",
+      "relaxation_wellness": "Relajación y Bienestar",
+      "nightlife_entertainment": "Vida Nocturna y Entretenimiento",
+      "family_children": "Familia e Hijos",
+      "shopping_lifestyle": "Compras y Estilo de Vida",
+      "local_immersive_experiences": "Experiencias Locales e Inmersivas",
+      "new_traveler_profiles": "Nuevos Perfiles de Viajero",
+      
+      // Búsqueda Avanzada Premium
+      "premium_advanced_search": "Búsqueda Avanzada Premium",
+      "advanced_filters_off_beaten_path": "Filtros avanzados y experiencias fuera de lo común",
+      "discover_my_activities": "Descubrir mis actividades",
+      
+      // Debug (para ocultar en producción)
+      "debug_account_reset": "Debug - Restablecer Cuenta",
+      "premium_test_development": "Prueba Premium - Desarrollo",
+      "reset_my_account": "Restablecer mi cuenta",
+      "account_reset_description": "Restablece la cuenta a: 0 TTT, sin Premium, historial borrado",
+      
+      // Monetización
       "monetization": "Monetización",
       "pricing": "Precios",
       "free_plan": "Plan Gratuito",
       "premium_plan": "Plan Premium",
-      "credits_per_search": "créditos por búsqueda",
+      "ttt_per_search": "TTT por búsqueda",
       "unlimited_searches": "Búsquedas ilimitadas",
       "priority_support": "Soporte prioritario",
-      "advanced_features": "Funciones avanzadas",
+      "advanced_features": "Características avanzadas",
       "choose_plan": "Elegir este plan",
       "current_plan": "Plan actual",
       "upgrade_now": "Actualizar a Premium ahora",
       "initially": "inicialmente",
-      "basic_features": "Funciones básicas"
+      "basic_features": "Características básicas"
     }
   },
   de: {
