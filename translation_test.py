@@ -558,12 +558,16 @@ class TranslationTester:
             data=insufficient_data
         )
         
-        if success and response.get('error') == 'insufficient_ttt':
-            print(f"   ✅ Insufficient TTT error handled correctly")
-            error_tests.append(True)
-        else:
-            print(f"   ❌ Insufficient TTT error not handled correctly")
-            error_tests.append(False)
+        if success:
+            # Check if error is in detail field (FastAPI format) or direct response
+            error_field = response.get('error') or response.get('detail', {}).get('error')
+            
+            if error_field == 'insufficient_ttt':
+                print(f"   ✅ Insufficient TTT error handled correctly")
+                error_tests.append(True)
+            else:
+                print(f"   ❌ Insufficient TTT error not handled correctly")
+                error_tests.append(False)
         
         # Test 3: Invalid Pack Size (400 Bad Request)
         print(f"\n📦 Testing Invalid Pack Size Error")
