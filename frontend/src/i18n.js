@@ -1501,7 +1501,7 @@ const resources = {
       "off_beaten_path_title": "Abseits der ausgetretenen Pfade",
       "premium_categories_selected": "Premium-Kategorien ({count} ausgewählt)",
       "selected": "ausgewählt",
-      "exclusive_premium": "Exklusiv Premium",
+      "exclusive_features": "exklusive Funktionen",
       "upgrade_to_premium_unlimited": "Oder auf Premium für unbegrenzten Zugang upgraden!",
       
       // Spezifische Transportmodi
