@@ -363,8 +363,12 @@ class TranslationTester:
             )
             
             if success:
-                if (response.get('error') == 'invalid_pack_size' and 
-                    response.get('valid_packs') == [5, 20, 50]):
+                # Check if error is in detail field (FastAPI format) or direct response
+                error_field = response.get('error') or response.get('detail', {}).get('error')
+                valid_packs_field = response.get('valid_packs') or response.get('detail', {}).get('valid_packs')
+                
+                if (error_field == 'invalid_pack_size' and 
+                    valid_packs_field == [5, 20, 50]):
                     print(f"   ✅ Invalid pack {invalid_amount} correctly rejected")
                     shop_tests.append(True)
                 else:
