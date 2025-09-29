@@ -908,7 +908,7 @@ const resources = {
       "off_beaten_path_title": "Off the beaten path",
       "premium_categories_selected": "Premium Categories ({count} selected)",
       "selected": "selected",
-      "exclusive_premium": "Exclusive Premium",
+      "exclusive_features": "exclusive features",
       "upgrade_to_premium_unlimited": "Or upgrade to Premium for unlimited access!",
       
       // Transport modes specific
