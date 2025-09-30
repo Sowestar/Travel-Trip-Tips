@@ -33,7 +33,7 @@ import {
 import { loadStripe } from '@stripe/stripe-js';
 import PremiumAdvancedSearch from './components/ui/PremiumAdvancedSearch';
 import PremiumActivitiesDisplay from './components/ui/PremiumActivitiesDisplay';
-import './i18n/index.js';
+import './i18n.js';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
