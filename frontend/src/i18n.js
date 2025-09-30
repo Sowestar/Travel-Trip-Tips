@@ -1820,13 +1820,13 @@ const resources = {
     translation: translations.fr
   },
   en: {
-    translation: translations.en
+    translation: translations.en.translation
   },
   es: {
-    translation: translations.es || translations.fr // Fallback temporaire
+    translation: translations.es.translation || translations.fr // Fallback temporaire
   },
   de: {
-    translation: translations.de || translations.fr // Fallback temporaire
+    translation: translations.de.translation || translations.fr // Fallback temporaire
   }
 };
 
