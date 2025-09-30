@@ -642,7 +642,7 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
               }`}>
                 {pack.popular && (
                   <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
-                    <Badge className="bg-blue-400 text-blue-900 text-xs">Recommandé</Badge>
+                    <Badge className="bg-blue-400 text-blue-900 text-xs">{t('common.recommended')}</Badge>
                   </div>
                 )}
                 
