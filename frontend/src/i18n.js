@@ -1,9 +1,319 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-
-const resources = {
+// Structure organizée par modules pour une maintenance facile
+export const translations = {
   fr: {
-    translation: {
+    // === SYSTÈME DE BASE ===
+    common: {
+      loading: "Chargement...",
+      error: "Erreur",
+      retry: "Réessayer",
+      close: "Fermer",
+      save: "Enregistrer",
+      cancel: "Annuler",
+      ok: "OK",
+      yes: "Oui", 
+      no: "Non",
+      and: "et",
+      or: "ou"
+    },
+    
+    // === NAVIGATION ET HEADER ===
+    navigation: {
+      login: "Se connecter",
+      logout: "Se déconnecter",
+      discover_unique_experiences: "Découvrez des expériences uniques adaptées à vos envies de voyage",
+      use_my_location: "Utiliser ma position",
+      start_my_journey: "Commencer mon voyage",
+      history: "Historique",
+      premium: "Premium",
+      your_recent_searches: "Vos recherches récentes",
+      search_again: "Relancer la recherche",
+      use_current_location: "Utiliser la position actuelle"
+    },
+
+    // === HOMEPAGE ET RECHERCHE ===
+    homepage: {
+      tagline: "Découvrez des expériences uniques adaptées à vos envies de voyage",
+      where_travel: "Où souhaitez-vous voyager ?",
+      enter_destination: "Entrez votre destination de rêve ou utilisez votre position",
+      destination_placeholder: "Ex: Paris, France ou Tokyo, Japon",
+      search_button: "Rechercher des activités",
+      preferred_transport_mode: "Mode de transport préféré",
+      interests_multiple_selection: "Centres d'intérêt (sélection multiple)"
+    },
+
+    // === TRANSPORT MODES ===
+    transport: {
+      on_foot: "À pied",
+      bike: "Vélo", 
+      car: "Voiture",
+      public_transport: "Transport en commun"
+    },
+
+    // === TTT SYSTEM ===
+    ttt: {
+      boutique: "Boutique TTT",
+      remaining: "TTT restants",
+      renewal_in_days: "Renouvellement dans {days} jours",
+      free_ttt_bonus: "TTT gratuits",
+      one_search_one_ttt: "1 recherche = 1 TTT consommé",
+      buy_credits: "Acheter des crédits",
+      buy_credits_simple: "Acheter des crédits TTT",
+      buy_ttt_credits: "Acheter {amount} crédits TTT",
+      choose_your_pack: "Choisissez votre pack :",
+      searches: "recherches",
+      popular: "Populaire",
+      upgrade_to_premium_unlimited: "Ou passez à Premium pour un accès illimité !"
+    },
+
+    // === PREMIUM SYSTEM ===  
+    premium: {
+      unlimited_access: "Accès illimité",
+      exclusive_features: "fonctionnalités exclusives",
+      exclusive_premium: "Exclusif Premium",
+      premium_categories: "Catégories Premium",
+      premium_categories_selected: "Catégories Premium ({count} sélectionnées)",
+      premium_advanced_search: "Recherche Avancée Premium",
+      advanced_filters_off_beaten_path: "Filtres avancés et expériences hors des sentiers battus",
+      show_only_authentic_local_experiences: "Afficher uniquement les expériences authentiques et locales",
+      algorithm_identifies_unique_activities: "Notre algorithme identifie les activités uniques, moins touristiques et plus authentiques",
+      off_beaten_path_title: "Hors des sentiers battus",
+      discover_my_activities: "Découvrir mes activités",
+      selected: "sélectionnées",
+      subcategories: "sous-catégories"
+    },
+
+    // === PREMIUM CATEGORIES ===
+    categories: {
+      culture_heritage: "Culture et patrimoine",
+      gastronomy_drinks: "Gastronomie et boissons", 
+      nature_outdoors: "Nature et plein air",
+      sports_adventure: "Sport et aventure",
+      relaxation_wellness: "Détente et bien-être",
+      nightlife_entertainment: "Vie nocturne et divertissement",
+      family_children: "Famille et enfants",
+      shopping_lifestyle: "Shopping et lifestyle",
+      local_immersive_experiences: "Expériences locales et immersives",
+      new_traveler_profiles: "Nouveaux profils de voyageurs"
+    },
+
+    // === SUBCATEGORIES COMPLÈTES ===
+    subcategories: {
+      // Culture et patrimoine
+      museums_exhibitions: "Musées et expositions",
+      historical_monuments: "Monuments historiques", 
+      architecture: "Architecture",
+      art_design: "Art et design",
+      local_history: "Histoire locale",
+      religion_spirituality: "Religion et spiritualité",
+      geek_pop_culture: "Culture geek / pop culture",
+      
+      // Gastronomie et boissons
+      local_restaurants: "Restaurants locaux",
+      street_food: "Street food",
+      wines_vineyards: "Vins et vignobles",
+      craft_beers_breweries: "Bières artisanales / brasseries",
+      local_cooking_classes: "Cours de cuisine locale",
+      traditional_markets: "Marchés traditionnels",
+      
+      // Nature et plein air
+      hiking_trekking: "Randonnée / trekking",
+      natural_parks: "Parcs naturels",
+      beaches: "Plages",
+      mountains_skiing: "Montagnes et ski",
+      wildlife_observation: "Observation de la faune / safaris",
+      gardens_botanical: "Jardins et botanique",
+      ecotourism: "Écotourisme",
+      
+      // Sport et aventure
+      biking_mountain_biking: "Vélo / VTT",
+      surf_water_sports: "Surf / sports nautiques",
+      diving_snorkeling: "Plongée / snorkeling",
+      rock_climbing: "Escalade",
+      ski_snowboard: "Ski / snowboard",
+      kayak_rafting: "Kayak / rafting",
+      paragliding_aerial: "Parapente / activités aériennes",
+      running_urban_jogging: "Course à pied / jogging urbain",
+      
+      // Détente et bien-être
+      spa_thermal_baths: "Spa et thermes",
+      yoga_meditation: "Yoga et méditation",
+      wellness_retreats: "Retraites bien-être",
+      river_cruises: "Croisières fluviales",
+      private_beaches: "Plages privées / détente bord de mer",
+      
+      // Vie nocturne et divertissement
+      bars_pubs: "Bars et pubs",
+      clubs_nightlife: "Clubs et discothèques",
+      concerts_festivals: "Concerts et festivals",
+      theater_shows: "Théâtre et spectacles",
+      casinos: "Casinos",
+      
+      // Famille et enfants
+      zoos_aquariums: "Zoos et aquariums",
+      amusement_parks: "Parcs d'attractions",
+      creative_workshops_kids: "Ateliers créatifs pour enfants",
+      play_areas_educational: "Espaces de jeux et activités éducatives",
+      
+      // Shopping et lifestyle
+      local_boutiques: "Boutiques locales",
+      shopping_centers: "Centres commerciaux",
+      crafts_souvenirs: "Artisanat et souvenirs",
+      luxury_fashion: "Luxe et mode",
+      
+      // Expériences locales et immersives
+      traditional_villages: "Villages traditionnels",
+      local_guided_tours: "Visites guidées par habitants",
+      classes_language_crafts: "Cours (langue, artisanat, danse)",
+      volunteering_solidarity: "Volontariat et tourisme solidaire",
+      
+      // Nouveaux profils de voyageurs
+      digital_nomads: "Digital nomads (espaces de coworking, cafés connectés)",
+      sustainable_experiences: "Expériences durables / responsables",
+      photography_trips: "Voyages photographiques",
+      road_trips: "Road trips (voiture, van, moto)"
+    },
+
+    // === MÉTÉO ET CLIMAT ===
+    weather: {
+      title: "Météo et climat annuel",
+      current_conditions: "Conditions actuelles",
+      temperature: "Température",
+      condition: "Condition",
+      humidity: "Humidité",
+      wind: "Vent",
+      forecast: "Prévisions",
+      today: "Aujourd'hui",
+      tomorrow: "Demain", 
+      day_after_tomorrow: "Après-demain",
+      
+      // Conditions météorologiques
+      sunny: "Ensoleillé",
+      cloudy: "Nuageux",
+      partly_cloudy: "Partiellement nuageux",
+      rainy: "Pluvieux",
+      stormy: "Orageux",
+      
+      // Aperçu climatique
+      annual_climate_overview: "Aperçu climatique annuel",
+      monthly_temperatures_precipitation: "Températures et précipitations mois par mois",
+      precipitation: "Précipitations",
+      best_months: "Meilleurs mois",
+      rainy_season: "Saison des pluies",
+      heavy_precipitation_period: "Période de fortes précipitations",
+      ideal_visiting_conditions: "Conditions idéales pour visiter",
+      variable_by_region: "Variable selon région",
+      
+      // Saisons
+      spring: "Printemps",
+      summer: "Été", 
+      autumn: "Automne",
+      winter: "Hiver",
+      
+      // Mois
+      january: "Janvier",
+      february: "Février",
+      march: "Mars",
+      april: "Avril",
+      may: "Mai",
+      june: "Juin",
+      july: "Juillet",
+      august: "Août",
+      september: "Septembre",
+      october: "Octobre",
+      november: "Novembre",
+      december: "Décembre",
+      
+      // Mois abrégés
+      jan: "Jan",
+      feb: "Fév", 
+      mar: "Mar",
+      apr: "Avr",
+      may_short: "Mai",
+      jun: "Juin",
+      jul: "Juil",
+      aug: "Août", 
+      sep: "Sep",
+      oct: "Oct",
+      nov: "Nov",
+      dec: "Déc"
+    },
+
+    // === COÛT DE LA VIE ===
+    cost_of_living: {
+      title: "Coût de la vie",
+      comparison_title: "Coût de la vie : {city} vs France",
+      city_is_cheaper: "{city} est moins cher",
+      city_is_more_expensive: "{city} est plus cher",
+      vs_france: "vs France", 
+      global_comparison: "Comparaison globale du coût de la vie",
+      category_comparison: "Comparaison par catégorie",
+      
+      // Catégories
+      global: "Global",
+      restaurants: "Restaurants",
+      accommodation: "Logement", 
+      groceries: "Courses",
+      
+      // Détails
+      cultural_tips: "Conseils culturels",
+      safety_tips: "Conseils sécurité"
+    },
+
+    // === CONSEILS CULTURELS ET SÉCURITÉ ===
+    cultural_tips: {
+      language: "Langue",
+      currency: "Monnaie",
+      tipping: "Pourboire",
+      customs: "Coutumes",
+      
+      // Exemples spécifiques
+      italian_language: "Italien",
+      round_up_tip_restaurants: "Arrondir l'addition, 10% dans les restaurants",
+      respect_historical_sites: "Respecter les sites historiques et monuments",
+      lunch_break_riposo: "Pause déjeuner (riposo) 13h-16h beaucoup d'endroits ferment",
+      dinner_late_after_8pm: "Le dîner est généralement tardif, après 20h",
+      food_football_enthusiasts: "Passionnés de nourriture et de football"
+    },
+
+    safety_tips: {
+      general_safety: "Sécurité générale",
+      emergency_contacts: "Contacts d'urgence",
+      tourist_safety: "Sécurité touristique",
+      
+      // Exemples spécifiques
+      beware_pickpockets_attractions: "Attention aux pickpockets près des attractions principales",
+      beware_tourist_scams: "Méfiez-vous des arnaqueurs autour des sites touristiques", 
+      emergency_number: "Numéro d'urgence : 112",
+      keep_emergency_contacts: "Gardez toujours vos contacts d'urgence à portée de main",
+      verify_security_recommendations: "Vérifiez toujours les recommandations de sécurité locales"
+    },
+
+    // === GÉNÉRATION D'ACTIVITÉS ===
+    generation: {
+      in_progress: "Génération en cours...",
+      generating_activities: "Génération des activités personnalisées...",
+      ai_analysis: "Analyse IA",
+      hd_images: "Images HD", 
+      finalization: "Finalisation",
+      percentage_complete: "{percent}% terminé"
+    },
+
+    // === MONÉTISATION ===
+    monetization: {
+      pricing: "Tarifs",
+      free_plan: "Plan Gratuit",
+      premium_plan: "Plan Premium",
+      ttt_per_search: "TTT par recherche",
+      unlimited_searches: "Recherches illimitées",
+      priority_support: "Support prioritaire",
+      advanced_features: "Fonctionnalités avancées",
+      choose_plan: "Choisir ce plan",
+      current_plan: "Plan actuel",
+      upgrade_now: "Passer à Premium maintenant",
+      initially: "au départ",
+      basic_features: "Fonctionnalités de base"
+    }
+  },
       // Navigation & Homepage
       "login": "Se connecter",
       "logout": "Se déconnecter", 
