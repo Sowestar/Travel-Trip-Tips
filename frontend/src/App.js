@@ -254,6 +254,7 @@ const resetUserAccount = async () => {
 
 // Google AdSense Banner Component (Real Implementation)
 const AdMobBanner = ({ type = "banner", className = "", position = "" }) => {
+  const { t } = useTranslation();
   const adRef = useRef(null);
   const [adLoaded, setAdLoaded] = useState(false);
   const [adError, setAdError] = useState(false);
