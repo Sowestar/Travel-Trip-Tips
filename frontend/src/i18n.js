@@ -37,7 +37,6 @@ export const translations = {
     "one_search_one_ttt": "1 recherche = 1 TTT consommé",
     "buy_credits": "Acheter des crédits",
     "buy_credits_simple": "Acheter des crédits TTT",
-    "buy_credits_simple": "Acheter des crédits TTT",
     "buy_ttt_credits": "Acheter {amount} crédits TTT",
     "choose_your_pack": "Choisissez votre pack :",
     "searches": "recherches",
