@@ -367,8 +367,8 @@ const TTTLogo = () => (
     <div className="ttt-icon">
       <div className="logo-globe">🌍</div>
     </div>
-    <span className="logo-text">Travel Trip and Tips</span>
-    <span className="logo-subtext">TTT</span>
+    <span className="logo-text">{t('app.name')}</span>
+    <span className="logo-subtext">{t('app.slogan')}</span>
   </div>
 );
 
