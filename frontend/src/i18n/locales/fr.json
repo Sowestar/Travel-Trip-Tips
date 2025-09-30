@@ -1,0 +1,249 @@
+{
+  "app": {
+    "name": "Travel Trip and Tips",
+    "slogan": "TTT"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "ok": "OK",
+    "yes": "Oui",
+    "no": "Non",
+    "and": "et",
+    "or": "ou",
+    "recommended": "Recommandé",
+    "popular": "Populaire",
+    "exclusive": "Exclusif",
+    "new": "Nouveau"
+  },
+  "navigation": {
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "history": "Historique",
+    "premium": "Premium",
+    "profile": "Profil",
+    "settings": "Paramètres"
+  },
+  "home": {
+    "title": "Découvrez des expériences uniques adaptées à vos envies de voyage",
+    "subtitle": "Où souhaitez-vous voyager ?",
+    "search_placeholder": "Entrez votre destination de rêve ou utilisez votre position",
+    "destination_example": "Ex: Paris, France ou Tokyo, Japon",
+    "use_location": "Utiliser ma position",
+    "start_journey": "Commencer mon voyage",
+    "recent_searches": "Vos recherches récentes",
+    "search_again": "Relancer la recherche",
+    "discover_partners": "Découvrez nos partenaires voyage",
+    "special_offers": "Offres spéciales disponibles"
+  },
+  "search": {
+    "transport_mode": "Mode de transport préféré",
+    "interests": "Centres d'intérêt (sélection multiple)",
+    "search_activities": "Rechercher des activités",
+    "no_results": "Aucun résultat trouvé",
+    "searching": "Recherche en cours..."
+  },
+  "transport": {
+    "on_foot": "À pied",
+    "bike": "Vélo",
+    "car": "Voiture",
+    "public_transport": "Transport en commun"
+  },
+  "interests": {
+    "culture_heritage": "Culture et patrimoine",
+    "gastronomy_drinks": "Gastronomie et boissons",
+    "nature_outdoors": "Nature et plein air",
+    "sports_adventure": "Sport et aventure",
+    "relaxation_wellness": "Détente et bien-être",
+    "nightlife_entertainment": "Vie nocturne et divertissement",
+    "family_children": "Famille et enfants",
+    "shopping_lifestyle": "Shopping et lifestyle",
+    "local_immersive_experiences": "Expériences locales et immersives",
+    "new_traveler_profiles": "Nouveaux profils de voyageurs"
+  },
+  "ttt": {
+    "boutique": "Boutique TTT",
+    "remaining": "TTT restants",
+    "remaining_this_month": "{count} TTT restants ce mois",
+    "search_cost": "1 recherche = 1 TTT",
+    "days_until_reset": "Renouvellement dans {count} jours",
+    "free_bonus": "TTT gratuits",
+    "buy_credits": "Acheter des crédits",
+    "buy_credits_simple": "Acheter des crédits TTT",
+    "buy_credits_amount": "Acheter {amount} crédits TTT",
+    "choose_pack": "Choisissez votre pack :",
+    "searches": "recherches",
+    "upgrade_premium": "Ou passez à Premium pour un accès illimité !",
+    "packs": {
+      "small": {
+        "amount": 5,
+        "price": "1,99€",
+        "description": "Parfait pour essayer"
+      },
+      "medium": {
+        "amount": 20,
+        "price": "5,99€",
+        "description": "Notre pack le plus populaire"
+      },
+      "large": {
+        "amount": 50,
+        "price": "12,99€",
+        "description": "Maximum d'économies"
+      }
+    }
+  },
+  "premium": {
+    "title": "Premium",
+    "unlimited_access": "Accès illimité",
+    "exclusive_features": "fonctionnalités exclusives",
+    "categories": "Catégories Premium",
+    "categories_selected": "Catégories Premium ({count} sélectionnées)",
+    "advanced_search": "Recherche Avancée Premium",
+    "advanced_filters": "Filtres avancés et expériences hors des sentiers battus",
+    "authentic_experiences": "Afficher uniquement les expériences authentiques et locales",
+    "algorithm_description": "Notre algorithme identifie les activités uniques, moins touristiques et plus authentiques",
+    "off_beaten_path": "Hors des sentiers battus",
+    "discover_activities": "Découvrir mes activités",
+    "subcategories": "sous-catégories"
+  },
+  "weather": {
+    "title": "Météo et climat annuel",
+    "current_conditions": "Conditions actuelles",
+    "temperature": "Température",
+    "condition": "Condition",
+    "humidity": "Humidité",
+    "wind": "Vent",
+    "forecast": "Prévisions",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain",
+    "day_after_tomorrow": "Après-demain",
+    "annual_overview": "Aperçu climatique annuel",
+    "monthly_data": "Températures et précipitations mois par mois",
+    "precipitation": "Précipitations",
+    "best_months": "Meilleurs mois",
+    "rainy_season": "Saison des pluies",
+    "heavy_rain_period": "Période de fortes précipitations",
+    "ideal_conditions": "Conditions idéales pour visiter",
+    "variable_by_region": "Variable selon région",
+    "conditions": {
+      "sunny": "Ensoleillé",
+      "cloudy": "Nuageux",
+      "partly_cloudy": "Partiellement nuageux",
+      "rainy": "Pluvieux",
+      "stormy": "Orageux"
+    },
+    "seasons": {
+      "spring": "Printemps",
+      "summer": "Été",
+      "autumn": "Automne",
+      "winter": "Hiver"
+    },
+    "months": {
+      "january": "Janvier",
+      "february": "Février",
+      "march": "Mars",
+      "april": "Avril",
+      "may": "Mai",
+      "june": "Juin",
+      "july": "Juillet",
+      "august": "Août",
+      "september": "Septembre",
+      "october": "Octobre",
+      "november": "Novembre",
+      "december": "Décembre"
+    },
+    "months_short": {
+      "jan": "Jan",
+      "feb": "Fév",
+      "mar": "Mar",
+      "apr": "Avr",
+      "may": "Mai",
+      "jun": "Juin",
+      "jul": "Juil",
+      "aug": "Août",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Déc"
+    }
+  },
+  "cost_of_living": {
+    "title": "Coût de la vie",
+    "comparison": "Coût de la vie : {city} vs France",
+    "cheaper": "{city} est moins cher",
+    "more_expensive": "{city} est plus cher",
+    "vs_france": "vs France",
+    "global_comparison": "Comparaison globale du coût de la vie",
+    "category_comparison": "Comparaison par catégorie",
+    "categories": {
+      "global": "Global",
+      "restaurants": "Restaurants",
+      "accommodation": "Logement",
+      "groceries": "Courses"
+    }
+  },
+  "cultural_tips": {
+    "title": "Conseils culturels",
+    "language": "Langue",
+    "currency": "Monnaie",
+    "tipping": "Pourboire",
+    "customs": "Coutumes",
+    "examples": {
+      "italian": "Italien",
+      "tip_restaurants": "Arrondir l'addition, 10% dans les restaurants",
+      "respect_sites": "Respecter les sites historiques et monuments",
+      "lunch_break": "Pause déjeuner (riposo) 13h-16h beaucoup d'endroits ferment",
+      "dinner_late": "Le dîner est généralement tardif, après 20h",
+      "food_football": "Passionnés de nourriture et de football"
+    }
+  },
+  "safety_tips": {
+    "title": "Conseils sécurité",
+    "general": "Sécurité générale",
+    "emergency": "Contacts d'urgence",
+    "tourist": "Sécurité touristique",
+    "examples": {
+      "pickpockets": "Attention aux pickpockets près des attractions principales",
+      "scams": "Méfiez-vous des arnaqueurs autour des sites touristiques",
+      "emergency_number": "Numéro d'urgence : 112",
+      "keep_contacts": "Gardez toujours vos contacts d'urgence à portée de main",
+      "check_recommendations": "Vérifiez toujours les recommandations de sécurité locales"
+    }
+  },
+  "generation": {
+    "in_progress": "Génération en cours...",
+    "activities": "Génération des activités personnalisées...",
+    "ai_analysis": "Analyse IA",
+    "hd_images": "Images HD",
+    "finalization": "Finalisation",
+    "progress": "{percent}% terminé"
+  },
+  "activities": {
+    "your_activities": "Vos activités personnalisées",
+    "no_activities": "Aucune activité trouvée",
+    "premium_analysis": "Analyse Premium de vos activités",
+    "off_beaten_path": "Hors sentiers battus",
+    "classic": "Classiques",
+    "view_sections": "Par sections",
+    "complete_list": "Liste complète",
+    "interactive_map": "Carte interactive (bientôt)",
+    "premium_enabled": "Vue Premium activée",
+    "category": "Catégorie Premium"
+  },
+  "modals": {
+    "close": "Fermer",
+    "maybe_later": "Peut-être plus tard",
+    "try_premium": "Essayer Premium"
+  },
+  "api": {
+    "connection_error": "Erreur de connexion",
+    "server_error": "Erreur serveur",
+    "not_found": "Non trouvé",
+    "unauthorized": "Non autorisé",
+    "timeout": "Délai d'attente dépassé"
+  }
+}
