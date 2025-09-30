@@ -2317,7 +2317,7 @@ const HomePage = () => {
                     console.log('Selected place:', suggestion);
                     setDestination(suggestion.description);
                   }}
-                  placeholder="Ex: Paris, France ou Tokyo, Japon"
+                  placeholder={t('home.destination_example')}
                   className="input-clean text-lg py-6"
                 />
                 
