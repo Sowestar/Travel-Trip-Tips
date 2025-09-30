@@ -362,15 +362,18 @@ const AdMobBanner = ({ type = "banner", className = "", position = "" }) => {
 };
 
 // TTT Logo component with new branding
-const TTTLogo = () => (
-  <div className="ttt-logo">
-    <div className="ttt-icon">
-      <div className="logo-globe">🌍</div>
+const TTTLogo = () => {
+  const { t } = useTranslation();
+  return (
+    <div className="ttt-logo">
+      <div className="ttt-icon">
+        <div className="logo-globe">🌍</div>
+      </div>
+      <span className="logo-text">{t('app.name')}</span>
+      <span className="logo-subtext">{t('app.slogan')}</span>
     </div>
-    <span className="logo-text">{t('app.name')}</span>
-    <span className="logo-subtext">{t('app.slogan')}</span>
-  </div>
-);
+  );
+};
 
 // TTT Credits and Premium Status Component
 const CreditsStatusBanner = ({ userSession }) => {
