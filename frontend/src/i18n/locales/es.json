@@ -1,0 +1,68 @@
+{
+  "app": {
+    "name": "Travel Trip and Tips",
+    "slogan": "TTT"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "retry": "Reintentar",
+    "close": "Cerrar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "ok": "OK",
+    "yes": "Sí",
+    "no": "No",
+    "and": "y",
+    "or": "o",
+    "recommended": "Recomendado",
+    "popular": "Popular",
+    "exclusive": "Exclusivo",
+    "new": "Nuevo"
+  },
+  "navigation": {
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "history": "Historial",
+    "premium": "Premium",
+    "profile": "Perfil",
+    "settings": "Configuración"
+  },
+  "home": {
+    "title": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
+    "subtitle": "¿Dónde te gustaría viajar?",
+    "search_placeholder": "Ingresa tu destino soñado o usa tu ubicación",
+    "destination_example": "Ej: París, Francia o Tokio, Japón",
+    "use_location": "Usar mi ubicación",
+    "start_journey": "Comenzar mi viaje",
+    "recent_searches": "Tus búsquedas recientes",
+    "search_again": "Buscar de nuevo",
+    "discover_partners": "Descubre nuestros socios de viaje",
+    "special_offers": "Ofertas especiales disponibles"
+  },
+  "ttt": {
+    "boutique": "Tienda TTT",
+    "remaining": "TTT restantes",
+    "buy_credits_simple": "Comprar créditos TTT"
+  },
+  "premium": {
+    "categories": "Categorías Premium"
+  },
+  "weather": {
+    "title": "Clima y tiempo anual",
+    "current_conditions": "Condiciones actuales",
+    "forecast": "Pronóstico",
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "day_after_tomorrow": "Pasado mañana"
+  },
+  "cost_of_living": {
+    "title": "Costo de vida",
+    "categories": {
+      "global": "Global",
+      "restaurants": "Restaurantes",
+      "accommodation": "Alojamiento",
+      "groceries": "Comestibles"
+    }
+  }
+}
