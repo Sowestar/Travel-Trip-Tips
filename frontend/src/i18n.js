@@ -1,4 +1,4 @@
-// Traductions organisées en structure plate pour compatibilité avec l'existant
+// Traductions organisées pour compatibilité et performance optimale
 export const translations = {
   fr: {
     // === NAVIGATION ET INTERFACE DE BASE ===
@@ -21,6 +21,36 @@ export const translations = {
     "search_button": "Rechercher des activités",
     "preferred_transport_mode": "Mode de transport préféré",
     "interests_multiple_selection": "Centres d'intérêt (sélection multiple)",
+    "searching_in_progress": "Recherche en cours...",
+    "no_suggestions_found": "Aucune suggestion trouvée",
+    "can_type_any_destination": "Vous pouvez taper n'importe quelle destination",
+    "world_atlas": "Atlas mondial",
+    
+    // === NOUVELLES CLÉS MODULAIRES ===
+    "app.name": "Travel Trip and Tips",
+    "app.slogan": "TTT",
+    "home.title": "Découvrez des expériences uniques adaptées à vos envies de voyage",
+    "home.subtitle": "Où souhaitez-vous voyager ?",
+    "home.search_placeholder": "Entrez votre destination de rêve ou utilisez votre position",
+    "home.destination_example": "Ex: Paris, France ou Tokyo, Japon",
+    "home.use_location": "Utiliser ma position",
+    "home.start_journey": "Commencer mon voyage",
+    "home.discover_partners": "Découvrez nos partenaires voyage",
+    "home.special_offers": "Offres spéciales disponibles",
+    
+    "search.searching": "Recherche en cours...",
+    "search.no_results": "Aucun résultat trouvé",
+    
+    "common.popular": "Populaire",
+    "common.recommended": "Recommandé",
+    
+    // === TTT SYSTEM ===
+    "ttt.boutique": "Boutique TTT",
+    "ttt.remaining": "TTT restants",
+    "ttt.buy_credits_simple": "Acheter des crédits TTT",
+    "ttt_boutique": "Boutique TTT",
+    "ttt_remaining": "TTT restants",
+    "buy_credits_simple": "Acheter des crédits TTT",
     
     // === TRANSPORT MODES ===
     "on_foot": "À pied",
