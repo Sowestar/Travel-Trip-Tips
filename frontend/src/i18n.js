@@ -293,7 +293,6 @@ export const translations = {
       remaining_this_month: "{count} TTT remaining this month",
       search_costs_one_ttt: "1 search = 1 TTT",
       days_until_reset: "Renewal in {count} days",
-      remaining: "TTT remaining",
       renewal_in_days: "Renewal in {days} days",
       free_ttt_bonus: "free TTT",
       one_search_one_ttt: "1 search = 1 TTT consumed",
