@@ -2305,7 +2305,7 @@ const HomePage = () => {
                 {t('home.subtitle')}
               </CardTitle>
               <CardDescription className="text-gray-600">
-                {t('enter_destination')}
+                {t('home.search_placeholder')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
