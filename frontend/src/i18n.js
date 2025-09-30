@@ -32,6 +32,9 @@ export const translations = {
     // === TTT SYSTEM ===
     "ttt_boutique": "Boutique TTT",
     "ttt_remaining": "TTT restants",
+    "ttt_remaining_this_month": "{count} TTT restants ce mois",
+    "search_costs_one_ttt": "1 recherche = 1 TTT",
+    "days_until_reset": "Renouvellement dans {count} jours",
     "renewal_in_days": "Renouvellement dans {days} jours",
     "free_ttt_bonus": "TTT gratuits",
     "one_search_one_ttt": "1 recherche = 1 TTT consommé",
