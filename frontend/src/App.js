@@ -2328,7 +2328,7 @@ const HomePage = () => {
                   className="w-full py-6 text-lg btn-secondary"
                 >
                   <MapPin className="h-5 w-5 mr-2" />
-                  {loading ? "..." : t('use_my_location')}
+                  {loading ? "..." : t('home.use_location')}
                 </Button>
               </div>
               
