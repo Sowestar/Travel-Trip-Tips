@@ -2302,7 +2302,7 @@ const HomePage = () => {
             <CardHeader className="text-center pb-4">
               <CardTitle className="text-2xl font-semibold text-gray-900 flex items-center justify-center gap-3">
                 <Compass className="h-6 w-6 text-blue-500" />
-                {t('where_travel')}
+                {t('home.subtitle')}
               </CardTitle>
               <CardDescription className="text-gray-600">
                 {t('enter_destination')}
