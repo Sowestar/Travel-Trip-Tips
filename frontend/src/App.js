@@ -654,7 +654,7 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
                   <h4 className="text-lg font-semibold">{pack.amount} TTT</h4>
                   <div className="text-2xl font-bold text-blue-600">{pack.price}</div>
                   <div className="text-xs text-gray-600 mt-1">
-                    {pack.amount} recherches supplémentaires
+                    = {pack.amount} {t('searches')}
                   </div>
                 </div>
                 
@@ -662,7 +662,7 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
                   className="w-full bg-blue-600 text-white hover:bg-blue-700"
                   onClick={() => handlePurchaseTTT(pack.amount)}
                 >
-                  Acheter {pack.amount} TTT
+                  {t('buy_ttt_credits', { amount: pack.amount })}
                 </Button>
               </div>
             ))}
