@@ -1110,8 +1110,8 @@ const ActionBar = ({ userSession, onShowTTTShop, onShowPremiumModal }) => {
           <button onClick={onShowPremiumModal} className="action-btn action-btn-premium">
             <div className="action-btn-icon">👑</div>
             <div className="action-btn-content">
-              <div className="action-btn-title">Passer en Premium (illimité)</div>
-              <div className="action-btn-subtitle">Pas de limite, pas de pubs, itinéraires avancés</div>
+              <div className="action-btn-title">{t('upgrade_to_premium')}</div>
+              <div className="action-btn-subtitle">{t('unlimited_access')}</div>
             </div>
           </button>
         )}
