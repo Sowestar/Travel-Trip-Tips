@@ -2293,7 +2293,7 @@ const HomePage = () => {
         <div className="text-center mb-12 animate-slide-in">
           <TTTLogo />
           <p className="tagline max-w-2xl mx-auto">
-            {t('discover_unique_experiences')}
+            {t('home.title')}
           </p>
         </div>
 
