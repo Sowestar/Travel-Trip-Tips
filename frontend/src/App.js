@@ -637,7 +637,7 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
         {/* TTT Packs Section */}
         <div className="mt-8 border-t pt-6">
           <h3 className="text-xl font-semibold text-center mb-4">
-            {t('ttt_packs')} - Rechargez vos TTT
+            {t('ttt_packs')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {tttPacks.map((pack, index) => (
