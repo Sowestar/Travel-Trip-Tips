@@ -1120,8 +1120,8 @@ const ActionBar = ({ userSession, onShowTTTShop, onShowPremiumModal }) => {
         <button onClick={() => navigate('/profile')} className="action-btn action-btn-history">
           <div className="action-btn-icon">🔄</div>
           <div className="action-btn-content">
-            <div className="action-btn-title">Historique</div>
-            <div className="action-btn-subtitle">Vos recherches récentes</div>
+            <div className="action-btn-title">{t('history')}</div>
+            <div className="action-btn-subtitle">{t('your_recent_searches')}</div>
           </div>
         </button>
       </div>
