@@ -1,0 +1,249 @@
+{
+  "app": {
+    "name": "Travel Trip and Tips",
+    "slogan": "TTT"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Retry",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "ok": "OK",
+    "yes": "Yes",
+    "no": "No",
+    "and": "and",
+    "or": "or",
+    "recommended": "Recommended",
+    "popular": "Popular",
+    "exclusive": "Exclusive",
+    "new": "New"
+  },
+  "navigation": {
+    "login": "Login",
+    "logout": "Logout",
+    "history": "History",
+    "premium": "Premium",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "home": {
+    "title": "Discover unique experiences tailored to your travel desires",
+    "subtitle": "Where would you like to travel?",
+    "search_placeholder": "Enter your dream destination or use your location",
+    "destination_example": "Ex: Paris, France or Tokyo, Japan",
+    "use_location": "Use my location",
+    "start_journey": "Start my journey",
+    "recent_searches": "Your recent searches",
+    "search_again": "Search again",
+    "discover_partners": "Discover our travel partners",
+    "special_offers": "Special offers available"
+  },
+  "search": {
+    "transport_mode": "Preferred transport mode",
+    "interests": "Interests (multiple selection)",
+    "search_activities": "Search activities",
+    "no_results": "No results found",
+    "searching": "Searching..."
+  },
+  "transport": {
+    "on_foot": "On foot",
+    "bike": "Bike",
+    "car": "Car",
+    "public_transport": "Public transport"
+  },
+  "interests": {
+    "culture_heritage": "Culture & Heritage",
+    "gastronomy_drinks": "Gastronomy & Drinks",
+    "nature_outdoors": "Nature & Outdoors",
+    "sports_adventure": "Sports & Adventure",
+    "relaxation_wellness": "Relaxation & Wellness",
+    "nightlife_entertainment": "Nightlife & Entertainment",
+    "family_children": "Family & Children",
+    "shopping_lifestyle": "Shopping & Lifestyle",
+    "local_immersive_experiences": "Local & Immersive Experiences",
+    "new_traveler_profiles": "New Traveler Profiles"
+  },
+  "ttt": {
+    "boutique": "TTT Shop",
+    "remaining": "TTT remaining",
+    "remaining_this_month": "{count} TTT remaining this month",
+    "search_cost": "1 search = 1 TTT",
+    "days_until_reset": "Renewal in {count} days",
+    "free_bonus": "free TTT",
+    "buy_credits": "Buy credits",
+    "buy_credits_simple": "Buy TTT credits",
+    "buy_credits_amount": "Buy {amount} TTT credits",
+    "choose_pack": "Choose your pack:",
+    "searches": "searches",
+    "upgrade_premium": "Or upgrade to Premium for unlimited access!",
+    "packs": {
+      "small": {
+        "amount": 5,
+        "price": "€1.99",
+        "description": "Perfect to try"
+      },
+      "medium": {
+        "amount": 20,
+        "price": "€5.99",
+        "description": "Our most popular pack"
+      },
+      "large": {
+        "amount": 50,
+        "price": "€12.99",
+        "description": "Maximum savings"
+      }
+    }
+  },
+  "premium": {
+    "title": "Premium",
+    "unlimited_access": "Unlimited access",
+    "exclusive_features": "exclusive features",
+    "categories": "Premium Categories",
+    "categories_selected": "Premium Categories ({count} selected)",
+    "advanced_search": "Premium Advanced Search",
+    "advanced_filters": "Advanced filters and off-the-beaten-path experiences",
+    "authentic_experiences": "Show only authentic and local experiences",
+    "algorithm_description": "Our algorithm identifies unique, less touristy and more authentic activities",
+    "off_beaten_path": "Off the beaten path",
+    "discover_activities": "Discover my activities",
+    "subcategories": "subcategories"
+  },
+  "weather": {
+    "title": "Weather & Annual Climate",
+    "current_conditions": "Current conditions",
+    "temperature": "Temperature",
+    "condition": "Condition",
+    "humidity": "Humidity",
+    "wind": "Wind",
+    "forecast": "Forecast",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "day_after_tomorrow": "Day after tomorrow",
+    "annual_overview": "Annual climate overview",
+    "monthly_data": "Monthly temperatures and precipitation",
+    "precipitation": "Precipitation",
+    "best_months": "Best months",
+    "rainy_season": "Rainy season",
+    "heavy_rain_period": "Heavy precipitation period",
+    "ideal_conditions": "Ideal conditions for visiting",
+    "variable_by_region": "Variable by region",
+    "conditions": {
+      "sunny": "Sunny",
+      "cloudy": "Cloudy",
+      "partly_cloudy": "Partly cloudy",
+      "rainy": "Rainy",
+      "stormy": "Stormy"
+    },
+    "seasons": {
+      "spring": "Spring",
+      "summer": "Summer",
+      "autumn": "Autumn",
+      "winter": "Winter"
+    },
+    "months": {
+      "january": "January",
+      "february": "February",
+      "march": "March",
+      "april": "April",
+      "may": "May",
+      "june": "June",
+      "july": "July",
+      "august": "August",
+      "september": "September",
+      "october": "October",
+      "november": "November",
+      "december": "December"
+    },
+    "months_short": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    }
+  },
+  "cost_of_living": {
+    "title": "Cost of Living",
+    "comparison": "Cost of living: {city} vs France",
+    "cheaper": "{city} is cheaper",
+    "more_expensive": "{city} is more expensive",
+    "vs_france": "vs France",
+    "global_comparison": "Global cost of living comparison",
+    "category_comparison": "Category comparison",
+    "categories": {
+      "global": "Global",
+      "restaurants": "Restaurants",
+      "accommodation": "Accommodation",
+      "groceries": "Groceries"
+    }
+  },
+  "cultural_tips": {
+    "title": "Cultural tips",
+    "language": "Language",
+    "currency": "Currency",
+    "tipping": "Tipping",
+    "customs": "Customs",
+    "examples": {
+      "italian": "Italian",
+      "tip_restaurants": "Round up the bill, 10% in restaurants",
+      "respect_sites": "Respect historical sites and monuments",
+      "lunch_break": "Lunch break (riposo) 1-4 PM many places close",
+      "dinner_late": "Dinner is generally late, after 8 PM",
+      "food_football": "Food and football enthusiasts"
+    }
+  },
+  "safety_tips": {
+    "title": "Safety tips",
+    "general": "General safety",
+    "emergency": "Emergency contacts",
+    "tourist": "Tourist safety",
+    "examples": {
+      "pickpockets": "Beware of pickpockets near main attractions",
+      "scams": "Beware of scammers around tourist sites",
+      "emergency_number": "Emergency number: 112",
+      "keep_contacts": "Always keep your emergency contacts handy",
+      "check_recommendations": "Always verify local security recommendations"
+    }
+  },
+  "generation": {
+    "in_progress": "Generation in progress...",
+    "activities": "Generating personalized activities...",
+    "ai_analysis": "AI Analysis",
+    "hd_images": "HD Images",
+    "finalization": "Finalization",
+    "progress": "{percent}% complete"
+  },
+  "activities": {
+    "your_activities": "Your personalized activities",
+    "no_activities": "No activities found",
+    "premium_analysis": "Premium analysis of your activities",
+    "off_beaten_path": "Off the beaten path",
+    "classic": "Classic",
+    "view_sections": "By sections",
+    "complete_list": "Complete list",
+    "interactive_map": "Interactive map (coming soon)",
+    "premium_enabled": "Premium view enabled",
+    "category": "Premium category"
+  },
+  "modals": {
+    "close": "Close",
+    "maybe_later": "Maybe later",
+    "try_premium": "Try Premium"
+  },
+  "api": {
+    "connection_error": "Connection error",
+    "server_error": "Server error",
+    "not_found": "Not found",
+    "unauthorized": "Unauthorized",
+    "timeout": "Request timeout"
+  }
+}
