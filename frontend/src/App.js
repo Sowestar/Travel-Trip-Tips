@@ -333,8 +333,8 @@ const AdMobBanner = ({ type = "banner", className = "", position = "" }) => {
            style={config.style}>
         <div className="flex items-center justify-center h-full text-center p-4">
           <div className="text-blue-600">
-            <p className="text-sm font-medium">🌍 Découvrez nos partenaires voyage</p>
-            <p className="text-xs mt-1 opacity-75">Offres spéciales disponibles</p>
+            <p className="text-sm font-medium">🌍 {t('home.discover_partners')}</p>
+            <p className="text-xs mt-1 opacity-75">{t('home.special_offers')}</p>
           </div>
         </div>
       </div>
