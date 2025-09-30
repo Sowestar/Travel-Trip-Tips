@@ -2569,6 +2569,42 @@ export const translations = {
   }
 };
 
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+// Fonction utilitaire pour flatten la structure organisée
+const flattenTranslations = (obj, prefix = '') => {
+  let flattened = {};
+  
+  for (let key in obj) {
+    if (typeof obj[key] === 'object' && obj[key] !== null) {
+      // Récursivement flatten les objets imbriqués
+      Object.assign(flattened, flattenTranslations(obj[key], prefix + key + '.'));
+    } else {
+      // Ajouter la clé-valeur finale
+      flattened[prefix + key] = obj[key];
+    }
+  }
+  
+  return flattened;
+};
+
+// Convertir nos traductions organisées vers le format i18next
+const resources = {
+  fr: {
+    translation: flattenTranslations(translations.fr)
+  },
+  en: {
+    translation: flattenTranslations(translations.en)
+  },
+  es: {
+    translation: flattenTranslations(translations.es || translations.fr) // Fallback temporaire
+  },
+  de: {
+    translation: flattenTranslations(translations.de || translations.fr) // Fallback temporaire
+  }
+};
+
 i18n
   .use(initReactI18next)
   .init({
