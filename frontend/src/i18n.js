@@ -167,6 +167,7 @@ export const translations = {
     "ttt.boutique": "Boutique TTT",
     "ttt.remaining": "TTT restants", 
     "ttt.buy_credits_simple": "Acheter des crédits TTT",
+    "upgrade_to_premium": "Passer à Premium",
     "inspiring_destinations": "Destinations inspirantes",
     // === TRADUCTIONS MANQUANTES EXISTANTES ===
     "exclusive_tips": "Nos conseils exclusifs",
