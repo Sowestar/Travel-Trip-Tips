@@ -475,6 +475,7 @@ export const translations = {
       "detailed_data_visualizations": "Detailed data visualizations", 
       "ttt.buy_credits_simple": "Buy TTT credits",
       "upgrade_to_premium": "Upgrade to Premium",
+      "inspiring_destinations": "Inspiring destinations",
       premium_categories: "Premium Categories",
       premium_categories_selected: "Premium Categories ({count} selected)",
       premium_advanced_search: "Premium Advanced Search",
