@@ -29,7 +29,21 @@ const PremiumAdvancedSearch = ({
   const [isLoading, setIsLoading] = useState(false);
   const [algorithmInfo, setAlgorithmInfo] = useState(null);
 
-  // Load premium categories on component mount
+  // Fonction pour traduire les catégories Premium dynamiquement
+  const translatePremiumCategory = (categoryKey) => {
+    const translationKey = `premium.${categoryKey}`;
+    const translated = t(translationKey);
+    // Si pas de traduction trouvée, retourner la clé formatée
+    return translated !== translationKey ? translated : categoryKey.replace(/_/g, ' ');
+  };
+  
+  // Fonction pour traduire les sous-catégories Premium dynamiquement  
+  const translatePremiumSubcategory = (subcategoryKey) => {
+    const translationKey = `premium.${subcategoryKey}`;
+    const translated = t(translationKey);
+    // Si pas de traduction trouvée, retourner la clé formatée
+    return translated !== translationKey ? translated : subcategoryKey.replace(/_/g, ' ');
+  };
   useEffect(() => {
     const loadPremiumCategories = async () => {
       try {
