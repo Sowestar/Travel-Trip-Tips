@@ -1,0 +1,708 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+// Clean, properly structured translations for multilingual Premium system
+const translations = {
+  fr: {
+    // === NAVIGATION ET INTERFACE DE BASE ===
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "discover_unique_experiences": "Découvrez des expériences uniques adaptées à vos envies de voyage",
+    "use_my_location": "Utiliser ma position",
+    "start_my_journey": "Commencer mon voyage",
+    "history": "Historique", 
+    "premium": "Premium",
+    "your_recent_searches": "Vos recherches récentes",
+    "search_again": "Relancer la recherche",
+    "use_current_location": "Utiliser la position actuelle",
+    
+    // === HOMEPAGE ET RECHERCHE ===
+    "tagline": "Découvrez des expériences uniques adaptées à vos envies de voyage",
+    "where_travel": "Où souhaitez-vous voyager ?",
+    "enter_destination": "Entrez votre destination de rêve ou utilisez votre position",
+    "destination_placeholder": "Ex: Paris, France ou Tokyo, Japon",
+    "search_button": "Rechercher des activités",
+    "preferred_transport_mode": "Mode de transport préféré",
+    "interests_multiple_selection": "Centres d'intérêt (sélection multiple)",
+    "searching_in_progress": "Recherche en cours...",
+    "no_suggestions_found": "Aucune suggestion trouvée",
+    "can_type_any_destination": "Vous pouvez taper n'importe quelle destination",
+    "world_atlas": "Atlas mondial",
+    
+    // === NOUVELLES CLÉS MODULAIRES ===
+    "app.name": "Travel Trip and Tips",
+    "app.slogan": "TTT",
+    "home.title": "Découvrez des expériences uniques adaptées à vos envies de voyage",
+    "home.subtitle": "Où souhaitez-vous voyager ?",
+    "home.search_placeholder": "Entrez votre destination de rêve ou utilisez votre position",
+    "home.destination_example": "Ex: Paris, France ou Tokyo, Japon",
+    "home.use_location": "Utiliser ma position",
+    "home.start_journey": "Commencer mon voyage",
+    "home.discover_partners": "Découvrez nos partenaires voyage",
+    "home.special_offers": "Offres spéciales disponibles",
+    
+    "search.searching": "Recherche en cours...",
+    "search.no_results": "Aucun résultat trouvé",
+    
+    "common.popular": "Populaire",
+    "common.recommended": "Recommandé",
+    
+    // === TTT SYSTEM ===
+    "ttt.boutique": "Boutique TTT",
+    "ttt.remaining": "TTT restants", 
+    "ttt.buy_credits_simple": "Acheter des crédits TTT",
+    "upgrade_to_premium": "Passer à Premium",
+    "inspiring_destinations": "Destinations inspirantes",
+    "exclusive_tips": "Nos conseils exclusifs",
+    "exclusive_tips_button": "Nos conseils exclusifs",
+    "loading_exclusive_tips": "Chargement des conseils exclusifs...",
+    "detailed_data_visualizations": "Visualisations de données détaillées",
+    "ttt_boutique": "Boutique TTT",
+    "ttt_remaining": "TTT restants",
+    "buy_credits_simple": "Acheter des crédits TTT",
+    
+    // === TRANSPORT MODES ===
+    "on_foot": "À pied",
+    "bike": "Vélo",
+    "car": "Voiture",
+    "transport": "Transport en commun",
+    "public_transport": "Transport en commun",
+    
+    // === PREMIUM SYSTEM ===
+    "unlimited_access": "Accès illimité",
+    "exclusive_features": "fonctionnalités exclusives",
+    "exclusive_premium": "Exclusif Premium",
+    "premium_categories": "Catégories Premium",
+    "premium_categories_selected": "Catégories Premium ({count} sélectionnées)",
+    "premium_advanced_search": "Recherche Avancée Premium",
+    "advanced_filters_off_beaten_path": "Filtres avancés et expériences hors des sentiers battus",
+    "show_only_authentic_local_experiences": "Afficher uniquement les expériences authentiques et locales",
+    "algorithm_identifies_unique_activities": "Notre algorithme identifie les activités uniques, moins touristiques et plus authentiques",
+    "off_beaten_path_title": "Hors des sentiers battus",
+    "discover_my_activities": "Découvrir mes activités",
+    "selected": "sélectionnées",
+    "subcategories": "sous-catégories",
+    
+    // === PREMIUM FILTERS - CATÉGORIES PRINCIPALES (10 CATÉGORIES) ===
+    "premium.culture_heritage": "Culture et patrimoine",
+    "premium.gastronomy_drinks": "Gastronomie et boissons", 
+    "premium.nature_outdoors": "Nature et plein air",
+    "premium.sports_adventure": "Sport et aventure",
+    "premium.relaxation_wellness": "Détente et bien-être",
+    "premium.nightlife_entertainment": "Vie nocturne et divertissement", 
+    "premium.family_children": "Famille et enfants",
+    "premium.shopping_lifestyle": "Shopping et lifestyle",
+    "premium.local_immersive": "Expériences locales et immersives",
+    "premium.new_traveler_profiles": "Nouveaux profils de voyageurs",
+    
+    // === SOUS-CATÉGORIES PREMIUM COMPLÈTES (54 SOUS-CATÉGORIES) ===
+    // Culture et patrimoine (7 sous-catégories)
+    "premium.museums_exhibitions": "Musées et expositions",
+    "premium.historical_monuments": "Monuments historiques",
+    "premium.architecture": "Architecture", 
+    "premium.art_design": "Art et design",
+    "premium.local_history": "Histoire locale",
+    "premium.religion_spirituality": "Religion et spiritualité",
+    "premium.geek_pop_culture": "Culture geek / pop culture",
+    
+    // Gastronomie et boissons (6 sous-catégories)
+    "premium.local_restaurants": "Restaurants locaux",
+    "premium.street_food": "Street food",
+    "premium.wines_vineyards": "Vins et vignobles",
+    "premium.craft_beers_breweries": "Bières artisanales / brasseries",
+    "premium.cooking_classes": "Cours de cuisine locale",
+    "premium.traditional_markets": "Marchés traditionnels",
+    
+    // Nature et plein air (7 sous-catégories)
+    "premium.hiking_trekking": "Randonnée / trekking",
+    "premium.natural_parks": "Parcs naturels",
+    "premium.beaches": "Plages",
+    "premium.mountains_skiing": "Montagnes et ski",
+    "premium.wildlife_safaris": "Observation de la faune / safaris",
+    "premium.gardens_botanic": "Jardins et botanique",
+    "premium.ecotourism": "Écotourisme",
+    
+    // Sport et aventure (8 sous-catégories)
+    "premium.cycling_mountain_biking": "Vélo / VTT",
+    "premium.surfing_water_sports": "Surf / sports nautiques",
+    "premium.diving_snorkeling": "Plongée / snorkeling",
+    "premium.climbing": "Escalade",
+    "premium.skiing_snowboarding": "Ski / snowboard",
+    "premium.kayaking_rafting": "Kayak / rafting",
+    "premium.paragliding_aerial": "Parapente / activités aériennes",
+    "premium.running_urban_jogging": "Course à pied / jogging urbain",
+    
+    // Détente et bien-être (5 sous-catégories)
+    "premium.spas_thermal": "Spa et thermes",
+    "premium.yoga_meditation": "Yoga et méditation",
+    "premium.wellness_retreats": "Retraites bien-être",
+    "premium.river_cruises": "Croisières fluviales",
+    "premium.private_beaches": "Plages privées / détente bord de mer",
+    
+    // Vie nocturne et divertissement (5 sous-catégories)
+    "premium.bars_pubs": "Bars et pubs",
+    "premium.clubs_discotheques": "Clubs et discothèques",
+    "premium.concerts_festivals": "Concerts et festivals",
+    "premium.theater_shows": "Théâtre et spectacles",
+    "premium.casinos": "Casinos",
+    
+    // Famille et enfants (4 sous-catégories)
+    "premium.zoos_aquariums": "Zoos et aquariums",
+    "premium.amusement_parks": "Parcs d'attractions",
+    "premium.creative_workshops": "Ateliers créatifs pour enfants",
+    "premium.playgrounds_educational": "Espaces de jeux et activités éducatives",
+    
+    // Shopping et lifestyle (4 sous-catégories) 
+    "premium.local_boutiques": "Boutiques locales",
+    "premium.shopping_centers": "Centres commerciaux",
+    "premium.crafts_souvenirs": "Artisanat et souvenirs",
+    "premium.luxury_fashion": "Luxe et mode",
+    
+    // Expériences locales et immersives (4 sous-catégories)
+    "premium.traditional_villages": "Villages traditionnels",
+    "premium.local_guided_tours": "Visites guidées par habitants",
+    "premium.classes_workshops": "Cours (langue, artisanat, danse)",
+    "premium.volunteering_solidarity": "Volontariat et tourisme solidaire",
+    
+    // Nouveaux profils de voyageurs (4 sous-catégories)
+    "premium.digital_nomads": "Digital nomads (espaces de coworking, cafés connectés)",
+    "premium.sustainable_experiences": "Expériences durables / responsables",
+    "premium.photography_tours": "Voyages photographiques", 
+    "premium.road_trips": "Road trips (voiture, van, moto)"
+  },
+  
+  en: {
+    // === NAVIGATION AND BASIC INTERFACE ===
+    "login": "Login",
+    "logout": "Logout",
+    "discover_unique_experiences": "Discover unique experiences tailored to your travel desires",
+    "use_my_location": "Use my location",
+    "start_my_journey": "Start my journey",
+    "history": "History",
+    "premium": "Premium",
+    "your_recent_searches": "Your recent searches",
+    "search_again": "Search again",
+    "use_current_location": "Use current location",
+    
+    // === HOMEPAGE AND SEARCH ===
+    "tagline": "Discover unique experiences tailored to your travel desires",
+    "where_travel": "Where would you like to travel?",
+    "enter_destination": "Enter your dream destination or use your location",
+    "destination_placeholder": "Ex: Paris, France or Tokyo, Japan",
+    "search_button": "Search for activities",
+    "preferred_transport_mode": "Preferred transport mode",
+    "interests_multiple_selection": "Interests (multiple selection)",
+    "searching_in_progress": "Searching...",
+    "no_suggestions_found": "No suggestions found",
+    "can_type_any_destination": "You can type any destination",
+    "world_atlas": "World atlas",
+    
+    // === NEW MODULAR KEYS ===
+    "app.name": "Travel Trip and Tips",
+    "app.slogan": "TTT",
+    "home.title": "Discover unique experiences tailored to your travel desires",
+    "home.subtitle": "Where would you like to travel?",
+    "home.search_placeholder": "Enter your dream destination or use your location",
+    "home.destination_example": "Ex: Paris, France or Tokyo, Japan",
+    "home.use_location": "Use my location",
+    "home.start_journey": "Start my journey",
+    "home.discover_partners": "Discover our travel partners",
+    "home.special_offers": "Special offers available",
+    
+    "search.searching": "Searching...",
+    "search.no_results": "No results found",
+    
+    "common.popular": "Popular",
+    "common.recommended": "Recommended",
+    
+    // === TTT SYSTEM ===
+    "ttt.boutique": "TTT Shop",
+    "ttt.remaining": "TTT remaining", 
+    "ttt.buy_credits_simple": "Buy TTT credits",
+    "upgrade_to_premium": "Upgrade to Premium",
+    "inspiring_destinations": "Inspiring destinations",
+    "exclusive_tips": "Our exclusive tips",
+    "exclusive_tips_button": "Our exclusive tips",
+    "loading_exclusive_tips": "Loading exclusive tips...",
+    "detailed_data_visualizations": "Detailed data visualizations",
+    "ttt_boutique": "TTT Shop",
+    "ttt_remaining": "TTT remaining",
+    "buy_credits_simple": "Buy TTT credits",
+    
+    // === TRANSPORT MODES ===
+    "on_foot": "On foot",
+    "bike": "Bike",
+    "car": "Car",
+    "transport": "Public transport",
+    "public_transport": "Public transport",
+    
+    // === PREMIUM SYSTEM ===
+    "unlimited_access": "Unlimited access",
+    "exclusive_features": "exclusive features",
+    "exclusive_premium": "Exclusive Premium",
+    "premium_categories": "Premium Categories",
+    "premium_categories_selected": "Premium Categories ({count} selected)",
+    "premium_advanced_search": "Premium Advanced Search",
+    "advanced_filters_off_beaten_path": "Advanced filters and off-the-beaten-path experiences",
+    "show_only_authentic_local_experiences": "Show only authentic and local experiences",
+    "algorithm_identifies_unique_activities": "Our algorithm identifies unique, less touristy and more authentic activities",
+    "off_beaten_path_title": "Off the beaten path",
+    "discover_my_activities": "Discover my activities",
+    "selected": "selected",
+    "subcategories": "subcategories",
+    
+    // === PREMIUM FILTERS - MAIN CATEGORIES (10 CATEGORIES) ===
+    "premium.culture_heritage": "Culture & Heritage",
+    "premium.gastronomy_drinks": "Gastronomy & Drinks", 
+    "premium.nature_outdoors": "Nature & Outdoors",
+    "premium.sports_adventure": "Sports & Adventure",
+    "premium.relaxation_wellness": "Relaxation & Wellness",
+    "premium.nightlife_entertainment": "Nightlife & Entertainment", 
+    "premium.family_children": "Family & Children",
+    "premium.shopping_lifestyle": "Shopping & Lifestyle",
+    "premium.local_immersive": "Local & Immersive Experiences",
+    "premium.new_traveler_profiles": "New Traveler Profiles",
+    
+    // === COMPLETE PREMIUM SUBCATEGORIES (54 SUBCATEGORIES) ===
+    // Culture & Heritage (7 subcategories)
+    "premium.museums_exhibitions": "Museums & exhibitions",
+    "premium.historical_monuments": "Historical monuments",
+    "premium.architecture": "Architecture", 
+    "premium.art_design": "Art & design",
+    "premium.local_history": "Local history",
+    "premium.religion_spirituality": "Religion & spirituality",
+    "premium.geek_pop_culture": "Geek / pop culture",
+    
+    // Gastronomy & Drinks (6 subcategories)
+    "premium.local_restaurants": "Local restaurants",
+    "premium.street_food": "Street food",
+    "premium.wines_vineyards": "Wines & vineyards",
+    "premium.craft_beers_breweries": "Craft beers / breweries",
+    "premium.cooking_classes": "Local cooking classes",
+    "premium.traditional_markets": "Traditional markets",
+    
+    // Nature & Outdoors (7 subcategories)
+    "premium.hiking_trekking": "Hiking / trekking",
+    "premium.natural_parks": "Natural parks",
+    "premium.beaches": "Beaches",
+    "premium.mountains_skiing": "Mountains & skiing",
+    "premium.wildlife_safaris": "Wildlife observation / safaris",
+    "premium.gardens_botanic": "Gardens & botanical",
+    "premium.ecotourism": "Ecotourism",
+    
+    // Sports & Adventure (8 subcategories)
+    "premium.cycling_mountain_biking": "Cycling / mountain biking",
+    "premium.surfing_water_sports": "Surfing / water sports",
+    "premium.diving_snorkeling": "Diving / snorkeling",
+    "premium.climbing": "Climbing",
+    "premium.skiing_snowboarding": "Skiing / snowboarding",
+    "premium.kayaking_rafting": "Kayaking / rafting",
+    "premium.paragliding_aerial": "Paragliding / aerial activities",
+    "premium.running_urban_jogging": "Running / urban jogging",
+    
+    // Relaxation & Wellness (5 subcategories)
+    "premium.spas_thermal": "Spas & thermal baths",
+    "premium.yoga_meditation": "Yoga & meditation",
+    "premium.wellness_retreats": "Wellness retreats",
+    "premium.river_cruises": "River cruises",
+    "premium.private_beaches": "Private beaches / seaside relaxation",
+    
+    // Nightlife & Entertainment (5 subcategories)
+    "premium.bars_pubs": "Bars & pubs",
+    "premium.clubs_discotheques": "Clubs & nightclubs",
+    "premium.concerts_festivals": "Concerts & festivals",
+    "premium.theater_shows": "Theater & shows",
+    "premium.casinos": "Casinos",
+    
+    // Family & Children (4 subcategories)
+    "premium.zoos_aquariums": "Zoos & aquariums",
+    "premium.amusement_parks": "Amusement parks",
+    "premium.creative_workshops": "Creative workshops for kids",
+    "premium.playgrounds_educational": "Playgrounds & educational activities",
+    
+    // Shopping & Lifestyle (4 subcategories) 
+    "premium.local_boutiques": "Local boutiques",
+    "premium.shopping_centers": "Shopping centers",
+    "premium.crafts_souvenirs": "Crafts & souvenirs",
+    "premium.luxury_fashion": "Luxury & fashion",
+    
+    // Local & Immersive Experiences (4 subcategories)
+    "premium.traditional_villages": "Traditional villages",
+    "premium.local_guided_tours": "Local guided tours",
+    "premium.classes_workshops": "Classes (language, crafts, dance)",
+    "premium.volunteering_solidarity": "Volunteering & solidarity tourism",
+    
+    // New Traveler Profiles (4 subcategories)
+    "premium.digital_nomads": "Digital nomads (coworking spaces, connected cafes)",
+    "premium.sustainable_experiences": "Sustainable / responsible experiences",
+    "premium.photography_tours": "Photography tours", 
+    "premium.road_trips": "Road trips (car, van, motorcycle)"
+  },
+  
+  es: {
+    // === NAVEGACIÓN E INTERFAZ BÁSICA ===
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "discover_unique_experiences": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
+    "use_my_location": "Usar mi ubicación",
+    "start_my_journey": "Comenzar mi viaje",
+    "history": "Historial",
+    "premium": "Premium",
+    "your_recent_searches": "Tus búsquedas recientes",
+    "search_again": "Buscar de nuevo",
+    "use_current_location": "Usar ubicación actual",
+    
+    // === PÁGINA DE INICIO Y BÚSQUEDA ===
+    "tagline": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
+    "where_travel": "¿Dónde te gustaría viajar?",
+    "enter_destination": "Ingresa tu destino soñado o usa tu ubicación",
+    "destination_placeholder": "Ej: París, Francia o Tokio, Japón",
+    "search_button": "Buscar actividades",
+    "preferred_transport_mode": "Modo de transporte preferido",
+    "interests_multiple_selection": "Intereses (selección múltiple)",
+    "searching_in_progress": "Buscando...",
+    "no_suggestions_found": "No se encontraron sugerencias",
+    "can_type_any_destination": "Puedes escribir cualquier destino",
+    "world_atlas": "Atlas mundial",
+    
+    // === NUEVAS CLAVES MODULARES ===
+    "app.name": "Travel Trip and Tips",
+    "app.slogan": "TTT",
+    "home.title": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
+    "home.subtitle": "¿Dónde te gustaría viajar?",
+    "home.search_placeholder": "Ingresa tu destino soñado o usa tu ubicación",
+    "home.destination_example": "Ej: París, Francia o Tokio, Japón",
+    "home.use_location": "Usar mi ubicación",
+    "home.start_journey": "Comenzar mi viaje",
+    "home.discover_partners": "Descubre nuestros socios de viaje",
+    "home.special_offers": "Ofertas especiales disponibles",
+    
+    "search.searching": "Buscando...",
+    "search.no_results": "No se encontraron resultados",
+    
+    "common.popular": "Popular",
+    "common.recommended": "Recomendado",
+    
+    // === SISTEMA TTT ===
+    "ttt.boutique": "Tienda TTT",
+    "ttt.remaining": "TTT restantes", 
+    "ttt.buy_credits_simple": "Comprar créditos TTT",
+    "upgrade_to_premium": "Actualizar a Premium",
+    "inspiring_destinations": "Destinos inspiradores",
+    "exclusive_tips": "Nuestros consejos exclusivos",
+    "exclusive_tips_button": "Nuestros consejos exclusivos",
+    "loading_exclusive_tips": "Cargando consejos exclusivos...",
+    "detailed_data_visualizations": "Visualizaciones de datos detalladas",
+    "ttt_boutique": "Tienda TTT",
+    "ttt_remaining": "TTT restantes",
+    "buy_credits_simple": "Comprar créditos TTT",
+    
+    // === MODOS DE TRANSPORTE ===
+    "on_foot": "A pie",
+    "bike": "Bicicleta",
+    "car": "Coche",
+    "transport": "Transporte público",
+    "public_transport": "Transporte público",
+    
+    // === SISTEMA PREMIUM ===
+    "unlimited_access": "Acceso ilimitado",
+    "exclusive_features": "características exclusivas",
+    "exclusive_premium": "Premium Exclusivo",
+    "premium_categories": "Categorías Premium",
+    "premium_categories_selected": "Categorías Premium ({count} seleccionadas)",
+    "premium_advanced_search": "Búsqueda Avanzada Premium",
+    "advanced_filters_off_beaten_path": "Filtros avanzados y experiencias fuera de lo común",
+    "show_only_authentic_local_experiences": "Mostrar solo experiencias auténticas y locales",
+    "algorithm_identifies_unique_activities": "Nuestro algoritmo identifica actividades únicas, menos turísticas y más auténticas",
+    "off_beaten_path_title": "Fuera de lo común",
+    "discover_my_activities": "Descubrir mis actividades",
+    "selected": "seleccionadas",
+    "subcategories": "subcategorías",
+    
+    // === FILTROS PREMIUM - CATEGORÍAS PRINCIPALES (10 CATEGORÍAS) ===
+    "premium.culture_heritage": "Cultura y patrimonio",
+    "premium.gastronomy_drinks": "Gastronomía y bebidas", 
+    "premium.nature_outdoors": "Naturaleza y aire libre",
+    "premium.sports_adventure": "Deportes y aventura",
+    "premium.relaxation_wellness": "Relajación y bienestar",
+    "premium.nightlife_entertainment": "Vida nocturna y entretenimiento", 
+    "premium.family_children": "Familia y niños",
+    "premium.shopping_lifestyle": "Compras y estilo de vida",
+    "premium.local_immersive": "Experiencias locales e inmersivas",
+    "premium.new_traveler_profiles": "Nuevos perfiles de viajero",
+    
+    // === SUBCATEGORÍAS PREMIUM COMPLETAS (54 SUBCATEGORÍAS) ===
+    // Cultura y patrimonio (7 subcategorías)
+    "premium.museums_exhibitions": "Museos y exposiciones",
+    "premium.historical_monuments": "Monumentos históricos",
+    "premium.architecture": "Arquitectura", 
+    "premium.art_design": "Arte y diseño",
+    "premium.local_history": "Historia local",
+    "premium.religion_spirituality": "Religión y espiritualidad",
+    "premium.geek_pop_culture": "Cultura geek / pop",
+    
+    // Gastronomía y bebidas (6 subcategorías)
+    "premium.local_restaurants": "Restaurantes locales",
+    "premium.street_food": "Comida callejera",
+    "premium.wines_vineyards": "Vinos y viñedos",
+    "premium.craft_beers_breweries": "Cervezas artesanales / cervecerías",
+    "premium.cooking_classes": "Clases de cocina local",
+    "premium.traditional_markets": "Mercados tradicionales",
+    
+    // Naturaleza y aire libre (7 subcategorías)
+    "premium.hiking_trekking": "Senderismo / trekking",
+    "premium.natural_parks": "Parques naturales",
+    "premium.beaches": "Playas",
+    "premium.mountains_skiing": "Montañas y esquí",
+    "premium.wildlife_safaris": "Observación de fauna / safaris",
+    "premium.gardens_botanic": "Jardines y botánica",
+    "premium.ecotourism": "Ecoturismo",
+    
+    // Deportes y aventura (8 subcategorías)
+    "premium.cycling_mountain_biking": "Ciclismo / mountain bike",
+    "premium.surfing_water_sports": "Surf / deportes acuáticos",
+    "premium.diving_snorkeling": "Buceo / snorkel",
+    "premium.climbing": "Escalada",
+    "premium.skiing_snowboarding": "Esquí / snowboard",
+    "premium.kayaking_rafting": "Kayak / rafting",
+    "premium.paragliding_aerial": "Parapente / actividades aéreas",
+    "premium.running_urban_jogging": "Correr / jogging urbano",
+    
+    // Relajación y bienestar (5 subcategorías)
+    "premium.spas_thermal": "Spas y termas",
+    "premium.yoga_meditation": "Yoga y meditación",
+    "premium.wellness_retreats": "Retiros de bienestar",
+    "premium.river_cruises": "Cruceros fluviales",
+    "premium.private_beaches": "Playas privadas / relajación costera",
+    
+    // Vida nocturna y entretenimiento (5 subcategorías)
+    "premium.bars_pubs": "Bares y pubs",
+    "premium.clubs_discotheques": "Clubes y discotecas",
+    "premium.concerts_festivals": "Conciertos y festivales",
+    "premium.theater_shows": "Teatro y espectáculos",
+    "premium.casinos": "Casinos",
+    
+    // Familia y niños (4 subcategorías)
+    "premium.zoos_aquariums": "Zoológicos y acuarios",
+    "premium.amusement_parks": "Parques de atracciones",
+    "premium.creative_workshops": "Talleres creativos para niños",
+    "premium.playgrounds_educational": "Parques infantiles y actividades educativas",
+    
+    // Compras y estilo de vida (4 subcategorías) 
+    "premium.local_boutiques": "Boutiques locales",
+    "premium.shopping_centers": "Centros comerciales",
+    "premium.crafts_souvenirs": "Artesanías y recuerdos",
+    "premium.luxury_fashion": "Lujo y moda",
+    
+    // Experiencias locales e inmersivas (4 subcategorías)
+    "premium.traditional_villages": "Pueblos tradicionales",
+    "premium.local_guided_tours": "Tours guiados locales",
+    "premium.classes_workshops": "Clases (idioma, artesanía, danza)",
+    "premium.volunteering_solidarity": "Voluntariado y turismo solidario",
+    
+    // Nuevos perfiles de viajero (4 subcategorías)
+    "premium.digital_nomads": "Nómadas digitales (espacios de coworking, cafés conectados)",
+    "premium.sustainable_experiences": "Experiencias sostenibles / responsables",
+    "premium.photography_tours": "Tours fotográficos", 
+    "premium.road_trips": "Viajes por carretera (coche, furgoneta, moto)"
+  },
+  
+  de: {
+    // === NAVIGATION UND GRUNDLEGENDE BENUTZEROBERFLÄCHE ===
+    "login": "Anmelden",
+    "logout": "Abmelden",
+    "discover_unique_experiences": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
+    "use_my_location": "Meinen Standort verwenden",
+    "start_my_journey": "Meine Reise beginnen",
+    "history": "Verlauf",
+    "premium": "Premium",
+    "your_recent_searches": "Ihre letzten Suchen",
+    "search_again": "Erneut suchen",
+    "use_current_location": "Aktuellen Standort verwenden",
+    
+    // === STARTSEITE UND SUCHE ===
+    "tagline": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
+    "where_travel": "Wohin möchten Sie reisen?",
+    "enter_destination": "Geben Sie Ihr Traumziel ein oder verwenden Sie Ihren Standort",
+    "destination_placeholder": "Z.B.: Paris, Frankreich oder Tokio, Japan",
+    "search_button": "Aktivitäten suchen",
+    "preferred_transport_mode": "Bevorzugtes Transportmittel",
+    "interests_multiple_selection": "Interessen (Mehrfachauswahl)",
+    "searching_in_progress": "Suche läuft...",
+    "no_suggestions_found": "Keine Vorschläge gefunden",
+    "can_type_any_destination": "Sie können jedes Ziel eingeben",
+    "world_atlas": "Weltatlas",
+    
+    // === NEUE MODULARE SCHLÜSSEL ===
+    "app.name": "Travel Trip and Tips",
+    "app.slogan": "TTT",
+    "home.title": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
+    "home.subtitle": "Wohin möchten Sie reisen?",
+    "home.search_placeholder": "Geben Sie Ihr Traumziel ein oder verwenden Sie Ihren Standort",
+    "home.destination_example": "Z.B.: Paris, Frankreich oder Tokio, Japan",
+    "home.use_location": "Meinen Standort verwenden",
+    "home.start_journey": "Meine Reise beginnen",
+    "home.discover_partners": "Entdecken Sie unsere Reisepartner",
+    "home.special_offers": "Sonderangebote verfügbar",
+    
+    "search.searching": "Suche läuft...",
+    "search.no_results": "Keine Ergebnisse gefunden",
+    
+    "common.popular": "Beliebt",
+    "common.recommended": "Empfohlen",
+    
+    // === TTT SYSTEM ===
+    "ttt.boutique": "TTT-Shop",
+    "ttt.remaining": "Verbleibende TTT", 
+    "ttt.buy_credits_simple": "TTT-Credits kaufen",
+    "upgrade_to_premium": "Auf Premium upgraden",
+    "inspiring_destinations": "Inspirierende Reiseziele",
+    "exclusive_tips": "Unsere exklusiven Tipps",
+    "exclusive_tips_button": "Unsere exklusiven Tipps",
+    "loading_exclusive_tips": "Exklusive Tipps werden geladen...",
+    "detailed_data_visualizations": "Detaillierte Datenvisualisierungen",
+    "ttt_boutique": "TTT-Shop",
+    "ttt_remaining": "Verbleibende TTT",
+    "buy_credits_simple": "TTT-Credits kaufen",
+    
+    // === TRANSPORTMODI ===
+    "on_foot": "Zu Fuß",
+    "bike": "Fahrrad",
+    "car": "Auto",
+    "transport": "Öffentliche Verkehrsmittel",
+    "public_transport": "Öffentliche Verkehrsmittel",
+    
+    // === PREMIUM SYSTEM ===
+    "unlimited_access": "Unbegrenzter Zugang",
+    "exclusive_features": "exklusive Funktionen",
+    "exclusive_premium": "Exklusives Premium",
+    "premium_categories": "Premium-Kategorien",
+    "premium_categories_selected": "Premium-Kategorien ({count} ausgewählt)",
+    "premium_advanced_search": "Premium Erweiterte Suche",
+    "advanced_filters_off_beaten_path": "Erweiterte Filter und abseits der Touristenpfade",
+    "show_only_authentic_local_experiences": "Nur authentische und lokale Erlebnisse anzeigen",
+    "algorithm_identifies_unique_activities": "Unser Algorithmus identifiziert einzigartige, weniger touristische und authentischere Aktivitäten",
+    "off_beaten_path_title": "Abseits der Touristenpfade",
+    "discover_my_activities": "Meine Aktivitäten entdecken",
+    "selected": "ausgewählt",
+    "subcategories": "Unterkategorien",
+    
+    // === PREMIUM FILTER - HAUPTKATEGORIEN (10 KATEGORIEN) ===
+    "premium.culture_heritage": "Kultur & Erbe",
+    "premium.gastronomy_drinks": "Gastronomie & Getränke", 
+    "premium.nature_outdoors": "Natur & Outdoor",
+    "premium.sports_adventure": "Sport & Abenteuer",
+    "premium.relaxation_wellness": "Entspannung & Wellness",
+    "premium.nightlife_entertainment": "Nachtleben & Unterhaltung", 
+    "premium.family_children": "Familie & Kinder",
+    "premium.shopping_lifestyle": "Shopping & Lifestyle",
+    "premium.local_immersive": "Lokale & immersive Erfahrungen",
+    "premium.new_traveler_profiles": "Neue Reiseprofile",
+    
+    // === VOLLSTÄNDIGE PREMIUM UNTERKATEGORIEN (54 UNTERKATEGORIEN) ===
+    // Kultur & Erbe (7 Unterkategorien)
+    "premium.museums_exhibitions": "Museen & Ausstellungen",
+    "premium.historical_monuments": "Historische Denkmäler",
+    "premium.architecture": "Architektur", 
+    "premium.art_design": "Kunst & Design",
+    "premium.local_history": "Lokale Geschichte",
+    "premium.religion_spirituality": "Religion & Spiritualität",
+    "premium.geek_pop_culture": "Geek / Pop-Kultur",
+    
+    // Gastronomie & Getränke (6 Unterkategorien)
+    "premium.local_restaurants": "Lokale Restaurants",
+    "premium.street_food": "Street Food",
+    "premium.wines_vineyards": "Weine & Weinberge",
+    "premium.craft_beers_breweries": "Craft-Biere / Brauereien",
+    "premium.cooking_classes": "Lokale Kochkurse",
+    "premium.traditional_markets": "Traditionelle Märkte",
+    
+    // Natur & Outdoor (7 Unterkategorien)
+    "premium.hiking_trekking": "Wandern / Trekking",
+    "premium.natural_parks": "Naturparks",
+    "premium.beaches": "Strände",
+    "premium.mountains_skiing": "Berge & Skifahren",
+    "premium.wildlife_safaris": "Tierbeobachtung / Safaris",
+    "premium.gardens_botanic": "Gärten & Botanik",
+    "premium.ecotourism": "Ökotourismus",
+    
+    // Sport & Abenteuer (8 Unterkategorien)
+    "premium.cycling_mountain_biking": "Radfahren / Mountainbiking",
+    "premium.surfing_water_sports": "Surfen / Wassersport",
+    "premium.diving_snorkeling": "Tauchen / Schnorcheln",
+    "premium.climbing": "Klettern",
+    "premium.skiing_snowboarding": "Skifahren / Snowboarden",
+    "premium.kayaking_rafting": "Kajakfahren / Rafting",
+    "premium.paragliding_aerial": "Paragliding / Luftaktivitäten",
+    "premium.running_urban_jogging": "Laufen / Urban Jogging",
+    
+    // Entspannung & Wellness (5 Unterkategorien)
+    "premium.spas_thermal": "Spas & Thermalbäder",
+    "premium.yoga_meditation": "Yoga & Meditation",
+    "premium.wellness_retreats": "Wellness-Retreats",
+    "premium.river_cruises": "Flusskreuzfahrten",
+    "premium.private_beaches": "Private Strände / Küstenentspannung",
+    
+    // Nachtleben & Unterhaltung (5 Unterkategorien)
+    "premium.bars_pubs": "Bars & Pubs",
+    "premium.clubs_discotheques": "Clubs & Diskotheken",
+    "premium.concerts_festivals": "Konzerte & Festivals",
+    "premium.theater_shows": "Theater & Shows",
+    "premium.casinos": "Casinos",
+    
+    // Familie & Kinder (4 Unterkategorien)
+    "premium.zoos_aquariums": "Zoos & Aquarien",
+    "premium.amusement_parks": "Vergnügungsparks",
+    "premium.creative_workshops": "Kreative Workshops für Kinder",
+    "premium.playgrounds_educational": "Spielplätze & Bildungsaktivitäten",
+    
+    // Shopping & Lifestyle (4 Unterkategorien) 
+    "premium.local_boutiques": "Lokale Boutiquen",
+    "premium.shopping_centers": "Einkaufszentren",
+    "premium.crafts_souvenirs": "Kunsthandwerk & Souvenirs",
+    "premium.luxury_fashion": "Luxus & Mode",
+    
+    // Lokale & immersive Erfahrungen (4 Unterkategorien)
+    "premium.traditional_villages": "Traditionelle Dörfer",
+    "premium.local_guided_tours": "Lokale geführte Touren",
+    "premium.classes_workshops": "Kurse (Sprache, Handwerk, Tanz)",
+    "premium.volunteering_solidarity": "Freiwilligenarbeit & Solidaritätstourismus",
+    
+    // Neue Reiseprofile (4 Unterkategorien)
+    "premium.digital_nomads": "Digitale Nomaden (Coworking-Spaces, vernetzte Cafés)",
+    "premium.sustainable_experiences": "Nachhaltige / verantwortungsvolle Erfahrungen",
+    "premium.photography_tours": "Fotografie-Touren", 
+    "premium.road_trips": "Roadtrips (Auto, Van, Motorrad)"
+  }
+};
+
+// Convert translations to i18next format
+const resources = {
+  fr: {
+    translation: translations.fr
+  },
+  en: {
+    translation: translations.en
+  },
+  es: {
+    translation: translations.es
+  },
+  de: {
+    translation: translations.de
+  }
+};
+
+i18n
+  .use(initReactI18next)
+  .init({
+    resources,
+    lng: 'fr', // Default to French for TTT
+    fallbackLng: 'en', // Fallback to English
+    debug: false,
+
+    interpolation: {
+      escapeValue: false,
+    },
+  });
+
+export default i18n;
