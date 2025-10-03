@@ -167,7 +167,7 @@ export const translations = {
     "ttt.boutique": "Boutique TTT",
     "ttt.remaining": "TTT restants", 
     "ttt.buy_credits_simple": "Acheter des crédits TTT",
-    "upgrade_to_premium": "Passer à Premium",
+    "inspiring_destinations": "Destinations inspirantes",
     // === TRADUCTIONS MANQUANTES EXISTANTES ===
     "exclusive_tips": "Nos conseils exclusifs",
     "exclusive_tips_button": "Nos conseils exclusifs",
@@ -206,7 +206,7 @@ export const translations = {
     "exclusive_features": "fonctionnalités exclusives",
     "exclusive_premium": "Exclusif Premium",
     "ttt.buy_credits_simple": "Acheter des crédits TTT",
-    "upgrade_to_premium": "Passer à Premium",
+    "inspiring_destinations": "Destinations inspirantes",
     "premium_categories": "Catégories Premium",
     "premium_categories_selected": "Catégories Premium ({count} sélectionnées)",
     "premium_advanced_search": "Recherche Avancée Premium",
