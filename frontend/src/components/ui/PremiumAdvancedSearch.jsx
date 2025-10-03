@@ -196,7 +196,7 @@ const PremiumAdvancedSearch = ({
                           <Checkbox checked={isSelected} readOnly />
                           <span className="text-2xl">{category.icon}</span>
                           <div className="flex-1">
-                            <h3 className="font-medium text-sm">{category.name}</h3>
+                            <h3 className="font-medium text-sm">{translatePremiumCategory(categoryKey)}</h3>
                             <p className="text-xs text-gray-500">
                               {Object.keys(category.subcategories || {}).length} {t('subcategories')}
                             </p>
