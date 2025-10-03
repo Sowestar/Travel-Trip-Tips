@@ -3315,7 +3315,7 @@ const ResultsPage = () => {
             
             {/* Message de loading dynamique */}
             <h2 className="text-2xl font-bold text-gray-900 mb-3">
-              {t('generation_in_progress')}
+              {t('generation.in_progress')}
             </h2>
             <p className="text-lg text-gray-600 mb-6 min-h-[28px] flex items-center justify-center">
               {loadingMessage || t('personalizing_experience')}
