@@ -44,6 +44,125 @@ export const translations = {
     "common.popular": "Populaire",
     "common.recommended": "Recommandé",
     
+    // === PAGE "NOS CONSEILS EXCLUSIFS" ===
+    "exclusive_tips.title": "Nos conseils exclusifs",
+    "exclusive_tips.subtitle": "Découvrez nos recommandations d'experts",
+    "exclusive_tips.weather_climate": "Météo et climat",
+    "exclusive_tips.cost_of_living": "Coût de la vie",
+    "exclusive_tips.cultural_tips": "Conseils culturels",
+    "exclusive_tips.safety_tips": "Conseils sécurité",
+    
+    // === PAGE GÉNÉRATION D'ACTIVITÉS ===
+    "generation.in_progress": "Génération en cours...",
+    "generation.activities": "Génération des activités personnalisées...",
+    "generation.ai_analysis": "Analyse IA",
+    "generation.hd_images": "Images HD",
+    "generation.finalization": "Finalisation",
+    "generation.progress": "{percent}% terminé",
+    "generation.please_wait": "Veuillez patienter pendant que nous créons votre expérience unique",
+    
+    // === FORMULAIRES DE QUALIFICATION (FILTRES STANDARDS) ===
+    "tell_about_you": "Parlez-nous de vous",
+    "personalize_experience": "Personnalisez votre expérience de voyage",
+    "travel_type": "Type de voyage",
+    "preferred_transport": "Transport préféré",
+    "travel_with_children": "Voyagez-vous avec des enfants ?",
+    "interests_selection": "Sélectionnez vos centres d'intérêt",
+    "optional_info": "Informations optionnelles",
+    
+    // === TYPES DE VOYAGE ===
+    "solo": "Solo",
+    "couple": "En couple", 
+    "family": "En famille",
+    "group": "En groupe",
+    
+    // === FILTRES PREMIUM - CATÉGORIES PRINCIPALES ===
+    "premium.culture_heritage": "Culture et patrimoine",
+    "premium.gastronomy_drinks": "Gastronomie et boissons",
+    "premium.nature_outdoors": "Nature et plein air", 
+    "premium.sports_adventure": "Sport et aventure",
+    "premium.relaxation_wellness": "Bien-être et relaxation",
+    "premium.nightlife_entertainment": "Vie nocturne et divertissement",
+    "premium.family_children": "Famille et enfants",
+    "premium.shopping_lifestyle": "Shopping et lifestyle",
+    "premium.local_immersive": "Expériences locales et immersives",
+    "premium.new_traveler_profiles": "Nouveaux profils de voyageurs",
+    
+    // === SOUS-CATÉGORIES PREMIUM COMPLÈTES ===
+    // Culture et patrimoine
+    "premium.museums_exhibitions": "Musées et expositions",
+    "premium.historical_monuments": "Monuments historiques",
+    "premium.architecture": "Architecture",
+    "premium.art_design": "Art et design",
+    "premium.local_history": "Histoire locale", 
+    "premium.religion_spirituality": "Religion et spiritualité",
+    "premium.geek_pop_culture": "Culture geek / pop culture",
+    
+    // Gastronomie et boissons
+    "premium.local_restaurants": "Restaurants locaux",
+    "premium.street_food": "Street food",
+    "premium.wines_vineyards": "Vins et vignobles",
+    "premium.craft_beers": "Bières artisanales / brasseries",
+    "premium.cooking_classes": "Cours de cuisine locale",
+    "premium.traditional_markets": "Marchés traditionnels",
+    
+    // Nature et plein air
+    "premium.hiking_trekking": "Randonnée / trekking",
+    "premium.natural_parks": "Parcs naturels",
+    "premium.beaches": "Plages",
+    "premium.mountains_skiing": "Montagnes et ski",
+    "premium.wildlife_observation": "Observation de la faune / safaris",
+    "premium.gardens_botanical": "Jardins et botanique",
+    "premium.ecotourism": "Écotourisme",
+    
+    // Sport et aventure  
+    "premium.biking_mountain": "Vélo / VTT",
+    "premium.surf_water_sports": "Surf / sports nautiques",
+    "premium.diving_snorkeling": "Plongée / snorkeling", 
+    "premium.rock_climbing": "Escalade",
+    "premium.ski_snowboard": "Ski / snowboard",
+    "premium.kayak_rafting": "Kayak / rafting",
+    "premium.paragliding_aerial": "Parapente / activités aériennes",
+    "premium.running_jogging": "Course à pied / jogging urbain",
+    
+    // Bien-être et relaxation
+    "premium.spa_thermal_baths": "Spa et thermes",
+    "premium.yoga_meditation": "Yoga et méditation",
+    "premium.wellness_retreats": "Retraites bien-être",
+    "premium.river_cruises": "Croisières fluviales",
+    "premium.private_beaches": "Plages privées / détente bord de mer",
+    
+    // Vie nocturne et divertissement
+    "premium.bars_pubs": "Bars et pubs",
+    "premium.clubs_nightlife": "Clubs et discothèques", 
+    "premium.concerts_festivals": "Concerts et festivals",
+    "premium.theater_shows": "Théâtre et spectacles",
+    "premium.casinos": "Casinos",
+    
+    // Famille et enfants
+    "premium.zoos_aquariums": "Zoos et aquariums",
+    "premium.amusement_parks": "Parcs d'attractions",
+    "premium.creative_workshops": "Ateliers créatifs pour enfants",
+    "premium.play_areas": "Espaces de jeux et activités éducatives",
+    
+    // Shopping et lifestyle
+    "premium.local_boutiques": "Boutiques locales",
+    "premium.shopping_centers": "Centres commerciaux", 
+    "premium.crafts_souvenirs": "Artisanat et souvenirs",
+    "premium.luxury_fashion": "Luxe et mode",
+    
+    // Expériences locales et immersives
+    "premium.traditional_villages": "Villages traditionnels",
+    "premium.local_guided_tours": "Visites guidées par habitants",
+    "premium.classes_language": "Cours (langue, artisanat, danse)",
+    "premium.volunteering": "Volontariat et tourisme solidaire",
+    
+    // Nouveaux profils de voyageurs
+    "premium.digital_nomads": "Digital nomads (espaces de coworking, cafés connectés)",
+    "premium.sustainable_experiences": "Expériences durables / responsables", 
+    "premium.photography_trips": "Voyages photographiques",
+    "premium.road_trips": "Road trips (voiture, van, moto)",
+    
     // === TTT SYSTEM ===
     "ttt.boutique": "Boutique TTT",
     "ttt.remaining": "TTT restants",
