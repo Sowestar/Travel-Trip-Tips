@@ -166,7 +166,11 @@ export const translations = {
     // === TTT SYSTEM ===
     "ttt.boutique": "Boutique TTT",
     "ttt.remaining": "TTT restants",
-    "ttt.buy_credits_simple": "Acheter des crédits TTT",
+    // === TRADUCTIONS MANQUANTES EXISTANTES ===
+    "exclusive_tips": "Nos conseils exclusifs",
+    "exclusive_tips_button": "Nos conseils exclusifs",
+    "loading_exclusive_tips": "Chargement des conseils exclusifs...",
+    "detailed_data_visualizations": "Visualisations de données détaillées",
     "ttt_boutique": "Boutique TTT",
     "ttt_remaining": "TTT restants",
     "buy_credits_simple": "Acheter des crédits TTT",
