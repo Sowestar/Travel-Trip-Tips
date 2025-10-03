@@ -76,91 +76,91 @@ export const translations = {
     "family": "En famille",
     "group": "En groupe",
     
-    // === FILTRES PREMIUM - CATÉGORIES PRINCIPALES ===
+    // === FILTRES PREMIUM - CATÉGORIES PRINCIPALES (10 CATÉGORIES) ===
     "premium.culture_heritage": "Culture et patrimoine",
-    "premium.gastronomy_drinks": "Gastronomie et boissons",
-    "premium.nature_outdoors": "Nature et plein air", 
+    "premium.gastronomy_drinks": "Gastronomie et boissons", 
+    "premium.nature_outdoors": "Nature et plein air",
     "premium.sports_adventure": "Sport et aventure",
-    "premium.relaxation_wellness": "Bien-être et relaxation",
-    "premium.nightlife_entertainment": "Vie nocturne et divertissement",
+    "premium.relaxation_wellness": "Détente et bien-être",
+    "premium.nightlife_entertainment": "Vie nocturne et divertissement", 
     "premium.family_children": "Famille et enfants",
     "premium.shopping_lifestyle": "Shopping et lifestyle",
     "premium.local_immersive": "Expériences locales et immersives",
     "premium.new_traveler_profiles": "Nouveaux profils de voyageurs",
     
-    // === SOUS-CATÉGORIES PREMIUM COMPLÈTES ===
-    // Culture et patrimoine
+    // === SOUS-CATÉGORIES PREMIUM COMPLÈTES (54 SOUS-CATÉGORIES) ===
+    // Culture et patrimoine (7 sous-catégories)
     "premium.museums_exhibitions": "Musées et expositions",
     "premium.historical_monuments": "Monuments historiques",
-    "premium.architecture": "Architecture",
+    "premium.architecture": "Architecture", 
     "premium.art_design": "Art et design",
-    "premium.local_history": "Histoire locale", 
+    "premium.local_history": "Histoire locale",
     "premium.religion_spirituality": "Religion et spiritualité",
     "premium.geek_pop_culture": "Culture geek / pop culture",
     
-    // Gastronomie et boissons
+    // Gastronomie et boissons (6 sous-catégories)
     "premium.local_restaurants": "Restaurants locaux",
     "premium.street_food": "Street food",
     "premium.wines_vineyards": "Vins et vignobles",
-    "premium.craft_beers": "Bières artisanales / brasseries",
+    "premium.craft_beers_breweries": "Bières artisanales / brasseries",
     "premium.cooking_classes": "Cours de cuisine locale",
     "premium.traditional_markets": "Marchés traditionnels",
     
-    // Nature et plein air
+    // Nature et plein air (7 sous-catégories)
     "premium.hiking_trekking": "Randonnée / trekking",
     "premium.natural_parks": "Parcs naturels",
     "premium.beaches": "Plages",
     "premium.mountains_skiing": "Montagnes et ski",
-    "premium.wildlife_observation": "Observation de la faune / safaris",
-    "premium.gardens_botanical": "Jardins et botanique",
+    "premium.wildlife_safaris": "Observation de la faune / safaris",
+    "premium.gardens_botanic": "Jardins et botanique",
     "premium.ecotourism": "Écotourisme",
     
-    // Sport et aventure  
-    "premium.biking_mountain": "Vélo / VTT",
-    "premium.surf_water_sports": "Surf / sports nautiques",
-    "premium.diving_snorkeling": "Plongée / snorkeling", 
-    "premium.rock_climbing": "Escalade",
-    "premium.ski_snowboard": "Ski / snowboard",
-    "premium.kayak_rafting": "Kayak / rafting",
+    // Sport et aventure (8 sous-catégories)
+    "premium.cycling_mountain_biking": "Vélo / VTT",
+    "premium.surfing_water_sports": "Surf / sports nautiques",
+    "premium.diving_snorkeling": "Plongée / snorkeling",
+    "premium.climbing": "Escalade",
+    "premium.skiing_snowboarding": "Ski / snowboard",
+    "premium.kayaking_rafting": "Kayak / rafting",
     "premium.paragliding_aerial": "Parapente / activités aériennes",
-    "premium.running_jogging": "Course à pied / jogging urbain",
+    "premium.running_urban_jogging": "Course à pied / jogging urbain",
     
-    // Bien-être et relaxation
-    "premium.spa_thermal_baths": "Spa et thermes",
+    // Détente et bien-être (5 sous-catégories)
+    "premium.spas_thermal": "Spa et thermes",
     "premium.yoga_meditation": "Yoga et méditation",
     "premium.wellness_retreats": "Retraites bien-être",
     "premium.river_cruises": "Croisières fluviales",
     "premium.private_beaches": "Plages privées / détente bord de mer",
     
-    // Vie nocturne et divertissement
+    // Vie nocturne et divertissement (5 sous-catégories)
     "premium.bars_pubs": "Bars et pubs",
-    "premium.clubs_nightlife": "Clubs et discothèques", 
+    "premium.clubs_discotheques": "Clubs et discothèques",
     "premium.concerts_festivals": "Concerts et festivals",
     "premium.theater_shows": "Théâtre et spectacles",
     "premium.casinos": "Casinos",
     
-    // Famille et enfants
+    // Famille et enfants (4 sous-catégories)
     "premium.zoos_aquariums": "Zoos et aquariums",
     "premium.amusement_parks": "Parcs d'attractions",
     "premium.creative_workshops": "Ateliers créatifs pour enfants",
-    "premium.play_areas": "Espaces de jeux et activités éducatives",
+    "premium.playgrounds_educational": "Espaces de jeux et activités éducatives",
     
-    // Shopping et lifestyle
+    // Shopping et lifestyle (4 sous-catégories) 
     "premium.local_boutiques": "Boutiques locales",
-    "premium.shopping_centers": "Centres commerciaux", 
+    "premium.shopping_centers": "Centres commerciaux",
     "premium.crafts_souvenirs": "Artisanat et souvenirs",
     "premium.luxury_fashion": "Luxe et mode",
     
-    // Expériences locales et immersives
+    // Expériences locales et immersives (4 sous-catégories)
     "premium.traditional_villages": "Villages traditionnels",
     "premium.local_guided_tours": "Visites guidées par habitants",
-    "premium.classes_language": "Cours (langue, artisanat, danse)",
-    "premium.volunteering": "Volontariat et tourisme solidaire",
+    "premium.classes_workshops": "Cours (langue, artisanat, danse)",
+    "premium.volunteering_solidarity": "Volontariat et tourisme solidaire",
     
-    // Nouveaux profils de voyageurs
+    // Nouveaux profils de voyageurs (4 sous-catégories)
     "premium.digital_nomads": "Digital nomads (espaces de coworking, cafés connectés)",
-    "premium.sustainable_experiences": "Expériences durables / responsables", 
-    "premium.photography_trips": "Voyages photographiques",
+    "premium.sustainable_experiences": "Expériences durables / responsables",
+    "premium.photography_tours": "Voyages photographiques", 
     "premium.road_trips": "Road trips (voiture, van, moto)",
     
     // === TTT SYSTEM ===
