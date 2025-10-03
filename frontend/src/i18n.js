@@ -1366,8 +1366,8 @@ export const translations = {
     "home.title": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
     "home.subtitle": "¿Dónde te gustaría viajar?",
     "ttt.boutique": "Tienda TTT",
-    "ttt.remaining": "TTT restantes"
-  },
+    "ttt.remaining": "TTT restantes",
+      
       // Navigation & Homepage
       "login": "Iniciar sesión",
       "logout": "Cerrar sesión",
