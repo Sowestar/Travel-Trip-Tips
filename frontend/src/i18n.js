@@ -462,7 +462,11 @@ export const translations = {
     premium: {
       unlimited_access: "Unlimited access",
       exclusive_features: "exclusive features",
-      exclusive_premium: "Exclusive Premium",
+      // === MISSING EXISTING TRANSLATIONS ===
+      "exclusive_tips": "Our exclusive tips",
+      "exclusive_tips_button": "Our exclusive tips", 
+      "loading_exclusive_tips": "Loading exclusive tips...",
+      "detailed_data_visualizations": "Detailed data visualizations",
       premium_categories: "Premium Categories",
       premium_categories_selected: "Premium Categories ({count} selected)",
       premium_advanced_search: "Premium Advanced Search",
