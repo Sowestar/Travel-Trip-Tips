@@ -33,16 +33,18 @@ const PremiumAdvancedSearch = ({
   const translatePremiumCategory = (categoryKey) => {
     const translationKey = `premium.${categoryKey}`;
     const translated = t(translationKey);
+    console.log(`🔄 Translating category: ${categoryKey} → ${translationKey} → ${translated}`);
     // Si pas de traduction trouvée, retourner la clé formatée
-    return translated !== translationKey ? translated : categoryKey.replace(/_/g, ' ');
+    return translated !== translationKey ? translated : categoryKey.replace(/_/g, ' & ').replace(/\b\w/g, l => l.toUpperCase());
   };
   
   // Fonction pour traduire les sous-catégories Premium dynamiquement  
   const translatePremiumSubcategory = (subcategoryKey) => {
     const translationKey = `premium.${subcategoryKey}`;
     const translated = t(translationKey);
+    console.log(`🔄 Translating subcategory: ${subcategoryKey} → ${translationKey} → ${translated}`);
     // Si pas de traduction trouvée, retourner la clé formatée
-    return translated !== translationKey ? translated : subcategoryKey.replace(/_/g, ' ');
+    return translated !== translationKey ? translated : subcategoryKey.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
   };
   
   // Load premium categories on component mount
