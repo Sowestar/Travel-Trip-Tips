@@ -225,7 +225,7 @@ const PremiumAdvancedSearch = ({
                                     size="sm" 
                                     readOnly 
                                   />
-                                  <span className="text-xs">{subName}</span>
+                                  <span className="text-xs">{translatePremiumSubcategory(subKey)}</span>
                                   {isSubSelected && (
                                     <CheckCircle className="h-3 w-3 text-green-500 ml-auto" />
                                   )}
