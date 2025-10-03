@@ -1275,7 +1275,99 @@ export const translations = {
     }
   },
   es: {
-    translation: {
+    // === FILTRES PREMIUM - CATÉGORIES PRINCIPALES (10 CATÉGORIES) ===
+    "premium.culture_heritage": "Cultura y patrimonio",
+    "premium.gastronomy_drinks": "Gastronomía y bebidas",
+    "premium.nature_outdoors": "Naturaleza y aire libre", 
+    "premium.sports_adventure": "Deportes y aventura",
+    "premium.relaxation_wellness": "Relajación y bienestar",
+    "premium.nightlife_entertainment": "Vida nocturna y entretenimiento",
+    "premium.family_children": "Familia y niños",
+    "premium.shopping_lifestyle": "Compras y estilo de vida",
+    "premium.local_immersive": "Experiencias locales e inmersivas",
+    "premium.new_traveler_profiles": "Nuevos perfiles de viajero",
+    
+    // === SOUS-CATÉGORIES PREMIUM COMPLÈTES (54 SOUS-CATÉGORIES) ===
+    // Cultura y patrimonio (7 subcategorías)
+    "premium.museums_exhibitions": "Museos y exposiciones",
+    "premium.historical_monuments": "Monumentos históricos",
+    "premium.architecture": "Arquitectura",
+    "premium.art_design": "Arte y diseño",
+    "premium.local_history": "Historia local",
+    "premium.religion_spirituality": "Religión y espiritualidad",
+    "premium.geek_pop_culture": "Cultura geek / pop",
+    
+    // Gastronomía y bebidas (6 subcategorías)
+    "premium.local_restaurants": "Restaurantes locales",
+    "premium.street_food": "Comida callejera",
+    "premium.wines_vineyards": "Vinos y viñedos",
+    "premium.craft_beers_breweries": "Cervezas artesanales / cervecerías",
+    "premium.cooking_classes": "Clases de cocina local",
+    "premium.traditional_markets": "Mercados tradicionales",
+    
+    // Naturaleza y aire libre (7 subcategorías)
+    "premium.hiking_trekking": "Senderismo / trekking",
+    "premium.natural_parks": "Parques naturales",
+    "premium.beaches": "Playas",
+    "premium.mountains_skiing": "Montañas y esquí",
+    "premium.wildlife_safaris": "Observación de fauna / safaris",
+    "premium.gardens_botanic": "Jardines y botánica",
+    "premium.ecotourism": "Ecoturismo",
+    
+    // Deportes y aventura (8 subcategorías)
+    "premium.cycling_mountain_biking": "Ciclismo / mountain bike",
+    "premium.surfing_water_sports": "Surf / deportes acuáticos",
+    "premium.diving_snorkeling": "Buceo / snorkel",
+    "premium.climbing": "Escalada",
+    "premium.skiing_snowboarding": "Esquí / snowboard",
+    "premium.kayaking_rafting": "Kayak / rafting",
+    "premium.paragliding_aerial": "Parapente / actividades aéreas",
+    "premium.running_urban_jogging": "Correr / jogging urbano",
+    
+    // Relajación y bienestar (5 subcategorías)
+    "premium.spas_thermal": "Spas y termas",
+    "premium.yoga_meditation": "Yoga y meditación",
+    "premium.wellness_retreats": "Retiros de bienestar",
+    "premium.river_cruises": "Cruceros fluviales",
+    "premium.private_beaches": "Playas privadas / relajación costera",
+    
+    // Vida nocturna y entretenimiento (5 subcategorías)
+    "premium.bars_pubs": "Bares y pubs",
+    "premium.clubs_discotheques": "Clubes y discotecas",
+    "premium.concerts_festivals": "Conciertos y festivales",
+    "premium.theater_shows": "Teatro y espectáculos",
+    "premium.casinos": "Casinos",
+    
+    // Familia y niños (4 subcategorías)
+    "premium.zoos_aquariums": "Zoológicos y acuarios",
+    "premium.amusement_parks": "Parques de atracciones",
+    "premium.creative_workshops": "Talleres creativos para niños",
+    "premium.playgrounds_educational": "Parques infantiles y actividades educativas",
+    
+    // Compras y estilo de vida (4 subcategorías)
+    "premium.local_boutiques": "Boutiques locales",
+    "premium.shopping_centers": "Centros comerciales",
+    "premium.crafts_souvenirs": "Artesanías y recuerdos",
+    "premium.luxury_fashion": "Lujo y moda",
+    
+    // Experiencias locales e inmersivas (4 subcategorías)
+    "premium.traditional_villages": "Pueblos tradicionales",
+    "premium.local_guided_tours": "Tours guiados locales",
+    "premium.classes_workshops": "Clases (idioma, artesanía, danza)",
+    "premium.volunteering_solidarity": "Voluntariado y turismo solidario",
+    
+    // Nuevos perfiles de viajero (4 subcategorías)
+    "premium.digital_nomads": "Nómadas digitales (espacios de coworking, cafés conectados)",
+    "premium.sustainable_experiences": "Experiencias sostenibles / responsables",
+    "premium.photography_tours": "Tours fotográficos",
+    "premium.road_trips": "Viajes por carretera (coche, furgoneta, moto)",
+    
+    // Traductions communes
+    "home.title": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
+    "home.subtitle": "¿Dónde te gustaría viajar?",
+    "ttt.boutique": "Tienda TTT",
+    "ttt.remaining": "TTT restantes"
+  },
       // Navigation & Homepage
       "login": "Iniciar sesión",
       "logout": "Cerrar sesión",
