@@ -965,6 +965,7 @@ export const translations = {
       "free_user": "Free user",
       "premium_user": "Premium user",
       "upgrade_to_premium": "Upgrade to Premium",
+      "inspiring_destinations": "Inspiring destinations",
       "buy_ttt": "Buy TTT",
       "ttt_needed": "TTT needed: {count}",
       "insufficient_ttt": "Insufficient TTT",
