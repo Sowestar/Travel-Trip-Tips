@@ -3347,7 +3347,7 @@ const ResultsPage = () => {
                 loadingProgress >= 90 ? 'bg-green-50 text-green-700' : 'bg-gray-50 text-gray-400'
               }`}>
                 <div className="text-2xl mb-1">✨</div>
-                <span className="font-medium">{t('finalization')}</span>
+                <span className="font-medium">{t('generation.finalization')}</span>
               </div>
             </div>
           </div>
