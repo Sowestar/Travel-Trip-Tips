@@ -1140,11 +1140,11 @@ export const translations = {
       "family": "Family", 
       "group": "Group",
       
-      // === PREMIUM FILTERS - MAIN CATEGORIES ===
+      // === PREMIUM FILTERS - MAIN CATEGORIES (10 CATEGORIES) ===
       "premium.culture_heritage": "Culture & Heritage",
-      "premium.gastronomy_drinks": "Gastronomy & Drinks",
+      "premium.gastronomy_drinks": "Gastronomy & Drinks", 
       "premium.nature_outdoors": "Nature & Outdoors",
-      "premium.sports_adventure": "Sports & Adventure", 
+      "premium.sports_adventure": "Sports & Adventure",
       "premium.relaxation_wellness": "Relaxation & Wellness",
       "premium.nightlife_entertainment": "Nightlife & Entertainment",
       "premium.family_children": "Family & Children",
@@ -1152,79 +1152,79 @@ export const translations = {
       "premium.local_immersive": "Local & Immersive Experiences",
       "premium.new_traveler_profiles": "New Traveler Profiles",
       
-      // === COMPLETE PREMIUM SUBCATEGORIES ===
-      // Culture & Heritage
+      // === COMPLETE PREMIUM SUBCATEGORIES (54 SUBCATEGORIES) ===
+      // Culture & Heritage (7 subcategories)
       "premium.museums_exhibitions": "Museums & exhibitions",
-      "premium.historical_monuments": "Historical monuments", 
+      "premium.historical_monuments": "Historical monuments",
       "premium.architecture": "Architecture",
-      "premium.art_design": "Art & design",
+      "premium.art_design": "Art & design", 
       "premium.local_history": "Local history",
-      "premium.religion_spirituality": "Religion & spirituality", 
+      "premium.religion_spirituality": "Religion & spirituality",
       "premium.geek_pop_culture": "Geek / pop culture",
       
-      // Gastronomy & Drinks
+      // Gastronomy & Drinks (6 subcategories)
       "premium.local_restaurants": "Local restaurants",
       "premium.street_food": "Street food",
       "premium.wines_vineyards": "Wines & vineyards",
-      "premium.craft_beers": "Craft beers / breweries",
+      "premium.craft_beers_breweries": "Craft beers / breweries",
       "premium.cooking_classes": "Local cooking classes",
       "premium.traditional_markets": "Traditional markets",
       
-      // Nature & Outdoors
-      "premium.hiking_trekking": "Hiking / trekking", 
+      // Nature & Outdoors (7 subcategories)
+      "premium.hiking_trekking": "Hiking / trekking",
       "premium.natural_parks": "Natural parks",
       "premium.beaches": "Beaches",
       "premium.mountains_skiing": "Mountains & skiing",
-      "premium.wildlife_observation": "Wildlife observation / safaris",
-      "premium.gardens_botanical": "Gardens & botanical",
+      "premium.wildlife_safaris": "Wildlife observation / safaris",
+      "premium.gardens_botanic": "Gardens & botanical",
       "premium.ecotourism": "Ecotourism",
       
-      // Sports & Adventure
-      "premium.biking_mountain": "Biking / mountain biking",
-      "premium.surf_water_sports": "Surf / water sports",
+      // Sports & Adventure (8 subcategories)
+      "premium.cycling_mountain_biking": "Cycling / mountain biking",
+      "premium.surfing_water_sports": "Surfing / water sports",
       "premium.diving_snorkeling": "Diving / snorkeling",
-      "premium.rock_climbing": "Rock climbing", 
-      "premium.ski_snowboard": "Ski / snowboard",
-      "premium.kayak_rafting": "Kayak / rafting",
+      "premium.climbing": "Climbing",
+      "premium.skiing_snowboarding": "Skiing / snowboarding",
+      "premium.kayaking_rafting": "Kayaking / rafting",
       "premium.paragliding_aerial": "Paragliding / aerial activities",
-      "premium.running_jogging": "Running / urban jogging",
+      "premium.running_urban_jogging": "Running / urban jogging",
       
-      // Relaxation & Wellness
-      "premium.spa_thermal_baths": "Spa & thermal baths",
+      // Relaxation & Wellness (5 subcategories)
+      "premium.spas_thermal": "Spas & thermal baths",
       "premium.yoga_meditation": "Yoga & meditation",
-      "premium.wellness_retreats": "Wellness retreats", 
-      "premium.river_cruises": "River cruises",
+      "premium.wellness_retreats": "Wellness retreats",
+      "premium.river_cruises": "River cruises", 
       "premium.private_beaches": "Private beaches / seaside relaxation",
       
-      // Nightlife & Entertainment
+      // Nightlife & Entertainment (5 subcategories)
       "premium.bars_pubs": "Bars & pubs",
-      "premium.clubs_nightlife": "Clubs & nightlife",
+      "premium.clubs_discotheques": "Clubs & nightclubs",
       "premium.concerts_festivals": "Concerts & festivals",
       "premium.theater_shows": "Theater & shows",
       "premium.casinos": "Casinos",
       
-      // Family & Children
+      // Family & Children (4 subcategories)
       "premium.zoos_aquariums": "Zoos & aquariums",
       "premium.amusement_parks": "Amusement parks",
-      "premium.creative_workshops": "Creative workshops for kids", 
-      "premium.play_areas": "Play areas & educational activities",
+      "premium.creative_workshops": "Creative workshops for kids",
+      "premium.playgrounds_educational": "Playgrounds & educational activities",
       
-      // Shopping & Lifestyle
-      "premium.local_boutiques": "Local boutiques",
+      // Shopping & Lifestyle (4 subcategories)
+      "premium.local_boutiques": "Local boutiques", 
       "premium.shopping_centers": "Shopping centers",
       "premium.crafts_souvenirs": "Crafts & souvenirs",
       "premium.luxury_fashion": "Luxury & fashion",
       
-      // Local & Immersive Experiences
+      // Local & Immersive Experiences (4 subcategories)
       "premium.traditional_villages": "Traditional villages",
       "premium.local_guided_tours": "Local guided tours",
-      "premium.classes_language": "Classes (language, crafts, dance)",
-      "premium.volunteering": "Volunteering & solidarity tourism",
+      "premium.classes_workshops": "Classes (language, crafts, dance)",
+      "premium.volunteering_solidarity": "Volunteering & solidarity tourism",
       
-      // New Traveler Profiles 
+      // New Traveler Profiles (4 subcategories)
       "premium.digital_nomads": "Digital nomads (coworking spaces, connected cafes)",
       "premium.sustainable_experiences": "Sustainable / responsible experiences",
-      "premium.photography_trips": "Photography trips",
+      "premium.photography_tours": "Photography tours",
       "premium.road_trips": "Road trips (car, van, motorcycle)",
       "upgrade_to_premium_unlimited": "Or upgrade to Premium for unlimited access!",
       
