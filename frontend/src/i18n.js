@@ -1761,7 +1761,99 @@ export const translations = {
     }
   },
   de: {
-    translation: {
+    // === FILTRES PREMIUM - CATÉGORIES PRINCIPALES (10 CATÉGORIES) ===
+    "premium.culture_heritage": "Kultur & Erbe",
+    "premium.gastronomy_drinks": "Gastronomie & Getränke",
+    "premium.nature_outdoors": "Natur & Outdoor",
+    "premium.sports_adventure": "Sport & Abenteuer",
+    "premium.relaxation_wellness": "Entspannung & Wellness", 
+    "premium.nightlife_entertainment": "Nachtleben & Unterhaltung",
+    "premium.family_children": "Familie & Kinder",
+    "premium.shopping_lifestyle": "Shopping & Lifestyle",
+    "premium.local_immersive": "Lokale & immersive Erfahrungen",
+    "premium.new_traveler_profiles": "Neue Reiseprofile",
+    
+    // === SOUS-CATÉGORIES PREMIUM COMPLÈTES (54 SOUS-CATÉGORIES) ===
+    // Kultur & Erbe (7 Unterkategorien)
+    "premium.museums_exhibitions": "Museen & Ausstellungen",
+    "premium.historical_monuments": "Historische Denkmäler",
+    "premium.architecture": "Architektur",
+    "premium.art_design": "Kunst & Design",
+    "premium.local_history": "Lokale Geschichte",
+    "premium.religion_spirituality": "Religion & Spiritualität",
+    "premium.geek_pop_culture": "Geek / Pop-Kultur",
+    
+    // Gastronomie & Getränke (6 Unterkategorien)
+    "premium.local_restaurants": "Lokale Restaurants",
+    "premium.street_food": "Straßenessen",
+    "premium.wines_vineyards": "Weine & Weinberge",
+    "premium.craft_beers_breweries": "Craft-Biere / Brauereien",
+    "premium.cooking_classes": "Lokale Kochkurse",
+    "premium.traditional_markets": "Traditionelle Märkte",
+    
+    // Natur & Outdoor (7 Unterkategorien)
+    "premium.hiking_trekking": "Wandern / Trekking",
+    "premium.natural_parks": "Naturparks",
+    "premium.beaches": "Strände",
+    "premium.mountains_skiing": "Berge & Ski",
+    "premium.wildlife_safaris": "Wildtierbeobachtung / Safaris",
+    "premium.gardens_botanic": "Gärten & Botanik",
+    "premium.ecotourism": "Ökotourismus",
+    
+    // Sport & Abenteuer (8 Unterkategorien)
+    "premium.cycling_mountain_biking": "Radfahren / Mountainbiking",
+    "premium.surfing_water_sports": "Surfen / Wassersport",
+    "premium.diving_snorkeling": "Tauchen / Schnorcheln",
+    "premium.climbing": "Klettern",
+    "premium.skiing_snowboarding": "Ski / Snowboard",
+    "premium.kayaking_rafting": "Kajak / Rafting",
+    "premium.paragliding_aerial": "Paragliding / Luftaktivitäten",
+    "premium.running_urban_jogging": "Laufen / Urban Jogging",
+    
+    // Entspannung & Wellness (5 Unterkategorien)
+    "premium.spas_thermal": "Spas & Thermalbäder",
+    "premium.yoga_meditation": "Yoga & Meditation",
+    "premium.wellness_retreats": "Wellness-Retreats",
+    "premium.river_cruises": "Flusskreuzfahrten",
+    "premium.private_beaches": "Privatstrände / Entspannung am Meer",
+    
+    // Nachtleben & Unterhaltung (5 Unterkategorien)
+    "premium.bars_pubs": "Bars & Pubs",
+    "premium.clubs_discotheques": "Clubs & Diskotheken",
+    "premium.concerts_festivals": "Konzerte & Festivals",
+    "premium.theater_shows": "Theater & Shows",
+    "premium.casinos": "Casinos",
+    
+    // Familie & Kinder (4 Unterkategorien)
+    "premium.zoos_aquariums": "Zoos & Aquarien",
+    "premium.amusement_parks": "Freizeitparks",
+    "premium.creative_workshops": "Kreativ-Workshops für Kinder",
+    "premium.playgrounds_educational": "Spielplätze & Bildungsaktivitäten",
+    
+    // Shopping & Lifestyle (4 Unterkategorien)
+    "premium.local_boutiques": "Lokale Boutiquen",
+    "premium.shopping_centers": "Einkaufszentren",
+    "premium.crafts_souvenirs": "Handwerk & Souvenirs",
+    "premium.luxury_fashion": "Luxus & Mode",
+    
+    // Lokale & immersive Erfahrungen (4 Unterkategorien)
+    "premium.traditional_villages": "Traditionelle Dörfer",
+    "premium.local_guided_tours": "Lokale geführte Touren",
+    "premium.classes_workshops": "Kurse (Sprache, Handwerk, Tanz)",
+    "premium.volunteering_solidarity": "Freiwilligenarbeit & Solidaritätstourismus",
+    
+    // Neue Reiseprofile (4 Unterkategorien)
+    "premium.digital_nomads": "Digitale Nomaden (Coworking-Spaces, vernetzte Cafés)",
+    "premium.sustainable_experiences": "Nachhaltige / verantwortliche Erfahrungen",
+    "premium.photography_tours": "Fototouren",
+    "premium.road_trips": "Road Trips (Auto, Van, Motorrad)",
+    
+    // Traductions communes
+    "home.title": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
+    "home.subtitle": "Wohin möchten Sie reisen?",
+    "ttt.boutique": "TTT-Shop", 
+    "ttt.remaining": "Verbleibende TTT"
+  }
       // Navigation & Homepage
       "login": "Anmelden",
       "logout": "Abmelden",
