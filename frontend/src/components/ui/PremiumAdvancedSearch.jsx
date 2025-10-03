@@ -44,6 +44,8 @@ const PremiumAdvancedSearch = ({
     // Si pas de traduction trouvée, retourner la clé formatée
     return translated !== translationKey ? translated : subcategoryKey.replace(/_/g, ' ');
   };
+  
+  // Load premium categories on component mount
   useEffect(() => {
     const loadPremiumCategories = async () => {
       try {
