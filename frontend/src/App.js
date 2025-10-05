@@ -4361,7 +4361,7 @@ const ConseilsExclusifsPage = () => {
                       <h4 className="font-semibold text-green-800 mb-1">
                         {t('tipping')}
                       </h4>
-                      <p className="text-green-700 font-medium text-sm">{culturalTips.tipping}</p>
+                      <p className="text-green-700 font-medium text-sm">{translateCulturalContent(culturalTips.tipping)}</p>
                     </div>
                   </div>
                 )}
