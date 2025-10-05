@@ -4387,7 +4387,7 @@ const ConseilsExclusifsPage = () => {
                     {culturalTips.safety_tips.map((tip, i) => (
                       <div key={i} className="flex items-start gap-3 p-3 bg-white rounded-lg border border-blue-200">
                         <span className="text-xl flex-shrink-0 mt-0.5">🔒</span>
-                        <p className="text-blue-800 text-sm leading-relaxed">{tip}</p>
+                        <p className="text-blue-800 text-sm leading-relaxed">{translateCulturalContent(tip)}</p>
                       </div>
                     ))}
                   </div>
