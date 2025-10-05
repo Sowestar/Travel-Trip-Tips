@@ -1374,7 +1374,7 @@ export const translations = {
   },
   
   es: {
-    // === FILTRES PREMIUM - CATÉGORIES PRINCIPALES (10 CATÉGORIES) ===
+    // === FILTRES PREMIUM - CATÉGORIES PRINCIPALES ===
     "premium.culture_heritage": "Cultura y patrimonio",
     "premium.gastronomy_drinks": "Gastronomía y bebidas",
     "premium.nature_outdoors": "Naturaleza y aire libre", 
@@ -1385,6 +1385,8 @@ export const translations = {
     "premium.shopping_lifestyle": "Compras y estilo de vida",
     "premium.local_immersive": "Experiencias locales e inmersivas",
     "premium.new_traveler_profiles": "Nuevos perfiles de viajero",
+    "home.title": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
+    "ttt.boutique": "Tienda TTT"
     
     // === SOUS-CATÉGORIES PREMIUM COMPLÈTES (54 SOUS-CATÉGORIES) ===
     // Cultura y patrimonio (7 subcategorías)
