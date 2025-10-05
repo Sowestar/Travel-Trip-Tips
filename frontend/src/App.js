@@ -4109,7 +4109,21 @@ const ConseilsExclusifsPage = () => {
       'ville qui ne dort jamais, active 24h/24': t('city_never_sleeps'),
       'rester conscient de son environnement, surtout la nuit': t('stay_aware_environment'),
       'utiliser les taxis jaunes officiels ou les apps de covoiturage': t('use_official_transport'),
-      'numéro d\'urgence : 911': t('emergency_911')
+      'numéro d\'urgence : 911': t('emergency_911'),
+      // Données spécifiques
+      'dollar américain (usd)': t('american_dollar_usd'),
+      'anglais': t('english_language'),
+      'français': t('french_language'),
+      'espagnol': t('spanish_language'),
+      'allemand': t('german_language'),
+      '18-20% dans les restaurants, 1-2$ par verre dans les bars': t('nyc_tipping_advice'),
+      // Données spécifiques
+      'dollar américain (usd)': t('american_dollar_usd'),
+      'anglais': t('english_language'),
+      'français': t('french_language'),
+      'espagnol': t('spanish_language'),
+      'allemand': t('german_language'),
+      '18-20% dans les restaurants, 1-2$ par verre dans les bars': t('nyc_tipping_advice')
     };
     
     return culturalTranslations[lowerContent] || content;
