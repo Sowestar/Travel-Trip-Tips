@@ -610,6 +610,13 @@ const translations = {
     "ttt_boutique": "Tienda TTT",
     "ttt_remaining": "TTT restantes",
     "buy_credits_simple": "Comprar créditos TTT",
+    "buy_credits": "Comprar créditos",
+    "tell_about_you": "Cuéntanos sobre ti", 
+    "personalize_experience": "Personaliza tu experiencia",
+    "discover_activities": "Descubrir actividades",
+    "back": "Atrás",
+    "home": "Inicio",
+    "credits": "Créditos",
     
     // === WEATHER & CLIMATE ===
     "weather": "Tiempo",
