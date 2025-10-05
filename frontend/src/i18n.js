@@ -343,6 +343,7 @@ const translations = {
     "back": "Back",
     "home": "Home", 
     "credits": "Credits",
+    "one_search_one_ttt": "One search = 1 TTT",
     
     // === WEATHER & CLIMATE ===
     "weather": "Weather",
