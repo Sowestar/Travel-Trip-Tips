@@ -4110,20 +4110,50 @@ const ConseilsExclusifsPage = () => {
       'rester conscient de son environnement, surtout la nuit': t('stay_aware_environment'),
       'utiliser les taxis jaunes officiels ou les apps de covoiturage': t('use_official_transport'),
       'numéro d\'urgence : 911': t('emergency_911'),
-      // Données spécifiques
+      // Données spécifiques - Devises
       'dollar américain (usd)': t('american_dollar_usd'),
+      'yen japonais (jpy)': t('japanese_yen_jpy'),
+      'euro (eur)': t('euro_eur'),
+      // Langues
       'anglais': t('english_language'),
       'français': t('french_language'),
       'espagnol': t('spanish_language'),
       'allemand': t('german_language'),
+      'japonais': t('japanese_language'),
+      // Conseils de pourboires spécifiques
       '18-20% dans les restaurants, 1-2$ par verre dans les bars': t('nyc_tipping_advice'),
-      // Données spécifiques
+      'le pourboire n\'est pas coutumier et peut être considéré comme impoli': t('japan_no_tipping'),
+      // Conseils culturels spécifiques Japon
+      's\'incliner en saluant les gens': t('japan_bowing_greeting'),
+      'enlever ses chaussures en entrant dans les maisons et certains restaurants': t('japan_remove_shoes'),
+      'ne pas manger ou boire en marchant': t('japan_no_eating_walking'),
+      'garder la voix basse dans les transports publics': t('japan_quiet_transport'),
+      // Conseils sécurité spécifiques Japon
+      'le japon est très sûr, taux de criminalité faible': t('japan_very_safe'),
+      'avoir de l\'argent liquide car beaucoup d\'endroits n\'acceptent pas les cartes': t('japan_cash_needed'),
+      'numéros d\'urgence : 110 (police), 119 (pompiers/ambulance)': t('japan_emergency_numbers'),
+      // Données spécifiques - Devises
       'dollar américain (usd)': t('american_dollar_usd'),
+      'yen japonais (jpy)': t('japanese_yen_jpy'),
+      'euro (eur)': t('euro_eur'),
+      // Langues
       'anglais': t('english_language'),
       'français': t('french_language'),
       'espagnol': t('spanish_language'),
       'allemand': t('german_language'),
-      '18-20% dans les restaurants, 1-2$ par verre dans les bars': t('nyc_tipping_advice')
+      'japonais': t('japanese_language'),
+      // Conseils de pourboires spécifiques
+      '18-20% dans les restaurants, 1-2$ par verre dans les bars': t('nyc_tipping_advice'),
+      'le pourboire n\'est pas coutumier et peut être considéré comme impoli': t('japan_no_tipping'),
+      // Conseils culturels spécifiques Japon
+      's\'incliner en saluant les gens': t('japan_bowing_greeting'),
+      'enlever ses chaussures en entrant dans les maisons et certains restaurants': t('japan_remove_shoes'),
+      'ne pas manger ou boire en marchant': t('japan_no_eating_walking'),
+      'garder la voix basse dans les transports publics': t('japan_quiet_transport'),
+      // Conseils sécurité spécifiques Japon
+      'le japon est très sûr, taux de criminalité faible': t('japan_very_safe'),
+      'avoir de l\'argent liquide car beaucoup d\'endroits n\'acceptent pas les cartes': t('japan_cash_needed'),
+      'numéros d\'urgence : 110 (police), 119 (pompiers/ambulance)': t('japan_emergency_numbers')
     };
     
     return culturalTranslations[lowerContent] || content;
