@@ -1129,9 +1129,8 @@ const ActionBar = ({ userSession, onShowTTTShop, onShowPremiumModal }) => {
   );
 };
 
-// Improved Mobile Navigation (4 icons)
-// Improved Mobile Navigation (4 icons)
-const ImprovedMobileNavigation = ({ userSession }) => {
+// Modern Bottom Navigation Bar (Nouvelle barre inférieure moderne)
+const ModernBottomNavigation = ({ userSession }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -1169,18 +1168,35 @@ const ImprovedMobileNavigation = ({ userSession }) => {
     }
   };
 
+  const handleGoBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1); // Go back in browser history
+    } else {
+      navigate('/'); // Fallback to home
+    }
+  };
+
   const navItems = [
+    {
+      id: 'back',
+      icon: '←',
+      label: t('back'),
+      action: handleGoBack,
+      show: location.pathname !== '/', // Only show back button if not on home
+      className: 'nav-item-back'
+    },
     {
       id: 'home',
       icon: '🏠',
-      label: 'Accueil',
+      label: t('home'),
       path: '/',
-      show: true
+      show: true,
+      className: 'nav-item-home'
     },
     {
       id: 'credits',
       icon: '💰',
-      label: userStatus.is_premium ? 'Premium' : `${userStatus.ttt_balance} TTT`,
+      label: userStatus.is_premium ? 'Premium' : `${userStatus.ttt_balance} ${t('credits')}`,
       action: userStatus.is_premium ? null : () => setShowTTTShop(true),
       show: true,
       className: userStatus.is_premium ? 'nav-item-premium' : 'nav-item-credits'
@@ -1188,7 +1204,7 @@ const ImprovedMobileNavigation = ({ userSession }) => {
     {
       id: 'premium',
       icon: '👑',
-      label: 'Premium',
+      label: t('premium'),
       action: userStatus.is_premium ? null : () => setShowPremiumModal(true),
       show: !userStatus.is_premium,
       className: 'nav-item-premium-upgrade'
@@ -1201,20 +1217,20 @@ const ImprovedMobileNavigation = ({ userSession }) => {
 
   return (
     <>
-      {/* Mobile Navigation Bar - 4 icons fixed bottom */}
-      <div className="mobile-nav-improved">
-        <div className="mobile-nav-content">
+      {/* Modern Bottom Navigation Bar - Permanent sur toutes les pages */}
+      <div className="modern-bottom-nav">
+        <div className="modern-bottom-nav-content">
           {navItems.filter(item => item.show).map((item) => (
             <button
               key={item.id}
               onClick={item.path ? () => navigate(item.path) : item.action}
-              className={`mobile-nav-item ${item.className || ''} ${
-                item.path && isActive(item.path) ? 'mobile-nav-item-active' : ''
+              className={`modern-nav-btn ${item.className || ''} ${
+                item.path && isActive(item.path) ? 'modern-nav-btn-active' : ''
               }`}
               disabled={userStatus.is_premium && item.id === 'premium'}
             >
-              <div className="mobile-nav-icon">{item.icon}</div>
-              <div className="mobile-nav-label">{item.label}</div>
+              <div className="modern-nav-icon">{item.icon}</div>
+              <div className="modern-nav-label">{item.label}</div>
             </button>
           ))}
         </div>
