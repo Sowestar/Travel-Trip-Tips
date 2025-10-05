@@ -1407,7 +1407,23 @@ export const translations = {
 };
 
 import i18n from 'i18next';
-    "premium.street_food": "Comida callejera",
+import { initReactI18next } from 'react-i18next';
+
+// Convertir nos traductions vers le format i18next
+const resources = {
+  fr: {
+    translation: translations.fr
+  },
+  en: {
+    translation: translations.en
+  },
+  es: {
+    translation: translations.es
+  },
+  de: {
+    translation: translations.de
+  }
+};
     "premium.wines_vineyards": "Vinos y viñedos",
     "premium.craft_beers_breweries": "Cervezas artesanales / cervecerías",
     "premium.cooking_classes": "Clases de cocina local",
