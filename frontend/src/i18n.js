@@ -350,6 +350,17 @@ const translations = {
     "good_to_know": "Good to Know",
     "safety_tips": "Safety Tips",
     
+    // === GENERIC CULTURAL TIPS ===
+    "local_currency": "Local currency",
+    "local_language": "Local language",
+    "learn_local_customs": "Learn about local customs",
+    "observe_respect_customs": "Observe and respect local customs",
+    "be_open_respectful": "Be open and respectful of differences",
+    "learn_history_culture": "Learn about history and culture",
+    "check_security_recommendations": "Check current security recommendations",
+    "keep_emergency_contacts": "Keep emergency contacts handy",
+    "stay_vigilant_tourist_areas": "Stay vigilant in tourist areas",
+    
     // === TRANSPORT MODES ===
     "on_foot": "On foot",
     "bike": "Bike",
