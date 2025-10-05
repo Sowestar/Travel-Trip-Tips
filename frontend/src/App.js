@@ -3720,7 +3720,7 @@ const CostThermometer = ({ globalComparison, destination, t }) => {
   const bgColor = isExpensive ? 'bg-red-50' : isCheaper ? 'bg-green-50' : 'bg-yellow-50';
   const borderColor = isExpensive ? 'border-red-200' : isCheaper ? 'border-green-200' : 'border-yellow-200';
   
-  const statusText = isExpensive ? 'Plus cher' : isCheaper ? 'Moins cher' : 'Prix similaire';
+  const statusText = isExpensive ? t('more_expensive_than_france') : isCheaper ? t('less_expensive_than_france') : t('similar_price_france');
   const statusIcon = isExpensive ? '📈' : isCheaper ? '📉' : '⚖️';
 
   return (
@@ -3728,7 +3728,7 @@ const CostThermometer = ({ globalComparison, destination, t }) => {
       <div className="text-center">
         <div className="text-4xl mb-2">{statusIcon}</div>
         <h3 className="text-2xl font-bold mb-2" style={{ color }}>
-          {destination} est {statusText.toLowerCase()}
+          {destination} {statusText}
         </h3>
         <div className="text-3xl font-bold mb-1" style={{ color }}>
           {globalComparison.replace('+', '')} vs France
