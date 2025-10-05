@@ -95,6 +95,17 @@ const translations = {
     // === COST OF LIVING ===
     "cost_of_living": "Coût de la vie",
     "cost_data_unavailable": "Données de coût de la vie non disponibles",
+    "global_cost_comparison": "Comparaison globale des coûts",
+    "more_expensive_than_france": "plus cher que la France",
+    "less_expensive_than_france": "moins cher que la France", 
+    "similar_price_france": "prix similaire à la France",
+    "comparison_by_category": "Comparaison par catégorie",
+    "vs_france": "vs France",
+    "global": "Global",
+    "restaurants": "Restaurants", 
+    "housing": "Logement",
+    "groceries": "Courses",
+    "index": "Indice"
     
     // === CULTURAL TIPS ===
     "cultural_tips": "Conseils culturels",
