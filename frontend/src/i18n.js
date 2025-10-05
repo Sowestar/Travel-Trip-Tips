@@ -1392,12 +1392,17 @@ export const translations = {
   de: {
     // === FILTRES PREMIUM - CATÉGORIES PRINCIPALES ===  
     "premium.culture_heritage": "Kultur & Erbe",
-    "premium.historical_monuments": "Monumentos históricos",
-    "premium.architecture": "Arquitectura",
-    "premium.art_design": "Arte y diseño",
-    "premium.local_history": "Historia local",
-    "premium.religion_spirituality": "Religión y espiritualidad",
-    "premium.geek_pop_culture": "Cultura geek / pop",
+    "premium.gastronomy_drinks": "Gastronomie & Getränke",
+    "premium.nature_outdoors": "Natur & Outdoor",
+    "premium.sports_adventure": "Sport & Abenteuer",
+    "premium.relaxation_wellness": "Entspannung & Wellness", 
+    "premium.nightlife_entertainment": "Nachtleben & Unterhaltung",
+    "premium.family_children": "Familie & Kinder",
+    "premium.shopping_lifestyle": "Shopping & Lifestyle",
+    "premium.local_immersive": "Lokale & immersive Erfahrungen",
+    "premium.new_traveler_profiles": "Neue Reiseprofile",
+    "home.title": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
+    "ttt.boutique": "TTT-Shop"
     
     // Gastronomía y bebidas (6 subcategorías)
     "premium.local_restaurants": "Restaurantes locales",
