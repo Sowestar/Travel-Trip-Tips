@@ -1424,7 +1424,19 @@ const resources = {
     translation: translations.de
   }
 };
-    "premium.wines_vineyards": "Vinos y viñedos",
+
+i18n
+  .use(initReactI18next)
+  .init({
+    resources,
+    lng: 'fr',
+    fallbackLng: 'fr',
+    interpolation: {
+      escapeValue: false
+    }
+  });
+
+export default i18n;
     "premium.craft_beers_breweries": "Cervezas artesanales / cervecerías",
     "premium.cooking_classes": "Clases de cocina local",
     "premium.traditional_markets": "Mercados tradicionales",
