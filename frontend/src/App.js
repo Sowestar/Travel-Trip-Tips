@@ -3559,7 +3559,7 @@ const WeatherChart = ({ weatherData, t, destination }) => {
       {/* Graphique combiné température + précipitations */}
       <div>
         <h4 className="text-lg font-semibold mb-4 text-center">
-          📊 Aperçu climatique annuel
+          📊 {t('annual_climate_overview')}
         </h4>
         <CombinedWeatherChart weatherData={weatherData} t={t} />
       </div>
