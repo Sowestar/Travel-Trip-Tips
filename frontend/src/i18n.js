@@ -263,6 +263,40 @@ const translations = {
     "ttt_remaining": "TTT remaining",
     "buy_credits_simple": "Buy TTT credits",
     
+    // === WEATHER & CLIMATE ===
+    "weather": "Weather",
+    "annual_climate": "Annual Climate",
+    "current_conditions": "Current Conditions",
+    "temperature": "Temperature",
+    "temperature_celsius": "Temperature (°C)",
+    "condition": "Condition",
+    "humidity": "Humidity",
+    "wind": "Wind",
+    "forecast": "Forecast",
+    "best_months": "Best Months",
+    "rainy_season": "Rainy Season",
+    "weather_recommendations": "Weather Recommendations",
+    "weather_data_unavailable": "Weather data unavailable",
+    "precipitation_mm": "Precipitation (mm)",
+    "windproof_clothing": "Windproof clothing",
+    "ideal_conditions_to_visit": "Ideal conditions to visit",
+    "heavy_rainfall_period": "Heavy rainfall period",
+    "temperature_precipitation_monthly": "Monthly temperature and precipitation",
+    "annual_climate_overview": "Annual climate overview",
+    
+    // === COST OF LIVING ===
+    "cost_of_living": "Cost of Living",
+    "cost_data_unavailable": "Cost of living data unavailable",
+    
+    // === CULTURAL TIPS ===
+    "cultural_tips": "Cultural Tips",
+    "currency": "Currency",
+    "language": "Language",
+    "tipping": "Tipping",
+    "safety": "Safety",
+    "good_to_know": "Good to Know",
+    "safety_tips": "Safety Tips",
+    
     // === TRANSPORT MODES ===
     "on_foot": "On foot",
     "bike": "Bike",
