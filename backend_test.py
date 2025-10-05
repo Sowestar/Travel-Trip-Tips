@@ -4360,5 +4360,253 @@ def main():
         print("❌ Some backend tests failed")
         return 1
 
+class TranslationStabilityTester:
+    """Quick stability tester for backend endpoints after translation fixes"""
+    
+    def __init__(self, base_url="https://translator-fix.preview.emergentagent.com"):
+        self.base_url = base_url
+        self.api_url = f"{base_url}/api"
+        self.tests_run = 0
+        self.tests_passed = 0
+
+    def run_test(self, name, method, endpoint, expected_status, data=None, params=None):
+        """Run a single API test"""
+        url = f"{self.api_url}/{endpoint}"
+        headers = {'Content-Type': 'application/json'}
+
+        self.tests_run += 1
+        print(f"\n🔍 Testing {name}...")
+        print(f"   URL: {url}")
+        
+        try:
+            if method == 'GET':
+                response = requests.get(url, headers=headers, params=params, timeout=30)
+            elif method == 'POST':
+                response = requests.post(url, json=data, headers=headers, params=params, timeout=30)
+
+            success = response.status_code == expected_status
+            if success:
+                self.tests_passed += 1
+                print(f"✅ Passed - Status: {response.status_code}")
+                try:
+                    response_data = response.json()
+                    print(f"   Response: {json.dumps(response_data, indent=2)[:300]}...")
+                    return True, response_data
+                except:
+                    return True, {}
+            else:
+                print(f"❌ Failed - Expected {expected_status}, got {response.status_code}")
+                try:
+                    error_data = response.json()
+                    print(f"   Error: {error_data}")
+                except:
+                    print(f"   Error: {response.text}")
+                return False, {}
+
+        except Exception as e:
+            print(f"❌ Failed - Error: {str(e)}")
+            return False, {}
+
+    def test_weather_endpoint_with_languages(self):
+        """Test weather endpoint with language parameters (fr, en, es)"""
+        print(f"\n🌤️ Testing Weather Endpoint with Language Parameters")
+        print("=" * 60)
+        
+        test_city = "Rome, Italy"
+        languages = ["fr", "en", "es"]
+        
+        passed_tests = 0
+        total_tests = len(languages)
+        
+        for lang in languages:
+            print(f"\n🌍 Testing weather for {test_city} in {lang.upper()}")
+            
+            success, response = self.run_test(
+                f"Weather - {test_city} ({lang.upper()})",
+                "GET",
+                f"weather/{test_city}",
+                200,
+                params={"lang": lang}
+            )
+            
+            if success and 'weather' in response:
+                weather = response['weather']
+                current = weather.get('current', {})
+                forecast = weather.get('forecast', [])
+                climate_info = weather.get('climate_info', {})
+                
+                print(f"   Current temperature: {current.get('temperature', 'N/A')}°C")
+                print(f"   Current condition: {current.get('condition', 'N/A')}")
+                print(f"   Forecast days: {len(forecast)}")
+                print(f"   Best months: {climate_info.get('best_months', [])}")
+                
+                # Verify data structure is complete
+                required_fields = ['current', 'forecast', 'climate_info']
+                missing_fields = [field for field in required_fields if field not in weather]
+                
+                if not missing_fields:
+                    print(f"   ✅ Weather data structure complete for {lang.upper()}")
+                    passed_tests += 1
+                else:
+                    print(f"   ❌ Missing weather fields for {lang.upper()}: {missing_fields}")
+            else:
+                print(f"   ❌ Weather endpoint failed for {lang.upper()}")
+        
+        print(f"\n📊 Weather Endpoint Test Results: {passed_tests}/{total_tests}")
+        return passed_tests == total_tests
+
+    def test_cultural_tips_endpoint_with_languages(self):
+        """Test cultural tips endpoint with language parameters"""
+        print(f"\n🌍 Testing Cultural Tips Endpoint with Language Parameters")
+        print("=" * 60)
+        
+        test_city = "Rome, Italy"
+        languages = ["fr", "en", "es"]
+        
+        passed_tests = 0
+        total_tests = len(languages)
+        
+        for lang in languages:
+            print(f"\n🏛️ Testing cultural tips for {test_city} in {lang.upper()}")
+            
+            success, response = self.run_test(
+                f"Cultural Tips - {test_city} ({lang.upper()})",
+                "GET",
+                f"cultural-tips/{test_city}",
+                200,
+                params={"lang": lang}
+            )
+            
+            if success and 'cultural_info' in response:
+                cultural_info = response['cultural_info']
+                currency = cultural_info.get('currency', 'N/A')
+                language = cultural_info.get('language', 'N/A')
+                tipping = cultural_info.get('tipping', 'N/A')
+                cultural_norms = cultural_info.get('cultural_norms', [])
+                safety_tips = cultural_info.get('safety_tips', [])
+                
+                print(f"   Currency: {currency}")
+                print(f"   Language: {language}")
+                print(f"   Tipping: {tipping}")
+                print(f"   Cultural norms: {len(cultural_norms)} items")
+                print(f"   Safety tips: {len(safety_tips)} items")
+                
+                # Verify data structure is complete
+                required_fields = ['currency', 'language', 'tipping', 'cultural_norms', 'safety_tips']
+                missing_fields = [field for field in required_fields if field not in cultural_info]
+                
+                if not missing_fields:
+                    print(f"   ✅ Cultural tips data structure complete for {lang.upper()}")
+                    passed_tests += 1
+                else:
+                    print(f"   ❌ Missing cultural tips fields for {lang.upper()}: {missing_fields}")
+            else:
+                print(f"   ❌ Cultural tips endpoint failed for {lang.upper()}")
+        
+        print(f"\n📊 Cultural Tips Endpoint Test Results: {passed_tests}/{total_tests}")
+        return passed_tests == total_tests
+
+    def test_cost_of_living_endpoint(self):
+        """Test cost of living endpoint"""
+        print(f"\n💰 Testing Cost of Living Endpoint")
+        print("=" * 60)
+        
+        test_city = "Rome, Italy"
+        
+        print(f"\n💸 Testing cost of living for {test_city}")
+        
+        success, response = self.run_test(
+            f"Cost of Living - {test_city}",
+            "GET",
+            f"cost-of-living/{test_city}",
+            200
+        )
+        
+        if success and 'cost_data' in response:
+            cost_data = response['cost_data']
+            cost_index = cost_data.get('cost_index', 'N/A')
+            rent_index = cost_data.get('rent_index', 'N/A')
+            restaurant_index = cost_data.get('restaurant_price_index', 'N/A')
+            groceries_index = cost_data.get('groceries_index', 'N/A')
+            comparison = cost_data.get('comparison_to_origin', {})
+            
+            print(f"   Cost index: {cost_index}")
+            print(f"   Rent index: {rent_index}")
+            print(f"   Restaurant index: {restaurant_index}")
+            print(f"   Groceries index: {groceries_index}")
+            print(f"   Overall comparison: {comparison.get('overall', 'N/A')}")
+            
+            # Verify data structure is complete
+            required_fields = ['cost_index', 'rent_index', 'restaurant_price_index', 'comparison_to_origin']
+            missing_fields = [field for field in required_fields if field not in cost_data]
+            
+            if not missing_fields:
+                print(f"   ✅ Cost of living data structure complete")
+                return True
+            else:
+                print(f"   ❌ Missing cost of living fields: {missing_fields}")
+                return False
+        else:
+            print(f"   ❌ Cost of living endpoint failed")
+            return False
+
+    def run_translation_stability_tests(self):
+        """Run quick stability tests for backend endpoints after translation fixes"""
+        print("🚀 STARTING TRANSLATION STABILITY TESTS")
+        print("=" * 80)
+        print("Testing backend endpoints that provide data for 'Nos conseils exclusifs' page")
+        print("Verifying stability after frontend translation fixes")
+        print("=" * 80)
+        
+        tests = [
+            ("Weather Endpoint with Language Parameters", self.test_weather_endpoint_with_languages),
+            ("Cultural Tips Endpoint with Language Parameters", self.test_cultural_tips_endpoint_with_languages),
+            ("Cost of Living Endpoint", self.test_cost_of_living_endpoint)
+        ]
+        
+        passed_tests = 0
+        total_tests = len(tests)
+        
+        for test_name, test_func in tests:
+            print(f"\n📋 Running: {test_name}")
+            try:
+                if test_func():
+                    passed_tests += 1
+                    print(f"✅ {test_name} - PASSED")
+                else:
+                    print(f"❌ {test_name} - FAILED")
+            except Exception as e:
+                print(f"❌ {test_name} - ERROR: {str(e)}")
+        
+        print(f"\n📊 TRANSLATION STABILITY TEST RESULTS")
+        print("=" * 80)
+        print(f"Individual API Calls: {self.tests_passed}/{self.tests_run}")
+        print(f"Test Suites Passed: {passed_tests}/{total_tests}")
+        
+        success_rate = (passed_tests / total_tests) * 100
+        print(f"Success Rate: {success_rate:.1f}%")
+        
+        if passed_tests == total_tests:
+            print("🎉 ALL TRANSLATION STABILITY TESTS PASSED!")
+            print("✅ Weather endpoint working with language parameters (fr, en, es)")
+            print("✅ Cultural tips endpoint working with language parameters")
+            print("✅ Cost of living endpoint working correctly")
+            print("✅ Backend is stable after translation fixes")
+            print("✅ 'Nos conseils exclusifs' page data endpoints are functional")
+            return True
+        else:
+            print("❌ SOME TRANSLATION STABILITY TESTS FAILED")
+            print(f"❌ {total_tests - passed_tests} test suite(s) need attention")
+            return False
+
+def main_stability():
+    """Main function for translation stability tests"""
+    tester = TranslationStabilityTester()
+    success = tester.run_translation_stability_tests()
+    return 0 if success else 1
+
 if __name__ == "__main__":
-    sys.exit(main())
+    if len(sys.argv) > 1 and sys.argv[1] == "stability":
+        sys.exit(main_stability())
+    else:
+        sys.exit(main())
