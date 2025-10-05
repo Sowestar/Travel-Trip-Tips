@@ -1437,7 +1437,6 @@ i18n
   });
 
 export default i18n;
-    "premium.craft_beers_breweries": "Cervezas artesanales / cervecerías",
     "premium.cooking_classes": "Clases de cocina local",
     "premium.traditional_markets": "Mercados tradicionales",
     
