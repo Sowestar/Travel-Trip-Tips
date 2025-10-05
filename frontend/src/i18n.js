@@ -627,6 +627,12 @@ const translations = {
     "stay_aware_environment": "Mantenerse consciente del entorno, especialmente por la noche",
     "use_official_transport": "Usar taxis oficiales o aplicaciones de transporte",
     "emergency_911": "Número de emergencia: 911",
+    "american_dollar_usd": "Dólar americano (USD)",
+    "english_language": "Inglés", 
+    "french_language": "Francés",
+    "spanish_language": "Español",
+    "german_language": "Alemán",
+    "nyc_tipping_advice": "18-20% en restaurantes, 1-2$ por bebida en bares",
     
     // === MODOS DE TRANSPORTE ===
     "on_foot": "A pie",
