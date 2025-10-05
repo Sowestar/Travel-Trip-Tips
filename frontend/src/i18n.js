@@ -895,6 +895,7 @@ const translations = {
     "back": "Zurück",
     "home": "Startseite",
     "credits": "Credits",
+    "one_search_one_ttt": "Eine Suche = 1 TTT",
     
     // === WEATHER & CLIMATE ===
     "weather": "Wetter",
