@@ -4123,6 +4123,7 @@ const ConseilsExclusifsPage = () => {
       // Conseils de pourboires spécifiques
       '18-20% dans les restaurants, 1-2$ par verre dans les bars': t('nyc_tipping_advice'),
       'le pourboire n\'est pas coutumier et peut être considéré comme impoli': t('japan_no_tipping'),
+      '10-15% dans les restaurants si frais de service non inclus': t('uk_tipping_advice'),
       // Conseils culturels spécifiques Japon
       's\'incliner en saluant les gens': t('japan_bowing_greeting'),
       'enlever ses chaussures en entrant dans les maisons et certains restaurants': t('japan_remove_shoes'),
@@ -4145,6 +4146,7 @@ const ConseilsExclusifsPage = () => {
       // Conseils de pourboires spécifiques
       '18-20% dans les restaurants, 1-2$ par verre dans les bars': t('nyc_tipping_advice'),
       'le pourboire n\'est pas coutumier et peut être considéré comme impoli': t('japan_no_tipping'),
+      '10-15% dans les restaurants si frais de service non inclus': t('uk_tipping_advice'),
       // Conseils culturels spécifiques Japon
       's\'incliner en saluant les gens': t('japan_bowing_greeting'),
       'enlever ses chaussures en entrant dans les maisons et certains restaurants': t('japan_remove_shoes'),
