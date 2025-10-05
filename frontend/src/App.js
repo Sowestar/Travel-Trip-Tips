@@ -4523,8 +4523,8 @@ function App() {
           <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
         </Routes>
 
-        {/* Mobile Navigation Bar */}
-        <ImprovedMobileNavigation userSession={getUserSession()} />
+        {/* Modern Bottom Navigation Bar - Permanente sur toutes les pages */}
+        <ModernBottomNavigation userSession={getUserSession()} />
       </BrowserRouter>
     </div>
   );
