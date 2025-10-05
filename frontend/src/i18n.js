@@ -1405,10 +1405,7 @@ export const translations = {
   }
 };
 
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-
-// Convertir nos traductions vers le format i18next
+// Configure i18next with our translations
 const resources = {
   fr: {
     translation: translations.fr
