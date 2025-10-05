@@ -541,6 +541,17 @@ const translations = {
     // === COST OF LIVING ===
     "cost_of_living": "Costo de Vida",
     "cost_data_unavailable": "Datos del costo de vida no disponibles",
+    "global_cost_comparison": "Comparación global de costos",
+    "more_expensive_than_france": "más caro que Francia",
+    "less_expensive_than_france": "menos caro que Francia", 
+    "similar_price_france": "precio similar a Francia",
+    "comparison_by_category": "Comparación por categoría",
+    "vs_france": "vs Francia",
+    "global": "Global",
+    "restaurants": "Restaurantes", 
+    "housing": "Vivienda",
+    "groceries": "Comestibles",
+    "index": "Índice"
     
     // === CULTURAL TIPS ===
     "cultural_tips": "Consejos Culturales",
