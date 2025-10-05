@@ -667,6 +667,40 @@ const translations = {
     "ttt_remaining": "Verbleibende TTT",
     "buy_credits_simple": "TTT-Credits kaufen",
     
+    // === WEATHER & CLIMATE ===
+    "weather": "Wetter",
+    "annual_climate": "Jährliches Klima",
+    "current_conditions": "Aktuelle Bedingungen",
+    "temperature": "Temperatur",
+    "temperature_celsius": "Temperatur (°C)",
+    "condition": "Zustand",
+    "humidity": "Feuchtigkeit",
+    "wind": "Wind",
+    "forecast": "Vorhersage",
+    "best_months": "Beste Monate",
+    "rainy_season": "Regenzeit",
+    "weather_recommendations": "Wetterempfehlungen",
+    "weather_data_unavailable": "Wetterdaten nicht verfügbar",
+    "precipitation_mm": "Niederschlag (mm)",
+    "windproof_clothing": "Winddichte Kleidung",
+    "ideal_conditions_to_visit": "Ideale Bedingungen zum Besuchen",
+    "heavy_rainfall_period": "Starkregenzeit",
+    "temperature_precipitation_monthly": "Monatliche Temperatur und Niederschlag",
+    "annual_climate_overview": "Jährlicher Klimaüberblick",
+    
+    // === COST OF LIVING ===
+    "cost_of_living": "Lebenshaltungskosten",
+    "cost_data_unavailable": "Lebenshaltungskosten-Daten nicht verfügbar",
+    
+    // === CULTURAL TIPS ===
+    "cultural_tips": "Kulturelle Tipps",
+    "currency": "Währung",
+    "language": "Sprache",
+    "tipping": "Trinkgeld",
+    "safety": "Sicherheit",
+    "good_to_know": "Gut zu Wissen",
+    "safety_tips": "Sicherheitstipps",
+    
     // === TRANSPORTMODI ===
     "on_foot": "Zu Fuß",
     "bike": "Fahrrad",
