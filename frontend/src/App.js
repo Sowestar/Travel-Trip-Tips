@@ -3731,7 +3731,7 @@ const CostThermometer = ({ globalComparison, destination, t }) => {
           {destination} {statusText}
         </h3>
         <div className="text-3xl font-bold mb-1" style={{ color }}>
-          {globalComparison.replace('+', '')} vs France
+          {globalComparison.replace('+', '')} {t('vs_france')}
         </div>
         <p className="text-sm text-gray-600">
           {t('global_cost_comparison')}
