@@ -4349,7 +4349,7 @@ const ConseilsExclusifsPage = () => {
                       <h4 className="font-semibold text-purple-800 mb-1">
                         {t('language')}
                       </h4>
-                      <p className="text-purple-700 font-medium">{culturalTips.language}</p>
+                      <p className="text-purple-700 font-medium">{translateCulturalContent(culturalTips.language)}</p>
                     </div>
                   </div>
                 )}
