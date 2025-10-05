@@ -3544,12 +3544,12 @@ const WeatherChart = ({ weatherData, t, destination, translateWeatherCondition, 
             <div key={index} className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-xl border-2 border-blue-200 hover:shadow-lg transition-shadow">
               <div className="text-center">
                 <div className="text-4xl mb-2">{getWeatherIcon(day.condition)}</div>
-                <h5 className="font-semibold text-blue-900 mb-2">{day.day}</h5>
+                <h5 className="font-semibold text-blue-900 mb-2">{translateForecastDay ? translateForecastDay(day.day) : day.day}</h5>
                 <div className="flex justify-between items-center mb-2">
                   <span className="text-2xl font-bold text-red-500">{day.high}°</span>
                   <span className="text-lg text-blue-600">{day.low}°</span>
                 </div>
-                <p className="text-sm text-blue-700 capitalize">{day.condition}</p>
+                <p className="text-sm text-blue-700 capitalize">{translateWeatherCondition ? translateWeatherCondition(day.condition) : day.condition}</p>
               </div>
             </div>
           )) || []}
