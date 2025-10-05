@@ -884,7 +884,14 @@ const translations = {
     "detailed_data_visualizations": "Detaillierte Datenvisualisierungen",
     "ttt_boutique": "TTT-Shop",
     "ttt_remaining": "Verbleibende TTT",
-    "buy_credits_simple": "TTT-Credits kaufen",
+    "buy_credits_simple": "TTT-Credits kaufen", 
+    "buy_credits": "Credits kaufen",
+    "tell_about_you": "Erzähl uns von dir",
+    "personalize_experience": "Passe dein Erlebnis an",
+    "discover_activities": "Aktivitäten entdecken",
+    "back": "Zurück",
+    "home": "Startseite",
+    "credits": "Credits",
     
     // === WEATHER & CLIMATE ===
     "weather": "Wetter",
