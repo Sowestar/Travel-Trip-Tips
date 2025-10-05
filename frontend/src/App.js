@@ -4041,6 +4041,51 @@ const ConseilsExclusifsPage = () => {
   const [destination, setDestination] = useState('');
   const userSession = getUserSession();
 
+  // Fonctions de traduction pour les données météo
+  const translateWeatherCondition = (condition) => {
+    if (!condition) return '';
+    const lowerCondition = condition.toLowerCase();
+    const conditions = {
+      'sunny': t('sunny'),
+      'soleado': t('sunny'),
+      'ensoleillé': t('sunny'),
+      'sonnig': t('sunny'),
+      'rainy': t('rainy'), 
+      'lluvioso': t('rainy'),
+      'pluvieux': t('rainy'),
+      'regnerisch': t('rainy'),
+      'cloudy': t('cloudy'),
+      'nublado': t('cloudy'),
+      'nuageux': t('cloudy'),
+      'bewölkt': t('cloudy'),
+      'partly cloudy': t('partly_cloudy'),
+      'parcialmente nublado': t('partly_cloudy'),
+      'partiellement nuageux': t('partly_cloudy'),
+      'teilweise bewölkt': t('partly_cloudy')
+    };
+    return conditions[lowerCondition] || condition;
+  };
+
+  const translateForecastDay = (day) => {
+    if (!day) return '';
+    const lowerDay = day.toLowerCase();
+    const days = {
+      'today': t('today'),
+      'hoy': t('today'),
+      'aujourd\'hui': t('today'),
+      'heute': t('today'),
+      'tomorrow': t('tomorrow'),
+      'mañana': t('tomorrow'),
+      'demain': t('tomorrow'),
+      'morgen': t('tomorrow'),
+      'day after tomorrow': t('day_after_tomorrow'),
+      'pasado mañana': t('day_after_tomorrow'),
+      'après-demain': t('day_after_tomorrow'),
+      'übermorgen': t('day_after_tomorrow')
+    };
+    return days[lowerDay] || day;
+  };
+
   useEffect(() => {
     loadAllData();
   }, []);
