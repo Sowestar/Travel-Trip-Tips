@@ -4270,7 +4270,7 @@ const ConseilsExclusifsPage = () => {
                     <div className="text-center">
                       <div className="text-3xl mb-2">🛡️</div>
                       <h4 className="font-semibold text-red-800 mb-1">
-                        Sécurité
+                        {t('safety')}
                       </h4>
                       <p className="text-red-700 font-medium text-sm">{culturalTips.safety_info}</p>
                     </div>
