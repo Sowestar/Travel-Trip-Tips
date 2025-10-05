@@ -4086,6 +4086,27 @@ const ConseilsExclusifsPage = () => {
     return days[lowerDay] || day;
   };
 
+  // Fonction de traduction pour les contenus culturels génériques
+  const translateCulturalContent = (content) => {
+    if (!content || typeof content !== 'string') return content;
+    
+    const lowerContent = content.toLowerCase();
+    const culturalTranslations = {
+      // Conseils génériques français → clés de traduction
+      'monnaie locale': t('local_currency'),
+      'langue locale': t('local_language'),
+      'se renseigner sur les coutumes locales': t('learn_local_customs'),
+      'observer et respecter les coutumes locales': t('observe_respect_customs'),
+      'être ouvert et respectueux des différences': t('be_open_respectful'),
+      'se renseigner sur l\'histoire et la culture': t('learn_history_culture'),
+      'vérifier les recommandations de sécurité actuelles': t('check_security_recommendations'),
+      'garder les contacts d\'urgence à portée': t('keep_emergency_contacts'),
+      'rester vigilant dans les zones touristiques': t('stay_vigilant_tourist_areas')
+    };
+    
+    return culturalTranslations[lowerContent] || content;
+  };
+
   useEffect(() => {
     loadAllData();
   }, []);
