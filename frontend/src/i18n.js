@@ -948,6 +948,14 @@ const translations = {
     "japan_very_safe": "Japan ist sehr sicher mit niedriger Kriminalitätsrate",
     "japan_cash_needed": "Bargeld dabei haben, da viele Orte keine Karten akzeptieren",
     "japan_emergency_numbers": "Notrufnummern: 110 (Polizei), 119 (Feuerwehr/Rettung)",
+    "uk_tipping_advice": "10-15% in Restaurants wenn keine Servicegebühr enthalten",
+    "uk_queue_politely": "Höflich anstehen und auf die Reihe warten",
+    "uk_please_thank_you": "Häufig 'please' und 'thank you' sagen",
+    "uk_pub_culture": "Pub-Kultur ist zentral im sozialen Leben",
+    "uk_weather_talk": "Das Wetter ist ein häufiges Gesprächsthema",
+    "uk_safe_watch_pickpockets": "Allgemein sicher, auf Taschendiebe in Touristengebieten achten",
+    "uk_mind_the_gap": "Auf die Lücke in der U-Bahn achten",
+    "uk_emergency_999": "Notrufnummer: 999",
     
     // === TRANSPORTMODI ===
     "on_foot": "Zu Fuß",
