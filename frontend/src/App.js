@@ -2265,8 +2265,8 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
-      {/* Universal Header */}
-      <UniversalHeader userSession={userSession} />
+      {/* Universal Header - SUPPRIMÉ SELON LES DEMANDES D'AMÉLIORATION */}
+      {/* <UniversalHeader userSession={userSession} /> */}
       
       <div className="flex justify-between items-center p-4">
         <LanguageSelector />
