@@ -4605,6 +4605,305 @@ def main_stability():
     success = tester.run_translation_stability_tests()
     return 0 if success else 1
 
+class CulturalTipsTranslationTester:
+    def __init__(self, base_url="https://translator-fix.preview.emergentagent.com"):
+        self.base_url = base_url
+        self.api_url = f"{base_url}/api"
+        self.tests_run = 0
+        self.tests_passed = 0
+
+    def run_test(self, name, method, endpoint, expected_status, data=None, params=None):
+        """Run a single API test"""
+        url = f"{self.api_url}/{endpoint}"
+        headers = {'Content-Type': 'application/json'}
+
+        self.tests_run += 1
+        print(f"\n🔍 Testing {name}...")
+        print(f"   URL: {url}")
+        if params:
+            print(f"   Params: {params}")
+        
+        try:
+            if method == 'GET':
+                response = requests.get(url, headers=headers, params=params, timeout=30)
+            elif method == 'POST':
+                response = requests.post(url, json=data, headers=headers, params=params, timeout=30)
+
+            success = response.status_code == expected_status
+            if success:
+                self.tests_passed += 1
+                print(f"✅ Passed - Status: {response.status_code}")
+                try:
+                    response_data = response.json()
+                    return True, response_data
+                except:
+                    return True, {}
+            else:
+                print(f"❌ Failed - Expected {expected_status}, got {response.status_code}")
+                try:
+                    error_data = response.json()
+                    print(f"   Error: {error_data}")
+                except:
+                    print(f"   Error: {response.text}")
+                return False, {}
+
+        except Exception as e:
+            print(f"❌ Failed - Error: {str(e)}")
+            return False, {}
+
+    def test_cultural_tips_french(self):
+        """Test Cultural Tips endpoint with French language parameter"""
+        print(f"\n🇫🇷 Testing Cultural Tips - French Language")
+        
+        success, response = self.run_test(
+            "Cultural Tips - New York, USA (French)",
+            "GET",
+            "cultural-tips/New York, USA",
+            200,
+            params={"lang": "fr"}
+        )
+        
+        if success and 'cultural_info' in response:
+            cultural_info = response['cultural_info']
+            
+            # Verify required structure
+            required_fields = ['currency', 'language', 'tipping', 'cultural_norms', 'safety_tips']
+            missing_fields = [field for field in required_fields if field not in cultural_info]
+            
+            if missing_fields:
+                print(f"   ❌ Missing required fields: {missing_fields}")
+                return False
+            
+            # Verify content structure
+            cultural_norms = cultural_info.get('cultural_norms', [])
+            safety_tips = cultural_info.get('safety_tips', [])
+            tipping = cultural_info.get('tipping', {})
+            
+            print(f"   Currency: {cultural_info.get('currency', 'N/A')}")
+            print(f"   Language: {cultural_info.get('language', 'N/A')}")
+            print(f"   Cultural norms count: {len(cultural_norms)}")
+            print(f"   Safety tips count: {len(safety_tips)}")
+            print(f"   Tipping info: {tipping}")
+            
+            # Verify data consistency
+            if len(cultural_norms) > 0 and len(safety_tips) > 0 and tipping:
+                print(f"   ✅ French cultural tips data structure complete")
+                return True
+            else:
+                print(f"   ❌ Incomplete cultural tips data")
+                return False
+        
+        return False
+
+    def test_cultural_tips_spanish(self):
+        """Test Cultural Tips endpoint with Spanish language parameter"""
+        print(f"\n🇪🇸 Testing Cultural Tips - Spanish Language")
+        
+        success, response = self.run_test(
+            "Cultural Tips - New York, USA (Spanish)",
+            "GET",
+            "cultural-tips/New York, USA",
+            200,
+            params={"lang": "es"}
+        )
+        
+        if success and 'cultural_info' in response:
+            cultural_info = response['cultural_info']
+            
+            # Verify required structure
+            required_fields = ['currency', 'language', 'tipping', 'cultural_norms', 'safety_tips']
+            missing_fields = [field for field in required_fields if field not in cultural_info]
+            
+            if missing_fields:
+                print(f"   ❌ Missing required fields: {missing_fields}")
+                return False
+            
+            # Verify content structure
+            cultural_norms = cultural_info.get('cultural_norms', [])
+            safety_tips = cultural_info.get('safety_tips', [])
+            tipping = cultural_info.get('tipping', {})
+            
+            print(f"   Currency: {cultural_info.get('currency', 'N/A')}")
+            print(f"   Language: {cultural_info.get('language', 'N/A')}")
+            print(f"   Cultural norms count: {len(cultural_norms)}")
+            print(f"   Safety tips count: {len(safety_tips)}")
+            print(f"   Tipping info: {tipping}")
+            
+            # Verify data consistency
+            if len(cultural_norms) > 0 and len(safety_tips) > 0 and tipping:
+                print(f"   ✅ Spanish cultural tips data structure complete")
+                return True
+            else:
+                print(f"   ❌ Incomplete cultural tips data")
+                return False
+        
+        return False
+
+    def test_cultural_tips_english(self):
+        """Test Cultural Tips endpoint with English language parameter"""
+        print(f"\n🇺🇸 Testing Cultural Tips - English Language")
+        
+        success, response = self.run_test(
+            "Cultural Tips - New York, USA (English)",
+            "GET",
+            "cultural-tips/New York, USA",
+            200,
+            params={"lang": "en"}
+        )
+        
+        if success and 'cultural_info' in response:
+            cultural_info = response['cultural_info']
+            
+            # Verify required structure
+            required_fields = ['currency', 'language', 'tipping', 'cultural_norms', 'safety_tips']
+            missing_fields = [field for field in required_fields if field not in cultural_info]
+            
+            if missing_fields:
+                print(f"   ❌ Missing required fields: {missing_fields}")
+                return False
+            
+            # Verify content structure
+            cultural_norms = cultural_info.get('cultural_norms', [])
+            safety_tips = cultural_info.get('safety_tips', [])
+            tipping = cultural_info.get('tipping', {})
+            
+            print(f"   Currency: {cultural_info.get('currency', 'N/A')}")
+            print(f"   Language: {cultural_info.get('language', 'N/A')}")
+            print(f"   Cultural norms count: {len(cultural_norms)}")
+            print(f"   Safety tips count: {len(safety_tips)}")
+            print(f"   Tipping info: {tipping}")
+            
+            # Verify data consistency
+            if len(cultural_norms) > 0 and len(safety_tips) > 0 and tipping:
+                print(f"   ✅ English cultural tips data structure complete")
+                return True
+            else:
+                print(f"   ❌ Incomplete cultural tips data")
+                return False
+        
+        return False
+
+    def test_cultural_tips_consistency(self):
+        """Test consistency across all three languages"""
+        print(f"\n🔄 Testing Cultural Tips - Cross-Language Consistency")
+        
+        languages = ["fr", "es", "en"]
+        responses = {}
+        
+        # Get responses for all languages
+        for lang in languages:
+            success, response = self.run_test(
+                f"Cultural Tips - New York, USA ({lang.upper()})",
+                "GET",
+                "cultural-tips/New York, USA",
+                200,
+                params={"lang": lang}
+            )
+            
+            if success:
+                responses[lang] = response
+            else:
+                print(f"   ❌ Failed to get response for {lang}")
+                return False
+        
+        # Compare structure consistency
+        if len(responses) == 3:
+            fr_info = responses['fr'].get('cultural_info', {})
+            es_info = responses['es'].get('cultural_info', {})
+            en_info = responses['en'].get('cultural_info', {})
+            
+            # Check if all have same number of cultural norms
+            fr_norms = len(fr_info.get('cultural_norms', []))
+            es_norms = len(es_info.get('cultural_norms', []))
+            en_norms = len(en_info.get('cultural_norms', []))
+            
+            # Check if all have same number of safety tips
+            fr_safety = len(fr_info.get('safety_tips', []))
+            es_safety = len(es_info.get('safety_tips', []))
+            en_safety = len(en_info.get('safety_tips', []))
+            
+            print(f"   Cultural norms count - FR: {fr_norms}, ES: {es_norms}, EN: {en_norms}")
+            print(f"   Safety tips count - FR: {fr_safety}, ES: {es_safety}, EN: {en_safety}")
+            
+            # Verify consistency
+            norms_consistent = fr_norms == es_norms == en_norms
+            safety_consistent = fr_safety == es_safety == en_safety
+            
+            if norms_consistent and safety_consistent:
+                print(f"   ✅ Cultural tips structure consistent across all languages")
+                
+                # Check currency consistency (should be same for New York, USA)
+                fr_currency = fr_info.get('currency', '')
+                es_currency = es_info.get('currency', '')
+                en_currency = en_info.get('currency', '')
+                
+                if 'Dollar' in fr_currency and 'Dollar' in es_currency and 'Dollar' in en_currency:
+                    print(f"   ✅ Currency information consistent across languages")
+                    return True
+                else:
+                    print(f"   ❌ Currency inconsistent - FR: {fr_currency}, ES: {es_currency}, EN: {en_currency}")
+                    return False
+            else:
+                print(f"   ❌ Structure inconsistent across languages")
+                return False
+        
+        return False
+
+    def run_cultural_tips_translation_tests(self):
+        """Run all cultural tips translation tests"""
+        print("🚀 STARTING CULTURAL TIPS TRANSLATION VERIFICATION")
+        print("=" * 80)
+        print("Testing cultural tips endpoint with different language parameters")
+        print("Focus: Structure and content of cultural_norms, safety_tips, and tipping information")
+        print("=" * 80)
+        
+        tests = [
+            ("Cultural Tips French", self.test_cultural_tips_french),
+            ("Cultural Tips Spanish", self.test_cultural_tips_spanish),
+            ("Cultural Tips English", self.test_cultural_tips_english),
+            ("Cultural Tips Consistency", self.test_cultural_tips_consistency)
+        ]
+        
+        passed_tests = 0
+        total_tests = len(tests)
+        
+        for test_name, test_func in tests:
+            print(f"\n📋 Running: {test_name}")
+            try:
+                if test_func():
+                    passed_tests += 1
+                    print(f"✅ {test_name} - PASSED")
+                else:
+                    print(f"❌ {test_name} - FAILED")
+            except Exception as e:
+                print(f"❌ {test_name} - ERROR: {str(e)}")
+        
+        print(f"\n📊 CULTURAL TIPS TRANSLATION TEST RESULTS")
+        print("=" * 80)
+        print(f"Tests Run: {self.tests_run}")
+        print(f"Individual API Calls Passed: {self.tests_passed}/{self.tests_run}")
+        print(f"Test Suites Passed: {passed_tests}/{total_tests}")
+        
+        success_rate = (passed_tests / total_tests) * 100
+        print(f"Success Rate: {success_rate:.1f}%")
+        
+        if passed_tests == total_tests:
+            print("🎉 ALL CULTURAL TIPS TRANSLATION TESTS PASSED!")
+            print("✅ Cultural tips endpoint working correctly with language parameters")
+            print("✅ Structure consistency verified across French, Spanish, and English")
+            print("✅ Cultural norms, safety tips, and tipping information properly structured")
+            return True
+        else:
+            print("❌ SOME CULTURAL TIPS TRANSLATION TESTS FAILED")
+            print(f"❌ {total_tests - passed_tests} test suite(s) need attention")
+            return False
+
+def main_cultural():
+    """Main function for cultural tips translation tests"""
+    tester = CulturalTipsTranslationTester()
+    success = tester.run_cultural_tips_translation_tests()
+    return 0 if success else 1
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "stability":
         sys.exit(main_stability())
