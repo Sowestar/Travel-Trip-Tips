@@ -728,7 +728,6 @@ export const translations = {
     }
   },
   en: {
-    translation: {
       // Navigation & Homepage
       "login": "Login",
       "logout": "Logout",
