@@ -4369,7 +4369,7 @@ const ConseilsExclusifsPage = () => {
                       return (
                         <div key={i} className="flex items-start gap-3 p-3 bg-white rounded-lg border border-orange-200">
                           <span className="text-xl flex-shrink-0 mt-0.5">{icon}</span>
-                          <p className="text-orange-800 text-sm leading-relaxed">{norm}</p>
+                          <p className="text-orange-800 text-sm leading-relaxed">{translateCulturalContent(norm)}</p>
                         </div>
                       );
                     })}
