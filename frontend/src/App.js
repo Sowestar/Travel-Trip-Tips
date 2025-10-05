@@ -4155,7 +4155,16 @@ const ConseilsExclusifsPage = () => {
       // Conseils sécurité spécifiques Japon
       'le japon est très sûr, taux de criminalité faible': t('japan_very_safe'),
       'avoir de l\'argent liquide car beaucoup d\'endroits n\'acceptent pas les cartes': t('japan_cash_needed'),
-      'numéros d\'urgence : 110 (police), 119 (pompiers/ambulance)': t('japan_emergency_numbers')
+      'numéros d\'urgence : 110 (police), 119 (pompiers/ambulance)': t('japan_emergency_numbers'),
+      // Conseils culturels spécifiques Royaume-Uni
+      'faire la queue poliment et attendre son tour': t('uk_queue_politely'),
+      'dire \'please\' et \'thank you\' fréquemment': t('uk_please_thank_you'),
+      'la culture pub est centrale dans la vie sociale': t('uk_pub_culture'),
+      'la météo est un sujet de conversation courant': t('uk_weather_talk'),
+      // Conseils sécurité spécifiques Royaume-Uni
+      'généralement sûr, attention aux pickpockets dans les zones touristiques': t('uk_safe_watch_pickpockets'),
+      'attention à l\'écart dans le métro (mind the gap)': t('uk_mind_the_gap'),
+      'numéro d\'urgence : 999': t('uk_emergency_999')
     };
     
     return culturalTranslations[lowerContent] || content;
