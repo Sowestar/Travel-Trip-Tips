@@ -61,6 +61,40 @@ const translations = {
     "ttt_remaining": "TTT restants",
     "buy_credits_simple": "Acheter des crédits TTT",
     
+    // === WEATHER & CLIMATE ===
+    "weather": "Météo",
+    "annual_climate": "Climat annuel",
+    "current_conditions": "Conditions actuelles",
+    "temperature": "Température",
+    "temperature_celsius": "Température (°C)",
+    "condition": "Condition",
+    "humidity": "Humidité",
+    "wind": "Vent",
+    "forecast": "Prévisions",
+    "best_months": "Meilleurs mois",
+    "rainy_season": "Saison des pluies",
+    "weather_recommendations": "Recommandations météo",
+    "weather_data_unavailable": "Données météo non disponibles",
+    "precipitation_mm": "Précipitations (mm)",
+    "windproof_clothing": "Vêtements coupe-vent",
+    "ideal_conditions_to_visit": "Conditions idéales pour visiter",
+    "heavy_rainfall_period": "Période de fortes précipitations",
+    "temperature_precipitation_monthly": "Températures et précipitations mois par mois",
+    "annual_climate_overview": "Aperçu climatique annuel",
+    
+    // === COST OF LIVING ===
+    "cost_of_living": "Coût de la vie",
+    "cost_data_unavailable": "Données de coût de la vie non disponibles",
+    
+    // === CULTURAL TIPS ===
+    "cultural_tips": "Conseils culturels",
+    "currency": "Monnaie",
+    "language": "Langue",
+    "tipping": "Pourboires",
+    "safety": "Sécurité",
+    "good_to_know": "Bon à savoir",
+    "safety_tips": "Conseils de sécurité",
+    
     // === TRANSPORT MODES ===
     "on_foot": "À pied",
     "bike": "Vélo",
