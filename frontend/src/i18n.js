@@ -608,6 +608,13 @@ const translations = {
     "check_security_recommendations": "Verificar las recomendaciones de seguridad actuales",
     "keep_emergency_contacts": "Mantener contactos de emergencia a mano",
     "stay_vigilant_tourist_areas": "Mantenerse vigilante en áreas turísticas",
+    "fast_paced_life": "Estilo de vida acelerado, la gente camina rápido",
+    "direct_communication": "Estilo de comunicación directo",
+    "diverse_multicultural": "Ambiente diverso y multicultural",
+    "city_never_sleeps": "Ciudad que nunca duerme, activa las 24 horas",
+    "stay_aware_environment": "Mantenerse consciente del entorno, especialmente por la noche",
+    "use_official_transport": "Usar taxis oficiales o aplicaciones de transporte",
+    "emergency_911": "Número de emergencia: 911",
     
     // === MODOS DE TRANSPORTE ===
     "on_foot": "A pie",
