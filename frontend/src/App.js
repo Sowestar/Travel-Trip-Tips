@@ -4101,7 +4101,15 @@ const ConseilsExclusifsPage = () => {
       'se renseigner sur l\'histoire et la culture': t('learn_history_culture'),
       'vérifier les recommandations de sécurité actuelles': t('check_security_recommendations'),
       'garder les contacts d\'urgence à portée': t('keep_emergency_contacts'),
-      'rester vigilant dans les zones touristiques': t('stay_vigilant_tourist_areas')
+      'rester vigilant dans les zones touristiques': t('stay_vigilant_tourist_areas'),
+      // Conseils spécifiques New York (exemple)
+      'mode de vie rapide, les gens marchent vite': t('fast_paced_life'),
+      'style de communication direct': t('direct_communication'),
+      'environnement diversifié et multiculturel': t('diverse_multicultural'),
+      'ville qui ne dort jamais, active 24h/24': t('city_never_sleeps'),
+      'rester conscient de son environnement, surtout la nuit': t('stay_aware_environment'),
+      'utiliser les taxis jaunes officiels ou les apps de covoiturage': t('use_official_transport'),
+      'numéro d\'urgence : 911': t('emergency_911')
     };
     
     return culturalTranslations[lowerContent] || content;
