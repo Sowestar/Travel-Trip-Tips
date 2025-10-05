@@ -3581,7 +3581,7 @@ const WeatherChart = ({ weatherData, t, destination }) => {
                 )) || []}
               </div>
               <p className="text-green-600 text-sm mt-3">
-                Conditions idéales pour visiter
+                {t('ideal_conditions_to_visit')}
               </p>
             </div>
           </div>
