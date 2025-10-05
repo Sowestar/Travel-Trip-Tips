@@ -105,7 +105,7 @@ const translations = {
     "restaurants": "Restaurants", 
     "housing": "Logement",
     "groceries": "Courses",
-    "index": "Indice"
+    "index": "Indice",
     
     // === CULTURAL TIPS ===
     "cultural_tips": "Conseils culturels",
