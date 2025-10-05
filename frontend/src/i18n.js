@@ -133,6 +133,12 @@ const translations = {
     "stay_aware_environment": "Rester conscient de son environnement, surtout la nuit",
     "use_official_transport": "Utiliser les taxis officiels ou les apps de transport",
     "emergency_911": "Numéro d'urgence : 911",
+    "american_dollar_usd": "Dollar américain (USD)",
+    "english_language": "Anglais", 
+    "french_language": "Français",
+    "spanish_language": "Espagnol",
+    "german_language": "Allemand",
+    "nyc_tipping_advice": "18-20% dans les restaurants, 1-2$ par verre dans les bars",
     
     // === TRANSPORT MODES ===
     "on_foot": "À pied",
