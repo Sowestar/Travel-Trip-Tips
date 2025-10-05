@@ -4138,6 +4138,7 @@ const ConseilsExclusifsPage = () => {
       'dollar américain (usd)': t('american_dollar_usd'),
       'yen japonais (jpy)': t('japanese_yen_jpy'),
       'euro (eur)': t('euro_eur'),
+      'livre sterling (gbp)': t('british_pound_gbp'),
       // Langues
       'anglais': t('english_language'),
       'français': t('french_language'),
