@@ -4907,5 +4907,7 @@ def main_cultural():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "stability":
         sys.exit(main_stability())
+    elif len(sys.argv) > 1 and sys.argv[1] == "cultural":
+        sys.exit(main_cultural())
     else:
         sys.exit(main())
