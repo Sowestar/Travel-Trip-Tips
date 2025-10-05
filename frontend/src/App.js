@@ -4216,7 +4216,7 @@ const ConseilsExclusifsPage = () => {
                       <div className="text-center p-3 bg-blue-50 rounded-lg">
                         <div className="text-2xl mb-1">☁️</div>
                         <div className="text-sm text-gray-600">{t('condition')}</div>
-                        <div className="font-medium text-blue-600 text-sm">{weatherInfo.current?.condition}</div>
+                        <div className="font-medium text-blue-600 text-sm">{translateWeatherCondition(weatherInfo.current?.condition)}</div>
                       </div>
                       <div className="text-center p-3 bg-blue-50 rounded-lg">
                         <div className="text-2xl mb-1">💧</div>
