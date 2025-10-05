@@ -380,6 +380,12 @@ const translations = {
     "stay_aware_environment": "Stay aware of your surroundings, especially at night",
     "use_official_transport": "Use official taxis or rideshare apps",
     "emergency_911": "Emergency number: 911",
+    "american_dollar_usd": "American Dollar (USD)",
+    "english_language": "English", 
+    "french_language": "French",
+    "spanish_language": "Spanish",
+    "german_language": "German",
+    "nyc_tipping_advice": "18-20% in restaurants, 1-2$ per drink in bars",
     
     // === TRANSPORT MODES ===
     "on_foot": "On foot",
