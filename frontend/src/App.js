@@ -3977,7 +3977,7 @@ const CostOfLivingChart = ({ costData, t, destination }) => {
       {/* Titre impactant */}
       <div className="text-center mb-6">
         <h3 className="text-2xl font-bold text-gray-900 mb-2">
-          Coût de la vie : {destination} vs France
+          {t('cost_of_living')} : {destination} {t('vs_france')}
         </h3>
       </div>
 
