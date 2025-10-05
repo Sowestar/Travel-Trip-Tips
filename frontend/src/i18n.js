@@ -774,7 +774,7 @@ const translations = {
     "restaurants": "Restaurants", 
     "housing": "Wohnen",
     "groceries": "Lebensmittel",
-    "index": "Index"
+    "index": "Index",
     
     // === CULTURAL TIPS ===
     "cultural_tips": "Kulturelle Tipps",
