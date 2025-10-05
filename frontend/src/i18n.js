@@ -1404,7 +1404,9 @@ export const translations = {
     "home.title": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
     "ttt.boutique": "TTT-Shop"
   }
-    "premium.local_restaurants": "Restaurantes locales",
+};
+
+import i18n from 'i18next';
     "premium.street_food": "Comida callejera",
     "premium.wines_vineyards": "Vinos y viñedos",
     "premium.craft_beers_breweries": "Cervezas artesanales / cervecerías",
