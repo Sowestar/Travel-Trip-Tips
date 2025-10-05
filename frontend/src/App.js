@@ -4232,7 +4232,13 @@ const ConseilsExclusifsPage = () => {
                   </div>
 
                   {/* Graphiques météo */}
-                  <WeatherChart weatherData={weatherInfo} t={t} destination={destination} />
+                  <WeatherChart 
+                    weatherData={weatherInfo} 
+                    t={t} 
+                    destination={destination} 
+                    translateWeatherCondition={translateWeatherCondition}
+                    translateForecastDay={translateForecastDay}
+                  />
                 </div>
               ) : (
                 <div className="text-center text-gray-500 py-8">
