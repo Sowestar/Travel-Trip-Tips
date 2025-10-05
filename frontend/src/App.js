@@ -3991,7 +3991,7 @@ const CostOfLivingChart = ({ costData, t, destination }) => {
       {/* Comparaison par catégorie avec jauges radiales */}
       <div>
         <h4 className="text-lg font-semibold mb-4 text-center text-gray-800">
-          Comparaison par catégorie
+          {t('comparison_by_category')}
         </h4>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {costCategories.map((category, index) => (
