@@ -3521,7 +3521,7 @@ const ResultsPage = () => {
 };
 
 // Composants graphiques refondus pour les données météo
-const WeatherChart = ({ weatherData, t, destination }) => {
+const WeatherChart = ({ weatherData, t, destination, translateWeatherCondition, translateForecastDay }) => {
   if (!weatherData) return null;
 
   return (
