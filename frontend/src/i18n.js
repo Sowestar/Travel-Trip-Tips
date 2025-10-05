@@ -506,6 +506,16 @@ const translations = {
     "temperature_precipitation_monthly": "Temperatura y precipitación mensual",
     "annual_climate_overview": "Resumen climático anual",
     
+    // === WEATHER CONDITIONS ===
+    "sunny": "Soleado",
+    "rainy": "Lluvioso", 
+    "cloudy": "Nublado",
+    "partly_cloudy": "Parcialmente Nublado",
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "day_after_tomorrow": "Pasado mañana",
+    "local_time": "Hora local",
+    
     // === COST OF LIVING ===
     "cost_of_living": "Costo de Vida",
     "cost_data_unavailable": "Datos del costo de vida no disponibles",
