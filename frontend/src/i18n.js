@@ -1,3 +1,6 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
 // Traductions organisées pour compatibilité et performance optimale
 export const translations = {
   fr: {
@@ -44,37 +47,40 @@ export const translations = {
     "common.popular": "Populaire",
     "common.recommended": "Recommandé",
     
-    // === PAGE "NOS CONSEILS EXCLUSIFS" ===
-    "exclusive_tips.title": "Nos conseils exclusifs",
-    "exclusive_tips.subtitle": "Découvrez nos recommandations d'experts",
-    "exclusive_tips.weather_climate": "Météo et climat",
-    "exclusive_tips.cost_of_living": "Coût de la vie",
-    "exclusive_tips.cultural_tips": "Conseils culturels",
-    "exclusive_tips.safety_tips": "Conseils sécurité",
+    // === TTT SYSTEM ===
+    "ttt.boutique": "Boutique TTT",
+    "ttt.remaining": "TTT restants", 
+    "ttt.buy_credits_simple": "Acheter des crédits TTT",
+    "upgrade_to_premium": "Passer à Premium",
+    "inspiring_destinations": "Destinations inspirantes",
+    "ttt_boutique": "Boutique TTT",
+    "ttt_remaining": "TTT restants",
+    "buy_credits_simple": "Acheter des crédits TTT",
     
-    // === PAGE GÉNÉRATION D'ACTIVITÉS ===
+    // === TRADUCTIONS MANQUANTES EXISTANTES ===
+    "exclusive_tips": "Nos conseils exclusifs",
+    "exclusive_tips_button": "Nos conseils exclusifs",
+    "loading_exclusive_tips": "Chargement des conseils exclusifs...",
+    "detailed_data_visualizations": "Visualisations de données détaillées",
+    
+    // === FORMULAIRES DE QUALIFICATION ===
+    "tell_about_you": "Parlez-nous de vous",
+    "personalize_experience": "Personnalisez votre expérience de voyage",
+    "travel_type": "Type de voyage",
+    "preferred_transport": "Transport préféré",
+    "travel_with_children": "Voyagez-vous avec des enfants ?",
+    "solo": "Solo",
+    "couple": "En couple", 
+    "family": "En famille",
+    "group": "En groupe",
+    
+    // === GÉNÉRATION D'ACTIVITÉS ===
     "generation.in_progress": "Génération en cours...",
     "generation.activities": "Génération des activités personnalisées...",
     "generation.ai_analysis": "Analyse IA",
     "generation.hd_images": "Images HD",
     "generation.finalization": "Finalisation",
     "generation.progress": "{percent}% terminé",
-    "generation.please_wait": "Veuillez patienter pendant que nous créons votre expérience unique",
-    
-    // === FORMULAIRES DE QUALIFICATION (FILTRES STANDARDS) ===
-    "tell_about_you": "Parlez-nous de vous",
-    "personalize_experience": "Personnalisez votre expérience de voyage",
-    "travel_type": "Type de voyage",
-    "preferred_transport": "Transport préféré",
-    "travel_with_children": "Voyagez-vous avec des enfants ?",
-    "interests_selection": "Sélectionnez vos centres d'intérêt",
-    "optional_info": "Informations optionnelles",
-    
-    // === TYPES DE VOYAGE ===
-    "solo": "Solo",
-    "couple": "En couple", 
-    "family": "En famille",
-    "group": "En groupe",
     
     // === FILTRES PREMIUM - CATÉGORIES PRINCIPALES (10 CATÉGORIES) ===
     "premium.culture_heritage": "Culture et patrimoine",
@@ -161,7 +167,8 @@ export const translations = {
     "premium.digital_nomads": "Digital nomads (espaces de coworking, cafés connectés)",
     "premium.sustainable_experiences": "Expériences durables / responsables",
     "premium.photography_tours": "Voyages photographiques", 
-    "premium.road_trips": "Road trips (voiture, van, moto)",
+    "premium.road_trips": "Road trips (voiture, van, moto)"
+  },
     
     // === TTT SYSTEM ===
     "ttt.boutique": "Boutique TTT",
