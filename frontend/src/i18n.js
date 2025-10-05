@@ -1403,8 +1403,7 @@ export const translations = {
     "premium.new_traveler_profiles": "Neue Reiseprofile",
     "home.title": "Entdecken Sie einzigartige Erlebnisse, die auf Ihre Reisewünsche zugeschnitten sind",
     "ttt.boutique": "TTT-Shop"
-    
-    // Gastronomía y bebidas (6 subcategorías)
+  }
     "premium.local_restaurants": "Restaurantes locales",
     "premium.street_food": "Comida callejera",
     "premium.wines_vineyards": "Vinos y viñedos",
