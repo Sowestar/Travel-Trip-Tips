@@ -1387,10 +1387,11 @@ export const translations = {
     "premium.new_traveler_profiles": "Nuevos perfiles de viajero",
     "home.title": "Descubre experiencias únicas adaptadas a tus deseos de viaje",
     "ttt.boutique": "Tienda TTT"
-    
-    // === SOUS-CATÉGORIES PREMIUM COMPLÈTES (54 SOUS-CATÉGORIES) ===
-    // Cultura y patrimonio (7 subcategorías)
-    "premium.museums_exhibitions": "Museos y exposiciones",
+  },
+  
+  de: {
+    // === FILTRES PREMIUM - CATÉGORIES PRINCIPALES ===  
+    "premium.culture_heritage": "Kultur & Erbe",
     "premium.historical_monuments": "Monumentos históricos",
     "premium.architecture": "Arquitectura",
     "premium.art_design": "Arte y diseño",
