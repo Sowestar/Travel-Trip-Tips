@@ -465,6 +465,40 @@ const translations = {
     "ttt_remaining": "TTT restantes",
     "buy_credits_simple": "Comprar créditos TTT",
     
+    // === WEATHER & CLIMATE ===
+    "weather": "Tiempo",
+    "annual_climate": "Clima Anual",
+    "current_conditions": "Condiciones Actuales",
+    "temperature": "Temperatura",
+    "temperature_celsius": "Temperatura (°C)",
+    "condition": "Condición",
+    "humidity": "Humedad",
+    "wind": "Viento",
+    "forecast": "Pronóstico",
+    "best_months": "Mejores Meses",
+    "rainy_season": "Temporada de Lluvias",
+    "weather_recommendations": "Recomendaciones Meteorológicas",
+    "weather_data_unavailable": "Datos meteorológicos no disponibles",
+    "precipitation_mm": "Precipitación (mm)",
+    "windproof_clothing": "Ropa cortavientos",
+    "ideal_conditions_to_visit": "Condiciones ideales para visitar",
+    "heavy_rainfall_period": "Período de fuertes precipitaciones",
+    "temperature_precipitation_monthly": "Temperatura y precipitación mensual",
+    "annual_climate_overview": "Resumen climático anual",
+    
+    // === COST OF LIVING ===
+    "cost_of_living": "Costo de Vida",
+    "cost_data_unavailable": "Datos del costo de vida no disponibles",
+    
+    // === CULTURAL TIPS ===
+    "cultural_tips": "Consejos Culturales",
+    "currency": "Moneda",
+    "language": "Idioma",
+    "tipping": "Propinas",
+    "safety": "Seguridad",
+    "good_to_know": "Bueno Saber",
+    "safety_tips": "Consejos de Seguridad",
+    
     // === MODOS DE TRANSPORTE ===
     "on_foot": "A pie",
     "bike": "Bicicleta",
