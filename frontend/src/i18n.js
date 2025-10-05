@@ -718,6 +718,16 @@ const translations = {
     "temperature_precipitation_monthly": "Monatliche Temperatur und Niederschlag",
     "annual_climate_overview": "Jährlicher Klimaüberblick",
     
+    // === WEATHER CONDITIONS ===
+    "sunny": "Sonnig",
+    "rainy": "Regnerisch", 
+    "cloudy": "Bewölkt",
+    "partly_cloudy": "Teilweise Bewölkt",
+    "today": "Heute",
+    "tomorrow": "Morgen",
+    "day_after_tomorrow": "Übermorgen",
+    "local_time": "Ortszeit",
+    
     // === COST OF LIVING ===
     "cost_of_living": "Lebenshaltungskosten",
     "cost_data_unavailable": "Lebenshaltungskosten-Daten nicht verfügbar",
