@@ -403,6 +403,7 @@ const translations = {
     "american_dollar_usd": "American Dollar (USD)",
     "japanese_yen_jpy": "Japanese Yen (JPY)",
     "euro_eur": "Euro (EUR)",
+    "british_pound_gbp": "British Pound (GBP)",
     "english_language": "English", 
     "french_language": "French",
     "spanish_language": "Spanish",
