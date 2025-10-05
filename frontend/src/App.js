@@ -4090,6 +4090,13 @@ const ConseilsExclusifsPage = () => {
     loadAllData();
   }, []);
 
+  // Recharger les données si la langue change
+  useEffect(() => {
+    if (destination) {
+      loadAllData();
+    }
+  }, [i18n.language]);
+
   const loadAllData = async () => {
     try {
       const storedDestination = localStorage.getItem('triptease_destination');
