@@ -3600,7 +3600,7 @@ const WeatherChart = ({ weatherData, t, destination }) => {
                 )) || []}
               </div>
               <p className="text-blue-600 text-sm mt-3">
-                Période de fortes précipitations
+                {t('heavy_rainfall_period')}
               </p>
             </div>
           </div>
