@@ -3943,28 +3943,28 @@ const CostOfLivingChart = ({ costData, t, destination }) => {
   // Données pour les jauges radiales
   const costCategories = [
     { 
-      name: 'Global', 
+      name: t('global'), 
       value: costData.cost_index, 
       comparison: costData.comparison_to_origin?.overall || '0%',
       icon: '🌍',
       color: '#3b82f6'
     },
     { 
-      name: 'Restaurants', 
+      name: t('restaurants'), 
       value: costData.restaurant_price_index, 
       comparison: costData.comparison_to_origin?.restaurant || '0%',
       icon: '🍽️',
       color: '#f59e0b'
     },
     { 
-      name: 'Logement', 
+      name: t('housing'), 
       value: costData.rent_index, 
       comparison: costData.comparison_to_origin?.rent || '0%',
       icon: '🏠',
       color: '#10b981'
     },
     { 
-      name: 'Courses', 
+      name: t('groceries'), 
       value: costData.groceries_index, 
       comparison: costData.comparison_to_origin?.groceries || '0%',
       icon: '🛒',
