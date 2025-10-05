@@ -1246,14 +1246,14 @@ body {
   font-size: 14px;
 }
 
-/* Body padding for fixed header */
+/* Body padding - Header supprimé donc plus de padding-top */
 body {
-  padding-top: 80px;
+  padding-top: 0px; /* Header supprimé */
 }
 
 @media (max-width: 768px) {
   body {
-    padding-top: 70px;
+    padding-top: 0px; /* Header supprimé */ 
     padding-bottom: 90px; /* For mobile nav */
   }
   
