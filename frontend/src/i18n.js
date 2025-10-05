@@ -673,6 +673,7 @@ const translations = {
     "japanese_yen_jpy": "Yen japonés (JPY)",
     "euro_eur": "Euro (EUR)",
     "british_pound_gbp": "Libra esterlina (GBP)",
+    "british_pound_gbp": "Libra esterlina (GBP)",
     "english_language": "Inglés", 
     "french_language": "Francés",
     "spanish_language": "Español",
