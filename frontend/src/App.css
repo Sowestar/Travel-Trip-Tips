@@ -1600,7 +1600,44 @@ body {
 
 /* Remove old body padding and add new one for modern nav */
 body {
-  padding-bottom: 80px !important; /* For modern bottom nav */
+  padding-bottom: 90px !important; /* For modern bottom nav - increased */
+}
+
+/* Mobile optimizations for activity generation */
+@media (max-width: 768px) {
+  /* Activity generation progress steps better alignment */
+  .grid-cols-3.gap-4.text-sm {
+    gap: 8px !important;
+    margin: 0 -4px;
+  }
+  
+  .grid-cols-3 > div {
+    padding: 12px 8px !important;
+    font-size: 10px !important;
+  }
+  
+  /* Better alignment for filter buttons */
+  .flex.flex-wrap.gap-2 > button {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  /* Activity cards better mobile spacing */
+  .activity-card {
+    margin-bottom: 16px;
+  }
+  
+  /* Ensure nothing overlaps the bottom navigation */
+  .fixed,
+  .sticky {
+    z-index: 9998 !important;
+  }
+  
+  .modern-bottom-nav {
+    z-index: 9999 !important;
+  }
 }
 
 /* Mobile Navigation Enhancements */
