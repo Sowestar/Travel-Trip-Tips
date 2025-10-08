@@ -3387,7 +3387,7 @@ const ResultsPage = () => {
           <p className="text-gray-600">
             {localStorage.getItem('triptease_destination')} • {displayedActivities.length} {t('activities_found')}
           </p>
-          <div className="flex gap-4 justify-center mt-4">
+          <div className="flex flex-wrap gap-3 justify-center items-center mt-4 px-2">
             <Button
               onClick={() => navigate('/')}
               variant="outline"
