@@ -2797,7 +2797,8 @@ const ProfilePage = () => {
         <AdMobBanner type="top-mobile" position="top-mobile" />
       </div>
       
-      <BackButton onClick={() => navigate('/')} />
+      {/* BackButton supprimé - redondant avec barre navigation du bas */}
+      {/* <BackButton onClick={() => navigate('/')} /> */}
       <LanguageSelector />
       
       <div className="container mx-auto px-4 py-8">
