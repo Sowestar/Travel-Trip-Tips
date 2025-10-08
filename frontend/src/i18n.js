@@ -1006,7 +1006,8 @@ const translations = {
     "walking": "Zu Fuß",
     "cycling": "Radfahren",
     "driving": "Autofahren",
-    "transit": "Öffentliche Verkehrsmittel",
+    "transit": "Öffentliche Verkehrsmittel", 
+    "view_on_map": "Auf Karte anzeigen",
     
     // === WEATHER & CLIMATE ===
     "weather": "Wetter",
