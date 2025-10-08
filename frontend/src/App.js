@@ -2638,7 +2638,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'détente', 
-      label: t('relaxation_wellness'), 
+      label: t('premium.relaxation_wellness'), 
       icon: '😌', 
       className: 'interest-détente',
       subcategories: [
