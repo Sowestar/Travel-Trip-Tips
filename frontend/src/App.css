@@ -1347,11 +1347,27 @@ body {
 .action-btn-history {
   background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
   color: white;
+  /* Amélioration du centrage pour mobile */
+  justify-content: center;
+  text-align: center;
+  margin: 0 auto;
 }
 
 .action-btn-history:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+}
+
+/* Centrage spécifique du contenu du bouton History */
+.action-btn-history .action-btn-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-btn-history .action-btn-icon {
+  margin: 0 auto;
 }
 
 .action-btn-icon {
