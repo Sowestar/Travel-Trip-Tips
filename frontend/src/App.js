@@ -2618,7 +2618,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'nature', 
-      label: t('nature_outdoors'), 
+      label: t('premium.nature_outdoors'), 
       icon: '🌿', 
       className: 'interest-nature',
       subcategories: [
