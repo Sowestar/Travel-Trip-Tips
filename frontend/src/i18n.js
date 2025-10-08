@@ -95,6 +95,7 @@ const translations = {
     "cycling": "Vélo", 
     "driving": "Voiture",
     "transit": "Transports en commun",
+    "view_on_map": "Voir sur la carte",
     
     // === WEATHER & CLIMATE ===
     "weather": "Météo",
