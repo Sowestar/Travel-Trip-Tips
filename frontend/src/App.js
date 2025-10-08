@@ -2628,7 +2628,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'sport', 
-      label: t('sports_adventure'), 
+      label: t('premium.sports_adventure'), 
       icon: '🏋️‍♂️', 
       className: 'interest-sport',
       subcategories: [
