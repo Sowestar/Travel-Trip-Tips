@@ -1619,6 +1619,56 @@ body {
   padding-bottom: 90px !important; /* For modern bottom nav - increased */
 }
 
+/* Improved button alignment and responsive design */
+.flex-wrap.justify-center {
+  /* Ensure buttons center properly when wrapping to new lines */
+  align-content: center;
+}
+
+/* Mobile button improvements */
+@media (max-width: 768px) {
+  /* Activity page buttons - prevent overflow and center properly */
+  .flex.gap-4.justify-center.mt-4 {
+    gap: 8px !important;
+    padding: 0 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* Premium activities display buttons */
+  .flex.gap-2 {
+    gap: 6px !important;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  /* Ensure buttons don't exceed viewport width */
+  .flex.gap-2 > button,
+  .flex.gap-4 > button {
+    min-width: 0;
+    flex-shrink: 1;
+    max-width: calc(50vw - 24px); /* Prevent buttons from being too wide */
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  
+  /* For very long text buttons, allow wrapping */
+  .flex.gap-2 > button > span,
+  .flex.gap-4 > button > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  /* Special handling for exclusive tips button */
+  button.bg-gradient-to-r {
+    max-width: calc(100vw - 32px);
+    min-width: 200px;
+  }
+}
+
 /* Mobile optimizations for activity generation */
 @media (max-width: 768px) {
   /* Activity generation progress steps better alignment */
