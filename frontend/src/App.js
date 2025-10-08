@@ -3114,7 +3114,7 @@ const ResultsPage = () => {
       // 🚀 OPTIMISATION UX : Loading progressif avec messages
       setLoading(true);
       setLoadingProgress(10);
-      setLoadingMessage('🧠 Génération des activités personnalisées...');
+      setLoadingMessage(`🧠 ${t('generating_personalized_activities')}`);
       
       console.log('🚀 PERFORMANCE: Starting optimized activity generation');
       console.log('Destination:', destination);
