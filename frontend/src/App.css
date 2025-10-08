@@ -1472,22 +1472,25 @@ body {
   left: 0;
   right: 0;
   width: 100%;
-  height: 70px;
+  height: 80px; /* Increased height for better touch targets */
   background: white;
   border-top: 1px solid #e5e7eb;
   z-index: 9999; /* Z-index élevé comme demandé */
   box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
   padding: 8px 0;
+  /* Ensure it stays above all content */
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
 }
 
 .modern-bottom-nav-content {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-evenly; /* More even distribution */
   align-items: center;
   height: 100%;
   max-width: 100%;
   margin: 0 auto;
-  padding: 0 8px;
+  padding: 0 12px; /* Increased padding for better spacing */
 }
 
 .modern-nav-btn {
