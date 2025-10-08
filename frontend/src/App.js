@@ -2668,7 +2668,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'shopping', 
-      label: t('shopping_lifestyle'), 
+      label: t('premium.shopping_lifestyle'), 
       icon: '💸', 
       className: 'interest-shopping',
       subcategories: [
