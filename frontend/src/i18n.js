@@ -703,6 +703,7 @@ const translations = {
     "cycling": "Ciclismo",
     "driving": "Conducir",
     "transit": "Transporte público",
+    "view_on_map": "Ver en el mapa",
     
     // === WEATHER & CLIMATE ===
     "weather": "Tiempo",
