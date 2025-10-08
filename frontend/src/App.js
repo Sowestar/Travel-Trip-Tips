@@ -2648,7 +2648,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'vie nocturne', 
-      label: t('nightlife_entertainment'), 
+      label: t('premium.nightlife_entertainment'), 
       icon: '🌙', 
       className: 'interest-vie-nocturne',
       subcategories: [
