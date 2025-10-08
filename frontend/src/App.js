@@ -2658,7 +2658,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'famille', 
-      label: t('family_children'), 
+      label: t('premium.family_children'), 
       icon: '👨‍👩‍👧', 
       className: 'interest-famille',
       subcategories: [
