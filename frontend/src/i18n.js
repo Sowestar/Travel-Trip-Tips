@@ -691,6 +691,16 @@ const translations = {
     "generation.ai_analysis": "Análisis IA",
     "generation.hd_images": "Imágenes HD", 
     "generation.finalization": "Finalización",
+    "travel_with_children": "¿Viajas con niños?",
+    "preferred_transport": "Transporte preferido",
+    "travel_type": "Tipo de viaje",
+    "interests": "Intereses", 
+    "culture_heritage": "Cultura y patrimonio",
+    "gastronomy_drinks": "Gastronomía y bebidas",
+    "walking": "Caminar",
+    "cycling": "Ciclismo",
+    "driving": "Conducir",
+    "transit": "Transporte público",
     
     // === WEATHER & CLIMATE ===
     "weather": "Tiempo",
