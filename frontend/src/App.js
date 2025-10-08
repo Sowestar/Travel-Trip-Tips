@@ -2678,7 +2678,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'expériences locales', 
-      label: t('local_experiences'), 
+      label: t('premium.local_immersive'), 
       icon: '🚜', 
       className: 'interest-experiences',
       subcategories: [
