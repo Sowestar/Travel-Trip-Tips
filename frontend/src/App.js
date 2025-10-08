@@ -2921,19 +2921,19 @@ const ProfilePage = () => {
                       </div>
                     </div>
 
-                    {/* Advanced Search Button for Premium Users */}
-                    <div className="text-center mb-6">
+                    {/* Advanced Search Button for Premium Users - Centré et responsive */}
+                    <div className="flex flex-col items-center justify-center w-full mb-6 mt-4">
                       <Button
                         type="button"
                         onClick={() => setShowAdvancedSearch(true)}
-                        className="inline-flex items-center gap-3 px-8 py-4 text-lg font-bold bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+                        className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 md:px-8 py-3 md:py-4 text-base md:text-lg font-bold bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 max-w-xs md:max-w-md w-full"
                       >
-                        <Crown className="h-6 w-6" />
-                        <Filter className="h-6 w-6" />
-                        <span>{t('premium_advanced_search')}</span>
-                        <Sparkles className="h-6 w-6" />
+                        <Crown className="h-5 w-5 md:h-6 md:w-6 flex-shrink-0" />
+                        <Filter className="h-5 w-5 md:h-6 md:w-6 flex-shrink-0" />
+                        <span className="text-center">{t('premium_advanced_search')}</span>
+                        <Sparkles className="h-5 w-5 md:h-6 md:w-6 flex-shrink-0" />
                       </Button>
-                      <p className="text-sm text-gray-600 mt-3 font-medium">
+                      <p className="text-xs md:text-sm text-gray-600 mt-2 md:mt-3 font-medium text-center max-w-xs md:max-w-md">
                         ✨ {t('advanced_filters_off_beaten_path')}
                       </p>
                     </div>
