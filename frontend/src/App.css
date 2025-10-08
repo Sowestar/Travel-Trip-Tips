@@ -1555,20 +1555,25 @@ body {
 }
 
 .modern-nav-icon {
-  font-size: 20px;
-  margin-bottom: 2px;
+  font-size: 22px; /* Slightly larger for better visibility */
+  margin-bottom: 4px; /* More space between icon and label */
   line-height: 1;
+  display: block;
 }
 
 .modern-nav-label {
   font-size: 10px;
   font-weight: 600;
   text-align: center;
-  line-height: 1.2;
+  line-height: 1.1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
+  display: block;
+  /* Better text rendering on mobile */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Responsive adjustments */
