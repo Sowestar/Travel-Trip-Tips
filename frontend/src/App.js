@@ -2933,7 +2933,7 @@ const ProfilePage = () => {
                         <Sparkles className="h-6 w-6" />
                       </Button>
                       <p className="text-sm text-gray-600 mt-3 font-medium">
-                        ✨ Filtres avancés et expériences hors des sentiers battus
+                        ✨ {t('advanced_filters_off_beaten_path')}
                       </p>
                     </div>
 
