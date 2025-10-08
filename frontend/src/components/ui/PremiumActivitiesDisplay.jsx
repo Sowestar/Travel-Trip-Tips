@@ -100,9 +100,9 @@ const PremiumActivitiesDisplay = ({
         </Card>
       )}
 
-      {/* View Mode Selector */}
-      <div className="flex items-center justify-between">
-        <div className="flex gap-2">
+      {/* View Mode Selector - Amélioré pour mobile */}
+      <div className="flex items-center justify-center mb-4">
+        <div className="flex flex-wrap justify-center gap-2 max-w-full">
           <Button
             variant={viewMode === 'sections' ? 'default' : 'outline'}
             size="sm"
