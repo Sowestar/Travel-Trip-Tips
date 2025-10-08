@@ -667,6 +667,10 @@ const translations = {
     "personalized_activities": "Actividades personalizadas",
     "generating_personalized_activities": "Generando actividades personalizadas...",
     "detailed_data_visualizations": "Visualizaciones de datos detalladas",
+    "generation.in_progress": "Generación en curso",
+    "generation.ai_analysis": "Análisis IA",
+    "generation.hd_images": "Imágenes HD", 
+    "generation.finalization": "Finalización",
     
     // === WEATHER & CLIMATE ===
     "weather": "Tiempo",
