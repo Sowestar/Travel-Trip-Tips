@@ -2688,7 +2688,7 @@ const ProfilePage = () => {
     },
     { 
       id: 'digital nomads', 
-      label: t('new_traveler_profiles'), 
+      label: t('premium.new_traveler_profiles'), 
       icon: '🧑‍💻', 
       className: 'interest-digital',
       subcategories: [
