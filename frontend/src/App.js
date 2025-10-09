@@ -2547,7 +2547,7 @@ const AdvancedWeatherInfo = ({ weatherInfo, destination, localTime, t }) => {
                   <div className="flex justify-between">
                     <span className="text-gray-600">Températures :</span>
                     <span className="font-medium">
-                      Été {climate_info.average_temp_range.summer} • Hiver {climate_info.average_temp_range.winter}
+                      {t('summer')} {climate_info.average_temp_range.summer} • {t('winter')} {climate_info.average_temp_range.winter}
                     </span>
                   </div>
                 )}
