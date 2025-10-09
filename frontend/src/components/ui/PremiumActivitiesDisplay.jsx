@@ -324,10 +324,10 @@ const PremiumActivitiesDisplay = ({
                 <Crown className="h-8 w-8 text-yellow-600" />
                 <div>
                   <h3 className="font-medium text-yellow-800">
-                    Débloquez la vue Premium
+                    {t('unlock_premium_view')}
                   </h3>
                   <p className="text-sm text-yellow-700">
-                    Découvrez nos activités hors des sentiers battus et obtenez des scores d'authenticité
+                    {t('discover_off_beaten_path_activities')}
                   </p>
                 </div>
               </div>
