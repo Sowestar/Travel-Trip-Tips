@@ -552,7 +552,7 @@
 
 ## test_plan:
   current_focus:
-    - "TTT.2 PDF fixes backend verification completed - all backend services stable"
+    - "TTT.3 PDF Translation Fixes Verification"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
