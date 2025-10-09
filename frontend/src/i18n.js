@@ -97,6 +97,9 @@ const translations = {
     "transit": "Transports en commun",
     "view_on_map": "Voir sur la carte",
     "activities_ready": "Activités prêtes !",
+    "unlock_premium_view": "Débloquez la vue Premium",
+    "discover_off_beaten_path_activities": "Découvrez nos activités hors des sentiers battus et obtenez des scores d'authenticité",
+    "upgrade_to_premium": "Passer à Premium",
     
     // === WEATHER & CLIMATE ===
     "weather": "Météo",
