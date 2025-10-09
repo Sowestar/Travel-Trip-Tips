@@ -100,6 +100,10 @@ const translations = {
     "unlock_premium_view": "Débloquez la vue Premium",
     "discover_off_beaten_path_activities": "Découvrez nos activités hors des sentiers battus et obtenez des scores d'authenticité",
     "upgrade_to_premium": "Passer à Premium",
+    "spring": "Printemps",
+    "summer": "Été", 
+    "autumn": "Automne",
+    "winter": "Hiver",
     
     // === WEATHER & CLIMATE ===
     "weather": "Météo",
