@@ -1010,7 +1010,8 @@ const translations = {
     "cycling": "Radfahren",
     "driving": "Autofahren",
     "transit": "Öffentliche Verkehrsmittel", 
-    "view_on_map": "Auf Karte anzeigen",
+    "view_on_map": "Auf Karte anzeigen", 
+    "activities_ready": "Aktivitäten bereit!",
     
     // === WEATHER & CLIMATE ===
     "weather": "Wetter",
