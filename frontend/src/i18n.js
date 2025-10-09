@@ -401,6 +401,7 @@ const translations = {
     "driving": "Driving", 
     "transit": "Public transit", 
     "view_on_map": "View on map",
+    "activities_ready": "Activities ready!",
     
     // === WEATHER & CLIMATE ===
     "weather": "Weather",
