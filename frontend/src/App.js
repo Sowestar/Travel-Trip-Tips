@@ -3168,7 +3168,7 @@ const ResultsPage = () => {
       console.log(`📊 Image Quality: ${unsplashCount}/${activitiesData.length} Unsplash, ${cacheBustCount}/${activitiesData.length} cache-bust`);
       
       setLoadingProgress(100);
-      setLoadingMessage('✅ Activités prêtes !');
+      setLoadingMessage(`✅ ${t('activities_ready')}`);
       
       // 🚀 OPTIMISATION UX : Affichage progressif des activités
       activities.current = activitiesData;
