@@ -332,7 +332,7 @@ const PremiumActivitiesDisplay = ({
                 </div>
               </div>
               <Button className="bg-yellow-600 hover:bg-yellow-700">
-                Passer à Premium
+                {t('upgrade_to_premium')}
               </Button>
             </CardContent>
           </Card>
