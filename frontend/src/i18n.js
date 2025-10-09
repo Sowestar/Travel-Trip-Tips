@@ -1043,6 +1043,7 @@ const translations = {
     "summer": "Sommer", 
     "autumn": "Herbst",
     "winter": "Winter",
+    "ai_recommendations": "KI-Empfehlungen",
     
     // === WEATHER & CLIMATE ===
     "weather": "Wetter",
