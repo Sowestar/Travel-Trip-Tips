@@ -405,6 +405,9 @@ const translations = {
     "transit": "Public transit", 
     "view_on_map": "View on map",
     "activities_ready": "Activities ready!",
+    "unlock_premium_view": "Unlock Premium view",
+    "discover_off_beaten_path_activities": "Discover our off-the-beaten-path activities and get authenticity scores",
+    "upgrade_to_premium": "Upgrade to Premium",
     
     // === WEATHER & CLIMATE ===
     "weather": "Weather",
