@@ -408,6 +408,10 @@ const translations = {
     "unlock_premium_view": "Unlock Premium view",
     "discover_off_beaten_path_activities": "Discover our off-the-beaten-path activities and get authenticity scores",
     "upgrade_to_premium": "Upgrade to Premium",
+    "spring": "Spring",
+    "summer": "Summer",
+    "autumn": "Autumn",
+    "winter": "Winter",
     
     // === WEATHER & CLIMATE ===
     "weather": "Weather",
