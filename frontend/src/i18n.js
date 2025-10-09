@@ -417,6 +417,7 @@ const translations = {
     "summer": "Summer",
     "autumn": "Autumn",
     "winter": "Winter",
+    "ai_recommendations": "AI Recommendations",
     
     // === WEATHER & CLIMATE ===
     "weather": "Weather",
