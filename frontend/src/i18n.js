@@ -713,6 +713,9 @@ const translations = {
     "transit": "Transporte público",
     "view_on_map": "Ver en el mapa",
     "activities_ready": "¡Actividades listas!",
+    "unlock_premium_view": "Desbloquea la vista Premium",
+    "discover_off_beaten_path_activities": "Descubre nuestras actividades fuera de los caminos trillados y obtén puntuaciones de autenticidad",
+    "upgrade_to_premium": "Pasar a Premium",
     
     // === WEATHER & CLIMATE ===
     "weather": "Tiempo",
