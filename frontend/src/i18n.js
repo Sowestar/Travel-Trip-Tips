@@ -730,6 +730,7 @@ const translations = {
     "summer": "Verano",
     "autumn": "Otoño", 
     "winter": "Invierno",
+    "ai_recommendations": "Recomendaciones IA",
     
     // === WEATHER & CLIMATE ===
     "weather": "Tiempo",
