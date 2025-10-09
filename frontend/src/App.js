@@ -3388,13 +3388,7 @@ const ResultsPage = () => {
             {localStorage.getItem('triptease_destination')} • {displayedActivities.length} {t('activities_found')}
           </p>
           <div className="flex flex-wrap gap-3 justify-center items-center mt-4 px-2">
-            <Button
-              onClick={() => navigate('/')}
-              variant="outline"
-              className="btn-secondary"
-            >
-              {t('new_search')}
-            </Button>
+            {/* Bouton "new search" supprimé - redondant avec navigation du bas */}
             <Button
               onClick={() => navigate('/conseils-exclusifs')}
               className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center gap-3"
