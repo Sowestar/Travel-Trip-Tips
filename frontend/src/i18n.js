@@ -532,6 +532,12 @@ const translations = {
     "transport": "Public transport",
     "public_transport": "Public transport",
     
+    // === FEEDBACK SYSTEM ===
+    "feedback": "Your feedback",
+    "feedback_simple": "Feedback",
+    "feedback_form": "Feedback form",
+    "share_feedback": "Share your feedback",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unlimited access",
     "exclusive_features": "exclusive features",
