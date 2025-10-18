@@ -1170,6 +1170,12 @@ const translations = {
     "transport": "Öffentliche Verkehrsmittel",
     "public_transport": "Öffentliche Verkehrsmittel",
     
+    // === FEEDBACK-SYSTEM ===
+    "feedback": "Ihr Feedback",
+    "feedback_simple": "Feedback",
+    "feedback_form": "Feedback-Formular",
+    "share_feedback": "Ihr Feedback teilen",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unbegrenzter Zugang",
     "exclusive_features": "exklusive Funktionen",
