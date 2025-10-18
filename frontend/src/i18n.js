@@ -851,6 +851,12 @@ const translations = {
     "transport": "Transporte público",
     "public_transport": "Transporte público",
     
+    // === SISTEMA DE FEEDBACK ===
+    "feedback": "Sus comentarios",
+    "feedback_simple": "Feedback",
+    "feedback_form": "Formulario de feedback",
+    "share_feedback": "Compartir su opinión",
+    
     // === SISTEMA PREMIUM ===
     "unlimited_access": "Acceso ilimitado",
     "exclusive_features": "características exclusivas",
