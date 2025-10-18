@@ -1210,6 +1210,14 @@ const ModernBottomNavigation = ({ userSession }) => {
       action: userStatus.is_premium ? null : () => setShowPremiumModal(true),
       show: !userStatus.is_premium,
       className: 'nav-item-premium-upgrade'
+    },
+    {
+      id: 'feedback',
+      icon: '💬',
+      label: t('feedback'),
+      action: () => setShowFeedbackModal(true),
+      show: true,
+      className: 'nav-item-feedback'
     }
   ];
 
