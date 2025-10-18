@@ -1137,6 +1137,7 @@ const ModernBottomNavigation = ({ userSession }) => {
   const location = useLocation();
   const [showTTTShop, setShowTTTShop] = useState(false);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0 });
 
   useEffect(() => {
