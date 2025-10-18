@@ -1553,6 +1553,8 @@ body {
   flex: 1;
   max-width: 85px; /* Slightly larger for better content */
   text-align: center;
+  position: relative; /* Ensure proper positioning */
+  z-index: 10001; /* Higher z-index for mobile click handling */
 }
 
 .modern-nav-btn:hover {
