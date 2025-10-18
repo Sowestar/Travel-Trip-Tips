@@ -1873,7 +1873,7 @@ body {
   bottom: 0;
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(4px);
-  z-index: 10000;
+  z-index: 10002; /* Increased for better mobile compatibility */
   display: flex;
   align-items: center;
   justify-content: center;
