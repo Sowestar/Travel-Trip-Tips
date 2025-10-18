@@ -213,6 +213,12 @@ const translations = {
     "transport": "Transport en commun",
     "public_transport": "Transport en commun",
     
+    // === FEEDBACK SYSTEM ===
+    "feedback": "Vos retours",
+    "feedback_simple": "Feedback",
+    "feedback_form": "Formulaire de feedback",
+    "share_feedback": "Partager votre avis",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Accès illimité",
     "exclusive_features": "fonctionnalités exclusives",
