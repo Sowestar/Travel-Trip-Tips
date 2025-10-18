@@ -1260,6 +1260,12 @@ const ModernBottomNavigation = ({ userSession }) => {
         onUpgrade={handlePremiumSubscribe}
         userSession={userSession}
       />
+
+      {/* Feedback Modal */}
+      <FeedbackModal 
+        isOpen={showFeedbackModal}
+        onClose={() => setShowFeedbackModal(false)}
+      />
     </>
   );
 };
