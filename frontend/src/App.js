@@ -1234,6 +1234,7 @@ const ModernBottomNavigation = ({ userSession }) => {
             <button
               key={item.id}
               onClick={item.path ? () => navigate(item.path) : item.action}
+              onTouchStart={item.path ? () => navigate(item.path) : item.action} // Add touch support for mobile
               className={`modern-nav-btn ${item.className || ''} ${
                 item.path && isActive(item.path) ? 'modern-nav-btn-active' : ''
               }`}
