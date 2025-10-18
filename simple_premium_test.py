@@ -5,7 +5,7 @@ import json
 
 def test_premium_endpoints():
     """Simple test of Premium endpoints"""
-    base_url = "https://translattravel.preview.emergentagent.com/api"
+    base_url = "https://globe-trotter-ui.preview.emergentagent.com/api"
     
     print("🌟 Testing Premium Features Endpoints")
     print("=" * 50)
