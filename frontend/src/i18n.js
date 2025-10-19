@@ -1429,6 +1429,8 @@ const translations = {
     "upgrade_required": "Upgrade erforderlich",
     "unlock_premium_features": "Premium-Funktionen freischalten",
     "loading": "Laden",
+    "free": "Kostenlos",
+    "unlimited": "Unbegrenzt",
     
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unbegrenzter Zugang",
