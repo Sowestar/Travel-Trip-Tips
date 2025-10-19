@@ -2177,6 +2177,14 @@ const HomePage = () => {
     }
   };
 
+  useEffect(() => {
+    checkAuthStatus();
+    loadInspiringDestinations();
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
+
   const handleLogin = async () => {
     try {
       const response = await axios.get(`${API}/auth/redirect-url`);
