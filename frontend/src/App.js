@@ -834,6 +834,12 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
     }
   };
 
+  useEffect(() => {
+    if (isOpen && userSession) {
+      loadUserStatus();
+    }
+  }, [isOpen, userSession]);
+
   const handlePurchaseTTT = async (amount) => {
     try {
       setLoading(true);
