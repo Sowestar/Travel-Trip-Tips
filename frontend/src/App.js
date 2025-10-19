@@ -1081,12 +1081,6 @@ const ModernBottomNavigation = ({ userSession }) => {
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0 });
 
-  useEffect(() => {
-    if (userSession) {
-      loadUserStatus();
-    }
-  }, [userSession]);
-
   const loadUserStatus = async () => {
     try {
       const response = await axios.get(`${API}/credits/balance/${userSession}`);
@@ -1098,6 +1092,12 @@ const ModernBottomNavigation = ({ userSession }) => {
       console.error('Error loading user status:', error);
     }
   };
+
+  useEffect(() => {
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
 
   const handlePremiumSubscribe = async (type) => {
     try {
