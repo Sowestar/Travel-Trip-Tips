@@ -1253,12 +1253,13 @@ const ModernBottomNavigation = ({ userSession }) => {
         userSession={userSession}
       />
 
-      {/* Premium Modal */}
-      <PremiumPricingModal 
+      {/* Optimized Premium Modal */}
+      <OptimizedPremiumModal 
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
         onUpgrade={handlePremiumSubscribe}
         userSession={userSession}
+        userStatus={userStatus}
       />
 
       {/* Feedback Modal */}
@@ -3094,12 +3095,13 @@ const ProfilePage = () => {
         isAuthenticated={true}
       />
 
-      {/* Premium Modal */}
-      <PremiumPricingModal 
+      {/* Optimized Premium Modal */}
+      <OptimizedPremiumModal 
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
         onUpgrade={handlePremiumSubscribe}
         userSession={userSession}
+        userStatus={userStatus}
       />
 
       {/* TTT Shop Modal */}
@@ -3576,12 +3578,13 @@ const ResultsPage = () => {
         )}
       </div>
       
-      {/* Premium Modal */}
-      <PremiumPricingModal 
+      {/* Optimized Premium Modal */}
+      <OptimizedPremiumModal 
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
         onUpgrade={handlePremiumSubscribe}
         userSession={userSession}
+        userStatus={userStatus}
       />
 
       {/* TTT Shop Modal */}
