@@ -583,6 +583,19 @@ const translations = {
     "monthly_savings": "per month",
     "yearly_savings": "per year (-30%)",
     
+    // === OPTIMIZED PREMIUM MODAL TRANSLATIONS ===
+    "become_premium_member": "Become a Premium Member ✨",
+    "premium_subtitle": "Enjoy unlimited access, ad-free browsing, and exclusive travel features",
+    "premium_feature_unlimited": "Unlimited access to all activities and advanced filters",
+    "premium_feature_itineraries": "Day-by-day itineraries & offline mode", 
+    "premium_feature_no_ads": "100% ad-free experience",
+    "premium_feature_smart": "Smarter and more personalized recommendations",
+    "ttt_credits_section": "You can also purchase TTT credits to keep exploring freely",
+    "upgrade_to_premium_btn": "Upgrade to Premium (€2.99/month)",
+    "buy_ttt_credits_btn": "Buy TTT Credits",
+    "close_btn": "Close",
+    "ttt_credits_remaining": "You have {count} TTT credits remaining this month",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unlimited access",
     "exclusive_features": "exclusive features",
