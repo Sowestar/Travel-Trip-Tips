@@ -806,17 +806,17 @@ else:
 PAYMENT_PACKAGES = {
     "premium_monthly": {
         "name": "Premium Monthly",
-        "amount": 9.99,
+        "amount": 2.99,
         "currency": "eur",
         "type": "subscription",
         "description": "Premium access for 1 month"
     },
     "premium_yearly": {
         "name": "Premium Yearly",
-        "amount": 79.99,
+        "amount": 24.99,
         "currency": "eur", 
         "type": "subscription",
-        "description": "Premium access for 1 year (-33% discount)"
+        "description": "Premium access for 1 year (-30% discount)"
     },
     "ttt_5": {
         "name": "5 TTT Pack",
