@@ -3179,33 +3179,54 @@ body.ttt-modal-open .ttt-shop-modal-container {
   animation: advancedSearchSlideUp 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
 }
 
-/* Premium Advanced Search Modal styling */
+/* Premium Advanced Search Modal styling - Force center positioning */
 .premium-advanced-search-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(8px);
-  z-index: 50000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  animation: modalOverlayFadeIn 0.3s ease-out;
-}
-
-.premium-advanced-search-container {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
   background: var(--bg-primary);
   border-radius: 20px;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-  overflow: hidden;
-  position: relative;
-  width: 100%;
+  z-index: 50000 !important;
+  width: 90vw;
   max-width: 900px;
   max-height: 90vh;
   animation: advancedSearchSlideUp 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  margin: 0 !important;
+}
+
+.premium-advanced-search-container {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  background: var(--bg-primary);
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  z-index: 50000 !important;
+  width: 90vw;
+  max-width: 900px;
+  max-height: 90vh;
+  margin: 0 !important;
+}
+
+/* Ensure Dialog overlay is properly centered */
+[data-radix-dialog-overlay] {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(8px) !important;
+  z-index: 49999 !important;
+}
+
+/* Ensure Dialog content is centered */
+[data-radix-dialog-content] {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 50000 !important;
 }
 
 /* TTT Header Counter Styles */
