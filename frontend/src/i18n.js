@@ -623,6 +623,11 @@ const translations = {
     "cancel_btn": "Cancel",
     "credits_added_success": "🎉 Credits added successfully!",
     
+    // === ADVANCED SEARCH MESSAGES ===
+    "no_ttt_credits_message": "You've run out of TTT credits. Buy more or upgrade to Premium to continue",
+    "buy_more_ttt": "Buy More TTT",
+    "upgrade_to_premium": "Upgrade to Premium",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unlimited access",
     "exclusive_features": "exclusive features",
