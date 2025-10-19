@@ -666,6 +666,7 @@ const translations = {
     "loading": "Loading",
     "free": "Free",
     "unlimited": "Unlimited",
+    "simple_search_launched": "Simple search launched with your interests",
     
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unlimited access",
