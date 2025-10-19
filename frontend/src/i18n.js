@@ -219,6 +219,22 @@ const translations = {
     "feedback_form": "Formulaire de feedback",
     "share_feedback": "Partager votre avis",
     
+    // === ENHANCED PREMIUM SYSTEM ===
+    "advanced_search_premium": "Recherche avancée (Premium)",
+    "personalized_off_beaten_path": "Activités personnalisées et hors des sentiers battus",
+    "no_ttt_available": "Vous n'avez plus de TTT disponibles",
+    "upgrade_premium_unlimited_access": "Passez en Premium pour un accès illimité",
+    "upgrade_premium_monthly": "Passer en Premium (2,99€/mois)",
+    "buy_additional_ttt": "Acheter des TTT supplémentaires", 
+    "free_filter_available": "Vous pouvez toujours utiliser le filtre simple pour explorer gratuitement",
+    "premium_features_included": "Inclut",
+    "unlimited_access_all_features": "Accès illimité à toutes les fonctionnalités",
+    "ad_removal": "Suppression des publicités", 
+    "advanced_premium_filters": "Filtres avancés Premium",
+    "daily_itineraries_offline": "Itinéraires jour par jour et accès hors ligne",
+    "monthly_savings": "par mois",
+    "yearly_savings": "par an (-30%)",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Accès illimité",
     "exclusive_features": "fonctionnalités exclusives",
