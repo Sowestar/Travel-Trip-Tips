@@ -2905,7 +2905,19 @@ const ProfilePage = () => {
                         {t('interests')}
                       </h3>
                       
-                      {/* Enhanced Premium Filter - Positioned right after interests title */}
+                      {/* Filter Selection Component - Choose between Simple and Premium */}
+                      <FilterSelectionComponent 
+                        userSession={userSession}
+                        onSimpleFilterSelect={() => {
+                          // Navigate to simple filter/search 
+                          navigate('/');
+                        }}
+                        onPremiumFilterSelect={() => setShowAdvancedSearch(true)}
+                        onOpenTTTShop={() => setShowTTTShop(true)}
+                        onOpenPremiumModal={() => setShowPremiumModal(true)}
+                      />
+
+                      {/* Enhanced Premium Filter - Keep for backward compatibility */}
                       <EnhancedPremiumFilter 
                         userSession={userSession}
                         userStatus={userStatus}
