@@ -822,12 +822,6 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
   const [userStatus, setUserStatus] = useState({ ttt_balance: 0, days_until_reset: 30 });
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (isOpen && userSession) {
-      loadUserStatus();
-    }
-  }, [isOpen, userSession]);
-
   const loadUserStatus = async () => {
     try {
       const response = await axios.get(`${API}/credits/balance/${userSession}`);
