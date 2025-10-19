@@ -4305,7 +4305,10 @@ const ConseilsExclusifsPage = () => {
 
   useEffect(() => {
     loadAllData();
-  }, []);
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
 
   // Recharger les données si la langue change
   useEffect(() => {
