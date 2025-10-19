@@ -36,6 +36,7 @@ import PremiumActivitiesDisplay from './components/ui/PremiumActivitiesDisplay';
 import FeedbackModal from './components/ui/FeedbackModal';
 import EnhancedPremiumFilter from './components/ui/EnhancedPremiumFilter';
 import OptimizedPremiumModal from './components/ui/OptimizedPremiumModal';
+import OptimizedTTTShopModal from './components/ui/OptimizedTTTShopModal';
 import useTheme from './hooks/useTheme';
 import './i18n.js';
 
