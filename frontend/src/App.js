@@ -784,11 +784,12 @@ const UniversalHeader = ({ userSession }) => {
         setShowPremiumModal(false);
       }} />
 
-      {/* TTT Shop Modal */}
-      <EnhancedTTTShopModal 
+      {/* Optimized TTT Shop Modal */}
+      <OptimizedTTTShopModal 
         isOpen={showTTTShop}
         onClose={() => setShowTTTShop(false)}
         userSession={userSession}
+        userStatus={userStatus}
       />
 
       {/* Premium Modal */}
@@ -3132,11 +3133,12 @@ const ProfilePage = () => {
         userStatus={userStatus}
       />
 
-      {/* TTT Shop Modal */}
-      <EnhancedTTTShopModal 
+      {/* Optimized TTT Shop Modal */}
+      <OptimizedTTTShopModal 
         isOpen={showTTTShop}
         onClose={() => setShowTTTShop(false)}
         userSession={userSession}
+        userStatus={userStatus}
       />
     </div>
   );
