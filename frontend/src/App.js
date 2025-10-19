@@ -3171,7 +3171,10 @@ const ResultsPage = () => {
     loadFavorites();
     loadAiRecommendations();
     checkPremiumStatus();
-  }, []);
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
 
   const checkPremiumStatus = async () => {
     try {
