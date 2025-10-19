@@ -3152,6 +3152,7 @@ const ResultsPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const userSession = getUserSession();
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   
   const [loading, setLoading] = useState(true);
   const [loadingProgress, setLoadingProgress] = useState(0);
