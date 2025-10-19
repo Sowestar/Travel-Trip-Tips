@@ -4523,6 +4523,8 @@ const ConseilsExclusifsPage = () => {
 };
 
 function App() {
+  const { theme, isDark } = useTheme(); // Initialize theme system
+  
   return (
     <div className="App">
       <BrowserRouter>
