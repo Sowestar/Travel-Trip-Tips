@@ -1392,6 +1392,18 @@ const translations = {
     "buy_more_ttt": "Mehr TTT kaufen",
     "upgrade_to_premium": "Zu Premium wechseln",
     
+    // === FILTER-MANAGEMENT-SYSTEM ===
+    "simple_filter_free": "Kostenloser Filter — entdecke eine Standardauswahl an Aktivitäten",
+    "premium_filter_advanced": "Premium-Filter (erweiterte Suche)",
+    "no_ttt_premium_tooltip": "Du hast keine TTT-Guthaben mehr. Wechsle zu Premium oder kaufe mehr, um die erweiterte Suche freizuschalten",
+    "ttt_used_remaining": "🔍 1 TTT verwendet – du hast noch {count} Guthaben",
+    "can_use_simple_filter": "💡 Du kannst weiterhin den einfachen Filter kostenlos verwenden",
+    "choose_your_filter": "Wähle deinen Suchtyp",
+    "simple_filter_title": "Einfacher Filter (Kostenlos)",
+    "premium_filter_title": "Premium-Filter (Erweitert)",
+    "simple_filter_description": "Standard-Aktivitäten basierend auf deinen Interessen",
+    "premium_filter_description": "Personalisierte und abseits der Touristenpfade Suche",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unbegrenzter Zugang",
     "exclusive_features": "exklusive Funktionen",
