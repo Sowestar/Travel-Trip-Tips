@@ -2963,14 +2963,7 @@ const ProfilePage = () => {
                         onOpenPremiumModal={() => setShowPremiumModal(true)}
                       />
 
-                      {/* Enhanced Premium Filter - Keep for backward compatibility */}
-                      <EnhancedPremiumFilter 
-                        userSession={userSession}
-                        userStatus={userStatus}
-                        onOpenPremium={() => setShowPremiumModal(true)}
-                        onOpenTTTShop={() => setShowTTTShop(true)}
-                        onOpenAdvancedSearch={() => setShowAdvancedSearch(true)}
-                      />
+                      {/* Enhanced Premium Filter removed - replaced by FilterSelectionComponent above */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {detailedInterestOptions.map((interest) => (
                           <div key={interest.id} className="interest-card">
