@@ -4170,6 +4170,7 @@ const ConseilsExclusifsPage = () => {
   const [showTTTShop, setShowTTTShop] = useState(false);
   const [destination, setDestination] = useState('');
   const userSession = getUserSession();
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
 
   // Fonctions de traduction pour les données météo
   const translateWeatherCondition = (condition) => {
