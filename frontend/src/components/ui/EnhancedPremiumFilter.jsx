@@ -85,25 +85,25 @@ const EnhancedPremiumFilter = ({
       {hasNoTTT && (
         <div className="ttt-exhausted-message">
           <div className="ttt-exhausted-title">
-            {t('no_ttt_available')}
+            🔒 {t('no_ttt_available')}
           </div>
           <div className="ttt-exhausted-description">
-            {t('upgrade_premium_unlimited_access')}
+            {t('no_ttt_credits_message')}
           </div>
           
           <div className="ttt-action-buttons">
             <button 
-              className="ttt-action-button premium-shine"
-              onClick={onOpenPremium}
-            >
-              {t('upgrade_premium_monthly')}
-            </button>
-            
-            <button 
               className="ttt-action-button secondary"
               onClick={onOpenTTTShop}
             >
-              {t('buy_additional_ttt')}
+              💎 {t('buy_more_ttt')}
+            </button>
+            
+            <button 
+              className="ttt-action-button premium-shine"
+              onClick={onOpenPremium}
+            >
+              👑 {t('upgrade_to_premium')}
             </button>
           </div>
           
