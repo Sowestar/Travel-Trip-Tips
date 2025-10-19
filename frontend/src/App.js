@@ -2593,6 +2593,7 @@ const ProfilePage = () => {
   const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [showTTTShop, setShowTTTShop] = useState(false);
   const [showAdvancedSearch, setShowAdvancedSearch] = useState(false);
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, can_search: true, loading: true });
   const [premiumFilters, setPremiumFilters] = useState({
     premium_categories: [],
     premium_subcategories: [],
