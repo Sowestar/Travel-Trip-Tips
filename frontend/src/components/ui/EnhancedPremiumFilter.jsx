@@ -32,13 +32,11 @@ const EnhancedPremiumFilter = ({
   }, [userStatus.can_search, userStatus.is_premium]);
 
   const handlePremiumClick = () => {
-    if (userStatus.is_premium) {
-      // Utilisateur Premium - ouvrir les filtres avancés
-      // TODO: Implémenter l'ouverture des filtres Premium
-      console.log('🔓 Opening Premium Advanced Filters');
-    } else if (userStatus.can_search) {
-      // Utilisateur avec TTT - proposer upgrade Premium
-      onOpenPremium();
+    if (userStatus.is_premium || userStatus.can_search) {
+      // Utilisateur Premium ou avec TTT - ouvrir les filtres avancés
+      if (onOpenAdvancedSearch) {
+        onOpenAdvancedSearch();
+      }
     } else {
       // TTT épuisés - shake animation + proposer options
       const element = document.querySelector('.premium-filter-block');
