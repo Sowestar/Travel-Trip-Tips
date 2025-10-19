@@ -2794,6 +2794,43 @@ const ProfilePage = () => {
     }
   };
 
+  const handlePremiumFilterUsage = async () => {
+    // If user is Premium, no TTT deduction needed
+    if (userStatus.is_premium) {
+      return { success: true, message: t('premium_unlimited_access') };
+    }
+
+    // If user has TTT, deduct 1 credit
+    if (userStatus.ttt_balance > 0) {
+      try {
+        const response = await axios.post(`${API}/api/credits/deduct`, {
+          user_session: userSession,
+          amount: 1
+        });
+
+        if (response.data.success) {
+          const newBalance = userStatus.ttt_balance - 1;
+          setUserStatus({
+            ...userStatus,
+            ttt_balance: newBalance
+          });
+
+          return {
+            success: true,
+            message: t('ttt_used_remaining', { count: newBalance })
+          };
+        }
+      } catch (error) {
+        console.error('Error deducting TTT:', error);
+      }
+    }
+
+    return {
+      success: false,
+      message: t('no_ttt_available')
+    };
+  };
+
   const destination = localStorage.getItem('triptease_destination');
 
   return (
