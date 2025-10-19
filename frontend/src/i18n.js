@@ -607,6 +607,17 @@ const translations = {
     "close_btn": "Close",
     "ttt_credits_remaining": "You have {count} TTT credits remaining this month",
     
+    // === TTT SHOP MODAL TRANSLATIONS ===
+    "buy_ttt_credits_title": "Buy TTT Credits 💎",
+    "buy_ttt_credits_subtitle": "Refill your credits to keep exploring without limits",
+    "ttt_pack_10": "10 TTT → €1.99",
+    "ttt_pack_25": "25 TTT → €3.99", 
+    "ttt_pack_50": "50 TTT → €6.99",
+    "current_ttt_balance": "You have {count} TTT credits left",
+    "buy_btn": "Buy",
+    "cancel_btn": "Cancel",
+    "credits_added_success": "🎉 Credits added successfully!",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unlimited access",
     "exclusive_features": "exclusive features",
