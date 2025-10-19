@@ -2621,6 +2621,18 @@ const ProfilePage = () => {
 
     loadUserStatus();
   }, [userSession]);
+
+  const handlePremiumSubscribe = async (type) => {
+    try {
+      const packageType = type === 'monthly' ? 'premium_monthly' : 'premium_yearly';
+      const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
+      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      setShowPremiumModal(false);
+    } catch (error) {
+      console.error('Error subscribing to premium:', error);
+      toast.error('Erreur lors de l\'abonnement Premium');
+    }
+  };
   
   const [profile, setProfile] = useState({
     travelers_count: 2,
