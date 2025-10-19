@@ -2422,11 +2422,12 @@ const HomePage = () => {
       </div>
       
       {/* Premium Pricing Modal */}
-      <PremiumPricingModal 
+      <OptimizedPremiumModal 
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
         onUpgrade={handlePremiumSubscribe}
         userSession={userSession}
+        userStatus={userStatus}
       />
 
       {/* TTT Shop Modal */}
@@ -3072,11 +3073,12 @@ const ProfilePage = () => {
       {/* Fixed Monetization Buttons - REMOVED (replaced by Action Bar and Mobile Nav) */}
 
       {/* Premium Pricing Modal */}
-      <PremiumPricingModal 
+      <OptimizedPremiumModal 
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
         onUpgrade={handlePremiumSubscribe}
         userSession={userSession}
+        userStatus={userStatus}
       />
 
       {/* TTT Shop Modal */}
@@ -4555,11 +4557,12 @@ const ConseilsExclusifsPage = () => {
       </div>
 
       {/* Premium Pricing Modal */}
-      <PremiumPricingModal 
+      <OptimizedPremiumModal 
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
         onUpgrade={handlePremiumSubscribe}
         userSession={userSession}
+        userStatus={userStatus}
       />
 
       {/* TTT Shop Modal */}
