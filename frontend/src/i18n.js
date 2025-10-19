@@ -656,6 +656,11 @@ const translations = {
     "premium_filter_title": "Premium Filter (Advanced)",
     "simple_filter_description": "Standard activities based on your interests",
     "premium_filter_description": "Personalized and off-the-beaten-path search",
+    "use_simple_filter": "Use simple filter",
+    "use_premium_filter": "Use premium filter",
+    "upgrade_required": "Upgrade required",
+    "unlock_premium_features": "Unlock Premium Features",
+    "loading": "Loading",
     
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unlimited access",
