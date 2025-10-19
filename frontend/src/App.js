@@ -1255,11 +1255,12 @@ const ModernBottomNavigation = ({ userSession }) => {
         </div>
       </div>
 
-      {/* TTT Shop Modal */}
-      <TTTShopModal 
+      {/* Optimized TTT Shop Modal */}
+<OptimizedTTTShopModal 
         isOpen={showTTTShop}
         onClose={() => setShowTTTShop(false)}
         userSession={userSession}
+        userStatus={userStatus}
       />
 
       {/* Optimized Premium Modal */}
@@ -2457,11 +2458,12 @@ const HomePage = () => {
         userStatus={userStatus}
       />
 
-      {/* TTT Shop Modal */}
-      <TTTShopModal 
+      {/* Optimized TTT Shop Modal */}
+<OptimizedTTTShopModal 
         isOpen={showTTTShop}
         onClose={() => setShowTTTShop(false)}
         userSession={userSession}
+        userStatus={userStatus}
       />
     </div>
   );
@@ -3108,11 +3110,12 @@ const ProfilePage = () => {
         userStatus={userStatus}
       />
 
-      {/* TTT Shop Modal */}
-      <TTTShopModal 
+      {/* Optimized TTT Shop Modal */}
+<OptimizedTTTShopModal 
         isOpen={showTTTShop}
         onClose={() => setShowTTTShop(false)}
         userSession={userSession}
+        userStatus={userStatus}
       />
 
       {/* Premium Advanced Search Modal */}
@@ -3617,11 +3620,12 @@ const ResultsPage = () => {
         userStatus={userStatus}
       />
 
-      {/* TTT Shop Modal */}
-      <TTTShopModal 
+      {/* Optimized TTT Shop Modal */}
+<OptimizedTTTShopModal 
         isOpen={showTTTShop}
         onClose={() => setShowTTTShop(false)}
         userSession={userSession}
+        userStatus={userStatus}
       />
     </div>
   );
@@ -4593,11 +4597,12 @@ const ConseilsExclusifsPage = () => {
         userStatus={userStatus}
       />
 
-      {/* TTT Shop Modal */}
-      <TTTShopModal 
+      {/* Optimized TTT Shop Modal */}
+<OptimizedTTTShopModal 
         isOpen={showTTTShop}
         onClose={() => setShowTTTShop(false)}
         userSession={userSession}
+        userStatus={userStatus}
       />
     </div>
   );
