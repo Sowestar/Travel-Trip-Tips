@@ -1295,12 +1295,6 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
   const [userStatus, setUserStatus] = useState({ ttt_balance: 0, days_until_reset: 30 });
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (isOpen && userSession) {
-      loadUserStatus();
-    }
-  }, [isOpen, userSession]);
-
   const loadUserStatus = async () => {
     try {
       const response = await axios.get(`${API}/credits/balance/${userSession}`);
@@ -1312,6 +1306,12 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
       console.error('Error loading user status:', error);
     }
   };
+
+  useEffect(() => {
+    if (isOpen && userSession) {
+      loadUserStatus();
+    }
+  }, [isOpen, userSession]);
 
   const handlePurchaseTTT = async (amount) => {
     try {
