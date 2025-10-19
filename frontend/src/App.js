@@ -496,7 +496,7 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
   const handlePurchaseTTT = async (amount) => {
     try {
       const packageTypeMap = {
-        5: 'ttt_5',
+        10: 'ttt_10',
         20: 'ttt_20', 
         50: 'ttt_50'
       };
@@ -843,7 +843,7 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
       setLoading(true);
       
       const packageTypeMap = {
-        5: 'ttt_5',
+        10: 'ttt_10',
         20: 'ttt_20', 
         50: 'ttt_50'
       };
@@ -1376,7 +1376,7 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
       
       // Determine package type based on amount
       const packageTypeMap = {
-        5: 'ttt_5',
+        10: 'ttt_10',
         20: 'ttt_20', 
         50: 'ttt_50'
       };
