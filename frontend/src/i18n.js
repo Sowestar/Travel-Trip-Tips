@@ -259,6 +259,11 @@ const translations = {
     "cancel_btn": "Annuler",
     "credits_added_success": "🎉 Crédits ajoutés avec succès !",
     
+    // === ADVANCED SEARCH MESSAGES ===
+    "no_ttt_credits_message": "Vous n'avez plus de crédits TTT. Rechargez ou passez en Premium pour continuer",
+    "buy_more_ttt": "Acheter des TTT",
+    "upgrade_to_premium": "Passer en Premium",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Accès illimité",
     "exclusive_features": "fonctionnalités exclusives",
