@@ -275,6 +275,11 @@ const translations = {
     "premium_filter_title": "Filtre Premium (Avancé)",
     "simple_filter_description": "Activités standards selon vos centres d'intérêt",
     "premium_filter_description": "Recherche personnalisée et hors des sentiers battus",
+    "use_simple_filter": "Utiliser le filtre simple",
+    "use_premium_filter": "Utiliser le filtre premium",
+    "upgrade_required": "Mise à niveau requise",
+    "unlock_premium_features": "Débloquer les fonctionnalités Premium",
+    "loading": "Chargement",
     
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Accès illimité",
