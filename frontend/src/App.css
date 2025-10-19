@@ -2403,4 +2403,341 @@ body {
   color: var(--halo-color);
 }
 
+/* ===== OPTIMIZED PREMIUM MODAL STYLES ===== */
+
+/* High Priority Overlay - Always on top */
+.optimized-premium-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 99999; /* Highest z-index for absolute priority */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: modalOverlayFadeIn 0.3s ease-out;
+}
+
+/* Prevent background interactions when modal is open */
+body.modal-open {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.modal-open .optimized-premium-modal-overlay {
+  pointer-events: auto;
+}
+
+body.modal-open .optimized-premium-modal-container {
+  pointer-events: auto;
+}
+
+/* Modal Container */
+.optimized-premium-modal-container {
+  background: var(--bg-primary);
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  animation: modalSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid var(--border-color);
+}
+
+/* Language Fallback Notice */
+.language-fallback-notice {
+  background: #FEF3C7;
+  color: #92400E;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 11px;
+  border-bottom: 1px solid #FDE68A;
+}
+
+/* Close Button */
+.premium-modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.1);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  color: var(--text-secondary);
+}
+
+.premium-modal-close-btn:hover {
+  background: rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+}
+
+/* Header Section */
+.premium-modal-header {
+  padding: 40px 24px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--premium-gradient));
+  color: white;
+  position: relative;
+}
+
+.premium-modal-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.premium-title-icon {
+  width: 28px;
+  height: 28px;
+  animation: sparkleRotate 3s ease-in-out infinite;
+}
+
+.premium-modal-title h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.premium-modal-subtitle {
+  font-size: 16px;
+  opacity: 0.95;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Features Section */
+.premium-features-section {
+  padding: 24px;
+  background: var(--bg-secondary);
+}
+
+.premium-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.premium-feature-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.premium-feature-item:last-child {
+  margin-bottom: 0;
+}
+
+.premium-feature-icon {
+  color: var(--halo-color);
+  min-width: 20px;
+  margin-top: 2px;
+}
+
+.premium-feature-text {
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* TTT Credits Section */
+.ttt-credits-section {
+  padding: 20px 24px;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+}
+
+.ttt-credits-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ttt-credits-icon {
+  color: #FCD34D;
+}
+
+.ttt-credits-info p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ttt-balance-display {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.ttt-balance-display small {
+  color: var(--text-primary);
+  font-weight: 600;
+  background: var(--bg-secondary);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+/* Action Buttons */
+.premium-action-buttons {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-primary);
+}
+
+.premium-upgrade-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-upgrade-btn.primary {
+  background: var(--premium-gradient);
+  color: white;
+  box-shadow: 0 4px 16px rgba(108, 99, 255, 0.3);
+}
+
+.premium-upgrade-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(108, 99, 255, 0.4);
+}
+
+.premium-upgrade-btn.secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+}
+
+.premium-upgrade-btn.secondary:hover {
+  border-color: var(--halo-color);
+  color: var(--halo-color);
+  background: rgba(0, 191, 166, 0.05);
+}
+
+/* Footer */
+.premium-modal-footer {
+  padding: 16px 24px;
+  text-align: center;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.premium-close-text-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.premium-close-text-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+/* Animations */
+@keyframes modalOverlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sparkleRotate {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-10deg) scale(1.05); }
+  75% { transform: rotate(10deg) scale(1.05); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+  .optimized-premium-modal-overlay {
+    padding: 8px;
+  }
+  
+  .optimized-premium-modal-container {
+    max-width: 100%;
+    border-radius: 16px;
+  }
+  
+  .premium-modal-header {
+    padding: 32px 20px 20px;
+  }
+  
+  .premium-modal-title h1 {
+    font-size: 20px;
+  }
+  
+  .premium-modal-subtitle {
+    font-size: 14px;
+  }
+  
+  .premium-features-section,
+  .ttt-credits-section,
+  .premium-action-buttons {
+    padding: 16px 20px;
+  }
+  
+  .premium-upgrade-btn {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+}
+
+/* Dark Mode Specific Adjustments */
+.optimized-premium-modal-container.dark-theme .premium-modal-close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+}
+
+.optimized-premium-modal-container.dark-theme .premium-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 /* TTT Header Counter Styles */
