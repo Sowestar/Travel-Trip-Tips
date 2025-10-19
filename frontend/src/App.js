@@ -3104,6 +3104,21 @@ const ProfilePage = () => {
         userProfile={profile}
         isAuthenticated={true}
       />
+
+      {/* Premium Modal */}
+      <PremiumPricingModal 
+        isOpen={showPremiumModal}
+        onClose={() => setShowPremiumModal(false)}
+        onUpgrade={handlePremiumSubscribe}
+        userSession={userSession}
+      />
+
+      {/* TTT Shop Modal */}
+      <EnhancedTTTShopModal 
+        isOpen={showTTTShop}
+        onClose={() => setShowTTTShop(false)}
+        userSession={userSession}
+      />
     </div>
   );
 };
