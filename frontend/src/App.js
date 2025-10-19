@@ -2201,7 +2201,24 @@ const HomePage = () => {
   useEffect(() => {
     checkAuthStatus();
     loadInspiringDestinations();
-  }, []);
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
+
+  const loadUserStatus = async () => {
+    try {
+      const response = await axios.get(`${API}/credits/balance/${userSession}`);
+      setUserStatus({
+        is_premium: response.data.is_premium,
+        ttt_balance: response.data.ttt_balance,
+        loading: false
+      });
+    } catch (error) {
+      console.error('Error loading user status:', error);
+      setUserStatus({ is_premium: false, ttt_balance: 0, loading: false });
+    }
+  };
 
   const checkAuthStatus = async () => {
     try {
