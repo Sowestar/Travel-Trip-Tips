@@ -2946,8 +2946,17 @@ const ProfilePage = () => {
                       <FilterSelectionComponent 
                         userSession={userSession}
                         onSimpleFilterSelect={() => {
-                          // Navigate to simple filter/search 
-                          navigate('/');
+                          // Launch simple search with basic parameters
+                          const destination = localStorage.getItem('triptease_destination') || 'Paris, France';
+                          const basicInterests = interests.slice(0, 3); // Take first 3 selected interests
+                          
+                          // Save basic search parameters
+                          localStorage.setItem('search_type', 'simple');
+                          localStorage.setItem('search_interests', JSON.stringify(basicInterests));
+                          localStorage.setItem('triptease_destination', destination);
+                          
+                          // Navigate to results with simple search
+                          navigate('/results');
                         }}
                         onPremiumFilterSelect={() => setShowAdvancedSearch(true)}
                         onOpenTTTShop={() => setShowTTTShop(true)}
