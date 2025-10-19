@@ -931,6 +931,19 @@ const translations = {
     "monthly_savings": "por mes",
     "yearly_savings": "por año (-30%)",
     
+    // === TRADUCCIONES MODAL PREMIUM OPTIMIZADO ===
+    "become_premium_member": "Hazte miembro Premium ✨",
+    "premium_subtitle": "Disfruta de acceso ilimitado, sin anuncios y con funciones exclusivas",
+    "premium_feature_unlimited": "Acceso ilimitado a todas las actividades y filtros avanzados",
+    "premium_feature_itineraries": "Itinerarios día a día y modo sin conexión", 
+    "premium_feature_no_ads": "Experiencia totalmente sin publicidad",
+    "premium_feature_smart": "Recomendaciones más inteligentes y personalizadas",
+    "ttt_credits_section": "También puedes comprar créditos TTT para seguir explorando libremente",
+    "upgrade_to_premium_btn": "Hazte Premium (2,99 €/mes)",
+    "buy_ttt_credits_btn": "Comprar créditos TTT",
+    "close_btn": "Cerrar",
+    "ttt_credits_remaining": "Te quedan {count} créditos TTT este mes",
+    
     // === SISTEMA PREMIUM ===
     "unlimited_access": "Acceso ilimitado",
     "exclusive_features": "características exclusivas",
