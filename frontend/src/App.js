@@ -2421,7 +2421,7 @@ const HomePage = () => {
         {/* Fixed Monetization Buttons - REMOVED */}
       </div>
       
-      {/* Premium Pricing Modal */}
+      {/* Optimized Premium Modal */}
       <OptimizedPremiumModal 
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
@@ -3072,7 +3072,7 @@ const ProfilePage = () => {
 
       {/* Fixed Monetization Buttons - REMOVED (replaced by Action Bar and Mobile Nav) */}
 
-      {/* Premium Pricing Modal */}
+      {/* Optimized Premium Modal */}
       <OptimizedPremiumModal 
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
@@ -4556,7 +4556,7 @@ const ConseilsExclusifsPage = () => {
         </div>
       </div>
 
-      {/* Premium Pricing Modal */}
+      {/* Optimized Premium Modal */}
       <OptimizedPremiumModal 
         isOpen={showPremiumModal}
         onClose={() => setShowPremiumModal(false)}
