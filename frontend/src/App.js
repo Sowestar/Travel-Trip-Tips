@@ -1069,67 +1069,7 @@ const EnhancedPremiumModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
   );
 };
 
-// Action Bar Component (replaces fixed buttons)
-const ActionBar = ({ userSession, onShowTTTShop, onShowPremiumModal }) => {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0 });
-
-  useEffect(() => {
-    if (userSession) {
-      loadUserStatus();
-    }
-  }, [userSession]);
-
-  const loadUserStatus = async () => {
-    try {
-      const response = await axios.get(`${API}/credits/balance/${userSession}`);
-      setUserStatus({
-        is_premium: response.data.is_premium,
-        ttt_balance: response.data.ttt_balance
-      });
-    } catch (error) {
-      console.error('Error loading user status:', error);
-    }
-  };
-
-  return (
-    <div className="action-bar">
-      <div className="action-bar-content">
-        {/* TTT Credits Button */}
-        {!userStatus.is_premium && (
-          <button onClick={onShowTTTShop} className="action-btn action-btn-ttt">
-            <div className="action-btn-icon">💰</div>
-            <div className="action-btn-content">
-              <div className="action-btn-title">{t('ttt.buy_credits_simple')}</div>
-              <div className="action-btn-subtitle">{t('one_search_one_ttt')}</div>
-            </div>
-          </button>
-        )}
-
-        {/* Premium Button */}
-        {!userStatus.is_premium && (
-          <button onClick={onShowPremiumModal} className="action-btn action-btn-premium">
-            <div className="action-btn-icon">👑</div>
-            <div className="action-btn-content">
-              <div className="action-btn-title">{t('upgrade_to_premium')}</div>
-              <div className="action-btn-subtitle">{t('unlimited_access')}</div>
-            </div>
-          </button>
-        )}
-
-        {/* History Button */}
-        <button onClick={() => navigate('/profile')} className="action-btn action-btn-history">
-          <div className="action-btn-icon">🔄</div>
-          <div className="action-btn-content">
-            <div className="action-btn-title">{t('history')}</div>
-            <div className="action-btn-subtitle">{t('your_recent_searches')}</div>
-          </div>
-        </button>
-      </div>
-    </div>
-  );
-};
+// ActionBar component removed - functionality moved to bottom navigation only
 
 // Modern Bottom Navigation Bar (Nouvelle barre inférieure moderne)
 const ModernBottomNavigation = ({ userSession }) => {
