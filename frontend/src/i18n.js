@@ -663,6 +663,8 @@ const translations = {
     "upgrade_required": "Upgrade required",
     "unlock_premium_features": "Unlock Premium Features",
     "loading": "Loading",
+    "free": "Free",
+    "unlimited": "Unlimited",
     
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unlimited access",
