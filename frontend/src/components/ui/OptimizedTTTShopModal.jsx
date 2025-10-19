@@ -85,7 +85,7 @@ const OptimizedTTTShopModal = ({
       // Real Stripe integration - Create checkout session
       const API = process.env.REACT_APP_BACKEND_URL || import.meta.env.REACT_APP_BACKEND_URL;
       
-      const checkoutResponse = await fetch(`${API}/api/stripe/create-checkout-session`, {
+      const checkoutResponse = await fetch(`${API}/api/stripe/checkout`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
