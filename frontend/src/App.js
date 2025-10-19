@@ -1159,6 +1159,13 @@ const ModernBottomNavigation = ({ userSession }) => {
 
   const handlePremiumSubscribe = async (type) => {
     try {
+      if (type === 'ttt') {
+        // Open TTT Shop instead of Premium upgrade
+        setShowPremiumModal(false);
+        setShowTTTShop(true);
+        return;
+      }
+      
       const packageType = type === 'monthly' ? 'premium_monthly' : 'premium_yearly';
       const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
       await StripeService.redirectToCheckout(checkoutData.checkout_url);
