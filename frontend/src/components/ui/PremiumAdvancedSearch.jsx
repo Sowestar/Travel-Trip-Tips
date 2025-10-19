@@ -134,7 +134,7 @@ const PremiumAdvancedSearch = ({
 
   return (
     <Dialog open={isVisible} onOpenChange={onClose}>
-      <DialogContent className="premium-advanced-search-modal max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="premium-advanced-search-modal premium-advanced-search-container max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Crown className="h-5 w-5 text-yellow-500" />
