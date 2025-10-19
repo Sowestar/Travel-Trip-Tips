@@ -2406,12 +2406,7 @@ const HomePage = () => {
             </CardContent>
           </Card>
 
-          {/* Action Bar - Grouped CTAs */}
-          <ActionBar 
-            userSession={userSession}
-            onShowTTTShop={() => setShowTTTShop(true)}
-            onShowPremiumModal={() => setShowPremiumModal(true)}
-          />
+          {/* Action Bar removed - using only bottom navigation */}
 
           {/* Dynamic inspiring destinations */}
           <div className="mt-16">
