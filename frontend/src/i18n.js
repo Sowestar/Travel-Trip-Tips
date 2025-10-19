@@ -966,6 +966,17 @@ const translations = {
     "close_btn": "Cerrar",
     "ttt_credits_remaining": "Te quedan {count} créditos TTT este mes",
     
+    // === TRADUCCIONES TIENDA TTT ===
+    "buy_ttt_credits_title": "Comprar créditos TTT 💎",
+    "buy_ttt_credits_subtitle": "Recarga tus créditos para seguir explorando sin límites",
+    "ttt_pack_10": "10 TTT → 1,99 €",
+    "ttt_pack_25": "25 TTT → 3,99 €", 
+    "ttt_pack_50": "50 TTT → 6,99 €",
+    "current_ttt_balance": "Te quedan {count} créditos TTT",
+    "buy_btn": "Comprar",
+    "cancel_btn": "Cerrar",
+    "credits_added_success": "🎉 ¡Créditos añadidos con éxito!",
+    
     // === SISTEMA PREMIUM ===
     "unlimited_access": "Acceso ilimitado",
     "exclusive_features": "características exclusivas",
