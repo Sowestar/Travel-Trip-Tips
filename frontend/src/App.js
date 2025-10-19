@@ -2141,14 +2141,6 @@ const HomePage = () => {
   const navigate = useNavigate();
   const userSession = getUserSession();
 
-  useEffect(() => {
-    checkAuthStatus();
-    loadInspiringDestinations();
-    if (userSession) {
-      loadUserStatus();
-    }
-  }, [userSession]);
-
   const loadUserStatus = async () => {
     try {
       const response = await axios.get(`${API}/credits/balance/${userSession}`);
