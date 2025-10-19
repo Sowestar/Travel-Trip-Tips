@@ -282,6 +282,7 @@ const translations = {
     "loading": "Chargement",
     "free": "Gratuit",
     "unlimited": "Illimité",
+    "simple_search_launched": "Recherche simple lancée avec vos centres d'intérêt",
     
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Accès illimité",
