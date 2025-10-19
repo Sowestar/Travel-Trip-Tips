@@ -1016,6 +1016,18 @@ const translations = {
     "buy_more_ttt": "Comprar más TTT",
     "upgrade_to_premium": "Pasar a Premium",
     
+    // === SISTEMA DE GESTIÓN DE FILTROS ===
+    "simple_filter_free": "Filtro gratuito — descubre una selección estándar de actividades",
+    "premium_filter_advanced": "Filtro Premium (búsqueda avanzada)",
+    "no_ttt_premium_tooltip": "Te has quedado sin créditos TTT. Pásate a Premium o compra más créditos para desbloquear la búsqueda avanzada",
+    "ttt_used_remaining": "🔍 1 TTT usado – te quedan {count} créditos",
+    "can_use_simple_filter": "💡 Puedes continuar usando el filtro simple gratuitamente",
+    "choose_your_filter": "Elige tu tipo de búsqueda",
+    "simple_filter_title": "Filtro Simple (Gratuito)",
+    "premium_filter_title": "Filtro Premium (Avanzado)",
+    "simple_filter_description": "Actividades estándar según tus intereses",
+    "premium_filter_description": "Búsqueda personalizada y fuera de lo común",
+    
     // === SISTEMA PREMIUM ===
     "unlimited_access": "Acceso ilimitado",
     "exclusive_features": "características exclusivas",
