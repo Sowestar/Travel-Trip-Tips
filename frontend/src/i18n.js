@@ -987,6 +987,11 @@ const translations = {
     "cancel_btn": "Cerrar",
     "credits_added_success": "🎉 ¡Créditos añadidos con éxito!",
     
+    // === MENSAJES BÚSQUEDA AVANZADA ===
+    "no_ttt_credits_message": "Te has quedado sin créditos TTT. Compra más o pasa a Premium para continuar",
+    "buy_more_ttt": "Comprar más TTT",
+    "upgrade_to_premium": "Pasar a Premium",
+    
     // === SISTEMA PREMIUM ===
     "unlimited_access": "Acceso ilimitado",
     "exclusive_features": "características exclusivas",
