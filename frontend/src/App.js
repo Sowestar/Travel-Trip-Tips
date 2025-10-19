@@ -2194,6 +2194,7 @@ const HomePage = () => {
   const [authLoading, setAuthLoading] = useState(true);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [showTTTShop, setShowTTTShop] = useState(false);
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   const navigate = useNavigate();
   const userSession = getUserSession();
 
