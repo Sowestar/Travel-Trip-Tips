@@ -1418,6 +1418,11 @@ const translations = {
     "premium_filter_title": "Premium-Filter (Erweitert)",
     "simple_filter_description": "Standard-Aktivitäten basierend auf deinen Interessen",
     "premium_filter_description": "Personalisierte und abseits der Touristenpfade Suche",
+    "use_simple_filter": "Einfachen Filter verwenden",
+    "use_premium_filter": "Premium-Filter verwenden",
+    "upgrade_required": "Upgrade erforderlich",
+    "unlock_premium_features": "Premium-Funktionen freischalten",
+    "loading": "Laden",
     
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unbegrenzter Zugang",
