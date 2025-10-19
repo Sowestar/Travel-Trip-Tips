@@ -4107,6 +4107,20 @@ const ConseilsExclusifsPage = () => {
   const userSession = getUserSession();
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
 
+  const loadUserStatus = async () => {
+    try {
+      const response = await axios.get(`${API}/credits/balance/${userSession}`);
+      setUserStatus({
+        is_premium: response.data.is_premium,
+        ttt_balance: response.data.ttt_balance,
+        loading: false
+      });
+    } catch (error) {
+      console.error('Error loading user status:', error);
+      setUserStatus({ is_premium: false, ttt_balance: 0, loading: false });
+    }
+  };
+
   // Fonctions de traduction pour les données météo
   const translateWeatherCondition = (condition) => {
     if (!condition) return '';
