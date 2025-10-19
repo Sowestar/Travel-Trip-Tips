@@ -2599,6 +2599,28 @@ const ProfilePage = () => {
     premium_subcategories: [],
     show_only_off_beaten_path: false
   });
+
+  // Load user status for Premium features
+  useEffect(() => {
+    const loadUserStatus = async () => {
+      if (!userSession) return;
+      
+      try {
+        const response = await axios.get(`${API}/credits/balance/${userSession}`);
+        setUserStatus({
+          is_premium: response.data.is_premium,
+          ttt_balance: response.data.ttt_balance,
+          can_search: response.data.can_search,
+          loading: false
+        });
+      } catch (error) {
+        console.error('Error loading user status:', error);
+        setUserStatus({ is_premium: false, ttt_balance: 0, can_search: false, loading: false });
+      }
+    };
+
+    loadUserStatus();
+  }, [userSession]);
   
   const [profile, setProfile] = useState({
     travelers_count: 2,
