@@ -532,40 +532,36 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
       current: true
     },
     {
-      name: t('premium_plan') + ' ' + t('per_month'),
-      price: '9,99€',
-      period: t('per_month'),
+      name: t('premium_plan') + ' ' + t('monthly_savings'),
+      price: '2,99€',
+      period: t('monthly_savings'),
       features: [
-        t('unlimited_searches'),
-        t('no_ads'),
-        'Itinéraires jour par jour',
-        'Accès offline',
-        'Alertes sécurité temps réel',
-        'Centres d\'intérêt détaillés'
+        t('unlimited_access_all_features'),
+        t('ad_removal'),
+        t('advanced_premium_filters'),
+        t('daily_itineraries_offline')
       ],
       buttonText: t('choose_plan'),
       buttonDisabled: false,
       type: 'monthly',
       popular: true,
-      cta: "Passer en Premium (illimité) – 9,99€/mois"
+      cta: t('upgrade_premium_monthly')
     },
     {
-      name: t('premium_plan') + ' ' + t('per_year'),
-      price: '79,99€',
-      period: t('per_year'),
+      name: t('premium_plan') + ' ' + t('yearly_savings'),
+      price: '24,99€',
+      period: t('yearly_savings'),
       features: [
-        t('unlimited_searches'),
-        t('no_ads'),
-        'Itinéraires jour par jour',
-        'Accès offline',
-        'Alertes sécurité temps réel',
-        'Centres d\'intérêt détaillés',
-        t('savings') + ' (-33%)'
+        t('unlimited_access_all_features'),
+        t('ad_removal'),
+        t('advanced_premium_filters'),
+        t('daily_itineraries_offline'),
+        '🎉 ' + t('savings') + ' (-30%)'
       ],
       buttonText: t('choose_plan'),
       buttonDisabled: false,
       type: 'yearly',
-      cta: "Passer en Premium (illimité) – 79,99€/an"
+      cta: "Premium annuel – 24,99€/an (-30%)"
     }
   ];
 
