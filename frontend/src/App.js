@@ -1226,12 +1226,6 @@ const FixedMonetizationButtons = ({ userSession, onShowPremiumModal, onShowTTTSh
   const { t } = useTranslation();
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
 
-  useEffect(() => {
-    if (userSession) {
-      loadUserStatus();
-    }
-  }, [userSession]);
-
   const loadUserStatus = async () => {
     try {
       const response = await axios.get(`${API}/credits/balance/${userSession}`);
@@ -1245,6 +1239,12 @@ const FixedMonetizationButtons = ({ userSession, onShowPremiumModal, onShowTTTSh
       setUserStatus({ is_premium: false, ttt_balance: 0, loading: false });
     }
   };
+
+  useEffect(() => {
+    if (userSession) {
+      loadUserStatus();
+    }
+  }, [userSession]);
 
   if (!userSession || userStatus.loading) {
     return null;
