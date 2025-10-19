@@ -2948,12 +2948,15 @@ const ProfilePage = () => {
                         onSimpleFilterSelect={() => {
                           // Launch simple search with basic parameters
                           const destination = localStorage.getItem('triptease_destination') || 'Paris, France';
-                          const basicInterests = interests.slice(0, 3); // Take first 3 selected interests
+                          const basicInterests = profile.interests.slice(0, 3); // Take first 3 selected interests from profile
                           
                           // Save basic search parameters
                           localStorage.setItem('search_type', 'simple');
                           localStorage.setItem('search_interests', JSON.stringify(basicInterests));
                           localStorage.setItem('triptease_destination', destination);
+                          
+                          // Show confirmation message
+                          toast.success(t('simple_search_launched'));
                           
                           // Navigate to results with simple search
                           navigate('/results');
