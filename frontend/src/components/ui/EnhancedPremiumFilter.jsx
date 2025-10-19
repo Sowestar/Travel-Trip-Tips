@@ -6,6 +6,7 @@ const EnhancedPremiumFilter = ({
   userSession, 
   onOpenPremium, 
   onOpenTTTShop, 
+  onOpenAdvancedSearch,
   userStatus = { is_premium: false, ttt_balance: 0, can_search: true }
 }) => {
   const { t } = useTranslation();
