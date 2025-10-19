@@ -889,6 +889,22 @@ const translations = {
     "feedback_form": "Formulario de feedback",
     "share_feedback": "Compartir su opinión",
     
+    // === SISTEMA PREMIUM MEJORADO ===
+    "advanced_search_premium": "Búsqueda Avanzada (Premium)",
+    "personalized_off_beaten_path": "Actividades personalizadas y fuera de lo común",
+    "no_ttt_available": "Te has quedado sin créditos TTT",
+    "upgrade_premium_unlimited_access": "Pásate a Premium para acceso ilimitado",
+    "upgrade_premium_monthly": "Pásate a Premium (2,99€/mes)",
+    "buy_additional_ttt": "Comprar créditos TTT adicionales", 
+    "free_filter_available": "Aún puedes usar el filtro simple para explorar gratis",
+    "premium_features_included": "Incluye",
+    "unlimited_access_all_features": "Acceso ilimitado a todas las funciones",
+    "ad_removal": "Eliminación de anuncios", 
+    "advanced_premium_filters": "Filtros Premium avanzados",
+    "daily_itineraries_offline": "Itinerarios diarios y acceso sin conexión",
+    "monthly_savings": "por mes",
+    "yearly_savings": "por año (-30%)",
+    
     // === SISTEMA PREMIUM ===
     "unlimited_access": "Acceso ilimitado",
     "exclusive_features": "características exclusivas",
