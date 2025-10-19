@@ -2913,6 +2913,14 @@ const ProfilePage = () => {
                         <Star className="h-5 w-5 text-blue-500" />
                         {t('interests')}
                       </h3>
+                      
+                      {/* Enhanced Premium Filter - Positioned right after interests title */}
+                      <EnhancedPremiumFilter 
+                        userSession={userSession}
+                        userStatus={userStatus}
+                        onOpenPremium={() => setShowPremiumModal(true)}
+                        onOpenTTTShop={() => setShowTTTShop(true)}
+                      />
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {detailedInterestOptions.map((interest) => (
                           <div key={interest.id} className="interest-card">
