@@ -3229,4 +3229,15 @@ body.ttt-modal-open .ttt-shop-modal-container {
   z-index: 50000 !important;
 }
 
+/* Force center all premium advanced search modals */
+.premium-advanced-search-modal,
+.premium-advanced-search-container,
+[class*="premium-advanced-search"] {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+}
+
 /* TTT Header Counter Styles */
