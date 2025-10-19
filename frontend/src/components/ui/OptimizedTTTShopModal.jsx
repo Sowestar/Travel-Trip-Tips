@@ -80,33 +80,38 @@ const OptimizedTTTShopModal = ({
     setIsLoading(true);
     
     try {
-      // Simulate API call to purchase TTT credits
       console.log(`🛒 Purchasing ${selectedPack.amount} TTT for €${selectedPack.price}`);
       
-      // TODO: Integrate with actual Stripe API
-      // const checkoutData = await StripeService.createCheckoutSession(selectedPack.id, userSession);
-      // await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      // Real Stripe integration - Create checkout session
+      const API = process.env.REACT_APP_BACKEND_URL || import.meta.env.REACT_APP_BACKEND_URL;
       
-      // For now, simulate successful purchase
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      setPurchasedAmount(selectedPack.amount);
-      setShowSuccess(true);
-      
-      // Update user balance (simulate)
-      if (onPurchaseSuccess) {
-        onPurchaseSuccess(selectedPack.amount);
+      const checkoutResponse = await fetch(`${API}/api/stripe/create-checkout-session`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          user_session: userSession,
+          package_type: selectedPack.id,
+          origin_url: window.location.origin
+        })
+      });
+
+      if (!checkoutResponse.ok) {
+        throw new Error('Failed to create checkout session');
       }
+
+      const checkoutData = await checkoutResponse.json();
       
-      // Auto-close after success animation
-      setTimeout(() => {
-        setShowSuccess(false);
-        setSelectedPack(null);
-        onClose();
-      }, 3000);
+      // Redirect to Stripe checkout
+      window.location.href = checkoutData.checkout_url;
       
     } catch (error) {
       console.error('Error purchasing TTT credits:', error);
+      
+      // Show error message to user
+      alert(`Erreur lors de l'achat: ${error.message}`);
+      
     } finally {
       setIsLoading(false);
     }
