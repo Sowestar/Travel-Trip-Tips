@@ -280,6 +280,8 @@ const translations = {
     "upgrade_required": "Mise à niveau requise",
     "unlock_premium_features": "Débloquer les fonctionnalités Premium",
     "loading": "Chargement",
+    "free": "Gratuit",
+    "unlimited": "Illimité",
     
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Accès illimité",
