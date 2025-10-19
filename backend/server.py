@@ -818,29 +818,26 @@ PAYMENT_PACKAGES = {
         "type": "subscription",
         "description": "Premium access for 1 year (-30% discount)"
     },
-    "ttt_5": {
-        "name": "5 TTT Pack",
+    "ttt_10": {
+        "name": "10 TTT Pack",
         "amount": 1.99,
         "currency": "eur",
-        "type": "ttt_purchase",
-        "ttt_amount": 5,
-        "description": "5 TTT tokens for searches"
+        "type": "credits",
+        "description": "10 TTT credits for searches"
     },
-    "ttt_20": {
-        "name": "20 TTT Pack",
-        "amount": 5.99,
+    "ttt_25": {
+        "name": "25 TTT Pack",
+        "amount": 3.99,
         "currency": "eur",
-        "type": "ttt_purchase", 
-        "ttt_amount": 20,
-        "description": "20 TTT tokens for searches"
+        "type": "credits",
+        "description": "25 TTT credits for searches"
     },
     "ttt_50": {
         "name": "50 TTT Pack",
-        "amount": 12.99,
+        "amount": 6.99,
         "currency": "eur",
-        "type": "ttt_purchase",
-        "ttt_amount": 50,
-        "description": "50 TTT tokens for searches"
+        "type": "credits",
+        "description": "50 TTT credits for searches"
     }
 }
 
