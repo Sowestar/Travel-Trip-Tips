@@ -489,7 +489,7 @@ const CreditsStatusBanner = ({ userSession }) => {
   );
 };
 
-// Premium Pricing Modal Component
+// Optimized Premium Modal Component
 const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
   const { t } = useTranslation();
 
