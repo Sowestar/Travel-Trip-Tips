@@ -1434,6 +1434,7 @@ const translations = {
     "loading": "Laden",
     "free": "Kostenlos",
     "unlimited": "Unbegrenzt",
+    "simple_search_launched": "Einfache Suche mit deinen Interessen gestartet",
     
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unbegrenzter Zugang",
