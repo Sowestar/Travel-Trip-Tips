@@ -35,6 +35,7 @@ import PremiumAdvancedSearch from './components/ui/PremiumAdvancedSearch';
 import PremiumActivitiesDisplay from './components/ui/PremiumActivitiesDisplay';
 import FeedbackModal from './components/ui/FeedbackModal';
 import EnhancedPremiumFilter from './components/ui/EnhancedPremiumFilter';
+import OptimizedPremiumModal from './components/ui/OptimizedPremiumModal';
 import useTheme from './hooks/useTheme';
 import './i18n.js';
 
