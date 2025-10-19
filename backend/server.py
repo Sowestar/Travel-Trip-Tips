@@ -727,7 +727,7 @@ class PaymentTransaction(BaseModel):
 
 class StripeCheckoutRequest(BaseModel):
     user_session: str
-    package_type: str  # "premium_monthly", "premium_yearly", "ttt_5", "ttt_20", "ttt_50"
+    package_type: str  # "premium_monthly", "premium_yearly", "ttt_10", "ttt_25", "ttt_50"
     origin_url: str
 
 class StripeCheckoutResponse(BaseModel):
