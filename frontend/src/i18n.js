@@ -1351,6 +1351,11 @@ const translations = {
     "cancel_btn": "Schließen",
     "credits_added_success": "🎉 Guthaben erfolgreich hinzugefügt!",
     
+    // === ERWEITERTE SUCHE NACHRICHTEN ===
+    "no_ttt_credits_message": "Du hast keine TTT-Guthaben mehr. Kaufe mehr oder wechsle zu Premium, um fortzufahren",
+    "buy_more_ttt": "Mehr TTT kaufen",
+    "upgrade_to_premium": "Zu Premium wechseln",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unbegrenzter Zugang",
     "exclusive_features": "exklusive Funktionen",
