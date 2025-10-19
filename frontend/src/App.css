@@ -2740,4 +2740,425 @@ body.modal-open .optimized-premium-modal-container {
   background: rgba(255, 255, 255, 0.2);
 }
 
+/* ===== OPTIMIZED TTT SHOP MODAL STYLES ===== */
+
+/* Maximum Priority Overlay - Above everything */
+.ttt-shop-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+  z-index: 100000; /* Maximum z-index for absolute priority */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: tttOverlayFadeIn 0.4s ease-out;
+}
+
+/* Prevent all background interactions when TTT modal is open */
+body.ttt-modal-open {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.ttt-modal-open .ttt-shop-modal-overlay {
+  pointer-events: auto;
+}
+
+body.ttt-modal-open .ttt-shop-modal-container {
+  pointer-events: auto;
+}
+
+/* TTT Modal Container */
+.ttt-shop-modal-container {
+  background: var(--bg-primary);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: 95vh;
+  animation: tttModalSlideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 2px solid rgba(147, 51, 234, 0.2);
+}
+
+/* Success Animation Overlay */
+.ttt-success-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: tttSuccessSlideIn 0.6s ease-out;
+}
+
+.ttt-success-content {
+  text-align: center;
+  color: white;
+}
+
+.ttt-success-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  animation: tttSuccessBounce 0.8s ease-out;
+}
+
+.ttt-success-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.ttt-success-amount {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0;
+  animation: tttCounterBounce 1s ease-out 0.3s both;
+}
+
+/* Close Button */
+.ttt-modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.1);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+}
+
+.ttt-modal-close-btn:hover {
+  background: rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+}
+
+/* Header Section */
+.ttt-modal-header {
+  padding: 50px 24px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #9333EA 0%, #7C3AED 50%, #6366F1 100%);
+  color: white;
+  position: relative;
+}
+
+.ttt-modal-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ttt-title-icon {
+  width: 32px;
+  height: 32px;
+  animation: tttGemSparkle 2s ease-in-out infinite;
+}
+
+.ttt-modal-title h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.ttt-modal-subtitle {
+  font-size: 16px;
+  opacity: 0.95;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Current Balance Display */
+.ttt-current-balance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ttt-balance-icon {
+  color: #FCD34D;
+  animation: tttBalancePulse 2s ease-in-out infinite;
+}
+
+/* TTT Packages Section */
+.ttt-packages-section {
+  padding: 24px;
+  background: var(--bg-primary);
+}
+
+.ttt-package-item {
+  position: relative;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ttt-package-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--shadow);
+  border-color: #9333EA;
+}
+
+.ttt-package-item.selected {
+  border-color: #9333EA;
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(147, 51, 234, 0.3);
+}
+
+.ttt-package-item.popular {
+  border-color: #10B981;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+}
+
+.ttt-popular-badge {
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ttt-package-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ttt-package-icon {
+  font-size: 24px;
+  min-width: 32px;
+}
+
+.ttt-package-details {
+  flex: 1;
+}
+
+.ttt-package-text {
+  display: block;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ttt-package-value {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.ttt-package-select-indicator {
+  min-width: 24px;
+}
+
+/* Action Buttons */
+.ttt-action-buttons {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.ttt-buy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 24px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #9333EA 0%, #7C3AED 100%);
+  color: white;
+  box-shadow: 0 6px 20px rgba(147, 51, 234, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.ttt-buy-btn:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(147, 51, 234, 0.5);
+}
+
+.ttt-buy-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ttt-buy-price {
+  margin-left: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.ttt-cancel-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ttt-cancel-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+/* Footer */
+.ttt-modal-footer {
+  padding: 16px 24px;
+  text-align: center;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+}
+
+.ttt-footer-text {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Animations */
+@keyframes tttOverlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tttModalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tttSuccessSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tttSuccessBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes tttCounterBounce {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes tttGemSparkle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-15deg) scale(1.1); }
+  75% { transform: rotate(15deg) scale(1.1); }
+}
+
+@keyframes tttBalancePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+  .ttt-shop-modal-overlay {
+    padding: 12px;
+  }
+  
+  .ttt-shop-modal-container {
+    max-width: 100%;
+    border-radius: 20px;
+  }
+  
+  .ttt-modal-header {
+    padding: 40px 20px 16px;
+  }
+  
+  .ttt-modal-title h1 {
+    font-size: 22px;
+  }
+  
+  .ttt-packages-section,
+  .ttt-action-buttons {
+    padding: 20px;
+  }
+  
+  .ttt-package-item {
+    padding: 16px;
+  }
+  
+  .ttt-buy-btn {
+    padding: 16px 20px;
+  }
+}
+
+/* Dark Mode Specific Adjustments */
+.ttt-shop-modal-container.dark-theme .ttt-modal-close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+}
+
+.ttt-shop-modal-container.dark-theme .ttt-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 /* TTT Header Counter Styles */
