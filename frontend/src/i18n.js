@@ -1224,6 +1224,22 @@ const translations = {
     "feedback_form": "Feedback-Formular",
     "share_feedback": "Ihr Feedback teilen",
     
+    // === ERWEITERTES PREMIUM-SYSTEM ===
+    "advanced_search_premium": "Erweiterte Suche (Premium)",
+    "personalized_off_beaten_path": "Personalisierte und abseits der Touristenpfade Aktivitäten",
+    "no_ttt_available": "Du hast keine TTT-Guthaben mehr",
+    "upgrade_premium_unlimited_access": "Wechsle zu Premium für unbegrenzten Zugriff",
+    "upgrade_premium_monthly": "Wechsle zu Premium (2,99€/Monat)",
+    "buy_additional_ttt": "Zusätzliche TTT-Guthaben kaufen", 
+    "free_filter_available": "Du kannst immer noch den einfachen Filter verwenden, um kostenlos zu erkunden",
+    "premium_features_included": "Beinhaltet",
+    "unlimited_access_all_features": "Unbegrenzter Zugang zu allen Funktionen",
+    "ad_removal": "Entfernung von Werbung", 
+    "advanced_premium_filters": "Erweiterte Premium-Filter",
+    "daily_itineraries_offline": "Tagesrouten und Offline-Zugang",
+    "monthly_savings": "pro Monat",
+    "yearly_savings": "pro Jahr (-30%)",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unbegrenzter Zugang",
     "exclusive_features": "exklusive Funktionen",
