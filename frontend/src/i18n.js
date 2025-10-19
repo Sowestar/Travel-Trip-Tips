@@ -1325,6 +1325,17 @@ const translations = {
     "close_btn": "Schließen",
     "ttt_credits_remaining": "Du hast noch {count} TTT-Guthaben für diesen Monat",
     
+    // === TTT-SHOP MODAL ÜBERSETZUNGEN ===
+    "buy_ttt_credits_title": "TTT-Guthaben kaufen 💎",
+    "buy_ttt_credits_subtitle": "Lade dein Guthaben auf, um weiter ohne Grenzen zu entdecken",
+    "ttt_pack_10": "10 TTT → 1,99 €",
+    "ttt_pack_25": "25 TTT → 3,99 €", 
+    "ttt_pack_50": "50 TTT → 6,99 €",
+    "current_ttt_balance": "Du hast noch {count} TTT-Guthaben",
+    "buy_btn": "Kaufen",
+    "cancel_btn": "Schließen",
+    "credits_added_success": "🎉 Guthaben erfolgreich hinzugefügt!",
+    
     // === PREMIUM SYSTEM ===
     "unlimited_access": "Unbegrenzter Zugang",
     "exclusive_features": "exklusive Funktionen",
