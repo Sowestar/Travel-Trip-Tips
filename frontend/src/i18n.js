@@ -1050,6 +1050,7 @@ const translations = {
     "loading": "Cargando",
     "free": "Gratis",
     "unlimited": "Ilimitado",
+    "simple_search_launched": "Búsqueda simple lanzada con tus intereses",
     
     // === SISTEMA PREMIUM ===
     "unlimited_access": "Acceso ilimitado",
