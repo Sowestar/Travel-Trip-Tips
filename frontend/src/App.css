@@ -3444,9 +3444,13 @@ body.ttt-modal-open .ttt-shop-modal-container {
 /* Filter Option Content */
 .filter-option-description {
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
   margin-bottom: 16px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  flex-grow: 1;
 }
 
 .filter-option-info {
