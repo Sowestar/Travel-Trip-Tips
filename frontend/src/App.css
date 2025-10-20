@@ -3350,17 +3350,21 @@ body.ttt-modal-open .ttt-shop-modal-container {
 .filter-options-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 20px;
 }
 
 .filter-option {
   background: var(--bg-secondary);
   border: 2px solid var(--border-color);
   border-radius: 16px;
-  padding: 24px;
+  padding: 20px;
   cursor: pointer;
   transition: all 0.3s ease;
   position: relative;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .filter-option:hover:not(.disabled) {
