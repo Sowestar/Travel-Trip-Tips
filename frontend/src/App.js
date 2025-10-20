@@ -3095,6 +3095,13 @@ const ProfilePage = () => {
             return;
           }
           
+          // Get destination from localStorage
+          const destination = localStorage.getItem('triptease_destination');
+          if (!destination) {
+            toast.error(t('please_select_destination'));
+            return;
+          }
+          
           // Save profile with simple search parameters
           const finalProfile = {
             ...profile,
@@ -3108,6 +3115,9 @@ const ProfilePage = () => {
           
           // Dispatch custom event to notify other components about TTT change
           window.dispatchEvent(new CustomEvent('tttBalanceUpdated'));
+          
+          // Show success message
+          toast.success(t('launching_search'));
           
           // Navigate to results
           navigate('/results');
