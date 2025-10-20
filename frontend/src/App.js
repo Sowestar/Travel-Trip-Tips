@@ -3075,6 +3075,27 @@ const ProfilePage = () => {
       <SimpleFilterModal
         isVisible={showSimpleFilterModal}
         onClose={() => setShowSimpleFilterModal(false)}
+        onSubmit={() => {
+          // Launch simple search with selected interests
+          if (profile.interests.length === 0) {
+            toast.error(t('error_interests'));
+            return;
+          }
+          
+          // Save profile with simple search parameters
+          const finalProfile = {
+            ...profile,
+            transport_mode: profile.transport_mode || 'walking',
+            travelers_count: profile.travelers_count || 2,
+            has_children: profile.has_children || false
+          };
+          
+          localStorage.setItem('triptease_profile', JSON.stringify(finalProfile));
+          localStorage.setItem('search_type', 'simple');
+          
+          // Navigate to results
+          navigate('/results');
+        }}
         interests={profile.interests}
         onInterestsChange={(newInterests) => setProfile({ ...profile, interests: newInterests })}
         detailedInterestOptions={detailedInterestOptions}
