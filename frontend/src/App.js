@@ -2973,53 +2973,8 @@ const ProfilePage = () => {
                         onOpenPremiumModal={() => setShowPremiumModal(true)}
                       />
 
-                      {/* Simple Mode Message - shown when simple filter is selected */}
-                      {showSimpleFilter && (
-                        <div className="simple-mode-banner">
-                          <p className="text-sm text-gray-700 bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4 flex items-center gap-2">
-                            <span>ℹ️</span>
-                            <span>{t('simple_mode_message')}</span>
-                          </p>
-                        </div>
-                      )}
-
-                      {/* TTT Counter Display - shown above interests when filter is visible */}
-                      {userStatus.ttt_balance > 0 && !userStatus.is_premium && (
-                        <div className="ttt-counter-display" style={{
-                          background: 'linear-gradient(135deg, #d4f1d4 0%, #a8e6a3 100%)',
-                          padding: '8px 16px',
-                          borderRadius: '12px',
-                          marginBottom: '12px',
-                          fontSize: '13px',
-                          fontWeight: '600',
-                          color: '#2d5016',
-                          textAlign: 'center',
-                          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-                          animation: 'fade-in 0.3s ease-in'
-                        }}>
-                          💎 {t('ttt_credits_remaining').replace('{count}', userStatus.ttt_balance)}
-                        </div>
-                      )}
-
-                      {/* Premium User Badge - shown when user is premium */}
-                      {userStatus.is_premium && (
-                        <div className="premium-user-badge" style={{
-                          background: 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)',
-                          padding: '8px 16px',
-                          borderRadius: '12px',
-                          marginBottom: '12px',
-                          fontSize: '13px',
-                          fontWeight: '600',
-                          color: '#7d6608',
-                          textAlign: 'center',
-                          boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-                        }}>
-                          👑 {t('premium_user')} - {t('unlimited_access')}
-                        </div>
-                      )}
-
-                      {/* Interests Block - always visible now, with animation */}
-                      <div className={`interests-block grid grid-cols-1 md:grid-cols-2 gap-3 ${showSimpleFilter ? 'slide-up-fade-in' : ''}`}>
+                      {/* Interests Block - hidden, managed by modals */}
+                      <div className="hidden">
                         {detailedInterestOptions.map((interest) => (
                           <div key={interest.id} className="interest-card">
                             <Button
