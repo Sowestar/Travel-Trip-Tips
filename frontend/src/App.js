@@ -1099,6 +1099,19 @@ const ModernBottomNavigation = ({ userSession }) => {
     if (userSession) {
       loadUserStatus();
     }
+    
+    // Listen for TTT balance updates
+    const handleTTTUpdate = () => {
+      if (userSession) {
+        loadUserStatus();
+      }
+    };
+    
+    window.addEventListener('tttBalanceUpdated', handleTTTUpdate);
+    
+    return () => {
+      window.removeEventListener('tttBalanceUpdated', handleTTTUpdate);
+    };
   }, [userSession]);
 
   const handlePremiumSubscribe = async (type) => {
