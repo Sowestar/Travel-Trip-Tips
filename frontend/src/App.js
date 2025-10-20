@@ -3044,20 +3044,85 @@ const ProfilePage = () => {
                       </div>
                     </div>
 
-                    {/* Advanced Search Button for Premium Users - Centré et responsive */}
-                    <div className="flex flex-col items-center justify-center w-full mb-6 mt-4">
+                    {/* Advanced Search Section - shown after interests selection */}
+                    <div className="flex flex-col items-center justify-center w-full mb-6 mt-6 pt-4 border-t border-gray-200">
+                      {/* TTT Counter Display - Positioned above Premium button */}
+                      {userStatus.ttt_balance > 0 && !userStatus.is_premium && (
+                        <div className="ttt-counter-premium" style={{
+                          background: 'linear-gradient(135deg, #d4f1d4 0%, #a8e6a3 100%)',
+                          padding: '10px 20px',
+                          borderRadius: '16px',
+                          marginBottom: '16px',
+                          fontSize: '14px',
+                          fontWeight: '700',
+                          color: '#2d5016',
+                          textAlign: 'center',
+                          boxShadow: '0 3px 8px rgba(0,0,0,0.12)',
+                          animation: 'fade-in 0.4s ease-in',
+                          border: '2px solid #8fd687'
+                        }}>
+                          💎 {t('ttt_credits_remaining', { count: userStatus.ttt_balance })}
+                        </div>
+                      )}
+
+                      {/* Premium User Badge - shown when user is premium */}
+                      {userStatus.is_premium && (
+                        <div className="premium-user-badge-advanced" style={{
+                          background: 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)',
+                          padding: '10px 20px',
+                          borderRadius: '16px',
+                          marginBottom: '16px',
+                          fontSize: '14px',
+                          fontWeight: '700',
+                          color: '#7d6608',
+                          textAlign: 'center',
+                          boxShadow: '0 3px 8px rgba(0,0,0,0.12)',
+                          border: '2px solid #f4c430'
+                        }}>
+                          👑 {t('premium_user')} - {t('unlimited_access')}
+                        </div>
+                      )}
+
+                      {/* Premium Advanced Search Button */}
                       <Button
                         type="button"
-                        onClick={() => setShowAdvancedSearch(true)}
-                        className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 md:px-8 py-3 md:py-4 text-base md:text-lg font-bold bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 max-w-xs md:max-w-md w-full"
+                        onClick={() => {
+                          // Check user access
+                          if (userStatus.is_premium || userStatus.ttt_balance > 0) {
+                            setShowAdvancedSearch(true);
+                          } else {
+                            // Show options to get TTT or Premium
+                            toast.info(t('no_ttt_credits_message'));
+                            setShowTTTShop(true);
+                          }
+                        }}
+                        disabled={!userStatus.is_premium && userStatus.ttt_balance === 0}
+                        className={`inline-flex items-center justify-center gap-2 md:gap-3 px-6 md:px-8 py-3 md:py-4 text-base md:text-lg font-bold rounded-xl shadow-lg transform transition-all duration-200 max-w-xs md:max-w-md w-full ${
+                          userStatus.is_premium || userStatus.ttt_balance > 0
+                            ? 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white hover:shadow-xl hover:scale-105'
+                            : 'bg-gray-300 text-gray-500 cursor-not-allowed opacity-60'
+                        }`}
                       >
-                        <Crown className="h-5 w-5 md:h-6 md:w-6 flex-shrink-0" />
-                        <Filter className="h-5 w-5 md:h-6 md:w-6 flex-shrink-0" />
-                        <span className="text-center">{t('premium_advanced_search')}</span>
-                        <Sparkles className="h-5 w-5 md:h-6 md:w-6 flex-shrink-0" />
+                        {userStatus.is_premium || userStatus.ttt_balance > 0 ? (
+                          <>
+                            <Sparkles className="h-5 w-5 md:h-6 md:w-6 flex-shrink-0" />
+                            <span className="text-center">{t('advanced_search_premium')}</span>
+                            <Crown className="h-5 w-5 md:h-6 md:w-6 flex-shrink-0" />
+                          </>
+                        ) : (
+                          <>
+                            <span className="text-sm">🔒</span>
+                            <span className="text-center">{t('advanced_search_premium')}</span>
+                            <span className="text-sm">🔒</span>
+                          </>
+                        )}
                       </Button>
                       <p className="text-xs md:text-sm text-gray-600 mt-2 md:mt-3 font-medium text-center max-w-xs md:max-w-md">
-                        ✨ {t('advanced_filters_off_beaten_path')}
+                        {userStatus.is_premium || userStatus.ttt_balance > 0 ? (
+                          <>✨ {t('personalized_off_beaten_path')}</>
+                        ) : (
+                          <>🔒 {t('no_ttt_premium_tooltip')}</>
+                        )}
                       </p>
                     </div>
 
