@@ -2973,8 +2973,7 @@ const ProfilePage = () => {
                         onOpenPremiumModal={() => setShowPremiumModal(true)}
                       />
 
-                      {/* Interests Block - hidden, managed by modals */}
-                      <div className="hidden">
+                      {/* Interests and filters now managed by modals - removed redundant UI */}
                         {detailedInterestOptions.map((interest) => (
                           <div key={interest.id} className="interest-card">
                             <Button
