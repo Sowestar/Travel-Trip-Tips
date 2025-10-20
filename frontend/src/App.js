@@ -2957,19 +2957,8 @@ const ProfilePage = () => {
                       <FilterSelectionComponent 
                         userSession={userSession}
                         onSimpleFilterSelect={() => {
-                          // Auto-open simple filter (interests block)
-                          setShowSimpleFilter(true);
-                          
-                          // Scroll to interests section
-                          setTimeout(() => {
-                            const interestsSection = document.querySelector('.interests-block');
-                            if (interestsSection) {
-                              interestsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                            }
-                          }, 100);
-                          
-                          // Show confirmation message
-                          toast.success(t('simple_search_launched'));
+                          // Open simple filter modal
+                          setShowSimpleFilterModal(true);
                         }}
                         onPremiumFilterSelect={() => {
                           // Check if user can use premium
