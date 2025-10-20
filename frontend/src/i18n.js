@@ -634,6 +634,9 @@ const translations = {
     "buy_ttt_credits_btn": "Buy TTT Credits",
     "close_btn": "Close",
     "ttt_credits_remaining": "You have {count} TTT credits remaining this month",
+    "simple_mode_message": "Free mode — choose your interests for a standard activity selection.",
+    "premium_user": "Premium User",
+    "no_ttt_credits_message": "You've run out of TTT credits. Buy more or upgrade to Premium to continue",
     
     // === TTT SHOP MODAL TRANSLATIONS ===
     "buy_ttt_credits_title": "Buy TTT Credits 💎",
