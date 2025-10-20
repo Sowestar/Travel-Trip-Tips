@@ -2602,6 +2602,13 @@ const ProfilePage = () => {
   });
   
   const [showSimpleFilter, setShowSimpleFilter] = useState(false);
+  
+  // Auto-open simple filter when user has 0 TTT and is not premium
+  useEffect(() => {
+    if (!userStatus.loading && !userStatus.is_premium && userStatus.ttt_balance === 0) {
+      setShowSimpleFilter(true);
+    }
+  }, [userStatus]);
 
   const detailedInterestOptions = [
     { 
