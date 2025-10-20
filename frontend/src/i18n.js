@@ -1408,6 +1408,9 @@ const translations = {
     "buy_ttt_credits_btn": "TTT-Guthaben kaufen",
     "close_btn": "Schließen",
     "ttt_credits_remaining": "Du hast noch {count} TTT-Guthaben für diesen Monat",
+    "simple_mode_message": "Kostenloser Modus — wähle deine Interessen für eine Standardauswahl.",
+    "premium_user": "Premium-Benutzer",
+    "no_ttt_credits_message": "Du hast keine TTT-Credits mehr. Kaufe mehr oder upgrade auf Premium, um fortzufahren",
     
     // === TTT-SHOP MODAL ÜBERSETZUNGEN ===
     "buy_ttt_credits_title": "TTT-Guthaben kaufen 💎",
