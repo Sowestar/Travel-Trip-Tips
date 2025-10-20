@@ -12,7 +12,7 @@ import time
 import os
 
 class ComprehensiveBackendTester:
-    def __init__(self, base_url="https://globe-trotter-ui.preview.emergentagent.com"):
+    def __init__(self, base_url="https://travelapp-enhance.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -784,7 +784,7 @@ def main():
     print("Starting Comprehensive Backend Testing...")
     
     # Get backend URL from environment or use default
-    backend_url = os.environ.get('REACT_APP_BACKEND_URL', 'https://globe-trotter-ui.preview.emergentagent.com')
+    backend_url = os.environ.get('REACT_APP_BACKEND_URL', 'https://travelapp-enhance.preview.emergentagent.com')
     
     tester = ComprehensiveBackendTester(backend_url)
     success = tester.run_comprehensive_tests()
