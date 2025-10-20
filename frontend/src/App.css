@@ -626,21 +626,29 @@ body {
 }
 
 /* Form inputs - clean styling */
-.input-clean {
+.input-clean, input[type="text"], input[type="search"], input {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px solid var(--border-light);
   border-radius: 12px;
-  font-size: 1rem;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
   background: var(--background-secondary);
-  color: var(--text-primary);
   transition: all 0.3s ease;
 }
 
-.input-clean:focus {
+.input-clean:focus, input:focus {
   outline: none;
   border-color: var(--cta-blue);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Placeholder styling */
+.input-clean::placeholder, input::placeholder {
+  font-weight: 600;
+  font-size: 18px;
+  color: #999;
 }
 
 /* Category badges - subtle colors */
