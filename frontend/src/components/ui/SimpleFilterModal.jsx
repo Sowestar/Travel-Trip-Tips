@@ -20,20 +20,24 @@ const SimpleFilterModal = ({ isVisible, onClose, interests, onInterestsChange, d
 
   return (
     <div 
-      className="premium-advanced-search-overlay" 
       style={{ 
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
         zIndex: 10000,
         backgroundColor: 'rgba(0, 0, 0, 0.6)',
-        backdropFilter: 'blur(4px)'
+        backdropFilter: 'blur(4px)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '20px'
       }}
     >
       <div 
         className="slide-up-fade-in"
         style={{ 
-          position: 'fixed',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
           width: '90vw',
           maxWidth: '900px',
           maxHeight: '90vh',
@@ -41,7 +45,8 @@ const SimpleFilterModal = ({ isVisible, onClose, interests, onInterestsChange, d
           background: '#F8F9FB',
           borderRadius: '20px',
           boxShadow: '0 25px 50px rgba(0, 0, 0, 0.3)',
-          padding: '0'
+          padding: '0',
+          position: 'relative'
         }}
       >
         {/* Header */}
