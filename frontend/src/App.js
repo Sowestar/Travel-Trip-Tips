@@ -3006,7 +3006,7 @@ const ProfilePage = () => {
                           boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
                           animation: 'fade-in 0.3s ease-in'
                         }}>
-                          💎 {t('ttt_credits_remaining', { count: userStatus.ttt_balance })}
+                          💎 {t('ttt_credits_remaining').replace('{count}', userStatus.ttt_balance)}
                         </div>
                       )}
 
