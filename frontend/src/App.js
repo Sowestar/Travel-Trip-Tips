@@ -2603,11 +2603,12 @@ const ProfilePage = () => {
   });
   
   const [showSimpleFilter, setShowSimpleFilter] = useState(false);
+  const [showSimpleFilterModal, setShowSimpleFilterModal] = useState(false);
   
-  // Auto-open simple filter when user has 0 TTT and is not premium
+  // Auto-open simple filter modal when user has 0 TTT and is not premium
   useEffect(() => {
     if (!userStatus.loading && !userStatus.is_premium && userStatus.ttt_balance === 0) {
-      setShowSimpleFilter(true);
+      setShowSimpleFilterModal(true);
     }
   }, [userStatus]);
 
