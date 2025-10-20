@@ -2600,6 +2600,8 @@ const ProfilePage = () => {
     premium_subcategories: [],
     show_only_off_beaten_path: false
   });
+  
+  const [showSimpleFilter, setShowSimpleFilter] = useState(false);
 
   const detailedInterestOptions = [
     { 
