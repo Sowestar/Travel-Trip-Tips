@@ -3093,6 +3093,9 @@ const ProfilePage = () => {
           localStorage.setItem('triptease_profile', JSON.stringify(finalProfile));
           localStorage.setItem('search_type', 'simple');
           
+          // Dispatch custom event to notify other components about TTT change
+          window.dispatchEvent(new CustomEvent('tttBalanceUpdated'));
+          
           // Navigate to results
           navigate('/results');
         }}
