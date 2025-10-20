@@ -246,7 +246,7 @@ const translations = {
     "upgrade_to_premium_btn": "Passer en Premium (2,99 €/mois)",
     "buy_ttt_credits_btn": "Acheter des crédits TTT",
     "close_btn": "Fermer",
-    "ttt_credits_remaining": "Il vous reste {count} crédits TTT ce mois-ci",
+    "ttt_credits_remaining": "Il vous reste {{count}} crédits TTT ce mois-ci",
     
     // === TTT SHOP MODAL TRANSLATIONS ===
     "buy_ttt_credits_title": "Acheter des crédits TTT 💎",
