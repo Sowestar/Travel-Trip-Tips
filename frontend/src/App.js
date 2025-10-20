@@ -3071,6 +3071,15 @@ const ProfilePage = () => {
         userStatus={userStatus}
       />
 
+      {/* Simple Filter Modal */}
+      <SimpleFilterModal
+        isVisible={showSimpleFilterModal}
+        onClose={() => setShowSimpleFilterModal(false)}
+        interests={profile.interests}
+        onInterestsChange={(newInterests) => setProfile({ ...profile, interests: newInterests })}
+        detailedInterestOptions={detailedInterestOptions}
+      />
+
       {/* Premium Advanced Search Modal */}
       <PremiumAdvancedSearch
         isVisible={showAdvancedSearch}
