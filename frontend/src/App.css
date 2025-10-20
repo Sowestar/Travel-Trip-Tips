@@ -3673,6 +3673,20 @@ body.ttt-modal-open .ttt-shop-modal-container {
     gap: 16px;
   }
   
+  .filter-option {
+    padding: 18px;
+    min-height: 240px;
+  }
+  
+  .filter-option-title {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  
+  .filter-option-description {
+    font-size: 12px;
+  }
+  
   .filter-selection-container {
     padding: 20px;
     margin: 16px;
