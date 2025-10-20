@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { X, Search } from 'lucide-react';
 
-const SimpleFilterModal = ({ isVisible, onClose, interests, onInterestsChange, detailedInterestOptions }) => {
+const SimpleFilterModal = ({ isVisible, onClose, onSubmit, interests, onInterestsChange, detailedInterestOptions }) => {
   const { t } = useTranslation();
 
   if (!isVisible) return null;
@@ -15,6 +15,9 @@ const SimpleFilterModal = ({ isVisible, onClose, interests, onInterestsChange, d
   };
 
   const handleSubmit = () => {
+    if (onSubmit) {
+      onSubmit();
+    }
     onClose();
   };
 
