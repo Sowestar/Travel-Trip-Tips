@@ -166,7 +166,7 @@ const FilterSelectionComponent = ({
             ) : userStatus.ttt_balance > 0 ? (
               <p className="filter-info-text ttt-info">
                 <Gem className="h-4 w-4 mr-1" />
-                {t('ttt_credits_remaining', { count: userStatus.ttt_balance })}
+                {t('ttt_credits_remaining').replace('{count}', userStatus.ttt_balance)}
               </p>
             ) : (
               <p className="filter-info-text no-ttt-info">
