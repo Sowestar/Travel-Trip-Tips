@@ -3068,7 +3068,7 @@ const ProfilePage = () => {
                           animation: 'fade-in 0.4s ease-in',
                           border: '2px solid #8fd687'
                         }}>
-                          💎 {t('ttt_credits_remaining', { count: userStatus.ttt_balance })}
+                          💎 {t('ttt_credits_remaining').replace('{count}', userStatus.ttt_balance)}
                         </div>
                       )}
 
