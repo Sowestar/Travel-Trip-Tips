@@ -503,8 +503,9 @@ body {
   border: 2px solid var(--border-light);
   border-radius: 12px;
   padding: 0.5rem 1rem;
-  font-weight: 500;
-  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 18px;
+  color: #333;
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: var(--shadow-light);
