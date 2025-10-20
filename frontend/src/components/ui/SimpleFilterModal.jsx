@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { X, Search } from 'lucide-react';
 
@@ -19,81 +19,246 @@ const SimpleFilterModal = ({ isVisible, onClose, interests, onInterestsChange, d
   };
 
   return (
-    <div className="premium-advanced-search-overlay" style={{ zIndex: 10000 }}>
+    <div 
+      className="premium-advanced-search-overlay" 
+      style={{ 
+        zIndex: 10000,
+        backgroundColor: 'rgba(0, 0, 0, 0.6)',
+        backdropFilter: 'blur(4px)'
+      }}
+    >
       <div 
-        className="premium-advanced-search-modal slide-up-fade-in"
+        className="slide-up-fade-in"
         style={{ 
+          position: 'fixed',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: '90vw',
           maxWidth: '900px',
-          maxHeight: '85vh',
-          overflowY: 'auto'
+          maxHeight: '90vh',
+          overflowY: 'auto',
+          background: '#F8F9FB',
+          borderRadius: '20px',
+          boxShadow: '0 25px 50px rgba(0, 0, 0, 0.3)',
+          padding: '0'
         }}
       >
         {/* Header */}
-        <div className="premium-advanced-search-header">
-          <div className="flex items-center gap-3">
-            <Search className="h-6 w-6 text-green-500" />
-            <h2 className="text-2xl font-bold text-gray-900">
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          padding: '24px 32px',
+          borderBottom: '1px solid #E5E7EB',
+          background: 'white',
+          borderTopLeftRadius: '20px',
+          borderTopRightRadius: '20px'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <Search style={{ width: '24px', height: '24px', color: '#10B981' }} />
+            <h2 style={{ 
+              fontSize: '20px', 
+              fontWeight: '600', 
+              color: '#1F2937',
+              margin: 0
+            }}>
               {t('simple_filter_title')}
             </h2>
-            <span className="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">
-              {t('free')}
+            <span style={{
+              fontSize: '12px',
+              background: '#D7F8D0',
+              color: '#157F1F',
+              padding: '4px 12px',
+              borderRadius: '12px',
+              fontWeight: '600'
+            }}>
+              {t('free').toUpperCase()}
             </span>
           </div>
           <button 
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            style={{
+              padding: '8px',
+              background: 'transparent',
+              border: 'none',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              transition: 'background 0.2s'
+            }}
+            onMouseEnter={(e) => e.currentTarget.style.background = '#F3F4F6'}
+            onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
           >
-            <X className="h-6 w-6" />
+            <X style={{ width: '24px', height: '24px', color: '#6B7280' }} />
           </button>
         </div>
 
-        {/* Info Message */}
-        <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-          <p className="text-sm text-gray-700 flex items-center gap-2">
-            <span>ℹ️</span>
-            <span>{t('simple_mode_message')}</span>
-          </p>
-        </div>
+        {/* Content */}
+        <div style={{ padding: '24px 32px' }}>
+          {/* Info Message */}
+          <div style={{
+            marginBottom: '24px',
+            padding: '16px',
+            background: '#EAF4FF',
+            border: '1px solid #BFDBFE',
+            borderRadius: '12px',
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '12px'
+          }}>
+            <span style={{ fontSize: '18px', flexShrink: 0 }}>ℹ️</span>
+            <p style={{ 
+              margin: 0, 
+              fontSize: '14px', 
+              color: '#1E40AF',
+              lineHeight: '1.6'
+            }}>
+              {t('simple_mode_message')}
+            </p>
+          </div>
 
-        {/* Interests Selection */}
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold mb-4 text-gray-900">
-            {t('interests')}
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {detailedInterestOptions.map((interest) => (
-              <button
-                key={interest.id}
-                type="button"
-                onClick={() => handleInterestToggle(interest.id)}
-                className={`p-4 rounded-xl border-2 transition-all duration-200 flex items-center gap-3 ${
-                  interests.includes(interest.id)
-                    ? 'border-green-500 bg-green-50'
-                    : 'border-gray-200 hover:border-green-300 bg-white'
-                }`}
-              >
-                <div className={`interest-icon ${interest.className} text-white text-2xl`}>
-                  {interest.icon}
-                </div>
-                <span className="font-medium text-left">{interest.label}</span>
-              </button>
-            ))}
+          {/* Interests Selection */}
+          <div style={{ marginBottom: '24px' }}>
+            <h3 style={{ 
+              fontSize: '16px', 
+              fontWeight: '600', 
+              marginBottom: '16px',
+              color: '#374151'
+            }}>
+              {t('interests')}
+            </h3>
+            <div style={{ 
+              display: 'grid', 
+              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', 
+              gap: '12px'
+            }}>
+              {detailedInterestOptions.map((interest) => (
+                <button
+                  key={interest.id}
+                  type="button"
+                  onClick={() => handleInterestToggle(interest.id)}
+                  style={{
+                    padding: '16px',
+                    borderRadius: '12px',
+                    border: interests.includes(interest.id) 
+                      ? '2px solid #10B981' 
+                      : '2px solid #E5E7EB',
+                    background: interests.includes(interest.id) 
+                      ? '#ECFDF5' 
+                      : 'white',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    transition: 'all 0.2s',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!interests.includes(interest.id)) {
+                      e.currentTarget.style.borderColor = '#10B981';
+                      e.currentTarget.style.transform = 'translateY(-2px)';
+                      e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.15)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!interests.includes(interest.id)) {
+                      e.currentTarget.style.borderColor = '#E5E7EB';
+                      e.currentTarget.style.transform = 'translateY(0)';
+                      e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+                    }
+                  }}
+                >
+                  <div className={`interest-icon ${interest.className}`} style={{
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '10px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '20px',
+                    flexShrink: 0
+                  }}>
+                    {interest.icon}
+                  </div>
+                  <span style={{ 
+                    fontWeight: '500', 
+                    fontSize: '14px',
+                    color: '#374151',
+                    textAlign: 'left',
+                    flex: 1
+                  }}>
+                    {interest.label}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex gap-3 pt-4 border-t border-gray-200">
+        {/* Footer with Action Buttons */}
+        <div style={{
+          padding: '20px 32px',
+          borderTop: '1px solid #E5E7EB',
+          background: 'white',
+          borderBottomLeftRadius: '20px',
+          borderBottomRightRadius: '20px',
+          display: 'flex',
+          gap: '12px'
+        }}>
           <button
             onClick={onClose}
-            className="flex-1 px-6 py-3 border border-gray-300 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+            style={{
+              flex: '1',
+              padding: '14px 24px',
+              border: '2px solid #D1D5DB',
+              borderRadius: '12px',
+              fontWeight: '600',
+              fontSize: '15px',
+              color: '#374151',
+              background: 'white',
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = '#F9FAFB';
+              e.currentTarget.style.borderColor = '#9CA3AF';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'white';
+              e.currentTarget.style.borderColor = '#D1D5DB';
+            }}
           >
             {t('cancel_btn')}
           </button>
           <button
             onClick={handleSubmit}
-            className="flex-1 px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl font-semibold hover:from-green-600 hover:to-emerald-600 transition-all duration-200 flex items-center justify-center gap-2"
+            style={{
+              flex: '2',
+              padding: '14px 24px',
+              border: 'none',
+              borderRadius: '12px',
+              fontWeight: '600',
+              fontSize: '15px',
+              color: 'white',
+              background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              transition: 'all 0.2s',
+              boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-2px)';
+              e.currentTarget.style.boxShadow = '0 6px 16px rgba(16, 185, 129, 0.4)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = '0 4px 12px rgba(16, 185, 129, 0.3)';
+            }}
           >
-            <Search className="h-5 w-5" />
+            <Search style={{ width: '20px', height: '20px' }} />
             {t('discover_activities')}
           </button>
         </div>
