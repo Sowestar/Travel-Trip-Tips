@@ -184,26 +184,140 @@ const ActivityCard = ({
           </Button>
         </div>
 
-        {/* Booking links */}
-        {activity.affiliate_links && Object.keys(activity.affiliate_links).length > 0 && (
-          <div className="mt-3 pt-3 border-t">
-            <p className="text-xs text-gray-500 mb-2">{t('book_now')}:</p>
-            <div className="flex gap-2 flex-wrap">
-              {Object.entries(activity.affiliate_links).map(([platform, link]) => (
-                <Button
-                  key={platform}
-                  variant="outline"
-                  size="sm"
-                  className="text-xs"
-                  onClick={() => window.open(link, '_blank')}
-                >
-                  <ExternalLink className="h-3 w-3 mr-1" />
-                  {platform}
-                </Button>
-              ))}
-            </div>
+        {/* Affiliate Booking Links - Updated */}
+        <div className="mt-4 pt-4 border-t border-gray-200">
+          <p className="text-sm font-semibold text-gray-800 flex items-center gap-2 mb-3">
+            <ExternalLink className="h-4 w-4 text-blue-600" />
+            {t('book_via')}:
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {/* GetYourGuide */}
+            <a
+              href="https://www.getyourguide.com/?partner_id=DRMNRGK&utm_medium=online_publisher&cmp=TTT"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="affiliate-button-card"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '12px 16px',
+                background: 'rgba(255, 255, 255, 0.95)',
+                border: '1px solid #e5e7eb',
+                borderRadius: '10px',
+                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
+                transition: 'all 0.3s ease',
+                textDecoration: 'none',
+                cursor: 'pointer'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+                e.currentTarget.style.borderColor = '#ff6f61';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.08)';
+                e.currentTarget.style.borderColor = '#e5e7eb';
+              }}
+            >
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/9/9e/GetYourGuide_logo.svg" 
+                alt="GetYourGuide"
+                style={{ height: '20px', maxWidth: '90px', objectFit: 'contain' }}
+                onError={(e) => e.target.style.display = 'none'}
+              />
+              <span style={{ flex: 1, fontSize: '13px', fontWeight: '500', color: '#111827' }}>
+                GetYourGuide
+              </span>
+              <ExternalLink style={{ width: '14px', height: '14px', color: '#6b7280', flexShrink: 0 }} />
+            </a>
+
+            {/* Viator */}
+            <a
+              href="https://www.viator.com/?pid=P00268279&mcid=42383&medium=link&medium_version=selector&campaign=TTT"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="affiliate-button-card"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '12px 16px',
+                background: 'rgba(255, 255, 255, 0.95)',
+                border: '1px solid #e5e7eb',
+                borderRadius: '10px',
+                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
+                transition: 'all 0.3s ease',
+                textDecoration: 'none',
+                cursor: 'pointer'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+                e.currentTarget.style.borderColor = '#00a8e1';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.08)';
+                e.currentTarget.style.borderColor = '#e5e7eb';
+              }}
+            >
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/2/26/Viator_Logo.svg" 
+                alt="Viator"
+                style={{ height: '20px', maxWidth: '90px', objectFit: 'contain' }}
+                onError={(e) => e.target.style.display = 'none'}
+              />
+              <span style={{ flex: 1, fontSize: '13px', fontWeight: '500', color: '#111827' }}>
+                Viator
+              </span>
+              <ExternalLink style={{ width: '14px', height: '14px', color: '#6b7280', flexShrink: 0 }} />
+            </a>
+
+            {/* Klook */}
+            <a
+              href="https://affiliate.klook.com/redirect?aid=98536&aff_adid=1123169&k_site=https%3A%2F%2Fwww.klook.com%2F"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="affiliate-button-card"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '12px 16px',
+                background: 'rgba(255, 255, 255, 0.95)',
+                border: '1px solid #e5e7eb',
+                borderRadius: '10px',
+                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
+                transition: 'all 0.3s ease',
+                textDecoration: 'none',
+                cursor: 'pointer'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+                e.currentTarget.style.borderColor = '#ff6a00';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.08)';
+                e.currentTarget.style.borderColor = '#e5e7eb';
+              }}
+            >
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Klook_logo.svg" 
+                alt="Klook"
+                style={{ height: '20px', maxWidth: '90px', objectFit: 'contain' }}
+                onError={(e) => e.target.style.display = 'none'}
+              />
+              <span style={{ flex: 1, fontSize: '13px', fontWeight: '500', color: '#111827' }}>
+                Klook
+              </span>
+              <ExternalLink style={{ width: '14px', height: '14px', color: '#6b7280', flexShrink: 0 }} />
+            </a>
           </div>
-        )}
+        </div>
       </CardContent>
     </Card>
   );
