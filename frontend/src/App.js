@@ -2406,11 +2406,13 @@ const HomePage = () => {
                 <Button
                   onClick={handleUseLocation}
                   disabled={loading}
-                  variant="outline"
-                  className="w-full py-6 text-lg btn-secondary"
+                  className="w-full py-6 text-lg font-semibold bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white shadow-md hover:shadow-lg transition-all duration-200"
+                  style={{
+                    border: 'none'
+                  }}
                 >
                   <MapPin className="h-5 w-5 mr-2" />
-                  {loading ? "..." : t('home.use_location')}
+                  {loading ? "📍 Détection..." : t('home.use_location')}
                 </Button>
               </div>
               
