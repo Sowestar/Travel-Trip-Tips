@@ -2009,35 +2009,97 @@ const ActivityFeedback = ({ activity, userSession }) => {
   );
 };
 
-// Affiliate Links Component
+// Affiliate Links Component - Updated with new partners
 const AffiliateLinks = ({ activity }) => {
   const { t } = useTranslation();
   
-  const affiliateButtons = [
-    { name: 'GetYourGuide', url: activity.affiliate_links?.getyourguide, color: 'bg-blue-600' },
-    { name: 'Viator', url: activity.affiliate_links?.viator, color: 'bg-red-600' },
-    { name: 'Klook', url: activity.affiliate_links?.klook, color: 'bg-orange-600' },
-    { name: 'Booking.com', url: activity.affiliate_links?.booking, color: 'bg-blue-700' },
-    { name: 'Airbnb', url: activity.affiliate_links?.airbnb, color: 'bg-pink-600' }
+  // Updated affiliate partners with official links
+  const affiliatePartners = [
+    {
+      name: 'GetYourGuide',
+      logo: 'https://upload.wikimedia.org/wikipedia/commons/9/9e/GetYourGuide_logo.svg',
+      url: 'https://www.getyourguide.com/?partner_id=DRMNRGK&utm_medium=online_publisher&cmp=TTT',
+      color: '#ff6f61'
+    },
+    {
+      name: 'Viator',
+      logo: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Viator_Logo.svg',
+      url: 'https://www.viator.com/?pid=P00268279&mcid=42383&medium=link&medium_version=selector&campaign=TTT',
+      color: '#00a8e1'
+    },
+    {
+      name: 'Klook',
+      logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Klook_logo.svg',
+      url: 'https://affiliate.klook.com/redirect?aid=98536&aff_adid=1123169&k_site=https%3A%2F%2Fwww.klook.com%2F',
+      color: '#ff6a00'
+    }
   ];
 
   return (
-    <div className="space-y-2">
-      <p className="text-sm font-medium text-gray-700 flex items-center gap-2">
-        <ExternalLink className="h-4 w-4" />
-        {t('book_with')}:
+    <div className="space-y-3">
+      <p className="text-sm font-semibold text-gray-800 flex items-center gap-2">
+        <ExternalLink className="h-4 w-4 text-blue-600" />
+        {t('book_via')}:
       </p>
-      <div className="flex flex-wrap gap-2">
-        {affiliateButtons.map((partner) => (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {affiliatePartners.map((partner) => (
           <a
             key={partner.name}
             href={partner.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${partner.color} text-white text-xs px-3 py-1.5 rounded-lg hover:opacity-80 transition-opacity flex items-center gap-1 font-medium`}
+            className="affiliate-button"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              padding: '12px 16px',
+              background: 'rgba(255, 255, 255, 0.95)',
+              border: '1px solid #e5e7eb',
+              borderRadius: '10px',
+              boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
+              transition: 'all 0.3s ease',
+              textDecoration: 'none',
+              cursor: 'pointer'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-2px)';
+              e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+              e.currentTarget.style.borderColor = partner.color;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.08)';
+              e.currentTarget.style.borderColor = '#e5e7eb';
+            }}
           >
-            {partner.name}
-            <ExternalLink className="h-3 w-3" />
+            <img 
+              src={partner.logo} 
+              alt={partner.name}
+              style={{
+                height: '24px',
+                maxWidth: '100px',
+                objectFit: 'contain'
+              }}
+              onError={(e) => {
+                e.target.style.display = 'none';
+              }}
+            />
+            <span style={{
+              flex: 1,
+              fontSize: '14px',
+              fontWeight: '500',
+              color: '#111827',
+              fontFamily: 'Inter, -apple-system, sans-serif'
+            }}>
+              {partner.name}
+            </span>
+            <ExternalLink style={{
+              width: '16px',
+              height: '16px',
+              color: '#6b7280',
+              flexShrink: 0
+            }} />
           </a>
         ))}
       </div>
