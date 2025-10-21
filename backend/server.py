@@ -3206,9 +3206,9 @@ async def get_ai_recommendations(user_session: str, destination: str):
 async def generate_activities(request: GenerateActivitiesRequest):
     try:
         user_session = request.profile.user_session
+        search_type = request.search_type or "simple"
         
-        # Check credits and premium status before generating activities
-        credits_needed = 1  # Cost for activity generation: 1 TTT
+        logging.info(f"Generating activities for {user_session} with search_type: {search_type}")
         
         # Check if user is premium
         premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
@@ -3222,8 +3222,12 @@ async def generate_activities(request: GenerateActivitiesRequest):
             if end_date > datetime.now(timezone.utc):
                 is_premium = True
         
-        # If not premium, check and consume TTT
-        if not is_premium:
+        # IMPORTANT: Only consume TTT for PREMIUM searches, NOT for simple searches
+        # Simple searches are ALWAYS free and available to everyone
+        if search_type == "premium" and not is_premium:
+            # Premium search requires 1 TTT (unless user is Premium subscriber)
+            credits_needed = 1
+            
             user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
             
             if not user_credits:
@@ -3246,12 +3250,12 @@ async def generate_activities(request: GenerateActivitiesRequest):
                         "error": "insufficient_ttt",
                         "ttt_needed": credits_needed,
                         "current_balance": current_balance,
-                        "message": "Pas assez de TTT pour générer des activités. Rechargez vos TTT ou passez à Premium pour un accès illimité.",
+                        "message": "Pas assez de TTT pour une recherche Premium. Rechargez vos TTT ou passez à Premium pour un accès illimité.",
                         "currency": "TTT"
                     }
                 )
             
-            # Consume TTT
+            # Consume TTT for premium search
             new_balance = current_balance - credits_needed
             total_consumed = user_credits.get('total_ttt_consumed', 0) + credits_needed
             
@@ -3271,7 +3275,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 user_session=user_session,
                 transaction_type="consumption",
                 ttt_amount=-credits_needed,
-                description=f"Activity generation for {request.destination}"
+                description=f"Premium search for {request.destination}"
             )
             
             transaction_dict = transaction.dict()
@@ -3279,7 +3283,10 @@ async def generate_activities(request: GenerateActivitiesRequest):
             
             await db.credit_transactions.insert_one(transaction_dict)
             
-            logging.info(f"Consumed {credits_needed} TTT for user {user_session}. New balance: {new_balance} TTT")
+            logging.info(f"✅ Consumed {credits_needed} TTT for PREMIUM search by user {user_session}. New balance: {new_balance} TTT")
+        else:
+            # Simple search or Premium user: FREE, no TTT consumption
+            logging.info(f"✅ FREE search (search_type={search_type}, is_premium={is_premium}). No TTT consumed.")
         
         # Analyze user preferences for personalization
         preferences = await analyze_user_preferences(request.profile.user_session)
