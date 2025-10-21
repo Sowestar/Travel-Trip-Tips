@@ -111,6 +111,9 @@ const PremiumAdvancedSearch = ({
     // Apply filters to profile
     onFiltersChange(filters);
     
+    // Mark this as a PREMIUM search (will consume 1 TTT if not Premium user)
+    localStorage.setItem('search_type', 'premium');
+    
     console.log('🎯 Applying Premium filters:', filters);
     
     // Close the modal first
