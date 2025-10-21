@@ -1228,6 +1228,7 @@ const translations = {
     "tell_about_you": "Erzähl uns von dir",
     "personalize_experience": "Passe dein Erlebnis an",
     "discover_activities": "Aktivitäten entdecken",
+    "book_via": "Buchen bei",
     "back": "Zurück",
     "home": "Startseite",
     "credits": "Credits",
