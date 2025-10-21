@@ -3253,8 +3253,12 @@ const ResultsPage = () => {
         });
       }, 300);
       
+      // Get search type from localStorage (default to "simple")
+      const searchType = localStorage.getItem('search_type') || 'simple';
+      
       const response = await axios.post(`${API}/generate-activities`, {
         destination,
+        search_type: searchType,
         profile: {
           ...profile,
           force_fresh: true,
