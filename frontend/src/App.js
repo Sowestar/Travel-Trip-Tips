@@ -2706,12 +2706,8 @@ const ProfilePage = () => {
   const [showSimpleFilter, setShowSimpleFilter] = useState(false);
   const [showSimpleFilterModal, setShowSimpleFilterModal] = useState(false);
   
-  // Auto-open simple filter modal when user has 0 TTT and is not premium
-  useEffect(() => {
-    if (!userStatus.loading && !userStatus.is_premium && userStatus.ttt_balance === 0) {
-      setShowSimpleFilterModal(true);
-    }
-  }, [userStatus]);
+  // Note: SimpleFilterModal no longer opens automatically when TTT = 0
+  // User can manually choose to open it by clicking the "Simple Filter" button
 
   const detailedInterestOptions = [
     { 
