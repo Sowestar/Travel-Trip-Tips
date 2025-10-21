@@ -3346,11 +3346,12 @@ async def generate_activities(request: GenerateActivitiesRequest):
         {premium_filter_text}
         
         CRITICAL: Activity titles must be VERY SPECIFIC with exact names of landmarks, museums, restaurants, or venues.
+        Include visual keywords that will help find relevant photos (e.g., "tower", "museum", "market", "cathedral", "beach").
         Examples:
-        - "Visite guidée du Musée du Louvre"
-        - "Tour Eiffel et croisière sur la Seine"
-        - "Dégustation au Marché des Enfants Rouges"
-        - "Balade à vélo dans le Bois de Vincennes"
+        - "Visite guidée du Musée du Louvre" (contains "Louvre" for image search)
+        - "Tour Eiffel et croisière sur la Seine" (contains "Eiffel Tower" for image search)
+        - "Dégustation au Marché des Enfants Rouges" (contains "market" for image search)
+        - "Balade à vélo dans le Bois de Vincennes" (contains "bike" and "park" for image search)
         
         Required JSON format:
         {{
