@@ -840,6 +840,7 @@ const translations = {
     "tell_about_you": "Cuéntanos sobre ti", 
     "personalize_experience": "Personaliza tu experiencia",
     "discover_activities": "Descubrir actividades",
+    "book_via": "Reservar en",
     "back": "Atrás",
     "home": "Inicio",
     "credits": "Créditos",
