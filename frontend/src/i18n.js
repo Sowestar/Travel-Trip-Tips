@@ -452,6 +452,7 @@ const translations = {
     "tell_about_you": "Tell us about you",
     "personalize_experience": "Personalize your experience",
     "discover_activities": "Discover activities",
+    "book_via": "Book on",
     "back": "Back",
     "home": "Home", 
     "credits": "Credits",
