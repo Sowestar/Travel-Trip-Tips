@@ -662,6 +662,7 @@ class Activity(BaseModel):
 class GenerateActivitiesRequest(BaseModel):
     destination: str
     profile: UserProfile
+    search_type: Optional[str] = "simple"  # "simple" or "premium"
 
 class GenerateActivitiesResponse(BaseModel):
     activities: List[Activity]
