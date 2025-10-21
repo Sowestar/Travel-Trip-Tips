@@ -64,6 +64,7 @@ const translations = {
     "tell_about_you": "Parlez-nous de vous",
     "personalize_experience": "Personnalisez votre expérience", 
     "discover_activities": "Découvrir les activités",
+    "book_via": "Réserver via",
     "back": "Retour",
     "home": "Accueil",
     "credits": "Crédits",
