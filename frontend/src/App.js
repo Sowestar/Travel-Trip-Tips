@@ -2295,24 +2295,48 @@ const HomePage = () => {
       navigator.geolocation.getCurrentPosition(
         async (position) => {
           try {
-            const cityNames = {
-              fr: ["Paris, France", "Lyon, France", "Marseille, France", "Nice, France"],
-              en: ["London, UK", "New York, USA", "Sydney, Australia", "Toronto, Canada"],
-              es: ["Madrid, España", "Barcelona, España", "Valencia, España", "Sevilla, España"],
-              de: ["Berlin, Deutschland", "München, Deutschland", "Hamburg, Deutschland", "Köln, Deutschland"]
-            };
-            const cities = cityNames[i18n.language] || cityNames.fr;
-            const randomCity = cities[Math.floor(Math.random() * cities.length)];
-            setDestination(randomCity);
-            toast.success(t('location_detected'));
+            const { latitude, longitude } = position.coords;
+            
+            // Use reverse geocoding to get city name from coordinates
+            // Using Nominatim (OpenStreetMap) API - free and no API key required
+            const response = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=${i18n.language}`
+            );
+            
+            const data = await response.json();
+            
+            if (data && data.address) {
+              // Extract city and country from response
+              const city = data.address.city || data.address.town || data.address.village || data.address.municipality;
+              const country = data.address.country;
+              
+              if (city && country) {
+                const detectedLocation = `${city}, ${country}`;
+                setDestination(detectedLocation);
+                toast.success(`📍 ${t('location_detected')}: ${detectedLocation}`);
+              } else {
+                // Fallback to display_name
+                setDestination(data.display_name);
+                toast.success(`📍 ${t('location_detected')}: ${data.display_name}`);
+              }
+            } else {
+              throw new Error('Unable to detect city');
+            }
           } catch (error) {
+            console.error('Geolocation error:', error);
             toast.error(t('error_geolocation'));
           }
           setLoading(false);
         },
         (error) => {
+          console.error('Geolocation permission error:', error);
           toast.error(t('error_geolocation'));
           setLoading(false);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 0
         }
       );
     } else {
