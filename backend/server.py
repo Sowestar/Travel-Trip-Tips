@@ -1902,12 +1902,16 @@ async def get_cost_of_living(city: str, origin_country: str = "France"):
             "Copenhagen": {"cost_index": 145, "rent_index": 155, "restaurant_price_index": 150, "groceries_index": 140, "local_purchasing_power": 120},
             "Stockholm": {"cost_index": 135, "rent_index": 145, "restaurant_price_index": 140, "groceries_index": 130, "local_purchasing_power": 115},
         }
+        # Get origin country indices
+        origin_indices = COUNTRY_COST_INDICES.get(origin_country, COUNTRY_COST_INDICES["France"])
         
         city_key = city.split(",")[0].strip()
-        cost_data = mock_cost_data.get(city_key)
         
-        # Si pas de données spécifiques pour la ville, fallback par pays amélioré
-        if not cost_data:
+        # Get destination city/country indices
+        destination_indices = city_cost_data.get(city_key)
+        
+        # If no specific city data, try to get country-level data
+        if not destination_indices:
             # Try to get country code from city
             country_code = get_country_from_city(city_key)
             
