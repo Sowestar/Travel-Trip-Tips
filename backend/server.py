@@ -1845,29 +1845,29 @@ async def detect_country_from_coordinates(lat: float, lon: float):
     """Detect country from GPS coordinates using reverse geocoding"""
     try:
         # Use Nominatim reverse geocoding (free, no API key required)
-        response = requests.get(
-            f"https://nominatim.openstreetmap.org/reverse?format=json&lat={lat}&lon={lon}",
-            headers={'User-Agent': 'TravelTripTips/1.0'}
-        )
-        
-        if response.status_code == 200:
-            data = response.json()
-            country = data.get('address', {}).get('country', 'France')
-            country_code = data.get('address', {}).get('country_code', 'fr').upper()
-            
-            return {
-                "country": country,
-                "country_code": country_code,
-                "detected_from": "gps",
-                "coordinates": {"lat": lat, "lon": lon}
-            }
-        else:
-            return {
-                "country": "France",
-                "country_code": "FR",
-                "detected_from": "default",
-                "error": "Could not detect country from coordinates"
-            }
+        async with aiohttp.ClientSession() as session:
+            async with session.get(
+                f"https://nominatim.openstreetmap.org/reverse?format=json&lat={lat}&lon={lon}",
+                headers={'User-Agent': 'TravelTripTips/1.0'}
+            ) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    country = data.get('address', {}).get('country', 'France')
+                    country_code = data.get('address', {}).get('country_code', 'fr').upper()
+                    
+                    return {
+                        "country": country,
+                        "country_code": country_code,
+                        "detected_from": "gps",
+                        "coordinates": {"lat": lat, "lon": lon}
+                    }
+                else:
+                    return {
+                        "country": "France",
+                        "country_code": "FR",
+                        "detected_from": "default",
+                        "error": "Could not detect country from coordinates"
+                    }
     except Exception as e:
         logging.error(f"Country detection error: {e}")
         return {
