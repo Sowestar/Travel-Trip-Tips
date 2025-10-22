@@ -2313,6 +2313,11 @@ const HomePage = () => {
               if (city && country) {
                 const detectedLocation = `${city}, ${country}`;
                 setDestination(detectedLocation);
+                
+                // Save user's home country to localStorage for cost of living comparisons
+                localStorage.setItem('user_home_country', country);
+                console.log(`💾 User home country saved: ${country}`);
+                
                 toast.success(`📍 ${t('location_detected')}: ${detectedLocation}`);
               } else {
                 // Fallback to display_name
