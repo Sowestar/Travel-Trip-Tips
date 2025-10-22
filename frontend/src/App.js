@@ -4166,10 +4166,11 @@ const getFullMonthName = (shortMonth) => {
 };
 
 // Composant graphique amélioré pour le coût de la vie avec jauges radiales
-const CostOfLivingChart = ({ costData, t, destination }) => {
+const CostOfLivingChart = ({ costData, t, destination, originCountry }) => {
   if (!costData) return null;
 
   const globalComparison = costData.comparison_to_origin?.overall || '0%';
+  const displayOrigin = originCountry || 'France';
   
   // Données pour les jauges radiales
   const costCategories = [
