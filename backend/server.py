@@ -1881,112 +1881,26 @@ async def detect_country_from_coordinates(lat: float, lon: float):
 async def get_cost_of_living(city: str, origin_country: str = "France"):
     """Get cost of living data with dynamic comparison based on user's origin country"""
     try:
-        # Mock cost of living data - in real implementation, would call Numbeo API
-        mock_cost_data = {
-            "Paris": {
-                "cost_index": 100,  # Base index
-                "rent_index": 100,
-                "restaurant_price_index": 100,
-                "groceries_index": 100,
-                "local_purchasing_power": 100,
-                "comparison_to_origin": {
-                    "overall": "0%",
-                    "restaurant": "0%",
-                    "groceries": "0%",
-                    "rent": "0%"
-                }
-            },
-            "Tokyo": {
-                "cost_index": 108,
-                "rent_index": 85,
-                "restaurant_price_index": 95,
-                "groceries_index": 120,
-                "local_purchasing_power": 95,
-                "comparison_to_origin": {
-                    "overall": "+8%",
-                    "restaurant": "-5%",
-                    "groceries": "+20%",
-                    "rent": "-15%"
-                }
-            },
-            "New York": {
-                "cost_index": 165,
-                "rent_index": 200,
-                "restaurant_price_index": 180,
-                "groceries_index": 150,
-                "local_purchasing_power": 140,
-                "comparison_to_origin": {
-                    "overall": "+65%",
-                    "restaurant": "+80%",
-                    "groceries": "+50%",
-                    "rent": "+100%"
-                }
-            },
-            "London": {
-                "cost_index": 125,
-                "rent_index": 160,
-                "restaurant_price_index": 130,
-                "groceries_index": 115,
-                "local_purchasing_power": 120,
-                "comparison_to_origin": {
-                    "overall": "+25%",
-                    "restaurant": "+30%",
-                    "groceries": "+15%",
-                    "rent": "+60%"
-                }
-            },
-            "Barcelona": {
-                "cost_index": 85,
-                "rent_index": 75,
-                "restaurant_price_index": 80,
-                "groceries_index": 85,
-                "local_purchasing_power": 80,
-                "comparison_to_origin": {
-                    "overall": "-15%",
-                    "restaurant": "-20%",
-                    "groceries": "-15%",
-                    "rent": "-25%"
-                }
-            },
-            "Rome": {
-                "cost_index": 90,
-                "rent_index": 85,
-                "restaurant_price_index": 85,
-                "groceries_index": 90,
-                "local_purchasing_power": 85,
-                "comparison_to_origin": {
-                    "overall": "-10%",
-                    "restaurant": "-15%",
-                    "groceries": "-10%",
-                    "rent": "-15%"
-                }
-            },
-            "Sydney": {
-                "cost_index": 140,
-                "rent_index": 180,
-                "restaurant_price_index": 150,
-                "groceries_index": 130,
-                "local_purchasing_power": 125,
-                "comparison_to_origin": {
-                    "overall": "+40%",
-                    "restaurant": "+50%",
-                    "groceries": "+30%",
-                    "rent": "+80%"
-                }
-            },
-            "Dubai": {
-                "cost_index": 120,
-                "rent_index": 140,
-                "restaurant_price_index": 110,
-                "groceries_index": 95,
-                "local_purchasing_power": 130,
-                "comparison_to_origin": {
-                    "overall": "+20%",
-                    "restaurant": "+10%",
-                    "groceries": "-5%",
-                    "rent": "+40%"
-                }
-            }
+        # City-specific cost indices (base 100 = France)
+        # These indices represent absolute cost levels, not comparisons
+        city_cost_data = {
+            "Paris": {"cost_index": 100, "rent_index": 100, "restaurant_price_index": 100, "groceries_index": 100, "local_purchasing_power": 100},
+            "Tokyo": {"cost_index": 108, "rent_index": 85, "restaurant_price_index": 95, "groceries_index": 120, "local_purchasing_power": 95},
+            "New York": {"cost_index": 165, "rent_index": 200, "restaurant_price_index": 180, "groceries_index": 150, "local_purchasing_power": 140},
+            "London": {"cost_index": 125, "rent_index": 160, "restaurant_price_index": 130, "groceries_index": 115, "local_purchasing_power": 120},
+            "Barcelona": {"cost_index": 85, "rent_index": 75, "restaurant_price_index": 80, "groceries_index": 85, "local_purchasing_power": 80},
+            "Rome": {"cost_index": 90, "rent_index": 85, "restaurant_price_index": 85, "groceries_index": 90, "local_purchasing_power": 85},
+            "Sydney": {"cost_index": 140, "rent_index": 180, "restaurant_price_index": 150, "groceries_index": 130, "local_purchasing_power": 125},
+            "Dubai": {"cost_index": 120, "rent_index": 140, "restaurant_price_index": 110, "groceries_index": 95, "local_purchasing_power": 130},
+            "Bangkok": {"cost_index": 55, "rent_index": 40, "restaurant_price_index": 45, "groceries_index": 60, "local_purchasing_power": 50},
+            "Singapore": {"cost_index": 155, "rent_index": 190, "restaurant_price_index": 145, "groceries_index": 145, "local_purchasing_power": 125},
+            "Berlin": {"cost_index": 95, "rent_index": 110, "restaurant_price_index": 92, "groceries_index": 90, "local_purchasing_power": 105},
+            "Amsterdam": {"cost_index": 115, "rent_index": 135, "restaurant_price_index": 110, "groceries_index": 108, "local_purchasing_power": 112},
+            "Lisbon": {"cost_index": 75, "rent_index": 65, "restaurant_price_index": 70, "groceries_index": 75, "local_purchasing_power": 65},
+            "Prague": {"cost_index": 70, "rent_index": 62, "restaurant_price_index": 65, "groceries_index": 72, "local_purchasing_power": 62},
+            "Vienna": {"cost_index": 105, "rent_index": 115, "restaurant_price_index": 100, "groceries_index": 100, "local_purchasing_power": 95},
+            "Copenhagen": {"cost_index": 145, "rent_index": 155, "restaurant_price_index": 150, "groceries_index": 140, "local_purchasing_power": 120},
+            "Stockholm": {"cost_index": 135, "rent_index": 145, "restaurant_price_index": 140, "groceries_index": 130, "local_purchasing_power": 115},
         }
         
         city_key = city.split(",")[0].strip()
