@@ -4613,7 +4613,12 @@ const ConseilsExclusifsPage = () => {
             </CardHeader>
             <CardContent className="p-6">
               {costOfLiving ? (
-                <CostOfLivingChart costData={costOfLiving} t={t} destination={destination} />
+                <CostOfLivingChart 
+                  costData={costOfLiving} 
+                  t={t} 
+                  destination={destination}
+                  originCountry={localStorage.getItem('user_home_country') || 'France'}
+                />
               ) : (
                 <div className="text-center text-gray-500 py-8">
                   <div className="text-4xl mb-4">💰</div>
