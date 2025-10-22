@@ -4446,11 +4446,15 @@ const ConseilsExclusifsPage = () => {
       // Charger toutes les données en parallèle avec la vraie destination
       const destinationForAPI = encodeURIComponent(storedDestination);
       
+      // Get user's home country for cost of living comparison
+      const userHomeCountry = localStorage.getItem('user_home_country') || 'France';
+      
       console.log('Loading data for destination:', storedDestination);
+      console.log('User home country for comparison:', userHomeCountry);
 
       const [weatherResponse, costResponse, culturalResponse] = await Promise.allSettled([
         axios.get(`${API}/weather/${destinationForAPI}?lang=${i18n.language}`),
-        axios.get(`${API}/cost-of-living/${destinationForAPI}`),
+        axios.get(`${API}/cost-of-living/${destinationForAPI}?origin_country=${encodeURIComponent(userHomeCountry)}`),
         axios.get(`${API}/cultural-tips/${destinationForAPI}?lang=${i18n.language}`)
       ]);
 
