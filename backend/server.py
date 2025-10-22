@@ -1801,9 +1801,85 @@ async def places_autocomplete(query: str, types: str = "cities"):
         raise HTTPException(status_code=500, detail=str(e))
 
 # Numbeo API Integration for Cost of Living
+# Country cost indices database (base 100 = France)
+COUNTRY_COST_INDICES = {
+    "France": {"cost_index": 100, "rent_index": 100, "restaurant_price_index": 100, "groceries_index": 100, "country_code": "FR"},
+    "United States": {"cost_index": 150, "rent_index": 180, "restaurant_price_index": 160, "groceries_index": 140, "country_code": "US"},
+    "United Kingdom": {"cost_index": 125, "rent_index": 160, "restaurant_price_index": 130, "groceries_index": 115, "country_code": "GB"},
+    "Germany": {"cost_index": 95, "rent_index": 110, "restaurant_price_index": 92, "groceries_index": 90, "country_code": "DE"},
+    "Spain": {"cost_index": 82, "rent_index": 72, "restaurant_price_index": 78, "groceries_index": 83, "country_code": "ES"},
+    "Italy": {"cost_index": 88, "rent_index": 82, "restaurant_price_index": 85, "groceries_index": 88, "country_code": "IT"},
+    "Netherlands": {"cost_index": 115, "rent_index": 135, "restaurant_price_index": 110, "groceries_index": 108, "country_code": "NL"},
+    "Belgium": {"cost_index": 108, "rent_index": 125, "restaurant_price_index": 105, "groceries_index": 102, "country_code": "BE"},
+    "Japan": {"cost_index": 108, "rent_index": 85, "restaurant_price_index": 95, "groceries_index": 120, "country_code": "JP"},
+    "Australia": {"cost_index": 140, "rent_index": 180, "restaurant_price_index": 150, "groceries_index": 130, "country_code": "AU"},
+    "Canada": {"cost_index": 135, "rent_index": 155, "restaurant_price_index": 140, "groceries_index": 130, "country_code": "CA"},
+    "Switzerland": {"cost_index": 180, "rent_index": 195, "restaurant_price_index": 185, "groceries_index": 175, "country_code": "CH"},
+    "United Arab Emirates": {"cost_index": 120, "rent_index": 140, "restaurant_price_index": 110, "groceries_index": 95, "country_code": "AE"},
+    "Thailand": {"cost_index": 55, "rent_index": 40, "restaurant_price_index": 45, "groceries_index": 60, "country_code": "TH"},
+    "Mexico": {"cost_index": 60, "rent_index": 50, "restaurant_price_index": 55, "groceries_index": 65, "country_code": "MX"},
+    "Portugal": {"cost_index": 75, "rent_index": 65, "restaurant_price_index": 70, "groceries_index": 75, "country_code": "PT"},
+    "Greece": {"cost_index": 78, "rent_index": 70, "restaurant_price_index": 75, "groceries_index": 80, "country_code": "GR"},
+    "Poland": {"cost_index": 65, "rent_index": 60, "restaurant_price_index": 62, "groceries_index": 68, "country_code": "PL"},
+    "Turkey": {"cost_index": 50, "rent_index": 45, "restaurant_price_index": 48, "groceries_index": 52, "country_code": "TR"},
+    "India": {"cost_index": 35, "rent_index": 25, "restaurant_price_index": 30, "groceries_index": 40, "country_code": "IN"},
+    "Brazil": {"cost_index": 58, "rent_index": 52, "restaurant_price_index": 55, "groceries_index": 60, "country_code": "BR"},
+}
+
+def calculate_cost_comparison(destination_index: float, origin_index: float) -> str:
+    """Calculate percentage comparison between destination and origin"""
+    if origin_index == 0:
+        return "0%"
+    
+    diff_percentage = ((destination_index - origin_index) / origin_index) * 100
+    
+    if abs(diff_percentage) < 3:
+        return "≈0%"  # Similar prices
+    elif diff_percentage > 0:
+        return f"+{int(round(diff_percentage))}%"
+    else:
+        return f"{int(round(diff_percentage))}%"
+
+@api_router.get("/detect-country")
+async def detect_country_from_coordinates(lat: float, lon: float):
+    """Detect country from GPS coordinates using reverse geocoding"""
+    try:
+        # Use Nominatim reverse geocoding (free, no API key required)
+        response = requests.get(
+            f"https://nominatim.openstreetmap.org/reverse?format=json&lat={lat}&lon={lon}",
+            headers={'User-Agent': 'TravelTripTips/1.0'}
+        )
+        
+        if response.status_code == 200:
+            data = response.json()
+            country = data.get('address', {}).get('country', 'France')
+            country_code = data.get('address', {}).get('country_code', 'fr').upper()
+            
+            return {
+                "country": country,
+                "country_code": country_code,
+                "detected_from": "gps",
+                "coordinates": {"lat": lat, "lon": lon}
+            }
+        else:
+            return {
+                "country": "France",
+                "country_code": "FR",
+                "detected_from": "default",
+                "error": "Could not detect country from coordinates"
+            }
+    except Exception as e:
+        logging.error(f"Country detection error: {e}")
+        return {
+            "country": "France",
+            "country_code": "FR",
+            "detected_from": "default",
+            "error": str(e)
+        }
+
 @api_router.get("/cost-of-living/{city}")
 async def get_cost_of_living(city: str, origin_country: str = "France"):
-    """Get cost of living data using Numbeo-style mock data"""
+    """Get cost of living data with dynamic comparison based on user's origin country"""
     try:
         # Mock cost of living data - in real implementation, would call Numbeo API
         mock_cost_data = {
