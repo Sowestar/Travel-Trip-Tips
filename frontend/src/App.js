@@ -3942,16 +3942,22 @@ const RadialGauge = ({ value, comparison, icon, category, color }) => {
 };
 
 // Composant thermomètre principal pour synthèse globale
-const CostThermometer = ({ globalComparison, destination, t }) => {
-  const percentage = parseInt(globalComparison.replace(/[+\-%]/g, '')) || 0;
+const CostThermometer = ({ globalComparison, destination, originCountry, t }) => {
+  const percentage = parseInt(globalComparison.replace(/[+\-%≈]/g, '')) || 0;
   const isExpensive = globalComparison.startsWith('+');
   const isCheaper = globalComparison.startsWith('-');
+  const displayOrigin = originCountry || 'France';
   
   const color = isExpensive ? '#ef4444' : isCheaper ? '#10b981' : '#f59e0b';
   const bgColor = isExpensive ? 'bg-red-50' : isCheaper ? 'bg-green-50' : 'bg-yellow-50';
   const borderColor = isExpensive ? 'border-red-200' : isCheaper ? 'border-green-200' : 'border-yellow-200';
   
-  const statusText = isExpensive ? t('more_expensive_than_france') : isCheaper ? t('less_expensive_than_france') : t('similar_price_france');
+  // Dynamic status text based on origin country
+  const statusText = isExpensive 
+    ? t('more_expensive_than_origin', { origin: displayOrigin }) || `${t('more_expensive_than_france')}`.replace('France', displayOrigin)
+    : isCheaper 
+    ? t('less_expensive_than_origin', { origin: displayOrigin }) || `${t('less_expensive_than_france')}`.replace('France', displayOrigin)
+    : t('similar_price_to_origin', { origin: displayOrigin }) || `${t('similar_price_france')}`.replace('France', displayOrigin);
   const statusIcon = isExpensive ? '📈' : isCheaper ? '📉' : '⚖️';
 
   return (
@@ -3962,7 +3968,7 @@ const CostThermometer = ({ globalComparison, destination, t }) => {
           {destination} {statusText}
         </h3>
         <div className="text-3xl font-bold mb-1" style={{ color }}>
-          {globalComparison.replace('+', '')} {t('vs_france')}
+          {globalComparison.replace('+', '')} vs {displayOrigin}
         </div>
         <p className="text-sm text-gray-600">
           {t('global_cost_comparison')}
