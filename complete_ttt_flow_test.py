@@ -9,7 +9,7 @@ import json
 import time
 
 def test_complete_ttt_flow():
-    base_url = "https://travelapp-enhance.preview.emergentagent.com"
+    base_url = "https://ttt-explorer.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     print("🚀 COMPLETE TTT FLOW TEST")
@@ -199,7 +199,7 @@ def test_complete_ttt_flow():
 
 def test_premium_user_bypass():
     """Test that premium users bypass TTT consumption"""
-    base_url = "https://travelapp-enhance.preview.emergentagent.com"
+    base_url = "https://ttt-explorer.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     print("\n🚀 PREMIUM USER BYPASS TEST")

@@ -1617,7 +1617,7 @@ async def get_auth_redirect_url():
     """Get the Emergent Auth redirect URL"""
     try:
         # Get the current app URL from environment or use default
-        app_url = os.environ.get('REACT_APP_BACKEND_URL', 'https://travelapp-enhance.preview.emergentagent.com')
+        app_url = os.environ.get('REACT_APP_BACKEND_URL', 'https://ttt-explorer.preview.emergentagent.com')
         redirect_url = f"{app_url}/profile"
         
         auth_url = f"https://auth.emergentagent.com/?redirect={redirect_url}"
