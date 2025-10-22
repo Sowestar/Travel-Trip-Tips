@@ -4209,7 +4209,7 @@ const CostOfLivingChart = ({ costData, t, destination, originCountry }) => {
       {/* Titre impactant */}
       <div className="text-center mb-6">
         <h3 className="text-2xl font-bold text-gray-900 mb-2">
-          {t('cost_of_living')} : {destination} {t('vs_france')}
+          {t('cost_of_living')} : {destination} vs {displayOrigin}
         </h3>
       </div>
 
@@ -4217,6 +4217,7 @@ const CostOfLivingChart = ({ costData, t, destination, originCountry }) => {
       <CostThermometer 
         globalComparison={globalComparison} 
         destination={destination}
+        originCountry={displayOrigin}
         t={t}
       />
 
