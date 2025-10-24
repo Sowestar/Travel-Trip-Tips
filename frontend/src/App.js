@@ -39,6 +39,9 @@ import FilterSelectionComponent from './components/ui/FilterSelectionComponent';
 import SimpleFilterModal from './components/ui/SimpleFilterModal';
 import OptimizedPremiumModal from './components/ui/OptimizedPremiumModal';
 import OptimizedTTTShopModal from './components/ui/OptimizedTTTShopModal';
+import ConsentBanner from './components/ui/ConsentBanner';
+import AdSenseScript from './components/ui/AdSenseScript';
+import AdSenseBlock from './components/ui/AdSenseBlock';
 import useTheme from './hooks/useTheme';
 import './i18n.js';
 
