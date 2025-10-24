@@ -9,6 +9,7 @@ import {
   Star, Users, Award, TrendingUp, MapPin
 } from 'lucide-react';
 import ActivityCard from './ActivityCard';
+import AdSenseBlock from './AdSenseBlock';
 
 const PremiumActivitiesDisplay = ({ 
   activities = [], 
