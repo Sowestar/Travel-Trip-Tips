@@ -2411,6 +2411,18 @@ const HomePage = () => {
           </p>
         </div>
 
+        {/* 1️⃣ AdSense Block: Display Top Home - Bannière d'accueil */}
+        <div className="max-w-4xl mx-auto mb-8">
+          <AdSenseBlock
+            blockId="display_top_home"
+            blockName="Homepage Top Banner"
+            slot="1506170319"
+            format="auto"
+            fullWidthResponsive={true}
+            className="rounded-lg overflow-hidden shadow-sm"
+          />
+        </div>
+
         <div className="max-w-2xl mx-auto">
           <Card className="card-clean animate-fade-in">
             <CardHeader className="text-center pb-4">
