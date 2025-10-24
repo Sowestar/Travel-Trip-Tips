@@ -3938,6 +3938,158 @@ async def get_premium_status(user_session: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+# ============================================================================
+# ADSENSE CONSENT & TRACKING ENDPOINTS
+# ============================================================================
+
+@api_router.post("/adsense/consent")
+async def save_adsense_consent(user_session: str, consent: bool):
+    """Save user's RGPD consent for AdSense"""
+    try:
+        consent_record = {
+            "user_session": user_session,
+            "consent": consent,
+            "consent_date": datetime.now(timezone.utc).isoformat(),
+            "last_updated": datetime.now(timezone.utc).isoformat()
+        }
+        
+        await db.adsense_consents.update_one(
+            {"user_session": user_session},
+            {"$set": consent_record},
+            upsert=True
+        )
+        
+        return {
+            "success": True,
+            "user_session": user_session,
+            "consent": consent,
+            "message": "Consent saved successfully"
+        }
+    except Exception as e:
+        logging.error(f"Error saving AdSense consent: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/adsense/consent/{user_session}")
+async def get_adsense_consent(user_session: str):
+    """Get user's RGPD consent status for AdSense"""
+    try:
+        consent_record = await db.adsense_consents.find_one(
+            {"user_session": user_session}, 
+            {"_id": 0}
+        )
+        
+        if not consent_record:
+            return {
+                "has_consent": False,
+                "consent": None,
+                "consent_date": None
+            }
+        
+        return {
+            "has_consent": True,
+            "consent": consent_record.get("consent", False),
+            "consent_date": consent_record.get("consent_date")
+        }
+    except Exception as e:
+        logging.error(f"Error getting AdSense consent: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/adsense/track")
+async def track_adsense_event(
+    user_session: str,
+    event_type: str,
+    block_id: str,
+    block_name: str
+):
+    """Track AdSense events (ad_viewed, ad_clicked) for analytics"""
+    try:
+        # Check if user is premium (no tracking for premium users)
+        subscription = await db.premium_subscriptions.find_one({"user_session": user_session})
+        if subscription:
+            end_date = subscription.get("end_date")
+            if isinstance(end_date, str):
+                end_date = datetime.fromisoformat(end_date.replace('Z', '+00:00'))
+            elif not hasattr(end_date, 'tzinfo') or end_date.tzinfo is None:
+                end_date = end_date.replace(tzinfo=timezone.utc)
+            
+            is_premium = end_date > datetime.now(timezone.utc) and subscription.get("is_active", True)
+            if is_premium:
+                return {
+                    "success": True,
+                    "message": "Premium user - no tracking",
+                    "tracked": False
+                }
+        
+        # Create tracking event
+        event_record = {
+            "user_session": user_session,
+            "event_type": event_type,
+            "block_id": block_id,
+            "block_name": block_name,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "page_url": None  # Can be added from frontend if needed
+        }
+        
+        await db.adsense_events.insert_one(event_record)
+        
+        return {
+            "success": True,
+            "message": f"AdSense event '{event_type}' tracked successfully",
+            "tracked": True,
+            "event": {
+                "type": event_type,
+                "block": block_name
+            }
+        }
+    except Exception as e:
+        logging.error(f"Error tracking AdSense event: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/adsense/config")
+async def get_adsense_config():
+    """Get AdSense configuration including test mode"""
+    try:
+        config = {
+            "publisher_id": os.environ.get("ADSENSE_APP_ID", "ca-app-pub-9482993566608598~4325034332"),
+            "test_mode": os.environ.get("ADSENSE_TEST_MODE", "false").lower() == "true",
+            "blocks": {
+                "display_top_home": {
+                    "slot": "1506170319",
+                    "format": "auto",
+                    "type": "display",
+                    "responsive": True
+                },
+                "infeed_activity_list": {
+                    "slot": "1384356162",
+                    "format": "fluid",
+                    "type": "infeed",
+                    "layout_key": "-6t+ed+2i-1n-4w"
+                },
+                "multiplex_footer": {
+                    "slot": "2899143034",
+                    "format": "autorelaxed",
+                    "type": "multiplex"
+                },
+                "inarticle_tips": {
+                    "slot": "2422105667",
+                    "format": "fluid",
+                    "type": "inarticle",
+                    "layout": "in-article"
+                },
+                "display_loading_screen": {
+                    "slot": "9506388763",
+                    "format": "auto",
+                    "type": "display",
+                    "responsive": True
+                }
+            }
+        }
+        
+        return config
+    except Exception as e:
+        logging.error(f"Error getting AdSense config: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # TTT Credits System Endpoints
 @api_router.get("/credits/balance/{user_session}")
 async def get_user_credits(user_session: str):
