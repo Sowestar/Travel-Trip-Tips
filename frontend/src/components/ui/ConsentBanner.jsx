@@ -1,0 +1,141 @@
+import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Button } from './button';
+import { Card, CardContent } from './card';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
+/**
+ * RGPD Consent Banner for AdSense
+ * Shows on first visit, saves consent to backend
+ */
+const ConsentBanner = () => {
+  const { t } = useTranslation();
+  const [isVisible, setIsVisible] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const userSession = localStorage.getItem('user_session') || '';
+
+  useEffect(() => {
+    const checkConsent = async () => {
+      try {
+        if (!userSession) {
+          // Generate session if not exists
+          const session = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+          localStorage.setItem('user_session', session);
+          setIsVisible(true);
+          return;
+        }
+
+        // Check if consent already given
+        const response = await axios.get(`${API}/adsense/consent/${userSession}`);
+        if (!response.data.has_consent) {
+          setIsVisible(true);
+        }
+      } catch (error) {
+        console.error('Error checking consent:', error);
+        setIsVisible(true); // Show banner on error to be safe
+      }
+    };
+
+    checkConsent();
+  }, [userSession]);
+
+  const handleConsent = async (consent) => {
+    setIsLoading(true);
+    try {
+      await axios.post(`${API}/adsense/consent`, {
+        user_session: userSession,
+        consent: consent
+      });
+
+      // Save to localStorage as well for quick access
+      localStorage.setItem('adsense_consent', consent.toString());
+      
+      setIsVisible(false);
+      
+      if (consent) {
+        console.log('✅ AdSense consent accepted');
+        // Reload page to show ads
+        window.location.reload();
+      } else {
+        console.log('❌ AdSense consent refused');
+      }
+    } catch (error) {
+      console.error('Error saving consent:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  if (!isVisible) return null;
+
+  return (
+    <div className="fixed inset-0 z-[9999] flex items-end justify-center pointer-events-none">
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/50 pointer-events-auto" />
+
+      {/* Banner */}
+      <Card className="relative max-w-4xl mx-4 mb-4 shadow-2xl pointer-events-auto animate-slide-up">
+        <CardContent className="p-6">
+          <div className="flex flex-col gap-4">
+            {/* Icon and Title */}
+            <div className="flex items-start gap-3">
+              <div className="text-3xl">🍪</div>
+              <div className="flex-1">
+                <h3 className="text-lg font-bold mb-2">
+                  {t('consent.title') || 'Gestion des cookies et données personnelles'}
+                </h3>
+                <p className="text-sm text-gray-600 mb-3">
+                  {t('consent.description') || 
+                    'Nous utilisons Google AdSense pour afficher des publicités personnalisées. Ces publicités nous aident à maintenir ce service gratuit. En acceptant, vous consentez à l\'utilisation de cookies et au traitement de vos données personnelles conformément au RGPD.'}
+                </p>
+                <p className="text-xs text-gray-500">
+                  {t('consent.learn_more') || 
+                    'Vous pouvez consulter notre politique de confidentialité et modifier vos préférences à tout moment dans les paramètres.'}
+                </p>
+              </div>
+            </div>
+
+            {/* Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button
+                onClick={() => handleConsent(true)}
+                disabled={isLoading}
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
+              >
+                {isLoading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                    {t('consent.processing') || 'Traitement...'}
+                  </span>
+                ) : (
+                  t('consent.accept') || '✓ Accepter et continuer'
+                )}
+              </Button>
+              
+              <Button
+                onClick={() => handleConsent(false)}
+                disabled={isLoading}
+                variant="outline"
+                className="flex-1 border-gray-300"
+              >
+                {t('consent.refuse') || '✗ Refuser'}
+              </Button>
+            </div>
+
+            {/* Additional info */}
+            <div className="text-xs text-gray-500 text-center pt-2 border-t">
+              {t('consent.premium_info') || 
+                '💡 Les utilisateurs Premium ne voient aucune publicité'}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default ConsentBanner;
