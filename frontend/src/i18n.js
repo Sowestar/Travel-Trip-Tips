@@ -1449,6 +1449,15 @@ const translations = {
     "feedback": "Ihr Feedback",
     "feedback_simple": "Feedback",
     "feedback_form": "Feedback-Formular",
+    
+    // === RGPD-ZUSTIMMUNG (ADSENSE) ===
+    "consent.title": "Cookie- und personenbezogene Datenverwaltung",
+    "consent.description": "Wir verwenden Google AdSense, um personalisierte Anzeigen anzuzeigen. Diese Anzeigen helfen uns, diesen Service kostenlos zu halten. Mit der Annahme stimmen Sie der Verwendung von Cookies und der Verarbeitung Ihrer personenbezogenen Daten gemäß DSGVO zu.",
+    "consent.learn_more": "Sie können unsere Datenschutzrichtlinie einsehen und Ihre Präferenzen jederzeit in den Einstellungen ändern.",
+    "consent.accept": "✓ Akzeptieren und fortfahren",
+    "consent.refuse": "✗ Ablehnen",
+    "consent.processing": "Verarbeitung...",
+    "consent.premium_info": "💡 Premium-Nutzer sehen keine Anzeigen",
     "share_feedback": "Ihr Feedback teilen",
     
     // === ERWEITERTES PREMIUM-SYSTEM ===
