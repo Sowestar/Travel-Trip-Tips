@@ -3256,6 +3256,18 @@ const ProfilePage = () => {
         userSession={userSession}
         userStatus={userStatus}
       />
+      
+      {/* 3️⃣ AdSense Block: Multiplex Footer */}
+      <div className="mt-16 mb-8">
+        <AdSenseBlock
+          blockId="multiplex_footer"
+          blockName="Homepage Multiplex Footer"
+          slot="2899143034"
+          format="autorelaxed"
+          fullWidthResponsive={false}
+          className="max-w-6xl mx-auto"
+        />
+      </div>
     </div>
   );
 };
