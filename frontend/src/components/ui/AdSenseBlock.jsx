@@ -1,0 +1,220 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
+/**
+ * Generic AdSense Block Component with:
+ * - Lazy loading (Intersection Observer)
+ * - RGPD consent check
+ * - Premium user bypass
+ * - Test mode with mock ads
+ * - Analytics tracking (ad_viewed, ad_clicked)
+ */
+const AdSenseBlock = ({
+  blockId,
+  blockName,
+  slot,
+  format = 'auto',
+  layoutKey = null,
+  layout = null,
+  className = '',
+  style = {},
+  fullWidthResponsive = true,
+  testMode = false
+}) => {
+  const { t } = useTranslation();
+  const adRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [hasConsent, setHasConsent] = useState(false);
+  const [isPremium, setIsPremium] = useState(false);
+  const [adLoaded, setAdLoaded] = useState(false);
+  const [isTestMode, setIsTestMode] = useState(testMode);
+  const trackedRef = useRef(false);
+
+  const userSession = localStorage.getItem('user_session') || '';
+
+  // Check consent, premium status, and test mode
+  useEffect(() => {
+    const checkUserStatus = async () => {
+      try {
+        // Get AdSense config (including test mode)
+        const configResponse = await axios.get(`${API}/adsense/config`);
+        setIsTestMode(configResponse.data.test_mode || testMode);
+
+        // Check if user is premium
+        if (userSession) {
+          const premiumResponse = await axios.get(`${API}/premium/status/${userSession}`);
+          if (premiumResponse.data.is_premium) {
+            setIsPremium(true);
+            return; // Don't show ads to premium users
+          }
+
+          // Check RGPD consent
+          const consentResponse = await axios.get(`${API}/adsense/consent/${userSession}`);
+          if (consentResponse.data.has_consent && consentResponse.data.consent) {
+            setHasConsent(true);
+          }
+        }
+      } catch (error) {
+        console.error('Error checking user status for AdSense:', error);
+      }
+    };
+
+    checkUserStatus();
+  }, [userSession, testMode]);
+
+  // Intersection Observer for lazy loading
+  useEffect(() => {
+    if (!hasConsent || isPremium) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !isVisible) {
+            setIsVisible(true);
+          }
+        });
+      },
+      {
+        rootMargin: '200px', // Load 200px before visible
+        threshold: 0.1
+      }
+    );
+
+    if (adRef.current) {
+      observer.observe(adRef.current);
+    }
+
+    return () => {
+      if (adRef.current) {
+        observer.unobserve(adRef.current);
+      }
+    };
+  }, [hasConsent, isPremium, isVisible]);
+
+  // Track ad_viewed event
+  useEffect(() => {
+    if (isVisible && hasConsent && !isPremium && !trackedRef.current) {
+      trackAdEvent('ad_viewed');
+      trackedRef.current = true;
+    }
+  }, [isVisible, hasConsent, isPremium]);
+
+  // Load AdSense ad
+  useEffect(() => {
+    if (!isVisible || !hasConsent || isPremium || adLoaded || isTestMode) return;
+
+    const loadAd = () => {
+      try {
+        if (window.adsbygoogle && adRef.current) {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+          setAdLoaded(true);
+        }
+      } catch (error) {
+        console.error('AdSense loading error:', error);
+      }
+    };
+
+    // Small delay to ensure DOM is ready
+    const timer = setTimeout(loadAd, 100);
+    return () => clearTimeout(timer);
+  }, [isVisible, hasConsent, isPremium, adLoaded, isTestMode]);
+
+  const trackAdEvent = async (eventType) => {
+    try {
+      await axios.post(`${API}/adsense/track`, {
+        user_session: userSession,
+        event_type: eventType,
+        block_id: blockId,
+        block_name: blockName
+      });
+      console.log(`📊 AdSense ${eventType}: ${blockName}`);
+    } catch (error) {
+      console.error('Error tracking AdSense event:', error);
+    }
+  };
+
+  const handleAdClick = () => {
+    trackAdEvent('ad_clicked');
+  };
+
+  // Don't render for premium users
+  if (isPremium) {
+    return null;
+  }
+
+  // Don't render without consent
+  if (!hasConsent) {
+    return null;
+  }
+
+  // Test mode - show mock ad
+  if (isTestMode) {
+    return (
+      <div
+        ref={adRef}
+        className={`adsense-test-block ${className}`}
+        style={{
+          ...style,
+          border: '2px dashed #4285f4',
+          backgroundColor: '#f8f9fa',
+          borderRadius: '8px',
+          padding: '20px',
+          textAlign: 'center',
+          minHeight: '250px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center'
+        }}
+      >
+        <div style={{ fontSize: '48px', marginBottom: '10px' }}>📢</div>
+        <div style={{ fontWeight: 'bold', color: '#4285f4', marginBottom: '5px' }}>
+          TEST MODE - {blockName}
+        </div>
+        <div style={{ fontSize: '12px', color: '#666' }}>
+          Slot: {slot} | Format: {format}
+        </div>
+        <div style={{ fontSize: '12px', color: '#999', marginTop: '10px' }}>
+          Real ads will appear in production
+        </div>
+      </div>
+    );
+  }
+
+  // Real AdSense ad
+  return (
+    <div
+      ref={adRef}
+      className={`adsense-block ${className}`}
+      style={{
+        ...style,
+        minHeight: '250px',
+        display: isVisible ? 'block' : 'none'
+      }}
+      onClick={handleAdClick}
+    >
+      {isVisible && (
+        <ins
+          className="adsbygoogle"
+          style={{
+            display: 'block',
+            width: '100%',
+            minHeight: '250px'
+          }}
+          data-ad-client="ca-pub-9482993566608598"
+          data-ad-slot={slot}
+          data-ad-format={format}
+          {...(layoutKey && { 'data-ad-layout-key': layoutKey })}
+          {...(layout && { 'data-ad-layout': layout })}
+          {...(fullWidthResponsive && { 'data-full-width-responsive': 'true' })}
+        />
+      )}
+    </div>
+  );
+};
+
+export default AdSenseBlock;
