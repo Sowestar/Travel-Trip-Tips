@@ -4771,6 +4771,12 @@ function App() {
   
   return (
     <div className="App">
+      {/* Global AdSense Script Loader */}
+      <AdSenseScript />
+      
+      {/* RGPD Consent Banner */}
+      <ConsentBanner />
+      
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
