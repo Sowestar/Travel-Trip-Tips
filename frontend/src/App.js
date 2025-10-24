@@ -4631,6 +4631,19 @@ const ConseilsExclusifsPage = () => {
             </CardContent>
           </Card>
 
+          {/* 4️⃣ AdSense Block: In-Article Tips - Between sections */}
+          <div className="my-8">
+            <AdSenseBlock
+              blockId="inarticle_tips"
+              blockName="Conseils Exclusifs In-Article"
+              slot="2422105667"
+              format="fluid"
+              layout="in-article"
+              fullWidthResponsive={false}
+              style={{ textAlign: 'center' }}
+            />
+          </div>
+
           {/* Coût de la vie avec charte verte */}
           <Card className="card-clean border-2 border-green-200 bg-gradient-to-br from-green-50 to-green-100">
             <CardHeader className="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-t-lg">
