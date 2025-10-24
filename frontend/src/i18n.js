@@ -635,6 +635,15 @@ const translations = {
     "feedback": "Your feedback",
     "feedback_simple": "Feedback",
     "feedback_form": "Feedback form",
+    
+    // === RGPD CONSENT (ADSENSE) ===
+    "consent.title": "Cookie & Personal Data Management",
+    "consent.description": "We use Google AdSense to display personalized ads. These ads help us keep this service free. By accepting, you consent to the use of cookies and the processing of your personal data in accordance with GDPR.",
+    "consent.learn_more": "You can view our privacy policy and change your preferences at any time in settings.",
+    "consent.accept": "✓ Accept and continue",
+    "consent.refuse": "✗ Refuse",
+    "consent.processing": "Processing...",
+    "consent.premium_info": "💡 Premium users see no ads",
     "share_feedback": "Share your feedback",
     
     // === ENHANCED PREMIUM SYSTEM ===
