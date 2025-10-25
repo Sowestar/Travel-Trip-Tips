@@ -1246,7 +1246,7 @@ class UnsplashService:
             
             # Activities and tours
             'visite': 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
-            'tour': 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+            'guided_tour': 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
             'balade': 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800',
             'walk': 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800',
             'shopping': 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800',
