@@ -1697,7 +1697,9 @@ async def get_auth_redirect_url():
         app_url = os.environ.get('REACT_APP_BACKEND_URL', 'https://travel-geo-monetize.preview.emergentagent.com')
         redirect_url = f"{app_url}/profile"
         
-        auth_url = f"https://auth.emergentagent.com/?redirect={redirect_url}"
+        # Use environment variable for auth service URL
+        auth_service_url = os.environ.get('AUTH_SERVICE_URL', 'https://auth.emergentagent.com')
+        auth_url = f"{auth_service_url}/?redirect={redirect_url}"
         
         return {"auth_url": auth_url}
         
