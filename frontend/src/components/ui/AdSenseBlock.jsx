@@ -82,7 +82,8 @@ const AdSenseBlock = ({
 
   // Intersection Observer for lazy loading
   useEffect(() => {
-    if (!hasConsent || isPremium) return;
+    // Don't show ads if user hasn't answered consent yet OR if premium
+    if (!consentAnswered || isPremium) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -107,7 +108,7 @@ const AdSenseBlock = ({
         observer.unobserve(adRef.current);
       }
     };
-  }, [hasConsent, isPremium, isVisible]);
+  }, [consentAnswered, isPremium, isVisible]);
 
   // Track ad_viewed event
   useEffect(() => {
