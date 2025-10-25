@@ -3942,8 +3942,12 @@ async def get_premium_status(user_session: str):
 # ADSENSE CONSENT & TRACKING ENDPOINTS
 # ============================================================================
 
+class AdSenseConsentRequest(BaseModel):
+    user_session: str
+    consent: bool
+
 @api_router.post("/adsense/consent")
-async def save_adsense_consent(user_session: str, consent: bool):
+async def save_adsense_consent(request: AdSenseConsentRequest):
     """Save user's RGPD consent for AdSense"""
     try:
         consent_record = {
