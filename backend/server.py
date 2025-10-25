@@ -1325,8 +1325,10 @@ async def verify_emergent_session(session_id: str):
     """Verify session with Emergent Auth API"""
     try:
         async with httpx.AsyncClient() as client:
+            # Use environment variable for demo backend URL
+            demo_backend_url = os.environ.get('DEMO_BACKEND_URL', 'https://demobackend.emergentagent.com')
             response = await client.get(
-                "https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data",
+                f"{demo_backend_url}/auth/v1/env/oauth/session-data",
                 headers={"X-Session-ID": session_id}
             )
             
