@@ -3169,19 +3169,39 @@ async def generate_activities(request: GenerateActivitiesRequest):
         {personalization_hint}
         {premium_filter_text}
         
-        CRITICAL: Activity titles must be VERY SPECIFIC with exact names of landmarks, museums, restaurants, or venues.
-        Include visual keywords that will help find relevant photos (e.g., "tower", "museum", "market", "cathedral", "beach").
-        Examples:
-        - "Visite guidée du Musée du Louvre" (contains "Louvre" for image search)
-        - "Tour Eiffel et croisière sur la Seine" (contains "Eiffel Tower" for image search)
-        - "Dégustation au Marché des Enfants Rouges" (contains "market" for image search)
-        - "Balade à vélo dans le Bois de Vincennes" (contains "bike" and "park" for image search)
+        CRITICAL RULE FOR ACTIVITY TITLES - MAXIMUM SPECIFICITY REQUIRED:
+        Each activity title MUST include:
+        1. The EXACT NAME of the specific landmark, museum, restaurant, or venue (not generic terms)
+        2. DESCRIPTIVE VISUAL KEYWORDS that describe what you see there
+        3. The TYPE of activity (visite, dégustation, balade, etc.)
+        
+        ❌ BAD EXAMPLES (too generic):
+        - "Visite d'un musée d'art" (no specific name)
+        - "Balade dans un parc" (no park name)
+        - "Dîner dans un restaurant" (no restaurant name)
+        
+        ✅ EXCELLENT EXAMPLES (specific + visual keywords):
+        - "Visite guidée du Musée du Louvre - pyramide de verre et chef-d'œuvres" 
+          → Contains: "Louvre", "museum", "pyramide", "glass", "art"
+        - "Tour Eiffel illuminée et croisière sur la Seine au coucher du soleil"
+          → Contains: "Eiffel Tower", "illuminated", "cruise", "Seine", "sunset"
+        - "Dégustation de fromages au Marché des Enfants Rouges - étals colorés"
+          → Contains: "market", "Enfants Rouges", "cheese", "tasting", "colorful stalls"
+        - "Balade à vélo le long du Canal Saint-Martin - écluses et ponts"
+          → Contains: "bike", "Canal Saint-Martin", "locks", "bridges", "canal"
+        - "Coucher de soleil à Montmartre - Sacré-Cœur et artistes de rue"
+          → Contains: "Montmartre", "Sacré-Cœur", "sunset", "street artists"
+        
+        WHY THIS MATTERS: Each visual keyword helps find the perfect photo!
+        "Louvre + pyramide + verre" = photo of glass pyramid
+        "marché + étals + colorés" = photo of colorful market stalls
+        "canal + écluses + ponts" = photo of canal with locks and bridges
         
         Required JSON format:
         {{
             "activities": [
                 {{
-                    "title": "Very specific activity name with landmark/venue in {request.profile.language}",
+                    "title": "VERY specific activity name with exact landmark/venue name + visual descriptive keywords in {request.profile.language}",
                     "description": "Detailed description in {request.profile.language} (max 120 characters)",
                     "category": "culture|gastronomie|sport|nature|détente|vie nocturne",
                     "coordinates": [latitude, longitude],
@@ -3193,7 +3213,8 @@ async def generate_activities(request: GenerateActivitiesRequest):
         
         Constraints:
         - Real coordinates for {request.destination}
-        - Specific landmark/venue names in titles
+        - EXACT landmark/venue names in titles (not "un musée" but "Musée du Louvre")
+        - Add visual descriptive keywords to titles (architecture, colors, atmosphere)
         - Activities within {max_distance}km (transport: {transport_mode})
         - Categories matching interests: {interests_text}
         - Duration 60-300 minutes
