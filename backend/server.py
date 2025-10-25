@@ -848,7 +848,7 @@ class UnsplashService:
         self.base_url = "https://api.unsplash.com"
     
     async def search_specific_image(self, activity_title: str, city: str) -> str:
-        """Search for a very specific image based on exact activity title and location with enhanced relevance"""
+        """Search for a very specific image based on exact activity title and location with MAXIMUM ENHANCED relevance"""
         try:
             async with httpx.AsyncClient() as client:
                 # Clean inputs
@@ -859,42 +859,56 @@ class UnsplashService:
                 key_concepts = self.extract_activity_concepts(title_clean)
                 location_specific = f"{city_clean}" if city_clean else ""
                 
-                # Create intelligent search queries with enhanced relevance
+                # 🚀 ENHANCED: Create intelligent search queries prioritizing visual descriptors
                 search_queries = []
                 
-                # Primary queries (most specific)
+                # 🎯 PRIORITY 1: Landmark + Visual Descriptors (MOST SPECIFIC)
+                if key_concepts['landmark'] and key_concepts.get('visual_descriptors'):
+                    for visual_desc in key_concepts['visual_descriptors'][:2]:  # Top 2 visual descriptors
+                        search_queries.append(f"{key_concepts['landmark']} {visual_desc} {location_specific}")
+                        search_queries.append(f"{key_concepts['landmark']} {visual_desc}")
+                
+                # 🎯 PRIORITY 2: Landmark + Location (VERY SPECIFIC)
                 if key_concepts['landmark']:
                     search_queries.extend([
                         f"{key_concepts['landmark']} {location_specific}",
-                        f"{key_concepts['landmark']} {key_concepts['activity_type']}",
+                        f"{location_specific} {key_concepts['landmark']}",
                         f"{key_concepts['landmark']}"
                     ])
                 
-                # Activity-focused queries
+                # 🎯 PRIORITY 3: Visual Descriptors + Activity Type (DESCRIPTIVE)
+                if key_concepts.get('visual_descriptors') and key_concepts['activity_type']:
+                    for visual_desc in key_concepts['visual_descriptors'][:1]:
+                        search_queries.append(f"{visual_desc} {key_concepts['activity_type']} {location_specific}")
+                
+                # 🎯 PRIORITY 4: Activity-focused queries
                 if key_concepts['activity_type']:
                     search_queries.extend([
                         f"{key_concepts['activity_type']} {location_specific}",
                         f"{location_specific} {key_concepts['activity_type']}"
                     ])
                 
-                # Category-based queries for better matches
+                # 🎯 PRIORITY 5: Category-based queries
                 if key_concepts['category']:
                     search_queries.extend([
                         f"{key_concepts['category']} {location_specific}",
                         f"{location_specific} {key_concepts['category']}"
                     ])
                 
-                # Fallback to original title
+                # 🎯 PRIORITY 6: Original title fallback
                 search_queries.extend([
                     f"{title_clean} {location_specific}",
-                    f"{title_clean}"
+                    title_clean
                 ])
                 
                 # Remove duplicates while preserving order
                 search_queries = list(dict.fromkeys(search_queries))
                 
-                logging.info(f"Enhanced Unsplash search for '{activity_title}' with concepts: {key_concepts}")
-                logging.info(f"Search queries: {search_queries[:3]}...")  # Log first 3 queries
+                logging.info(f"🔍 ENHANCED Unsplash search for '{activity_title}'")
+                logging.info(f"   Landmark: {key_concepts['landmark']}")
+                logging.info(f"   Visual descriptors: {key_concepts.get('visual_descriptors', [])}")
+                logging.info(f"   Activity type: {key_concepts['activity_type']}")
+                logging.info(f"   Top 3 queries: {search_queries[:3]}")
                 
                 # Try each search query with enhanced filtering
                 for i, query in enumerate(search_queries):
