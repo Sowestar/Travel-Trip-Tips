@@ -46,27 +46,38 @@ const ConsentBanner = () => {
   const handleConsent = async (consent) => {
     setIsLoading(true);
     try {
+      const currentSession = userSession || localStorage.getItem('user_session');
+      
+      if (!currentSession) {
+        console.error('No user session found');
+        setIsLoading(false);
+        return;
+      }
+
       await axios.post(`${API}/adsense/consent`, {
-        user_session: userSession,
+        user_session: currentSession,
         consent: consent
       });
 
-      // Save to localStorage as well for quick access
+      // Save to localStorage for quick access
       localStorage.setItem('adsense_consent', consent.toString());
+      localStorage.setItem('adsense_consent_date', new Date().toISOString());
       
+      console.log(consent ? '✅ AdSense consent accepted' : '❌ AdSense consent refused');
+      
+      // Hide banner immediately
       setIsVisible(false);
       
-      if (consent) {
-        console.log('✅ AdSense consent accepted');
-        // Reload page to show ads
+      // Reload page after a short delay to show/hide ads
+      setTimeout(() => {
         window.location.reload();
-      } else {
-        console.log('❌ AdSense consent refused');
-      }
+      }, 300);
+      
     } catch (error) {
       console.error('Error saving consent:', error);
-    } finally {
       setIsLoading(false);
+      // Still hide the banner even if there's an error
+      setIsVisible(false);
     }
   };
 
