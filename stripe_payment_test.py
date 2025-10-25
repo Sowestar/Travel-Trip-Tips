@@ -5,7 +5,7 @@ from datetime import datetime
 import time
 
 class StripePaymentTester:
-    def __init__(self, base_url="https://ttt-explorer.preview.emergentagent.com"):
+    def __init__(self, base_url="https://travel-geo-monetize.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -77,7 +77,7 @@ class StripePaymentTester:
             checkout_data = {
                 "user_session": self.test_user_session,
                 "package_type": package_type,
-                "origin_url": "https://ttt-explorer.preview.emergentagent.com/profile"
+                "origin_url": "https://travel-geo-monetize.preview.emergentagent.com/profile"
             }
             
             success, response = self.run_test(
@@ -140,7 +140,7 @@ class StripePaymentTester:
             checkout_data = {
                 "user_session": self.test_user_session,
                 "package_type": package_type,
-                "origin_url": "https://ttt-explorer.preview.emergentagent.com/profile"
+                "origin_url": "https://travel-geo-monetize.preview.emergentagent.com/profile"
             }
             
             success, response = self.run_test(
@@ -203,7 +203,7 @@ class StripePaymentTester:
             checkout_data = {
                 "user_session": self.test_user_session,
                 "package_type": package_type,
-                "origin_url": "https://ttt-explorer.preview.emergentagent.com/profile"
+                "origin_url": "https://travel-geo-monetize.preview.emergentagent.com/profile"
             }
             
             success, response = self.run_test(
@@ -245,7 +245,7 @@ class StripePaymentTester:
             checkout_data = {
                 "user_session": self.test_user_session,
                 "package_type": invalid_package,
-                "origin_url": "https://ttt-explorer.preview.emergentagent.com/profile"
+                "origin_url": "https://travel-geo-monetize.preview.emergentagent.com/profile"
             }
             
             success, response = self.run_test(
@@ -305,7 +305,7 @@ class StripePaymentTester:
         checkout_data = {
             "user_session": self.test_user_session,
             "package_type": "ttt_5",
-            "origin_url": "https://ttt-explorer.preview.emergentagent.com/profile"
+            "origin_url": "https://travel-geo-monetize.preview.emergentagent.com/profile"
         }
         
         success, response = self.run_test(
@@ -349,7 +349,7 @@ class StripePaymentTester:
         checkout_data = {
             "user_session": self.test_user_session,
             "package_type": "ttt_5",
-            "origin_url": "https://ttt-explorer.preview.emergentagent.com/profile"
+            "origin_url": "https://travel-geo-monetize.preview.emergentagent.com/profile"
         }
         
         success, response = self.run_test(
@@ -410,7 +410,7 @@ class StripePaymentTester:
             checkout_data = {
                 "user_session": self.test_user_session,
                 "package_type": package_type,
-                "origin_url": "https://ttt-explorer.preview.emergentagent.com/profile"
+                "origin_url": "https://travel-geo-monetize.preview.emergentagent.com/profile"
             }
             
             success, response = self.run_test(
@@ -517,7 +517,7 @@ class StripePaymentTester:
             checkout_data = {
                 "user_session": self.test_user_session,
                 "package_type": package_type,
-                "origin_url": "https://ttt-explorer.preview.emergentagent.com/profile"
+                "origin_url": "https://travel-geo-monetize.preview.emergentagent.com/profile"
             }
             
             success, response = self.run_test(

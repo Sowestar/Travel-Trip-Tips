@@ -11,7 +11,7 @@ from datetime import datetime
 import time
 
 class QuickBackendVerifier:
-    def __init__(self, base_url="https://ttt-explorer.preview.emergentagent.com"):
+    def __init__(self, base_url="https://travel-geo-monetize.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
