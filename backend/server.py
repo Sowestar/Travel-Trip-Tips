@@ -1074,7 +1074,7 @@ class UnsplashService:
         }
     
     def select_best_image(self, results: list, concepts: dict, query: str) -> dict:
-        """Select the best image from results based on relevance to activity concepts"""
+        """Select the best image from results based on ENHANCED relevance scoring with visual descriptors"""
         if not results:
             return None
         
@@ -1090,30 +1090,40 @@ class UnsplashService:
             # Combine all text for analysis
             all_text = f"{description} {alt_description} {' '.join(tags)}"
             
-            # Score based on concept matches
+            # 🎯 ENHANCED: Score based on visual descriptors (HIGHEST PRIORITY)
+            if concepts.get('visual_descriptors'):
+                for visual_desc in concepts['visual_descriptors']:
+                    # Each visual descriptor word found adds significant score
+                    for word in visual_desc.split():
+                        if len(word) > 3 and word in all_text:
+                            score += 8  # HIGH score for visual matches
+            
+            # 🎯 Score based on landmark matches (VERY HIGH PRIORITY)
             if concepts.get('landmark'):
                 if concepts['landmark'] in all_text:
                     score += 10
             
+            # 🎯 Score based on activity type
             if concepts.get('activity_type'):
                 for word in concepts['activity_type'].split():
                     if word in all_text:
                         score += 5
                         
+            # 🎯 Score based on category
             if concepts.get('category'):
                 if concepts['category'] in all_text:
                     score += 3
             
-            # Bonus for query word matches
+            # 🎯 Bonus for query word matches
             for word in query.lower().split():
                 if len(word) > 3 and word in all_text:
                     score += 2
             
-            # Prefer images with descriptions (usually higher quality)
+            # 🎯 Prefer images with descriptions (usually higher quality)
             if description or alt_description:
                 score += 1
                 
-            # Prefer images with reasonable dimensions
+            # 🎯 Prefer images with reasonable dimensions
             width = img.get('width', 0)
             height = img.get('height', 0)
             if width > 800 and height > 400:
