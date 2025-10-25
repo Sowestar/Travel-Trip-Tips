@@ -3611,6 +3611,21 @@ const ResultsPage = () => {
                 <span className="font-medium">{t('generation.finalization')}</span>
               </div>
             </div>
+
+            {/* 5️⃣ AdSense Block: Display During Loading (40%-70%) */}
+            {loadingProgress >= 40 && loadingProgress <= 70 && (
+              <div className="mt-6 animate-fade-in">
+                <AdSenseBlock
+                  blockId="display_loading_screen"
+                  blockName="Loading Screen Ad"
+                  slot="9506388763"
+                  format="auto"
+                  fullWidthResponsive={true}
+                  className="rounded-lg overflow-hidden"
+                  style={{ maxHeight: '250px' }}
+                />
+              </div>
+            )}
           </div>
           
 
