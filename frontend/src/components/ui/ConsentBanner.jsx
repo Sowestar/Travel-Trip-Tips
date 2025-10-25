@@ -21,22 +21,39 @@ const ConsentBanner = () => {
   useEffect(() => {
     const checkConsent = async () => {
       try {
-        if (!userSession) {
-          // Generate session if not exists
-          const session = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-          localStorage.setItem('user_session', session);
-          setIsVisible(true);
+        // First check localStorage for quick access
+        const localConsent = localStorage.getItem('adsense_consent');
+        if (localConsent !== null) {
+          console.log('📋 Consent found in localStorage:', localConsent);
+          setIsVisible(false);
           return;
         }
 
-        // Check if consent already given
-        const response = await axios.get(`${API}/adsense/consent/${userSession}`);
-        if (!response.data.has_consent) {
+        // Get or create user session
+        let currentSession = userSession || localStorage.getItem('user_session');
+        if (!currentSession) {
+          // Generate session if not exists
+          currentSession = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+          localStorage.setItem('user_session', currentSession);
+          console.log('🆕 New user session created:', currentSession);
+        }
+
+        // Check backend for consent
+        const response = await axios.get(`${API}/adsense/consent/${currentSession}`);
+        if (response.data.has_consent) {
+          // Save to localStorage for future quick access
+          localStorage.setItem('adsense_consent', response.data.consent.toString());
+          setIsVisible(false);
+        } else {
           setIsVisible(true);
         }
       } catch (error) {
         console.error('Error checking consent:', error);
-        setIsVisible(true); // Show banner on error to be safe
+        // Only show banner if we truly don't have consent info
+        const localConsent = localStorage.getItem('adsense_consent');
+        if (localConsent === null) {
+          setIsVisible(true);
+        }
       }
     };
 
