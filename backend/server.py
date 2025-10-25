@@ -3998,14 +3998,19 @@ async def get_adsense_consent(user_session: str):
         logging.error(f"Error getting AdSense consent: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-@api_router.post("/adsense/track")
-async def track_adsense_event(
-    user_session: str,
-    event_type: str,
-    block_id: str,
+class AdSenseTrackRequest(BaseModel):
+    user_session: str
+    event_type: str
+    block_id: str
     block_name: str
-):
+
+@api_router.post("/adsense/track")
+async def track_adsense_event(request: AdSenseTrackRequest):
     """Track AdSense events (ad_viewed, ad_clicked) for analytics"""
+    user_session = request.user_session
+    event_type = request.event_type
+    block_id = request.block_id
+    block_name = request.block_name
     try:
         # Check if user is premium (no tracking for premium users)
         subscription = await db.premium_subscriptions.find_one({"user_session": user_session})
