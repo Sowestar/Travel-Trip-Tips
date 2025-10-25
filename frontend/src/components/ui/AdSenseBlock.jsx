@@ -28,10 +28,11 @@ const AdSenseBlock = ({
   const { t } = useTranslation();
   const adRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [hasConsent, setHasConsent] = useState(false);
+  const [hasConsent, setHasConsent] = useState(null); // null = not checked yet, true = accepted, false = refused
   const [isPremium, setIsPremium] = useState(false);
   const [adLoaded, setAdLoaded] = useState(false);
   const [isTestMode, setIsTestMode] = useState(testMode);
+  const [consentAnswered, setConsentAnswered] = useState(false); // Track if user answered consent
   const trackedRef = useRef(false);
 
   const userSession = localStorage.getItem('user_session') || '';
@@ -49,17 +50,30 @@ const AdSenseBlock = ({
           const premiumResponse = await axios.get(`${API}/premium/status/${userSession}`);
           if (premiumResponse.data.is_premium) {
             setIsPremium(true);
+            setConsentAnswered(true);
             return; // Don't show ads to premium users
           }
 
           // Check RGPD consent
           const consentResponse = await axios.get(`${API}/adsense/consent/${userSession}`);
-          if (consentResponse.data.has_consent && consentResponse.data.consent) {
-            setHasConsent(true);
+          if (consentResponse.data.has_consent) {
+            // User has answered consent question
+            setConsentAnswered(true);
+            setHasConsent(consentResponse.data.consent); // true = accept, false = refuse
+          } else {
+            // User hasn't answered yet - wait for consent banner
+            setConsentAnswered(false);
+            setHasConsent(null);
           }
+        } else {
+          // No session yet - wait for consent banner
+          setConsentAnswered(false);
+          setHasConsent(null);
         }
       } catch (error) {
         console.error('Error checking user status for AdSense:', error);
+        setConsentAnswered(false);
+        setHasConsent(null);
       }
     };
 
