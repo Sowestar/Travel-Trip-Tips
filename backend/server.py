@@ -3951,22 +3951,22 @@ async def save_adsense_consent(request: AdSenseConsentRequest):
     """Save user's RGPD consent for AdSense"""
     try:
         consent_record = {
-            "user_session": user_session,
-            "consent": consent,
+            "user_session": request.user_session,
+            "consent": request.consent,
             "consent_date": datetime.now(timezone.utc).isoformat(),
             "last_updated": datetime.now(timezone.utc).isoformat()
         }
         
         await db.adsense_consents.update_one(
-            {"user_session": user_session},
+            {"user_session": request.user_session},
             {"$set": consent_record},
             upsert=True
         )
         
         return {
             "success": True,
-            "user_session": user_session,
-            "consent": consent,
+            "user_session": request.user_session,
+            "consent": request.consent,
             "message": "Consent saved successfully"
         }
     except Exception as e:
