@@ -953,21 +953,63 @@ class UnsplashService:
             return await self.get_enhanced_category_fallback(activity_title, {})
     
     def extract_activity_concepts(self, title: str) -> dict:
-        """Extract key concepts from activity title for better image matching"""
+        """Extract key concepts from activity title for better image matching - ENHANCED VERSION"""
         title_lower = title.lower()
         
-        # Landmark detection (specific places/monuments)
+        # 🎯 ENHANCED: Landmark detection with more specific names
         landmarks = []
-        landmark_keywords = ['louvre', 'tower', 'tour', 'cathedral', 'cathédrale', 'museum', 'musée', 
-                           'palace', 'palais', 'château', 'castle', 'bridge', 'pont', 'arc', 
-                           'basilique', 'basilica', 'opera', 'opéra', 'panthéon', 'pantheon',
-                           'colosseum', 'colisée', 'sagrada', 'notre-dame', 'versailles']
+        landmark_keywords = [
+            # Famous landmarks
+            'louvre', 'eiffel', 'tower', 'tour', 'cathedral', 'cathédrale', 'museum', 'musée', 
+            'palace', 'palais', 'château', 'castle', 'bridge', 'pont', 'arc', 
+            'basilique', 'basilica', 'opera', 'opéra', 'panthéon', 'pantheon',
+            'colosseum', 'colisée', 'sagrada', 'notre-dame', 'versailles',
+            # Additional specific places
+            'montmartre', 'sacré-cœur', 'seine', 'canal', 'marché', 'market',
+            'champs-élysées', 'trocadéro', 'invalides', 'orsay', 'pompidou'
+        ]
         
         for keyword in landmark_keywords:
             if keyword in title_lower:
                 landmarks.append(keyword)
         
-        # Activity type detection
+        # 🎯 ENHANCED: Visual descriptive keywords for better image matching
+        visual_descriptors = []
+        visual_keywords = {
+            # Architecture & structures
+            'pyramide': 'pyramid glass',
+            'pyramid': 'pyramid glass',
+            'verre': 'glass modern',
+            'glass': 'glass modern',
+            'illuminé': 'illuminated night lights',
+            'illuminated': 'illuminated night lights',
+            'écluses': 'locks canal water',
+            'locks': 'locks canal water',
+            # Colors & atmosphere
+            'coloré': 'colorful vibrant',
+            'colorful': 'colorful vibrant',
+            'étals': 'stalls market food',
+            'stalls': 'stalls market food',
+            'coucher de soleil': 'sunset golden hour',
+            'sunset': 'sunset golden hour',
+            'lever de soleil': 'sunrise morning',
+            'sunrise': 'sunrise morning',
+            # Activities & scenes
+            'croisière': 'cruise boat river',
+            'cruise': 'cruise boat river',
+            'vélo': 'bicycle bike cycling',
+            'bike': 'bicycle bike cycling',
+            'artistes': 'artists street art',
+            'artists': 'artists street art',
+            'fontaine': 'fountain water',
+            'fountain': 'fountain water'
+        }
+        
+        for keyword, enhanced in visual_keywords.items():
+            if keyword in title_lower:
+                visual_descriptors.append(enhanced)
+        
+        # 🎯 Activity type detection with more variations
         activity_types = []
         activity_keywords = {
             'visite': 'visit tour',
@@ -980,32 +1022,41 @@ class UnsplashService:
             'spectacle': 'show performance',
             'show': 'show performance',
             'exposition': 'exhibition art',
-            'exhibition': 'exhibition art'
+            'exhibition': 'exhibition art',
+            'croisière': 'cruise',
+            'cruise': 'cruise',
+            'randonnée': 'hike hiking',
+            'hiking': 'hike hiking'
         }
         
         for keyword, enhanced in activity_keywords.items():
             if keyword in title_lower:
                 activity_types.append(enhanced)
         
-        # Category detection for better image selection
+        # 🎯 ENHANCED: Category detection with more comprehensive mapping
         categories = []
         category_mapping = {
-            'culture': ['museum', 'musée', 'art', 'history', 'historical', 'historique'],
-            'food': ['restaurant', 'café', 'food', 'cuisine', 'market', 'marché', 'tasting', 'dégustation'],
-            'nature': ['park', 'parc', 'garden', 'jardin', 'beach', 'plage', 'nature'],
-            'architecture': ['building', 'church', 'église', 'cathedral', 'cathédrale', 'tower', 'tour'],
-            'entertainment': ['show', 'spectacle', 'performance', 'concert', 'theater', 'théâtre']
+            'culture': ['museum', 'musée', 'art', 'history', 'historical', 'historique', 'galerie', 'gallery', 'exposition'],
+            'food': ['restaurant', 'café', 'food', 'cuisine', 'market', 'marché', 'tasting', 'dégustation', 'fromage', 'cheese', 'vin', 'wine'],
+            'nature': ['park', 'parc', 'garden', 'jardin', 'beach', 'plage', 'nature', 'bois', 'forest', 'canal'],
+            'architecture': ['building', 'church', 'église', 'cathedral', 'cathédrale', 'tower', 'tour', 'palace', 'palais', 'château', 'monument'],
+            'entertainment': ['show', 'spectacle', 'performance', 'concert', 'theater', 'théâtre', 'cabaret'],
+            'water': ['seine', 'river', 'canal', 'boat', 'cruise', 'croisière', 'eau', 'water']
         }
         
         for category, keywords in category_mapping.items():
             if any(keyword in title_lower for keyword in keywords):
                 categories.append(category)
         
+        # 🎯 Combine all extracted concepts for comprehensive search
+        all_concepts = landmarks + visual_descriptors + activity_types + categories
+        
         return {
             'landmark': landmarks[0] if landmarks else None,
+            'visual_descriptors': visual_descriptors,  # NEW: Visual keywords
             'activity_type': activity_types[0] if activity_types else None,
             'category': categories[0] if categories else None,
-            'all_concepts': landmarks + activity_types + categories
+            'all_concepts': list(set(all_concepts))  # Remove duplicates
         }
     
     def select_best_image(self, results: list, concepts: dict, query: str) -> dict:
