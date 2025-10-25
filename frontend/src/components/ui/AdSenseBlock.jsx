@@ -112,15 +112,15 @@ const AdSenseBlock = ({
 
   // Track ad_viewed event
   useEffect(() => {
-    if (isVisible && hasConsent && !isPremium && !trackedRef.current) {
+    if (isVisible && consentAnswered && !isPremium && !trackedRef.current) {
       trackAdEvent('ad_viewed');
       trackedRef.current = true;
     }
-  }, [isVisible, hasConsent, isPremium]);
+  }, [isVisible, consentAnswered, isPremium]);
 
   // Load AdSense ad
   useEffect(() => {
-    if (!isVisible || !hasConsent || isPremium || adLoaded || isTestMode) return;
+    if (!isVisible || !consentAnswered || isPremium || adLoaded || isTestMode) return;
 
     const loadAd = () => {
       try {
@@ -136,7 +136,7 @@ const AdSenseBlock = ({
     // Small delay to ensure DOM is ready
     const timer = setTimeout(loadAd, 100);
     return () => clearTimeout(timer);
-  }, [isVisible, hasConsent, isPremium, adLoaded, isTestMode]);
+  }, [isVisible, consentAnswered, isPremium, adLoaded, isTestMode]);
 
   const trackAdEvent = async (eventType) => {
     try {
