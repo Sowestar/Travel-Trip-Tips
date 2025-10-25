@@ -231,8 +231,7 @@ const AdSenseBlock = ({
           {...(layoutKey && { 'data-ad-layout-key': layoutKey })}
           {...(layout && { 'data-ad-layout': layout })}
           {...(fullWidthResponsive && { 'data-full-width-responsive': 'true' })}
-          {/* IMPORTANT: Set npa=1 for non-personalized ads when consent is refused */}
-          {...(hasConsent === false && { 'data-npa': '1' })}
+          {...(hasConsent === false && { 'data-npa': '1' })} // Non-personalized ads when consent refused
         />
       )}
     </div>
