@@ -161,8 +161,8 @@ const AdSenseBlock = ({
     return null;
   }
 
-  // Don't render without consent
-  if (!hasConsent) {
+  // Don't render if user hasn't answered consent yet (wait for banner)
+  if (!consentAnswered) {
     return null;
   }
 
@@ -194,13 +194,18 @@ const AdSenseBlock = ({
           Slot: {slot} | Format: {format}
         </div>
         <div style={{ fontSize: '12px', color: '#999', marginTop: '10px' }}>
+          {hasConsent === true && 'Personalized ads (consent accepted)'}
+          {hasConsent === false && 'Non-personalized ads (consent refused)'}
+          {hasConsent === null && 'Waiting for consent...'}
+        </div>
+        <div style={{ fontSize: '12px', color: '#999' }}>
           Real ads will appear in production
         </div>
       </div>
     );
   }
 
-  // Real AdSense ad
+  // Real AdSense ad (personalized if consent=true, non-personalized if consent=false)
   return (
     <div
       ref={adRef}
@@ -226,6 +231,8 @@ const AdSenseBlock = ({
           {...(layoutKey && { 'data-ad-layout-key': layoutKey })}
           {...(layout && { 'data-ad-layout': layout })}
           {...(fullWidthResponsive && { 'data-full-width-responsive': 'true' })}
+          {/* IMPORTANT: Set npa=1 for non-personalized ads when consent is refused */}
+          {...(hasConsent === false && { 'data-npa': '1' })}
         />
       )}
     </div>
