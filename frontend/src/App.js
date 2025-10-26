@@ -247,20 +247,6 @@ const clearUserData = () => {
   window.location.reload();
 };
 
-// Add debug function for development
-const resetUserAccount = async () => {
-  const userSession = getUserSession();
-  try {
-    // Reset backend data
-    await axios.delete(`${API}/user/reset/${userSession}`);
-    // Clear local storage
-    clearUserData();
-  } catch (error) {
-    console.error('Error resetting account:', error);
-    // Force clear anyway
-    clearUserData();
-  }
-};
 
 // Google AdSense Banner Component (Real Implementation)
 const AdMobBanner = ({ type = "banner", className = "", position = "" }) => {
