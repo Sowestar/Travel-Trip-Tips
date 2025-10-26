@@ -3856,6 +3856,19 @@ async def generate_activities(request: GenerateActivitiesRequest):
         search_dict['search_date'] = search_dict['search_date'].isoformat()
         await db.search_history.insert_one(search_dict)
         
+        # 📊 Push analytics event
+        await analytics_service.push_event(
+            event_type="activity_search",
+            user_session=user_session,
+            data={
+                "destination": request.destination,
+                "search_type": search_type,
+                "is_premium": is_premium,
+                "activities_count": len(activities),
+                "interests": request.profile.interests
+            }
+        )
+        
         return GenerateActivitiesResponse(activities=activities)
     
     except HTTPException:
