@@ -349,6 +349,95 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
+# ======================================
+# Google Sheets Analytics Service
+# ======================================
+class GoogleSheetsAnalytics:
+    """Service to push analytics events to Google Sheets"""
+    
+    def __init__(self):
+        self.sheet_id = os.environ.get('GOOGLE_SHEETS_ID')
+        self.service_account_file = Path(__file__).parent / 'service-account.json'
+        self.client = None
+        self.sheet = None
+        self.environment = os.environ.get('ENVIRONMENT', 'development')
+        self._initialize()
+    
+    def _initialize(self):
+        """Initialize Google Sheets connection"""
+        try:
+            if not self.sheet_id:
+                logging.warning("GOOGLE_SHEETS_ID not set, analytics disabled")
+                return
+            
+            if not self.service_account_file.exists():
+                logging.warning(f"Service account file not found at {self.service_account_file}, analytics disabled")
+                return
+            
+            # Set up credentials
+            scope = [
+                'https://spreadsheets.google.com/feeds',
+                'https://www.googleapis.com/auth/drive'
+            ]
+            
+            creds = ServiceAccountCredentials.from_json_keyfile_name(
+                str(self.service_account_file), 
+                scope
+            )
+            
+            self.client = gspread.authorize(creds)
+            self.sheet = self.client.open_by_key(self.sheet_id).sheet1
+            
+            logging.info(f"✅ Google Sheets Analytics initialized for environment: {self.environment}")
+            
+        except Exception as e:
+            logging.error(f"❌ Failed to initialize Google Sheets Analytics: {e}")
+            self.client = None
+            self.sheet = None
+    
+    async def push_event(
+        self, 
+        event_type: str, 
+        user_session: str, 
+        data: Dict[str, Any] = None,
+        revenue: float = 0.0
+    ):
+        """Push an analytics event to Google Sheets"""
+        try:
+            if not self.sheet:
+                logging.debug(f"Analytics disabled, skipping event: {event_type}")
+                return
+            
+            # Prepare row data
+            timestamp = datetime.now(timezone.utc).isoformat()
+            destination = data.get('destination', '') if data else ''
+            data_json = json.dumps(data) if data else '{}'
+            
+            row = [
+                timestamp,
+                self.environment,
+                event_type,
+                user_session,
+                destination,
+                data_json,
+                revenue
+            ]
+            
+            # Append to sheet (run in thread pool to avoid blocking)
+            await asyncio.get_event_loop().run_in_executor(
+                None,
+                self.sheet.append_row,
+                row
+            )
+            
+            logging.info(f"📊 Analytics event pushed: {event_type} | {user_session} | {destination}")
+            
+        except Exception as e:
+            logging.error(f"❌ Failed to push analytics event: {e}")
+
+# Initialize Google Sheets Analytics Service
+analytics_service = GoogleSheetsAnalytics()
+
 # Create the main app without a prefix
 app = FastAPI()
 
