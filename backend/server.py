@@ -3973,44 +3973,6 @@ async def subscribe_premium(user_session: str, subscription_type: str = "monthly
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@api_router.post("/premium/activate-test-user")
-async def activate_test_premium_user(user_session: str):
-    """Activate Premium for a test user (development only)"""
-    try:
-        # Create or update premium subscription for test user
-        end_date = datetime.now(timezone.utc) + timedelta(days=30)  # 30 days from now
-        
-        premium_subscription = {
-            "user_session": user_session,
-            "subscription_type": "monthly",
-            "stripe_subscription_id": f"test_sub_{user_session}",
-            "status": "active", 
-            "is_active": True,
-            "start_date": datetime.now(timezone.utc).isoformat(),
-            "end_date": end_date.isoformat(),
-            "amount": 999,
-            "currency": "eur",
-            "created_at": datetime.now(timezone.utc).isoformat(),
-            "updated_at": datetime.now(timezone.utc).isoformat()
-        }
-        
-        # Upsert the subscription
-        await db.premium_subscriptions.update_one(
-            {"user_session": user_session},
-            {"$set": premium_subscription},
-            upsert=True
-        )
-        
-        return {
-            "success": True,
-            "message": f"Premium activated for user {user_session} until {end_date.isoformat()}",
-            "user_session": user_session,
-            "premium_until": end_date.isoformat()
-        }
-        
-    except Exception as e:
-        logging.error(f"Error activating test premium user: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Failed to activate premium: {str(e)}")
 
 @api_router.get("/premium/status/{user_session}")
 async def get_premium_status(user_session: str):
