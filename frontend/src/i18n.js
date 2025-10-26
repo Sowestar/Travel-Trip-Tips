@@ -1071,6 +1071,15 @@ const translations = {
     "consent.processing": "Procesando...",
     "consent.premium_info": "💡 Los usuarios Premium no ven anuncios",
     
+    // === SOPORTE E INFORMACIÓN DE SESIÓN ===
+    "support_info_title": "Soporte e Información",
+    "session_id_label": "ID de Sesión",
+    "session_id_copied": "¡ID de sesión copiado!",
+    "copy": "Copiar",
+    "session_id_help": "Utilice este identificador para contactar al soporte",
+    "need_help": "¿Necesita ayuda?",
+    "support_response_time": "Generalmente respondemos en 24 horas",
+    
     // === SISTEMA PREMIUM MEJORADO ===
     "advanced_search_premium": "Búsqueda Avanzada (Premium)",
     "personalized_off_beaten_path": "Actividades personalizadas y fuera de lo común",
