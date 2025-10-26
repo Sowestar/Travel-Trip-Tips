@@ -4933,6 +4933,13 @@ async def process_successful_payment(payment_transaction: dict, status_response)
                     "subscription_type": subscription_type,
                     "package_type": package_type,
                     "end_date": end_date.isoformat()
+                },
+                revenue=payment_transaction.get("amount", 0) / 100  # Convert cents to euros
+            )
+        
+    except Exception as e:
+        logging.error(f"Error processing successful payment: {e}")
+
 
 @api_router.post("/admin/reset-account-by-email")
 async def reset_account_by_email(email: str):
