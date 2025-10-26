@@ -3184,6 +3184,71 @@ const ProfilePage = () => {
         userStatus={userStatus}
       />
       
+      {/* Support & Account Information Section */}
+      <Card className="mt-8 max-w-2xl mx-auto">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4"/>
+              <path d="M12 8h.01"/>
+            </svg>
+            {t('support_info_title') || 'Support & Informations'}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {/* Session ID Display */}
+          <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-between mb-2">
+              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+                {t('session_id_label') || 'ID de Session'}
+              </label>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(userSession);
+                  toast.success(t('session_id_copied') || 'ID de session copié !');
+                }}
+                className="flex items-center gap-1 px-3 py-1 text-xs bg-turquoise-600 hover:bg-turquoise-700 text-white rounded-md transition"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                {t('copy') || 'Copier'}
+              </button>
+            </div>
+            <div className="bg-white dark:bg-gray-900 rounded px-3 py-2 font-mono text-xs text-gray-800 dark:text-gray-200 break-all border border-gray-300 dark:border-gray-600">
+              {userSession}
+            </div>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+              {t('session_id_help') || 'Utilisez cet identifiant pour contacter le support'}
+            </p>
+          </div>
+
+          {/* Contact Support */}
+          <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+            <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              {t('need_help') || 'Besoin d\'aide ?'}
+            </h4>
+            <div className="flex flex-col gap-2">
+              <a
+                href="mailto:support@traveltripntips.com"
+                className="flex items-center gap-2 text-sm text-turquoise-600 hover:text-turquoise-700 hover:underline"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                support@traveltripntips.com
+              </a>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                {t('support_response_time') || 'Nous répondons généralement sous 24h'}
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+      
       {/* 3️⃣ AdSense Block: Multiplex Footer */}
       <div className="mt-16 mb-8">
         <AdSenseBlock
