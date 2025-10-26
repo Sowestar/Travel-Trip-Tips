@@ -4913,6 +4913,18 @@ async def process_successful_payment(payment_transaction: dict, status_response)
             )
             
             logging.info(f"Activated {subscription_type} Premium subscription for user {user_session} via Stripe payment")
+            
+            # 📊 Push analytics event for Premium subscription
+            await analytics_service.push_event(
+                event_type="premium_subscription",
+                user_session=user_session,
+                data={
+                    "subscription_type": subscription_type,
+                    "package_type": package_type,
+                    "end_date": end_date.isoformat()
+                },
+                revenue=payment_transaction.get("amount", 0) / 100  # Convert cents to euros
+            )
         
     except Exception as e:
         logging.error(f"Error processing successful payment: {e}")
