@@ -1487,6 +1487,15 @@ const translations = {
     "consent.premium_info": "💡 Premium-Nutzer sehen keine Anzeigen",
     "share_feedback": "Ihr Feedback teilen",
     
+    // === SUPPORT & SITZUNGSINFORMATIONEN ===
+    "support_info_title": "Support & Informationen",
+    "session_id_label": "Sitzungs-ID",
+    "session_id_copied": "Sitzungs-ID kopiert!",
+    "copy": "Kopieren",
+    "session_id_help": "Verwenden Sie diese Kennung, um den Support zu kontaktieren",
+    "need_help": "Benötigen Sie Hilfe?",
+    "support_response_time": "Wir antworten in der Regel innerhalb von 24 Stunden",
+    
     // === ERWEITERTES PREMIUM-SYSTEM ===
     "advanced_search_premium": "Erweiterte Suche (Premium)",
     "personalized_off_beaten_path": "Personalisierte und abseits der Touristenpfade Aktivitäten",
