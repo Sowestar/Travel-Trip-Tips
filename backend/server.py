@@ -4860,6 +4860,18 @@ async def process_successful_payment(payment_transaction: dict, status_response)
                 await db.credit_transactions.insert_one(transaction_dict)
                 
                 logging.info(f"Added {ttt_amount} TTT to user {user_session} via Stripe payment")
+                
+                # 📊 Push analytics event for TTT purchase
+                await analytics_service.push_event(
+                    event_type="ttt_purchase",
+                    user_session=user_session,
+                    data={
+                        "ttt_amount": ttt_amount,
+                        "package_type": metadata.get("package_type", "unknown"),
+                        "new_balance": new_balance
+                    },
+                    revenue=payment_transaction.get("amount", 0) / 100  # Convert cents to euros
+                )
         
         elif payment_type == "subscription":
             # Activate Premium subscription
