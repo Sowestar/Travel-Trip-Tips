@@ -26,3 +26,8 @@ typer>=0.9.0
 emergentintegrations
 pytz>=2024.1
 aiohttp
+gspread>=5.12.0
+oauth2client>=4.1.3
+google-auth>=2.23.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.1.1
