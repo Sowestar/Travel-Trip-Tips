@@ -655,6 +655,15 @@ const translations = {
     "consent.premium_info": "💡 Premium users see no ads",
     "share_feedback": "Share your feedback",
     
+    // === SUPPORT & SESSION INFO ===
+    "support_info_title": "Support & Information",
+    "session_id_label": "Session ID",
+    "session_id_copied": "Session ID copied!",
+    "copy": "Copy",
+    "session_id_help": "Use this identifier to contact support",
+    "need_help": "Need help?",
+    "support_response_time": "We typically respond within 24 hours",
+    
     // === ENHANCED PREMIUM SYSTEM ===
     "advanced_search_premium": "Advanced Search (Premium)",
     "personalized_off_beaten_path": "Personalized and off-the-beaten-path activities",
