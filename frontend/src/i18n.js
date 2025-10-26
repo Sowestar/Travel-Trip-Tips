@@ -239,6 +239,15 @@ const translations = {
     "consent.premium_info": "💡 Les utilisateurs Premium ne voient aucune publicité",
     "share_feedback": "Partager votre avis",
     
+    // === SUPPORT & SESSION INFO ===
+    "support_info_title": "Support & Informations",
+    "session_id_label": "ID de Session",
+    "session_id_copied": "ID de session copié !",
+    "copy": "Copier",
+    "session_id_help": "Utilisez cet identifiant pour contacter le support",
+    "need_help": "Besoin d'aide ?",
+    "support_response_time": "Nous répondons généralement sous 24h",
+    
     // === ENHANCED PREMIUM SYSTEM ===
     "advanced_search_premium": "Recherche avancée (Premium)",
     "personalized_off_beaten_path": "Activités personnalisées et hors des sentiers battus",
