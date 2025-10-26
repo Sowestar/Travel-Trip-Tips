@@ -4210,6 +4210,17 @@ async def track_adsense_event(request: AdSenseTrackRequest):
         
         await db.adsense_events.insert_one(event_record)
         
+        # 📊 Push analytics event to Google Sheets
+        await analytics_service.push_event(
+            event_type=f"adsense_{event_type}",
+            user_session=user_session,
+            data={
+                "block_id": block_id,
+                "block_name": block_name,
+                "ad_event": event_type
+            }
+        )
+        
         return {
             "success": True,
             "message": f"AdSense event '{event_type}' tracked successfully",
