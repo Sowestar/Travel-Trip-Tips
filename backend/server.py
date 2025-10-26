@@ -5009,13 +5009,6 @@ async def reset_account_by_email(email: str):
         logging.error(f"Error resetting account for {email}: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-                },
-                revenue=payment_transaction.get("amount", 0) / 100  # Convert cents to euros
-            )
-        
-    except Exception as e:
-        logging.error(f"Error processing successful payment: {e}")
-
 
 @api_router.post("/translate")
 async def translate_text(text: str, target_language: str = "fr"):
