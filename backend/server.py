@@ -21,6 +21,11 @@ import json
 import os
 from pathlib import Path
 
+# Google Sheets Analytics imports
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
+from google.oauth2 import service_account
+
 # Load world cities database at startup
 WORLD_CITIES = []
 world_cities_file = Path(__file__).parent / "world_cities.json"
