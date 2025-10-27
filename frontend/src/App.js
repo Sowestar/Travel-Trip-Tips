@@ -34,6 +34,7 @@ import { loadStripe } from '@stripe/stripe-js';
 import PremiumAdvancedSearch from './components/ui/PremiumAdvancedSearch';
 import PremiumActivitiesDisplay from './components/ui/PremiumActivitiesDisplay';
 import FeedbackModal from './components/ui/FeedbackModal';
+import SettingsModal from './components/SettingsModal';
 import EnhancedPremiumFilter from './components/ui/EnhancedPremiumFilter';
 import FilterSelectionComponent from './components/ui/FilterSelectionComponent';
 import SimpleFilterModal from './components/ui/SimpleFilterModal';
