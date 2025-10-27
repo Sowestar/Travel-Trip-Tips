@@ -1016,6 +1016,7 @@ const ModernBottomNavigation = ({ userSession }) => {
   const [showTTTShop, setShowTTTShop] = useState(false);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false); // NEW
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0 });
 
   const loadUserStatus = async () => {
