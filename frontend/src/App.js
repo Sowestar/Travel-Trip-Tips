@@ -4661,9 +4661,6 @@ function App() {
 
         {/* Modern Bottom Navigation Bar - Permanente sur toutes les pages */}
         <ModernBottomNavigation userSession={getUserSession()} />
-        
-        {/* Session ID Footer - Discret en bas de chaque page */}
-        <SessionIdFooter />
       </BrowserRouter>
     </div>
   );
