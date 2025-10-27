@@ -253,20 +253,28 @@ const SessionIdFooter = () => {
   const userSession = getUserSession();
   
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-gray-900 bg-opacity-90 text-gray-400 text-xs py-2 px-4 text-center font-mono z-50">
-      <span className="opacity-60">Session ID: </span>
+    <div 
+      className="fixed left-0 right-0 bg-gray-800 bg-opacity-95 text-gray-400 text-xs py-1 px-4 text-center font-mono backdrop-blur-sm"
+      style={{ 
+        bottom: '80px', // Au-dessus de la bottom nav (qui fait ~70px)
+        zIndex: 40 
+      }}
+    >
+      <span className="opacity-50 text-[10px]">ID: </span>
       <span 
-        className="opacity-80 hover:opacity-100 cursor-pointer select-all"
+        className="opacity-70 hover:opacity-100 cursor-pointer transition-opacity"
         onClick={() => {
           navigator.clipboard.writeText(userSession);
-          // Simple feedback without toast
+          // Simple feedback
           const el = document.createElement('div');
-          el.textContent = '✓ Copié';
-          el.className = 'fixed bottom-12 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-4 py-2 rounded-lg text-sm';
+          el.textContent = '✓';
+          el.className = 'fixed left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-3 py-1 rounded text-xs';
+          el.style.bottom = '90px';
+          el.style.zIndex = '50';
           document.body.appendChild(el);
-          setTimeout(() => el.remove(), 2000);
+          setTimeout(() => el.remove(), 1500);
         }}
-        title="Cliquer pour copier"
+        title="Cliquer pour copier le Session ID"
       >
         {userSession}
       </span>
