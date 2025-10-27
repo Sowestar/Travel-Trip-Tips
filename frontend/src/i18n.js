@@ -1535,6 +1535,19 @@ const translations = {
     "need_help": "Benötigen Sie Hilfe?",
     "support_response_time": "Wir antworten in der Regel innerhalb von 24 Stunden",
     
+    // === EINSTELLUNGEN & RECHTLICHES ===
+    "settings_title": "Einstellungen & Rechtliche Informationen",
+    "tab_legal_notice": "Impressum",
+    "tab_terms": "Nutzungsbedingungen",
+    "copy_button": "📋 Kopieren",
+    "copy_success": "ID kopiert ✅",
+    "close_button": "Schließen",
+    "premium_active": "Premium-Konto aktiv 🌟",
+    "standard_user": "Standardkonto — 10 TTT / Monat kostenlos",
+    "loading_doc": "Dokument wird geladen...",
+    "error_doc": "Fehler beim Laden des Dokuments.",
+    "settings": "Einstellungen",
+    
     // === ERWEITERTES PREMIUM-SYSTEM ===
     "advanced_search_premium": "Erweiterte Suche (Premium)",
     "personalized_off_beaten_path": "Personalisierte und abseits der Touristenpfade Aktivitäten",
