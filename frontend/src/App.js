@@ -248,33 +248,52 @@ const clearUserData = () => {
 };
 
 
-// Simple Session ID Footer Component
+// Simple Session ID Footer Component - Visible mobile et desktop
 const SessionIdFooter = () => {
   const userSession = getUserSession();
   
   return (
     <div 
-      className="fixed left-0 right-0 bg-gray-800 bg-opacity-95 text-gray-400 text-xs py-1 px-4 text-center font-mono backdrop-blur-sm"
+      className="fixed left-0 right-0 bg-gray-900 text-gray-400 py-2 px-4 text-center"
       style={{ 
-        bottom: '80px', // Au-dessus de la bottom nav (qui fait ~70px)
-        zIndex: 40 
+        bottom: '70px', // Au-dessus de la bottom nav mobile (60-70px)
+        zIndex: 999, // Très haut pour être au-dessus de tout
+        fontSize: '10px',
+        fontFamily: 'monospace',
+        backdropFilter: 'blur(10px)',
+        backgroundColor: 'rgba(17, 24, 39, 0.95)'
       }}
     >
-      <span className="opacity-50 text-[10px]">ID: </span>
+      <span style={{ opacity: 0.5 }}>ID: </span>
       <span 
-        className="opacity-70 hover:opacity-100 cursor-pointer transition-opacity"
+        style={{ 
+          opacity: 0.8,
+          cursor: 'pointer',
+          transition: 'opacity 0.2s'
+        }}
         onClick={() => {
           navigator.clipboard.writeText(userSession);
           // Simple feedback
           const el = document.createElement('div');
           el.textContent = '✓';
-          el.className = 'fixed left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-3 py-1 rounded text-xs';
-          el.style.bottom = '90px';
-          el.style.zIndex = '50';
+          el.style.cssText = `
+            position: fixed;
+            left: 50%;
+            bottom: 85px;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 1000;
+          `;
           document.body.appendChild(el);
           setTimeout(() => el.remove(), 1500);
         }}
-        title="Cliquer pour copier le Session ID"
+        onMouseEnter={(e) => e.target.style.opacity = '1'}
+        onMouseLeave={(e) => e.target.style.opacity = '0.8'}
+        title="Cliquer pour copier"
       >
         {userSession}
       </span>
