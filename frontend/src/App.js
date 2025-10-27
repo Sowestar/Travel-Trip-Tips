@@ -3604,9 +3604,17 @@ const ResultsPage = () => {
               </div>
             </div>
 
-            {/* 5️⃣ AdSense Block: Display During Loading (40%-70%) */}
-            {loadingProgress >= 40 && loadingProgress <= 70 && (
-              <div className="mt-6 animate-fade-in">
+            {/* 5️⃣ AdSense Block: Display During Loading (0%-60%) avec fade-in/fade-out */}
+            {loadingProgress >= 0 && loadingProgress <= 60 && (
+              <div 
+                className="mt-6 transition-opacity duration-500 ease-in-out"
+                style={{
+                  opacity: loadingProgress <= 5 ? loadingProgress / 5 : // Fade in progressif 0-5%
+                         loadingProgress >= 55 ? (60 - loadingProgress) / 5 : // Fade out progressif 55-60%
+                         1, // Opacité complète entre 5-55%
+                  animation: 'fadeInOut 0.5s ease-in-out'
+                }}
+              >
                 <AdSenseBlock
                   blockId="display_loading_screen"
                   blockName="Loading Screen Ad"
