@@ -3184,8 +3184,20 @@ const ProfilePage = () => {
         userStatus={userStatus}
       />
       
+      {/* 3️⃣ AdSense Block: Multiplex Footer */}
+      <div className="mt-16 mb-8">
+        <AdSenseBlock
+          blockId="multiplex_footer"
+          blockName="Homepage Multiplex Footer"
+          slot="2899143034"
+          format="autorelaxed"
+          fullWidthResponsive={false}
+          className="max-w-6xl mx-auto"
+        />
+      </div>
+      
       {/* Support & Account Information Section */}
-      <Card className="mt-8 max-w-2xl mx-auto">
+      <Card className="mt-8 max-w-2xl mx-auto mb-8">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -3248,18 +3260,6 @@ const ProfilePage = () => {
           </div>
         </CardContent>
       </Card>
-      
-      {/* 3️⃣ AdSense Block: Multiplex Footer */}
-      <div className="mt-16 mb-8">
-        <AdSenseBlock
-          blockId="multiplex_footer"
-          blockName="Homepage Multiplex Footer"
-          slot="2899143034"
-          format="autorelaxed"
-          fullWidthResponsive={false}
-          className="max-w-6xl mx-auto"
-        />
-      </div>
     </div>
   );
 };
