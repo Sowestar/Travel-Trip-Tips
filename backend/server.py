@@ -3581,7 +3581,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
         try:
             image_results = await asyncio.wait_for(
                 asyncio.gather(*image_tasks, return_exceptions=True),
-                timeout=8.0  # Maximum 8 secondes pour toutes les images
+                timeout=15.0  # Augmenté à 15 secondes pour laisser le temps aux requêtes Unsplash
             )
             logging.info(f"🖼️ All {len(image_results)} images processed in {time.time() - image_start_time:.2f}s")
         except asyncio.TimeoutError:
