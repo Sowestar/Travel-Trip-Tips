@@ -48,6 +48,30 @@
   animation: fade-in 0.3s ease-in forwards;
 }
 
+/* AdSense Loading Screen Fade Animation */
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.adsense-loading-fade {
+  animation: fadeInOut 0.5s ease-in-out;
+}
+
 /* TTT Counter Display Styles */
 .ttt-counter-display {
   transition: all 0.3s ease;
