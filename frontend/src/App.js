@@ -2538,11 +2538,6 @@ const HomePage = () => {
               ))}
             </div>
           </div>
-
-          {/* Bandeau AdMob en bas de la page d'accueil */}
-          <div className="mt-12">
-            <AdMobBanner type="banner" className="rounded-lg" />
-          </div>
         </div>
         {/* Fixed Monetization Buttons - REMOVED */}
       </div>
