@@ -161,8 +161,9 @@ const AdSenseBlock = ({
     return null;
   }
 
-  // Don't render if user hasn't answered consent yet (wait for banner)
-  if (!consentAnswered) {
+  // In TEST MODE, always show (even without consent) for development
+  // In PRODUCTION MODE, wait for consent
+  if (!isTestMode && !consentAnswered) {
     return null;
   }
 
