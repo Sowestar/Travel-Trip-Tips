@@ -1117,6 +1117,14 @@ const ModernBottomNavigation = ({ userSession }) => {
       action: () => setShowFeedbackModal(true),
       show: true,
       className: 'nav-item-feedback'
+    },
+    {
+      id: 'settings',
+      icon: '⚙️',
+      label: t('settings'),
+      action: () => setShowSettingsModal(true),
+      show: true,
+      className: 'nav-item-settings'
     }
   ];
 
