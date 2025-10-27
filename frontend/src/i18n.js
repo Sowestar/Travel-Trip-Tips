@@ -248,6 +248,19 @@ const translations = {
     "need_help": "Besoin d'aide ?",
     "support_response_time": "Nous répondons généralement sous 24h",
     
+    // === PARAMÈTRES & LÉGAL ===
+    "settings_title": "Paramètres & Informations légales",
+    "tab_legal_notice": "Mentions légales",
+    "tab_terms": "Conditions d'utilisation",
+    "copy_button": "📋 Copier",
+    "copy_success": "ID copié ✅",
+    "close_button": "Fermer",
+    "premium_active": "Compte Premium actif 🌟",
+    "standard_user": "Compte standard — 10 TTT / mois gratuits",
+    "loading_doc": "Chargement du document...",
+    "error_doc": "Erreur lors du chargement du document.",
+    "settings": "Paramètres",
+    
     // === ENHANCED PREMIUM SYSTEM ===
     "advanced_search_premium": "Recherche avancée (Premium)",
     "personalized_off_beaten_path": "Activités personnalisées et hors des sentiers battus",
