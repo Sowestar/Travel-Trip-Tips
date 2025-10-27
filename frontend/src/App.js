@@ -3135,19 +3135,9 @@ const ProfilePage = () => {
                   </form>
                 </CardContent>
               </Card>
-              
-              {/* Desktop AdMob Banner - Only show on desktop */}
-              <div className="mt-6 hidden md:block">
-                <AdMobBanner type="large" className="rounded-lg" />
-              </div>
             </div>
           </div>
         </div>
-      </div>
-      
-      {/* AdMob Mobile Bottom - Fixed at bottom of screen */}
-      <div className="block md:hidden">
-        <AdMobBanner type="bottom-mobile" position="bottom-mobile" />
       </div>
 
       {/* Fixed Monetization Buttons - REMOVED (replaced by Action Bar and Mobile Nav) */}
