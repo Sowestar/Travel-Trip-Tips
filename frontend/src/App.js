@@ -1176,6 +1176,14 @@ const ModernBottomNavigation = ({ userSession }) => {
         isOpen={showFeedbackModal}
         onClose={() => setShowFeedbackModal(false)}
       />
+      
+      {/* Settings Modal - NEW */}
+      <SettingsModal 
+        isOpen={showSettingsModal}
+        onClose={() => setShowSettingsModal(false)}
+        userSession={userSession}
+        isPremium={userStatus.is_premium}
+      />
     </>
   );
 };
