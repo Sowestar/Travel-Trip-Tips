@@ -944,7 +944,7 @@ class UnsplashService:
     async def search_specific_image(self, activity_title: str, city: str) -> str:
         """Search for a very specific image based on exact activity title and location with MAXIMUM ENHANCED relevance"""
         try:
-            async with httpx.AsyncClient() as client:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(15.0, connect=5.0)) as client:
                 # Clean inputs
                 title_clean = activity_title.strip()
                 city_clean = city.split(",")[0].strip()
