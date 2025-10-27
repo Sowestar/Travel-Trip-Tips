@@ -677,6 +677,19 @@ const translations = {
     "need_help": "Need help?",
     "support_response_time": "We typically respond within 24 hours",
     
+    // === SETTINGS & LEGAL ===
+    "settings_title": "Settings & Legal Information",
+    "tab_legal_notice": "Legal Notice",
+    "tab_terms": "Terms of Use",
+    "copy_button": "📋 Copy",
+    "copy_success": "ID copied ✅",
+    "close_button": "Close",
+    "premium_active": "Premium account active 🌟",
+    "standard_user": "Standard account — 10 TTT / month free",
+    "loading_doc": "Loading document...",
+    "error_doc": "Error loading document.",
+    "settings": "Settings",
+    
     // === ENHANCED PREMIUM SYSTEM ===
     "advanced_search_premium": "Advanced Search (Premium)",
     "personalized_off_beaten_path": "Personalized and off-the-beaten-path activities",
