@@ -2890,10 +2890,7 @@ const ProfilePage = () => {
 
   return (
     <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
-      {/* AdMob Mobile Top - Fixed at top of screen */}
-      <div className="block md:hidden">
-        <AdMobBanner type="top-mobile" position="top-mobile" />
-      </div>
+      {/* AdMob Mobile Top - Removed */}
       
       {/* BackButton supprimé - redondant avec barre navigation du bas */}
       {/* <BackButton onClick={() => navigate('/')} /> */}
