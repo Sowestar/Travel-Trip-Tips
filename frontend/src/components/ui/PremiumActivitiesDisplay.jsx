@@ -64,7 +64,7 @@ const PremiumActivitiesDisplay = ({
   // Helper function to insert AdSense blocks between activities
   const insertAdSenseInActivities = (activitiesList) => {
     const result = [];
-    const AD_INTERVAL = 5; // Insert ad every 5 activities
+    const AD_INTERVAL = 3; // Insert ad every 3 activities (au lieu de 5)
     
     activitiesList.forEach((activity, index) => {
       result.push(
@@ -80,7 +80,7 @@ const PremiumActivitiesDisplay = ({
         />
       );
       
-      // Insert AdSense block after every 5 activities
+      // Insert AdSense block after every 3 activities
       if ((index + 1) % AD_INTERVAL === 0 && index < activitiesList.length - 1) {
         result.push(
           <div key={`ad-${index}`} className="col-span-1 md:col-span-2 lg:col-span-3">
@@ -97,6 +97,21 @@ const PremiumActivitiesDisplay = ({
         );
       }
     });
+    
+    // Add final ad block at the end
+    result.push(
+      <div key="ad-final" className="col-span-1 md:col-span-2 lg:col-span-3">
+        <AdSenseBlock
+          blockId="infeed_activity_list_final"
+          blockName="Activity Feed Ad - Final"
+          slot="1384356162"
+          format="fluid"
+          layoutKey="-6t+ed+2i-1n-4w"
+          fullWidthResponsive={false}
+          style={{ margin: '16px 0' }}
+        />
+      </div>
+    );
     
     return result;
   };
