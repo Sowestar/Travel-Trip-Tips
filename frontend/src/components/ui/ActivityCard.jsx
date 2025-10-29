@@ -277,7 +277,7 @@ const ActivityCard = ({
 
             {/* Klook */}
             <a
-              href="https://affiliate.klook.com/redirect?aid=98536&aff_adid=1123169&k_site=https%3A%2F%2Fwww.klook.com%2F"
+              href={process.env.REACT_APP_KLOOK_URL || "https://affiliate.klook.com/redirect?aid=98536&aff_adid=1123169&k_site=https%3A%2F%2Fwww.klook.com%2F"}
               target="_blank"
               rel="noopener noreferrer"
               className="affiliate-button-card"
