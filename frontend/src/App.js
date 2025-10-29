@@ -2198,8 +2198,9 @@ const HomePage = () => {
             
             // Use reverse geocoding to get city name from coordinates
             // Using Nominatim (OpenStreetMap) API - free and no API key required
+            const nominatimUrl = process.env.REACT_APP_NOMINATIM_URL || 'https://nominatim.openstreetmap.org';
             const response = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=${i18n.language}`
+              `${nominatimUrl}/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=${i18n.language}`
             );
             
             const data = await response.json();
