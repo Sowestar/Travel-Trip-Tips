@@ -15,8 +15,8 @@ const SettingsModal = ({ isOpen, onClose, userSession, isPremium }) => {
     setTimeout(() => setCopyFeedback(false), 2000);
   };
 
-  const legalNoticeUrl = "https://docs.google.com/document/d/1-YLR2G8FQ6pg9XsIXCVJ5OTa16NhVOQmUkQmEQpcymc/preview";
-  const termsOfUseUrl = "https://docs.google.com/document/d/1-_7G9qS2mT5sKlobPtbX85rHyU6mWrF5jxLgdL9nLm0/preview";
+  const legalNoticeUrl = process.env.REACT_APP_LEGAL_NOTICE_URL || "https://docs.google.com/document/d/1-YLR2G8FQ6pg9XsIXCVJ5OTa16NhVOQmUkQmEQpcymc/preview";
+  const termsOfUseUrl = process.env.REACT_APP_TERMS_URL || "https://docs.google.com/document/d/1-_7G9qS2mT5sKlobPtbX85rHyU6mWrF5jxLgdL9nLm0/preview";
 
   return (
     <div 
