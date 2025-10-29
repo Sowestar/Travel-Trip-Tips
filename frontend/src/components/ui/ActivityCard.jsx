@@ -193,7 +193,7 @@ const ActivityCard = ({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {/* GetYourGuide */}
             <a
-              href="https://www.getyourguide.com/?partner_id=DRMNRGK&utm_medium=online_publisher&cmp=TTT"
+              href={process.env.REACT_APP_GETYOURGUIDE_URL || "https://www.getyourguide.com/?partner_id=DRMNRGK&utm_medium=online_publisher&cmp=TTT"}
               target="_blank"
               rel="noopener noreferrer"
               className="affiliate-button-card"
