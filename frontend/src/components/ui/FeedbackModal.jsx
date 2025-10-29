@@ -8,8 +8,8 @@ const FeedbackModal = ({ isOpen, onClose }) => {
   const [iframeError, setIframeError] = useState(false);
   const iframeRef = useRef(null);
 
-  // Google Form URL
-  const FEEDBACK_FORM_URL = 'https://forms.gle/3XiaNQ3kGbZHSEJ76';
+  // Google Form URL from environment variable
+  const FEEDBACK_FORM_URL = process.env.REACT_APP_FEEDBACK_FORM_URL || 'https://forms.gle/3XiaNQ3kGbZHSEJ76';
 
   useEffect(() => {
     if (isOpen) {
