@@ -943,7 +943,7 @@ PAYMENT_PACKAGES = {
 class UnsplashService:
     def __init__(self, access_key: str):
         self.access_key = access_key
-        self.base_url = "https://api.unsplash.com"
+        self.base_url = os.environ.get('UNSPLASH_API_URL', 'https://api.unsplash.com')
     
     async def search_specific_image(self, activity_title: str, city: str) -> str:
         """Search for a very specific image based on exact activity title and location with MAXIMUM ENHANCED relevance"""
