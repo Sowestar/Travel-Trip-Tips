@@ -357,7 +357,6 @@ class GoogleSheetsAnalytics:
     
     def __init__(self):
         self.sheet_id = os.environ.get('GOOGLE_SHEETS_ID')
-        self.service_account_file = Path(__file__).parent / 'service-account.json'
         self.client = None
         self.sheet = None
         self.environment = os.environ.get('ENVIRONMENT', 'development')
@@ -370,8 +369,11 @@ class GoogleSheetsAnalytics:
                 logging.warning("GOOGLE_SHEETS_ID not set, analytics disabled")
                 return
             
-            if not self.service_account_file.exists():
-                logging.warning(f"Service account file not found at {self.service_account_file}, analytics disabled")
+            # Load service account credentials from environment variable
+            service_account_json = os.environ.get('GOOGLE_SERVICE_ACCOUNT_JSON')
+            
+            if not service_account_json:
+                logging.warning("GOOGLE_SERVICE_ACCOUNT_JSON not set, analytics disabled")
                 return
             
             # Set up credentials
@@ -380,8 +382,10 @@ class GoogleSheetsAnalytics:
                 'https://www.googleapis.com/auth/drive'
             ]
             
-            creds = ServiceAccountCredentials.from_json_keyfile_name(
-                str(self.service_account_file), 
+            # Parse JSON from environment variable
+            service_account_info = json.loads(service_account_json)
+            creds = ServiceAccountCredentials.from_json_keyfile_dict(
+                service_account_info, 
                 scope
             )
             
