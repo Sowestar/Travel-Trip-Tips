@@ -235,7 +235,7 @@ const ActivityCard = ({
 
             {/* Viator */}
             <a
-              href="https://www.viator.com/?pid=P00268279&mcid=42383&medium=link&medium_version=selector&campaign=TTT"
+              href={process.env.REACT_APP_VIATOR_URL || "https://www.viator.com/?pid=P00268279&mcid=42383&medium=link&medium_version=selector&campaign=TTT"}
               target="_blank"
               rel="noopener noreferrer"
               className="affiliate-button-card"
