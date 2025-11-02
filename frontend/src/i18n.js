@@ -967,6 +967,14 @@ const translations = {
     "generation.ai_analysis": "Análisis IA",
     "generation.hd_images": "Imágenes HD", 
     "generation.finalization": "Finalización",
+    
+    // === LOADING SCREEN ===
+    "loading.exploring": "Explorando",
+    "loading.searching_activities": "Buscando las mejores actividades locales…",
+    "loading.analyzing_experiences": "Analizando experiencias auténticas…",
+    "loading.optimizing_results": "Optimizando tus resultados personalizados…",
+    "loading.finding_hidden_gems": "Descubriendo joyas ocultas…",
+    "loading.personalizing_recommendations": "Personalizando tus recomendaciones…",
     "travel_with_children": "¿Viajas con niños?",
     "preferred_transport": "Transporte preferido",
     "travel_type": "Tipo de viaje",
