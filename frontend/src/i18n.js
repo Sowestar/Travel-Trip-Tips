@@ -1607,6 +1607,15 @@ const translations = {
     "error_doc": "Fehler beim Laden des Dokuments.",
     "settings": "Einstellungen",
     
+    // === THEME-EINSTELLUNGEN ===
+    "tab_appearance": "Erscheinungsbild",
+    "theme.title": "Anzeigemodus",
+    "theme.light": "Hell",
+    "theme.dark": "Dunkel",
+    "theme.auto": "Automatisch",
+    "theme.auto_description": "Passt sich an Systemthema an",
+    "theme.info": "Das Thema wird automatisch auf die gesamte Anwendung angewendet",
+    
     // === ERWEITERTES PREMIUM-SYSTEM ===
     "advanced_search_premium": "Erweiterte Suche (Premium)",
     "personalized_off_beaten_path": "Personalisierte und abseits der Touristenpfade Aktivitäten",
