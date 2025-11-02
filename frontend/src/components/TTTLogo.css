@@ -1,0 +1,152 @@
+/* ========================================
+   TTT Logo Component Styles
+   ======================================== */
+
+.ttt-logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.ttt-logo-clickable {
+  cursor: pointer;
+}
+
+.ttt-logo-clickable:hover .ttt-logo-wrapper {
+  transform: scale(1.05);
+}
+
+.ttt-logo-clickable:active .ttt-logo-wrapper {
+  transform: scale(0.95);
+}
+
+/* Logo Wrapper */
+.ttt-logo-wrapper {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInScale 0.6s ease;
+}
+
+.ttt-logo-clickable:hover .ttt-logo-wrapper {
+  box-shadow: 0 8px 24px var(--shadow-color);
+}
+
+/* Logo Image */
+.ttt-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Logo Text */
+.ttt-logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.ttt-logo-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.ttt-logo-subtitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-turquoise);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Size Variants */
+.ttt-logo-small .ttt-logo-wrapper {
+  width: 50px;
+  height: 50px;
+}
+
+.ttt-logo-small .ttt-logo-title {
+  font-size: 0.875rem;
+}
+
+.ttt-logo-small .ttt-logo-subtitle {
+  font-size: 0.625rem;
+}
+
+.ttt-logo-medium .ttt-logo-wrapper {
+  width: 80px;
+  height: 80px;
+}
+
+.ttt-logo-medium .ttt-logo-title {
+  font-size: 1.25rem;
+}
+
+.ttt-logo-medium .ttt-logo-subtitle {
+  font-size: 0.875rem;
+}
+
+.ttt-logo-large .ttt-logo-wrapper {
+  width: 120px;
+  height: 120px;
+}
+
+.ttt-logo-large .ttt-logo-title {
+  font-size: 1.75rem;
+}
+
+.ttt-logo-large .ttt-logo-subtitle {
+  font-size: 1rem;
+}
+
+/* Animations */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ttt-logo-large .ttt-logo-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .ttt-logo-large .ttt-logo-title {
+    font-size: 1.5rem;
+  }
+  
+  .ttt-logo-large .ttt-logo-subtitle {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ttt-logo-medium .ttt-logo-wrapper {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .ttt-logo-medium .ttt-logo-title {
+    font-size: 1rem;
+  }
+  
+  .ttt-logo-medium .ttt-logo-subtitle {
+    font-size: 0.75rem;
+  }
+}
