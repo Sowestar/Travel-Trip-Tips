@@ -1,0 +1,210 @@
+/* ========================================
+   Navigation Bar Styles - Fixed Bottom
+   ======================================== */
+
+.navigation-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--nav-bg);
+  border-top: 1px solid var(--nav-border);
+  box-shadow: 0 -2px 10px var(--shadow-color);
+  z-index: 1000;
+  padding: 8px 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.navigation-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+/* Navigation Item */
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-item:hover:not(.nav-item-disabled) {
+  background-color: var(--nav-icon-bg);
+  transform: translateY(-2px);
+}
+
+.nav-item:active:not(.nav-item-disabled) {
+  transform: translateY(0);
+}
+
+/* Active State */
+.nav-item-active {
+  background-color: var(--nav-icon-active-bg);
+  animation: fadeInScale 0.3s ease;
+}
+
+.nav-item-active .nav-icon {
+  transform: scale(1.1);
+}
+
+.nav-item-active .nav-label {
+  color: var(--nav-text-active);
+  font-weight: 600;
+}
+
+/* Icon */
+.nav-icon {
+  font-size: 24px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.nav-item-active .nav-icon {
+  animation: bounce 0.5s ease;
+}
+
+/* Label */
+.nav-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--nav-text);
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.3s ease, font-weight 0.3s ease;
+}
+
+/* Disabled State */
+.nav-item-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Special Styles for Different Items */
+.nav-item-credits {
+  color: var(--color-turquoise);
+}
+
+.nav-item-credits .nav-label {
+  color: var(--color-turquoise);
+  font-weight: 600;
+}
+
+.nav-item-premium {
+  color: var(--color-violet);
+}
+
+.nav-item-premium .nav-label {
+  color: var(--color-violet);
+}
+
+.nav-item-premium-badge {
+  background: var(--premium-gradient);
+  color: white;
+}
+
+.nav-item-premium-badge .nav-label {
+  color: white;
+  font-weight: 700;
+}
+
+.nav-item-premium-badge .nav-icon {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Animations */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* Ripple Effect */
+.nav-item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(0, 174, 239, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.nav-item:active:not(.nav-item-disabled)::before {
+  width: 120px;
+  height: 120px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navigation-container {
+    padding: 0 4px;
+  }
+  
+  .nav-item {
+    min-width: 50px;
+    padding: 6px 8px;
+  }
+  
+  .nav-icon {
+    font-size: 20px;
+  }
+  
+  .nav-label {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-item {
+    min-width: 45px;
+    padding: 6px 6px;
+    gap: 2px;
+  }
+  
+  .nav-icon {
+    font-size: 18px;
+  }
+  
+  .nav-label {
+    font-size: 9px;
+  }
+}
+
+/* Safe Area for iOS Devices */
+@supports (padding: max(0px)) {
+  .navigation-bar {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}

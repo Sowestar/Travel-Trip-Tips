@@ -1,0 +1,194 @@
+/* ========================================
+   TTT Theme System - Light & Dark Mode
+   ======================================== */
+
+:root {
+  /* Brand Colors */
+  --color-turquoise: #00AEEF;
+  --color-violet: #A64FE0;
+  --color-accent-light: #E0F7FA;
+  
+  /* Semantic Colors - Light Theme (Default) */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F9FA;
+  --bg-tertiary: #F1F3F5;
+  --text-primary: #212529;
+  --text-secondary: #6C757D;
+  --text-tertiary: #ADB5BD;
+  --border-color: #DEE2E6;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --overlay-bg: rgba(0, 0, 0, 0.5);
+  
+  /* Navigation */
+  --nav-bg: #FFFFFF;
+  --nav-border: #E9ECEF;
+  --nav-text: #495057;
+  --nav-text-active: var(--color-turquoise);
+  --nav-icon-bg: #F8F9FA;
+  --nav-icon-active-bg: var(--color-accent-light);
+  
+  /* Card & Components */
+  --card-bg: #FFFFFF;
+  --card-border: #E9ECEF;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --card-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  
+  /* Input & Form */
+  --input-bg: #FFFFFF;
+  --input-border: #CED4DA;
+  --input-focus-border: var(--color-turquoise);
+  --input-text: #212529;
+  --input-placeholder: #ADB5BD;
+  
+  /* Button */
+  --button-primary-bg: var(--color-turquoise);
+  --button-primary-text: #FFFFFF;
+  --button-secondary-bg: var(--color-violet);
+  --button-secondary-text: #FFFFFF;
+  
+  /* Premium Colors */
+  --premium-gold: #FFD700;
+  --premium-gradient: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+/* Dark Theme */
+[data-theme="dark"],
+.dark {
+  /* Background Colors */
+  --bg-primary: #121212;
+  --bg-secondary: #1E1E1E;
+  --bg-tertiary: #2A2A2A;
+  --text-primary: #EEEEEE;
+  --text-secondary: #B0B0B0;
+  --text-tertiary: #6C6C6C;
+  --border-color: #333333;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --overlay-bg: rgba(0, 0, 0, 0.7);
+  
+  /* Navigation - Dark Mode */
+  --nav-bg: #1E1E1E;
+  --nav-border: #333333;
+  --nav-text: #B0B0B0;
+  --nav-text-active: #00AEEF;
+  --nav-icon-bg: #2A2A2A;
+  --nav-icon-active-bg: rgba(0, 174, 239, 0.2);
+  
+  /* Card & Components - Dark Mode */
+  --card-bg: #1E1E1E;
+  --card-border: #333333;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --card-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  
+  /* Input & Form - Dark Mode */
+  --input-bg: #2A2A2A;
+  --input-border: #404040;
+  --input-focus-border: #00AEEF;
+  --input-text: #EEEEEE;
+  --input-placeholder: #6C6C6C;
+  
+  /* Adjust brand colors for better contrast */
+  --color-turquoise: #00D4FF;
+  --color-violet: #C77FFF;
+}
+
+/* Global Styles */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Card Styles */
+.card,
+.theme-card {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.2s ease, background-color 0.3s ease;
+}
+
+.card:hover,
+.theme-card:hover {
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* Input Styles */
+input,
+textarea,
+select {
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--input-placeholder);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--input-focus-border);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.1);
+}
+
+/* Button Styles */
+.btn-primary {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  border: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border: none;
+}
+
+/* Text Colors */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-tertiary {
+  color: var(--text-tertiary);
+}
+
+/* Border Colors */
+.border {
+  border-color: var(--border-color);
+}
+
+/* Shadow Utilities */
+.shadow-sm {
+  box-shadow: var(--card-shadow);
+}
+
+.shadow-md {
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* Smooth Transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+
+/* Override for elements that shouldn't transition */
+button,
+.no-transition {
+  transition-property: none;
+}
