@@ -715,6 +715,15 @@ const translations = {
     "error_doc": "Error loading document.",
     "settings": "Settings",
     
+    // === THEME SETTINGS ===
+    "tab_appearance": "Appearance",
+    "theme.title": "Display Mode",
+    "theme.light": "Light",
+    "theme.dark": "Dark",
+    "theme.auto": "Automatic",
+    "theme.auto_description": "Adapts to system theme",
+    "theme.info": "The theme automatically applies to the entire application",
+    
     // === ENHANCED PREMIUM SYSTEM ===
     "advanced_search_premium": "Advanced Search (Premium)",
     "personalized_off_beaten_path": "Personalized and off-the-beaten-path activities",
