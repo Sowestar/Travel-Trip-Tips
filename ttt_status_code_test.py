@@ -10,7 +10,7 @@ import time
 from datetime import datetime
 
 class TTTStatusCodeTester:
-    def __init__(self, base_url="https://secure-travel-app.preview.emergentagent.com"):
+    def __init__(self, base_url="https://travel-theme-nav.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0

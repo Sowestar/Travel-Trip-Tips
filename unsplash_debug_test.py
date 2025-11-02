@@ -14,7 +14,7 @@ import logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 class UnsplashDebugTester:
-    def __init__(self, base_url="https://secure-travel-app.preview.emergentagent.com"):
+    def __init__(self, base_url="https://travel-theme-nav.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.user_session = f"debug_user_{datetime.now().strftime('%H%M%S')}"
