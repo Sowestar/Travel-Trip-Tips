@@ -1161,6 +1161,15 @@ const translations = {
     "error_doc": "Error al cargar el documento.",
     "settings": "Configuración",
     
+    // === CONFIGURACIÓN DE TEMA ===
+    "tab_appearance": "Apariencia",
+    "theme.title": "Modo de visualización",
+    "theme.light": "Claro",
+    "theme.dark": "Oscuro",
+    "theme.auto": "Automático",
+    "theme.auto_description": "Se adapta al tema del sistema",
+    "theme.info": "El tema se aplica automáticamente a toda la aplicación",
+    
     // === SISTEMA PREMIUM MEJORADO ===
     "advanced_search_premium": "Búsqueda Avanzada (Premium)",
     "personalized_off_beaten_path": "Actividades personalizadas y fuera de lo común",
