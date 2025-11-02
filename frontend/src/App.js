@@ -3103,6 +3103,19 @@ const ProfilePage = () => {
         onFeedbackClick={() => setShowFeedbackModal(true)}
         onSettingsClick={() => setShowSettingsModal(true)}
       />
+      {/* Feedback Modal */}
+      <FeedbackModal 
+        isOpen={showFeedbackModal}
+        onClose={() => setShowFeedbackModal(false)}
+      />
+
+      {/* Settings Modal */}
+      <SettingsModal 
+        isOpen={showSettingsModal}
+        onClose={() => setShowSettingsModal(false)}
+        userSession={userSession}
+        isPremium={userStatus.is_premium}
+      />
 
     </div>
   );
