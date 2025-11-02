@@ -269,6 +269,15 @@ const translations = {
     "error_doc": "Erreur lors du chargement du document.",
     "settings": "Paramètres",
     
+    // === THEME SETTINGS ===
+    "tab_appearance": "Apparence",
+    "theme.title": "Mode d'affichage",
+    "theme.light": "Clair",
+    "theme.dark": "Sombre",
+    "theme.auto": "Automatique",
+    "theme.auto_description": "S'adapte au thème système",
+    "theme.info": "Le thème s'applique automatiquement à toute l'application",
+    
     // === ENHANCED PREMIUM SYSTEM ===
     "advanced_search_premium": "Recherche avancée (Premium)",
     "personalized_off_beaten_path": "Activités personnalisées et hors des sentiers battus",
