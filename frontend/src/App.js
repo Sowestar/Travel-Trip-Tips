@@ -4125,6 +4125,8 @@ const ConseilsExclusifsPage = () => {
   const [destination, setDestination] = useState('');
   const userSession = getUserSession();
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   const loadUserStatus = async () => {
     try {
