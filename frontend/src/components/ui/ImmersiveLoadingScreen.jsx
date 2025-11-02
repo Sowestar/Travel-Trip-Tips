@@ -1,0 +1,465 @@
+import React, { useEffect, useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import axios from 'axios';
+
+/**
+ * Immersive Loading Screen with Destination Image Carousel
+ * Replaces AdSense loading ad with beautiful destination images
+ * 
+ * Features:
+ * - Auto-scrolling destination images from Unsplash
+ * - Animated loading messages
+ * - Smooth transitions
+ * - Progress bar
+ * - Fully translated
+ */
+const ImmersiveLoadingScreen = ({ 
+  destination = '', 
+  progress = 0,
+  onComplete = null
+}) => {
+  const { t } = useTranslation();
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [images, setImages] = useState([]);
+  const [loadingMessage, setLoadingMessage] = useState(0);
+  const [isImagesLoaded, setIsImagesLoaded] = useState(false);
+  const carouselInterval = useRef(null);
+  const messageInterval = useRef(null);
+
+  // Loading messages that rotate
+  const loadingMessages = [
+    t('loading.searching_activities'),
+    t('loading.analyzing_experiences'),
+    t('loading.optimizing_results'),
+    t('loading.finding_hidden_gems'),
+    t('loading.personalizing_recommendations')
+  ];
+
+  // Fetch destination images from Unsplash
+  useEffect(() => {
+    const fetchDestinationImages = async () => {
+      if (!destination) return;
+
+      try {
+        const UNSPLASH_ACCESS_KEY = 'vXUgRK_aBwljn2WHSbll0MM2K8ya2rOo97FYhE6xbOg';
+        const response = await axios.get(
+          `https://api.unsplash.com/search/photos`,
+          {
+            params: {
+              client_id: UNSPLASH_ACCESS_KEY,
+              query: destination,
+              orientation: 'landscape',
+              per_page: 10,
+              content_filter: 'high',
+              order_by: 'relevance'
+            },
+            timeout: 5000
+          }
+        );
+
+        if (response.data.results && response.data.results.length > 0) {
+          const imageUrls = response.data.results.map(img => ({
+            url: img.urls.regular,
+            alt: img.alt_description || destination,
+            photographer: img.user.name,
+            color: img.color || '#000000'
+          }));
+          setImages(imageUrls);
+          setIsImagesLoaded(true);
+        } else {
+          // Fallback to generic travel images
+          setImages(getFallbackImages());
+          setIsImagesLoaded(true);
+        }
+      } catch (error) {
+        console.error('Error fetching destination images:', error);
+        setImages(getFallbackImages());
+        setIsImagesLoaded(true);
+      }
+    };
+
+    fetchDestinationImages();
+  }, [destination]);
+
+  // Fallback images for when Unsplash fails or no results
+  const getFallbackImages = () => [
+    {
+      url: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80',
+      alt: 'Travel destination',
+      color: '#4a90e2'
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80',
+      alt: 'Scenic view',
+      color: '#e67e22'
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=1200&q=80',
+      alt: 'City landscape',
+      color: '#3498db'
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=80',
+      alt: 'Beach destination',
+      color: '#16a085'
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=1200&q=80',
+      alt: 'Mountain view',
+      color: '#95a5a6'
+    }
+  ];
+
+  // Auto-scroll images
+  useEffect(() => {
+    if (images.length === 0) return;
+
+    carouselInterval.current = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    }, 3000); // Change image every 3 seconds
+
+    return () => {
+      if (carouselInterval.current) {
+        clearInterval(carouselInterval.current);
+      }
+    };
+  }, [images]);
+
+  // Rotate loading messages
+  useEffect(() => {
+    messageInterval.current = setInterval(() => {
+      setLoadingMessage((prev) => (prev + 1) % loadingMessages.length);
+    }, 2500); // Change message every 2.5 seconds
+
+    return () => {
+      if (messageInterval.current) {
+        clearInterval(messageInterval.current);
+      }
+    };
+  }, [loadingMessages.length]);
+
+  // Cleanup on unmount or completion
+  useEffect(() => {
+    if (progress >= 100 && onComplete) {
+      const timer = setTimeout(() => {
+        onComplete();
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [progress, onComplete]);
+
+  const currentImage = images[currentImageIndex] || getFallbackImages()[0];
+
+  return (
+    <div className="immersive-loading-container">
+      {/* Background Image with Blur */}
+      <div 
+        className="immersive-loading-background"
+        style={{
+          backgroundImage: `url(${currentImage.url})`,
+          backgroundColor: currentImage.color
+        }}
+      >
+        <div className="immersive-loading-overlay"></div>
+      </div>
+
+      {/* Content */}
+      <div className="immersive-loading-content">
+        {/* Destination Title */}
+        <div className="immersive-loading-title">
+          <div className="loading-icon">✨</div>
+          <h1>{t('loading.exploring')} {destination}...</h1>
+        </div>
+
+        {/* Rotating Loading Message */}
+        <div className="immersive-loading-message">
+          <p key={loadingMessage} className="fade-in">
+            {loadingMessages[loadingMessage]}
+          </p>
+        </div>
+
+        {/* Progress Bar */}
+        <div className="immersive-loading-progress">
+          <div className="progress-bar-container">
+            <div 
+              className="progress-bar-fill"
+              style={{ width: `${progress}%` }}
+            >
+              <div className="progress-bar-shimmer"></div>
+            </div>
+          </div>
+          <p className="progress-text">{Math.round(progress)}%</p>
+        </div>
+
+        {/* Image Attribution (subtle) */}
+        {currentImage.photographer && (
+          <div className="image-attribution">
+            Photo by {currentImage.photographer}
+          </div>
+        )}
+
+        {/* Animated Dots */}
+        <div className="loading-dots">
+          <span className="dot dot-1"></span>
+          <span className="dot dot-2"></span>
+          <span className="dot dot-3"></span>
+        </div>
+      </div>
+
+      {/* CSS Styles */}
+      <style jsx>{`
+        .immersive-loading-container {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: 100vw;
+          height: 100vh;
+          z-index: 9999;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        }
+
+        .immersive-loading-background {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-size: cover;
+          background-position: center;
+          animation: zoomIn 20s ease-in-out infinite alternate;
+          transition: background-image 1s ease-in-out;
+        }
+
+        @keyframes zoomIn {
+          0% {
+            transform: scale(1);
+          }
+          100% {
+            transform: scale(1.1);
+          }
+        }
+
+        .immersive-loading-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.3) 0%,
+            rgba(0, 0, 0, 0.6) 50%,
+            rgba(0, 0, 0, 0.8) 100%
+          );
+          backdrop-filter: blur(2px);
+        }
+
+        .immersive-loading-content {
+          position: relative;
+          z-index: 2;
+          text-align: center;
+          color: white;
+          max-width: 600px;
+          padding: 2rem;
+          animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .immersive-loading-title {
+          margin-bottom: 2rem;
+        }
+
+        .loading-icon {
+          font-size: 4rem;
+          margin-bottom: 1rem;
+          animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+          0%, 100% {
+            transform: scale(1);
+            opacity: 1;
+          }
+          50% {
+            transform: scale(1.1);
+            opacity: 0.8;
+          }
+        }
+
+        .immersive-loading-title h1 {
+          font-size: 2.5rem;
+          font-weight: 700;
+          text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+          margin: 0;
+          line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+          .immersive-loading-title h1 {
+            font-size: 1.8rem;
+          }
+        }
+
+        .immersive-loading-message {
+          min-height: 60px;
+          margin-bottom: 2rem;
+          position: relative;
+        }
+
+        .immersive-loading-message p {
+          font-size: 1.2rem;
+          font-weight: 500;
+          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+          margin: 0;
+          position: absolute;
+          width: 100%;
+          left: 0;
+        }
+
+        .fade-in {
+          animation: fadeInMessage 2.5s ease-in-out;
+        }
+
+        @keyframes fadeInMessage {
+          0% {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          20% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+          80% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+          100% {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+        }
+
+        .immersive-loading-progress {
+          margin-top: 3rem;
+        }
+
+        .progress-bar-container {
+          width: 100%;
+          height: 8px;
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 10px;
+          overflow: hidden;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+          margin-bottom: 1rem;
+        }
+
+        .progress-bar-fill {
+          height: 100%;
+          background: linear-gradient(
+            90deg,
+            #3b82f6 0%,
+            #8b5cf6 50%,
+            #ec4899 100%
+          );
+          border-radius: 10px;
+          transition: width 0.5s ease-out;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .progress-bar-shimmer {
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            transparent 100%
+          );
+          animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+          0% {
+            left: -100%;
+          }
+          100% {
+            left: 100%;
+          }
+        }
+
+        .progress-text {
+          font-size: 1.5rem;
+          font-weight: 700;
+          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+          margin: 0.5rem 0 0 0;
+        }
+
+        .image-attribution {
+          position: absolute;
+          bottom: 1rem;
+          right: 1rem;
+          font-size: 0.75rem;
+          color: rgba(255, 255, 255, 0.6);
+          text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .loading-dots {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 0.5rem;
+          margin-top: 2rem;
+        }
+
+        .dot {
+          width: 12px;
+          height: 12px;
+          background: white;
+          border-radius: 50%;
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+          animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .dot-1 {
+          animation-delay: -0.32s;
+        }
+
+        .dot-2 {
+          animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+          0%, 80%, 100% {
+            transform: scale(0);
+            opacity: 0.5;
+          }
+          40% {
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default ImmersiveLoadingScreen;
