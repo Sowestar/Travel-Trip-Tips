@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import "./App.css";
+import "./styles/theme.css";
 import { BrowserRouter, Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 import axios from "axios";
@@ -44,6 +45,9 @@ import ConsentBanner from './components/ui/ConsentBanner';
 import AdSenseScript from './components/ui/AdSenseScript';
 import ImmersiveLoadingScreen from './components/ui/ImmersiveLoadingScreen';
 import AdSenseBlock from './components/ui/AdSenseBlock';
+import NavigationBar from './components/NavigationBar';
+import TTTLogo from './components/TTTLogo';
+import { ThemeProvider } from './contexts/ThemeContext';
 import useTheme from './hooks/useTheme';
 import './i18n.js';
 
