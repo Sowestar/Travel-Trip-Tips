@@ -4572,6 +4572,17 @@ const ConseilsExclusifsPage = () => {
         userSession={userSession}
         userStatus={userStatus}
       />
+
+      {/* Navigation Bar */}
+      <NavigationBar 
+        userSession={userSession}
+        userStatus={userStatus}
+        onTTTShopClick={() => setShowTTTShop(true)}
+        onPremiumClick={() => setShowPremiumModal(true)}
+        onFeedbackClick={() => setShowFeedbackModal(true)}
+        onSettingsClick={() => setShowSettingsModal(true)}
+      />
+
     </div>
   );
 };
