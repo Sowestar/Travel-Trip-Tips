@@ -3359,100 +3359,13 @@ const ResultsPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
-        <div className="max-w-md w-full px-6">
-          {/* 🚀 Interface de loading optimisée */}
-          <div className="text-center mb-8">
-            <div className="relative">
-              {/* Indicateur de progrès circulaire */}
-              <div className="w-24 h-24 mx-auto mb-6 relative">
-                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                  {/* Cercle de fond */}
-                  <path
-                    className="text-gray-200"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    fill="none"
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  />
-                  {/* Cercle de progrès */}
-                  <path
-                    className="text-blue-500 transition-all duration-300"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    fill="none"
-                    strokeDasharray={`${loadingProgress}, 100`}
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  />
-                </svg>
-                {/* Pourcentage au centre */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-xl font-bold text-blue-600">{loadingProgress}%</span>
-                </div>
-              </div>
-              
-              {/* Animation pulsante */}
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-24 h-24 rounded-full bg-blue-200 opacity-20 animate-ping"></div>
-            </div>
-            
-            {/* Message de loading dynamique */}
-            <h2 className="text-2xl font-bold text-gray-900 mb-3">
-              {t('generation.in_progress')}
-            </h2>
-            <p className="text-lg text-gray-600 mb-6 min-h-[28px] flex items-center justify-center">
-              {loadingMessage || t('personalizing_experience')}
-            </p>
-            
-            {/* Barre de progrès linéaire */}
-            <div className="w-full bg-gray-200 rounded-full h-2 mb-6">
-              <div 
-                className="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full transition-all duration-500 ease-out"
-                style={{ width: `${loadingProgress}%` }}
-              ></div>
-            </div>
-            
-            {/* Étapes de progression */}
-            <div className="grid grid-cols-3 gap-4 text-sm">
-              <div className={`flex flex-col items-center p-3 rounded-lg transition-all ${
-                loadingProgress >= 20 ? 'bg-green-50 text-green-700' : 'bg-gray-50 text-gray-400'
-              }`}>
-                <div className="text-2xl mb-1">🧠</div>
-                <span className="font-medium">{t('generation.ai_analysis')}</span>
-              </div>
-              <div className={`flex flex-col items-center p-3 rounded-lg transition-all ${
-                loadingProgress >= 60 ? 'bg-green-50 text-green-700' : 'bg-gray-50 text-gray-400'
-              }`}>
-                <div className="text-2xl mb-1">🖼️</div>
-                <span className="font-medium">{t('generation.hd_images')}</span>
-              </div>
-              <div className={`flex flex-col items-center p-3 rounded-lg transition-all ${
-                loadingProgress >= 90 ? 'bg-green-50 text-green-700' : 'bg-gray-50 text-gray-400'
-              }`}>
-                <div className="text-2xl mb-1">✨</div>
-                <span className="font-medium">{t('generation.finalization')}</span>
-              </div>
-            </div>
-
-            {/* 5️⃣ AdSense Block: Display During Loading (0%-70%) - FIXE */}
-            {loadingProgress >= 0 && loadingProgress <= 70 && (
-              <div className="mt-6">
-                <AdSenseBlock
-                  blockId="display_loading_screen"
-                  blockName="Loading Screen Ad"
-                  slot="9506388763"
-                  format="auto"
-                  fullWidthResponsive={true}
-                  className="rounded-lg overflow-hidden"
-                  style={{ maxHeight: '250px' }}
-                />
-              </div>
-            )}
-          </div>
-          
-
-        </div>
-      </div>
+      <ImmersiveLoadingScreen 
+        destination={localStorage.getItem('triptease_destination') || destination}
+        progress={loadingProgress}
+        onComplete={() => {
+          // Loading complete, transition handled by state
+        }}
+      />
     );
   }
 
