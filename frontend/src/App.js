@@ -2406,6 +2406,17 @@ const HomePage = () => {
         userSession={userSession}
         userStatus={userStatus}
       />
+
+      {/* New Bottom Navigation Bar */}
+      <NavigationBar 
+        userSession={userSession}
+        userStatus={userStatus}
+        onTTTShopClick={() => setShowTTTShop(true)}
+        onPremiumClick={() => setShowPremiumModal(true)}
+        onFeedbackClick={() => setShowFeedbackModal(true)}
+        onSettingsClick={() => setShowSettingsModal(true)}
+      />
+
     </div>
   );
 };
