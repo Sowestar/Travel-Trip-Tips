@@ -3138,6 +3138,8 @@ const ResultsPage = () => {
   const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [showTTTShop, setShowTTTShop] = useState(false);
   const [isPremium, setIsPremium] = useState(false);
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   useEffect(() => {
     loadActivities();
