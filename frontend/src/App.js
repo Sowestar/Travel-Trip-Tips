@@ -4558,30 +4558,27 @@ const ConseilsExclusifsPage = () => {
 };
 
 function App() {
-  const { theme, isDark } = useTheme(); // Initialize theme system
-  
   return (
-    <div className="App">
-      {/* Global AdSense Script Loader */}
-      <AdSenseScript />
-      
-      {/* RGPD Consent Banner */}
-      <ConsentBanner />
-      
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/results" element={<ResultsPage />} />
-          <Route path="/conseils-exclusifs" element={<ConseilsExclusifsPage />} />
-          <Route path="/payment-success" element={<PaymentSuccessPage />} />
-          <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
-        </Routes>
-
-        {/* Modern Bottom Navigation Bar - Permanente sur toutes les pages */}
-        <ModernBottomNavigation userSession={getUserSession()} />
-      </BrowserRouter>
-    </div>
+    <ThemeProvider>
+      <div className="App">
+        {/* Global AdSense Script Loader */}
+        <AdSenseScript />
+        
+        {/* RGPD Consent Banner */}
+        <ConsentBanner />
+        
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/results" element={<ResultsPage />} />
+            <Route path="/conseils-exclusifs" element={<ConseilsExclusifsPage />} />
+            <Route path="/payment-success" element={<PaymentSuccessPage />} />
+            <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
+          </Routes>
+        </BrowserRouter>
+      </div>
+    </ThemeProvider>
   );
 }
 
