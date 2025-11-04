@@ -4675,6 +4675,9 @@ function App() {
             <Route path="/conseils-exclusifs" element={<ConseilsExclusifsPage />} />
             <Route path="/payment-success" element={<PaymentSuccessPage />} />
             <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
+            <Route path="/legal" element={<LegalNoticePage />} />
+            <Route path="/terms" element={<TermsOfUsePage />} />
+            <Route path="/privacy" element={<PrivacyPolicyPage />} />
           </Routes>
         </BrowserRouter>
       </div>
