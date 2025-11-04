@@ -15,7 +15,23 @@ const NavigationBar = ({
   const navigate = useNavigate();
   const location = useLocation();
 
+  const handleGoBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
+
   const navItems = [
+    {
+      id: 'back',
+      icon: '←',
+      label: t('back'),
+      onClick: handleGoBack,
+      show: location.pathname !== '/',
+      className: 'nav-item-back'
+    },
     {
       id: 'home',
       icon: '🗺️',
