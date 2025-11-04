@@ -1,0 +1,148 @@
+/* Global Footer - Legal Links */
+.global-footer {
+  width: 100%;
+  padding: 24px 16px 90px 16px; /* Extra bottom padding for navigation bar */
+  margin-top: 48px;
+  text-align: center;
+  font-size: 0.85rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-top: 1px solid;
+}
+
+/* Light Theme */
+.global-footer.light {
+  background-color: #fafafa;
+  color: #666;
+  border-top-color: #e0e0e0;
+}
+
+/* Dark Theme */
+.global-footer.dark {
+  background-color: #1a1a1a;
+  color: #999;
+  border-top-color: #2a2a2a;
+}
+
+/* System Theme */
+.global-footer.system {
+  background-color: #fafafa;
+  color: #666;
+  border-top-color: #e0e0e0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .global-footer.system {
+    background-color: #1a1a1a;
+    color: #999;
+    border-top-color: #2a2a2a;
+  }
+}
+
+/* Footer Content */
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.footer-copyright {
+  margin: 0;
+  font-weight: 500;
+}
+
+.global-footer.light .footer-copyright {
+  color: #888;
+}
+
+.global-footer.dark .footer-copyright {
+  color: #aaa;
+}
+
+/* Footer Links */
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-links a {
+  text-decoration: none;
+  transition: all 0.2s ease;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.global-footer.light .footer-links a {
+  color: #0ea5e9;
+}
+
+.global-footer.dark .footer-links a {
+  color: #38bdf8;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.global-footer.light .footer-links a:hover {
+  background-color: #f0f9ff;
+}
+
+.global-footer.dark .footer-links a:hover {
+  background-color: #1e3a4f;
+}
+
+.footer-links span {
+  opacity: 0.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .global-footer {
+    padding: 20px 12px 85px 12px;
+    font-size: 0.8rem;
+  }
+
+  .footer-content {
+    gap: 8px;
+  }
+
+  .footer-links {
+    gap: 8px;
+  }
+
+  .footer-links a {
+    padding: 2px 6px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-links {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .footer-links span {
+    display: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .global-footer {
+    border-top: 1px solid #000;
+    background-color: white;
+    color: black;
+    padding: 12px;
+  }
+
+  .footer-links a {
+    color: black;
+  }
+}
