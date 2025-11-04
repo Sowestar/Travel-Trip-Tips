@@ -2417,6 +2417,9 @@ const HomePage = () => {
       {/* Editorial Section - SEO & AdSense Ready */}
       <EditorialSection />
 
+      {/* Global Footer - Legal Links */}
+      <GlobalFooter />
+
       {/* New Bottom Navigation Bar */}
       <NavigationBar 
         userSession={userSession}
