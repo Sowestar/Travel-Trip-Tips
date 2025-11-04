@@ -2410,6 +2410,9 @@ const HomePage = () => {
         userStatus={userStatus}
       />
 
+      {/* Editorial Section - SEO & AdSense Ready */}
+      <EditorialSection />
+
       {/* New Bottom Navigation Bar */}
       <NavigationBar 
         userSession={userSession}
