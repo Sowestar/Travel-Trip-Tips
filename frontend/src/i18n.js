@@ -734,6 +734,16 @@ const translations = {
     "theme.auto_description": "Adapts to system theme",
     "theme.info": "The theme automatically applies to the entire application",
     
+    // === EDITORIAL SECTION ===
+    "editorial.title": "Discover TravelTripNTips ✈️",
+    "editorial.content": "With TTT, planning your trip has never been easier! Simply enter your destination, select your travel style — are you an adventurer, a food lover, or a culture explorer?",
+    "editorial.paragraph2": "Our smart assistant instantly creates a personalized roadmap with top-rated local activities, authentic restaurants, can't-miss events, and local insights about weather, cost of living, and culture.",
+    "editorial.advantages_title": "Why travelers love TTT:",
+    "editorial.advantage1": "Save time with tailored suggestions",
+    "editorial.advantage2": "Discover hidden gems beyond the tourist paths",
+    "editorial.advantage3": "Access exclusive offers from our partners (GetYourGuide, Viator, Klook)",
+    "editorial.advantage4": "Go Premium for advanced filters and offline access",
+    
     // === ENHANCED PREMIUM SYSTEM ===
     "advanced_search_premium": "Advanced Search (Premium)",
     "personalized_off_beaten_path": "Personalized and off-the-beaten-path activities",
