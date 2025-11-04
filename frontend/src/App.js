@@ -3584,6 +3584,9 @@ const ResultsPage = () => {
         userStatus={userStatus}
       />
 
+      {/* Global Footer - Legal Links */}
+      <GlobalFooter />
+
       {/* Navigation Bar */}
       <NavigationBar 
         userSession={userSession}
@@ -4635,6 +4638,9 @@ const ConseilsExclusifsPage = () => {
         userSession={userSession}
         userStatus={userStatus}
       />
+
+      {/* Global Footer - Legal Links */}
+      <GlobalFooter />
 
       {/* Navigation Bar */}
       <NavigationBar 
