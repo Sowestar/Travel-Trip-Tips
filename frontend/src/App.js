@@ -47,6 +47,7 @@ import ImmersiveLoadingScreen from './components/ui/ImmersiveLoadingScreen';
 import AdSenseBlock from './components/ui/AdSenseBlock';
 import NavigationBar from './components/NavigationBar';
 import TTTLogo from './components/TTTLogo';
+import EditorialSection from './components/EditorialSection';
 import { ThemeProvider } from './contexts/ThemeContext';
 import useTheme from './hooks/useTheme';
 import './i18n.js';
