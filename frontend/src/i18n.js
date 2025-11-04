@@ -1646,6 +1646,16 @@ const translations = {
     "theme.auto_description": "Passt sich an Systemthema an",
     "theme.info": "Das Thema wird automatisch auf die gesamte Anwendung angewendet",
     
+    // === REDAKTIONELLER BEREICH ===
+    "editorial.title": "Entdecke TravelTripNTips ✈️",
+    "editorial.content": "Mit TTT wird das Planen deiner Reise ganz einfach! Gib einfach dein Reiseziel ein und wähle deinen Reisestil: Bist du abenteuerlustig, Feinschmecker, kulturell interessiert oder suchst du einfach Entspannung?",
+    "editorial.paragraph2": "Unser intelligenter Assistent erstellt sofort einen individuellen Reiseplan mit den besten lokalen Aktivitäten, authentischen Restaurants, besonderen Veranstaltungen und Tipps zu Wetter, Lebenshaltungskosten und Kultur.",
+    "editorial.advantages_title": "Vorteile von TTT:",
+    "editorial.advantage1": "Spare Zeit mit personalisierten Empfehlungen",
+    "editorial.advantage2": "Entdecke versteckte Orte abseits der Touristenrouten",
+    "editorial.advantage3": "Erhalte exklusive Angebote mit unseren Partnern (GetYourGuide, Viator, Klook)",
+    "editorial.advantage4": "Werde Premium-Mitglied, um Offline-Zugriff und Tag-für-Tag-Routen zu nutzen",
+    
     // === ERWEITERTES PREMIUM-SYSTEM ===
     "advanced_search_premium": "Erweiterte Suche (Premium)",
     "personalized_off_beaten_path": "Personalisierte und abseits der Touristenpfade Aktivitäten",
