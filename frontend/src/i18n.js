@@ -1190,6 +1190,16 @@ const translations = {
     "theme.auto_description": "Se adapta al tema del sistema",
     "theme.info": "El tema se aplica automáticamente a toda la aplicación",
     
+    // === SECCIÓN EDITORIAL ===
+    "editorial.title": "Descubre TravelTripNTips ✈️",
+    "editorial.content": "¡Con TTT, planificar tu viaje es muy fácil! Solo tienes que indicar tu destino y tus preferencias de viaje: ¿Eres más de aventura, gastronomía, cultura o relax?",
+    "editorial.paragraph2": "Nuestro asistente inteligente crea una hoja de ruta personalizada con las mejores actividades locales, restaurantes auténticos, eventos destacados y consejos sobre el clima, coste de vida y costumbres locales.",
+    "editorial.advantages_title": "Ventajas de TTT:",
+    "editorial.advantage1": "Ahorra tiempo con recomendaciones personalizadas",
+    "editorial.advantage2": "Descubre lugares únicos fuera de los circuitos turísticos",
+    "editorial.advantage3": "Disfruta de ofertas exclusivas con nuestros socios (GetYourGuide, Viator, Klook)",
+    "editorial.advantage4": "Activa el modo Premium para acceder sin conexión y crear itinerarios día a día",
+    
     // === SISTEMA PREMIUM MEJORADO ===
     "advanced_search_premium": "Búsqueda Avanzada (Premium)",
     "personalized_off_beaten_path": "Actividades personalizadas y fuera de lo común",
