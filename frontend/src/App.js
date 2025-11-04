@@ -48,6 +48,7 @@ import AdSenseBlock from './components/ui/AdSenseBlock';
 import NavigationBar from './components/NavigationBar';
 import TTTLogo from './components/TTTLogo';
 import EditorialSection from './components/EditorialSection';
+import GlobalFooter from './components/GlobalFooter';
 import LegalNoticePage from './pages/LegalNoticePage';
 import TermsOfUsePage from './pages/TermsOfUsePage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
