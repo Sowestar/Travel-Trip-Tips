@@ -3121,6 +3121,9 @@ const ProfilePage = () => {
       </div>
       
 
+      {/* Global Footer - Legal Links */}
+      <GlobalFooter />
+
       {/* Navigation Bar */}
       <NavigationBar 
         userSession={userSession}
