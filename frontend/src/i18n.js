@@ -991,6 +991,8 @@ const translations = {
     "back": "Atrás",
     "home": "Inicio",
     "credits": "Créditos",
+    "refresh": "Actualizar",
+    "refresh_activities": "Generar nuevas actividades",
     "one_search_one_ttt": "Una búsqueda = 1 TTT",
     "back_to_activities": "Volver a actividades",
     "activities_found": "actividades encontradas", 
