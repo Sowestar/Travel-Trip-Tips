@@ -3342,6 +3342,16 @@ const ResultsPage = () => {
         setMapCenter(activitiesData[0].coordinates);
       }
       
+      // 💾 CACHE: Sauvegarder les activités pour retour rapide
+      try {
+        localStorage.setItem('cached_activities', JSON.stringify(activitiesData));
+        localStorage.setItem('cache_timestamp', Date.now().toString());
+        localStorage.setItem('cache_destination', destination);
+        console.log('💾 Activities cached successfully');
+      } catch (error) {
+        console.error('❌ Error caching activities:', error);
+      }
+      
       // Afficher le message de succès performance
       setTimeout(() => {
         toast.success(`🎉 ${activitiesData.length} activités générées en ${totalTime.toFixed(1)}s !`);
