@@ -533,6 +533,8 @@ const translations = {
     "back": "Back",
     "home": "Home", 
     "credits": "Credits",
+    "refresh": "Refresh",
+    "refresh_activities": "Generate new activities",
     "one_search_one_ttt": "One search = 1 TTT",
     "back_to_activities": "Back to activities",
     "activities_found": "activities found",
