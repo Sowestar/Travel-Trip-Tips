@@ -1449,6 +1449,8 @@ const translations = {
     "back": "Zurück",
     "home": "Startseite",
     "credits": "Credits",
+    "refresh": "Aktualisieren",
+    "refresh_activities": "Neue Aktivitäten generieren",
     "one_search_one_ttt": "Eine Suche = 1 TTT",
     "back_to_activities": "Zurück zu Aktivitäten",
     "activities_found": "Aktivitäten gefunden",
