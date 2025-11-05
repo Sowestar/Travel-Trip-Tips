@@ -3205,13 +3205,14 @@ const ResultsPage = () => {
     }
   };
 
-  const loadActivities = async () => {
+  const loadActivities = async (forceRefresh = false) => {
     const destination = localStorage.getItem('triptease_destination');
     const profileStr = localStorage.getItem('triptease_profile');
     
     console.log('🔍 ResultsPage - Loading activities...');
     console.log('📍 Destination from localStorage:', destination);
     console.log('👤 Profile from localStorage:', profileStr);
+    console.log('🔄 Force refresh:', forceRefresh);
     
     if (!destination || !profileStr) {
       console.warn('⚠️ Missing destination or profile, redirecting to home');
@@ -3219,6 +3220,38 @@ const ResultsPage = () => {
       console.warn('❌ Profile:', profileStr);
       navigate('/');
       return;
+    }
+
+    // 💾 CHECK CACHE: Si des activités sont en cache et qu'on ne force pas le refresh
+    if (!forceRefresh) {
+      const cachedActivities = localStorage.getItem('cached_activities');
+      const cacheTimestamp = localStorage.getItem('cache_timestamp');
+      const cacheDestination = localStorage.getItem('cache_destination');
+      
+      // Vérifier si le cache est valide (même destination et moins de 30 minutes)
+      const cacheAge = cacheTimestamp ? Date.now() - parseInt(cacheTimestamp) : Infinity;
+      const cacheValid = cachedActivities && 
+                        cacheDestination === destination && 
+                        cacheAge < 30 * 60 * 1000; // 30 minutes
+      
+      if (cacheValid) {
+        console.log('✅ CACHE HIT: Loading activities from cache (age: ' + Math.round(cacheAge / 60000) + ' minutes)');
+        try {
+          const activitiesData = JSON.parse(cachedActivities);
+          activities.current = activitiesData;
+          setDisplayedActivities(activitiesData);
+          setLoading(false);
+          console.log('📦 Loaded', activitiesData.length, 'activities from cache');
+          return;
+        } catch (error) {
+          console.error('❌ Error parsing cached activities:', error);
+          // Continue to fetch fresh data if cache is corrupted
+        }
+      } else {
+        console.log('⚠️ CACHE MISS or EXPIRED: Fetching fresh activities');
+      }
+    } else {
+      console.log('🔄 FORCE REFRESH: Ignoring cache');
     }
 
     try {
