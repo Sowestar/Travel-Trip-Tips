@@ -75,6 +75,8 @@ const translations = {
     "back": "Retour",
     "home": "Accueil",
     "credits": "Crédits",
+    "refresh": "Rafraîchir",
+    "refresh_activities": "Générer de nouvelles activités",
     "one_search_one_ttt": "Une recherche = 1 TTT",
     "back_to_activities": "Retour aux activités",
     "activities_found": "activités trouvées",
