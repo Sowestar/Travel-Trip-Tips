@@ -149,6 +149,10 @@ const translations = {
     "back_to_blog": "Retour au blog",
     "article_not_found": "Article non trouvé",
     "link_copied": "Lien copié !",
+    "share_article": "Partager cet article",
+    "share_article_description": "Partagez cette expérience avec vos amis et votre famille",
+    "check_out_article": "Découvrez cet article",
+    "copy_link": "Copier le lien",
     
     "generation.hd_images": "Images HD",
     "generation.finalization": "Finalisation",
