@@ -39,9 +39,10 @@ class ModerationMailer:
             confidence = submission.get('confidence', 0)
             
             # Generate action URLs
-            approve_url = f"{self.base_url}/api/moderation/approve?id={article_id}&token={self.moderation_token}"
-            edit_url = f"{self.base_url}/api/moderation/request-edit?id={article_id}&token={self.moderation_token}"
-            reject_url = f"{self.base_url}/api/moderation/reject?id={article_id}&token={self.moderation_token}"
+            token = self.moderation_token if self.moderation_token else "NO_TOKEN"
+            approve_url = f"{self.base_url}/api/blog/moderation/approve?id={article_id}&token={token}"
+            edit_url = f"{self.base_url}/api/blog/moderation/request-edit?id={article_id}&token={token}"
+            reject_url = f"{self.base_url}/api/blog/moderation/reject?id={article_id}&token={token}"
             
             # Create HTML email
             html_content = f"""
