@@ -157,6 +157,15 @@ const translations = {
     "tiktok_share_instruction": "Lien copié ! Ouvrez TikTok, créez une vidéo, et ajoutez le lien dans la description de votre vidéo.",
     "snapchat_share_instruction": "Lien copié ! Ouvrez Snapchat, créez un Snap, et ajoutez le lien en utilisant l'autocollant de lien.",
     
+    // Form Validation Errors
+    "error_title_min_10": "Le titre doit contenir au moins 10 caractères",
+    "error_destination_required": "La destination est obligatoire",
+    "error_category_required": "Veuillez sélectionner une catégorie",
+    "error_content_min_100_words": "Votre récit doit contenir au moins 100 mots (actuellement : {{count}} mots)",
+    "error_author_name_required": "Votre nom ou pseudo est obligatoire",
+    "error_invalid_email": "Format d'email invalide",
+    "min_100_words": "Min. 100 mots",
+    
     "generation.hd_images": "Images HD",
     "generation.finalization": "Finalisation",
     
