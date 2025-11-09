@@ -181,12 +181,15 @@ const ShareExperiencePage = () => {
             <input
               type="text"
               id="title"
-              required
-              minLength={10}
+              className={errors.title ? 'error' : ''}
               value={formData.title}
-              onChange={(e) => setFormData({...formData, title: e.target.value})}
+              onChange={(e) => {
+                setFormData({...formData, title: e.target.value});
+                if (errors.title) setErrors({...errors, title: null});
+              }}
               placeholder={t('title_placeholder')}
             />
+            {errors.title && <span className="error-message">❌ {errors.title}</span>}
           </div>
 
           {/* Language & Destination */}
