@@ -55,6 +55,7 @@ import TermsOfUsePage from './pages/TermsOfUsePage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import ShareExperiencePage from './pages/ShareExperiencePage';
 import BlogPage from './pages/BlogPage';
+import BlogDetailPage from './pages/BlogDetailPage';
 import { ThemeProvider } from './contexts/ThemeContext';
 import useTheme from './hooks/useTheme';
 import './i18n.js';
