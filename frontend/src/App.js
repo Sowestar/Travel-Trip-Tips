@@ -4748,6 +4748,7 @@ function App() {
             <Route path="/legal" element={<LegalNoticePage />} />
             <Route path="/terms" element={<TermsOfUsePage />} />
             <Route path="/privacy" element={<PrivacyPolicyPage />} />
+            <Route path="/share-experience" element={<ShareExperiencePage />} />
           </Routes>
         </BrowserRouter>
       </div>
