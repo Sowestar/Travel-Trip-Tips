@@ -15,6 +15,7 @@ class ModerationMailer:
         self.smtp_password = os.getenv('ZOHO_SMTP_PASSWORD')
         self.sender_email = os.getenv('ZOHO_SENDER_EMAIL', self.smtp_user)
         self.sender_name = os.getenv('ZOHO_SENDER_NAME', 'TTT Modération')
+        self.moderator_email = 'feedback@traveltripntips.com'  # Fixed moderator email
         self.moderation_token = os.getenv('MODERATION_TOKEN')
         self.base_url = os.getenv('DEMO_BACKEND_URL', 'https://demobackend.emergentagent.com')
     
