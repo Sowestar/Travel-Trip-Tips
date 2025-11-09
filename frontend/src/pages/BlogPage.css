@@ -1,0 +1,147 @@
+/* Blog Page Styles */
+.blog-page {
+  min-height: 100vh;
+  padding: 24px 16px 100px 16px;
+  transition: background-color 0.3s ease;
+}
+
+.blog-page.light {
+  background-color: #ffffff;
+}
+
+.blog-page.dark {
+  background-color: #1a1a1a;
+}
+
+.blog-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.blog-header {
+  text-align: center;
+  margin-bottom: 48px;
+  animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.blog-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.blog-page.light .blog-header h1 {
+  color: #1a1a1a;
+}
+
+.blog-page.dark .blog-header h1 {
+  color: #ffffff;
+}
+
+.blog-header p {
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+/* Articles Grid */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 32px;
+  margin-bottom: 80px;
+}
+
+@media (max-width: 768px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  gap: 16px;
+}
+
+.blog-page.light .loading-state {
+  color: #666;
+}
+
+.blog-page.dark .loading-state {
+  color: #aaa;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty-state p {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.blog-page.light .empty-state {
+  color: #666;
+}
+
+.blog-page.dark .empty-state {
+  color: #aaa;
+}
+
+/* Floating Write Button */
+.write-article-btn {
+  position: fixed;
+  bottom: 120px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #8a2be2 0%, #40e0d0 100%);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(138, 43, 226, 0.4);
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.write-article-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(138, 43, 226, 0.5);
+}
+
+@media (max-width: 768px) {
+  .write-article-btn {
+    bottom: 90px;
+    right: 16px;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .write-article-btn span {
+    display: none;
+  }
+}

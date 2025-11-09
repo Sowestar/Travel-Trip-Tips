@@ -1,0 +1,131 @@
+/* Community Block Styles */
+.community-block {
+  margin: 64px 0;
+  padding: 48px 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(138, 43, 226, 0.1) 0%, rgba(64, 224, 208, 0.1) 100%);
+  border: 2px solid;
+  transition: all 0.3s ease;
+}
+
+.community-block.light {
+  border-color: rgba(138, 43, 226, 0.2);
+}
+
+.community-block.dark {
+  border-color: rgba(138, 43, 226, 0.3);
+  background: linear-gradient(135deg, rgba(138, 43, 226, 0.15) 0%, rgba(64, 224, 208, 0.15) 100%);
+}
+
+.community-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .community-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Text Content */
+.community-text h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.community-block.light .community-text h2 {
+  color: #1a1a1a;
+}
+
+.community-block.dark .community-text h2 {
+  color: #ffffff;
+}
+
+.community-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.community-block.light .community-text p {
+  color: #4b5563;
+}
+
+.community-block.dark .community-text p {
+  color: #d1d5db;
+}
+
+/* Discover Button */
+.discover-blog-btn {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #8a2be2 0%, #40e0d0 100%);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(138, 43, 226, 0.3);
+}
+
+.discover-blog-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(138, 43, 226, 0.4);
+}
+
+/* Image Placeholder */
+.community-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-placeholder {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8a2be2 0%, #40e0d0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@media (max-width: 768px) {
+  .community-block {
+    padding: 32px 20px;
+    margin: 48px 0;
+  }
+  
+  .community-text h2 {
+    font-size: 1.5rem;
+  }
+  
+  .community-text p {
+    font-size: 1rem;
+  }
+  
+  .image-placeholder {
+    width: 150px;
+    height: 150px;
+    font-size: 4rem;
+  }
+}
