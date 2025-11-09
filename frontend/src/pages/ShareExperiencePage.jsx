@@ -248,19 +248,22 @@ const ShareExperiencePage = () => {
 
           {/* Content */}
           <div className="form-group">
-            <label htmlFor="content">{t('your_experience')} * ({t('min_250_words')})</label>
+            <label htmlFor="content">{t('your_experience')} * ({t('min_100_words')})</label>
             <textarea
               id="content"
-              required
-              minLength={250}
+              className={errors.content ? 'error' : ''}
               rows={10}
               value={formData.content}
-              onChange={(e) => setFormData({...formData, content: e.target.value})}
+              onChange={(e) => {
+                setFormData({...formData, content: e.target.value});
+                if (errors.content) setErrors({...errors, content: null});
+              }}
               placeholder={t('content_placeholder')}
             />
             <span className="char-count">
               {formData.content.split(/\s+/).filter(w => w).length} {t('words')}
             </span>
+            {errors.content && <span className="error-message">❌ {errors.content}</span>}
           </div>
 
           {/* Images */}
