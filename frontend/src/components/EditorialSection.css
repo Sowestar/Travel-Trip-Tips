@@ -102,12 +102,21 @@
 
 /* AdSense Block */
 .editorial-ad-block {
+  display: none;
   margin: 0;
   padding: 0;
   text-align: center;
   min-height: 0;
   max-height: 10px;
   overflow: hidden;
+}
+
+/* Show AdSense in production mode */
+.editorial-ad-block.production {
+  display: block;
+  margin: 20px 0;
+  min-height: 100px;
+  max-height: none;
 }
 
 /* Advantages Section */
