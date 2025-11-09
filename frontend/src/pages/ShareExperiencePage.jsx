@@ -13,6 +13,7 @@ const ShareExperiencePage = () => {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [images, setImages] = useState([]);
+  const [errors, setErrors] = useState({});
   
   const [formData, setFormData] = useState({
     title: '',
