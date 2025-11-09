@@ -2,7 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
-import { ArrowLeft, Calendar, User, MapPin, Loader, Share2 } from 'lucide-react';
+import { ArrowLeft, Calendar, User, MapPin, Loader, Share2, Facebook, Twitter, Mail, Link as LinkIcon } from 'lucide-react';
+import { 
+  FacebookShareButton, 
+  TwitterShareButton, 
+  WhatsappShareButton, 
+  EmailShareButton,
+  FacebookIcon,
+  TwitterIcon,
+  WhatsappIcon,
+  EmailIcon
+} from 'react-share';
 import useTheme from '../hooks/useTheme';
 import './BlogDetailPage.css';
 
