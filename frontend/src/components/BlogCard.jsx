@@ -1,0 +1,85 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import useTheme from '../hooks/useTheme';
+import './BlogCard.css';
+
+const BlogCard = ({ article }) => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { theme } = useTheme();
+
+  const getExcerpt = (content, maxLength = 150) => {
+    if (content.length <= maxLength) return content;
+    return content.substring(0, maxLength) + '...';
+  };
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('fr-FR', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  };
+
+  const handleReadMore = () => {
+    navigate(`/blog/${article.id}`);
+  };
+
+  return (
+    <div className={`blog-card ${theme}`}>
+      {/* Image */}
+      {article.image_urls && article.image_urls.length > 0 && (
+        <div className="blog-card-image">
+          <img 
+            src={article.image_urls[0]} 
+            alt={article.title}
+            loading="lazy"
+          />
+          {article.is_premium && (
+            <div className="premium-badge">
+              ✨ {t('premium_contributor')}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Content */}
+      <div className="blog-card-content">
+        {/* Category Badge */}
+        <div className="blog-card-category">
+          {t(article.category)}
+        </div>
+
+        {/* Title */}
+        <h3 className="blog-card-title">{article.title}</h3>
+
+        {/* Excerpt */}
+        <p className="blog-card-excerpt">
+          {getExcerpt(article.content)}
+        </p>
+
+        {/* Meta */}
+        <div className="blog-card-meta">
+          <span className="author">
+            {t('by_author')} {article.author_name}
+          </span>
+          <span className="date">
+            {formatDate(article.created_at)}
+          </span>
+        </div>
+
+        {/* Read More Button */}
+        <button 
+          className="read-more-btn"
+          onClick={handleReadMore}
+        >
+          {t('read_more')} →
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default BlogCard;
