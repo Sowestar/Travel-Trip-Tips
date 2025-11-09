@@ -242,7 +242,8 @@
   }
 
   .editorial-ad-block {
-    margin: 14px 0;
+    margin: 10px 0;
+    min-height: 30px;
   }
 
   .editorial-advantages {
