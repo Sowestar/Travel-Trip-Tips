@@ -197,6 +197,70 @@ const BlogDetailPage = () => {
             </p>
           </div>
 
+          {/* Social Share Section */}
+          <div className="blog-detail-share-section">
+            <h3>{t('share_article')}</h3>
+            <p>{t('share_article_description')}</p>
+            <div className="social-share-buttons">
+              <FacebookShareButton 
+                url={window.location.href}
+                quote={article.title}
+                className="social-share-btn"
+              >
+                <div className="share-btn-content facebook">
+                  <FacebookIcon size={32} round />
+                  <span>Facebook</span>
+                </div>
+              </FacebookShareButton>
+
+              <TwitterShareButton 
+                url={window.location.href}
+                title={article.title}
+                className="social-share-btn"
+              >
+                <div className="share-btn-content twitter">
+                  <TwitterIcon size={32} round />
+                  <span>Twitter</span>
+                </div>
+              </TwitterShareButton>
+
+              <WhatsappShareButton 
+                url={window.location.href}
+                title={article.title}
+                className="social-share-btn"
+              >
+                <div className="share-btn-content whatsapp">
+                  <WhatsappIcon size={32} round />
+                  <span>WhatsApp</span>
+                </div>
+              </WhatsappShareButton>
+
+              <EmailShareButton 
+                url={window.location.href}
+                subject={article.title}
+                body={`${t('check_out_article')}: ${article.title}`}
+                className="social-share-btn"
+              >
+                <div className="share-btn-content email">
+                  <EmailIcon size={32} round />
+                  <span>Email</span>
+                </div>
+              </EmailShareButton>
+
+              <button 
+                onClick={handleShare}
+                className="social-share-btn"
+              >
+                <div className="share-btn-content copy-link">
+                  <div className="icon-wrapper">
+                    <LinkIcon className="h-8 w-8" />
+                  </div>
+                  <span>{t('copy_link')}</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
           {/* Back to Blog */}
           <div className="blog-detail-footer">
             <button onClick={() => navigate('/blog')} className="btn-primary">
