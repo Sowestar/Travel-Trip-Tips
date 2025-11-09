@@ -49,8 +49,63 @@ const ShareExperiencePage = () => {
     setImages(images.filter((_, i) => i !== index));
   };
 
+  const validateForm = () => {
+    const newErrors = {};
+    
+    // Title validation
+    if (!formData.title || formData.title.trim().length < 10) {
+      newErrors.title = t('error_title_min_10');
+    }
+    
+    // Destination validation
+    if (!formData.destination || formData.destination.trim().length < 2) {
+      newErrors.destination = t('error_destination_required');
+    }
+    
+    // Category validation
+    if (!formData.category) {
+      newErrors.category = t('error_category_required');
+    }
+    
+    // Content validation
+    const wordCount = formData.content.split(/\s+/).filter(w => w).length;
+    if (wordCount < 100) {
+      newErrors.content = t('error_content_min_100_words', { count: wordCount, required: 100 });
+    }
+    
+    // Author name validation
+    if (!formData.author_name || formData.author_name.trim().length < 2) {
+      newErrors.author_name = t('error_author_name_required');
+    }
+    
+    // Email validation (optional but format check if provided)
+    if (formData.author_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.author_email)) {
+      newErrors.author_email = t('error_invalid_email');
+    }
+    
+    setErrors(newErrors);
+    
+    // Scroll to first error
+    if (Object.keys(newErrors).length > 0) {
+      const firstErrorField = Object.keys(newErrors)[0];
+      const element = document.getElementById(firstErrorField);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        element.focus();
+      }
+    }
+    
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // Validate form
+    if (!validateForm()) {
+      return;
+    }
+    
     setLoading(true);
 
     try {
@@ -79,11 +134,12 @@ const ShareExperiencePage = () => {
 
       if (response.data.success) {
         setSubmitted(true);
-        setTimeout(() => navigate('/'), 3000);
+        setTimeout(() => navigate('/blog'), 3000);
       }
     } catch (error) {
       console.error('Error submitting article:', error);
-      alert(t('submission_error'));
+      const errorMessage = error.response?.data?.message || t('submission_error');
+      alert(errorMessage);
     } finally {
       setLoading(false);
     }
