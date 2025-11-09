@@ -153,6 +153,9 @@ const translations = {
     "share_article_description": "Partagez cette expérience avec vos amis et votre famille",
     "check_out_article": "Découvrez cet article",
     "copy_link": "Copier le lien",
+    "instagram_share_instruction": "Lien copié ! Ouvrez Instagram, créez une story ou un post, et collez le lien dans votre bio ou description.",
+    "tiktok_share_instruction": "Lien copié ! Ouvrez TikTok, créez une vidéo, et ajoutez le lien dans la description de votre vidéo.",
+    "snapchat_share_instruction": "Lien copié ! Ouvrez Snapchat, créez un Snap, et ajoutez le lien en utilisant l'autocollant de lien.",
     
     "generation.hd_images": "Images HD",
     "generation.finalization": "Finalisation",
