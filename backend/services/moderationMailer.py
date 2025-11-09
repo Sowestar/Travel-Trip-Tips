@@ -74,7 +74,7 @@ class ModerationMailer:
             message = MIMEMultipart('alternative')
             message['Subject'] = f"📝 Nouvelle soumission à modérer - {title}"
             message['From'] = formataddr((self.sender_name, self.sender_email))
-            message['To'] = self.smtp_user  # Send to feedback@traveltripntips.com
+            message['To'] = self.moderator_email  # Send to feedback@traveltripntips.com
             
             # Attach HTML
             html_part = MIMEText(html_content, 'html')
@@ -83,7 +83,7 @@ class ModerationMailer:
             # Send email via Zoho SMTP
             with smtplib.SMTP_SSL(self.smtp_host, self.smtp_port, timeout=10) as server:
                 server.login(self.smtp_user, self.smtp_password)
-                server.sendmail(self.sender_email, [self.smtp_user], message.as_string())
+                server.sendmail(self.sender_email, [self.moderator_email], message.as_string())
             
             print(f"✅ Moderation email sent successfully for article {article_id}")
             return True
