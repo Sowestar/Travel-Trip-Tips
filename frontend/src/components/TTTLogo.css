@@ -123,6 +123,47 @@
 /* Responsive */
 @media (max-width: 768px) {
   .ttt-logo-large .ttt-logo-wrapper {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .ttt-logo-large .ttt-logo-title {
+    font-size: 1.75rem;
+  }
+  
+  .ttt-logo-large .ttt-logo-subtitle {
+    font-size: 1rem;
+  }
+
+  .ttt-logo-medium .ttt-logo-wrapper {
+    width: 85px;
+    height: 85px;
+  }
+  
+  .ttt-logo-medium .ttt-logo-title {
+    font-size: 1.35rem;
+  }
+  
+  .ttt-logo-medium .ttt-logo-subtitle {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ttt-logo-medium .ttt-logo-wrapper {
+    width: 75px;
+    height: 75px;
+  }
+  
+  .ttt-logo-medium .ttt-logo-title {
+    font-size: 1.2rem;
+  }
+  
+  .ttt-logo-medium .ttt-logo-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .ttt-logo-large .ttt-logo-wrapper {
     width: 100px;
     height: 100px;
   }
@@ -133,20 +174,5 @@
   
   .ttt-logo-large .ttt-logo-subtitle {
     font-size: 0.875rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .ttt-logo-medium .ttt-logo-wrapper {
-    width: 60px;
-    height: 60px;
-  }
-  
-  .ttt-logo-medium .ttt-logo-title {
-    font-size: 1rem;
-  }
-  
-  .ttt-logo-medium .ttt-logo-subtitle {
-    font-size: 0.75rem;
   }
 }
