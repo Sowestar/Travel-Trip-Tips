@@ -4,7 +4,7 @@ import json
 
 def debug_sevilla():
     """Debug Sevilla mapping"""
-    base_url = "https://travel-theme-nav.preview.emergentagent.com"
+    base_url = "https://wandershare-1.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     # Test both Seville and Sevilla

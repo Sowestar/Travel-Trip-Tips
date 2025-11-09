@@ -3,7 +3,7 @@ import requests
 
 def quick_backend_test():
     """Quick test of main backend endpoints"""
-    base_url = "https://travel-theme-nav.preview.emergentagent.com"
+    base_url = "https://wandershare-1.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     tests = [
