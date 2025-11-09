@@ -62,6 +62,14 @@ const NavigationBar = ({
       className: 'nav-item-feedback'
     },
     {
+      id: 'blog',
+      icon: '📰',
+      label: t('blog'),
+      path: '/blog',
+      onClick: () => navigate('/blog'),
+      className: 'nav-item-blog'
+    },
+    {
       id: 'settings',
       icon: '⚙️',
       label: t('settings'),
