@@ -174,8 +174,8 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .editorial-section {
-    padding: 32px 16px;
-    margin-top: 32px;
+    padding: 28px 16px;
+    margin-top: 28px;
   }
 
   .editorial-title {
@@ -186,10 +186,25 @@
   .editorial-paragraph {
     font-size: 1rem;
     text-align: left;
+    margin-bottom: 16px;
+  }
+
+  .editorial-image-wrapper {
+    margin: 20px 0;
+  }
+
+  .editorial-image {
+    max-height: 300px;
+  }
+
+  .editorial-ad-block {
+    margin: 16px 0;
+    padding: 8px 0;
   }
 
   .editorial-advantages {
     padding: 16px;
+    margin-top: 24px;
   }
 
   .editorial-advantages-title {
@@ -204,7 +219,7 @@
 
 @media (max-width: 480px) {
   .editorial-section {
-    padding: 24px 12px;
+    padding: 20px 12px;
   }
 
   .editorial-title {
@@ -213,6 +228,24 @@
 
   .editorial-paragraph {
     font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+
+  .editorial-image-wrapper {
+    margin: 16px 0;
+    border-radius: 12px;
+  }
+
+  .editorial-image {
+    max-height: 250px;
+  }
+
+  .editorial-ad-block {
+    margin: 14px 0;
+  }
+
+  .editorial-advantages {
+    margin-top: 20px;
   }
 
   .editorial-advantages-list li {
