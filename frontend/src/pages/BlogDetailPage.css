@@ -528,6 +528,19 @@
   color: white;
 }
 
+.instagram-icon {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+.tiktok-icon {
+  background: linear-gradient(135deg, #00f2ea 0%, #ff0050 100%);
+}
+
+.snapchat-icon {
+  background: #fffc00;
+  color: #000000;
+}
+
 /* Responsive Social Share */
 @media (max-width: 768px) {
   .social-share-buttons {
