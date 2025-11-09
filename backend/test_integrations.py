@@ -89,11 +89,13 @@ async def test_zoho_mail():
             return True
         else:
             print("\n❌ Failed to send test email")
+            print("   (Check backend logs for detailed error)")
             return False
         
     except Exception as e:
         print(f"\n❌ Zoho Mail test failed: {str(e)}")
         import traceback
+        print("\nFull traceback:")
         traceback.print_exc()
         return False
 
