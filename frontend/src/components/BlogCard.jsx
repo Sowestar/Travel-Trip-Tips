@@ -27,23 +27,45 @@ const BlogCard = ({ article }) => {
     navigate(`/blog/${article.id}`);
   };
 
+  // Generate a gradient placeholder based on category
+  const getCategoryGradient = (category) => {
+    const gradients = {
+      nature: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      culture: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+      gastronomie: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+      adventure: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+      default: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
+    };
+    return gradients[category?.toLowerCase()] || gradients.default;
+  };
+
   return (
     <div className={`blog-card ${theme}`}>
-      {/* Image */}
-      {article.image_urls && article.image_urls.length > 0 && (
-        <div className="blog-card-image">
+      {/* Image or Placeholder */}
+      <div className="blog-card-image">
+        {article.image_urls && article.image_urls.length > 0 ? (
           <img 
             src={article.image_urls[0]} 
             alt={article.title}
             loading="lazy"
           />
-          {article.is_premium && (
-            <div className="premium-badge">
-              ✨ {t('premium_contributor')}
+        ) : (
+          <div 
+            className="blog-card-placeholder"
+            style={{ background: getCategoryGradient(article.category) }}
+          >
+            <div className="placeholder-content">
+              <div className="placeholder-icon">📰</div>
+              <div className="placeholder-text">{t(article.category)}</div>
             </div>
-          )}
-        </div>
-      )}
+          </div>
+        )}
+        {article.is_premium && (
+          <div className="premium-badge">
+            ✨ {t('premium_contributor')}
+          </div>
+        )}
+      </div>
 
       {/* Content */}
       <div className="blog-card-content">
