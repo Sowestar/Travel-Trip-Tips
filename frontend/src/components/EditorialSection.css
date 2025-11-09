@@ -102,10 +102,12 @@
 
 /* AdSense Block */
 .editorial-ad-block {
-  margin: 20px 0;
-  padding: 12px 0;
+  margin: 0;
+  padding: 0;
   text-align: center;
-  min-height: 50px;
+  min-height: 0;
+  max-height: 10px;
+  overflow: hidden;
 }
 
 /* Advantages Section */
