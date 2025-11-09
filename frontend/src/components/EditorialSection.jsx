@@ -29,6 +29,21 @@ const EditorialSection = () => {
           {t('editorial.content')}
         </p>
 
+        {/* Travel Collage Image */}
+        <div className="editorial-image-wrapper">
+          <img 
+            src="https://images.pexels.com/photos/5653734/pexels-photo-5653734.jpeg?auto=compress&cs=tinysrgb&w=1200" 
+            alt="Travel destinations collage"
+            className="editorial-image"
+            loading="lazy"
+          />
+        </div>
+
+        {/* Second Paragraph */}
+        <p className="editorial-paragraph">
+          {t('editorial.paragraph2')}
+        </p>
+
         {/* AdSense In-Article Block */}
         <div className="editorial-ad-block">
           <ins 
@@ -40,11 +55,6 @@ const EditorialSection = () => {
             data-ad-slot="2422105667"
           />
         </div>
-
-        {/* Second Paragraph */}
-        <p className="editorial-paragraph">
-          {t('editorial.paragraph2')}
-        </p>
 
         {/* Advantages List */}
         <div className="editorial-advantages">
