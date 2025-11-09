@@ -4756,6 +4756,7 @@ function App() {
             <Route path="/privacy" element={<PrivacyPolicyPage />} />
             <Route path="/share-experience" element={<ShareExperiencePage />} />
             <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:articleId" element={<BlogDetailPage />} />
           </Routes>
         </BrowserRouter>
       </div>
