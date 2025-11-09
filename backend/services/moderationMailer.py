@@ -4,6 +4,9 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.utils import formataddr
 from typing import Dict
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class ModerationMailer:
     """Service for sending moderation emails via Zoho SMTP."""
