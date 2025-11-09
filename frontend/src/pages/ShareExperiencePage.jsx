@@ -231,15 +231,19 @@ const ShareExperiencePage = () => {
             <label htmlFor="category">{t('category')} *</label>
             <select
               id="category"
-              required
+              className={errors.category ? 'error' : ''}
               value={formData.category}
-              onChange={(e) => setFormData({...formData, category: e.target.value})}
+              onChange={(e) => {
+                setFormData({...formData, category: e.target.value});
+                if (errors.category) setErrors({...errors, category: null});
+              }}
             >
               <option value="">{t('select_category')}</option>
               {categories.map(cat => (
                 <option key={cat.value} value={cat.value}>{cat.label}</option>
               ))}
             </select>
+            {errors.category && <span className="error-message">❌ {errors.category}</span>}
           </div>
 
           {/* Content */}
