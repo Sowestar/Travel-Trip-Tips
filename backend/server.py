@@ -4966,6 +4966,10 @@ async def translate_text(text: str, target_language: str = "fr"):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+# Import and include blog routes
+from routes.blog import router as blog_router
+api_router.include_router(blog_router, prefix="/blog", tags=["blog"])
+
 # Include the router in the main app
 app.include_router(api_router)
 
