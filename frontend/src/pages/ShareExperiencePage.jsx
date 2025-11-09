@@ -309,11 +309,15 @@ const ShareExperiencePage = () => {
               <input
                 type="text"
                 id="author_name"
-                required
+                className={errors.author_name ? 'error' : ''}
                 value={formData.author_name}
-                onChange={(e) => setFormData({...formData, author_name: e.target.value})}
+                onChange={(e) => {
+                  setFormData({...formData, author_name: e.target.value});
+                  if (errors.author_name) setErrors({...errors, author_name: null});
+                }}
                 placeholder={t('name_or_pseudo')}
               />
+              {errors.author_name && <span className="error-message">❌ {errors.author_name}</span>}
             </div>
 
             <div className="form-group">
@@ -321,10 +325,15 @@ const ShareExperiencePage = () => {
               <input
                 type="email"
                 id="author_email"
+                className={errors.author_email ? 'error' : ''}
                 value={formData.author_email}
-                onChange={(e) => setFormData({...formData, author_email: e.target.value})}
+                onChange={(e) => {
+                  setFormData({...formData, author_email: e.target.value});
+                  if (errors.author_email) setErrors({...errors, author_email: null});
+                }}
                 placeholder="email@example.com"
               />
+              {errors.author_email && <span className="error-message">❌ {errors.author_email}</span>}
             </div>
           </div>
 
