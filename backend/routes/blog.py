@@ -4,10 +4,13 @@ from datetime import datetime
 import uuid
 import os
 from pymongo import MongoClient
+from dotenv import load_dotenv
 from services.cloudinaryService import cloudinary_service
 from services.contentModeration import content_moderation_service
 from services.moderationMailer import moderation_mailer
+from services.translationService import translation_service
 
+load_dotenv()
 router = APIRouter()
 
 # MongoDB connection
@@ -16,6 +19,7 @@ DB_NAME = os.getenv('DB_NAME', 'test_database')
 client = MongoClient(MONGO_URL)
 db = client[DB_NAME]
 blog_posts = db['blog_posts']
+translations_cache = db['blog_translations']  # Cache for translations
 
 @router.post('/submit')
 async def submit_blog_post(
