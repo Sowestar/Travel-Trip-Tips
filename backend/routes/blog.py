@@ -174,8 +174,11 @@ async def get_published_posts(
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.get('/{article_id}')
-async def get_blog_post(article_id: str):
-    """Get a specific blog post by ID."""
+async def get_blog_post(
+    article_id: str,
+    language: Optional[str] = Query('fr')  # User's language
+):
+    """Get a specific blog post by ID with optional translation."""
     try:
         post = blog_posts.find_one({'id': article_id, 'status': 'published'})
         
@@ -183,11 +186,45 @@ async def get_blog_post(article_id: str):
             raise HTTPException(status_code=404, detail="Article not found")
         
         post['_id'] = str(post['_id'])
+        
+        # Translate if needed
+        if language and post.get('language') != language:
+            # Check cache first
+            cached_translation = translations_cache.find_one({
+                'article_id': article_id,
+                'target_language': language
+            })
+            
+            if cached_translation:
+                post['title'] = cached_translation['title']
+                post['content'] = cached_translation['content']
+                post['translated'] = True
+                post['translation_cached'] = True
+            else:
+                # Translate on the fly
+                translation = await translation_service.translate_article(post, language)
+                post['title'] = translation['title']
+                post['content'] = translation['content']
+                post['translated'] = True
+                post['translation_cached'] = False
+                
+                # Cache the translation
+                translations_cache.insert_one({
+                    'article_id': article_id,
+                    'target_language': language,
+                    'title': translation['title'],
+                    'content': translation['content'],
+                    'cached_at': datetime.utcnow()
+                })
+        else:
+            post['translated'] = False
+        
         return {'success': True, 'post': post}
         
     except HTTPException:
         raise
     except Exception as e:
+        print(f"❌ Error getting blog post: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.get('/moderation/approve')
