@@ -2420,6 +2420,9 @@ const HomePage = () => {
       {/* Editorial Section - SEO & AdSense Ready */}
       <EditorialSection />
 
+      {/* Community Block */}
+      <CommunityBlock />
+
       {/* Global Footer - Legal Links */}
       <GlobalFooter />
 
