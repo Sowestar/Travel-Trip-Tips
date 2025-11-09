@@ -99,31 +99,78 @@ async def submit_blog_post(
 
 @router.get('/published')
 async def get_published_posts(
-    language: Optional[str] = Query(None),
+    language: Optional[str] = Query('fr'),  # Default to French
     category: Optional[str] = Query(None),
-    limit: int = Query(10, le=50)
+    search: Optional[str] = Query(None),  # Search query
+    limit: int = Query(20, le=50)
 ):
-    """Get published blog posts."""
+    """Get published blog posts with optional translation and search."""
     try:
         query = {'status': 'published'}
-        if language:
-            query['language'] = language
+        
         if category:
             query['category'] = category
         
+        # Search functionality
+        if search:
+            query['$or'] = [
+                {'title': {'$regex': search, '$options': 'i'}},
+                {'content': {'$regex': search, '$options': 'i'}},
+                {'destination': {'$regex': search, '$options': 'i'}},
+                {'category': {'$regex': search, '$options': 'i'}},
+                {'author_name': {'$regex': search, '$options': 'i'}}
+            ]
+        
         posts = list(blog_posts.find(query).sort('created_at', -1).limit(limit))
         
-        # Convert ObjectId to string
+        # Translate posts if requested language differs from original
+        translated_posts = []
         for post in posts:
             post['_id'] = str(post['_id'])
+            
+            if language and post.get('language') != language:
+                # Check cache first
+                cached_translation = translations_cache.find_one({
+                    'article_id': post['id'],
+                    'target_language': language
+                })
+                
+                if cached_translation:
+                    # Use cached translation
+                    post['title'] = cached_translation['title']
+                    post['content'] = cached_translation['content']
+                    post['translated'] = True
+                    post['translation_cached'] = True
+                else:
+                    # Translate on the fly
+                    translation = await translation_service.translate_article(post, language)
+                    post['title'] = translation['title']
+                    post['content'] = translation['content']
+                    post['translated'] = True
+                    post['translation_cached'] = False
+                    
+                    # Cache the translation
+                    translations_cache.insert_one({
+                        'article_id': post['id'],
+                        'target_language': language,
+                        'title': translation['title'],
+                        'content': translation['content'],
+                        'cached_at': datetime.utcnow()
+                    })
+            else:
+                post['translated'] = False
+            
+            translated_posts.append(post)
         
         return {
             'success': True,
-            'count': len(posts),
-            'posts': posts
+            'count': len(translated_posts),
+            'language': language,
+            'posts': translated_posts
         }
         
     except Exception as e:
+        print(f"❌ Error getting published posts: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.get('/{article_id}')
