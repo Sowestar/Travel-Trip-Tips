@@ -52,6 +52,7 @@ import GlobalFooter from './components/GlobalFooter';
 import LegalNoticePage from './pages/LegalNoticePage';
 import TermsOfUsePage from './pages/TermsOfUsePage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import ShareExperiencePage from './pages/ShareExperiencePage';
 import { ThemeProvider } from './contexts/ThemeContext';
 import useTheme from './hooks/useTheme';
 import './i18n.js';
