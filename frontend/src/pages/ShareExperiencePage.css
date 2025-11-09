@@ -1,0 +1,360 @@
+/* Share Experience Page Styles */
+.share-experience-page {
+  min-height: 100vh;
+  padding: 24px 16px 100px 16px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.share-experience-page.light {
+  background-color: #ffffff;
+  color: #222;
+}
+
+.share-experience-page.dark {
+  background-color: #1a1a1a;
+  color: #eee;
+}
+
+.share-experience-page .container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Back Button */
+.share-experience-page .back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  margin-bottom: 24px;
+  border: 1px solid;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.share-experience-page.light .back-btn {
+  border-color: #ddd;
+  color: #333;
+}
+
+.share-experience-page.dark .back-btn {
+  border-color: #444;
+  color: #eee;
+}
+
+.share-experience-page .back-btn:hover {
+  transform: translateX(-4px);
+}
+
+/* Header */
+.share-experience-page .page-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.share-experience-page .page-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.share-experience-page.light .page-header h1 {
+  color: #1a1a1a;
+}
+
+.share-experience-page.dark .page-header h1 {
+  color: #ffffff;
+}
+
+.share-experience-page .page-header p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* Form */
+.blog-form {
+  background: transparent;
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid;
+}
+
+.share-experience-page.light .blog-form {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+.share-experience-page.dark .blog-form {
+  background: #2a2a2a;
+  border-color: #3a3a3a;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.share-experience-page.light .form-group label {
+  color: #333;
+}
+
+.share-experience-page.dark .form-group label {
+  color: #eee;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.share-experience-page.light .form-group input,
+.share-experience-page.light .form-group select,
+.share-experience-page.light .form-group textarea {
+  background: #ffffff;
+  border-color: #d1d5db;
+  color: #222;
+}
+
+.share-experience-page.dark .form-group input,
+.share-experience-page.dark .form-group select,
+.share-experience-page.dark .form-group textarea {
+  background: #1a1a1a;
+  border-color: #444;
+  color: #eee;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 200px;
+  font-family: inherit;
+}
+
+.char-count {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  text-align: right;
+}
+
+/* Form Row (2 columns) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Image Upload */
+.image-upload-section {
+  margin-top: 8px;
+}
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 2px dashed;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.share-experience-page.light .upload-btn {
+  border-color: #d1d5db;
+  background: #f9fafb;
+  color: #333;
+}
+
+.share-experience-page.dark .upload-btn {
+  border-color: #444;
+  background: #1a1a1a;
+  color: #eee;
+}
+
+.upload-btn:hover {
+  border-color: #0ea5e9;
+  background: rgba(14, 165, 233, 0.1);
+}
+
+/* Image Preview */
+.image-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.image-preview {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid;
+}
+
+.share-experience-page.light .image-preview {
+  border-color: #e5e7eb;
+}
+
+.share-experience-page.dark .image-preview {
+  border-color: #3a3a3a;
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-image {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(220, 53, 69, 0.9);
+  color: white;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.remove-image:hover {
+  background: rgba(220, 53, 69, 1);
+  transform: scale(1.1);
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.4);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.disclaimer {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  text-align: center;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* Success Message */
+.success-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  padding: 32px;
+}
+
+.success-icon {
+  font-size: 5rem;
+  margin-bottom: 24px;
+  animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.success-message h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.success-message p {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.redirect-message {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .share-experience-page {
+    padding: 16px 12px 100px 12px;
+  }
+
+  .share-experience-page .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .blog-form {
+    padding: 24px 16px;
+  }
+
+  .image-preview-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
