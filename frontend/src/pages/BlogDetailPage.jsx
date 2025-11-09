@@ -114,14 +114,22 @@ const BlogDetailPage = () => {
 
       {/* Article Container */}
       <article className="blog-detail-container">
-        {/* Hero Image */}
-        {article.image_urls && article.image_urls.length > 0 && (
+        {/* Hero Image or Placeholder */}
+        {article.image_urls && article.image_urls.length > 0 ? (
           <div className="blog-detail-hero">
             <img 
               src={article.image_urls[0]} 
               alt={article.title}
               className="blog-detail-hero-image"
             />
+          </div>
+        ) : (
+          <div className="blog-detail-hero blog-detail-hero-placeholder">
+            <div className="hero-placeholder-content">
+              <div className="hero-placeholder-icon">🌍</div>
+              <h2>{article.destination}</h2>
+              <p>{t(article.category)}</p>
+            </div>
           </div>
         )}
 
