@@ -135,6 +135,21 @@ const translations = {
     "premium_contributor": "Contributeur Premium",
     "login_to_write": "Connectez-vous pour publier un article",
     
+    // Blog Search & Detail
+    "search_blog_placeholder": "Rechercher par destination, catégorie, activité...",
+    "search_hint": "Recherchez des articles par ville, activité, catégorie ou mot-clé",
+    "no_results_found": "Aucun résultat trouvé",
+    "try_different_search": "Essayez des mots-clés différents",
+    "clear_search": "Effacer la recherche",
+    "search": "Rechercher",
+    "translated": "Traduit",
+    "more_photos": "Plus de photos",
+    "about_author": "À propos de l'auteur",
+    "travel_enthusiast": "Passionné de voyage",
+    "back_to_blog": "Retour au blog",
+    "article_not_found": "Article non trouvé",
+    "link_copied": "Lien copié !",
+    
     "generation.hd_images": "Images HD",
     "generation.finalization": "Finalisation",
     
