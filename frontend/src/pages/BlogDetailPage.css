@@ -479,6 +479,26 @@
   box-shadow: 0 8px 20px rgba(234, 67, 53, 0.3);
 }
 
+.share-btn-content.telegram:hover {
+  border-color: #0088cc;
+  box-shadow: 0 8px 20px rgba(0, 136, 204, 0.3);
+}
+
+.share-btn-content.instagram:hover {
+  border-color: #e1306c;
+  box-shadow: 0 8px 20px rgba(225, 48, 108, 0.3);
+}
+
+.share-btn-content.tiktok:hover {
+  border-color: #000000;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.share-btn-content.snapchat:hover {
+  border-color: #fffc00;
+  box-shadow: 0 8px 20px rgba(255, 252, 0, 0.4);
+}
+
 .share-btn-content.copy-link:hover {
   border-color: #8a2be2;
   box-shadow: 0 8px 20px rgba(138, 43, 226, 0.3);
