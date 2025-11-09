@@ -118,6 +118,23 @@ const translations = {
     "article_under_moderation": "Votre article est en cours de modération. Nous le publierons très prochainement.",
     "redirect_in_3_seconds": "Redirection vers l'accueil dans 3 secondes...",
     "submission_error": "Erreur lors de l'envoi. Veuillez réessayer.",
+    
+    // Blog Navigation & Display
+    "blog": "Blog",
+    "community_blog": "Blog Communautaire TTT",
+    "blog_description": "Découvrez les expériences, récits et conseils partagés par la communauté TTT.",
+    "write_article": "Rédiger un article",
+    "discover_blog": "Découvrir le Blog",
+    "read_more": "Lire la suite",
+    "by_author": "Par",
+    "published_on": "Publié le",
+    "no_articles_yet": "Aucun article publié pour le moment.",
+    "be_first_contributor": "Soyez le premier à partager votre expérience !",
+    "join_community": "Rejoignez la Communauté TTT !",
+    "community_description": "Partagez vos expériences de voyage, découvrez les conseils des autres voyageurs et trouvez l'inspiration avant votre prochain départ.",
+    "premium_contributor": "Contributeur Premium",
+    "login_to_write": "Connectez-vous pour publier un article",
+    
     "generation.hd_images": "Images HD",
     "generation.finalization": "Finalisation",
     
