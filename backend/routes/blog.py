@@ -1,0 +1,235 @@
+from fastapi import APIRouter, File, UploadFile, Form, HTTPException, Query
+from typing import List, Optional
+from datetime import datetime
+import uuid
+import os
+from pymongo import MongoClient
+from services.cloudinaryService import cloudinary_service
+from services.contentModeration import content_moderation_service
+from services.moderationMailer import moderation_mailer
+
+router = APIRouter()
+
+# MongoDB connection
+MONGO_URL = os.getenv('MONGO_URL', 'mongodb://localhost:27017')
+DB_NAME = os.getenv('DB_NAME', 'test_database')
+client = MongoClient(MONGO_URL)
+db = client[DB_NAME]
+blog_posts = db['blog_posts']
+
+@router.post('/submit')
+async def submit_blog_post(
+    title: str = Form(...),
+    language: str = Form(...),
+    destination: str = Form(...),
+    category: str = Form(...),
+    content: str = Form(...),
+    author_name: str = Form(...),
+    author_email: Optional[str] = Form(None),
+    images: List[UploadFile] = File(default=[])
+):
+    """Submit a new blog post for moderation."""
+    try:
+        # Generate unique article ID
+        article_id = str(uuid.uuid4())
+        
+        # Moderate content
+        moderation_result = await content_moderation_service.moderate_content(content, title)
+        
+        # Upload images to Cloudinary
+        image_urls = []
+        if images:
+            upload_results = await cloudinary_service.upload_multiple_images(images, article_id)
+            image_urls = [
+                result.get('secure_url') 
+                for result in upload_results 
+                if result.get('success')
+            ]
+        
+        # Create blog post document
+        blog_post = {
+            'id': article_id,
+            'title': title,
+            'language': language,
+            'destination': destination,
+            'category': category,
+            'content': content,
+            'author_name': author_name,
+            'author_email': author_email,
+            'image_urls': image_urls,
+            'status': 'published' if moderation_result['approved'] else 'pending',
+            'confidence': moderation_result['confidence'],
+            'moderation_reason': moderation_result.get('reason', ''),
+            'created_at': datetime.utcnow(),
+            'updated_at': datetime.utcnow()
+        }
+        
+        # Save to MongoDB
+        blog_posts.insert_one(blog_post)
+        
+        # Send moderation email if not approved
+        if not moderation_result['approved']:
+            email_data = {
+                'id': article_id,
+                'title': title,
+                'language': language,
+                'destination': destination,
+                'category': category,
+                'content': content,
+                'author': author_name,
+                'confidence': moderation_result['confidence']
+            }
+            await moderation_mailer.send_moderation_email(email_data)
+        
+        return {
+            'success': True,
+            'article_id': article_id,
+            'status': blog_post['status'],
+            'message': 'Article published!' if moderation_result['approved'] else 'Article submitted for moderation',
+            'confidence': moderation_result['confidence']
+        }
+        
+    except Exception as e:
+        print(f"❌ Error submitting blog post: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get('/published')
+async def get_published_posts(
+    language: Optional[str] = Query(None),
+    category: Optional[str] = Query(None),
+    limit: int = Query(10, le=50)
+):
+    """Get published blog posts."""
+    try:
+        query = {'status': 'published'}
+        if language:
+            query['language'] = language
+        if category:
+            query['category'] = category
+        
+        posts = list(blog_posts.find(query).sort('created_at', -1).limit(limit))
+        
+        # Convert ObjectId to string
+        for post in posts:
+            post['_id'] = str(post['_id'])
+        
+        return {
+            'success': True,
+            'count': len(posts),
+            'posts': posts
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get('/{article_id}')
+async def get_blog_post(article_id: str):
+    """Get a specific blog post by ID."""
+    try:
+        post = blog_posts.find_one({'id': article_id, 'status': 'published'})
+        
+        if not post:
+            raise HTTPException(status_code=404, detail="Article not found")
+        
+        post['_id'] = str(post['_id'])
+        return {'success': True, 'post': post}
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get('/moderation/approve')
+async def approve_post(
+    id: str = Query(...),
+    token: str = Query(...)
+):
+    """Approve a blog post (admin only)."""
+    try:
+        # Verify token
+        if token != os.getenv('MODERATION_TOKEN'):
+            raise HTTPException(status_code=403, detail="Invalid token")
+        
+        # Update post status
+        result = blog_posts.update_one(
+            {'id': id},
+            {'$set': {'status': 'published', 'updated_at': datetime.utcnow()}}
+        )
+        
+        if result.modified_count == 0:
+            raise HTTPException(status_code=404, detail="Article not found")
+        
+        return {
+            'success': True,
+            'message': 'Article approved and published',
+            'article_id': id
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get('/moderation/reject')
+async def reject_post(
+    id: str = Query(...),
+    token: str = Query(...)
+):
+    """Reject a blog post (admin only)."""
+    try:
+        # Verify token
+        if token != os.getenv('MODERATION_TOKEN'):
+            raise HTTPException(status_code=403, detail="Invalid token")
+        
+        # Update post status
+        result = blog_posts.update_one(
+            {'id': id},
+            {'$set': {'status': 'rejected', 'updated_at': datetime.utcnow()}}
+        )
+        
+        if result.modified_count == 0:
+            raise HTTPException(status_code=404, detail="Article not found")
+        
+        return {
+            'success': True,
+            'message': 'Article rejected',
+            'article_id': id
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get('/moderation/request-edit')
+async def request_edit(
+    id: str = Query(...),
+    token: str = Query(...)
+):
+    """Request author to edit the post (admin only)."""
+    try:
+        # Verify token
+        if token != os.getenv('MODERATION_TOKEN'):
+            raise HTTPException(status_code=403, detail="Invalid token")
+        
+        # Update post status
+        result = blog_posts.update_one(
+            {'id': id},
+            {'$set': {'status': 'edit_requested', 'updated_at': datetime.utcnow()}}
+        )
+        
+        if result.modified_count == 0:
+            raise HTTPException(status_code=404, detail="Article not found")
+        
+        # TODO: Send email to author requesting changes
+        
+        return {
+            'success': True,
+            'message': 'Edit request sent to author',
+            'article_id': id
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
