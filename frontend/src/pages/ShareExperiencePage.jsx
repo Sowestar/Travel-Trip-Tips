@@ -214,11 +214,15 @@ const ShareExperiencePage = () => {
               <input
                 type="text"
                 id="destination"
-                required
+                className={errors.destination ? 'error' : ''}
                 value={formData.destination}
-                onChange={(e) => setFormData({...formData, destination: e.target.value})}
+                onChange={(e) => {
+                  setFormData({...formData, destination: e.target.value});
+                  if (errors.destination) setErrors({...errors, destination: null});
+                }}
                 placeholder={t('destination_placeholder')}
               />
+              {errors.destination && <span className="error-message">❌ {errors.destination}</span>}
             </div>
           </div>
 
