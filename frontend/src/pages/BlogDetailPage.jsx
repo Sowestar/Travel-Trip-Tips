@@ -8,10 +8,12 @@ import {
   TwitterShareButton, 
   WhatsappShareButton, 
   EmailShareButton,
+  TelegramShareButton,
   FacebookIcon,
   TwitterIcon,
   WhatsappIcon,
-  EmailIcon
+  EmailIcon,
+  TelegramIcon
 } from 'react-share';
 import useTheme from '../hooks/useTheme';
 import './BlogDetailPage.css';
