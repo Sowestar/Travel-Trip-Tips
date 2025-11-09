@@ -58,7 +58,7 @@
 /* Paragraphs */
 .editorial-paragraph {
   font-size: 1.1rem;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   text-align: justify;
 }
 
@@ -70,10 +70,40 @@
   color: #ddd;
 }
 
+/* Travel Collage Image */
+.editorial-image-wrapper {
+  margin: 24px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.editorial-section.dark .editorial-image-wrapper {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.editorial-image-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.editorial-section.dark .editorial-image-wrapper:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.editorial-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  max-height: 400px;
+}
+
 /* AdSense Block */
 .editorial-ad-block {
-  margin: 32px 0;
-  padding: 16px 0;
+  margin: 20px 0;
+  padding: 12px 0;
   text-align: center;
   min-height: 100px;
 }
