@@ -74,6 +74,42 @@ const BlogPage = () => {
           <p>{t('blog_description')}</p>
         </div>
 
+        {/* Search Bar */}
+        <div className="blog-search">
+          <form onSubmit={handleSearch} className="search-form">
+            <div className="search-input-wrapper">
+              <Search className="search-icon" />
+              <input 
+                type="text"
+                placeholder={t('search_blog_placeholder')}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="search-input"
+              />
+              {searchQuery && (
+                <button 
+                  type="button"
+                  onClick={handleClearSearch}
+                  className="clear-search-btn"
+                  aria-label={t('clear_search')}
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              )}
+            </div>
+            <button 
+              type="submit" 
+              className="search-btn"
+              disabled={!searchQuery.trim() || isSearching}
+            >
+              {isSearching ? <Loader className="h-5 w-5 animate-spin" /> : t('search')}
+            </button>
+          </form>
+          <p className="search-hint">
+            💡 {t('search_hint')}
+          </p>
+        </div>
+
         {/* Articles Grid */}
         {loading ? (
           <div className="loading-state">
@@ -82,8 +118,13 @@ const BlogPage = () => {
           </div>
         ) : articles.length === 0 ? (
           <div className="empty-state">
-            <p>{t('no_articles_yet')}</p>
-            <p>{t('be_first_contributor')}</p>
+            <p>{searchQuery ? t('no_results_found') : t('no_articles_yet')}</p>
+            <p>{searchQuery ? t('try_different_search') : t('be_first_contributor')}</p>
+            {searchQuery && (
+              <button onClick={handleClearSearch} className="btn-secondary">
+                {t('clear_search')}
+              </button>
+            )}
           </div>
         ) : (
           <div className="articles-grid">
@@ -94,14 +135,16 @@ const BlogPage = () => {
         )}
 
         {/* Floating Write Button */}
-        <button 
-          className="write-article-btn"
-          onClick={handleWriteClick}
-          title={t('write_article')}
-        >
-          <PlusCircle className="h-6 w-6" />
-          <span>{t('write_article')}</span>
-        </button>
+        {userSession && (
+          <button 
+            className="write-article-btn"
+            onClick={handleWriteClick}
+            title={t('write_article')}
+          >
+            <PlusCircle className="h-6 w-6" />
+            <span>{t('write_article')}</span>
+          </button>
+        )}
       </div>
     </div>
   );
