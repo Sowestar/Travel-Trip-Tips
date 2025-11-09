@@ -75,6 +75,24 @@ const BlogDetailPage = () => {
     }
   };
 
+  const handleInstagramShare = () => {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url);
+    alert(t('instagram_share_instruction'));
+  };
+
+  const handleTikTokShare = () => {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url);
+    alert(t('tiktok_share_instruction'));
+  };
+
+  const handleSnapchatShare = () => {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url);
+    alert(t('snapchat_share_instruction'));
+  };
+
   if (loading) {
     return (
       <div className={`blog-detail-page ${theme}`}>
