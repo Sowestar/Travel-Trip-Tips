@@ -1890,4 +1890,20 @@ i18n
     },
   });
 
-export default i18n;
+export default i18n;    
+    // Blog Community (EN - à ajouter après les autres clés anglaises)
+    "share_your_experience": "Share Your Experience",
+    "share_experience_desc": "Tell your stories and inspire other travelers!",
+    "title_placeholder": "Ex: My 3 unforgettable days in Tokyo",
+    "destination_placeholder": "Ex: Tokyo, Japan",
+    "select_category": "Select a category",
+    "your_experience": "Your travel experience",
+    "content_placeholder": "Describe your experience: places visited, activities, tips, practical advice...",
+    "upload_photo": "Upload a photo",
+    "name_or_pseudo": "Name or username",
+    "submit_article": "Publish my article",
+    "submitting": "Submitting...",
+    "moderation_disclaimer": "Your article will be reviewed before publication. Quality content is published automatically.",
+    "article_under_moderation": "Your article is under review. We will publish it very soon.",
+    "redirect_in_3_seconds": "Redirecting to home in 3 seconds...",
+    "submission_error": "Submission error. Please try again.",
