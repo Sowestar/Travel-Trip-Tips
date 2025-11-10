@@ -244,12 +244,12 @@
         - comment: "❌ FAILED - /api/blog/published endpoint returns 404 Not Found. The endpoint is not implemented in backend/routes/blog.py. Only /api/blog/sitemap.xml endpoint exists in the blog router. Backend logs confirm 404 responses for /api/blog/published requests."
 
   - task: "TTT Community Blog - Article by ID with Translation"
-    implemented: true
-    working: true
+    implemented: false
+    working: false
     file: "backend/routes/blog.py"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
@@ -257,6 +257,9 @@
         - working: true
         - agent: "testing"
         - comment: "✅ PASSED - Article by ID with translation working excellently. /api/blog/{id}?language=xx returns translated content or original based on language parameter. All required fields (id, title, content, translated) present in response. Translation system working for multiple languages (fr, en, es, de) with proper 'translated' flag indicating translation status."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ FAILED - /api/blog/{id} endpoint returns 404 Not Found. The endpoint is not implemented in backend/routes/blog.py. Only /api/blog/sitemap.xml endpoint exists in the blog router. Backend logs confirm 404 responses for /api/blog/{id} requests."
 
   - task: "TTT Community Blog - Moderation Email Template"
     implemented: true
