@@ -43,13 +43,17 @@ async def submit_blog_post(
         
         # Upload images to Cloudinary
         image_urls = []
+        print(f"📸 Received {len(images)} images for upload")
         if images:
+            print(f"🔄 Uploading to Cloudinary...")
             upload_results = await cloudinary_service.upload_multiple_images(images, article_id)
+            print(f"📊 Upload results: {upload_results}")
             image_urls = [
                 result.get('secure_url') 
                 for result in upload_results 
                 if result.get('success')
             ]
+            print(f"✅ Extracted {len(image_urls)} successful URLs")
         
         # Create blog post document
         blog_post = {
