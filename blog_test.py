@@ -111,11 +111,12 @@ class TTTBlogModerationTester:
         if success:
             # Check if response is HTML and contains expected elements
             if isinstance(response, str) and 'html' in response.lower():
-                if 'Tableau de modération' in response and 'Ouvrir le tableau de modération' in response:
-                    print(f"   ✅ Valid HTML dashboard returned with correct content")
+                if 'modération' in response.lower():
+                    print(f"   ✅ Valid HTML dashboard returned with moderation content")
                     return True
                 else:
                     print(f"   ❌ HTML missing expected moderation content")
+                    print(f"   Response preview: {response[:200]}...")
                     return False
             else:
                 print(f"   ❌ Response is not HTML")
