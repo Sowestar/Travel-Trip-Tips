@@ -1,10 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { ArrowLeft, Upload, Loader } from 'lucide-react';
+import { ArrowLeft, Upload, Loader, MapPin } from 'lucide-react';
 import useTheme from '../hooks/useTheme';
 import './ShareExperiencePage.css';
+
+const debounce = (func, wait) => {
+  let timeout;
+  return (...args) => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => func(...args), wait);
+  };
+};
 
 const ShareExperiencePage = () => {
   const { t, i18n } = useTranslation();
@@ -14,6 +22,10 @@ const ShareExperiencePage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [images, setImages] = useState([]);
   const [errors, setErrors] = useState({});
+  const [destQuery, setDestQuery] = useState('');
+  const [destSuggestions, setDestSuggestions] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(false);
   
   const [formData, setFormData] = useState({
     title: '',
@@ -36,6 +48,29 @@ const ShareExperiencePage = () => {
     { value: 'wellness', label: t('wellness') }
   ];
 
+  useEffect(() => {
+    setFormData((prev) => ({ ...prev, language: i18n.language }));
+  }, [i18n.language]);
+
+  const fetchDestinations = debounce(async (query) => {
+    if (!query || query.length < 2) { setDestSuggestions([]); return; }
+    setIsSearching(true);
+    try {
+      const API = process.env.REACT_APP_BACKEND_URL;
+      const res = await axios.get(`${API}/api/places/autocomplete`, { params: { query, types: 'cities', language: i18n.language } });
+      setDestSuggestions(res.data.predictions || []);
+    } catch (e) {
+      setDestSuggestions([]);
+    } finally {
+      setIsSearching(false);
+    }
+  }, 300);
+
+  useEffect(() => {
+    setDestQuery(formData.destination);
+    fetchDestinations(formData.destination);
+  }, [formData.destination]);
+
   const handleImageChange = (e) => {
     const files = Array.from(e.target.files);
     if (files.length + images.length > 3) {
@@ -51,41 +86,14 @@ const ShareExperiencePage = () => {
 
   const validateForm = () => {
     const newErrors = {};
-    
-    // Title validation
-    if (!formData.title || formData.title.trim().length < 10) {
-      newErrors.title = t('error_title_min_10');
-    }
-    
-    // Destination validation
-    if (!formData.destination || formData.destination.trim().length < 2) {
-      newErrors.destination = t('error_destination_required');
-    }
-    
-    // Category validation
-    if (!formData.category) {
-      newErrors.category = t('error_category_required');
-    }
-    
-    // Content validation
+    if (!formData.title || formData.title.trim().length < 10) newErrors.title = t('error_title_min_10');
+    if (!formData.destination || formData.destination.trim().length < 2) newErrors.destination = t('error_destination_required');
+    if (!formData.category) newErrors.category = t('error_category_required');
     const wordCount = formData.content.split(/\s+/).filter(w => w).length;
-    if (wordCount < 100) {
-      newErrors.content = t('error_content_min_100_words', { count: wordCount, required: 100 });
-    }
-    
-    // Author name validation
-    if (!formData.author_name || formData.author_name.trim().length < 2) {
-      newErrors.author_name = t('error_author_name_required');
-    }
-    
-    // Email validation (optional but format check if provided)
-    if (formData.author_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.author_email)) {
-      newErrors.author_email = t('error_invalid_email');
-    }
-    
+    if (wordCount < 100) newErrors.content = t('error_content_min_100_words', { count: wordCount, required: 100 });
+    if (!formData.author_name || formData.author_name.trim().length < 2) newErrors.author_name = t('error_author_name_required');
+    if (formData.author_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.author_email)) newErrors.author_email = t('error_invalid_email');
     setErrors(newErrors);
-    
-    // Scroll to first error
     if (Object.keys(newErrors).length > 0) {
       const firstErrorField = Object.keys(newErrors)[0];
       const element = document.getElementById(firstErrorField);
@@ -94,44 +102,19 @@ const ShareExperiencePage = () => {
         element.focus();
       }
     }
-    
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Validate form
-    if (!validateForm()) {
-      return;
-    }
-    
+    if (!validateForm()) return;
     setLoading(true);
-
     try {
       const API = process.env.REACT_APP_BACKEND_URL;
       const formDataToSend = new FormData();
-      
-      // Add text fields
-      Object.keys(formData).forEach(key => {
-        formDataToSend.append(key, formData[key]);
-      });
-      
-      // Add images
-      images.forEach((image) => {
-        formDataToSend.append('images', image);
-      });
-
-      const response = await axios.post(
-        `${API}/api/blog/submit`,
-        formDataToSend,
-        {
-          headers: {
-            'Content-Type': 'multipart/form-data'
-          }
-        }
-      );
-
+      Object.keys(formData).forEach(key => { formDataToSend.append(key, formData[key]); });
+      images.forEach((image) => { formDataToSend.append('images', image); });
+      const response = await axios.post(`${API}/api/blog/submit`, formDataToSend, { headers: { 'Content-Type': 'multipart/form-data' } });
       if (response.data.success) {
         setSubmitted(true);
         setTimeout(() => navigate('/blog'), 3000);
@@ -209,19 +192,55 @@ const ShareExperiencePage = () => {
               </select>
             </div>
 
-            <div className="form-group">
+            <div className="form-group" style={{ position: 'relative' }}>
               <label htmlFor="destination">{t('destination')} *</label>
-              <input
-                type="text"
-                id="destination"
-                className={errors.destination ? 'error' : ''}
-                value={formData.destination}
-                onChange={(e) => {
-                  setFormData({...formData, destination: e.target.value});
-                  if (errors.destination) setErrors({...errors, destination: null});
-                }}
-                placeholder={t('destination_placeholder')}
-              />
+              <div className="relative">
+                <input
+                  type="text"
+                  id="destination"
+                  className={errors.destination ? 'error' : ''}
+                  value={formData.destination}
+                  onChange={(e) => {
+                    setFormData({...formData, destination: e.target.value});
+                    setShowSuggestions(true);
+                    if (errors.destination) setErrors({...errors, destination: null});
+                  }}
+                  placeholder={t('destination_placeholder')}
+                  onFocus={() => setShowSuggestions(true)}
+                  onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+                />
+
+                {showSuggestions && (isSearching || destSuggestions.length > 0) && (
+                  <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                    {isSearching && (
+                      <div className="p-3 text-center text-gray-500">{t('search.searching')}</div>
+                    )}
+                    {destSuggestions.map((s) => (
+                      <div key={s.place_id} className="p-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-b-0" onClick={() => {
+                        const desc = s.description || s.structured_formatting?.main_text;
+                        setFormData({ ...formData, destination: desc });
+                        setShowSuggestions(false);
+                      }}>
+                        <div className="flex items-center gap-2">
+                          <MapPin className="h-4 w-4 text-gray-400" />
+                          <div>
+                            <div className="font-medium text-gray-900">{s.structured_formatting?.main_text || s.description}</div>
+                            {s.structured_formatting?.secondary_text && (
+                              <div className="text-sm text-gray-500">{s.structured_formatting.secondary_text}</div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                    {!isSearching && destSuggestions.length === 0 && formData.destination && (
+                      <div className="p-3 text-center text-gray-500">{t('search.no_results')}</div>
+                    )}
+                    {destSuggestions.length > 0 && (
+                      <div className="p-2 border-t border-gray-100 bg-gray-50 text-center text-xs text-gray-500">{t('world_atlas')}</div>
+                    )}
+                  </div>
+                )}
+              </div>
               {errors.destination && <span className="error-message">❌ {errors.destination}</span>}
             </div>
           </div>
@@ -274,28 +293,14 @@ const ShareExperiencePage = () => {
                 <label htmlFor="images" className="upload-btn">
                   <Upload className="h-5 w-5" />
                   <span>{t('upload_photo')}</span>
-                  <input
-                    type="file"
-                    id="images"
-                    accept="image/*"
-                    multiple
-                    onChange={handleImageChange}
-                    style={{display: 'none'}}
-                  />
+                  <input type="file" id="images" accept="image/*" multiple onChange={handleImageChange} style={{display: 'none'}} />
                 </label>
               )}
-              
               <div className="image-preview-grid">
                 {images.map((image, index) => (
                   <div key={index} className="image-preview">
                     <img src={URL.createObjectURL(image)} alt={`Preview ${index + 1}`} />
-                    <button
-                      type="button"
-                      className="remove-image"
-                      onClick={() => removeImage(index)}
-                    >
-                      ×
-                    </button>
+                    <button type="button" className="remove-image" onClick={() => removeImage(index)}>×</button>
                   </div>
                 ))}
               </div>
@@ -339,16 +344,7 @@ const ShareExperiencePage = () => {
 
           {/* Submit Button */}
           <button type="submit" className="submit-btn" disabled={loading}>
-            {loading ? (
-              <>
-                <Loader className="h-5 w-5 animate-spin" />
-                <span>{t('submitting')}</span>
-              </>
-            ) : (
-              <>
-                <span>📮 {t('submit_article')}</span>
-              </>
-            )}
+            {loading ? (<><Loader className="h-5 w-5 animate-spin" /><span>{t('submitting')}</span></>) : (<><span>📮 {t('submit_article')}</span></>)}
           </button>
 
           <p className="disclaimer">{t('moderation_disclaimer')}</p>

@@ -46,6 +46,7 @@ class ModerationMailer:
             approve_url = f"{self.base_url}/api/blog/moderation/approve?id={article_id}&token={token}"
             edit_url = f"{self.base_url}/api/blog/moderation/request-edit?id={article_id}&token={token}"
             reject_url = f"{self.base_url}/api/blog/moderation/reject?id={article_id}&token={token}"
+            dashboard_url = f"{self.base_url}/api/blog/moderation?token={token}"
             
             # Get images info and display inline with beautiful layout
             images = submission.get('images', [])
@@ -153,11 +154,11 @@ class ModerationMailer:
                         {images_html}
                         
                         <!-- Content Section -->
-                        <div style="margin:25px 0;margin-bottom:40px;">
+                        <div style="margin:25px 0 50px 0;">
                             <h3 style="color:#333;font-size:18px;margin:0 0 15px 0;padding-bottom:10px;border-bottom:2px solid #5C3AFF;">
                                 📄 Contenu de l'Article
                             </h3>
-                            <div style="background:#fafafa;padding:20px;border-radius:10px;border:1px solid #e0e0e0;max-height:300px;overflow-y:scroll;line-height:1.7;color:#333;font-size:14px;">
+                            <div style="background:#fafafa;padding:20px;border-radius:10px;border:1px solid #e0e0e0;max-height:280px;overflow-y:auto;line-height:1.7;color:#333;font-size:14px;word-break:break-word;overflow-wrap:anywhere;">
                                 {content.replace(chr(10), '<br><br>')}
                             </div>
                             <p style="text-align:center;color:#999;font-size:12px;margin-top:8px;">
@@ -166,11 +167,14 @@ class ModerationMailer:
                         </div>
                         
                         <!-- Clear separator before buttons -->
-                        <hr style="border:none;border-top:3px solid #5C3AFF;margin:40px 0;"/>
+                        <table role="presentation" width="100%" style="border-collapse:collapse;margin:0 0 10px 0;"><tr><td style="height:20px"></td></tr></table>
 
+                        <div style="text-align:center;margin-bottom:10px;">
+                            <a href="{dashboard_url}" style="font-size:13px;color:#5C3AFF;text-decoration:none;">🔐 Ouvrir le tableau de modération</a>
+                        </div>
                         
                         <!-- Action Buttons -->
-                        <div style="background:linear-gradient(135deg,#e8f5e9 0%,#ffebee 50%,#f3e5f5 100%);padding:35px 25px;border-radius:16px;margin:40px 0;border:3px solid #5C3AFF;">
+                        <div style="background:linear-gradient(135deg,#e8f5e9 0%,#ffebee 50%,#f3e5f5 100%);padding:35px 25px;border-radius:16px;margin:20px 0;border:3px solid #5C3AFF;position:relative;z-index:1;">
                             <h3 style="text-align:center;color:#333;margin:0 0 25px 0;font-size:22px;font-weight:800;">
                                 🔧 Actions de Modération
                             </h3>

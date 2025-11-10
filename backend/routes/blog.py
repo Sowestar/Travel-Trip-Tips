@@ -181,6 +181,98 @@ async def get_published_posts(
         print(f"❌ Error getting published posts: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.get('/moderation')
+async def moderation_dashboard(token: str = Query(...), status: Optional[str] = Query('pending')):
+    """Simple moderator dashboard (HTML) accessible from email link."""
+    try:
+        MODERATION_TOKEN = os.getenv('MODERATION_TOKEN')
+        if token != MODERATION_TOKEN:
+            raise HTTPException(status_code=403, detail="Invalid moderation token")
+        
+        valid_status = ['pending', 'published', 'rejected']
+        if status not in valid_status:
+            status = 'pending'
+        
+        query = {'status': status}
+        posts = list(blog_posts.find(query).sort('created_at', -1).limit(100))
+        
+        def fmt_date(dt):
+            try:
+                return dt.strftime('%Y-%m-%d %H:%M')
+            except Exception:
+                return str(dt)
+        
+        rows = "".join([
+            f"""
+            <tr>
+              <td style='padding:10px;border-bottom:1px solid #eee;'>{p.get('title','')}</td>
+              <td style='padding:10px;border-bottom:1px solid #eee;text-transform:capitalize;'>{p.get('category','')}</td>
+              <td style='padding:10px;border-bottom:1px solid #eee;'>{p.get('destination','')}</td>
+              <td style='padding:10px;border-bottom:1px solid #eee;'>{fmt_date(p.get('created_at'))}</td>
+              <td style='padding:10px;border-bottom:1px solid #eee;'>
+                <a href='/api/blog/{p.get('id')}' target='_blank'>Ouvrir</a>
+              </td>
+              <td style='padding:10px;border-bottom:1px solid #eee;'>
+                <a href='/api/blog/moderation/approve?id={p.get('id')}&token={token}' style='color:#28a745;font-weight:700;'>Approuver</a>
+                &nbsp;|&nbsp;
+                <a href='/api/blog/moderation/reject?id={p.get('id')}&token={token}' style='color:#dc3545;font-weight:700;'>Rejeter</a>
+              </td>
+            </tr>
+            """
+            for p in posts
+        ])
+        
+        html = f"""
+        <!DOCTYPE html>
+        <html lang='fr'>
+        <head>
+          <meta charset='UTF-8' />
+          <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+          <title>Modération TTT</title>
+          <style>
+            body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background:#f5f7fa; margin:0; }}
+            .top {{ background:linear-gradient(135deg,#667eea 0%, #764ba2 100%); color:white; padding:24px; }}
+            .container {{ max-width: 1000px; margin:20px auto; background:white; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.1); overflow:hidden; }}
+            .tabs a {{ margin-right:12px; color:white; text-decoration:none; font-weight:600; }}
+            table {{ width:100%; border-collapse:collapse; }}
+            th {{ text-align:left; padding:12px; background:#fafafa; border-bottom:2px solid #eee; }}
+          </style>
+        </head>
+        <body>
+          <div class='top'>
+            <h1>🛡️ Tableau de modération</h1>
+            <div class='tabs'>
+              <a href='/api/blog/moderation?token={token}&status=pending'>En attente</a>
+              <a href='/api/blog/moderation?token={token}&status=published'>Publiés</a>
+              <a href='/api/blog/moderation?token={token}&status=rejected'>Rejetés</a>
+            </div>
+          </div>
+          <div class='container'>
+            <table>
+              <thead>
+                <tr>
+                  <th>Titre</th>
+                  <th>Catégorie</th>
+                  <th>Destination</th>
+                  <th>Créé le</th>
+                  <th>Voir</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows if rows else "<tr><td colspan='6' style='padding:20px;'>Aucun article</td></tr>"}
+              </tbody>
+            </table>
+          </div>
+        </body>
+        </html>
+        """
+        return HTMLResponse(content=html)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 @router.get('/moderation/approve')
 async def approve_article(
     id: str = Query(...),
@@ -379,6 +471,40 @@ async def reject_article(
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.get('/moderation/request-edit')
+async def request_edit(
+    id: str = Query(...),
+    token: str = Query(...)
+):
+    """Placeholder endpoint for requesting edits (notifies moderator)."""
+    try:
+        MODERATION_TOKEN = os.getenv('MODERATION_TOKEN')
+        if token != MODERATION_TOKEN:
+            raise HTTPException(status_code=403, detail="Invalid moderation token")
+        
+        article = blog_posts.find_one({'id': id})
+        if not article:
+            raise HTTPException(status_code=404, detail="Article not found")
+        
+        blog_posts.update_one({'id': id}, {'$set': {'status': 'pending', 'needs_edit': True, 'moderated_at': datetime.utcnow()}})
+        html = f"""
+        <!DOCTYPE html>
+        <html lang='fr'>
+        <head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Demande de modification</title></head>
+        <body style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#f5f7fa; display:flex; align-items:center; justify-content:center; min-height:100vh;'>
+          <div style='background:white;padding:30px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.1);text-align:center;max-width:520px;'>
+            <h1>✍️ Demande de modification</h1>
+            <p>Une demande de modification a été enregistrée pour l'article <em>"{article.get('title','')}"</em>.</p>
+            <p>Statut mis à jour à <strong>pending</strong> (needs_edit=true).</p>
+            <p><a href='/api/blog/moderation?token={token}'>⬅️ Retour au tableau de modération</a></p>
+          </div>
+        </body>
+        </html>
+        """
+        return HTMLResponse(content=html)
+    except HTTPException:
+        raise
+    except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.get('/{article_id}')

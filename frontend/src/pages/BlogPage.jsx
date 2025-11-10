@@ -5,7 +5,17 @@ import axios from 'axios';
 import { PlusCircle, Loader, Search, X } from 'lucide-react';
 import useTheme from '../hooks/useTheme';
 import BlogCard from '../components/BlogCard';
+import NavigationBar from '../components/NavigationBar';
 import './BlogPage.css';
+
+const getUserSession = () => {
+  let session = localStorage.getItem('user_session');
+  if (!session) {
+    session = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    localStorage.setItem('user_session', session);
+  }
+  return session;
+};
 
 const BlogPage = () => {
   const { t, i18n } = useTranslation();
@@ -15,24 +25,34 @@ const BlogPage = () => {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
-  const userSession = localStorage.getItem('user_session');
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0 });
+  const userSession = getUserSession();
 
   useEffect(() => {
     loadArticles();
   }, [i18n.language]);
+
+  useEffect(() => {
+    // Load minimal status for NavigationBar
+    const loadUserStatus = async () => {
+      try {
+        const API = process.env.REACT_APP_BACKEND_URL;
+        const res = await axios.get(`${API}/api/credits/balance/${userSession}`);
+        setUserStatus({ is_premium: !!res.data.is_premium, ttt_balance: res.data.ttt_balance || 0 });
+      } catch (e) {
+        setUserStatus({ is_premium: false, ttt_balance: 0 });
+      }
+    };
+    if (userSession) loadUserStatus();
+  }, [userSession]);
 
   const loadArticles = async (search = '') => {
     try {
       setLoading(true);
       const API = process.env.REACT_APP_BACKEND_URL;
       let url = `${API}/api/blog/published?limit=20&language=${i18n.language}`;
-      
-      if (search) {
-        url += `&search=${encodeURIComponent(search)}`;
-      }
-      
+      if (search) url += `&search=${encodeURIComponent(search)}`;
       const response = await axios.get(url);
-      
       if (response.data.success) {
         setArticles(response.data.posts);
       }
@@ -105,9 +125,7 @@ const BlogPage = () => {
               {isSearching ? <Loader className="h-5 w-5 animate-spin" /> : t('search')}
             </button>
           </form>
-          <p className="search-hint">
-            💡 {t('search_hint')}
-          </p>
+          <p className="search-hint">💡 {t('search_hint')}</p>
         </div>
 
         {/* Articles Grid */}
@@ -146,6 +164,13 @@ const BlogPage = () => {
           </button>
         )}
       </div>
+
+      {/* Bottom Navigation - ensure visible on Blog pages */}
+      <NavigationBar 
+        userSession={userSession}
+        userStatus={userStatus}
+        // No modals on this page; buttons will be disabled if no handlers provided
+      />
     </div>
   );
 };
