@@ -196,6 +196,49 @@
         - comment: "✅ PASSED - Enhanced Google Places API & Weather Data Integration working perfectly (15/15 tests passed). Google Places API integration with real API key (AIzaSyBGPIUZfk4TMr-y87bex_MFPkhG6_4hljc) successfully tested for Paris, Naples, London, Tokyo with proper coordinates and source tracking. Enhanced weather data provides realistic geographic-based climate information with 'enhanced_geographic' source indicator. Language translation system working perfectly for English, German, and French with proper day/month/condition translations. Fallback logic to world cities database functioning correctly. Source field tracking implemented throughout. Weather data significantly more realistic than previous mock data with proper climate zone characteristics, humidity levels, and seasonal variations based on geographic coordinates."
 
 ## frontend:
+  - task: "TTT Community Blog - Navigation back and navbar visibility"
+    implemented: true
+    working: false
+    file: "frontend/src/pages/BlogDetailPage.jsx, frontend/src/pages/BlogPage.jsx, frontend/src/components/NavigationBar.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+        - agent: "user"
+        - comment: "User reported double back button on article detail page and navbar disappearing on blog pages."
+        - working: true
+        - agent: "main"
+        - comment: "Updated BlogDetailPage to remove page-level back button and rely solely on global NavigationBar back; ensured NavigationBar is rendered on BlogPage and BlogDetailPage with minimal user status; added proper z-index and inclusion."
+
+  - task: "ShareExperience destination autosuggest (Google Places via backend proxy)"
+    implemented: true
+    working: true
+    file: "frontend/src/pages/ShareExperiencePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+        - agent: "user"
+        - comment: "User requested automatic suggestion for destination field using Google Places Autocomplete with existing API key."
+        - working: true
+        - agent: "main"
+        - comment: "Implemented debounced typeahead calling existing /api/places/autocomplete endpoint with keyboard/mouse selection and UX polish." 
+
+## test_plan:
+  current_focus:
+    - "Verify Blog navbar visible on /blog and /blog/:id, and only one back button present (global nav)."
+    - "Test destination autosuggest in ShareExperience form (typing 'Par' shows Paris, etc.)."
+    - "Moderation email layout does not overflow and contains dashboard link."
+  stuck_tasks:
+    - "None"
+  test_all: false
+  test_priority: "high_first"
+
+## agent_communication:
+  - agent: "main"
+    message: "Implemented fixes per user choices: kept only global nav back on blog detail, ensured nav renders on blog pages; added Google Places typeahead to ShareExperience; added simple moderator dashboard accessible via email link button; updated moderation email to include dashboard link and stronger overflow guards. Please run backend tests first, then automated UI tests as requested."
   - task: "Dynamic Homepage with inspiring photos"
     implemented: true
     working: true
