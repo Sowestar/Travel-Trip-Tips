@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://www.traveltripntips.com/sitemap.xml
+# Sitemaps
+Sitemap: /sitemap.xml
+Sitemap: /sitemap_blog.xml
 
 # Disallow admin or technical pages (if any)
 # Disallow: /admin/

@@ -40,7 +40,6 @@ const BlogDetailPage = () => {
   const userSession = getUserSession();
 
   useEffect(() => {
-    // Load minimal status for bottom NavigationBar
     const loadUserStatus = async () => {
       try {
         const API = process.env.REACT_APP_BACKEND_URL;
@@ -56,21 +55,6 @@ const BlogDetailPage = () => {
   useEffect(() => {
     loadArticle();
   }, [articleId, i18n.language]);
-
-  // Add/refresh canonical link to strengthen SEO
-  useEffect(() => {
-    const canonicalHref = window.location.href;
-    let link = document.querySelector("link[rel='canonical']");
-    if (!link) {
-      link = document.createElement('link');
-      link.setAttribute('rel', 'canonical');
-      document.head.appendChild(link);
-    }
-    link.setAttribute('href', canonicalHref);
-    return () => {
-      // keep canonical
-    };
-  }, [articleId]);
 
   const loadArticle = async () => {
     try {
@@ -91,6 +75,17 @@ const BlogDetailPage = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const canonicalHref = window.location.href;
+    let link = document.querySelector("link[rel='canonical']");
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', canonicalHref);
+  }, [articleId]);
 
   const formatDate = (dateString) => {
     const date = new Date(dateString);
@@ -138,13 +133,6 @@ const BlogDetailPage = () => {
 
   return (
     <div className={`blog-detail-page ${theme}`}>
-      {/* Simple header with only a share button as per request (no page-level back) */}
-      <div className="blog-detail-header justify-end">
-        <button onClick={handleNativeShare} className="share-button" aria-label={t('share')}>
-          <Share2 className="h-5 w-5" />
-        </button>
-      </div>
-
       {/* JSON-LD Schema.org for BlogPosting */}
       {article && (
         <script type="application/ld+json"
@@ -163,6 +151,13 @@ const BlogDetailPage = () => {
           }) }}
         />
       )}
+
+      {/* Simple header with only a share button as per request (no page-level back) */}
+      <div className="blog-detail-header justify-end">
+        <button onClick={handleNativeShare} className="share-button" aria-label={t('share')}>
+          <Share2 className="h-5 w-5" />
+        </button>
+      </div>
 
       {/* Article Container */}
       <article className="blog-detail-container">
@@ -237,11 +232,11 @@ const BlogDetailPage = () => {
             </div>
           )}
 
-          {/* Author Info */}
-          <div className="blog-detail-author">
-            <h3>{t('about_author')}</h3>
+          {/* Link back to main app for SEO linking */}
+          <div className="blog-detail-author" style={{marginTop:'24px'}}>
+            <h3>{t('discover_more')}</h3>
             <p>
-              <strong>{article.author_name}</strong> - {t('travel_enthusiast')}
+              <a href="/" className="btn-secondary">🌍 {t('go_to_ttt_app')}</a>
             </p>
           </div>
 
