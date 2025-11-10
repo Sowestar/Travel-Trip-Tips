@@ -276,6 +276,21 @@
         - agent: "testing"
         - comment: "✅ PASSED - Moderation email template working correctly. Email contains dashboard/moderation link text and proper overflow prevention styling with max-height containers. SMTP integration mocked successfully for testing. Email template includes 'Ouvrir le tableau de modération' text and overflow guards to prevent layout issues."
 
+  - task: "TTT Community Blog - Sitemap XML"
+    implemented: true
+    working: true
+    file: "backend/routes/blog.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Testing /api/blog/sitemap.xml endpoint as requested in review"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ PASSED - Blog sitemap XML working correctly. GET /api/blog/sitemap.xml returns valid XML (200) with proper <urlset> structure and 9 <url> entries. Content-Type: application/xml. First URL example: /blog/f9ce4a33-7f28-4dbf-8233-d85f81fc14b8 with proper <loc>, <lastmod>, <changefreq>, and <priority> elements."
+
   - task: "TTT Community Blog - API Prefix and Backend Binding"
     implemented: true
     working: true
