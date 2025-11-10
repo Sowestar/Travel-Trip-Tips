@@ -153,14 +153,21 @@ class ModerationMailer:
                         {images_html}
                         
                         <!-- Content Section -->
-                        <div style="margin:25px 0;">
+                        <div style="margin:25px 0;margin-bottom:40px;">
                             <h3 style="color:#333;font-size:18px;margin:0 0 15px 0;padding-bottom:10px;border-bottom:2px solid #5C3AFF;">
                                 📄 Contenu de l'Article
                             </h3>
-                            <div style="background:#fafafa;padding:20px;border-radius:10px;border:1px solid #e0e0e0;max-height:400px;overflow-y:auto;line-height:1.8;color:#333;font-size:15px;">
+                            <div style="background:#fafafa;padding:20px;border-radius:10px;border:1px solid #e0e0e0;max-height:300px;overflow-y:scroll;line-height:1.7;color:#333;font-size:14px;">
                                 {content.replace(chr(10), '<br><br>')}
                             </div>
+                            <p style="text-align:center;color:#999;font-size:12px;margin-top:8px;">
+                                ⬆️ Faire défiler pour lire le contenu complet
+                            </p>
                         </div>
+                        
+                        <!-- Clear separator before buttons -->
+                        <hr style="border:none;border-top:3px solid #5C3AFF;margin:40px 0;"/>
+
                         
                         <!-- Action Buttons -->
                         <div style="background:linear-gradient(135deg,#f5f7fa 0%,#c3cfe2 100%);padding:25px;border-radius:12px;margin:30px 0;">
