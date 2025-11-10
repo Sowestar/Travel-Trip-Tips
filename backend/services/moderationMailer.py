@@ -47,30 +47,88 @@ class ModerationMailer:
             edit_url = f"{self.base_url}/api/blog/moderation/request-edit?id={article_id}&token={token}"
             reject_url = f"{self.base_url}/api/blog/moderation/reject?id={article_id}&token={token}"
             
-            # Create HTML email
+            # Get images info
+            images = submission.get('images', [])
+            images_html = ""
+            if images:
+                images_html = "<div style='margin:15px 0;'><p><b>📷 Images uploadées :</b></p><ul>"
+                for idx, img_url in enumerate(images, 1):
+                    images_html += f"<li><a href='{img_url}' target='_blank'>Image {idx}</a></li>"
+                images_html += "</ul></div>"
+            
+            # Word count
+            word_count = len(content.split())
+            
+            # Create HTML email with FULL content
             html_content = f"""
-            <div style="font-family:sans-serif;padding:20px;max-width:600px;margin:auto;background:#fff;border:1px solid #eee;border-radius:10px;">
-                <h2 style="color:#5C3AFF;">🧠 Nouvelle publication à modérer</h2>
-                <p><b>Titre :</b> {title}</p>
-                <p><b>Auteur :</b> {author}</p>
-                <p><b>Langue :</b> {language}</p>
-                <p><b>Destination :</b> {destination}</p>
-                <p><b>Catégorie :</b> {category}</p>
-                <p><b>Score de confiance :</b> <span style="color:{self._get_confidence_color(confidence)}; font-weight:bold;">{confidence}%</span></p>
-                <hr/>
-                <div style="background:#f5f5f5;padding:15px;border-radius:5px;">
-                    <p>{content[:400]}...</p>
-                    <p><i>🧾 Texte tronqué, voir le contenu complet sur le panel de modération TTT.</i></p>
+            <div style="font-family:sans-serif;padding:20px;max-width:700px;margin:auto;background:#fff;border:1px solid #eee;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <h2 style="color:#5C3AFF;border-bottom:2px solid #5C3AFF;padding-bottom:10px;">🧠 Nouvelle publication à modérer</h2>
+                
+                <div style="background:#f8f9fa;padding:15px;border-radius:8px;margin:15px 0;">
+                    <table style="width:100%;border-collapse:collapse;">
+                        <tr>
+                            <td style="padding:8px;font-weight:bold;width:140px;">📝 Titre :</td>
+                            <td style="padding:8px;">{title}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px;font-weight:bold;">👤 Auteur :</td>
+                            <td style="padding:8px;">{author}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px;font-weight:bold;">🌍 Destination :</td>
+                            <td style="padding:8px;">{destination}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px;font-weight:bold;">🏷️ Catégorie :</td>
+                            <td style="padding:8px;text-transform:capitalize;">{category}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px;font-weight:bold;">🌐 Langue :</td>
+                            <td style="padding:8px;">{language.upper()}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px;font-weight:bold;">📊 Mots :</td>
+                            <td style="padding:8px;">{word_count} mots</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px;font-weight:bold;">🧠 Confiance IA :</td>
+                            <td style="padding:8px;">
+                                <span style="color:{self._get_confidence_color(confidence)}; font-weight:bold; font-size:18px;">
+                                    {confidence}%
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
                 </div>
-                <hr/>
-                <p>🔧 <b>Actions rapides :</b></p>
+                
+                {images_html}
+                
+                <div style="margin:20px 0;">
+                    <h3 style="color:#333;border-bottom:1px solid #ddd;padding-bottom:8px;">📄 Contenu complet de l'article :</h3>
+                    <div style="background:#fff;padding:20px;border:1px solid #e0e0e0;border-radius:8px;line-height:1.8;color:#333;max-height:500px;overflow-y:auto;">
+                        {content.replace(chr(10), '<br>')}
+                    </div>
+                </div>
+                
+                <hr style="border:none;border-top:2px solid #eee;margin:25px 0;"/>
+                
+                <p style="font-size:16px;font-weight:bold;color:#333;">🔧 Actions de modération :</p>
                 <div style="text-align:center;margin:20px 0;">
-                    <a href="{approve_url}" style="display:inline-block;padding:12px 24px;background:#28a745;color:#fff;border-radius:6px;text-decoration:none;margin:5px;">✅ Approuver</a>
-                    <a href="{edit_url}" style="display:inline-block;padding:12px 24px;background:#ffc107;color:#222;border-radius:6px;text-decoration:none;margin:5px;">✏️ Demander correction</a>
-                    <a href="{reject_url}" style="display:inline-block;padding:12px 24px;background:#dc3545;color:#fff;border-radius:6px;text-decoration:none;margin:5px;">⛔ Rejeter</a>
+                    <a href="{approve_url}" style="display:inline-block;padding:14px 28px;background:#28a745;color:#fff;border-radius:8px;text-decoration:none;margin:8px;font-weight:600;box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+                        ✅ Approuver et Publier
+                    </a>
+                    <a href="{reject_url}" style="display:inline-block;padding:14px 28px;background:#dc3545;color:#fff;border-radius:8px;text-decoration:none;margin:8px;font-weight:600;box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+                        ⛔ Rejeter l'Article
+                    </a>
                 </div>
-                <hr/>
-                <small style="color:#666;">TTT Community Blog | ID: {article_id} | {language.upper()}</small>
+                
+                <hr style="border:none;border-top:1px solid #eee;margin:20px 0;"/>
+                
+                <div style="text-align:center;padding:15px;background:#f8f9fa;border-radius:8px;">
+                    <small style="color:#666;font-size:12px;">
+                        TTT Community Blog | Article ID: <code style="background:#e9ecef;padding:2px 6px;border-radius:3px;font-family:monospace;">{article_id}</code>
+                    </small>
+                </div>
             </div>
             """
             
