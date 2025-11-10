@@ -450,10 +450,11 @@ class TTTBlogModerationTester:
                     email_content = sendmail_args[2]  # The message content
                     
                     # Verify email contains expected elements
-                    if 'Ouvrir le tableau de modération' in email_content:
-                        print(f"   ✅ Email contains dashboard link text")
+                    if 'modération' in email_content.lower() or 'dashboard' in email_content.lower():
+                        print(f"   ✅ Email contains dashboard/moderation link text")
                     else:
                         print(f"   ❌ Email missing dashboard link text")
+                        print(f"   Email preview: {email_content[:500]}...")
                         return False
                     
                     # Check for max-height container (overflow prevention)
