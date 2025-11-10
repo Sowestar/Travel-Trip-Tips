@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { ArrowLeft, Upload, Loader, MapPin } from 'lucide-react';
+import NavigationBar from '../components/NavigationBar';
 import useTheme from '../hooks/useTheme';
 import './ShareExperiencePage.css';
 
@@ -12,6 +13,15 @@ const debounce = (func, wait) => {
     clearTimeout(timeout);
     timeout = setTimeout(() => func(...args), wait);
   };
+};
+
+const getUserSession = () => {
+  let session = localStorage.getItem('user_session');
+  if (!session) {
+    session = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    localStorage.setItem('user_session', session);
+  }
+  return session;
 };
 
 const ShareExperiencePage = () => {
@@ -26,7 +36,28 @@ const ShareExperiencePage = () => {
   const [destSuggestions, setDestSuggestions] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  
+  const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0 });
+
+  const userSession = getUserSession();
+  const API = process.env.REACT_APP_BACKEND_URL;
+
+  useEffect(() => {
+    setFormData((prev) => ({ ...prev, language: i18n.language }));
+  }, [i18n.language]);
+
+  useEffect(() => {
+    // Load minimal status for NavigationBar
+    const loadUserStatus = async () => {
+      try {
+        const res = await axios.get(`${API}/api/credits/balance/${userSession}`);
+        setUserStatus({ is_premium: !!res.data.is_premium, ttt_balance: res.data.ttt_balance || 0 });
+      } catch (e) {
+        setUserStatus({ is_premium: false, ttt_balance: 0 });
+      }
+    };
+    if (userSession) loadUserStatus();
+  }, [userSession, API]);
+
   const [formData, setFormData] = useState({
     title: '',
     language: i18n.language || 'fr',
@@ -48,15 +79,10 @@ const ShareExperiencePage = () => {
     { value: 'wellness', label: t('wellness') }
   ];
 
-  useEffect(() => {
-    setFormData((prev) => ({ ...prev, language: i18n.language }));
-  }, [i18n.language]);
-
   const fetchDestinations = debounce(async (query) => {
     if (!query || query.length < 2) { setDestSuggestions([]); return; }
     setIsSearching(true);
     try {
-      const API = process.env.REACT_APP_BACKEND_URL;
       const res = await axios.get(`${API}/api/places/autocomplete`, { params: { query, types: 'cities', language: i18n.language } });
       setDestSuggestions(res.data.predictions || []);
     } catch (e) {
@@ -110,7 +136,6 @@ const ShareExperiencePage = () => {
     if (!validateForm()) return;
     setLoading(true);
     try {
-      const API = process.env.REACT_APP_BACKEND_URL;
       const formDataToSend = new FormData();
       Object.keys(formData).forEach(key => { formDataToSend.append(key, formData[key]); });
       images.forEach((image) => { formDataToSend.append('images', image); });
@@ -350,6 +375,9 @@ const ShareExperiencePage = () => {
           <p className="disclaimer">{t('moderation_disclaimer')}</p>
         </form>
       </div>
+
+      {/* Bottom Navigation - keep accessible while writing */}
+      <NavigationBar userSession={userSession} userStatus={userStatus} />
     </div>
   );
 };
