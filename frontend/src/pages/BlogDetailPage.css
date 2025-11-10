@@ -294,6 +294,54 @@
 .blog-detail-gallery h3 {
   font-size: 1.5rem;
   font-weight: 600;
+
+/* Article ID */
+.blog-detail-article-id {
+  text-align: center;
+  margin: 20px 0;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.blog-detail-page.light .blog-detail-article-id {
+  background-color: #f8f9fa;
+  border: 1px solid #e0e0e0;
+}
+
+.blog-detail-page.dark .blog-detail-article-id {
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+}
+
+.blog-detail-article-id small {
+  font-size: 0.875rem;
+}
+
+.blog-detail-page.light .blog-detail-article-id small {
+  color: #666;
+}
+
+.blog-detail-page.dark .blog-detail-article-id small {
+  color: #aaa;
+}
+
+.blog-detail-article-id code {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+}
+
+.blog-detail-page.light .blog-detail-article-id code {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.blog-detail-page.dark .blog-detail-article-id code {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+}
+
   margin-bottom: 24px;
 }
 
