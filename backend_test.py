@@ -3,6 +3,9 @@ import sys
 import json
 from datetime import datetime
 import time
+import os
+import smtplib
+from unittest.mock import patch, MagicMock
 
 class TTTSystemTester:
     def __init__(self, base_url="https://ttt-community-blog.preview.emergentagent.com"):
