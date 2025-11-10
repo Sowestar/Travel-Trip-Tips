@@ -24,7 +24,7 @@ class TTTBlogModerationTester:
         self.moderation_token = os.getenv('MODERATION_TOKEN', 'ttt_moderation_secure_token_2025_x7k9p2n5')
         self.test_article_id = None
 
-    def run_test(self, name, method, endpoint, expected_status, data=None, params=None, headers=None):
+    def run_test(self, name, method, endpoint, expected_status, data=None, params=None, headers=None, form_data=False):
         """Run a single API test"""
         url = f"{self.api_url}/{endpoint}"
         if not headers:
@@ -38,7 +38,13 @@ class TTTBlogModerationTester:
             if method == 'GET':
                 response = requests.get(url, headers=headers, params=params, timeout=30)
             elif method == 'POST':
-                response = requests.post(url, json=data, headers=headers, params=params, timeout=30)
+                if form_data:
+                    # Remove content-type header for form data
+                    if 'Content-Type' in headers:
+                        del headers['Content-Type']
+                    response = requests.post(url, data=data, headers=headers, params=params, timeout=30)
+                else:
+                    response = requests.post(url, json=data, headers=headers, params=params, timeout=30)
             elif method == 'DELETE':
                 response = requests.delete(url, headers=headers, params=params, timeout=30)
 
