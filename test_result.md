@@ -329,6 +329,8 @@
 ## agent_communication:
   - agent: "main"
     message: "Implemented fixes per user choices: kept only global nav back on blog detail, ensured nav renders on blog pages; added Google Places typeahead to ShareExperience; added simple moderator dashboard accessible via email link button; updated moderation email to include dashboard link and stronger overflow guards. Please run backend tests first, then automated UI tests as requested."
+  - agent: "testing"
+    message: "✅ BACKEND TESTING COMPLETE - All TTT Community Blog and moderation features tested successfully (10/10 test suites passed, 18/18 individual API calls passed). All requested functionality working correctly: moderation dashboard with token authentication, approve/reject endpoints, published posts with language/search support, article translation by ID, moderation email template with dashboard link and overflow prevention, and proper /api prefix routing. Backend continues to bind correctly on 0.0.0.0:8001. Ready for frontend testing if needed."
   - task: "Dynamic Homepage with inspiring photos"
     implemented: true
     working: true
