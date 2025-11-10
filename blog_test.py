@@ -449,12 +449,36 @@ class TTTBlogModerationTester:
                     sendmail_args = mock_server.sendmail.call_args[0]
                     email_content = sendmail_args[2]  # The message content
                     
+                    # Decode base64 content if present
+                    import base64
+                    decoded_content = email_content
+                    if 'base64' in email_content:
+                        try:
+                            # Extract base64 content
+                            lines = email_content.split('\n')
+                            base64_lines = []
+                            in_base64 = False
+                            for line in lines:
+                                if 'Content-Transfer-Encoding: base64' in line:
+                                    in_base64 = True
+                                    continue
+                                if in_base64 and line.strip() and not line.startswith('--'):
+                                    base64_lines.append(line.strip())
+                                elif in_base64 and line.startswith('--'):
+                                    break
+                            
+                            if base64_lines:
+                                base64_content = ''.join(base64_lines)
+                                decoded_content = base64.b64decode(base64_content).decode('utf-8')
+                        except Exception as e:
+                            print(f"   ⚠️  Could not decode base64 content: {e}")
+                    
                     # Verify email contains expected elements
-                    if 'modération' in email_content.lower() or 'dashboard' in email_content.lower():
+                    if 'modération' in decoded_content.lower() or 'dashboard' in decoded_content.lower() or 'tableau' in decoded_content.lower():
                         print(f"   ✅ Email contains dashboard/moderation link text")
                     else:
                         print(f"   ❌ Email missing dashboard link text")
-                        print(f"   Email preview: {email_content[:500]}...")
+                        print(f"   Decoded content preview: {decoded_content[:500]}...")
                         return False
                     
                     # Check for max-height container (overflow prevention)
