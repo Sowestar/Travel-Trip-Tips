@@ -47,14 +47,22 @@ class ModerationMailer:
             edit_url = f"{self.base_url}/api/blog/moderation/request-edit?id={article_id}&token={token}"
             reject_url = f"{self.base_url}/api/blog/moderation/reject?id={article_id}&token={token}"
             
-            # Get images info
+            # Get images info and display inline
             images = submission.get('images', [])
             images_html = ""
             if images:
-                images_html = "<div style='margin:15px 0;'><p><b>📷 Images uploadées :</b></p><ul>"
+                images_html = "<div style='margin:20px 0;'><h3 style='color:#333;border-bottom:1px solid #ddd;padding-bottom:8px;'>📷 Images de l'article :</h3>"
+                images_html += "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:15px;'>"
                 for idx, img_url in enumerate(images, 1):
-                    images_html += f"<li><a href='{img_url}' target='_blank'>Image {idx}</a></li>"
-                images_html += "</ul></div>"
+                    images_html += f"""
+                    <div style='border:2px solid #e0e0e0;border-radius:8px;overflow:hidden;'>
+                        <img src='{img_url}' alt='Image {idx}' style='width:100%;height:200px;object-fit:cover;display:block;'/>
+                        <div style='padding:8px;background:#f8f9fa;text-align:center;'>
+                            <small style='color:#666;'>Image {idx}</small>
+                        </div>
+                    </div>
+                    """
+                images_html += "</div></div>"
             
             # Word count
             word_count = len(content.split())
