@@ -8,15 +8,17 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Initialize Cloudinary
-cloudinary.config(
-    cloud_name=os.getenv('CLOUDINARY_CLOUD_NAME'),
-    api_key=os.getenv('CLOUDINARY_API_KEY'),
-    api_secret=os.getenv('CLOUDINARY_API_SECRET')
-)
-
-# Debug: print config to verify
-print(f"🔧 Cloudinary config: cloud_name={os.getenv('CLOUDINARY_CLOUD_NAME')}, api_key={'***' if os.getenv('CLOUDINARY_API_KEY') else 'NOT SET'}")
+# Initialize Cloudinary - try CLOUDINARY_URL first, then individual vars
+if os.getenv('CLOUDINARY_URL'):
+    print("🔧 Using CLOUDINARY_URL for configuration")
+    # Cloudinary auto-configures from CLOUDINARY_URL env var
+else:
+    cloudinary.config(
+        cloud_name=os.getenv('CLOUDINARY_CLOUD_NAME'),
+        api_key=os.getenv('CLOUDINARY_API_KEY'),
+        api_secret=os.getenv('CLOUDINARY_API_SECRET')
+    )
+    print(f"🔧 Cloudinary config: cloud_name={os.getenv('CLOUDINARY_CLOUD_NAME')}, api_key={'***' if os.getenv('CLOUDINARY_API_KEY') else 'NOT SET'}")
 
 class CloudinaryService:
     """Service for uploading images to Cloudinary."""
