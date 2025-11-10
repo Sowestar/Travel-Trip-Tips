@@ -130,6 +130,25 @@ const BlogDetailPage = () => {
         </button>
       </div>
 
+      {/* JSON-LD Schema.org for BlogPosting */}
+      {article && (
+        <script type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: article.title,
+            articleBody: article.content,
+            inLanguage: article.language || i18n.language,
+            datePublished: article.created_at,
+            dateModified: article.updated_at || article.created_at,
+            mainEntityOfPage: window.location.href,
+            image: (article.image_urls && article.image_urls.length > 0) ? article.image_urls : undefined,
+            author: { '@type': 'Person', name: article.author_name || 'TTT Community' },
+            publisher: { '@type': 'Organization', name: 'Travel Trip N Tips', logo: { '@type': 'ImageObject', url: window.location.origin + '/logo192.png' } },
+          }) }}
+        />
+      )}
+
       {/* Article Container */}
       <article className="blog-detail-container">
         {/* Hero Image or Placeholder */}
