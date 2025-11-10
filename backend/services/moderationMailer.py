@@ -58,10 +58,14 @@ class ModerationMailer:
                 """
                 for idx, img_url in enumerate(images, 1):
                     images_html += f"""
-                    <div style="background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:transform 0.3s;">
-                        <img src="{img_url}" alt="Image {idx}" style="width:100%;height:220px;object-fit:cover;display:block;"/>
+                    <div style="background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+                        <a href="{img_url}" target="_blank" style="display:block;">
+                            <img src="{img_url}" alt="Image {idx} - Article TTT" width="220" height="220" style="width:100%;max-width:220px;height:220px;object-fit:cover;display:block;border:0;" loading="eager"/>
+                        </a>
                         <div style="padding:10px;text-align:center;background:#f8f9fa;">
                             <strong style="color:#5C3AFF;font-size:14px;">Photo {idx}</strong>
+                            <br/>
+                            <a href="{img_url}" target="_blank" style="font-size:11px;color:#666;text-decoration:none;">Voir en taille réelle →</a>
                         </div>
                     </div>
                     """
