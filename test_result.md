@@ -226,12 +226,12 @@
         - comment: "✅ PASSED - Moderation actions working correctly. Both /api/blog/moderation/approve and /api/blog/moderation/reject require valid token (403 with invalid, 200 with valid). Status transitions work properly with seeded pending articles. HTML confirmation responses returned correctly for both approve and reject actions."
 
   - task: "TTT Community Blog - Published Posts API"
-    implemented: true
-    working: true
+    implemented: false
+    working: false
     file: "backend/routes/blog.py"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
@@ -239,6 +239,9 @@
         - working: true
         - agent: "testing"
         - comment: "✅ PASSED - Published posts API working perfectly. /api/blog/published supports language parameter (fr, en, es, de) and search query filtering. Returns proper posts array with translation flags. Response structure includes posts, language, count fields. Translation system working correctly with 'translated' flag indicating when content is translated vs original language."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ FAILED - /api/blog/published endpoint returns 404 Not Found. The endpoint is not implemented in backend/routes/blog.py. Only /api/blog/sitemap.xml endpoint exists in the blog router. Backend logs confirm 404 responses for /api/blog/published requests."
 
   - task: "TTT Community Blog - Article by ID with Translation"
     implemented: true
