@@ -437,14 +437,16 @@ async def reject_article(
         if token != MODERATION_TOKEN:
             raise HTTPException(status_code=403, detail="Invalid moderation token")
         
+        # Check if article exists
+        article = blog_posts.find_one({'id': id})
+        if not article:
+            raise HTTPException(status_code=404, detail="Article not found")
+        
         # Update article status to rejected
-        result = blog_posts.update_one(
+        blog_posts.update_one(
             {'id': id},
             {'$set': {'status': 'rejected', 'moderated_at': datetime.utcnow()}}
         )
-        
-        if result.modified_count == 0:
-            raise HTTPException(status_code=404, detail="Article not found")
         
         # Get article details for confirmation
         article = blog_posts.find_one({'id': id})
