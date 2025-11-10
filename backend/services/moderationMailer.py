@@ -170,21 +170,32 @@ class ModerationMailer:
 
                         
                         <!-- Action Buttons -->
-                        <div style="background:linear-gradient(135deg,#f5f7fa 0%,#c3cfe2 100%);padding:25px;border-radius:12px;margin:30px 0;">
-                            <h3 style="text-align:center;color:#333;margin:0 0 20px 0;font-size:20px;">
+                        <div style="background:linear-gradient(135deg,#e8f5e9 0%,#ffebee 50%,#f3e5f5 100%);padding:35px 25px;border-radius:16px;margin:40px 0;border:3px solid #5C3AFF;">
+                            <h3 style="text-align:center;color:#333;margin:0 0 25px 0;font-size:22px;font-weight:800;">
                                 🔧 Actions de Modération
                             </h3>
-                            <div style="text-align:center;">
-                                <a href="{approve_url}" style="display:inline-block;background:#28a745;color:#fff;text-decoration:none;padding:16px 40px;border-radius:10px;font-weight:700;font-size:16px;margin:8px;box-shadow:0 4px 12px rgba(40,167,69,0.3);transition:all 0.3s;">
-                                    ✅ APPROUVER ET PUBLIER
-                                </a>
-                                <a href="{reject_url}" style="display:inline-block;background:#dc3545;color:#fff;text-decoration:none;padding:16px 40px;border-radius:10px;font-weight:700;font-size:16px;margin:8px;box-shadow:0 4px 12px rgba(220,53,69,0.3);transition:all 0.3s;">
-                                    ⛔ REJETER L'ARTICLE
-                                </a>
-                            </div>
-                            <p style="text-align:center;color:#666;font-size:13px;margin:15px 0 0 0;">
+                            <p style="text-align:center;color:#666;font-size:14px;margin:0 0 25px 0;">
                                 💡 Cliquez sur un bouton pour prendre une décision instantanée
                             </p>
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;max-width:500px;">
+                                <tr>
+                                    <td align="center" style="padding:10px;">
+                                        <a href="{approve_url}" style="display:block;background:#28a745;color:#fff !important;text-decoration:none;padding:20px 50px;border-radius:12px;font-weight:800;font-size:17px;box-shadow:0 6px 16px rgba(40,167,69,0.4);border:3px solid #1e7e34;">
+                                            ✅ APPROUVER ET PUBLIER
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td height="15"></td>
+                                </tr>
+                                <tr>
+                                    <td align="center" style="padding:10px;">
+                                        <a href="{reject_url}" style="display:block;background:#dc3545;color:#fff !important;text-decoration:none;padding:20px 50px;border-radius:12px;font-weight:800;font-size:17px;box-shadow:0 6px 16px rgba(220,53,69,0.4);border:3px solid #bd2130;">
+                                            ⛔ REJETER L'ARTICLE
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
                         </div>
                         
                     </div>
