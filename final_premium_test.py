@@ -4,7 +4,7 @@ import sys
 
 def test_premium_phase1_final():
     """Final comprehensive test of Premium Phase 1 features"""
-    base_url = 'https://wandershare-1.preview.emergentagent.com/api'
+    base_url = 'https://ttt-community-blog.preview.emergentagent.com/api'
     premium_user = 'test_premium_user_final'
     free_user = 'test_free_user'
     
