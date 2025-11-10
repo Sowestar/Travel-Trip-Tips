@@ -553,7 +553,7 @@ if __name__ == "__main__":
     print("Testing: Navigation improvements, Translation fixes, Backend API status, Design consistency")
     print("=" * 100)
     
-    tester = ReviewRequestTester()
+    tester = BlogSystemTester()
     success = tester.run_review_request_tests()
     
     if success:
