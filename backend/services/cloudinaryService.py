@@ -65,11 +65,9 @@ class CloudinaryService:
                 folder=folder_path,
                 public_id=public_id,
                 resource_type='auto',
-                quality='auto',
-                format='auto',
-                fetch_format='auto',
+                quality='auto:good',
                 transformation=[
-                    {'width': 1200, 'height': 800, 'crop': 'limit', 'quality': 'auto'},
+                    {'width': 1200, 'height': 800, 'crop': 'limit'},
                 ]
             )
             
