@@ -344,12 +344,78 @@ async def approve_article(
         if result.modified_count == 0:
             raise HTTPException(status_code=404, detail="Article not found")
         
-        return {
-            'success': True,
-            'message': f'✅ Article {id} approuvé et publié avec succès !',
-            'article_id': id,
-            'action': 'approved'
-        }
+        # Get article details for confirmation
+        article = blog_posts.find_one({'id': id})
+        article_title = article.get('title', 'Unknown') if article else 'Unknown'
+        
+        # Return HTML confirmation page
+        html_response = f"""
+        <!DOCTYPE html>
+        <html lang="fr">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Article Approuvé ✅</title>
+            <style>
+                body {{
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-height: 100vh;
+                    margin: 0;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                }}
+                .container {{
+                    background: white;
+                    padding: 40px;
+                    border-radius: 16px;
+                    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+                    text-align: center;
+                    max-width: 500px;
+                }}
+                .icon {{
+                    font-size: 80px;
+                    margin-bottom: 20px;
+                }}
+                h1 {{
+                    color: #28a745;
+                    margin: 0 0 20px 0;
+                }}
+                .article-title {{
+                    background: #f8f9fa;
+                    padding: 15px;
+                    border-radius: 8px;
+                    margin: 20px 0;
+                    font-style: italic;
+                    color: #333;
+                }}
+                .article-id {{
+                    font-size: 12px;
+                    color: #666;
+                    margin-top: 20px;
+                    font-family: monospace;
+                }}
+                .message {{
+                    color: #666;
+                    line-height: 1.6;
+                }}
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <div class="icon">✅</div>
+                <h1>Article Approuvé et Publié !</h1>
+                <p class="message">L'article a été approuvé et est maintenant visible sur le blog TTT Community.</p>
+                <div class="article-title">"{article_title}"</div>
+                <p class="message">Les utilisateurs peuvent maintenant consulter cet article dans leur langue préférée.</p>
+                <div class="article-id">Article ID: {id}</div>
+            </div>
+        </body>
+        </html>
+        """
+        
+        return HTMLResponse(content=html_response)
         
     except HTTPException:
         raise
