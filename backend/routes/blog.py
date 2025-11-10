@@ -341,15 +341,13 @@ async def approve_article(
         if not article:
             raise HTTPException(status_code=404, detail="Article not found")
         
+        article_title = article.get('title', 'Unknown')
+        
         # Update article status to published
         blog_posts.update_one(
             {'id': id},
             {'$set': {'status': 'published', 'moderated_at': datetime.utcnow()}}
         )
-        
-        # Get article details for confirmation
-        article = blog_posts.find_one({'id': id})
-        article_title = article.get('title', 'Unknown') if article else 'Unknown'
         
         # Return HTML confirmation page
         html_response = f"""
