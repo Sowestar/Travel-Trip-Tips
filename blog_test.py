@@ -482,7 +482,7 @@ class TTTBlogModerationTester:
                         return False
                     
                     # Check for max-height container (overflow prevention)
-                    if 'max-height' in email_content and 'overflow' in email_content:
+                    if 'max-height' in decoded_content and 'overflow' in decoded_content:
                         print(f"   ✅ Email has overflow prevention styling")
                     else:
                         print(f"   ❌ Email missing overflow prevention")
