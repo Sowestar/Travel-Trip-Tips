@@ -224,9 +224,38 @@ class TTTBlogModerationTester:
         print("=" * 60)
         
         # First create another test article for rejection
-        if not self.seed_pending_article():
+        # Create test article data
+        test_data = {
+            'title': 'Test Article for Rejection',
+            'language': 'fr',
+            'destination': 'Lyon, France',
+            'category': 'nature',
+            'content': 'This is a test article content for rejection testing. It contains enough text to be realistic.',
+            'author_name': 'Test Author 2',
+            'author_email': 'test2@example.com'
+        }
+        
+        # Submit article (this should create a pending article)
+        success, response = self.run_test(
+            "Submit Test Article for Rejection",
+            "POST",
+            "blog/submit",
+            200,
+            data=test_data,
+            form_data=True
+        )
+        
+        if not success or not isinstance(response, dict):
             print("   ❌ Failed to create test article for rejection")
             return False
+        
+        article_id = response.get('article_id')
+        if not article_id:
+            print("   ❌ No article_id in rejection test response")
+            return False
+        
+        self.test_article_id = article_id
+        print(f"   ✅ Test article for rejection created with ID: {article_id}")
         
         success, response = self.run_test(
             "Moderation Reject - Valid Token",
