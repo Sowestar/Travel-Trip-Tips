@@ -146,7 +146,8 @@ class TTTBlogModerationTester:
             "POST",
             "blog/submit",
             200,
-            data=test_data
+            data=test_data,
+            form_data=True
         )
         
         if success and isinstance(response, dict):
