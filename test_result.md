@@ -320,7 +320,6 @@
   current_focus:
     - "Verify Blog navbar visible on /blog and /blog/:id, and only one back button present (global nav)."
     - "Test destination autosuggest in ShareExperience form (typing 'Par' shows Paris, etc.)."
-    - "Moderation email layout does not overflow and contains dashboard link."
   stuck_tasks:
     - "None"
   test_all: false
