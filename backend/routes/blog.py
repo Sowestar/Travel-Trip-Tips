@@ -92,7 +92,9 @@ async def submit_blog_post(
             'article_id': article_id,
             'status': blog_post['status'],
             'message': 'Article published!' if moderation_result['approved'] else 'Article submitted for moderation',
-            'confidence': moderation_result['confidence']
+            'confidence': moderation_result['confidence'],
+            'image_urls': image_urls,  # Include uploaded image URLs
+            'images_uploaded': len(image_urls)
         }
         
     except Exception as e:
