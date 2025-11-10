@@ -57,6 +57,21 @@ const BlogDetailPage = () => {
     loadArticle();
   }, [articleId, i18n.language]);
 
+  // Add/refresh canonical link to strengthen SEO
+  useEffect(() => {
+    const canonicalHref = window.location.href;
+    let link = document.querySelector("link[rel='canonical']");
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', canonicalHref);
+    return () => {
+      // keep canonical
+    };
+  }, [articleId]);
+
   const loadArticle = async () => {
     try {
       setLoading(true);
