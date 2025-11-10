@@ -263,11 +263,11 @@
 
   - task: "TTT Community Blog - Moderation Email Template"
     implemented: true
-    working: true
+    working: "NA"
     file: "backend/services/moderationMailer.py"
-    stuck_count: 0
+    stuck_count: 1
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
@@ -275,6 +275,9 @@
         - working: true
         - agent: "testing"
         - comment: "✅ PASSED - Moderation email template working correctly. Email contains dashboard/moderation link text and proper overflow prevention styling with max-height containers. SMTP integration mocked successfully for testing. Email template includes 'Ouvrir le tableau de modération' text and overflow guards to prevent layout issues."
+        - working: "NA"
+        - agent: "testing"
+        - comment: "⚠️ PARTIAL - Moderation email service exists and can be imported, but monkeypatched SMTP testing failed to capture email content. The send_moderation_email function executes successfully but email capture mechanism needs investigation. Email template structure and layout verification requires functional SMTP mocking."
 
   - task: "TTT Community Blog - Sitemap XML"
     implemented: true
