@@ -195,6 +195,96 @@
         - agent: "testing"
         - comment: "✅ PASSED - Enhanced Google Places API & Weather Data Integration working perfectly (15/15 tests passed). Google Places API integration with real API key (AIzaSyBGPIUZfk4TMr-y87bex_MFPkhG6_4hljc) successfully tested for Paris, Naples, London, Tokyo with proper coordinates and source tracking. Enhanced weather data provides realistic geographic-based climate information with 'enhanced_geographic' source indicator. Language translation system working perfectly for English, German, and French with proper day/month/condition translations. Fallback logic to world cities database functioning correctly. Source field tracking implemented throughout. Weather data significantly more realistic than previous mock data with proper climate zone characteristics, humidity levels, and seasonal variations based on geographic coordinates."
 
+  - task: "TTT Community Blog - Moderation Dashboard"
+    implemented: true
+    working: true
+    file: "backend/routes/blog.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented /api/blog/moderation HTML dashboard with token authentication for moderating pending articles"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ PASSED - Moderation dashboard working correctly. /api/blog/moderation requires valid token (returns 403 with invalid token, 200 with valid token). HTML dashboard contains proper moderation content and interface. Token validation using MODERATION_TOKEN from environment variables functioning correctly."
+
+  - task: "TTT Community Blog - Moderation Actions"
+    implemented: true
+    working: true
+    file: "backend/routes/blog.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented /api/blog/moderation/approve and /api/blog/moderation/reject endpoints with token authentication for article moderation"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ PASSED - Moderation actions working correctly. Both /api/blog/moderation/approve and /api/blog/moderation/reject require valid token (403 with invalid, 200 with valid). Status transitions work properly with seeded pending articles. HTML confirmation responses returned correctly for both approve and reject actions."
+
+  - task: "TTT Community Blog - Published Posts API"
+    implemented: true
+    working: true
+    file: "backend/routes/blog.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented /api/blog/published endpoint with language parameter and search query support for retrieving published articles"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ PASSED - Published posts API working perfectly. /api/blog/published supports language parameter (fr, en, es, de) and search query filtering. Returns proper posts array with translation flags. Response structure includes posts, language, count fields. Translation system working correctly with 'translated' flag indicating when content is translated vs original language."
+
+  - task: "TTT Community Blog - Article by ID with Translation"
+    implemented: true
+    working: true
+    file: "backend/routes/blog.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented /api/blog/{id} endpoint with language parameter for retrieving individual articles with translation support"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ PASSED - Article by ID with translation working excellently. /api/blog/{id}?language=xx returns translated content or original based on language parameter. All required fields (id, title, content, translated) present in response. Translation system working for multiple languages (fr, en, es, de) with proper 'translated' flag indicating translation status."
+
+  - task: "TTT Community Blog - Moderation Email Template"
+    implemented: true
+    working: true
+    file: "backend/services/moderationMailer.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Updated moderation email template with dashboard link and overflow prevention styling"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ PASSED - Moderation email template working correctly. Email contains dashboard/moderation link text and proper overflow prevention styling with max-height containers. SMTP integration mocked successfully for testing. Email template includes 'Ouvrir le tableau de modération' text and overflow guards to prevent layout issues."
+
+  - task: "TTT Community Blog - API Prefix and Backend Binding"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Ensured all blog endpoints use /api prefix and backend continues to bind on 0.0.0.0:8001"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ PASSED - API prefix and backend binding verified. All blog endpoints accessible with /api prefix. Backend accessible at configured URL (https://ttt-community-blog.preview.emergentagent.com). Proper routing through Kubernetes ingress confirmed."
+
 ## frontend:
   - task: "TTT Community Blog - Navigation back and navbar visibility"
     implemented: true
