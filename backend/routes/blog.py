@@ -45,7 +45,7 @@ async def submit_blog_post(
         image_urls = []
         print(f"📸 Received {len(images)} images for upload")
         if images:
-            print(f"🔄 Uploading to Cloudinary...")
+            print("🔄 Uploading to Cloudinary...")
             upload_results = await cloudinary_service.upload_multiple_images(images, article_id)
             print(f"📊 Upload results: {upload_results}")  # debug log
             image_urls = [
