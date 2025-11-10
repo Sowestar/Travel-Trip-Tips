@@ -4,6 +4,9 @@ import cloudinary.api
 import os
 from typing import Dict, List, Optional
 from fastapi import UploadFile, HTTPException
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Initialize Cloudinary
 cloudinary.config(
@@ -11,6 +14,9 @@ cloudinary.config(
     api_key=os.getenv('CLOUDINARY_API_KEY'),
     api_secret=os.getenv('CLOUDINARY_API_SECRET')
 )
+
+# Debug: print config to verify
+print(f"🔧 Cloudinary config: cloud_name={os.getenv('CLOUDINARY_CLOUD_NAME')}, api_key={'***' if os.getenv('CLOUDINARY_API_KEY') else 'NOT SET'}")
 
 class CloudinaryService:
     """Service for uploading images to Cloudinary."""
