@@ -348,9 +348,12 @@
 
 ## test_plan:
   current_focus:
-    - "All requested tests completed successfully"
+    - "TTT Community Blog - Published Posts API"
+    - "TTT Community Blog - Article by ID with Translation"
+    - "TTT Community Blog - Moderation Email Template"
   stuck_tasks:
-    - "None"
+    - "TTT Community Blog - Published Posts API"
+    - "TTT Community Blog - Article by ID with Translation"
   test_all: false
   test_priority: "high_first"
 
