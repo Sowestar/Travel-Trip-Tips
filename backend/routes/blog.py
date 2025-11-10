@@ -321,4 +321,72 @@ async def request_edit(
     except HTTPException:
         raise
     except Exception as e:
+
+
+@router.get('/moderation/approve')
+async def approve_article(
+    id: str = Query(...),
+    token: str = Query(...)
+):
+    """Approve a blog article from moderation email."""
+    try:
+        # Verify token
+        MODERATION_TOKEN = os.getenv('MODERATION_TOKEN')
+        if token != MODERATION_TOKEN:
+            raise HTTPException(status_code=403, detail="Invalid moderation token")
+        
+        # Update article status to published
+        result = blog_posts.update_one(
+            {'id': id},
+            {'$set': {'status': 'published', 'moderated_at': datetime.utcnow()}}
+        )
+        
+        if result.modified_count == 0:
+            raise HTTPException(status_code=404, detail="Article not found")
+        
+        return {
+            'success': True,
+            'message': f'✅ Article {id} approuvé et publié avec succès !',
+            'article_id': id,
+            'action': 'approved'
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get('/moderation/reject')
+async def reject_article(
+    id: str = Query(...),
+    token: str = Query(...)
+):
+    """Reject a blog article from moderation email."""
+    try:
+        # Verify token
+        MODERATION_TOKEN = os.getenv('MODERATION_TOKEN')
+        if token != MODERATION_TOKEN:
+            raise HTTPException(status_code=403, detail="Invalid moderation token")
+        
+        # Update article status to rejected
+        result = blog_posts.update_one(
+            {'id': id},
+            {'$set': {'status': 'rejected', 'moderated_at': datetime.utcnow()}}
+        )
+        
+        if result.modified_count == 0:
+            raise HTTPException(status_code=404, detail="Article not found")
+        
+        return {
+            'success': True,
+            'message': f'⛔ Article {id} rejeté avec succès.',
+            'article_id': id,
+            'action': 'rejected'
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
         raise HTTPException(status_code=500, detail=str(e))
