@@ -81,7 +81,8 @@ async def submit_blog_post(
                 'category': category,
                 'content': content,
                 'author': author_name,
-                'confidence': moderation_result['confidence']
+                'confidence': moderation_result['confidence'],
+                'images': image_urls  # Include uploaded images
             }
             await moderation_mailer.send_moderation_email(email_data)
         
