@@ -225,6 +225,11 @@ const BlogDetailPage = () => {
             </p>
           </div>
 
+          {/* Article ID (discreet) */}
+          <div className="blog-detail-article-id">
+            <small>Article ID: <code>{article.id}</code></small>
+          </div>
+
           {/* Social Share Section */}
           <div className="blog-detail-share-section">
             <h3>{t('share_article')}</h3>
