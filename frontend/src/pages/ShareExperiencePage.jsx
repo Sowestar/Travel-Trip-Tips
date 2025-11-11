@@ -139,7 +139,7 @@ const ShareExperiencePage = () => {
             </div>
 
             <div className="form-group" style={{ position: 'relative' }}>
-              <label htmlFor="destination">{t('destination')} *</label>
+              <label htmlFor="destination">{t('destination') || (i18n.language === 'fr' ? 'Destination' : i18n.language === 'es' ? 'Destino' : i18n.language === 'de' ? 'Reiseziel' : 'Destination')} *</label>
               <div className="relative">
                 <input type="text" id="destination" className={errors.destination ? 'error' : ''} value={formData.destination} onChange={(e) => { setFormData({...formData, destination: e.target.value}); setShowSuggestions(true); if (errors.destination) setErrors({...errors, destination: null}); }} placeholder={t('destination_placeholder')} onFocus={() => setShowSuggestions(true)} onBlur={() => setTimeout(() => setShowSuggestions(false), 200)} />
                 {showSuggestions && (isSearching || destSuggestions.length > 0) && (
