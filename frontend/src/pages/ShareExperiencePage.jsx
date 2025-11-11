@@ -190,7 +190,7 @@ const ShareExperiencePage = () => {
               {images.length < 3 && (
                 <label htmlFor="images" className="upload-btn">
                   <Upload className="h-5 w-5" />
-                  <span>{t('upload_photo')}</span>
+                  <span>{t('upload_photo') || (i18n.language === 'fr' ? 'Télécharger une photo' : i18n.language === 'es' ? 'Subir foto' : i18n.language === 'de' ? 'Foto hochladen' : 'Upload photo')}</span>
                   <input type="file" id="images" accept="image/*" multiple onChange={handleImageChange} style={{display: 'none'}} />
                 </label>
               )}
