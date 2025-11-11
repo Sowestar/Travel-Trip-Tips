@@ -183,7 +183,7 @@ const tKey = (t, i18n, key, fallbacks) => {
 
           {/* Category */}
           <div className="form-group">
-            <label htmlFor="category">{t('category') || (i18n.language === 'fr' ? 'Catégorie' : i18n.language === 'es' ? 'Categoría' : i18n.language === 'de' ? 'Kategorie' : 'Category')} *</label>
+            <label htmlFor="category">{tKey(t, i18n, 'category', { fr:'Catégorie', en:'Category', es:'Categoría', de:'Kategorie' })} *</label>
             <select id="category" className={errors.category ? 'error' : ''} value={formData.category} onChange={(e) => { setFormData({...formData, category: e.target.value}); if (errors.category) setErrors({...errors, category: null}); }}>
               <option value="">{t('select_category')}</option>
               {categories.map(cat => (<option key={cat.value} value={cat.value}>{cat.label}</option>))}
