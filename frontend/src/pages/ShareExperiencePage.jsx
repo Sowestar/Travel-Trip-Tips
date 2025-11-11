@@ -130,7 +130,7 @@ const ShareExperiencePage = () => {
           <div className="form-row">
             <div className="form-group">
               <label htmlFor="language">{t('language') || (i18n.language === 'fr' ? 'Langue' : i18n.language === 'es' ? 'Idioma' : i18n.language === 'de' ? 'Sprache' : 'Language')} *</label>
-              <select id="language" required value={formData.language} onChange={(e) => setFormData({...formData, language: e.target.value})}>
+              <select id="language" required value={formData.language} onChange={(e) => { const lang = e.target.value; setFormData({...formData, language: lang}); if (lang && lang !== i18n.language) { i18n.changeLanguage(lang); } }}>
                 <option value="fr">Français</option>
                 <option value="en">English</option>
                 <option value="es">Español</option>
