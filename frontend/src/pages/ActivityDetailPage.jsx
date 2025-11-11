@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import {
@@ -16,8 +16,6 @@ const tKey = (t, i18n, key, fallbacks) => {
 };
 
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-
-const kmToMinutes = (km) => Math.round((km / 25) * 60); // approx 25 km/h en zone urbaine
 
 const formatCurrency = (value, currency, locale) => {
   try { return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(value); } catch(e){ return `${value} ${currency}`; }
@@ -45,18 +43,52 @@ const useEcbRates = () => {
   return rates;
 };
 
+const mapFromCardActivity = (act) => {
+  if (!act) return null;
+  const city = act.city || '';
+  const country = act.country || '';
+  const lat = act.coordinates?.[0] ?? act.lat;
+  const lng = act.coordinates?.[1] ?? act.lng;
+  return {
+    id: act.id,
+    name: act.title || act.name || '',
+    images: act.images || (act.image_url ? [act.image_url] : []),
+    category: act.category || act.activity_category || '',
+    subcategory: act.premium_subcategory || act.subcategory || '',
+    city,
+    country,
+    lat: lat ?? null,
+    lng: lng ?? null,
+    price: {
+      value: act.price_value || 0,
+      currency: 'EUR',
+      is_free: !!act.is_free,
+      notes: act.price_notes || ''
+    },
+    duration: act.duration || (act.duration_minutes ? `${Math.floor(act.duration_minutes/60)}h${act.duration_minutes%60||''}` : ''),
+    opening_hours: act.opening_hours || '',
+    ratings: {
+      tripadvisor: act.tripadvisor_rating ? { score: act.tripadvisor_rating, reviews: act.tripadvisor_reviews || 0, url: '' } : undefined,
+      google: act.google_rating ? { score: act.google_rating, reviews: act.google_reviews || 0, url: '' } : undefined,
+    },
+    affiliate_links: act.affiliate_links || {},
+    description: act.description || ''
+  };
+};
+
 const ActivityDetailPage = () => {
   const { id } = useParams();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const { theme } = useTheme();
-  const [activity, setActivity] = useState(null);
+  const [activity, setActivity] = useState(mapFromCardActivity(location.state?.activity));
   const [lightboxIndex, setLightboxIndex] = useState(-1);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!location.state?.activity);
   const [error, setError] = useState(null);
   const rates = useEcbRates();
 
-  // Fetch activity
+  // Fetch activity from backend; if it fails, keep preloaded
   useEffect(() => {
     const API = process.env.REACT_APP_BACKEND_URL;
     const lang = i18n.language;
@@ -65,9 +97,15 @@ const ActivityDetailPage = () => {
     axios.get(url)
       .then(res => {
         setActivity(res.data);
+        setError(null);
       })
       .catch(err => {
-        setError(err?.response?.data?.detail || 'Failed to load activity');
+        // If we already have a preloaded activity from state, use it silently
+        if (!location.state?.activity) {
+          setError(err?.response?.data?.detail || 'Failed to load activity');
+        } else {
+          setError(null);
+        }
       })
       .finally(() => setLoading(false));
   }, [id, i18n.language]);
@@ -76,15 +114,18 @@ const ActivityDetailPage = () => {
 
   const openMaps = () => {
     const { lat, lng, name } = activity || {};
+    if (lat == null || lng == null) return;
     const q = encodeURIComponent(name || 'Activity');
     window.open(`https://www.google.com/maps/search/?api=1&query=${lat},${lng}(${q})`, '_blank');
   };
   const openWaze = () => {
     const { lat, lng } = activity || {};
+    if (lat == null || lng == null) return;
     window.open(`https://waze.com/ul?ll=${lat}%2C${lng}&navigate=yes`, '_blank');
   };
   const openAppleMaps = () => {
     const { lat, lng } = activity || {};
+    if (lat == null || lng == null) return;
     const url = isIOS() ? `maps://?daddr=${lat},${lng}` : `https://maps.apple.com/?daddr=${lat},${lng}`;
     window.open(url, '_blank');
   };
@@ -106,15 +147,9 @@ const ActivityDetailPage = () => {
 
     if (is_free) return <div className="price">{tKey(t,i18n,'free',{fr:'Gratuit',en:'Free',es:'Gratis',de:'Kostenlos'})}</div>;
 
-    // Convert to EUR if not already
     let displayValue = value;
     let displayCurrency = currency || 'EUR';
-    if (currency && currency !== 'EUR' && rates && rates[currency]) {
-      // Convert to EUR: value_EUR = value / rate
-      displayValue = value / rates[currency];
-      displayCurrency = 'EUR';
-    }
-
+    // Keep it simple: ECB conversion only when needed (value in other currency in future)
     return (
       <div className="price">
         {tKey(t,i18n,'from_price',{fr:'À partir de',en:'From',es:'Desde',de:'Ab'})} {formatCurrency(displayValue, displayCurrency, locale)}
@@ -130,13 +165,14 @@ const ActivityDetailPage = () => {
       </div>
     );
   }
-  if (error || !activity) {
+  if ((error && !activity) || !activity) {
     return (
       <div className={`activity-page ${theme}`}>
         <div className="error">
-          <p>{error || 'Not found'}</p>
+          <p>{error || 'Activity not found'}</p>
           <button className="btn" onClick={()=>navigate(-1)}><ArrowLeft className="h-4 w-4" /> {tKey(t,i18n,'back',{fr:'Retour',en:'Back',es:'Volver',de:'Zurück'})}</button>
         </div>
+        <NavigationBar />
       </div>
     );
   }
@@ -161,7 +197,7 @@ const ActivityDetailPage = () => {
             {images.length > 1 && (
               <div className="thumbs">
                 {images.slice(1,4).map((src, i)=>(
-                  <button key={i} className="thumb" onClick={()=>setLightboxIndex(i+1)}>
+                  <button key={i} className="thumb" onClick={() => setLightboxIndex(i+1)}>
                     <img src={src} alt={`${activity.name} ${i+2}`} />
                   </button>
                 ))}
@@ -185,7 +221,7 @@ const ActivityDetailPage = () => {
         {/* Location */}
         <div className="location">
           <MapPin className="icon"/>
-          <div className="loc-text">{activity.city}, {activity.country}</div>
+          <div className="loc-text">{activity.city}{activity.country ? `, ${activity.country}` : ''}</div>
         </div>
 
         {/* Price */}
@@ -263,7 +299,7 @@ const ActivityDetailPage = () => {
       <NavigationBar />
 
       <style>{`
-        .activity-page { min-height:100vh; background: var(--bg, #fff); }
+        .activity-page { min-height:100vh; background: var(--bg, #000); color:#fff; }
         .top-actions { position:fixed; top:10px; left:10px; right:10px; display:flex; align-items:center; z-index:30; }
         .icon-btn { background:rgba(0,0,0,0.5); color:#fff; border:none; border-radius:999px; padding:10px; }
         .spacer { flex:1; }
@@ -272,22 +308,22 @@ const ActivityDetailPage = () => {
         @keyframes fadeIn { to { opacity:1; } }
         .hero-overlay { position:absolute; bottom:12px; right:12px; background:rgba(0,0,0,0.55); color:#fff; padding:6px 10px; border-radius:8px; display:flex; align-items:center; gap:6px; }
         .thumbs { display:flex; gap:8px; padding:10px; overflow:auto; }
-        .thumb { width:90px; height:64px; border-radius:8px; overflow:hidden; border:1px solid #eee; }
+        .thumb { width:90px; height:64px; border-radius:8px; overflow:hidden; border:1px solid #333; }
         .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
         .content { padding: 16px; max-width: 960px; margin: -12px auto 96px; background: transparent; }
         .title { font-size: 1.6rem; font-weight: 800; margin: 12px 0 4px; }
-        .subtitle { color:#6b7280; display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+        .subtitle { color:#9ca3af; display:flex; align-items:center; gap:8px; margin-bottom:10px; }
         .location, .timing { display:flex; align-items:flex-start; gap:10px; margin: 12px 0; }
-        .icon { width:18px; height:18px; color:#6b7280; margin-top:2px; }
+        .icon { width:18px; height:18px; color:#9ca3af; margin-top:2px; }
         .price { font-size: 1.1rem; font-weight: 600; margin: 10px 0; }
-        .price-notes { font-size: 0.95rem; color:#6b7280; }
-        .description { line-height:1.8; margin: 14px 0; }
+        .price-notes { font-size: 0.95rem; color:#d1d5db; }
+        .description { line-height:1.8; margin: 14px 0; color:#e5e7eb; }
         .ratings { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0; }
-        .rating-card { display:flex; gap:8px; align-items:center; padding:10px 12px; border:1px solid #eee; border-radius:10px; text-decoration:none; color:inherit; }
+        .rating-card { display:flex; gap:8px; align-items:center; padding:10px 12px; border:1px solid #333; border-radius:10px; text-decoration:none; color:#e5e7eb; }
         .ctas { position:sticky; bottom:84px; display:flex; flex-wrap:wrap; gap:8px; background:transparent; padding:8px 0; }
-        .btn { display:inline-flex; align-items:center; gap:6px; border-radius:12px; padding:12px 16px; border:1px solid #ddd; background:white; cursor:pointer; font-weight:600; }
+        .btn { display:inline-flex; align-items:center; gap:6px; border-radius:12px; padding:12px 16px; border:1px solid #444; background:#111; color:#fff; cursor:pointer; font-weight:600; }
         .btn.primary { background: linear-gradient(135deg, #8a2be2 0%, #40e0d0 100%); color:#fff; border: none; }
-        .btn.outline { background: #fff; }
+        .btn.outline { background: #111; }
         .ad-bottom { margin: 24px 0; }
         .lightbox { position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:40; display:flex; align-items:center; justify-content:center; }
         .lightbox-img { max-width: 90vw; max-height: 80vh; }

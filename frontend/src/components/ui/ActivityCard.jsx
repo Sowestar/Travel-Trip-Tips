@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from "./card";
 import { Badge } from "./badge";
 import { Button } from "./button";
@@ -18,6 +19,7 @@ const ActivityCard = ({
   showPremiumFeatures = false 
 }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   // Get authenticity badge properties
   const getAuthenticityBadge = () => {
@@ -41,11 +43,16 @@ const ActivityCard = ({
 
   const authenticityBadge = getAuthenticityBadge();
 
+  const openDetail = (e) => {
+    e.preventDefault();
+    navigate(`/activity/${activity.id}`, { state: { activity } });
+  };
+
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow">
       {/* Image with overlay badges */}
       <div className="relative">
-        <a href={`/activity/${activity.id}`}>
+        <a href={`/activity/${activity.id}`} onClick={openDetail}>
           <img
             src={activity.image_url}
             alt={activity.title}
@@ -109,7 +116,9 @@ const ActivityCard = ({
 
       <CardHeader className="pb-3">
         <CardTitle className="text-lg line-clamp-2">
-          {activity.title}
+          <a href={`/activity/${activity.id}`} onClick={openDetail} className="hover:underline">
+            {activity.title}
+          </a>
         </CardTitle>
         
         {/* Rating and category */}
@@ -200,39 +209,17 @@ const ActivityCard = ({
               rel="noopener noreferrer"
               className="affiliate-button-card"
               style={{
+                background: 'linear-gradient(135deg, #fff 0%, #f0f7ff 100%)',
+                border: '1px solid #e0e7ff',
+                borderRadius: '12px',
+                padding: '12px',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '12px',
-                padding: '12px 16px',
-                background: 'rgba(255, 255, 255, 0.95)',
-                border: '1px solid #e5e7eb',
-                borderRadius: '10px',
-                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
-                transition: 'all 0.3s ease',
-                textDecoration: 'none',
-                cursor: 'pointer'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
-                e.currentTarget.style.borderColor = '#ff6f61';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.08)';
-                e.currentTarget.style.borderColor = '#e5e7eb';
+                justifyContent: 'space-between'
               }}
             >
-              <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/9/9e/GetYourGuide_logo.svg" 
-                alt="GetYourGuide"
-                style={{ height: '20px', maxWidth: '90px', objectFit: 'contain' }}
-                onError={(e) => e.target.style.display = 'none'}
-              />
-              <span style={{ flex: 1, fontSize: '13px', fontWeight: '500', color: '#111827' }}>
-                GetYourGuide
-              </span>
-              <ExternalLink style={{ width: '14px', height: '14px', color: '#6b7280', flexShrink: 0 }} />
+              <span>GetYourGuide</span>
+              <ExternalLink className="h-4 w-4 text-blue-500" />
             </a>
 
             {/* Viator */}
@@ -242,39 +229,17 @@ const ActivityCard = ({
               rel="noopener noreferrer"
               className="affiliate-button-card"
               style={{
+                background: 'linear-gradient(135deg, #fff 0%, #f0fff4 100%)',
+                border: '1px solid #dcfce7',
+                borderRadius: '12px',
+                padding: '12px',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '12px',
-                padding: '12px 16px',
-                background: 'rgba(255, 255, 255, 0.95)',
-                border: '1px solid #e5e7eb',
-                borderRadius: '10px',
-                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
-                transition: 'all 0.3s ease',
-                textDecoration: 'none',
-                cursor: 'pointer'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
-                e.currentTarget.style.borderColor = '#00a8e1';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.08)';
-                e.currentTarget.style.borderColor = '#e5e7eb';
+                justifyContent: 'space-between'
               }}
             >
-              <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/2/26/Viator_Logo.svg" 
-                alt="Viator"
-                style={{ height: '20px', maxWidth: '90px', objectFit: 'contain' }}
-                onError={(e) => e.target.style.display = 'none'}
-              />
-              <span style={{ flex: 1, fontSize: '13px', fontWeight: '500', color: '#111827' }}>
-                Viator
-              </span>
-              <ExternalLink style={{ width: '14px', height: '14px', color: '#6b7280', flexShrink: 0 }} />
+              <span>Viator</span>
+              <ExternalLink className="h-4 w-4 text-green-500" />
             </a>
 
             {/* Klook */}
@@ -284,39 +249,17 @@ const ActivityCard = ({
               rel="noopener noreferrer"
               className="affiliate-button-card"
               style={{
+                background: 'linear-gradient(135deg, #fff 0%, #fff7ed 100%)',
+                border: '1px solid #ffedd5',
+                borderRadius: '12px',
+                padding: '12px',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '12px',
-                padding: '12px 16px',
-                background: 'rgba(255, 255, 255, 0.95)',
-                border: '1px solid #e5e7eb',
-                borderRadius: '10px',
-                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
-                transition: 'all 0.3s ease',
-                textDecoration: 'none',
-                cursor: 'pointer'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
-                e.currentTarget.style.borderColor = '#ff6a00';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.08)';
-                e.currentTarget.style.borderColor = '#e5e7eb';
+                justifyContent: 'space-between'
               }}
             >
-              <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Klook_logo.svg" 
-                alt="Klook"
-                style={{ height: '20px', maxWidth: '90px', objectFit: 'contain' }}
-                onError={(e) => e.target.style.display = 'none'}
-              />
-              <span style={{ flex: 1, fontSize: '13px', fontWeight: '500', color: '#111827' }}>
-                Klook
-              </span>
-              <ExternalLink style={{ width: '14px', height: '14px', color: '#6b7280', flexShrink: 0 }} />
+              <span>Klook</span>
+              <ExternalLink className="h-4 w-4 text-orange-500" />
             </a>
           </div>
         </div>
