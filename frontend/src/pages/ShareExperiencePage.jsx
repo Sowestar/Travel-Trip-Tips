@@ -129,8 +129,8 @@ const tKey = (t, i18n, key, fallbacks) => {
 
         {/* Header */}
         <div className="page-header">
-          <h1>✍️ {t('share_your_experience')}</h1>
-          <p>{t('share_experience_desc')}</p>
+          <h1>✍️ {tKey(t, i18n, 'share_your_experience', { fr: 'Partagez votre expérience', en: 'Share your experience', es: 'Comparte tu experiencia', de: 'Teilen Sie Ihre Erfahrung' })}</h1>
+          <p>{tKey(t, i18n, 'share_experience_desc', { fr: "Racontez vos aventures et inspirez d'autres voyageurs !", en: 'Tell your story and inspire other travelers!', es: '¡Cuenta tus aventuras e inspira a otros viajeros!', de: 'Erzählen Sie Ihre Abenteuer und inspirieren Sie andere Reisende!' })}</p>
         </div>
 
         {/* Form */}
