@@ -195,7 +195,7 @@ const tKey = (t, i18n, key, fallbacks) => {
           <div className="form-group">
             <label htmlFor="content">{tKey(t, i18n, 'your_experience', { fr:'Votre expérience de voyage', en:'Your travel experience', es:'Tu experiencia de viaje', de:'Ihre Reiseerfahrung' })} * ({tKey(t, i18n, 'min_100_words', { fr:'Min. 100 mots', en:'Min. 100 words', es:'Mín. 100 palabras', de:'Min. 100 Wörter' })})</label>
             <textarea id="content" className={errors.content ? 'error' : ''} rows={10} value={formData.content} onChange={(e) => { setFormData({...formData, content: e.target.value}); if (errors.content) setErrors({...errors, content: null}); }} placeholder={t('content_placeholder')} />
-            <span className="char-count">{formData.content.split(/\s+/).filter(w => w).length} {t('words') || (i18n.language === 'fr' ? 'mots' : i18n.language === 'es' ? 'palabras' : i18n.language === 'de' ? 'Wörter' : 'words')}</span>
+            <span className="char-count">{formData.content.split(/\s+/).filter(w => w).length} {tKey(t, i18n, 'words', { fr:'mots', en:'words', es:'palabras', de:'Wörter' })}</span>
             {errors.content && <span className="error-message">❌ {errors.content}</span>}
           </div>
 
