@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { ArrowLeft, Upload, Loader, MapPin } from 'lucide-react';
 import NavigationBar from '../components/NavigationBar';
-import i18n from '../i18n';
 import useTheme from '../hooks/useTheme';
 import './ShareExperiencePage.css';
 
