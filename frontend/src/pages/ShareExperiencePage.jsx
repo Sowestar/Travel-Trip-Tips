@@ -208,7 +208,7 @@ const ShareExperiencePage = () => {
           {/* Author Info */}
           <div className="form-row">
             <div className="form-group">
-              <label htmlFor="author_name">{t('your_name')} *</label>
+              <label htmlFor="author_name">{t('your_name') || (i18n.language === 'fr' ? 'Votre nom' : i18n.language === 'es' ? 'Tu nombre' : i18n.language === 'de' ? 'Ihr Name' : 'Your name')} *</label>
               <input type="text" id="author_name" className={errors.author_name ? 'error' : ''} value={formData.author_name} onChange={(e) => { setFormData({...formData, author_name: e.target.value}); if (errors.author_name) setErrors({...errors, author_name: null}); }} placeholder={t('name_or_pseudo')} />
               {errors.author_name && <span className="error-message">❌ {errors.author_name}</span>}
             </div>
