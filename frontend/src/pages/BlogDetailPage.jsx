@@ -16,6 +16,7 @@ import {
   TelegramIcon
 } from 'react-share';
 import NavigationBar from '../components/NavigationBar';
+import AdSenseBlock from '../components/ui/AdSenseBlock';
 import useTheme from '../hooks/useTheme';
 import './BlogDetailPage.css';
 
@@ -147,7 +148,7 @@ const BlogDetailPage = () => {
             mainEntityOfPage: window.location.href,
             image: (article.image_urls && article.image_urls.length > 0) ? article.image_urls : undefined,
             author: { '@type': 'Person', name: article.author_name || 'TTT Community' },
-            publisher: { '@type': 'Organization', name: 'Travel Trip N Tips', logo: { '@type': 'ImageObject', url: window.location.origin + '/logo192.png' } },
+            publisher: { '@type': 'Organization', name: 'TTT', logo: { '@type': 'ImageObject', url: window.location.origin + '/logo192.png' } },
           }) }}
         />
       )}
@@ -269,6 +270,19 @@ const BlogDetailPage = () => {
                 <div className="share-btn-content copy-link"><div className="icon-wrapper"><LinkIcon className="h-8 w-8" /></div><span>{t('copy_link')}</span></div>
               </button>
             </div>
+          </div>
+
+          {/* In-article AdSense at bottom of article */}
+          <div className="blog-detail-inarticle-ad">
+            <AdSenseBlock
+              blockId="inarticle_tips"
+              blockName="Conseils Exclusifs In-Article"
+              slot="2422105667"
+              format="fluid"
+              layout="in-article"
+              fullWidthResponsive={false}
+              style={{ textAlign: 'center', marginTop: '24px' }}
+            />
           </div>
 
           {/* Back to Blog */}

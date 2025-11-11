@@ -6,6 +6,7 @@ import { PlusCircle, Loader, Search, X } from 'lucide-react';
 import useTheme from '../hooks/useTheme';
 import BlogCard from '../components/BlogCard';
 import NavigationBar from '../components/NavigationBar';
+import AdSenseBlock from '../components/ui/AdSenseBlock';
 import './BlogPage.css';
 
 const getUserSession = () => {
@@ -85,6 +86,31 @@ const BlogPage = () => {
     navigate('/share-experience');
   };
 
+  // Insert AdSense block after each 3 articles
+  const renderArticlesWithAds = () => {
+    const result = [];
+    const AD_INTERVAL = 3;
+    articles.forEach((article, index) => {
+      result.push(<BlogCard key={article.id} article={article} />);
+      if ((index + 1) % AD_INTERVAL === 0 && index < articles.length - 1) {
+        result.push(
+          <div key={`ad-${index}`} className="article-ad-wrapper">
+            <AdSenseBlock
+              blockId="infeed_activity_list"
+              blockName={`Blog Infeed Ad ${Math.floor((index + 1) / AD_INTERVAL)}`}
+              slot="1384356162"
+              format="fluid"
+              layoutKey="-6t+ed+2i-1n-4w"
+              fullWidthResponsive={false}
+              style={{ margin: '16px 0' }}
+            />
+          </div>
+        );
+      }
+    });
+    return result;
+  };
+
   return (
     <div className={`blog-page ${theme}`}>
       <div className="blog-container">
@@ -128,7 +154,7 @@ const BlogPage = () => {
           <p className="search-hint">💡 {t('search_hint')}</p>
         </div>
 
-        {/* Articles Grid */}
+        {/* Articles Grid with Ads */}
         {loading ? (
           <div className="loading-state">
             <Loader className="h-8 w-8 animate-spin" />
@@ -146,9 +172,7 @@ const BlogPage = () => {
           </div>
         ) : (
           <div className="articles-grid">
-            {articles.map((article) => (
-              <BlogCard key={article.id} article={article} />
-            ))}
+            {renderArticlesWithAds()}
           </div>
         )}
 
@@ -169,7 +193,6 @@ const BlogPage = () => {
       <NavigationBar 
         userSession={userSession}
         userStatus={userStatus}
-        // No modals on this page; buttons will be disabled if no handlers provided
       />
     </div>
   );
