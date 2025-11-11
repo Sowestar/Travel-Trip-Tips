@@ -137,7 +137,7 @@ const tKey = (t, i18n, key, fallbacks) => {
         <form onSubmit={handleSubmit} className="blog-form">
           {/* Title */}
           <div className="form-group">
-            <label htmlFor="title">{t('title') || (i18n.language === 'fr' ? 'Titre' : i18n.language === 'es' ? 'Título' : i18n.language === 'de' ? 'Titel' : 'Title')} *</label>
+            <label htmlFor="title">{tKey(t, i18n, 'title', { fr:'Titre', en:'Title', es:'Título', de:'Titel' })} *</label>
             <input type="text" id="title" className={errors.title ? 'error' : ''} value={formData.title} onChange={(e) => { setFormData({...formData, title: e.target.value}); if (errors.title) setErrors({...errors, title: null}); }} placeholder={t('title_placeholder')} />
             {errors.title && <span className="error-message">❌ {errors.title}</span>}
           </div>
