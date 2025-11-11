@@ -193,7 +193,7 @@ const tKey = (t, i18n, key, fallbacks) => {
 
           {/* Content */}
           <div className="form-group">
-            <label htmlFor="content">{(t('your_experience') || (i18n.language === 'fr' ? 'Votre expérience de voyage' : i18n.language === 'es' ? 'Tu experiencia de viaje' : i18n.language === 'de' ? 'Ihre Reiseerfahrung' : 'Your travel experience'))} * ({t('min_100_words') || (i18n.language === 'fr' ? 'Min. 100 mots' : i18n.language === 'es' ? 'Mín. 100 palabras' : i18n.language === 'de' ? 'Min. 100 Wörter' : 'Min. 100 words')})</label>
+            <label htmlFor="content">{tKey(t, i18n, 'your_experience', { fr:'Votre expérience de voyage', en:'Your travel experience', es:'Tu experiencia de viaje', de:'Ihre Reiseerfahrung' })} * ({tKey(t, i18n, 'min_100_words', { fr:'Min. 100 mots', en:'Min. 100 words', es:'Mín. 100 palabras', de:'Min. 100 Wörter' })})</label>
             <textarea id="content" className={errors.content ? 'error' : ''} rows={10} value={formData.content} onChange={(e) => { setFormData({...formData, content: e.target.value}); if (errors.content) setErrors({...errors, content: null}); }} placeholder={t('content_placeholder')} />
             <span className="char-count">{formData.content.split(/\s+/).filter(w => w).length} {t('words') || (i18n.language === 'fr' ? 'mots' : i18n.language === 'es' ? 'palabras' : i18n.language === 'de' ? 'Wörter' : 'words')}</span>
             {errors.content && <span className="error-message">❌ {errors.content}</span>}
