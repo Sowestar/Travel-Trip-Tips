@@ -15,6 +15,16 @@ const getUserSession = () => { let session = localStorage.getItem('user_session'
 const ShareExperiencePage = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+// Helper to translate with fallback if key missing or returns the key itself
+const tKey = (t, i18n, key, fallbacks) => {
+  try {
+    const val = t(key);
+    if (val && val !== key) return val;
+  } catch (e) {}
+  const lang = (i18n.language || 'en').slice(0,2);
+  return fallbacks[lang] || fallbacks['en'] || key;
+};
+
   const { theme } = useTheme();
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
