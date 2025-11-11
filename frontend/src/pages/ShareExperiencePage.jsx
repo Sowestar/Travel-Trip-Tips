@@ -185,7 +185,7 @@ const ShareExperiencePage = () => {
 
           {/* Images */}
           <div className="form-group">
-            <label>{t('photos')} ({t('max_3_images')})</label>
+            <label>{(t('photos') || (i18n.language === 'fr' ? 'Photos' : i18n.language === 'es' ? 'Fotos' : i18n.language === 'de' ? 'Fotos' : 'Photos'))} ({t('max_3_images') || (i18n.language === 'fr' ? 'Maximum 3 images' : i18n.language === 'es' ? 'Máximo 3 imágenes' : i18n.language === 'de' ? 'Maximal 3 Bilder' : 'Max 3 images')})</label>
             <div className="image-upload-section">
               {images.length < 3 && (
                 <label htmlFor="images" className="upload-btn">
