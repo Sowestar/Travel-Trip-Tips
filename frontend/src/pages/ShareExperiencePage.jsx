@@ -213,7 +213,7 @@ const ShareExperiencePage = () => {
               {errors.author_name && <span className="error-message">❌ {errors.author_name}</span>}
             </div>
             <div className="form-group">
-              <label htmlFor="author_email">{t('your_email')} ({t('optional')})</label>
+              <label htmlFor="author_email">{(t('your_email') || (i18n.language === 'fr' ? 'Votre email' : i18n.language === 'es' ? 'Tu correo electrónico' : i18n.language === 'de' ? 'Ihre E-Mail' : 'Your email'))} ({t('optional') || (i18n.language === 'fr' ? 'optionnel' : i18n.language === 'es' ? 'opcional' : i18n.language === 'de' ? 'optional' : 'optional')})</label>
               <input type="email" id="author_email" className={errors.author_email ? 'error' : ''} value={formData.author_email} onChange={(e) => { setFormData({...formData, author_email: e.target.value}); if (errors.author_email) setErrors({...errors, author_email: null}); }} placeholder="email@example.com" />
               {errors.author_email && <span className="error-message">❌ {errors.author_email}</span>}
             </div>
