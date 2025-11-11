@@ -45,14 +45,16 @@ const ActivityCard = ({
     <Card className="overflow-hidden hover:shadow-lg transition-shadow">
       {/* Image with overlay badges */}
       <div className="relative">
-        <img
-          src={activity.image_url}
-          alt={activity.title}
-          className="w-full h-48 object-cover"
-          onError={(e) => {
-            e.target.src = `https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=300&fit=crop`;
-          }}
-        />
+        <a href={`/activity/${activity.id}`}>
+          <img
+            src={activity.image_url}
+            alt={activity.title}
+            className="w-full h-48 object-cover"
+            onError={(e) => {
+              e.target.src = `https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=300&fit=crop`;
+            }}
+          />
+        </a>
         
         {/* Premium badges overlay */}
         <div className="absolute top-2 left-2 flex flex-col gap-1">
