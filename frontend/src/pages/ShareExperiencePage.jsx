@@ -31,6 +31,12 @@ const ShareExperiencePage = () => {
 
   useEffect(() => { setFormData((prev) => ({ ...prev, language: i18n.language })); }, [i18n.language]);
 
+  // When UI language changes, sync form language and reset validation messages so nothing stays in old language
+  useEffect(() => {
+    setFormData((prev) => ({ ...prev, language: i18n.language }));
+    setErrors({});
+  }, [i18n.language]);
+
   useEffect(() => { const loadUserStatus = async () => { try { const res = await axios.get(`${API}/api/credits/balance/${userSession}`); setUserStatus({ is_premium: !!res.data.is_premium, ttt_balance: res.data.ttt_balance || 0 }); } catch (e) { setUserStatus({ is_premium: false, ttt_balance: 0 }); } }; if (userSession) loadUserStatus(); }, [userSession, API]);
 
   const [formData, setFormData] = useState({ title: '', language: i18n.language || 'fr', destination: '', category: '', content: '', author_name: '', author_email: '' });
