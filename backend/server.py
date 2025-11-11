@@ -4966,6 +4966,140 @@ async def translate_text(text: str, target_language: str = "fr"):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+
+# ================================
+# Activity Detail Immersive Endpoint
+# ================================
+@api_router.get("/activities/{activity_id}")
+async def get_activity_detail(activity_id: str, language: str = "fr"):
+    """Return standardized activity JSON for immersive page. Optionally translates fields to requested language.
+    Expected schema keys: id, name, images, category, subcategory, city, country, lat, lng, price, duration, opening_hours, ratings, affiliate_links
+    """
+    try:
+        # Try primary collection
+        doc = await db.activities.find_one({"id": activity_id})
+        # Fallback alternate collections if needed
+        if not doc:
+            doc = await db.activity_details.find_one({"id": activity_id})
+        if not doc:
+            raise HTTPException(status_code=404, detail="Activity not found")
+
+        # Normalize fields
+        def pick(*keys):
+            return {k: doc.get(k) for k in keys if k in doc}
+
+        # Images normalization
+        images = []
+        if isinstance(doc.get("images"), list):
+            images = [u for u in doc.get("images") if isinstance(u, str)]
+        elif doc.get("image_url"):
+            images = [doc.get("image_url")]
+
+        # Coordinates
+        lat = doc.get("lat")
+        lng = doc.get("lng")
+        if (lat is None or lng is None) and isinstance(doc.get("coordinates"), (list, tuple)) and len(doc.get("coordinates")) == 2:
+            lat, lng = doc["coordinates"][0], doc["coordinates"][1]
+
+        # Ratings
+        ratings = doc.get("ratings") or {}
+        if not ratings:
+            ratings = {
+                "tripadvisor": {
+                    "score": float(doc.get("tripadvisor_rating", 0.0)),
+                    "reviews": int(doc.get("tripadvisor_reviews", 0)),
+                    "url": doc.get("tripadvisor_url") or ""
+                },
+                "google": {
+                    "score": float(doc.get("google_rating", 0.0)),
+                    "reviews": int(doc.get("google_reviews", 0)),
+                    "url": doc.get("google_url") or ""
+                }
+            }
+
+        # Price
+        price = doc.get("price") or {}
+        if not price:
+            # Attempt to build from simple fields
+            val = doc.get("min_price") or doc.get("price_value")
+            cur = doc.get("currency") or "EUR"
+            price = {"value": float(val) if val is not None else 0.0, "currency": cur, "is_free": bool(doc.get("is_free", False)), "notes": doc.get("price_notes")}
+
+        # Build affiliate links using provided partner base and preferred format
+        act_id = doc.get("id") or activity_id
+        base_links = doc.get("affiliate_links") or {}
+        getyourguide_base = base_links.get("getyourguide") or "https://www.getyourguide.com/?partner_id=DRMNRGK&utm_medium=online_publisher&cmp=TTT"
+        viator_base = base_links.get("viator") or "https://www.viator.com/?pid=P00268279&mcid=42383&medium=link&medium_version=selector&campaign=TTT"
+        klook_base = base_links.get("klook") or "https://affiliate.klook.com/redirect?aid=98536&aff_adid=1123169&k_site=https%3A%2F%2Fwww.klook.com%2F"
+        suffix = f"&affid=TTT&activity_id={act_id}"
+        affiliate_links = {
+            "getyourguide": f"{getyourguide_base}{suffix}",
+            "viator": f"{viator_base}{suffix}",
+            "klook": f"{klook_base}{suffix}",
+        }
+
+        # Source language detection
+        source_lang = (doc.get("language") or doc.get("lang") or "en").split("-")[0]
+
+        # Prepare fields for translation
+        name = doc.get("name") or doc.get("title") or ""
+        category = doc.get("category") or ""
+        subcategory = doc.get("subcategory") or doc.get("sub_category") or ""
+        opening_hours = doc.get("opening_hours") or ""
+        price_notes = price.get("notes") or ""
+        description = doc.get("description") or ""
+
+        # Translate dynamic fields if different language requested
+        if language and language != source_lang:
+            try:
+                from services.translationService import translation_service
+                # Translate each field independently to preserve structure
+                name = await translation_service.translate_text(name, language, source_lang) if name else name
+                category = await translation_service.translate_text(category, language, source_lang) if category else category
+                subcategory = await translation_service.translate_text(subcategory, language, source_lang) if subcategory else subcategory
+                opening_hours = await translation_service.translate_text(opening_hours, language, source_lang) if opening_hours else opening_hours
+                price_notes = await translation_service.translate_text(price_notes, language, source_lang) if price_notes else price_notes
+                description = await translation_service.translate_text(description, language, source_lang) if description else description
+            except Exception as te:
+                # Non-blocking translation failure
+                logging.warning(f"Activity translation failed for {activity_id}: {te}")
+
+        # Rebuild price with translated notes
+        price_out = {
+            "value": float(price.get("value") or 0.0),
+            "currency": price.get("currency") or "EUR",
+            "is_free": bool(price.get("is_free", False)),
+            "notes": price_notes
+        }
+
+        # Build final JSON
+        payload = {
+            "id": act_id,
+            "name": name,
+            "images": images[:3],
+            "category": category,
+            "subcategory": subcategory,
+            "city": doc.get("city") or doc.get("destination_city") or "",
+            "country": doc.get("country") or doc.get("destination_country") or "",
+            "lat": float(lat) if lat is not None else None,
+            "lng": float(lng) if lng is not None else None,
+            "price": price_out,
+            "duration": doc.get("duration") or "",
+            "opening_hours": opening_hours,
+            "ratings": ratings,
+            "affiliate_links": affiliate_links,
+            # Optional description for immersive pitch (not in minimal schema but useful)
+            "description": description,
+            "language": language or source_lang
+        }
+
+        return payload
+    except HTTPException:
+        raise
+    except Exception as e:
+        logging.error(f"Error in get_activity_detail: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # Import and include blog routes
 from routes.blog import router as blog_router
 api_router.include_router(blog_router, prefix="/blog", tags=["blog"])
