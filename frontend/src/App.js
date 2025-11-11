@@ -38,6 +38,8 @@ import FeedbackModal from './components/ui/FeedbackModal';
 import SettingsModal from './components/SettingsModal';
 import EnhancedPremiumFilter from './components/ui/EnhancedPremiumFilter';
 import FilterSelectionComponent from './components/ui/FilterSelectionComponent';
+import ActivityDetailPage from './pages/ActivityDetailPage';
+
 import SimpleFilterModal from './components/ui/SimpleFilterModal';
 import OptimizedPremiumModal from './components/ui/OptimizedPremiumModal';
 import OptimizedTTTShopModal from './components/ui/OptimizedTTTShopModal';
