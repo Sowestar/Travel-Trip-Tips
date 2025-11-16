@@ -530,4 +530,4 @@ const ActivityDetailPage = () => {
   );
 };
 
-export default ActivityDetailPageNew;
+export default ActivityDetailPage;
