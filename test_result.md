@@ -344,9 +344,9 @@
 
   - task: "Enhanced Image Search System with Semantic Validation"
     implemented: true
-    working: "NA"
+    working: false
     file: "server.py, enhanced_image_search.py"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: false
     status_history:
@@ -356,6 +356,9 @@
         - working: "NA"
         - agent: "testing"
         - comment: "🔍 ENHANCED IMAGE SEARCH SYSTEM TESTING COMPLETED - PARTIALLY WORKING (2/4 tests passed, 50% success rate)! ✅ Test 1 - Génération d'activités avec nouveau système: ALL 5 critical verifications passed - each activity has 'images' field (list), 1-3 URLs per activity, all URLs point to Unsplash (images.unsplash.com), all URLs are HD quality (w=800 to w=1200), found Louvre activity with relevant image (not generic fallback photo-1488646953014). ✅ Test 2 - Validation de pertinence: Found 4 relevant museum activities, 1 using specific image, 3 still using generic fallback. ❌ Test 3 - Diversité des images: No activities with 3 images found (all activities have 1 image only). ❌ Enhanced logs verification: Expected logs ('🔍 Enhanced image search for:', '✅ Selected X validated images', 'Built N search queries') not found in supervisor logs. CRITICAL FINDINGS: ✅ Unsplash API key (vXUgRK_aBwljn2WHSbll0MM2K8ya2rOo97FYhE6xbOg) configured and working, ✅ Enhanced Image Search module functional (direct testing shows 0.3s response time), ✅ Some activities receive specific relevant images instead of generic fallback, ❌ System inconsistent - some activities still use generic fallback, ❌ No multiple images per activity (diversity requirement not met). CONCLUSION: Enhanced Image Search system is operational but needs optimization for consistency and multiple image generation."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL BUG IDENTIFIED - Enhanced Image Search returns IDENTICAL images for all activities! 🔍 DIAGNOSTIC COMPLET: Tested POST /api/generate-activities with Rome, Italie payload as requested in French review. PROBLEM CONFIRMED: All 3 activities (Colisée, Vatican, Trastevere) return SAME Photo ID 'photo-1624079576555-cc58a0d8fb7f'. ROOT CAUSE FOUND: Enhanced Image Search _extract_concepts() method only recognizes English keywords ('colosseum', 'museum', 'tour') but activity titles are in French ('Colisée', 'Visite', 'Balade'). Since no landmarks/activity types are extracted, ALL activities fall back to identical generic query 'culture Rome Italie authentic local', resulting in same image for all activities. COMPARISON: Old UnsplashService works correctly and returns different images per activity. SOLUTION NEEDED: Update _extract_concepts() to support French keywords or improve fallback query generation to include activity-specific terms. ✅ Titles are visible correctly. ✅ Unsplash URLs are accessible (HTTP 200). ❌ Photo IDs are identical (critical issue)."
 
 ## frontend:
   - task: "TTT Community Blog - Navigation back and navbar visibility"
