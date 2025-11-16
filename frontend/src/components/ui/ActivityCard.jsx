@@ -147,7 +147,7 @@ const ActivityCard = ({
               <div className="flex items-center gap-1">
                 <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                 <span className="text-sm font-medium">{activity.average_rating.toFixed(1)}</span>
-                <span className="text-xs text-gray-500">({activity.rating_count})</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400">({activity.rating_count})</span>
               </div>
             )}
           </div>
