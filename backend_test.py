@@ -8,7 +8,7 @@ import smtplib
 from unittest.mock import patch, MagicMock
 
 class TTTSystemTester:
-    def __init__(self, base_url="https://ttt-community-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://travel-buddy-177.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -915,7 +915,7 @@ class TTTSystemTester:
             return False
 
 class TripteaseAPITester:
-    def __init__(self, base_url="https://ttt-community-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://travel-buddy-177.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -4366,7 +4366,7 @@ def main():
 class TranslationStabilityTester:
     """Quick stability tester for backend endpoints after translation fixes"""
     
-    def __init__(self, base_url="https://ttt-community-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://travel-buddy-177.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -4609,7 +4609,7 @@ def main_stability():
     return 0 if success else 1
 
 class CulturalTipsTranslationTester:
-    def __init__(self, base_url="https://ttt-community-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://travel-buddy-177.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
