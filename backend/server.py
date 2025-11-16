@@ -3902,6 +3902,22 @@ async def generate_activities(request: GenerateActivitiesRequest):
         search_dict['search_date'] = search_dict['search_date'].isoformat()
         await db.search_history.insert_one(search_dict)
         
+        # 💾 CRITICAL: Save activities to database for detail page access
+        for activity in activities:
+            activity_dict = activity.dict()
+            activity_dict['user_session'] = user_session
+            activity_dict['destination'] = request.destination
+            activity_dict['created_at'] = datetime.now(timezone.utc).isoformat()
+            
+            # Save to activities collection (upsert to avoid duplicates)
+            await db.activities.update_one(
+                {"id": activity_dict["id"]},
+                {"$set": activity_dict},
+                upsert=True
+            )
+        
+        logging.info(f"✅ Saved {len(activities)} activities to database")
+        
         # 📊 Push analytics event
         await analytics_service.push_event(
             event_type="activity_search",
