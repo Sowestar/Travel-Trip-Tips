@@ -36,7 +36,7 @@
   transform: scale(1.05);
 }
 
-/* Title with 2 lines max - HIGHLY VISIBLE */
+/* Title with 2 lines max - ADAPTIVE TO LIGHT/DARK MODE */
 .activity-card-title {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -46,19 +46,34 @@
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.4;
-  color: #111827;
+  color: #111827; /* Dark text for light mode */
   margin-bottom: 12px;
   min-height: 56px; /* Ensure consistent height */
 }
 
 .activity-card-title a {
-  color: #111827;
+  color: #111827; /* Dark text for light mode */
   text-decoration: none;
 }
 
 .activity-card-title a:hover {
   color: #3b82f6;
   text-decoration: underline;
+}
+
+/* DARK MODE - Light text on dark background */
+@media (prefers-color-scheme: dark) {
+  .activity-card-title {
+    color: #f9fafb; /* Light text for dark mode */
+  }
+  
+  .activity-card-title a {
+    color: #f9fafb; /* Light text for dark mode */
+  }
+  
+  .activity-card-title a:hover {
+    color: #60a5fa; /* Lighter blue for dark mode */
+  }
 }
 
 /* Description with 3 lines max */
