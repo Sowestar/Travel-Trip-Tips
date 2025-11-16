@@ -49,17 +49,35 @@ const ActivityCard = ({
     navigate(`/activity/${activity.id}`, { state: { activity } });
   };
 
+  // Get unique image for this activity
+  const getActivityImage = () => {
+    // Priority 1: Use first image from images array (multiple validated images)
+    if (activity.images && Array.isArray(activity.images) && activity.images.length > 0) {
+      return activity.images[0];
+    }
+    
+    // Priority 2: Use single image_url
+    if (activity.image_url && !activity.image_url.includes('photo-1488646953014')) {
+      return activity.image_url;
+    }
+    
+    // Priority 3: Generate unique fallback based on activity details
+    const fallbackId = Math.abs(activity.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)) % 1000;
+    return `https://images.unsplash.com/photo-${fallbackId}?w=800&h=600&fit=crop&q=80`;
+  };
+
   return (
-    <Card className="overflow-hidden hover:shadow-lg transition-shadow">
+    <Card className="activity-card-enhanced">
       {/* Image with overlay badges */}
-      <div className="relative">
+      <div className="activity-card-image">
         <a href={`/activity/${activity.id}`} onClick={openDetail}>
           <img
-            src={activity.image_url}
+            src={getActivityImage()}
             alt={activity.title}
-            className="w-full h-48 object-cover"
             onError={(e) => {
-              e.target.src = `https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=300&fit=crop`;
+              // Fallback to a unique default image per activity
+              const fallbackId = Math.abs(activity.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)) % 100;
+              e.target.src = `https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&h=600&fit=crop&sig=${fallbackId}`;
             }}
           />
         </a>
