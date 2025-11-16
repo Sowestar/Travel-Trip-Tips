@@ -6,8 +6,9 @@ import { Badge } from "./badge";
 import { Button } from "./button";
 import { 
   Heart, Star, MapPin, Clock, ExternalLink, Share2, 
-  Crown, Sparkles, TreePine, Users, Award, Camera
+  Crown, Sparkles, TreePine, Users, Award, Camera, Ticket
 } from 'lucide-react';
+import './ActivityCard.css';
 
 const ActivityCard = ({ 
   activity, 
