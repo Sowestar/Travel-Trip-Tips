@@ -105,7 +105,7 @@
   }
 }
 
-/* Enhanced Affiliate Buttons */
+/* Enhanced Affiliate Buttons - ADAPTIVE */
 .affiliate-buttons-section {
   margin-top: 16px;
   padding-top: 16px;
@@ -113,6 +113,13 @@
   width: 100%;
   box-sizing: border-box;
   overflow: hidden;
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+  .affiliate-buttons-section {
+    border-top-color: #374151; /* Darker border for dark mode */
+  }
 }
 
 .affiliate-buttons-label {
