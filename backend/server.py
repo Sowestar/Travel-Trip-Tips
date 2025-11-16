@@ -3683,19 +3683,24 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 # Handle image results (now returns list of 1-3 images)
                 images = []
                 if isinstance(image_result, Exception):
-                    logging.warning(f"Image search failed for '{activity_data['title']}': {image_result}")
-                    # Fallback to single default image
-                    images = [f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}"]
+                    logging.warning(f"⚠️ Image search failed for '{activity_data['title']}': {image_result}")
+                    # Generate unique fallback per activity using title hash
+                    title_hash = abs(hash(activity_data['title'])) % 900 + 100  # Range 100-999
+                    images = [f"https://images.unsplash.com/photo-{title_hash}?w=800&q=80"]
+                    logging.info(f"🔄 Using fallback image with hash {title_hash}")
                 elif isinstance(image_result, list) and len(image_result) > 0:
                     # Enhanced search returned multiple validated images
                     images = image_result
                     logging.info(f"✅ {len(images)} validated images for '{activity_data['title']}'")
                 else:
-                    # Fallback
-                    images = [f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}"]
+                    # Fallback - generate unique image per activity
+                    logging.warning(f"⚠️ No images returned for '{activity_data['title']}', using smart fallback")
+                    title_hash = abs(hash(activity_data['title'])) % 900 + 100  # Range 100-999
+                    images = [f"https://images.unsplash.com/photo-{title_hash}?w=800&q=80"]
+                    logging.info(f"🔄 Using fallback image with hash {title_hash}")
                 
                 # Primary image for backward compatibility
-                image_url = images[0] if images else f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}"
+                image_url = images[0] if images else f"https://images.unsplash.com/photo-{abs(hash(activity_data['title'])) % 900 + 100}?w=800&q=80"
                 
                 # 🚀 Optimized link generation (no external calls)
                 activity_title_encoded = activity_data["title"].replace(" ", "%20")
