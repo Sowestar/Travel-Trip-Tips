@@ -1622,22 +1622,23 @@ async def get_adsense_config():
 # Dynamic Homepage - Inspiring destination photos
 @api_router.get("/inspiring-destinations")
 async def get_inspiring_destinations(count: int = 8, user_preferences: str = None):
-    """Get inspiring destination photos from Unsplash with city names"""
+    """Get inspiring destination photos - using pre-selected high-quality images for performance"""
     try:
-        # Premium users get personalized destinations
+        # Pre-selected high-quality Unsplash images for popular destinations
+        # This avoids API calls and provides instant response
         destinations = [
-            {"name": "Paris, France", "query": "paris eiffel tower"},
-            {"name": "Tokyo, Japan", "query": "tokyo skyline"},
-            {"name": "New York, USA", "query": "new york city"},
-            {"name": "London, UK", "query": "london big ben"},
-            {"name": "Barcelona, Spain", "query": "barcelona sagrada familia"},
-            {"name": "Rome, Italy", "query": "rome colosseum"},
-            {"name": "Sydney, Australia", "query": "sydney opera house"},
-            {"name": "Istanbul, Turkey", "query": "istanbul hagia sophia"},
-            {"name": "Cairo, Egypt", "query": "cairo pyramids"},
-            {"name": "Marrakech, Morocco", "query": "marrakech morocco"},
-            {"name": "Bali, Indonesia", "query": "bali indonesia temple"},
-            {"name": "Dubai, UAE", "query": "dubai burj khalifa"}
+            {"name": "Paris, France", "image_url": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80"},
+            {"name": "Tokyo, Japan", "image_url": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80"},
+            {"name": "New York, USA", "image_url": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80"},
+            {"name": "London, UK", "image_url": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80"},
+            {"name": "Barcelona, Spain", "image_url": "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&q=80"},
+            {"name": "Rome, Italy", "image_url": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80"},
+            {"name": "Sydney, Australia", "image_url": "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&q=80"},
+            {"name": "Istanbul, Turkey", "image_url": "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800&q=80"},
+            {"name": "Cairo, Egypt", "image_url": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=800&q=80"},
+            {"name": "Marrakech, Morocco", "image_url": "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=800&q=80"},
+            {"name": "Bali, Indonesia", "image_url": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80"},
+            {"name": "Dubai, UAE", "image_url": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80"}
         ]
         
         # Shuffle and select random destinations
@@ -1645,30 +1646,15 @@ async def get_inspiring_destinations(count: int = 8, user_preferences: str = Non
         random.shuffle(destinations)
         selected_destinations = destinations[:count]
         
-        inspiring_photos = []
-        
-        for dest in selected_destinations:
-            try:
-                # Get high-quality destination image
-                image_url = await unsplash_service.search_specific_image(
-                    dest["query"], 
-                    dest["name"].split(",")[0]
-                )
-                
-                inspiring_photos.append({
-                    "destination_name": dest["name"],
-                    "image_url": image_url,
-                    "clickable": True  # Can click to start planning this destination
-                })
-                
-            except Exception as e:
-                logging.error(f"Error fetching image for {dest['name']}: {e}")
-                # Use fallback image
-                inspiring_photos.append({
-                    "destination_name": dest["name"],
-                    "image_url": "https://images.unsplash.com/photo-1488646953014-85cb44e25828",
-                    "clickable": True
-                })
+        # Format response
+        inspiring_photos = [
+            {
+                "destination_name": dest["name"],
+                "image_url": dest["image_url"],
+                "clickable": True
+            }
+            for dest in selected_destinations
+        ]
         
         return {"inspiring_destinations": inspiring_photos}
         
