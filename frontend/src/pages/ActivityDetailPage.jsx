@@ -60,7 +60,7 @@ const useEcbRates = () => {
   return rates;
 };
 
-const ActivityDetailPageNew = () => {
+const ActivityDetailPage = () => {
   const { id } = useParams();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
