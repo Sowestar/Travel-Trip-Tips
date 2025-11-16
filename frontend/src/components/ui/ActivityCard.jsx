@@ -158,8 +158,8 @@ const ActivityCard = ({
         </div>
       </CardHeader>
 
-      <CardContent className="pt-0">
-        <p className="text-sm text-gray-600 mb-4 line-clamp-3">
+      <CardContent className="activity-card-content pt-0">
+        <p className="activity-card-description">
           {activity.description}
         </p>
 
