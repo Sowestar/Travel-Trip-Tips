@@ -3731,7 +3731,8 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     title=activity_data["title"],
                     description=activity_data["description"],
                     category=activity_data["category"],
-                    image_url=image_url,
+                    image_url=image_url,  # Primary image
+                    images=images,  # 1-3 validated HD images
                     city=request.destination.split(",")[0].strip(),
                     country=request.destination.split(",")[-1].strip() if "," in request.destination else request.destination,
                     coordinates=activity_data["coordinates"],
