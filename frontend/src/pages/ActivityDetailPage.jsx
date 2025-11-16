@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import NavigationBar from '../components/NavigationBar';
 import AdSenseBlock from '../components/ui/AdSenseBlock';
+import './ActivityDetailPage.css';
 
 const API = process.env.REACT_APP_BACKEND_URL + '/api';
 
