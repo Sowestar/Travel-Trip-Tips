@@ -555,15 +555,15 @@ const ActivityDetailPagePremium = () => {
           </section>
         )}
 
-        {/* DESCRIPTION */}
+        {/* ENHANCED DESCRIPTION */}
         {activity.description && (
-          <section className="description-section-premium">
+          <section className="description-section-premium enhanced">
             <h2 className="section-title-premium">
               {tKey(t, i18n, 'about', { fr: 'À propos', en: 'About', es: 'Acerca de', de: 'Über' })}
             </h2>
-            <div className="description-text-premium">
-              {activity.description.split('\n').map((para, idx) => (
-                <p key={idx}>{para}</p>
+            <div className="description-text-premium enhanced-text">
+              {activity.description.split('\n\n').map((para, idx) => (
+                para.trim() && <p key={idx} className="description-paragraph">{para}</p>
               ))}
             </div>
           </section>
