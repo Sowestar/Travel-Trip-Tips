@@ -5384,10 +5384,22 @@ def main_cultural():
     success = tester.run_cultural_tips_translation_tests()
     return 0 if success else 1
 
+def main_review():
+    """Main function for generate-activities review tests"""
+    print("🎯 RUNNING GENERATE-ACTIVITIES ENDPOINT TESTING AS REQUESTED IN REVIEW")
+    print("=" * 80)
+    
+    review_tester = GenerateActivitiesReviewTester()
+    review_success = review_tester.run_generate_activities_review_tests()
+    
+    return 0 if review_success else 1
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "stability":
         sys.exit(main_stability())
     elif len(sys.argv) > 1 and sys.argv[1] == "cultural":
         sys.exit(main_cultural())
+    elif len(sys.argv) > 1 and sys.argv[1] == "review":
+        sys.exit(main_review())
     else:
         sys.exit(main())
