@@ -9,13 +9,20 @@
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  background: white; /* Force white background in light mode */
+  background: white !important; /* Force white background in light mode */
 }
 
-/* DARK MODE - Dark card background */
+/* DARK MODE VIA CLASS */
+.dark .activity-card-enhanced,
+:is(.dark .activity-card-enhanced) {
+  background: #1f2937 !important; /* Dark gray background - FORCED */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* DARK MODE VIA MEDIA QUERY */
 @media (prefers-color-scheme: dark) {
   .activity-card-enhanced {
-    background: #1f2937; /* Dark gray background */
+    background: #1f2937 !important; /* Dark gray background */
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   }
 }
