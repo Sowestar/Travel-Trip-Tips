@@ -7,7 +7,8 @@ class ContentModerationService:
     """Service for content moderation using OpenAI Moderation API and blacklist."""
     
     def __init__(self):
-        self.client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
+        api_key = os.getenv('OPENAI_API_KEY', 'sk-placeholder')  # Placeholder to avoid startup error
+        self.client = OpenAI(api_key=api_key) if api_key and api_key != 'sk-placeholder' else None
         self.bad_words = self._load_bad_words()
     
     def _load_bad_words(self) -> list:
