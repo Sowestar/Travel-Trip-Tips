@@ -256,7 +256,6 @@ const ActivityCard = ({
               <span className="affiliate-button-icon">✈️</span>
               <span className="affiliate-button-text">Klook</span>
             </a>
-            </a>
           </div>
         </div>
       </CardContent>
