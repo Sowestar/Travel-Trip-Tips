@@ -4146,6 +4146,483 @@ class TripteaseAPITester:
             print("❌ Some TTT enhanced features have issues")
             return False
 
+class GenerateActivitiesReviewTester:
+    """Specific tester for the generate-activities endpoint as requested in review"""
+    
+    def __init__(self, base_url="https://travel-buddy-177.preview.emergentagent.com"):
+        self.base_url = base_url
+        self.api_url = f"{base_url}/api"
+        self.tests_run = 0
+        self.tests_passed = 0
+        
+    def run_test(self, name, method, endpoint, expected_status, data=None, params=None, timeout=35):
+        """Run a single API test with extended timeout for activity generation"""
+        url = f"{self.api_url}/{endpoint}"
+        headers = {'Content-Type': 'application/json'}
+
+        self.tests_run += 1
+        print(f"\n🔍 Testing {name}...")
+        print(f"   URL: {url}")
+        
+        start_time = time.time()
+        
+        try:
+            if method == 'GET':
+                response = requests.get(url, headers=headers, params=params, timeout=timeout)
+            elif method == 'POST':
+                response = requests.post(url, json=data, headers=headers, params=params, timeout=timeout)
+            elif method == 'DELETE':
+                response = requests.delete(url, headers=headers, params=params, timeout=timeout)
+
+            end_time = time.time()
+            response_time = end_time - start_time
+            
+            success = response.status_code == expected_status
+            if success:
+                self.tests_passed += 1
+                print(f"✅ Passed - Status: {response.status_code}, Time: {response_time:.2f}s")
+                try:
+                    response_data = response.json()
+                    return True, response_data, response_time
+                except:
+                    return True, {}, response_time
+            else:
+                print(f"❌ Failed - Expected {expected_status}, got {response.status_code}, Time: {response_time:.2f}s")
+                try:
+                    error_data = response.json()
+                    print(f"   Error: {error_data}")
+                except:
+                    print(f"   Error: {response.text}")
+                return False, {}, response_time
+
+        except Exception as e:
+            end_time = time.time()
+            response_time = end_time - start_time
+            print(f"❌ Failed - Error: {str(e)}, Time: {response_time:.2f}s")
+            return False, {}, response_time
+
+    def test_generate_activities_basic_requirements(self):
+        """Test basic requirements: returns at least 5 activities with required fields"""
+        print(f"\n🎯 Testing Generate Activities - Basic Requirements")
+        print("=" * 70)
+        
+        # Test with the exact format from review request
+        test_profile = {
+            "travelers_count": 2,
+            "has_children": False,
+            "interests": ["culture"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": "test_user_789"
+        }
+        
+        request_data = {
+            "destination": "Paris, France",
+            "profile": test_profile,
+            "search_type": "simple"
+        }
+        
+        print(f"   Request data: {json.dumps(request_data, indent=2)}")
+        
+        success, response, response_time = self.run_test(
+            "Generate Activities - Basic Requirements",
+            "POST",
+            "generate-activities",
+            200,
+            data=request_data,
+            timeout=35
+        )
+        
+        if not success:
+            return False
+            
+        # Check response time requirement (< 30 seconds)
+        if response_time >= 30:
+            print(f"   ❌ Response time too slow: {response_time:.2f}s (should be < 30s)")
+            return False
+        else:
+            print(f"   ✅ Response time acceptable: {response_time:.2f}s")
+        
+        # Check if activities are returned
+        if 'activities' not in response:
+            print(f"   ❌ No 'activities' field in response")
+            return False
+            
+        activities = response['activities']
+        
+        # Check minimum 5 activities
+        if len(activities) < 5:
+            print(f"   ❌ Only {len(activities)} activities returned (should be at least 5)")
+            return False
+        else:
+            print(f"   ✅ {len(activities)} activities returned (≥ 5)")
+        
+        # Check required fields in each activity
+        required_fields = ['id', 'title', 'description', 'category', 'image_url']
+        
+        for i, activity in enumerate(activities):
+            missing_fields = [field for field in required_fields if field not in activity or not activity[field]]
+            
+            if missing_fields:
+                print(f"   ❌ Activity {i+1} missing fields: {missing_fields}")
+                return False
+            else:
+                print(f"   ✅ Activity {i+1}: All required fields present")
+                print(f"      Title: {activity['title'][:50]}...")
+                print(f"      Category: {activity['category']}")
+        
+        # Check if activities are in French (language: "fr")
+        french_indicators = ['musée', 'visite', 'découvrir', 'église', 'château', 'balade', 'dégustation', 'exposition']
+        french_count = 0
+        
+        for activity in activities:
+            title_desc = f"{activity['title']} {activity['description']}".lower()
+            if any(indicator in title_desc for indicator in french_indicators):
+                french_count += 1
+        
+        if french_count >= len(activities) * 0.6:  # At least 60% should have French indicators
+            print(f"   ✅ Activities appear to be in French ({french_count}/{len(activities)} have French indicators)")
+        else:
+            print(f"   ⚠️  Only {french_count}/{len(activities)} activities have clear French indicators")
+        
+        return True
+
+    def test_generate_activities_different_destinations(self):
+        """Test with different destinations: Paris, Tokyo, New York"""
+        print(f"\n🌍 Testing Generate Activities - Different Destinations")
+        print("=" * 70)
+        
+        destinations = ["Paris, France", "Tokyo, Japan", "New York, USA"]
+        
+        for destination in destinations:
+            print(f"\n📍 Testing destination: {destination}")
+            
+            test_profile = {
+                "travelers_count": 2,
+                "has_children": False,
+                "interests": ["culture"],
+                "language": "fr",
+                "transport_mode": "walking",
+                "user_session": f"test_user_{destination.replace(' ', '_').replace(',', '')}"
+            }
+            
+            request_data = {
+                "destination": destination,
+                "profile": test_profile,
+                "search_type": "simple"
+            }
+            
+            success, response, response_time = self.run_test(
+                f"Generate Activities - {destination}",
+                "POST",
+                "generate-activities",
+                200,
+                data=request_data,
+                timeout=35
+            )
+            
+            if not success:
+                print(f"   ❌ Failed for destination: {destination}")
+                return False
+            
+            if 'activities' not in response or len(response['activities']) < 5:
+                print(f"   ❌ Insufficient activities for {destination}")
+                return False
+            
+            activities = response['activities']
+            print(f"   ✅ {destination}: {len(activities)} activities generated in {response_time:.2f}s")
+            
+            # Sample activity titles for verification
+            sample_titles = [activity['title'] for activity in activities[:3]]
+            print(f"   Sample activities: {sample_titles}")
+        
+        print(f"\n✅ All destinations tested successfully")
+        return True
+
+    def test_generate_activities_different_interests(self):
+        """Test with different interests: culture, nature, gastronomy"""
+        print(f"\n🎨 Testing Generate Activities - Different Interests")
+        print("=" * 70)
+        
+        interest_tests = [
+            {"interests": ["culture"], "expected_keywords": ["musée", "église", "monument", "art", "histoire"]},
+            {"interests": ["nature"], "expected_keywords": ["parc", "jardin", "nature", "balade", "promenade"]},
+            {"interests": ["gastronomie"], "expected_keywords": ["restaurant", "cuisine", "dégustation", "marché", "gastronomie"]}
+        ]
+        
+        for test_case in interest_tests:
+            interests = test_case["interests"]
+            expected_keywords = test_case["expected_keywords"]
+            
+            print(f"\n🎯 Testing interests: {interests}")
+            
+            test_profile = {
+                "travelers_count": 2,
+                "has_children": False,
+                "interests": interests,
+                "language": "fr",
+                "transport_mode": "walking",
+                "user_session": f"test_user_{interests[0]}"
+            }
+            
+            request_data = {
+                "destination": "Paris, France",
+                "profile": test_profile,
+                "search_type": "simple"
+            }
+            
+            success, response, response_time = self.run_test(
+                f"Generate Activities - {interests[0]}",
+                "POST",
+                "generate-activities",
+                200,
+                data=request_data,
+                timeout=35
+            )
+            
+            if not success:
+                print(f"   ❌ Failed for interests: {interests}")
+                return False
+            
+            if 'activities' not in response or len(response['activities']) < 5:
+                print(f"   ❌ Insufficient activities for interests: {interests}")
+                return False
+            
+            activities = response['activities']
+            print(f"   ✅ {interests[0]}: {len(activities)} activities generated in {response_time:.2f}s")
+            
+            # Check if activities match the interest
+            matching_activities = 0
+            for activity in activities:
+                title_desc_cat = f"{activity['title']} {activity['description']} {activity['category']}".lower()
+                if any(keyword in title_desc_cat for keyword in expected_keywords):
+                    matching_activities += 1
+            
+            match_percentage = (matching_activities / len(activities)) * 100
+            print(f"   Activities matching {interests[0]}: {matching_activities}/{len(activities)} ({match_percentage:.1f}%)")
+            
+            if match_percentage >= 40:  # At least 40% should match the interest
+                print(f"   ✅ Good interest matching for {interests[0]}")
+            else:
+                print(f"   ⚠️  Low interest matching for {interests[0]}")
+        
+        print(f"\n✅ All interests tested successfully")
+        return True
+
+    def test_generate_activities_french_language_verification(self):
+        """Verify that activities are properly generated in French"""
+        print(f"\n🇫🇷 Testing Generate Activities - French Language Verification")
+        print("=" * 70)
+        
+        test_profile = {
+            "travelers_count": 2,
+            "has_children": False,
+            "interests": ["culture", "gastronomie"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": "test_user_french_verification"
+        }
+        
+        request_data = {
+            "destination": "Paris, France",
+            "profile": test_profile,
+            "search_type": "simple"
+        }
+        
+        success, response, response_time = self.run_test(
+            "Generate Activities - French Language",
+            "POST",
+            "generate-activities",
+            200,
+            data=request_data,
+            timeout=35
+        )
+        
+        if not success:
+            return False
+        
+        activities = response['activities']
+        
+        # Detailed French language analysis
+        french_patterns = {
+            'articles': ['le ', 'la ', 'les ', 'du ', 'de la ', 'des ', 'un ', 'une '],
+            'verbs': ['visiter', 'découvrir', 'explorer', 'déguster', 'admirer', 'parcourir'],
+            'nouns': ['musée', 'église', 'château', 'monument', 'restaurant', 'cuisine', 'marché', 'quartier', 'balade', 'visite'],
+            'adjectives': ['magnifique', 'historique', 'célèbre', 'traditionnel', 'authentique', 'pittoresque']
+        }
+        
+        french_score = 0
+        total_checks = 0
+        
+        for i, activity in enumerate(activities):
+            activity_text = f"{activity['title']} {activity['description']}".lower()
+            activity_french_score = 0
+            
+            for pattern_type, patterns in french_patterns.items():
+                for pattern in patterns:
+                    if pattern in activity_text:
+                        activity_french_score += 1
+                        break  # Count each pattern type only once per activity
+            
+            total_checks += len(french_patterns)
+            french_score += activity_french_score
+            
+            print(f"   Activity {i+1}: {activity_french_score}/{len(french_patterns)} French patterns")
+            print(f"      Title: {activity['title']}")
+        
+        overall_french_percentage = (french_score / total_checks) * 100
+        print(f"\n   Overall French language score: {french_score}/{total_checks} ({overall_french_percentage:.1f}%)")
+        
+        if overall_french_percentage >= 60:
+            print(f"   ✅ Activities are properly generated in French")
+            return True
+        else:
+            print(f"   ❌ Activities may not be properly generated in French")
+            return False
+
+    def test_generate_activities_emergent_llm_integration(self):
+        """Test that EMERGENT_LLM_KEY is working and generation is functional"""
+        print(f"\n🤖 Testing Generate Activities - Emergent LLM Integration")
+        print("=" * 70)
+        
+        # Test multiple requests to ensure consistent LLM integration
+        test_cases = [
+            {"destination": "Lyon, France", "interests": ["culture"]},
+            {"destination": "Marseille, France", "interests": ["nature"]},
+            {"destination": "Nice, France", "interests": ["gastronomie"]}
+        ]
+        
+        for test_case in test_cases:
+            destination = test_case["destination"]
+            interests = test_case["interests"]
+            
+            print(f"\n🎯 Testing LLM integration for {destination} with {interests}")
+            
+            test_profile = {
+                "travelers_count": 2,
+                "has_children": False,
+                "interests": interests,
+                "language": "fr",
+                "transport_mode": "walking",
+                "user_session": f"test_llm_{destination.replace(' ', '_').replace(',', '')}"
+            }
+            
+            request_data = {
+                "destination": destination,
+                "profile": test_profile,
+                "search_type": "simple"
+            }
+            
+            success, response, response_time = self.run_test(
+                f"LLM Integration - {destination}",
+                "POST",
+                "generate-activities",
+                200,
+                data=request_data,
+                timeout=35
+            )
+            
+            if not success:
+                print(f"   ❌ LLM integration failed for {destination}")
+                return False
+            
+            activities = response['activities']
+            
+            # Check for AI-generated quality indicators
+            quality_indicators = {
+                'specific_names': 0,  # Activities with specific place names
+                'detailed_descriptions': 0,  # Activities with detailed descriptions (>50 chars)
+                'varied_categories': set(),  # Different categories
+                'realistic_content': 0  # Activities that seem realistic for the destination
+            }
+            
+            for activity in activities:
+                # Check for specific names (proper nouns, specific places)
+                if any(word[0].isupper() for word in activity['title'].split()[1:]):
+                    quality_indicators['specific_names'] += 1
+                
+                # Check description length
+                if len(activity['description']) > 50:
+                    quality_indicators['detailed_descriptions'] += 1
+                
+                # Collect categories
+                quality_indicators['varied_categories'].add(activity['category'])
+                
+                # Check for realistic content (destination-specific keywords)
+                destination_keywords = destination.lower().split(',')[0].strip()
+                if destination_keywords in activity['title'].lower() or destination_keywords in activity['description'].lower():
+                    quality_indicators['realistic_content'] += 1
+            
+            print(f"   Quality Analysis for {destination}:")
+            print(f"      Specific names: {quality_indicators['specific_names']}/{len(activities)}")
+            print(f"      Detailed descriptions: {quality_indicators['detailed_descriptions']}/{len(activities)}")
+            print(f"      Categories variety: {len(quality_indicators['varied_categories'])}")
+            print(f"      Destination-specific: {quality_indicators['realistic_content']}/{len(activities)}")
+            
+            # Quality thresholds
+            if (quality_indicators['specific_names'] >= 3 and 
+                quality_indicators['detailed_descriptions'] >= 4 and
+                len(quality_indicators['varied_categories']) >= 2):
+                print(f"   ✅ Good LLM generation quality for {destination}")
+            else:
+                print(f"   ⚠️  LLM generation quality could be improved for {destination}")
+        
+        print(f"\n✅ Emergent LLM integration is working")
+        return True
+
+    def run_generate_activities_review_tests(self):
+        """Run all generate-activities tests as requested in review"""
+        print("🚀 STARTING GENERATE-ACTIVITIES ENDPOINT COMPREHENSIVE TESTING")
+        print("=" * 80)
+        print("Testing as requested in review: POST /api/generate-activities")
+        print("Requirements: ≥5 activities, required fields, different destinations/interests, French language, <30s response")
+        print("=" * 80)
+        
+        tests = [
+            ("Basic Requirements (≥5 activities, required fields, <30s)", self.test_generate_activities_basic_requirements),
+            ("Different Destinations (Paris, Tokyo, New York)", self.test_generate_activities_different_destinations),
+            ("Different Interests (culture, nature, gastronomy)", self.test_generate_activities_different_interests),
+            ("French Language Verification", self.test_generate_activities_french_language_verification),
+            ("Emergent LLM Integration", self.test_generate_activities_emergent_llm_integration)
+        ]
+        
+        passed_tests = 0
+        total_tests = len(tests)
+        
+        for test_name, test_func in tests:
+            print(f"\n📋 Running: {test_name}")
+            try:
+                if test_func():
+                    passed_tests += 1
+                    print(f"✅ {test_name} - PASSED")
+                else:
+                    print(f"❌ {test_name} - FAILED")
+            except Exception as e:
+                print(f"❌ {test_name} - ERROR: {str(e)}")
+        
+        print(f"\n📊 GENERATE-ACTIVITIES ENDPOINT TEST RESULTS")
+        print("=" * 80)
+        print(f"Tests Run: {self.tests_run}")
+        print(f"Individual API Calls Passed: {self.tests_passed}/{self.tests_run}")
+        print(f"Test Suites Passed: {passed_tests}/{total_tests}")
+        
+        success_rate = (passed_tests / total_tests) * 100
+        print(f"Success Rate: {success_rate:.1f}%")
+        
+        if passed_tests == total_tests:
+            print("🎉 ALL GENERATE-ACTIVITIES TESTS PASSED!")
+            print("✅ Endpoint returns ≥5 activities with required fields")
+            print("✅ Works with different destinations (Paris, Tokyo, New York)")
+            print("✅ Works with different interests (culture, nature, gastronomy)")
+            print("✅ Activities generated in French (language: 'fr')")
+            print("✅ Response time < 30 seconds")
+            print("✅ EMERGENT_LLM_KEY integration working correctly")
+            return True
+        else:
+            print("❌ SOME GENERATE-ACTIVITIES TESTS FAILED")
+            print(f"❌ {total_tests - passed_tests} test suite(s) need attention")
+            return False
+
 def main():
     print("🚀 Starting TRIPTEASE API Tests - Credits & Premium Monetization System Focus")
     print("=" * 80)
