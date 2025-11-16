@@ -195,16 +195,20 @@
 /* Button text */
 .affiliate-button-text {
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  text-align: center;
 }
 
 /* External link icon */
 .affiliate-button-external {
-  width: 14px;
-  height: 14px;
-  opacity: 0.6;
-  margin-left: auto;
+  width: 12px;
+  height: 12px;
+  opacity: 0.5;
+  flex-shrink: 0;
 }
 
 /* Metadata badges */
