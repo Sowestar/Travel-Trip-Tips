@@ -107,15 +107,15 @@ const ActivityCard = ({
         </div>
 
         {/* Distance and duration overlay */}
-        <div className="absolute top-2 right-2 flex flex-col gap-1">
-          <Badge variant="secondary" className="bg-black/70 text-white text-xs">
-            <MapPin className="h-3 w-3 mr-1" />
-            {activity.distance_from_center}km
-          </Badge>
-          <Badge variant="secondary" className="bg-black/70 text-white text-xs">
-            <Clock className="h-3 w-3 mr-1" />
-            {Math.floor(activity.duration_minutes / 60)}h{activity.duration_minutes % 60 > 0 ? Math.floor(activity.duration_minutes % 60) : ''}
-          </Badge>
+        <div className="activity-metadata">
+          <div className="metadata-badge">
+            <MapPin className="metadata-badge-icon" />
+            <span>{activity.distance_from_center}km</span>
+          </div>
+          <div className="metadata-badge">
+            <Clock className="metadata-badge-icon" />
+            <span>{Math.floor(activity.duration_minutes / 60)}h{activity.duration_minutes % 60 > 0 ? Math.floor(activity.duration_minutes % 60) : ''}</span>
+          </div>
         </div>
 
         {/* Favorite button - More visible */}
