@@ -3679,17 +3679,22 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 activity_data = activity_info['data']
                 distance = activity_info['distance']
                 
-                # Handle image result (could be exception)
+                # Handle image results (now returns list of 1-3 images)
+                images = []
                 if isinstance(image_result, Exception):
                     logging.warning(f"Image search failed for '{activity_data['title']}': {image_result}")
-                    image_url = f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}"
+                    # Fallback to single default image
+                    images = [f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}"]
+                elif isinstance(image_result, list) and len(image_result) > 0:
+                    # Enhanced search returned multiple validated images
+                    images = image_result
+                    logging.info(f"✅ {len(images)} validated images for '{activity_data['title']}'")
                 else:
-                    image_url = image_result
-                    # Add cache-busting for successful results
-                    if "?" not in image_url:
-                        image_url += f"?v={int(time.time())}"
-                    elif 'v=' not in image_url and 'cb=' not in image_url:
-                        image_url += f"&v={int(time.time())}"
+                    # Fallback
+                    images = [f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}"]
+                
+                # Primary image for backward compatibility
+                image_url = images[0] if images else f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}"
                 
                 # 🚀 Optimized link generation (no external calls)
                 activity_title_encoded = activity_data["title"].replace(" ", "%20")
