@@ -55,33 +55,49 @@
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.4;
-  color: #111827; /* Dark text for light mode */
+  color: #111827 !important; /* Dark text for light mode - FORCED */
   margin-bottom: 12px;
   min-height: 56px; /* Ensure consistent height */
 }
 
 .activity-card-title a {
-  color: #111827; /* Dark text for light mode */
+  color: #111827 !important; /* Dark text for light mode - FORCED */
   text-decoration: none;
 }
 
 .activity-card-title a:hover {
-  color: #3b82f6;
+  color: #3b82f6 !important;
   text-decoration: underline;
 }
 
-/* DARK MODE - Light text on dark background */
+/* DARK MODE VIA CLASS (Tailwind/Framework) */
+.dark .activity-card-title,
+:is(.dark .activity-card-title) {
+  color: #f9fafb !important; /* Light text for dark mode - FORCED */
+}
+
+.dark .activity-card-title a,
+:is(.dark .activity-card-title a) {
+  color: #f9fafb !important; /* Light text for dark mode - FORCED */
+}
+
+.dark .activity-card-title a:hover,
+:is(.dark .activity-card-title a:hover) {
+  color: #60a5fa !important; /* Lighter blue for dark mode - FORCED */
+}
+
+/* DARK MODE VIA MEDIA QUERY (System preference) */
 @media (prefers-color-scheme: dark) {
   .activity-card-title {
-    color: #f9fafb; /* Light text for dark mode */
+    color: #f9fafb !important; /* Light text for dark mode */
   }
   
   .activity-card-title a {
-    color: #f9fafb; /* Light text for dark mode */
+    color: #f9fafb !important; /* Light text for dark mode */
   }
   
   .activity-card-title a:hover {
-    color: #60a5fa; /* Lighter blue for dark mode */
+    color: #60a5fa !important; /* Lighter blue for dark mode */
   }
 }
 
