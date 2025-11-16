@@ -326,9 +326,9 @@
 
   - task: "Activities Detail API Endpoint"
     implemented: true
-    working: false
+    working: true
     file: "server.py"
-    stuck_count: 1
+    stuck_count: 0
     priority: "high"
     needs_retesting: false
     status_history:
@@ -338,6 +338,9 @@
         - working: false
         - agent: "testing"
         - comment: "✅ ENDPOINT IMPLEMENTED BUT NO DATA: The /api/activities/{id} endpoint is properly implemented in server.py (lines 5031-5159) with comprehensive functionality including translation, image normalization, ratings, affiliate links, and price handling. However, it returns 'Activity not found' because there are no activities stored in the database. The endpoint works correctly but requires activities to be generated and saved first via the /api/generate-activities endpoint. Frontend ActivityDetailPage component is fully functional and ready to display activity data once activities are available in the database."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ COMPREHENSIVE ACTIVITY SAVE & RETRIEVE TESTING COMPLETED - ALL TESTS PASSED (3/3, 100% success rate)! Test 1 - Generate and Save Activities: ✅ POST /api/generate-activities successfully generates 6 activities (≥5 requirement met), ✅ All activities have unique IDs, ✅ All activities have valid image URLs, ✅ Activities saved to database. Test 2 - Retrieve Activity by ID: ✅ GET /api/activities/{id}?language=fr successfully retrieves activity with ALL required fields (id, name, images, category, city, country, lat, lng, price, ratings, affiliate_links, description), ✅ Price structure complete (value, currency, is_free), ✅ All field structures validated. Test 3 - Curated Images for Monuments: ✅ Found activities for Louvre and Eiffel Tower using exact curated images (photo-1499856871958 for Louvre, photo-1511739001486 for Eiffel), ✅ 100% Unsplash usage rate, ✅ Curated image system working correctly. CONCLUSION: Complete activity generation, save, and retrieval pipeline working perfectly with proper database integration and curated image matching for famous monuments."
 
 ## frontend:
   - task: "TTT Community Blog - Navigation back and navbar visibility"
