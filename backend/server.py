@@ -340,6 +340,7 @@ COUNTRY_NAMES = {
 }
 
 import random
+from enhanced_image_search import EnhancedImageSearch
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
