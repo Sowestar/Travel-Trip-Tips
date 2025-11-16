@@ -133,12 +133,12 @@ const ActivityCard = ({
         </Button>
       </div>
 
-      <CardHeader className="activity-card-content pb-3">
-        <div className="activity-card-title">
-          <a href={`/activity/${activity.id}`} onClick={openDetail} className="hover:underline">
+      <CardHeader className="pb-3 px-4 pt-4">
+        <CardTitle className="text-lg font-bold line-clamp-2 mb-2" style={{ minHeight: '56px' }}>
+          <a href={`/activity/${activity.id}`} onClick={openDetail} className="hover:underline text-gray-900">
             {activity.title}
           </a>
-        </div>
+        </CardTitle>
         
         {/* Rating and category */}
         <div className="flex items-center justify-between">
