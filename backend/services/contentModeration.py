@@ -91,6 +91,13 @@ class ContentModerationService:
     async def _check_openai_moderation(self, content: str) -> Dict:
         """Check content using OpenAI Moderation API."""
         try:
+            # If OpenAI client is not initialized, return not flagged
+            if not self.client:
+                return {
+                    'flagged': False,
+                    'categories': {}
+                }
+            
             response = self.client.moderations.create(
                 input=content,
                 model="omni-moderation-latest"
