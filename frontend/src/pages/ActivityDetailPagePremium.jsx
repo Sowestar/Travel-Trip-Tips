@@ -378,70 +378,144 @@ const ActivityDetailPagePremium = () => {
       {/* MAIN CONTENT */}
       <div className="content-premium">
         
-        {/* LOCATION BLOCK */}
-        <section className="location-section-premium">
+        {/* NAVIGATION BLOCK - Y ALLER FACILEMENT */}
+        {activity.coordinates && activity.coordinates.length >= 2 && (
+          <section className="navigation-section-premium">
+            <h2 className="section-title-premium">
+              <Navigation className="icon" />
+              {tKey(t, i18n, 'easy_access', { fr: 'Y aller facilement', en: 'Easy access', es: 'Cómo llegar', de: 'Einfacher Zugang' })}
+            </h2>
+            
+            <div className="static-map-preview" onClick={openStaticMapInGoogleMaps}>
+              <img 
+                src={`https://maps.googleapis.com/maps/api/staticmap?center=${activity.coordinates[0]},${activity.coordinates[1]}&zoom=14&size=600x300&markers=color:red%7C${activity.coordinates[0]},${activity.coordinates[1]}&key=AIzaSyBGPIUZfk4TMr-y87bex_MFPkhG6_4hljc`}
+                alt={tKey(t, i18n, 'map', { fr: 'Carte', en: 'Map', es: 'Mapa', de: 'Karte' })}
+                className="static-map-image"
+              />
+              <div className="map-overlay">
+                <span className="map-overlay-text">
+                  {tKey(t, i18n, 'click_to_open', { fr: 'Cliquer pour ouvrir dans Maps', en: 'Click to open in Maps', es: 'Haz clic para abrir en Maps', de: 'Klicken Sie, um in Maps zu öffnen' })}
+                </span>
+              </div>
+            </div>
+            
+            <div className="navigation-buttons-grid">
+              <button className="nav-btn-large google" onClick={openGoogleMaps}>
+                <MapPin className="icon" />
+                <span>Google Maps</span>
+              </button>
+              <button className="nav-btn-large waze" onClick={openWaze}>
+                <Navigation className="icon" />
+                <span>Waze</span>
+              </button>
+              {isIOS() && (
+                <button className="nav-btn-large apple" onClick={openAppleMaps}>
+                  <MapPin className="icon" />
+                  <span>Apple Plans</span>
+                </button>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* COORDONNÉES & INFORMATIONS PRATIQUES */}
+        <section className="contact-info-section-premium">
           <h2 className="section-title-premium">
-            <MapPin className="icon" />
-            {tKey(t, i18n, 'location', { fr: 'Localisation', en: 'Location', es: 'Ubicación', de: 'Standort' })}
+            <Info className="icon" />
+            {tKey(t, i18n, 'contact_info', { 
+              fr: 'Coordonnées & Informations pratiques', 
+              en: 'Contact & Practical Information', 
+              es: 'Contacto e Información útil', 
+              de: 'Kontakt & Nützliche Infos' 
+            })}
           </h2>
           
-          <div className="location-info">
-            <div className="location-primary">
-              <span className="location-city">{activity.city}</span>
-              {activity.country && <span className="location-country">, {activity.country}</span>}
+          <div className="contact-info-grid">
+            {/* City & Country */}
+            <div className="contact-info-item">
+              <MapPin className="contact-icon" />
+              <div className="contact-content">
+                <span className="contact-label">{tKey(t, i18n, 'location', { fr: 'Localisation', en: 'Location', es: 'Ubicación', de: 'Standort' })}</span>
+                <span className="contact-value">{activity.city}{activity.country && `, ${activity.country}`}</span>
+              </div>
             </div>
+
+            {/* Distance from center */}
             {activity.distance_from_center && (
-              <div className="location-distance">
-                📍 ~{activity.distance_from_center}km {tKey(t, i18n, 'from_center', { fr: 'du centre', en: 'from center', es: 'del centro', de: 'vom Zentrum' })}
+              <div className="contact-info-item">
+                <MapPin className="contact-icon" />
+                <div className="contact-content">
+                  <span className="contact-label">{tKey(t, i18n, 'distance', { fr: 'Distance du centre', en: 'Distance from center', es: 'Distancia del centro', de: 'Entfernung vom Zentrum' })}</span>
+                  <span className="contact-value">~{activity.distance_from_center} km</span>
+                </div>
               </div>
             )}
-          </div>
 
-          {activity.coordinates && activity.coordinates.length >= 2 && (
-            <>
-              <div className="map-preview">
-                <img 
-                  src={`https://api.mapbox.com/styles/v1/mapbox/light-v10/static/pin-s+3b82f6(${activity.coordinates[1]},${activity.coordinates[0]})/${activity.coordinates[1]},${activity.coordinates[0]},13,0/600x300@2x?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw`}
-                  alt="Map"
-                  className="map-static"
-                />
+            {/* Full Address (if available) */}
+            {activity.full_address && (
+              <div className="contact-info-item">
+                <MapPin className="contact-icon" />
+                <div className="contact-content">
+                  <span className="contact-label">{tKey(t, i18n, 'address', { fr: 'Adresse complète', en: 'Full address', es: 'Dirección completa', de: 'Vollständige Adresse' })}</span>
+                  <span className="contact-value">{activity.full_address}</span>
+                </div>
               </div>
-              
-              <div className="navigation-buttons">
-                <button className="nav-btn google" onClick={openGoogleMaps}>
-                  <MapPin className="icon" />
-                  Google Maps
-                </button>
-                <button className="nav-btn waze" onClick={openWaze}>
-                  <Navigation className="icon" />
-                  Waze
-                </button>
-                {isIOS() && (
-                  <button className="nav-btn apple" onClick={openAppleMaps}>
-                    <MapPin className="icon" />
-                    Apple Plans
-                  </button>
-                )}
-              </div>
-            </>
-          )}
-        </section>
+            )}
 
-        {/* PRICE BLOCK */}
-        <section className="price-section-premium">
-          <div className="price-card-wallet">
-            <DollarSign className="price-icon" />
-            <div className="price-content">
-              {activity.price?.is_free ? (
-                <div className="price-main">{tKey(t, i18n, 'free', { fr: 'Gratuit', en: 'Free', es: 'Gratis', de: 'Kostenlos' })}</div>
-              ) : (
-                <>
-                  <div className="price-label">{tKey(t, i18n, 'from', { fr: 'À partir de', en: 'From', es: 'Desde', de: 'Ab' })}</div>
-                  <div className="price-main">{formatCurrency(activity.price?.value || 0, activity.price?.currency || 'EUR', locale)}</div>
-                </>
-              )}
-              {activity.price?.notes && <div className="price-notes">{activity.price.notes}</div>}
-            </div>
+            {/* District/Neighborhood (if available) */}
+            {(activity.district || activity.neighborhood) && (
+              <div className="contact-info-item">
+                <MapPin className="contact-icon" />
+                <div className="contact-content">
+                  <span className="contact-label">{tKey(t, i18n, 'district', { fr: 'Quartier', en: 'District', es: 'Barrio', de: 'Viertel' })}</span>
+                  <span className="contact-value">{activity.district || activity.neighborhood}</span>
+                </div>
+              </div>
+            )}
+
+            {/* Phone (click-to-call if available) */}
+            {activity.phone && (
+              <div className="contact-info-item clickable" onClick={() => window.location.href = `tel:${activity.phone}`}>
+                <span className="contact-icon">📞</span>
+                <div className="contact-content">
+                  <span className="contact-label">{tKey(t, i18n, 'phone', { fr: 'Téléphone', en: 'Phone', es: 'Teléfono', de: 'Telefon' })}</span>
+                  <span className="contact-value contact-link">{activity.phone}</span>
+                </div>
+              </div>
+            )}
+
+            {/* Website (clickable if available) */}
+            {activity.website && (
+              <div className="contact-info-item clickable" onClick={() => window.open(activity.website, '_blank')}>
+                <ExternalLink className="contact-icon" />
+                <div className="contact-content">
+                  <span className="contact-label">{tKey(t, i18n, 'website', { fr: 'Site web', en: 'Website', es: 'Sitio web', de: 'Webseite' })}</span>
+                  <span className="contact-value contact-link">{activity.website}</span>
+                </div>
+              </div>
+            )}
+
+            {/* Email (if available) */}
+            {activity.email && (
+              <div className="contact-info-item clickable" onClick={() => window.location.href = `mailto:${activity.email}`}>
+                <span className="contact-icon">✉️</span>
+                <div className="contact-content">
+                  <span className="contact-label">{tKey(t, i18n, 'email', { fr: 'Email', en: 'Email', es: 'Correo', de: 'E-Mail' })}</span>
+                  <span className="contact-value contact-link">{activity.email}</span>
+                </div>
+              </div>
+            )}
+
+            {/* Opening Hours (if available) */}
+            {activity.opening_hours && (
+              <div className="contact-info-item">
+                <Clock className="contact-icon" />
+                <div className="contact-content">
+                  <span className="contact-label">{tKey(t, i18n, 'opening_hours', { fr: "Horaires d'ouverture", en: 'Opening hours', es: 'Horarios', de: 'Öffnungszeiten' })}</span>
+                  <span className="contact-value">{activity.opening_hours}</span>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
