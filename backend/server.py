@@ -3676,27 +3676,25 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 activity_data = activity_info['data']
                 distance = activity_info['distance']
                 
-                # Handle image results (now returns list of 1-3 images)
+                # Handle image result from old UnsplashService (returns string)
                 images = []
                 if isinstance(image_result, Exception):
                     logging.warning(f"⚠️ Image search failed for '{activity_data['title']}': {image_result}")
                     # Generate unique fallback per activity using title hash
                     title_hash = abs(hash(activity_data['title'])) % 900 + 100  # Range 100-999
-                    images = [f"https://images.unsplash.com/photo-{title_hash}?w=800&q=80"]
-                    logging.info(f"🔄 Using fallback image with hash {title_hash}")
-                elif isinstance(image_result, list) and len(image_result) > 0:
-                    # Enhanced search returned multiple validated images
-                    images = image_result
-                    logging.info(f"✅ {len(images)} validated images for '{activity_data['title']}'")
+                    image_url = f"https://images.unsplash.com/photo-{title_hash}?w=800&q=80"
+                    images = [image_url]
+                elif isinstance(image_result, str) and len(image_result) > 0:
+                    # Old UnsplashService returned a single URL string
+                    image_url = image_result
+                    images = [image_url]
+                    logging.info(f"✅ Image found for '{activity_data['title'][:40]}': {image_url[:50]}...")
                 else:
                     # Fallback - generate unique image per activity
                     logging.warning(f"⚠️ No images returned for '{activity_data['title']}', using smart fallback")
                     title_hash = abs(hash(activity_data['title'])) % 900 + 100  # Range 100-999
-                    images = [f"https://images.unsplash.com/photo-{title_hash}?w=800&q=80"]
-                    logging.info(f"🔄 Using fallback image with hash {title_hash}")
-                
-                # Primary image for backward compatibility
-                image_url = images[0] if images else f"https://images.unsplash.com/photo-{abs(hash(activity_data['title'])) % 900 + 100}?w=800&q=80"
+                    image_url = f"https://images.unsplash.com/photo-{title_hash}?w=800&q=80"
+                    images = [image_url]
                 
                 # 🚀 Optimized link generation (no external calls)
                 activity_title_encoded = activity_data["title"].replace(" ", "%20")
