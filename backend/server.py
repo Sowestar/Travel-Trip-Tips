@@ -3608,17 +3608,13 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 if distance > max_distance:
                     return None
                 
-                # 🎯 ENHANCED IMAGE SEARCH - 1-3 validated HD images
+                # 🎯 SIMPLE UNSPLASH SEARCH - More reliable for unique images
                 city = request.destination.split(",")[0].strip()
-                country = request.destination.split(",")[-1].strip() if "," in request.destination else request.destination
-                category = activity_data.get("category", "culture")
                 
-                image_search_task = enhanced_image_search.search_activity_images(
-                    activity_title=activity_data["title"],
-                    city=city,
-                    country=country,
-                    category=category,
-                    language=request.profile.language
+                # Use OLD system that works reliably
+                image_search_task = unsplash_service.search_specific_image(
+                    activity_data["title"], 
+                    city
                 )
                 
                 return {
