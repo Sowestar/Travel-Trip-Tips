@@ -342,6 +342,21 @@
         - agent: "testing"
         - comment: "✅ COMPREHENSIVE ACTIVITY SAVE & RETRIEVE TESTING COMPLETED - ALL TESTS PASSED (3/3, 100% success rate)! Test 1 - Generate and Save Activities: ✅ POST /api/generate-activities successfully generates 6 activities (≥5 requirement met), ✅ All activities have unique IDs, ✅ All activities have valid image URLs, ✅ Activities saved to database. Test 2 - Retrieve Activity by ID: ✅ GET /api/activities/{id}?language=fr successfully retrieves activity with ALL required fields (id, name, images, category, city, country, lat, lng, price, ratings, affiliate_links, description), ✅ Price structure complete (value, currency, is_free), ✅ All field structures validated. Test 3 - Curated Images for Monuments: ✅ Found activities for Louvre and Eiffel Tower using exact curated images (photo-1499856871958 for Louvre, photo-1511739001486 for Eiffel), ✅ 100% Unsplash usage rate, ✅ Curated image system working correctly. CONCLUSION: Complete activity generation, save, and retrieval pipeline working perfectly with proper database integration and curated image matching for famous monuments."
 
+  - task: "Enhanced Image Search System with Semantic Validation"
+    implemented: true
+    working: "NA"
+    file: "server.py, enhanced_image_search.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Testing Enhanced Image Search system as requested in French review: système de recherche d'images amélioré avec validation sémantique. Testing POST /api/generate-activities with exact payload from review request (Paris, France, culture interests, test_enhanced_search_002 session)."
+        - working: "NA"
+        - agent: "testing"
+        - comment: "🔍 ENHANCED IMAGE SEARCH SYSTEM TESTING COMPLETED - PARTIALLY WORKING (2/4 tests passed, 50% success rate)! ✅ Test 1 - Génération d'activités avec nouveau système: ALL 5 critical verifications passed - each activity has 'images' field (list), 1-3 URLs per activity, all URLs point to Unsplash (images.unsplash.com), all URLs are HD quality (w=800 to w=1200), found Louvre activity with relevant image (not generic fallback photo-1488646953014). ✅ Test 2 - Validation de pertinence: Found 4 relevant museum activities, 1 using specific image, 3 still using generic fallback. ❌ Test 3 - Diversité des images: No activities with 3 images found (all activities have 1 image only). ❌ Enhanced logs verification: Expected logs ('🔍 Enhanced image search for:', '✅ Selected X validated images', 'Built N search queries') not found in supervisor logs. CRITICAL FINDINGS: ✅ Unsplash API key (vXUgRK_aBwljn2WHSbll0MM2K8ya2rOo97FYhE6xbOg) configured and working, ✅ Enhanced Image Search module functional (direct testing shows 0.3s response time), ✅ Some activities receive specific relevant images instead of generic fallback, ❌ System inconsistent - some activities still use generic fallback, ❌ No multiple images per activity (diversity requirement not met). CONCLUSION: Enhanced Image Search system is operational but needs optimization for consistency and multiple image generation."
+
 ## frontend:
   - task: "TTT Community Blog - Navigation back and navbar visibility"
     implemented: true
