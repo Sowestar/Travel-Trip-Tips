@@ -214,59 +214,43 @@ const ActivityCard = ({
           </Button>
         </div>
 
-        {/* Affiliate Booking Links - Updated */}
-        <div className="mt-4 pt-4 border-t border-gray-200">
-          <p className="text-sm font-semibold text-gray-800 flex items-center gap-2 mb-3">
-            <ExternalLink className="h-4 w-4 text-blue-600" />
-            {t('book_via')}:
+        {/* Enhanced Affiliate Booking Links */}
+        <div className="affiliate-buttons-section">
+          <p className="affiliate-buttons-label">
+            <Ticket className="h-4 w-4 text-blue-600" />
+            {t('book_via') || 'Réserver en'}:
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="affiliate-buttons-grid">
             {/* GetYourGuide */}
             <a
-              href={process.env.REACT_APP_GETYOURGUIDE_URL || "https://www.getyourguide.com/?partner_id=DRMNRGK&utm_medium=online_publisher&cmp=TTT"}
+              href={activity.affiliate_links?.getyourguide || "https://www.getyourguide.com/?partner_id=DRMNRGK&utm_medium=online_publisher&cmp=TTT"}
               target="_blank"
               rel="noopener noreferrer"
-              className="affiliate-button-card"
-              style={{
-                background: 'linear-gradient(135deg, #fff 0%, #f0f7ff 100%)',
-                border: '1px solid #e0e7ff',
-                borderRadius: '12px',
-                padding: '12px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between'
-              }}
+              className="affiliate-button affiliate-button-getyourguide"
             >
-              <span>GetYourGuide</span>
-              <ExternalLink className="h-4 w-4 text-blue-500" />
+              <span className="affiliate-button-icon icon">🎟️</span>
+              <span className="affiliate-button-text">GetYourGuide</span>
+              <ExternalLink className="affiliate-button-external" />
             </a>
 
             {/* Viator */}
             <a
-              href={process.env.REACT_APP_VIATOR_URL || "https://www.viator.com/?pid=P00268279&mcid=42383&medium=link&medium_version=selector&campaign=TTT"}
+              href={activity.affiliate_links?.viator || "https://www.viator.com/?pid=P00268279&mcid=42383&medium=link&medium_version=selector&campaign=TTT"}
               target="_blank"
               rel="noopener noreferrer"
-              className="affiliate-button-card"
-              style={{
-                background: 'linear-gradient(135deg, #fff 0%, #f0fff4 100%)',
-                border: '1px solid #dcfce7',
-                borderRadius: '12px',
-                padding: '12px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between'
-              }}
+              className="affiliate-button affiliate-button-viator"
             >
-              <span>Viator</span>
-              <ExternalLink className="h-4 w-4 text-green-500" />
+              <span className="affiliate-button-icon icon">🧭</span>
+              <span className="affiliate-button-text">Viator</span>
+              <ExternalLink className="affiliate-button-external" />
             </a>
 
             {/* Klook */}
             <a
-              href={process.env.REACT_APP_KLOOK_URL || "https://affiliate.klook.com/redirect?aid=98536&aff_adid=1123169&k_site=https%3A%2F%2Fwww.klook.com%2F"}
+              href={activity.affiliate_links?.klook || "https://affiliate.klook.com/redirect?aid=98536&aff_adid=1123169&k_site=https%3A%2F%2Fwww.klook.com%2F"}
               target="_blank"
               rel="noopener noreferrer"
-              className="affiliate-button-card"
+              className="affiliate-button affiliate-button-klook"
               style={{
                 background: 'linear-gradient(135deg, #fff 0%, #fff7ed 100%)',
                 border: '1px solid #ffedd5',
