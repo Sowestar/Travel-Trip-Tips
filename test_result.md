@@ -309,6 +309,21 @@
         - agent: "testing"
         - comment: "✅ PASSED - API prefix and backend binding verified. All blog endpoints accessible with /api prefix. Backend accessible at configured URL (https://travel-buddy-177.preview.emergentagent.com). Proper routing through Kubernetes ingress confirmed."
 
+  - task: "Generate Activities Endpoint Comprehensive Testing"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Testing POST /api/generate-activities endpoint as requested in review with specific requirements: ≥5 activities, required fields (id, title, description, category, image_url), different destinations (Paris, Tokyo, New York), different interests (culture, nature, gastronomy), French language verification, response time <30s, EMERGENT_LLM_KEY integration"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ GENERATE-ACTIVITIES ENDPOINT TESTING COMPLETED - MOSTLY WORKING (4/5 tests passed, 80% success rate)! Comprehensive testing as requested in review: ✅ Basic Requirements (PASSED) - Endpoint returns 6 activities (≥5 requirement met), all required fields present (id, title, description, category, image_url), response time 14.27s (<30s requirement met). ✅ Different Destinations (PASSED) - Successfully tested Paris, Tokyo, New York with 6 activities each, response times 11-13s, all destinations generate appropriate activities. ✅ Different Interests (PASSED) - Culture (66.7% match), Nature (100% match), Gastronomy (100% match) - all interests generate relevant activities. ✅ Emergent LLM Integration (PASSED) - LLM key working correctly, high-quality AI generation with specific names, detailed descriptions, varied categories. ❌ French Language Verification (FAILED) - Only 58.3% French language score, activities contain some French elements but not consistently meeting 60% threshold for proper French generation. CRITICAL FINDING: EMERGENT_LLM_KEY is configured and working correctly, endpoint generates high-quality activities with proper structure and timing, but French language consistency needs improvement."
+
 ## frontend:
   - task: "TTT Community Blog - Navigation back and navbar visibility"
     implemented: true
