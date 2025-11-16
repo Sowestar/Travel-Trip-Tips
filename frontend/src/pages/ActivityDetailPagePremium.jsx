@@ -532,6 +532,27 @@ const ActivityDetailPagePremium = () => {
           </section>
         )}
 
+        {/* GOOD TO KNOW */}
+        {goodToKnow.length > 0 && (
+          <section className="good-to-know-section-premium">
+            <h2 className="section-title-premium">
+              <Info className="icon" />
+              {tKey(t, i18n, 'good_to_know', { fr: 'Bon à savoir', en: 'Good to know', es: 'Bueno saber', de: 'Gut zu wissen' })}
+            </h2>
+            <div className="good-to-know-list">
+              {goodToKnow.map((tip, idx) => (
+                <div key={idx} className="good-to-know-item">
+                  <div className="tip-icon">{tip.icon}</div>
+                  <div className="tip-content">
+                    <h4 className="tip-title">{tip.title}</h4>
+                    <p className="tip-text">{tip.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* BOOKING CTA */}
         <section className="booking-section-premium">
           <h2 className="section-title-premium">
@@ -562,6 +583,34 @@ const ActivityDetailPagePremium = () => {
             )}
           </div>
         </section>
+
+        {/* SIMILAR ACTIVITIES */}
+        {similarActivities.length > 0 && (
+          <section className="similar-activities-section-premium">
+            <h2 className="section-title-premium">
+              <TrendingUp className="icon" />
+              {tKey(t, i18n, 'similar_activities', { fr: 'Activités similaires', en: 'Similar activities', es: 'Actividades similares', de: 'Ähnliche Aktivitäten' })}
+            </h2>
+            <div className="similar-activities-grid">
+              {similarActivities.slice(0, 3).map((similar) => (
+                <div key={similar.id} className="similar-activity-card" onClick={() => navigate(`/activity/${similar.id}`)}>
+                  <div className="similar-activity-image">
+                    <img src={similar.image_url || similar.images?.[0]} alt={similar.name} />
+                  </div>
+                  <div className="similar-activity-content">
+                    <h4 className="similar-activity-title">{similar.name}</h4>
+                    <div className="similar-activity-meta">
+                      <span className="similar-category">{similar.category}</span>
+                      {similar.price && !similar.price.is_free && (
+                        <span className="similar-price">{tKey(t, i18n, 'from', { fr: 'Dès', en: 'From', es: 'Desde', de: 'Ab' })} {similar.price.value}€</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* SHARE */}
         <section className="share-section-premium">
