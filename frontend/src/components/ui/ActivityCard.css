@@ -33,7 +33,7 @@
   transform: scale(1.05);
 }
 
-/* Title with 2 lines max */
+/* Title with 2 lines max - HIGHLY VISIBLE */
 .activity-card-title {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -41,10 +41,21 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
-  color: #1f2937;
-  margin-bottom: 8px;
+  color: #111827;
+  margin-bottom: 12px;
+  min-height: 56px; /* Ensure consistent height */
+}
+
+.activity-card-title a {
+  color: #111827;
+  text-decoration: none;
+}
+
+.activity-card-title a:hover {
+  color: #3b82f6;
+  text-decoration: underline;
 }
 
 /* Description with 3 lines max */
