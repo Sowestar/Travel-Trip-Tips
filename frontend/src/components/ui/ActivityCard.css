@@ -238,7 +238,10 @@
 
 /* Card content padding */
 .activity-card-content {
-  padding: 20px;
+  padding: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
 }
 
 /* Action buttons row */
