@@ -80,14 +80,15 @@
 }
 
 .affiliate-buttons-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
 }
 
 @media (max-width: 768px) {
   .affiliate-buttons-grid {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 10px;
   }
 }
