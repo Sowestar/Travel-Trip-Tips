@@ -135,7 +135,7 @@ const ActivityCard = ({
 
       <CardHeader className="pb-3 px-4 pt-4">
         <CardTitle className="text-lg font-bold line-clamp-2 mb-2" style={{ minHeight: '56px' }}>
-          <a href={`/activity/${activity.id}`} onClick={openDetail} className="hover:underline text-gray-900">
+          <a href={`/activity/${activity.id}`} onClick={openDetail} className="hover:underline text-gray-900 dark:text-gray-100">
             {activity.title}
           </a>
         </CardTitle>
