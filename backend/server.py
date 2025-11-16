@@ -950,7 +950,7 @@ class UnsplashService:
         try:
             # 🎯 PRIORITY 0: Try curated images first (instant, always relevant)
             curated_image = await self.get_curated_image(activity_title, "", city)
-            if curated_image and "unsplash.com" in curated_image:
+            if curated_image:
                 return curated_image
             
             async with httpx.AsyncClient(timeout=httpx.Timeout(15.0, connect=5.0)) as client:
