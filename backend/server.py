@@ -1437,6 +1437,7 @@ class UnsplashService:
         return 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800'
 
 unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
+enhanced_image_search = EnhancedImageSearch(unsplash_service)
 
 # Authentication utilities
 security = HTTPBearer(auto_error=False)
