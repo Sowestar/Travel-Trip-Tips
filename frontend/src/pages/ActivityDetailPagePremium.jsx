@@ -5,7 +5,8 @@ import axios from 'axios';
 import {
   MapPin, Clock, ExternalLink, Navigation, Share2, ArrowLeft, 
   Star, ChevronLeft, ChevronRight, X, Copy, Check,
-  Sparkles, Camera, Users, Award, Calendar, DollarSign
+  Sparkles, Camera, Users, Award, Calendar, DollarSign,
+  Info, AlertCircle, TrendingUp, ThumbsUp
 } from 'lucide-react';
 import NavigationBar from '../components/NavigationBar';
 import AdSenseBlock from '../components/ui/AdSenseBlock';
