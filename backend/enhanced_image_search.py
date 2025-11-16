@@ -126,35 +126,79 @@ class EnhancedImageSearch:
         return queries
     
     def _extract_concepts(self, title: str) -> Dict[str, Optional[str]]:
-        """Extract key concepts from activity title"""
+        """Extract key concepts from activity title - MULTILINGUAL (FR/EN/ES/DE)"""
         
-        # Famous landmarks
+        title_lower = title.lower()
+        
+        # Famous landmarks - MULTILINGUAL
         landmarks = {
+            # English
             'eiffel': 'Eiffel Tower', 'louvre': 'Louvre Museum', 'notre-dame': 'Notre Dame',
-            'sagrada familia': 'Sagrada Familia', 'colosseum': 'Colosseum', 
+            'notre dame': 'Notre Dame', 'sagrada familia': 'Sagrada Familia', 'colosseum': 'Colosseum',
             'big ben': 'Big Ben', 'tower bridge': 'Tower Bridge',
             'statue liberty': 'Statue of Liberty', 'mount fuji': 'Mount Fuji',
             'taj mahal': 'Taj Mahal', 'great wall': 'Great Wall',
-            'machu picchu': 'Machu Picchu', 'christ redeemer': 'Christ the Redeemer'
+            'machu picchu': 'Machu Picchu', 'christ redeemer': 'Christ the Redeemer',
+            
+            # French
+            'colisée': 'Colosseum', 'colisee': 'Colosseum', 'forum romain': 'Roman Forum',
+            'panthéon': 'Pantheon', 'pantheon': 'Pantheon', 'vatican': 'Vatican',
+            'fontaine trevi': 'Trevi Fountain', 'trevi': 'Trevi Fountain',
+            'versailles': 'Palace of Versailles', 'arc triomphe': 'Arc de Triomphe',
+            'sacré-coeur': 'Sacre Coeur', 'sacre coeur': 'Sacre Coeur',
+            'mont saint-michel': 'Mont Saint Michel', 'mont saint michel': 'Mont Saint Michel',
+            'tour eiffel': 'Eiffel Tower', 'musée orsay': 'Musee Orsay', 'orsay': 'Musee Orsay',
+            
+            # Spanish  
+            'coliseo': 'Colosseum', 'vaticano': 'Vatican', 'torre eiffel': 'Eiffel Tower',
+            'sagrada familia': 'Sagrada Familia', 'alhambra': 'Alhambra',
+            
+            # German
+            'kolosseum': 'Colosseum', 'eiffelturm': 'Eiffel Tower', 'vatikan': 'Vatican'
         }
         
         landmark = None
         for key, value in landmarks.items():
-            if key in title:
+            if key in title_lower:
                 landmark = value
                 break
         
-        # Activity types
+        # Activity types - MULTILINGUAL
         activity_types = {
-            'museum': 'museum visit', 'gallery': 'art gallery', 'cooking': 'cooking class',
+            # English
+            'museum': 'museum', 'gallery': 'art gallery', 'cooking': 'cooking class',
             'cruise': 'boat cruise', 'tour': 'guided tour', 'tasting': 'food tasting',
             'hiking': 'hiking trail', 'diving': 'scuba diving', 'snorkeling': 'snorkeling',
-            'market': 'local market', 'temple': 'temple visit', 'palace': 'palace tour'
+            'market': 'local market', 'temple': 'temple', 'palace': 'palace',
+            'shopping': 'shopping', 'walk': 'walking tour', 'bike': 'cycling tour',
+            
+            # French
+            'musée': 'museum', 'musee': 'museum', 'galerie': 'art gallery',
+            'visite': 'tour', 'balade': 'walk', 'promenade': 'walk',
+            'croisière': 'boat cruise', 'croisiere': 'boat cruise',
+            'dégustation': 'food tasting', 'degustation': 'food tasting',
+            'cours cuisine': 'cooking class', 'atelier': 'workshop',
+            'marché': 'market', 'marche': 'market',
+            'randonnée': 'hiking', 'randonnee': 'hiking',
+            'plongée': 'diving', 'plongee': 'diving',
+            'shopping': 'shopping', 'boutique': 'shopping',
+            
+            # Spanish
+            'museo': 'museum', 'galería': 'art gallery', 'galeria': 'art gallery',
+            'visita': 'tour', 'paseo': 'walk', 'crucero': 'cruise',
+            'degustación': 'food tasting', 'degustacion': 'food tasting',
+            'mercado': 'market', 'compras': 'shopping',
+            
+            # German
+            'museum': 'museum', 'galerie': 'art gallery',
+            'rundgang': 'tour', 'spaziergang': 'walk',
+            'kreuzfahrt': 'cruise', 'verkostung': 'food tasting',
+            'markt': 'market', 'einkaufen': 'shopping'
         }
         
         activity_type = None
         for key, value in activity_types.items():
-            if key in title:
+            if key in title_lower:
                 activity_type = value
                 break
         
