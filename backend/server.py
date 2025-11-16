@@ -1239,6 +1239,44 @@ class UnsplashService:
         # If no good matches, return first result
         return results[0]
     
+    async def get_curated_image(self, activity_title: str, category: str, city: str) -> str:
+        """Get a curated, high-quality image based on activity type and location"""
+        # Curated image bank for common activity types and landmarks
+        curated_images = {
+            # Paris landmarks
+            "eiffel": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=800&q=80",
+            "louvre": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800&q=80",
+            "notre-dame": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80",
+            "versailles": "https://images.unsplash.com/photo-1598974823969-14946b8c06e0?w=800&q=80",
+            "montmartre": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80",
+            "arc-triomphe": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=800&q=80",
+            "champs-elysees": "https://images.unsplash.com/photo-1431274172761-fca41d930114?w=800&q=80",
+            "sacre-coeur": "https://images.unsplash.com/photo-1508050828-97b6b5b4a602?w=800&q=80",
+            
+            # Generic categories
+            "museum": "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?w=800&q=80",
+            "restaurant": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
+            "park": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80",
+            "boat": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80",
+            "cathedral": "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800&q=80",
+            "market": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80",
+            "wine": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&q=80",
+            "cruise": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80",
+            "walking-tour": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80",
+            "architecture": "https://images.unsplash.com/photo-1513581166391-887a96ddeafd?w=800&q=80"
+        }
+        
+        title_lower = activity_title.lower()
+        
+        # Try to match curated images
+        for keyword, image_url in curated_images.items():
+            if keyword in title_lower:
+                logging.info(f"✅ Using curated image for '{keyword}' in '{activity_title}'")
+                return image_url
+        
+        # If no match, use category-based fallback
+        return await self.get_enhanced_category_fallback(activity_title, concepts={})
+
     async def get_enhanced_category_fallback(self, activity_title: str, concepts: dict) -> str:
         """Enhanced category-specific fallback with better image selection"""
         title_lower = activity_title.lower()
