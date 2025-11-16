@@ -1046,3 +1046,238 @@ section {
     height: 85px;
   }
 }
+
+/* ===================
+   GOOD TO KNOW SECTION
+   =================== */
+.good-to-know-section-premium {
+  padding: 28px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(251, 191, 36, 0.15);
+}
+
+.good-to-know-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.good-to-know-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.good-to-know-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.tip-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fef3c7;
+  border-radius: 50%;
+}
+
+.tip-content {
+  flex: 1;
+}
+
+.tip-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1d1d1f;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.tip-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6e6e73;
+  margin: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .good-to-know-section-premium {
+    background: linear-gradient(135deg, #78350f 0%, #92400e 100%);
+  }
+  
+  .good-to-know-item {
+    background: #2c2c2e;
+  }
+  
+  .tip-icon {
+    background: #78350f;
+  }
+  
+  .tip-title {
+    color: #f5f5f7;
+  }
+  
+  .tip-text {
+    color: #98989d;
+  }
+}
+
+.dark .good-to-know-section-premium {
+  background: linear-gradient(135deg, #78350f 0%, #92400e 100%) !important;
+}
+
+.dark .good-to-know-item {
+  background: #2c2c2e !important;
+}
+
+.dark .tip-icon {
+  background: #78350f !important;
+}
+
+.dark .tip-title {
+  color: #f5f5f7 !important;
+}
+
+.dark .tip-text {
+  color: #98989d !important;
+}
+
+/* ===================
+   SIMILAR ACTIVITIES
+   =================== */
+.similar-activities-section-premium {
+  padding: 28px;
+  background: #f5f5f7;
+  border-radius: 16px;
+}
+
+.similar-activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.similar-activity-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.similar-activity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+.similar-activity-image {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.similar-activity-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.similar-activity-card:hover .similar-activity-image img {
+  transform: scale(1.08);
+}
+
+.similar-activity-content {
+  padding: 16px;
+}
+
+.similar-activity-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1d1d1f;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.similar-activity-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.similar-category {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b82f6;
+  background: #eff6ff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  text-transform: capitalize;
+}
+
+.similar-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  .similar-activities-section-premium {
+    background: #1c1c1e;
+  }
+  
+  .similar-activity-card {
+    background: #2c2c2e;
+  }
+  
+  .similar-activity-title {
+    color: #f5f5f7;
+  }
+  
+  .similar-category {
+    background: #1e3a8a;
+    color: #93c5fd;
+  }
+  
+  .similar-price {
+    color: #f5f5f7;
+  }
+}
+
+.dark .similar-activities-section-premium {
+  background: #1c1c1e !important;
+}
+
+.dark .similar-activity-card {
+  background: #2c2c2e !important;
+}
+
+.dark .similar-activity-title {
+  color: #f5f5f7 !important;
+}
+
+.dark .similar-category {
+  background: #1e3a8a !important;
+  color: #93c5fd !important;
+}
+
+.dark .similar-price {
+  color: #f5f5f7 !important;
+}
