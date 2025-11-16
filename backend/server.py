@@ -944,6 +944,30 @@ class UnsplashService:
     def __init__(self, access_key: str):
         self.access_key = access_key
         self.base_url = os.environ.get('UNSPLASH_API_URL', 'https://api.unsplash.com')
+        
+        # Keywords for semantic validation
+        self.location_keywords = {
+            'paris': ['paris', 'eiffel', 'france', 'french', 'louvre', 'seine', 'montmartre'],
+            'london': ['london', 'england', 'british', 'thames', 'big ben', 'tower bridge'],
+            'tokyo': ['tokyo', 'japan', 'japanese', 'shibuya', 'shinjuku', 'mount fuji'],
+            'new york': ['new york', 'nyc', 'manhattan', 'brooklyn', 'statue liberty'],
+            'barcelona': ['barcelona', 'spain', 'spanish', 'sagrada familia', 'gaudi'],
+            'rome': ['rome', 'italy', 'italian', 'colosseum', 'vatican', 'roman'],
+            'bali': ['bali', 'indonesia', 'indonesian', 'ubud', 'temple', 'balinese'],
+            'bangkok': ['bangkok', 'thailand', 'thai', 'wat', 'temple', 'chao phraya'],
+            'marrakech': ['marrakech', 'morocco', 'moroccan', 'souk', 'medina', 'riad']
+        }
+        
+        self.activity_keywords = {
+            'culture': ['museum', 'art', 'gallery', 'exhibition', 'cultural', 'heritage', 'historic'],
+            'food': ['food', 'cuisine', 'dish', 'meal', 'restaurant', 'cooking', 'market', 'street food'],
+            'nature': ['nature', 'landscape', 'outdoor', 'hiking', 'trail', 'forest', 'mountain'],
+            'adventure': ['adventure', 'climbing', 'diving', 'snorkeling', 'kayak', 'surf', 'extreme'],
+            'architecture': ['building', 'architecture', 'monument', 'cathedral', 'palace', 'tower'],
+            'family': ['family', 'children', 'kids', 'park', 'playground', 'entertainment'],
+            'boat': ['boat', 'cruise', 'sailing', 'water', 'river', 'canal', 'yacht'],
+            'market': ['market', 'bazaar', 'souk', 'vendor', 'stall', 'shopping', 'crafts']
+        }
     
     async def search_specific_image(self, activity_title: str, city: str) -> str:
         """Search for a very specific image based on exact activity title and location with MAXIMUM ENHANCED relevance"""
