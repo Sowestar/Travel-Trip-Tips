@@ -1808,8 +1808,8 @@ async def get_auth_redirect_url():
 # Google Places Test Implementation avec ATLAS MONDIAL (1.2+ million de villes)
 # Enhanced Places Autocomplete with real Google Places API
 @api_router.get("/places/autocomplete")
-async def places_autocomplete(query: str, types: str = "cities"):
-    """Enhanced places autocomplete using real Google Places API with fallback"""
+async def places_autocomplete(query: str, types: str = "cities", language: str = "fr"):
+    """Enhanced places autocomplete using real Google Places API with fallback - supports user language"""
     
     if not query or len(query) < 2:
         return {"predictions": [], "status": "OK", "source": "none"}
@@ -1825,13 +1825,15 @@ async def places_autocomplete(query: str, types: str = "cities"):
             headers = {
                 "Content-Type": "application/json",
                 "X-Goog-Api-Key": google_api_key,
-                "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location,places.types,places.id"
+                "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location,places.types,places.id",
+                "Accept-Language": language  # Add user's language preference
             }
             
             payload = {
                 "textQuery": query,
                 "maxResultCount": 10,
-                "includedType": "locality"  # Focus on cities and localities
+                "includedType": "locality",  # Focus on cities and localities
+                "languageCode": language  # Add language parameter to payload
             }
             
             async with aiohttp.ClientSession() as session:
