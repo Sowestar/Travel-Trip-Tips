@@ -183,8 +183,10 @@ class RomeActivitiesReviewTester:
                         self.activity_details.append(detail_data)
                         
                         # Afficher les informations clés
-                        self.log(f"   📍 Coordonnées: {detail_data.get('coordinates', 'N/A')}")
-                        self.log(f"   📏 Distance du centre: {detail_data.get('distance_from_center', 'N/A')} km")
+                        lat = detail_data.get('lat', 'N/A')
+                        lng = detail_data.get('lng', 'N/A')
+                        self.log(f"   📍 Coordonnées: [{lat}, {lng}]")
+                        # Note: distance_from_center n'est pas retournée par l'API actuelle
                         
                         price_info = detail_data.get('price', {})
                         if isinstance(price_info, dict):
