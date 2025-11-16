@@ -948,6 +948,11 @@ class UnsplashService:
     async def search_specific_image(self, activity_title: str, city: str) -> str:
         """Search for a very specific image based on exact activity title and location with MAXIMUM ENHANCED relevance"""
         try:
+            # 🎯 PRIORITY 0: Try curated images first (instant, always relevant)
+            curated_image = await self.get_curated_image(activity_title, "", city)
+            if curated_image and "unsplash.com" in curated_image:
+                return curated_image
+            
             async with httpx.AsyncClient(timeout=httpx.Timeout(15.0, connect=5.0)) as client:
                 # Clean inputs
                 title_clean = activity_title.strip()
