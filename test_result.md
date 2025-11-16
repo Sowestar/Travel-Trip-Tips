@@ -390,10 +390,12 @@
 
 ## test_plan:
   current_focus:
+    - "ActivityDetailPage immersive design"
+    - "Activities Detail API Endpoint"
     - "TTT Community Blog - Published Posts API"
     - "TTT Community Blog - Article by ID with Translation"
-    - "TTT Community Blog - Moderation Email Template"
   stuck_tasks:
+    - "Activities Detail API Endpoint"
     - "TTT Community Blog - Published Posts API"
     - "TTT Community Blog - Article by ID with Translation"
   test_all: false
