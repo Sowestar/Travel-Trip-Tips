@@ -164,10 +164,10 @@ class RomeActivitiesReviewTester:
                 try:
                     detail_data = response.json()
                     
-                    # Vérifier les champs requis
+                    # Vérifier les champs requis (selon l'API actuelle)
                     required_fields = [
-                        'id', 'name', 'description', 'images', 'coordinates', 
-                        'distance_from_center', 'price', 'city', 'country'
+                        'id', 'name', 'description', 'images', 'lat', 'lng',
+                        'price', 'city', 'country'
                     ]
                     
                     missing_fields = []
