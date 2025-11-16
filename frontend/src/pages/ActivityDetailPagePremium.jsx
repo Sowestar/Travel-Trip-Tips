@@ -163,6 +163,56 @@ const ActivityDetailPagePremium = () => {
     return items.slice(0, 5); // Max 5
   }, [activity, t, i18n]);
 
+  // Good to Know section (auto-generated tips)
+  const goodToKnow = useMemo(() => {
+    if (!activity) return [];
+    
+    const tips = [];
+    
+    // Best time to visit
+    tips.push({
+      icon: '⏰',
+      title: tKey(t, i18n, 'best_time', { fr: 'Meilleur moment', en: 'Best time', es: 'Mejor momento', de: 'Beste Zeit' }),
+      text: tKey(t, i18n, 'best_time_tip', { 
+        fr: 'Venez tôt le matin ou en fin d\'après-midi pour éviter la foule',
+        en: 'Come early morning or late afternoon to avoid crowds',
+        es: 'Ven temprano por la mañana o al final de la tarde para evitar multitudes',
+        de: 'Kommen Sie früh morgens oder am späten Nachmittag, um Menschenmengen zu vermeiden'
+      })
+    });
+    
+    // Accessibility
+    if (activity.distance_from_center <= 3) {
+      tips.push({
+        icon: '♿',
+        title: tKey(t, i18n, 'accessibility', { fr: 'Accessibilité', en: 'Accessibility', es: 'Accesibilidad', de: 'Zugänglichkeit' }),
+        text: tKey(t, i18n, 'accessibility_tip', { 
+          fr: 'Accessible en transports en commun et adapté aux personnes à mobilité réduite',
+          en: 'Accessible by public transport and adapted for people with reduced mobility',
+          es: 'Accesible en transporte público y adaptado para personas con movilidad reducida',
+          de: 'Mit öffentlichen Verkehrsmitteln erreichbar und für Menschen mit eingeschränkter Mobilität geeignet'
+        })
+      });
+    }
+    
+    // Local tips
+    tips.push({
+      icon: '💡',
+      title: tKey(t, i18n, 'local_tip', { fr: 'Conseil local', en: 'Local tip', es: 'Consejo local', de: 'Lokaler Tipp' }),
+      text: tKey(t, i18n, 'local_tip_text', { 
+        fr: 'Préférez les entrées moins touristiques pour une expérience plus authentique',
+        en: 'Prefer less touristy entrances for a more authentic experience',
+        es: 'Prefiere las entradas menos turísticas para una experiencia más auténtica',
+        de: 'Bevorzugen Sie weniger touristische Eingänge für ein authentischeres Erlebnis'
+      })
+    });
+    
+    return tips;
+  }, [activity, t, i18n]);
+
+  // Similar activities (mock data - would be fetched from API in production)
+  const [similarActivities, setSimilarActivities] = useState([]);
+
   // Navigation handlers
   const openGoogleMaps = () => {
     if (!activity?.coordinates || activity.coordinates.length < 2) return;
