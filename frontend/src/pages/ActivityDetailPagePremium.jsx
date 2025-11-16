@@ -69,7 +69,7 @@ const ActivityDetailPagePremium = () => {
   const userStatusStr = localStorage.getItem('user_status');
   const userStatus = userStatusStr ? JSON.parse(userStatusStr) : { is_premium: false };
 
-  // Fetch activity
+  // Fetch activity and similar activities
   useEffect(() => {
     const fetchActivity = async () => {
       setLoading(true);
@@ -77,6 +77,10 @@ const ActivityDetailPagePremium = () => {
         const lang = i18n.language.slice(0, 2);
         const response = await axios.get(`${API}/activities/${id}?language=${lang}`);
         setActivity(response.data);
+        
+        // Fetch similar activities (mock for now - would use category/location filtering)
+        // You can implement a backend endpoint for this
+        // For now, we'll leave it empty and it won't show
       } catch (err) {
         console.error('Error fetching activity:', err);
         setError(err?.response?.data?.detail || 'Failed to load activity');
