@@ -735,7 +735,8 @@ class Activity(BaseModel):
     title: str
     description: str
     category: str
-    image_url: str
+    image_url: str  # Primary image (backward compatibility)
+    images: List[str] = Field(default_factory=list)  # 1-3 validated HD images
     city: str
     country: str
     coordinates: List[float]  # [lat, lng]
