@@ -1279,8 +1279,8 @@ class UnsplashService:
                 logging.info(f"✅ Using curated image for '{keyword}' in '{activity_title}'")
                 return image_url
         
-        # If no match, use category-based fallback
-        return await self.get_enhanced_category_fallback(activity_title, concepts={})
+        # If no match, return None to trigger normal Unsplash search
+        return None
 
     async def get_enhanced_category_fallback(self, activity_title: str, concepts: dict) -> str:
         """Enhanced category-specific fallback with better image selection"""
