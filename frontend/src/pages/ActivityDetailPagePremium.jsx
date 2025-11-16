@@ -240,6 +240,11 @@ const ActivityDetailPagePremium = () => {
     window.open(url, '_blank');
   };
 
+  // Static map click handler
+  const openStaticMapInGoogleMaps = () => {
+    openGoogleMaps();
+  };
+
   // Share handlers
   const shareToWhatsApp = () => {
     const url = encodeURIComponent(window.location.href);
