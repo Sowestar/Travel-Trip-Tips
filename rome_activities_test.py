@@ -328,16 +328,16 @@ class RomeActivitiesReviewTester:
             
             activity_issues = []
             
-            # Test 1: Coordinates (pour mini carte)
-            coordinates = activity.get('coordinates')
-            if coordinates and isinstance(coordinates, list) and len(coordinates) == 2:
-                lat, lng = coordinates
+            # Test 1: Coordinates (pour mini carte) - format lat/lng séparés
+            lat = activity.get('lat')
+            lng = activity.get('lng')
+            if lat is not None and lng is not None:
                 if isinstance(lat, (int, float)) and isinstance(lng, (int, float)):
                     self.log(f"   ✅ Coordinates valides: [{lat}, {lng}]")
                 else:
-                    activity_issues.append("Coordinates ne sont pas des nombres")
+                    activity_issues.append("Lat/lng ne sont pas des nombres")
             else:
-                activity_issues.append("Coordinates manquantes ou format invalide")
+                activity_issues.append("Lat/lng manquantes")
             
             # Test 2: Distance from center (pour distance estimée)
             distance = activity.get('distance_from_center')
