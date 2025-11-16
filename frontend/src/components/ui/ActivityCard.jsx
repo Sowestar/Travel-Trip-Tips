@@ -251,18 +251,10 @@ const ActivityCard = ({
               target="_blank"
               rel="noopener noreferrer"
               className="affiliate-button affiliate-button-klook"
-              style={{
-                background: 'linear-gradient(135deg, #fff 0%, #fff7ed 100%)',
-                border: '1px solid #ffedd5',
-                borderRadius: '12px',
-                padding: '12px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between'
-              }}
             >
-              <span>Klook</span>
-              <ExternalLink className="h-4 w-4 text-orange-500" />
+              <span className="affiliate-button-icon icon">✈️</span>
+              <span className="affiliate-button-text">Klook</span>
+              <ExternalLink className="affiliate-button-external" />
             </a>
           </div>
         </div>
