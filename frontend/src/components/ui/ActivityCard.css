@@ -98,16 +98,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 14px 16px; /* Increased padding for better touch area */
-  border-radius: 10px;
-  font-size: 0.875rem;
+  gap: 6px;
+  padding: 10px 12px; /* Reduced padding to fit better */
+  border-radius: 8px;
+  font-size: 0.8125rem; /* Slightly smaller */
   font-weight: 600;
   text-decoration: none;
   transition: all 0.2s ease;
   border: 2px solid transparent;
   cursor: pointer;
   position: relative;
+  flex: 1;
+  min-width: 110px; /* Minimum width */
+  max-width: 150px; /* Maximum width to prevent overflow */
+  white-space: nowrap;
 }
 
 .affiliate-button:hover {
