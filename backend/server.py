@@ -5169,6 +5169,11 @@ async def get_activity_detail(activity_id: str, language: str = "fr"):
             "notes": price_notes
         }
 
+        # Build coordinates array for frontend
+        coordinates = None
+        if lat is not None and lng is not None:
+            coordinates = [float(lat), float(lng)]
+        
         # Build final JSON
         payload = {
             "id": act_id,
@@ -5180,14 +5185,24 @@ async def get_activity_detail(activity_id: str, language: str = "fr"):
             "country": doc.get("country") or doc.get("destination_country") or "",
             "lat": float(lat) if lat is not None else None,
             "lng": float(lng) if lng is not None else None,
+            "coordinates": coordinates,  # Added for frontend compatibility
+            "distance_from_center": doc.get("distance_from_center"),  # Added for frontend
             "price": price_out,
             "duration": doc.get("duration") or "",
+            "duration_minutes": doc.get("duration_minutes"),  # Added for frontend
             "opening_hours": opening_hours,
             "ratings": ratings,
             "affiliate_links": affiliate_links,
             # Optional description for immersive pitch (not in minimal schema but useful)
             "description": description,
-            "language": language or source_lang
+            "language": language or source_lang,
+            # Optional contact fields for frontend
+            "full_address": doc.get("full_address"),
+            "phone": doc.get("phone"),
+            "website": doc.get("website"),
+            "email": doc.get("email"),
+            "district": doc.get("district"),
+            "neighborhood": doc.get("neighborhood")
         }
 
         return payload
