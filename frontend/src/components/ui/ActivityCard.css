@@ -76,9 +76,12 @@
 
 /* Enhanced Affiliate Buttons */
 .affiliate-buttons-section {
-  margin-top: 20px;
-  padding-top: 20px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 2px solid #e5e7eb;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .affiliate-buttons-label {
