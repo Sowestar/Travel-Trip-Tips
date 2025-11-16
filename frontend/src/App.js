@@ -4760,7 +4760,7 @@ function App() {
             <Route path="/share-experience" element={<ShareExperiencePage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:articleId" element={<BlogDetailPage />} />
-            <Route path="/activity/:id" element={<ActivityDetailPage />} />
+            <Route path="/activity/:id" element={<ActivityDetailPagePremium />} />
 
           </Routes>
         </BrowserRouter>
