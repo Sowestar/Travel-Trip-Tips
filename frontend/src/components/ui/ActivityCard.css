@@ -117,14 +117,20 @@
   text-overflow: ellipsis;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #6b7280; /* Gray for light mode */
+  color: #6b7280 !important; /* Gray for light mode - FORCED */
   margin-bottom: 16px;
 }
 
-/* DARK MODE */
+/* DARK MODE VIA CLASS */
+.dark .activity-card-description,
+:is(.dark .activity-card-description) {
+  color: #d1d5db !important; /* Light gray for dark mode - FORCED */
+}
+
+/* DARK MODE VIA MEDIA QUERY */
 @media (prefers-color-scheme: dark) {
   .activity-card-description {
-    color: #d1d5db; /* Light gray for dark mode */
+    color: #d1d5db !important; /* Light gray for dark mode */
   }
 }
 
