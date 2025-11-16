@@ -42,7 +42,7 @@ const NavigationBar = ({
     {
       id: 'credits',
       icon: '💰',
-      label: userStatus.is_premium ? 'Premium' : `${userStatus.ttt_balance} TTT`,
+      label: userStatus.is_premium ? 'Premium' : `${userStatus.ttt_balance || 0} TTT`,
       onClick: userStatus.is_premium ? null : onTTTShopClick,
       className: userStatus.is_premium ? 'nav-item-premium-badge' : 'nav-item-credits'
     },
