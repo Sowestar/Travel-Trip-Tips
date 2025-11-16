@@ -324,6 +324,18 @@
         - agent: "testing"
         - comment: "✅ GENERATE-ACTIVITIES ENDPOINT TESTING COMPLETED - MOSTLY WORKING (4/5 tests passed, 80% success rate)! Comprehensive testing as requested in review: ✅ Basic Requirements (PASSED) - Endpoint returns 6 activities (≥5 requirement met), all required fields present (id, title, description, category, image_url), response time 14.27s (<30s requirement met). ✅ Different Destinations (PASSED) - Successfully tested Paris, Tokyo, New York with 6 activities each, response times 11-13s, all destinations generate appropriate activities. ✅ Different Interests (PASSED) - Culture (66.7% match), Nature (100% match), Gastronomy (100% match) - all interests generate relevant activities. ✅ Emergent LLM Integration (PASSED) - LLM key working correctly, high-quality AI generation with specific names, detailed descriptions, varied categories. ❌ French Language Verification (FAILED) - Only 58.3% French language score, activities contain some French elements but not consistently meeting 60% threshold for proper French generation. CRITICAL FINDING: EMERGENT_LLM_KEY is configured and working correctly, endpoint generates high-quality activities with proper structure and timing, but French language consistency needs improvement."
 
+  - task: "Activities Detail API Endpoint"
+    implemented: false
+    working: false
+    file: "server.py"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+        - agent: "testing"
+        - comment: "MISSING BACKEND API: Testing revealed that /api/activities/{id} endpoint returns 404 Not Found. This endpoint is required for the ActivityDetailPage component to function. The frontend immersive activity detail page is fully implemented but cannot display activity data without this backend endpoint. Need to implement GET /api/activities/{id} endpoint that returns activity details including all fields required by the frontend component (name, description, images, location, price, duration, ratings, affiliate_links, etc.)."
+
 ## frontend:
   - task: "TTT Community Blog - Navigation back and navbar visibility"
     implemented: true
