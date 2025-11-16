@@ -1,6 +1,6 @@
 /* ActivityCard Enhanced Styles */
 
-/* Main card with improved shadow */
+/* Main card with improved shadow - ADAPTIVE */
 .activity-card-enhanced {
   overflow: hidden;
   transition: all 0.3s ease;
@@ -9,6 +9,15 @@
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
+  background: white; /* Force white background in light mode */
+}
+
+/* DARK MODE - Dark card background */
+@media (prefers-color-scheme: dark) {
+  .activity-card-enhanced {
+    background: #1f2937; /* Dark gray background */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
 }
 
 .activity-card-enhanced:hover {
