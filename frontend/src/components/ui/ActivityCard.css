@@ -125,13 +125,20 @@
 .affiliate-buttons-label {
   font-size: 0.875rem;
   font-weight: 700;
-  color: #374151;
+  color: #374151; /* Dark gray for light mode */
   margin-bottom: 12px;
   display: flex;
   align-items: center;
   gap: 8px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+  .affiliate-buttons-label {
+    color: #e5e7eb; /* Light gray for dark mode */
+  }
 }
 
 .affiliate-buttons-grid {
