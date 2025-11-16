@@ -3133,15 +3133,26 @@ async def get_weather_info(city: str, lang: str = "fr"):
 
 # Enhanced AI-powered activity recommendations
 @api_router.get("/ai-recommendations/{user_session}")
-async def get_ai_recommendations(user_session: str, destination: str):
-    """Get AI-powered personalized recommendations using Emergent LLM key"""
+async def get_ai_recommendations(user_session: str, destination: str, language: str = "en"):
+    """Get AI-powered personalized recommendations using Emergent LLM key - supports user language"""
     try:
         # Get user preferences and history
         preferences = await analyze_user_preferences(user_session)
         
-        # Build AI prompt for personalized recommendations
+        # Map language codes to full language names for better LLM understanding
+        language_map = {
+            "fr": "French",
+            "en": "English", 
+            "es": "Spanish",
+            "de": "German"
+        }
+        language_name = language_map.get(language, "English")
+        
+        # Build AI prompt for personalized recommendations IN USER'S LANGUAGE
         prompt = f"""
         Based on the user's travel history and preferences, provide 3 personalized recommendations for {destination}.
+        
+        IMPORTANT: All text (titles, descriptions, reasoning) MUST be in {language_name}.
         
         User preferences: 
         - Favorite categories: {preferences.favorite_categories if preferences else ['culture']}
@@ -3153,10 +3164,10 @@ async def get_ai_recommendations(user_session: str, destination: str):
         {{
             "recommendations": [
                 {{
-                    "title": "Specific recommendation title",
-                    "description": "Why this is perfect for this user",
+                    "title": "Specific recommendation title in {language_name}",
+                    "description": "Why this is perfect for this user in {language_name}",
                     "category": "category",
-                    "ai_reasoning": "AI explanation of why this matches user preferences"
+                    "ai_reasoning": "AI explanation in {language_name} of why this matches user preferences"
                 }}
             ]
         }}
