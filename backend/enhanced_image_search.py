@@ -122,6 +122,15 @@ class EnhancedImageSearch:
         # Priority 5: Country + category (fallback for rare cities)
         queries.append(f"{country_clean} {category} traditional")
         
+        # ENHANCED: Add unique fallback queries using activity title keywords
+        # This ensures different activities get different images even with generic searches
+        title_words = [w for w in activity_title.lower().split() if len(w) > 3 and w not in ['dans', 'avec', 'pour', 'the', 'and', 'with', 'for', 'para', 'con', 'und', 'mit']]
+        if title_words:
+            # Use first unique keyword from title
+            unique_keyword = title_words[0]
+            queries.append(f"{unique_keyword} {city_clean} {category}")
+            queries.append(f"{city_clean} {unique_keyword}")
+        
         logging.info(f"📝 Built {len(queries)} search queries. Top 3: {queries[:3]}")
         return queries
     
