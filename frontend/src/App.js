@@ -3403,7 +3403,7 @@ const ResultsPage = () => {
     try {
       const destination = localStorage.getItem('triptease_destination');
       if (destination) {
-        const response = await axios.get(`${API}/ai-recommendations/${userSession}?destination=${encodeURIComponent(destination)}`);
+        const response = await axios.get(`${API}/ai-recommendations/${userSession}?destination=${encodeURIComponent(destination)}&language=${i18n.language}`);
         setAiRecommendations(response.data.ai_recommendations || []);
       }
     } catch (error) {
