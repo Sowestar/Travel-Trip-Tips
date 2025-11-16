@@ -218,7 +218,7 @@ const ActivityCard = ({
         <div className="affiliate-buttons-section">
           <p className="affiliate-buttons-label">
             <Ticket className="h-4 w-4 text-blue-600" />
-            {t('book_via') || 'Réserver en'}:
+            {t('book_via') || 'Réserver'}:
           </p>
           <div className="affiliate-buttons-grid">
             {/* GetYourGuide */}
@@ -227,10 +227,10 @@ const ActivityCard = ({
               target="_blank"
               rel="noopener noreferrer"
               className="affiliate-button affiliate-button-getyourguide"
+              title="Réserver sur GetYourGuide"
             >
-              <span className="affiliate-button-icon icon">🎟️</span>
+              <span className="affiliate-button-icon">🎟️</span>
               <span className="affiliate-button-text">GetYourGuide</span>
-              <ExternalLink className="affiliate-button-external" />
             </a>
 
             {/* Viator */}
@@ -239,10 +239,10 @@ const ActivityCard = ({
               target="_blank"
               rel="noopener noreferrer"
               className="affiliate-button affiliate-button-viator"
+              title="Réserver sur Viator"
             >
-              <span className="affiliate-button-icon icon">🧭</span>
+              <span className="affiliate-button-icon">🧭</span>
               <span className="affiliate-button-text">Viator</span>
-              <ExternalLink className="affiliate-button-external" />
             </a>
 
             {/* Klook */}
@@ -251,10 +251,11 @@ const ActivityCard = ({
               target="_blank"
               rel="noopener noreferrer"
               className="affiliate-button affiliate-button-klook"
+              title="Réserver sur Klook"
             >
-              <span className="affiliate-button-icon icon">✈️</span>
+              <span className="affiliate-button-icon">✈️</span>
               <span className="affiliate-button-text">Klook</span>
-              <ExternalLink className="affiliate-button-external" />
+            </a>
             </a>
           </div>
         </div>
