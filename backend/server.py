@@ -3598,7 +3598,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
         async def process_activity_with_image(i, activity_data):
             """Process a single activity with optimized image search"""
             try:
-                # Remove AI-provided image_url to force Unsplash search
+                # Remove AI-provided image_url to force enhanced Unsplash search
                 if "image_url" in activity_data:
                     del activity_data["image_url"]
                 
@@ -3607,10 +3607,17 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 if distance > max_distance:
                     return None
                 
-                # 🏃‍♂️ PARALLEL IMAGE SEARCH - No await, return coroutine
-                image_search_task = unsplash_service.search_specific_image(
-                    activity_data["title"], 
-                    request.destination.split(",")[0].strip()
+                # 🎯 ENHANCED IMAGE SEARCH - 1-3 validated HD images
+                city = request.destination.split(",")[0].strip()
+                country = request.destination.split(",")[-1].strip() if "," in request.destination else request.destination
+                category = activity_data.get("category", "culture")
+                
+                image_search_task = enhanced_image_search.search_activity_images(
+                    activity_title=activity_data["title"],
+                    city=city,
+                    country=country,
+                    category=category,
+                    language=request.profile.language
                 )
                 
                 return {
