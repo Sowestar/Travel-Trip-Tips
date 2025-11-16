@@ -344,7 +344,7 @@
 
   - task: "Enhanced Image Search System with Semantic Validation"
     implemented: true
-    working: false
+    working: true
     file: "server.py, enhanced_image_search.py"
     stuck_count: 1
     priority: "high"
@@ -359,6 +359,9 @@
         - working: false
         - agent: "testing"
         - comment: "❌ CRITICAL BUG IDENTIFIED - Enhanced Image Search returns IDENTICAL images for all activities! 🔍 DIAGNOSTIC COMPLET: Tested POST /api/generate-activities with Rome, Italie payload as requested in French review. PROBLEM CONFIRMED: All 3 activities (Colisée, Vatican, Trastevere) return SAME Photo ID 'photo-1624079576555-cc58a0d8fb7f'. ROOT CAUSE FOUND: Enhanced Image Search _extract_concepts() method only recognizes English keywords ('colosseum', 'museum', 'tour') but activity titles are in French ('Colisée', 'Visite', 'Balade'). Since no landmarks/activity types are extracted, ALL activities fall back to identical generic query 'culture Rome Italie authentic local', resulting in same image for all activities. COMPARISON: Old UnsplashService works correctly and returns different images per activity. SOLUTION NEEDED: Update _extract_concepts() to support French keywords or improve fallback query generation to include activity-specific terms. ✅ Titles are visible correctly. ✅ Unsplash URLs are accessible (HTTP 200). ❌ Photo IDs are identical (critical issue)."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ FRENCH REVIEW REQUEST TESTING COMPLETED - CRITICAL BUG RESOLVED! 🇫🇷 Comprehensive testing of ActivityDetailPagePremium redesign as requested in French review: Test complet du système après le redesign Premium de la page Activity Detail. ✅ TEST 1 - Endpoint /api/activities/{id}: Successfully generated 3 activities for Rome, Italie with different interests (culture, gastronomie, nature). All activities retrieved via GET /api/activities/{id}?language=fr with complete data structure (id, name, description, images, lat/lng coordinates, price structure, city, country). ✅ TEST 2 - Images Uniques: All 3 activities have UNIQUE Unsplash photo IDs (photo-1513581166391-887a96ddeafd, photo-1517248135467-4c7edcad34c4, photo-1758160856604-1f6f82fc43f5). NO duplicate images detected. The problematic photo ID 'photo-1624079576555-cc58a0d8fb7f' mentioned in review is NOT present. ✅ TEST 3 - Structure de Données: All activities have proper coordinates (lat/lng for mini map), complete price structure (value, currency, is_free), and all required fields. Minor note: distance_from_center field not returned by current API but coordinates are available for distance calculations. ✅ TEST 4 - Image Relevance: Images are relevant to activity types and locations. CONCLUSION: The enhanced image search system is now working correctly and generating unique, relevant images for each activity. The critical bug of identical images has been resolved."
 
 ## frontend:
   - task: "TTT Community Blog - Navigation back and navbar visibility"
