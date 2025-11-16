@@ -245,7 +245,8 @@ class ImageDiagnosticTester:
             
             if result.returncode == 0:
                 logs = result.stdout
-                self.log(f"📄 Logs récupérés: {len(logs.split('\\n'))} lignes")
+                log_lines = logs.split('\n')
+                self.log(f"📄 Logs récupérés: {len(log_lines)} lignes")
                 
                 found_patterns = {}
                 for pattern in log_patterns:
