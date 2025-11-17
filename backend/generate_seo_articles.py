@@ -168,30 +168,37 @@ async def upload_to_cloudinary(image_url, article_slug):
 async def generate_article_content(idea, author):
     """Generate article content using Emergent LLM"""
     
+    # Extract number from title if present (e.g., "10 destinations" -> 10)
+    import re
+    number_match = re.search(r'\b(\d+)\b', idea['title'])
+    number_requirement = f"\n⚠️ IMPORTANT : Le titre mentionne '{number_match.group(1)}' éléments. Tu DOIS en présenter EXACTEMENT {number_match.group(1)} dans ton article." if number_match else ""
+    
     prompt = f"""Tu es {author['name']}, {author['bio']}
 Ton style d'écriture est : {author['style']}
 
 Écris un article de blog personnel de 450-550 mots sur le sujet suivant :
 Titre : "{idea['title']}"
-Catégorie : {idea['category']}
+Catégorie : {idea['category']}{number_requirement}
 
-IMPORTANT : Écris comme si c'était TON expérience personnelle de voyage. Utilise "je", "mes", "mon".
-Raconte des moments vécus, des anecdotes, des découvertes personnelles.
-Évite tout langage marketing ou promotionnel.
+RÈGLES STRICTES :
+- Écris à la 1ère personne ("je", "mes", "mon") comme un récit personnel
+- Raconte des moments vécus, anecdotes, découvertes personnelles
+- Si le titre annonce un nombre (ex: "10 destinations"), présente EXACTEMENT ce nombre dans ton contenu
+- Évite tout langage marketing ou promotionnel
+- Pas de références à des marques ou services commerciaux
 
 Structure OBLIGATOIRE :
-1. **Introduction personnelle** (raconte pourquoi tu as choisi ce voyage/lieu)
-2. **3-4 sous-sections avec sous-titres H2** (développe tes découvertes, tes coups de cœur)
-3. **💡 Mon conseil perso** (un conseil unique basé sur ton expérience)
-4. **Conclusion** (partage ton ressenti final et une invitation simple à découvrir aussi)
+1. **Introduction personnelle** (pourquoi ce voyage/sujet t'a marqué)
+2. **3-4 sous-sections H2** développant le sujet (si nombre dans titre : liste-les avec numéros)
+3. **💡 Mon conseil perso** (conseil unique basé sur ton vécu)
+4. **Conclusion** (ressenti final, invitation naturelle à découvrir)
 
-Ton : {author['tone']}, authentique, personnel, comme un journal de voyage
-Intègre naturellement les mots-clés : {', '.join(idea['keywords'][:3])}
-Format : Paragraphes courts, récit vivant
-PAS de titre H1 dans le contenu (il sera ajouté séparément)
-PAS de références marketing ou commerciales
+Ton : {author['tone']}, authentique, comme un ami qui raconte son voyage
+Mots-clés à intégrer : {', '.join(idea['keywords'][:3])}
+Format : Paragraphes courts, récit vivant, listes si pertinent
+PAS de titre H1 (il sera ajouté séparément)
 
-Génère UNIQUEMENT le contenu de l'article, sans le titre principal."""
+Génère UNIQUEMENT le contenu de l'article."""
 
     try:
         chat = LlmChat(
