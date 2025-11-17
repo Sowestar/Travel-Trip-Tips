@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 from slugify import slugify
 import cloudinary
 import cloudinary.uploader
-from emergentintegrations import EmergentIntegrations
+from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 load_dotenv()
 
@@ -38,8 +38,8 @@ cloudinary.config(
 # Unsplash API
 UNSPLASH_ACCESS_KEY = os.getenv('UNSPLASH_ACCESS_KEY')
 
-# Emergent LLM integration
-emergent = EmergentIntegrations(api_key=os.getenv('EMERGENT_LLM_KEY'))
+# Emergent LLM Key
+EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY')
 
 # 50 SEO-optimized article ideas
 ARTICLE_IDEAS = [
