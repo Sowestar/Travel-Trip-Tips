@@ -333,16 +333,42 @@ async def generate_single_article(idea, author, index, total):
         print(f"   ❌ Failed to generate content")
         return False
     
-    # 2. Get Unsplash image
-    print(f"   🖼️ Fetching image from Unsplash...")
-    image_data = await get_unsplash_image(idea['search_query'], idea['title'])
-    if not image_data:
-        print(f"   ⚠️ No image found, using fallback")
-        image_url = "https://images.unsplash.com/photo-1488646953014-85cb44e25828"
-    else:
-        # 3. Upload to Cloudinary
-        print(f"   ☁️ Uploading to Cloudinary...")
-        image_url = await upload_to_cloudinary(image_data['url'], slug)
+    # 2. Get 1-3 Unsplash images
+    print(f"   🖼️ Fetching 1-3 images from Unsplash...")
+    num_images = random.randint(1, 3)  # Random between 1 and 3 images
+    images_data = []
+    images_urls = []
+    
+    # Get multiple images with slight query variations
+    search_variants = [
+        idea['search_query'],
+        idea['search_query'].split()[0],  # First word
+        f"{idea['category']} travel"
+    ]
+    
+    for i in range(num_images):
+        query = search_variants[i % len(search_variants)]
+        image_data = await get_unsplash_image(query, idea['title'])
+        if image_data:
+            # Upload to Cloudinary
+            cloudinary_url = await upload_to_cloudinary(image_data['url'], f"{slug}-{i+1}")
+            images_urls.append(cloudinary_url)
+            images_data.append({
+                'url': cloudinary_url,
+                'alt': f"{idea['title']} - Photo {i+1}",
+                'photographer': image_data['photographer'],
+                'unsplash_id': image_data['unsplash_id']
+            })
+            print(f"   ✅ Image {i+1}/{num_images} uploaded")
+    
+    # Fallback if no images found
+    if not images_urls:
+        print(f"   ⚠️ No images found, using fallback")
+        images_urls = ["https://images.unsplash.com/photo-1488646953014-85cb44e25828"]
+        images_data = [{'url': images_urls[0], 'alt': idea['title']}]
+    
+    # Primary image is the first one
+    image_url = images_urls[0]
     
     # 4. Generate meta SEO
     content_preview = fr_content[:200]
