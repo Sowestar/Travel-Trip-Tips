@@ -211,13 +211,10 @@ const BlogDetailPage = () => {
           </div>
 
           {/* Article Content */}
-          <div className="blog-detail-body">
-            {article.content.split('\n').map((paragraph, index) => (
-              paragraph.trim() && (
-                <p key={index} className="blog-paragraph">{paragraph}</p>
-              )
-            ))}
-          </div>
+          <div 
+            className="blog-detail-body"
+            dangerouslySetInnerHTML={{ __html: article.content }}
+          />
 
           {/* Additional Images */}
           {article.images && article.images.length > 1 && (
