@@ -5212,6 +5212,39 @@ async def get_activity_detail(activity_id: str, language: str = "fr"):
         logging.error(f"Error in get_activity_detail: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+# Proxy endpoint for Google Maps Static API to avoid CORS/ORB issues
+@api_router.get("/maps/static")
+async def get_static_map(lat: float, lng: float, zoom: int = 14, size: str = "600x300"):
+    """Proxy endpoint to fetch Google Maps Static API images and avoid browser CORS/ORB blocking"""
+    try:
+        import aiohttp
+        
+        # Your Google Maps API key
+        api_key = "AIzaSyAJYvrdqtT7ymoPlb0PejrWaq3hXEKCt3g"
+        
+        # Build Google Maps Static API URL
+        maps_url = f"https://maps.googleapis.com/maps/api/staticmap?center={lat},{lng}&zoom={zoom}&size={size}&markers=color:red%7C{lat},{lng}&key={api_key}"
+        
+        # Fetch the image from Google Maps
+        async with aiohttp.ClientSession() as session:
+            async with session.get(maps_url) as response:
+                if response.status == 200:
+                    image_data = await response.read()
+                    # Return the image with proper headers
+                    return Response(
+                        content=image_data,
+                        media_type="image/png",
+                        headers={
+                            "Cache-Control": "public, max-age=86400",  # Cache for 24 hours
+                            "Access-Control-Allow-Origin": "*"
+                        }
+                    )
+                else:
+                    raise HTTPException(status_code=response.status, detail="Failed to fetch map from Google")
+    except Exception as e:
+        logging.error(f"Error fetching static map: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # Import and include blog routes
 from routes.blog import router as blog_router
 api_router.include_router(blog_router, prefix="/blog", tags=["blog"])
