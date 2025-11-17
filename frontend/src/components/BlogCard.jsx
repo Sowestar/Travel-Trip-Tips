@@ -10,8 +10,10 @@ const BlogCard = ({ article }) => {
   const { theme } = useTheme();
 
   const getExcerpt = (content, maxLength = 150) => {
-    if (content.length <= maxLength) return content;
-    return content.substring(0, maxLength) + '...';
+    // Remove HTML tags for excerpt
+    const textOnly = content.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    if (textOnly.length <= maxLength) return textOnly;
+    return textOnly.substring(0, maxLength) + '...';
   };
 
   const formatDate = (dateString) => {
