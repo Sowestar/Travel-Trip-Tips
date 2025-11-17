@@ -105,30 +105,46 @@ ARTICLE_IDEAS = [
 ]
 
 async def get_unsplash_image(search_query, article_title):
-    """Fetch relevant image from Unsplash API"""
+    """Fetch relevant image from Unsplash API with better search"""
     try:
-        url = f"https://api.unsplash.com/search/photos"
-        params = {
-            'query': search_query,
-            'per_page': 5,
-            'orientation': 'landscape',
-            'client_id': UNSPLASH_ACCESS_KEY
-        }
+        # Try multiple search strategies for better relevance
+        search_queries = [
+            search_query,  # Original query
+            search_query.split()[0],  # First word only (e.g., "tokyo" from "tokyo japan skyline")
+            ' '.join(search_query.split()[:2])  # First two words
+        ]
         
-        async with aiohttp.ClientSession() as session:
-            async with session.get(url, params=params) as response:
-                if response.status == 200:
-                    data = await response.json()
-                    if data.get('results'):
-                        # Get first relevant image
-                        photo = data['results'][0]
-                        return {
-                            'url': photo['urls']['regular'],
-                            'download_url': photo['urls']['raw'],
-                            'photographer': photo['user']['name'],
-                            'photographer_url': photo['user']['links']['html'],
-                            'unsplash_id': photo['id']
-                        }
+        for query in search_queries:
+            url = f"https://api.unsplash.com/search/photos"
+            params = {
+                'query': query,
+                'per_page': 10,  # Get more results to choose from
+                'orientation': 'landscape',
+                'content_filter': 'high',  # High quality only
+                'client_id': UNSPLASH_ACCESS_KEY
+            }
+            
+            async with aiohttp.ClientSession() as session:
+                async with session.get(url, params=params) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        if data.get('results') and len(data['results']) > 0:
+                            # Get a random image from top 5 results for variety
+                            top_results = data['results'][:5]
+                            photo = random.choice(top_results)
+                            
+                            print(f"   🖼️ Image found: '{photo['description'] or photo['alt_description'] or query}'")
+                            
+                            return {
+                                'url': photo['urls']['regular'],
+                                'download_url': photo['urls']['raw'],
+                                'photographer': photo['user']['name'],
+                                'photographer_url': photo['user']['links']['html'],
+                                'unsplash_id': photo['id']
+                            }
+        
+        # If no image found with any query, use a fallback
+        print(f"   ⚠️ No relevant image found for '{search_query}'")
         return None
     except Exception as e:
         print(f"   ⚠️ Unsplash error: {e}")
