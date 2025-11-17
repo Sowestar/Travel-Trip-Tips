@@ -146,7 +146,7 @@ const BlogDetailPage = () => {
             datePublished: article.created_at,
             dateModified: article.updated_at || article.created_at,
             mainEntityOfPage: window.location.href,
-            image: (article.image_urls && article.image_urls.length > 0) ? article.image_urls : undefined,
+            image: (article.images && article.images.length > 0) ? article.images : (article.image_url ? [article.image_url] : undefined),
             author: { '@type': 'Person', name: article.author_name || 'TTT Community' },
             publisher: { '@type': 'Organization', name: 'TTT', logo: { '@type': 'ImageObject', url: window.location.origin + '/logo192.png' } },
           }) }}
