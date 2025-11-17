@@ -155,20 +155,25 @@ async def generate_article_content(idea, author):
     prompt = f"""Tu es {author['name']}, {author['bio']}
 Ton style d'écriture est : {author['style']}
 
-Écris un article de blog SEO-optimisé de 450-550 mots sur le sujet suivant :
+Écris un article de blog personnel de 450-550 mots sur le sujet suivant :
 Titre : "{idea['title']}"
 Catégorie : {idea['category']}
 
-Structure OBLIGATOIRE :
-1. **Introduction engageante** (2-3 phrases accrocheuses)
-2. **3-4 sous-sections avec sous-titres H2** (développement du sujet)
-3. **💡 Conseil TTT** (un encadré avec un conseil pratique unique)
-4. **Conclusion** (2-3 phrases) + **CTA** : "Découvre ta prochaine activité avec TTT"
+IMPORTANT : Écris comme si c'était TON expérience personnelle de voyage. Utilise "je", "mes", "mon".
+Raconte des moments vécus, des anecdotes, des découvertes personnelles.
+Évite tout langage marketing ou promotionnel.
 
-Ton : {author['tone']}, naturel, engageant, sans jargon
+Structure OBLIGATOIRE :
+1. **Introduction personnelle** (raconte pourquoi tu as choisi ce voyage/lieu)
+2. **3-4 sous-sections avec sous-titres H2** (développe tes découvertes, tes coups de cœur)
+3. **💡 Mon conseil perso** (un conseil unique basé sur ton expérience)
+4. **Conclusion** (partage ton ressenti final et une invitation simple à découvrir aussi)
+
+Ton : {author['tone']}, authentique, personnel, comme un journal de voyage
 Intègre naturellement les mots-clés : {', '.join(idea['keywords'][:3])}
-Format : Utilise des paragraphes courts, des listes si pertinent
+Format : Paragraphes courts, récit vivant
 PAS de titre H1 dans le contenu (il sera ajouté séparément)
+PAS de références marketing ou commerciales
 
 Génère UNIQUEMENT le contenu de l'article, sans le titre principal."""
 
