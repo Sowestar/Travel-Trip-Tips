@@ -72,6 +72,42 @@ const translations = {
     "currency": "Devise",
     "language": "Langue",
     "safety": "Sécurité",
+    
+    // === ACTIVITY DETAIL PAGE - NEW SECTIONS ===
+    "easy_access": "Y aller facilement",
+    "map": "Carte",
+    "click_to_open": "Cliquer pour ouvrir dans Maps",
+    "contact_info": "Coordonnées & Informations pratiques",
+    "location": "Localisation",
+    "distance": "Distance du centre",
+    "address": "Adresse complète",
+    "district": "Quartier",
+    "phone": "Téléphone",
+    "website": "Site web",
+    "email": "Email",
+    "opening_hours": "Horaires d'ouverture",
+    "from_center": "du centre",
+    "about": "À propos",
+    "book_now": "Réserver maintenant",
+    "similar_activities": "Activités similaires",
+    "from": "Dès",
+    
+    // Highlights
+    "highlight_authentic": "Cuisine authentique et produits frais",
+    "highlight_heritage": "Patrimoine culturel unique",
+    "highlight_nature": "Paysages naturels époustouflants",
+    "highlight_walking": "Facilement accessible à pied",
+    "highlight_photos": "Idéal pour les photos",
+    "highlight_local": "Expérience locale authentique",
+    
+    // Good to Know Tips
+    "best_time": "Meilleur moment",
+    "best_time_tip": "Venez tôt le matin ou en fin d'après-midi pour éviter la foule",
+    "accessibility": "Accessibilité",
+    "accessibility_tip": "Accessible en transports en commun et adapté aux personnes à mobilité réduite",
+    "local_tip": "Conseil local",
+    "local_tip_text": "Préférez les entrées moins touristiques pour une expérience plus authentique",
+    
     "back": "Retour",
     "home": "Accueil",
     "credits": "Crédits",
