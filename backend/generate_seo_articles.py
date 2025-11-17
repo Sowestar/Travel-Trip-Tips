@@ -240,14 +240,21 @@ async def translate_content(text, target_lang):
     
     lang_names = {'en': 'English', 'es': 'Spanish', 'de': 'German'}
     
-    prompt = f"""Translate the following French blog article to {lang_names[target_lang]}.
-Preserve the structure, HTML formatting, and tone.
-Keep "💡 Conseil TTT" as "💡 TTT Tip" (en), "💡 Consejo TTT" (es), "💡 TTT-Tipp" (de).
+    prompt = f"""Translate the following French HTML blog article to {lang_names[target_lang]}.
 
-French text:
+CRITICAL RULES:
+- Preserve ALL HTML tags exactly as they are: <p>, <h2>, <div>, <strong>, etc.
+- Translate ONLY the text content between tags
+- Do NOT add ```html or ``` or any code block markers
+- Do NOT add any comments or explanations
+- Start directly with the HTML content
+- Keep the same structure and formatting
+- Keep "💡 Mon conseil perso" as "💡 My personal tip" (en), "💡 Mi consejo personal" (es), "💡 Mein persönlicher Tipp" (de)
+
+French HTML content:
 {text}
 
-Translation:"""
+{lang_names[target_lang]} translation (HTML only, no markers):"""
 
     try:
         chat = LlmChat(
