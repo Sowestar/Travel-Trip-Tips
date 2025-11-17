@@ -220,11 +220,11 @@ const BlogDetailPage = () => {
           </div>
 
           {/* Additional Images */}
-          {article.image_urls && article.image_urls.length > 1 && (
+          {article.images && article.images.length > 1 && (
             <div className="blog-detail-gallery">
               <h3>{t('more_photos')}</h3>
               <div className="gallery-grid">
-                {article.image_urls.slice(1).map((imageUrl, index) => (
+                {article.images.slice(1).map((imageUrl, index) => (
                   <div key={index} className="gallery-item">
                     <img src={imageUrl} alt={`${article.title} - ${index + 2}`} loading="lazy" />
                   </div>
