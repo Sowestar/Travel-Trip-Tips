@@ -149,6 +149,11 @@ async def get_published_posts(
 ):
     try:
         query = {'status': 'published'}
+        
+        # IMPORTANT: Filter by user's language - only show articles in requested language
+        if language:
+            query['language'] = language
+        
         if category:
             query['category'] = category
         if search:
