@@ -195,10 +195,30 @@ Structure OBLIGATOIRE :
 
 Ton : {author['tone']}, authentique, comme un ami qui raconte son voyage
 Mots-clés à intégrer : {', '.join(idea['keywords'][:3])}
-Format : Paragraphes courts, récit vivant, listes si pertinent
-PAS de titre H1 (il sera ajouté séparément)
 
-Génère UNIQUEMENT le contenu de l'article."""
+FORMAT DE SORTIE OBLIGATOIRE - HTML PROPRE :
+- Utilise des balises HTML simples : <p>, <h2>, <ul>, <li>, <strong>, <em>
+- PAS de Markdown (pas de ###, **, -, `, etc.)
+- PAS de balises ```html ou ``` ou code blocks
+- PAS de titre H1 (il sera ajouté séparément)
+- Commence DIRECTEMENT par <p>Ton introduction...</p>
+- Les sous-titres doivent être <h2>Titre de section</h2>
+- Le conseil perso : <div class="conseil-perso"><strong>💡 Mon conseil perso :</strong> Ton conseil</div>
+
+EXEMPLE DE FORMAT ATTENDU :
+<p>Mon introduction captivante qui raconte mon expérience...</p>
+
+<h2>Première découverte</h2>
+<p>Description de cette découverte...</p>
+
+<h2>Deuxième aspect</h2>
+<p>Développement...</p>
+
+<div class="conseil-perso"><strong>💡 Mon conseil perso :</strong> Mon conseil basé sur mon expérience.</div>
+
+<p>Ma conclusion personnelle...</p>
+
+Génère UNIQUEMENT le contenu HTML, sans balises <html>, <head>, <body> ou commentaires."""
 
     try:
         chat = LlmChat(
