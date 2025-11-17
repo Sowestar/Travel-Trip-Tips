@@ -173,12 +173,16 @@ PAS de titre H1 dans le contenu (il sera ajouté séparément)
 Génère UNIQUEMENT le contenu de l'article, sans le titre principal."""
 
     try:
-        response = await emergent.ainvoke_chat_llm(
-            messages=[{"role": "user", "content": prompt}],
-            model="openai/gpt-4o",
-            temperature=0.8
-        )
-        return response.get('content', '').strip()
+        chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=f"article-gen-{random.randint(1000, 9999)}",
+            system_message="Tu es un rédacteur expert en contenus de voyage SEO."
+        ).with_model("openai", "gpt-4o")
+        
+        user_message = UserMessage(text=prompt)
+        response = await chat.send_message(user_message)
+        
+        return response.strip() if response else None
     except Exception as e:
         print(f"   ❌ LLM generation error: {e}")
         return None
