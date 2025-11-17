@@ -43,10 +43,10 @@ const BlogCard = ({ article }) => {
     <div className={`blog-card ${theme}`}>
       {/* Image or Placeholder */}
       <div className="blog-card-image">
-        {article.image_urls && article.image_urls.length > 0 ? (
+        {(article.images && article.images.length > 0) || article.image_url ? (
           <img 
-            src={article.image_urls[0]} 
-            alt={article.title}
+            src={article.images?.[0] || article.image_url} 
+            alt={article.image_alt || article.title}
             loading="lazy"
           />
         ) : (
