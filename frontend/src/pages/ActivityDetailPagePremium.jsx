@@ -388,7 +388,7 @@ const ActivityDetailPagePremium = () => {
             
             <div className="static-map-preview" onClick={openStaticMapInGoogleMaps}>
               <img 
-                src={`https://maps.googleapis.com/maps/api/staticmap?center=${activity.coordinates[0]},${activity.coordinates[1]}&zoom=14&size=600x300&markers=color:red%7C${activity.coordinates[0]},${activity.coordinates[1]}&key=AIzaSyAJYvrdqtT7ymoPlb0PejrWaq3hXEKCt3g`}
+                src={`${API}/maps/static?lat=${activity.coordinates[0]}&lng=${activity.coordinates[1]}&zoom=14&size=600x300`}
                 alt={tKey(t, i18n, 'map', { fr: 'Carte', en: 'Map', es: 'Mapa', de: 'Karte' })}
                 className="static-map-image"
               />
