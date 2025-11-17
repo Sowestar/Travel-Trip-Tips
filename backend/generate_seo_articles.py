@@ -202,12 +202,16 @@ French text:
 Translation:"""
 
     try:
-        response = await emergent.ainvoke_chat_llm(
-            messages=[{"role": "user", "content": prompt}],
-            model="openai/gpt-4o-mini",
-            temperature=0.3
-        )
-        return response.get('content', '').strip()
+        chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=f"translate-{target_lang}-{random.randint(1000, 9999)}",
+            system_message="Tu es un traducteur expert spécialisé dans le contenu de voyage."
+        ).with_model("openai", "gpt-4o-mini")
+        
+        user_message = UserMessage(text=prompt)
+        response = await chat.send_message(user_message)
+        
+        return response.strip() if response else None
     except Exception as e:
         print(f"   ⚠️ Translation error ({target_lang}): {e}")
         return None
