@@ -163,11 +163,11 @@ const BlogDetailPage = () => {
       {/* Article Container */}
       <article className="blog-detail-container">
         {/* Hero Image or Placeholder */}
-        {article.image_urls && article.image_urls.length > 0 ? (
+        {(article.images && article.images.length > 0) || article.image_url ? (
           <div className="blog-detail-hero">
             <img 
-              src={article.image_urls[0]} 
-              alt={article.title}
+              src={article.images?.[0] || article.image_url} 
+              alt={article.image_alt || article.title}
               className="blog-detail-hero-image"
             />
           </div>
