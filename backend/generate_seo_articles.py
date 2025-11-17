@@ -347,7 +347,8 @@ async def generate_single_article(idea, author, index, total):
             title_prompt = f"Translate this title to {lang.upper()}: {idea['title']}"
             title_chat = LlmChat(
                 api_key=EMERGENT_LLM_KEY,
-                session_id=f"title-{lang}-{random.randint(1000, 9999)}"
+                session_id=f"title-{lang}-{random.randint(1000, 9999)}",
+                system_message="Tu es un traducteur expert."
             ).with_model("openai", "gpt-4o-mini")
             title_message = UserMessage(text=title_prompt)
             title_response = await title_chat.send_message(title_message)
