@@ -1164,6 +1164,42 @@ const translations = {
     "currency": "Moneda",
     "language": "Idioma",
     "safety": "Seguridad",
+    
+    // === PÁGINA DE DETALLE DE ACTIVIDAD - NUEVAS SECCIONES ===
+    "easy_access": "Cómo llegar",
+    "map": "Mapa",
+    "click_to_open": "Haz clic para abrir en Maps",
+    "contact_info": "Contacto e Información útil",
+    "location": "Ubicación",
+    "distance": "Distancia del centro",
+    "address": "Dirección completa",
+    "district": "Barrio",
+    "phone": "Teléfono",
+    "website": "Sitio web",
+    "email": "Correo",
+    "opening_hours": "Horarios",
+    "from_center": "del centro",
+    "about": "Acerca de",
+    "book_now": "Reservar ahora",
+    "similar_activities": "Actividades similares",
+    "from": "Desde",
+    
+    // Aspectos destacados
+    "highlight_authentic": "Cocina auténtica y productos frescos",
+    "highlight_heritage": "Patrimonio cultural único",
+    "highlight_nature": "Paisajes naturales impresionantes",
+    "highlight_walking": "Fácilmente accesible a pie",
+    "highlight_photos": "Perfecto para fotos",
+    "highlight_local": "Experiencia local auténtica",
+    
+    // Consejos útiles
+    "best_time": "Mejor momento",
+    "best_time_tip": "Ven temprano por la mañana o al final de la tarde para evitar multitudes",
+    "accessibility": "Accesibilidad",
+    "accessibility_tip": "Accesible en transporte público y adaptado para personas con movilidad reducida",
+    "local_tip": "Consejo local",
+    "local_tip_text": "Prefiere las entradas menos turísticas para una experiencia más auténtica",
+    
     "back": "Atrás",
     "home": "Inicio",
     "credits": "Créditos",
