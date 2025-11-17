@@ -163,7 +163,9 @@ async def get_published_posts(
         translated_posts = []
         for post in posts:
             post['_id'] = str(post['_id'])
-            if language and post.get('language') != language:
+            # TEMPORARY FIX: Disable real-time translation to fix performance bottleneck
+            # Serve articles in original language for now
+            if False and language and post.get('language') != language:
                 cached = translations_cache.find_one({'article_id': post['id'], 'target_language': language})
                 if cached:
                     post['title'] = cached['title']
