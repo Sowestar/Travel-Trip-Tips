@@ -390,7 +390,9 @@ async def generate_single_article(idea, author, index, total):
         'author_name': author['name'],
         'author_bio': author['bio'],
         'author_avatar': author['avatar_emoji'],
-        'image_url': image_url,
+        'image_url': image_url,  # Primary image
+        'images': images_urls,  # Array of all images (1-3)
+        'images_data': images_data,  # Full image data with photographer credits
         'image_alt': idea['title'],
         'meta': meta_seo,
         'schema_org': {},  # Will be added after
