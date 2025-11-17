@@ -266,13 +266,30 @@ def generate_schema_org(article_data):
         "keywords": ', '.join(article_data['meta']['keywords'])
     }
 
+# Track used dates to ensure uniqueness
+_used_dates = set()
+
 def random_date_in_2025():
-    """Generate random date between Jan 1, 2025 and Dec 31, 2025"""
+    """Generate random UNIQUE date between Jan 1, 2025 and Dec 31, 2025"""
     start = datetime(2025, 1, 1, tzinfo=timezone.utc)
     end = datetime(2025, 12, 31, tzinfo=timezone.utc)
     delta = end - start
-    random_days = random.randint(0, delta.days)
-    return start + timedelta(days=random_days)
+    
+    # Try up to 100 times to find a unique date
+    for _ in range(100):
+        random_days = random.randint(0, delta.days)
+        random_hours = random.randint(8, 20)  # Between 8am and 8pm
+        random_minutes = random.randint(0, 59)
+        
+        date_candidate = start + timedelta(days=random_days, hours=random_hours, minutes=random_minutes)
+        date_key = date_candidate.date().isoformat()
+        
+        if date_key not in _used_dates:
+            _used_dates.add(date_key)
+            return date_candidate
+    
+    # Fallback if all dates somehow used (unlikely with 365 days for 50 articles)
+    return datetime.now(timezone.utc)
 
 async def generate_single_article(idea, author, index, total):
     """Generate one complete article with all languages"""
