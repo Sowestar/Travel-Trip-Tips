@@ -1689,6 +1689,42 @@ const translations = {
     "currency": "Währung",
     "language": "Sprache",
     "safety": "Sicherheit",
+    
+    // === AKTIVITÄTSDETAILSEITE - NEUE ABSCHNITTE ===
+    "easy_access": "Einfacher Zugang",
+    "map": "Karte",
+    "click_to_open": "Klicken Sie, um in Maps zu öffnen",
+    "contact_info": "Kontakt & Nützliche Infos",
+    "location": "Standort",
+    "distance": "Entfernung vom Zentrum",
+    "address": "Vollständige Adresse",
+    "district": "Viertel",
+    "phone": "Telefon",
+    "website": "Webseite",
+    "email": "E-Mail",
+    "opening_hours": "Öffnungszeiten",
+    "from_center": "vom Zentrum",
+    "about": "Über",
+    "book_now": "Jetzt buchen",
+    "similar_activities": "Ähnliche Aktivitäten",
+    "from": "Ab",
+    
+    // Highlights
+    "highlight_authentic": "Authentische Küche und frische Produkte",
+    "highlight_heritage": "Einzigartiges Kulturerbe",
+    "highlight_nature": "Atemberaubende Naturlandschaften",
+    "highlight_walking": "Leicht zu Fuß erreichbar",
+    "highlight_photos": "Perfekt für Fotos",
+    "highlight_local": "Authentisches lokales Erlebnis",
+    
+    // Nützliche Tipps
+    "best_time": "Beste Zeit",
+    "best_time_tip": "Kommen Sie früh morgens oder am späten Nachmittag, um Menschenmengen zu vermeiden",
+    "accessibility": "Zugänglichkeit",
+    "accessibility_tip": "Mit öffentlichen Verkehrsmitteln erreichbar und für Menschen mit eingeschränkter Mobilität geeignet",
+    "local_tip": "Lokaler Tipp",
+    "local_tip_text": "Bevorzugen Sie weniger touristische Eingänge für ein authentischeres Erlebnis",
+    
     "back": "Zurück",
     "home": "Startseite",
     "credits": "Credits",
