@@ -345,11 +345,13 @@ async def generate_single_article(idea, author, index, total):
         if translated_content:
             # Translate title
             title_prompt = f"Translate this title to {lang.upper()}: {idea['title']}"
-            title_response = await emergent.ainvoke_chat_llm(
-                messages=[{"role": "user", "content": title_prompt}],
-                model="openai/gpt-4o-mini"
-            )
-            translated_title = title_response.get('content', idea['title']).strip()
+            title_chat = LlmChat(
+                api_key=EMERGENT_LLM_KEY,
+                session_id=f"title-{lang}-{random.randint(1000, 9999)}"
+            ).with_model("openai", "gpt-4o-mini")
+            title_message = UserMessage(text=title_prompt)
+            title_response = await title_chat.send_message(title_message)
+            translated_title = title_response.strip() if title_response else idea['title']
             
             # Create translated version
             translated_article = article_base.copy()
