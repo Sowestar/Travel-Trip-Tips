@@ -178,6 +178,8 @@ const translations = {
     "try_different_search": "Essayez des mots-clés différents",
     "clear_search": "Effacer la recherche",
     "search": "Rechercher",
+    "load_more": "Charger plus d'articles",
+    "loading_more": "Chargement...",
     "translated": "Traduit",
     "more_photos": "Plus de photos",
     "about_author": "À propos de l'auteur",
