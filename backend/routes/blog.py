@@ -427,6 +427,56 @@ async def get_blog_post(article_id: str, language: Optional[str] = Query('fr')):
             else:
                 translation = await translation_service.translate_article(post, language)
                 post['title'] = translation['title']
+
+
+# -----------------------------
+# Weekly Auto-Generation Endpoint
+# -----------------------------
+@router.post('/auto-generate-weekly')
+async def auto_generate_weekly_articles(token: str = Query(...)):
+    """
+    Generate weekly automated articles (Top Destination + Top Activity)
+    Protected endpoint - requires WEEKLY_GENERATION_TOKEN
+    """
+    try:
+        WEEKLY_GENERATION_TOKEN = os.getenv('WEEKLY_GENERATION_TOKEN', 'change-me-in-production')
+        if token != WEEKLY_GENERATION_TOKEN:
+            raise HTTPException(status_code=403, detail="Invalid generation token")
+        
+        print("🤖 Starting weekly article generation...")
+        
+        # Run the generation script
+        import subprocess
+        result = subprocess.run(
+            ['python3', 'generate_weekly_articles.py'],
+            cwd='/app/backend',
+            capture_output=True,
+            text=True,
+            timeout=300  # 5 minutes timeout
+        )
+        
+        if result.returncode == 0:
+            print("✅ Weekly generation completed successfully")
+            return {
+                'success': True,
+                'message': 'Weekly articles generated successfully',
+                'output': result.stdout
+            }
+        else:
+            print(f"❌ Weekly generation failed: {result.stderr}")
+            raise HTTPException(
+                status_code=500,
+                detail=f"Generation failed: {result.stderr}"
+            )
+    except subprocess.TimeoutExpired:
+        print("❌ Weekly generation timeout")
+        raise HTTPException(status_code=408, detail="Generation timeout after 5 minutes")
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"❌ Error in weekly generation: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
                 post['content'] = translation['content']
                 post['translated'] = True
                 post['translation_cached'] = False
