@@ -4,6 +4,7 @@ from typing import List, Optional
 from datetime import datetime, timezone
 import uuid
 import os
+import subprocess
 from pymongo import MongoClient
 from dotenv import load_dotenv
 from services.cloudinaryService import cloudinary_service
