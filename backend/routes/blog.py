@@ -409,7 +409,129 @@ async def request_edit(id: str = Query(...), token: str = Query(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 # -----------------------------
-# Weekly Auto-Generation Endpoint
+# Weekly Auto-Generation Endpoint - Test Page
+# -----------------------------
+@router.get('/auto-generate-weekly')
+async def auto_generate_weekly_form(token: Optional[str] = Query(None)):
+    """Display test page for weekly generation"""
+    if token:
+        # If token provided, show error that GET is not allowed
+        return HTMLResponse(content=f"""
+        <!DOCTYPE html>
+        <html lang='fr'>
+        <head>
+            <meta charset='UTF-8'>
+            <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+            <title>Erreur - Méthode incorrecte</title>
+            <style>
+                body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+                       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                       display: flex; align-items: center; justify-content: center; 
+                       min-height: 100vh; margin: 0; }}
+                .container {{ background: white; padding: 40px; border-radius: 16px; 
+                            box-shadow: 0 10px 40px rgba(0,0,0,0.2); max-width: 600px; }}
+                .btn {{ display: inline-block; padding: 12px 24px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                       color: white; text-decoration: none; border-radius: 8px; font-weight: 600; 
+                       border: none; cursor: pointer; }}
+                .btn:hover {{ transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }}
+                code {{ background: #f5f5f5; padding: 2px 6px; border-radius: 4px; font-family: monospace; }}
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <h1>⚠️ Méthode HTTP incorrecte</h1>
+                <p>Cet endpoint nécessite une requête <strong>POST</strong>, pas GET.</p>
+                <h3>Utiliser curl :</h3>
+                <p><code>curl -X POST "https://seo-travel-content.preview.emergentagent.com/api/blog/auto-generate-weekly?token={token}"</code></p>
+                <h3>Ou cliquez ci-dessous :</h3>
+                <button class='btn' onclick="generateArticles()">🤖 Générer les articles hebdomadaires</button>
+                <div id="result" style="margin-top: 20px;"></div>
+            </div>
+            <script>
+                async function generateArticles() {{
+                    const btn = event.target;
+                    const resultDiv = document.getElementById('result');
+                    btn.disabled = true;
+                    btn.textContent = '⏱️ Génération en cours (2-3 min)...';
+                    resultDiv.innerHTML = '<p style="color: #666;">Veuillez patienter, la génération peut prendre jusqu\'à 3 minutes...</p>';
+                    
+                    try {{
+                        const response = await fetch('/api/blog/auto-generate-weekly?token={token}', {{
+                            method: 'POST'
+                        }});
+                        const data = await response.json();
+                        
+                        if (data.success) {{
+                            resultDiv.innerHTML = `
+                                <div style="background: #d4edda; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                                    <h3 style="color: #155724; margin-top: 0;">✅ Succès!</h3>
+                                    <p style="color: #155724;">${{data.message}}</p>
+                                    <ul style="text-align: left; color: #155724;">
+                                        ${{data.details.map(d => `<li>${{d}}</li>`).join('')}}
+                                    </ul>
+                                </div>
+                            `;
+                        }} else {{
+                            resultDiv.innerHTML = `<div style="background: #f8d7da; padding: 15px; border-radius: 8px; color: #721c24;">❌ Erreur: ${{data.detail}}</div>`;
+                        }}
+                    }} catch (error) {{
+                        resultDiv.innerHTML = `<div style="background: #f8d7da; padding: 15px; border-radius: 8px; color: #721c24;">❌ Erreur: ${{error.message}}</div>`;
+                    }} finally {{
+                        btn.disabled = false;
+                        btn.textContent = '🤖 Générer les articles hebdomadaires';
+                    }}
+                }}
+            </script>
+        </body>
+        </html>
+        """)
+    else:
+        # No token, show form to enter token
+        return HTMLResponse(content="""
+        <!DOCTYPE html>
+        <html lang='fr'>
+        <head>
+            <meta charset='UTF-8'>
+            <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+            <title>Génération d'articles hebdomadaires TTT</title>
+            <style>
+                body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+                       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                       display: flex; align-items: center; justify-content: center; 
+                       min-height: 100vh; margin: 0; }
+                .container { background: white; padding: 40px; border-radius: 16px; 
+                            box-shadow: 0 10px 40px rgba(0,0,0,0.2); max-width: 500px; text-align: center; }
+                input { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; 
+                       margin: 10px 0; font-size: 14px; box-sizing: border-box; }
+                .btn { display: inline-block; padding: 12px 24px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                      color: white; text-decoration: none; border-radius: 8px; font-weight: 600; 
+                      border: none; cursor: pointer; margin-top: 10px; }
+                .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <h1>🤖 Génération d'articles hebdomadaires</h1>
+                <p>Entrez le token de sécurité pour générer les articles automatiques</p>
+                <input type="password" id="token" placeholder="Token de sécurité" />
+                <button class='btn' onclick="redirect()">Continuer</button>
+            </div>
+            <script>
+                function redirect() {
+                    const token = document.getElementById('token').value;
+                    if (token) {
+                        window.location.href = '/api/blog/auto-generate-weekly?token=' + encodeURIComponent(token);
+                    } else {
+                        alert('Veuillez entrer le token');
+                    }
+                }
+            </script>
+        </body>
+        </html>
+        """)
+
+# -----------------------------
+# Weekly Auto-Generation Endpoint - POST
 # -----------------------------
 @router.post('/auto-generate-weekly')
 async def auto_generate_weekly_articles(token: str = Query(...)):
