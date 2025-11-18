@@ -530,8 +530,9 @@ async def generate_all_articles():
     
     print(f"\n{'='*70}")
     print(f"🎉 Generation complete!")
-    print(f"   ✅ Success: {success_count}/{total} articles")
-    print(f"   📊 Total in database: ~{success_count * 4} articles (with translations)")
+    print(f"   ⏭️ Skipped (already exist): {skipped} articles")
+    print(f"   ✅ Newly generated: {success_count}/{total - skipped} articles")
+    print(f"   📊 Total in database: ~{(existing_fr + success_count) * 4} articles (with translations)")
     print(f"   🗄️ Collection: blog_posts")
 
 if __name__ == '__main__':
