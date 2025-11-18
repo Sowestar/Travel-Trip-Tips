@@ -81,7 +81,7 @@ const BlogCard = ({ article }) => {
       <div className="blog-card-content">
         {/* Category Badge */}
         <div className="blog-card-category">
-          {t(article.category)}
+          {t(`category.${article.category}`)}
         </div>
 
         {/* Title */}
