@@ -94,10 +94,9 @@ def get_random_authors(count=2):
     return authors
 
 
-def generate_with_llm(prompt, language='fr'):
+async def generate_with_llm(prompt, language='fr'):
     """Generate content using Emergent LLM"""
     try:
-        import asyncio
         from emergentintegrations.llm.chat import LlmChat, UserMessage
         
         EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY')
@@ -115,11 +114,8 @@ def generate_with_llm(prompt, language='fr'):
         
         user_message = UserMessage(text=prompt)
         
-        # Run async function
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        response = loop.run_until_complete(chat.send_message(user_message))
-        loop.close()
+        # Await the async function
+        response = await chat.send_message(user_message)
         
         content = str(response)
         content = content.replace('```html', '').replace('```', '').strip()
