@@ -226,10 +226,10 @@
         - comment: "✅ PASSED - Moderation actions working correctly. Both /api/blog/moderation/approve and /api/blog/moderation/reject require valid token (403 with invalid, 200 with valid). Status transitions work properly with seeded pending articles. HTML confirmation responses returned correctly for both approve and reject actions."
 
   - task: "TTT Community Blog - Published Posts API"
-    implemented: false
-    working: false
+    implemented: true
+    working: true
     file: "backend/routes/blog.py"
-    stuck_count: 1
+    stuck_count: 0
     priority: "high"
     needs_retesting: true
     status_history:
@@ -242,6 +242,9 @@
         - working: false
         - agent: "testing"
         - comment: "❌ FAILED - /api/blog/published endpoint returns 404 Not Found. The endpoint is not implemented in backend/routes/blog.py. Only /api/blog/sitemap.xml endpoint exists in the blog router. Backend logs confirm 404 responses for /api/blog/published requests."
+        - working: true
+        - agent: "main"
+        - comment: "✅ FIXED - Pagination limit issue resolved. User reported seeing only 20 articles per language instead of 50. Root cause: Backend had default limit=20 and frontend also hardcoded limit=20 in API call. Verified database contains all 200 articles (50 per language: FR, EN, ES, DE). Fixed: 1) Backend limit changed from 20 to 50 (max 100), 2) Frontend BlogPage.jsx changed API call from limit=20 to limit=50. Tested with curl: all 4 languages now return 50 articles correctly."
 
   - task: "TTT Community Blog - Article by ID with Translation"
     implemented: false
