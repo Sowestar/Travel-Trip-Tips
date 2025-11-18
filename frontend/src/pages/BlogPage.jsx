@@ -49,22 +49,40 @@ const BlogPage = () => {
     if (userSession) loadUserStatus();
   }, [userSession]);
 
-  const loadArticles = async (search = '') => {
+  const loadArticles = async (search = '', reset = true) => {
     try {
-      setLoading(true);
+      if (reset) {
+        setLoading(true);
+      }
       const API = process.env.REACT_APP_BACKEND_URL;
-      let url = `${API}/api/blog/published?limit=50&language=${i18n.language}`;
+      const skip = reset ? 0 : pagination.skip;
+      let url = `${API}/api/blog/published?limit=50&skip=${skip}&language=${i18n.language}`;
       if (search) url += `&search=${encodeURIComponent(search)}`;
       const response = await axios.get(url);
       if (response.data.success) {
-        setArticles(response.data.posts);
+        if (reset) {
+          setArticles(response.data.posts);
+        } else {
+          setArticles(prev => [...prev, ...response.data.posts]);
+        }
+        setPagination({
+          skip: response.data.skip + response.data.count,
+          total: response.data.total,
+          hasMore: response.data.has_more
+        });
       }
     } catch (error) {
       console.error('Error loading articles:', error);
     } finally {
       setLoading(false);
       setIsSearching(false);
+      setLoadingMore(false);
     }
+  };
+
+  const loadMoreArticles = async () => {
+    setLoadingMore(true);
+    await loadArticles(searchQuery, false);
   };
 
   const handleSearch = (e) => {
