@@ -145,7 +145,7 @@ async def get_published_posts(
     language: Optional[str] = Query('fr'),
     category: Optional[str] = Query(None),
     search: Optional[str] = Query(None),
-    limit: int = Query(20, le=50)
+    limit: int = Query(50, le=100)
 ):
     try:
         query = {'status': 'published'}
