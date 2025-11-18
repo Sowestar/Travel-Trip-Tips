@@ -427,7 +427,24 @@ async def get_blog_post(article_id: str, language: Optional[str] = Query('fr')):
             else:
                 translation = await translation_service.translate_article(post, language)
                 post['title'] = translation['title']
-
+                post['content'] = translation['content']
+                post['translated'] = True
+                post['translation_cached'] = False
+                translations_cache.insert_one({
+                    'article_id': article_id,
+                    'target_language': language,
+                    'title': translation['title'],
+                    'content': translation['content'],
+                    'cached_at': datetime.now(timezone.utc)
+                })
+        else:
+            post['translated'] = False
+        return {'success': True, 'post': post}
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"❌ Error getting blog post: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 # -----------------------------
 # Weekly Auto-Generation Endpoint
