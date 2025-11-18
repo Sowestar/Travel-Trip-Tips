@@ -478,11 +478,21 @@ async def generate_single_article(idea, author, index, total):
     return True
 
 async def generate_all_articles():
-    """Generate all 50 articles"""
+    """Generate all 50 articles (skip already generated)"""
     
     print("🚀 Starting generation of 50 SEO-optimized articles...")
     print(f"   Languages: FR (original) + EN/ES/DE (translations)")
     print(f"   Total articles to generate: 50 × 4 = 200 articles\n")
+    
+    # Check existing articles
+    existing_fr = blog_posts.count_documents({'language': 'fr', 'status': 'published'})
+    print(f"📊 Existing FR articles: {existing_fr}/50")
+    
+    if existing_fr >= 50:
+        print("✅ All 50 articles already generated!")
+        return
+    
+    print(f"🔄 Will generate {50 - existing_fr} remaining articles\n")
     
     # Get all authors
     authors = list(authors_collection.find())
@@ -490,10 +500,22 @@ async def generate_all_articles():
         print("❌ No authors found! Run init_blog_authors.py first")
         return
     
+    # Get already generated article titles to skip them
+    existing_titles = set()
+    for article in blog_posts.find({'language': 'fr', 'status': 'published'}, {'title': 1}):
+        existing_titles.add(article['title'])
+    
     total = len(ARTICLE_IDEAS)
     success_count = 0
+    skipped = 0
     
     for index, idea in enumerate(ARTICLE_IDEAS, 1):
+        # Skip if already generated
+        if idea['title'] in existing_titles:
+            print(f"\n⏭️ Article {index}/{total}: {idea['title']} - ALREADY EXISTS, skipping")
+            skipped += 1
+            continue
+        
         # Random author selection
         author = random.choice(authors)
         
@@ -501,6 +523,7 @@ async def generate_all_articles():
             success = await generate_single_article(idea, author, index, total)
             if success:
                 success_count += 1
+                existing_titles.add(idea['title'])  # Add to set to avoid duplicates
         except Exception as e:
             print(f"   ❌ Error generating article: {e}")
             continue
