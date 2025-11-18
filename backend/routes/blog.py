@@ -563,7 +563,7 @@ async def auto_generate_weekly_articles(token: str = Query(...)):
         results = []
         
         # Generate destination article
-        dest_articles = generate_destination_article(
+        dest_articles = await generate_destination_article(
             top_dest['destination'],
             top_dest['views'],
             authors[0]
@@ -574,7 +574,7 @@ async def auto_generate_weekly_articles(token: str = Query(...)):
             results.append(f"✅ Destination: {top_dest['destination']} ({len(dest_articles)} articles)")
         
         # Generate activity article  
-        act_articles = generate_activity_article(
+        act_articles = await generate_activity_article(
             top_act['activity_id'],
             top_act['activity_title'],
             top_act['destination'],
