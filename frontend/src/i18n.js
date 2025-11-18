@@ -910,6 +910,14 @@ const translations = {
     "search": "Search",
     "load_more": "Load more articles",
     "loading_more": "Loading...",
+    
+    // Blog Categories
+    "category.aventure": "Adventure",
+    "category.conseils": "Tips",
+    "category.destinations": "Destinations",
+    "category.gastronomie": "Gastronomy",
+    "category.voyager-autrement": "Travel Differently",
+    
     "translated": "Translated",
     "more_photos": "More photos",
     "about_author": "About the author",
