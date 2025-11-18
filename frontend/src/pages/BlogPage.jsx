@@ -191,9 +191,36 @@ const BlogPage = () => {
             )}
           </div>
         ) : (
-          <div className="articles-grid">
-            {renderArticlesWithAds()}
-          </div>
+          <>
+            <div className="articles-grid">
+              {renderArticlesWithAds()}
+            </div>
+            
+            {/* Load More Button */}
+            {pagination.hasMore && !loading && (
+              <div className="load-more-container">
+                <button 
+                  className="load-more-btn"
+                  onClick={loadMoreArticles}
+                  disabled={loadingMore}
+                >
+                  {loadingMore ? (
+                    <>
+                      <Loader className="h-5 w-5 animate-spin" />
+                      <span>{t('loading_more') || 'Chargement...'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>{t('load_more') || 'Charger plus d\'articles'}</span>
+                      <span className="article-count">
+                        ({articles.length} / {pagination.total})
+                      </span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+          </>
         )}
 
         {/* Floating Write Button */}
