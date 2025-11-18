@@ -424,31 +424,57 @@ async def auto_generate_weekly_articles(token: str = Query(...)):
         
         print("🤖 Starting weekly article generation...")
         
-        # Run the generation script
-        result = subprocess.run(
-            ['python3', 'generate_weekly_articles.py'],
-            cwd='/app/backend',
-            capture_output=True,
-            text=True,
-            timeout=300  # 5 minutes timeout
+        # Import and run generation function directly
+        import sys
+        sys.path.insert(0, '/app/backend')
+        from generate_weekly_articles import (
+            get_top_destination, get_top_activity, get_random_authors,
+            generate_destination_article, generate_activity_article
         )
         
-        if result.returncode == 0:
-            print("✅ Weekly generation completed successfully")
-            return {
-                'success': True,
-                'message': 'Weekly articles generated successfully',
-                'output': result.stdout
-            }
-        else:
-            print(f"❌ Weekly generation failed: {result.stderr}")
-            raise HTTPException(
-                status_code=500,
-                detail=f"Generation failed: {result.stderr}"
-            )
-    except subprocess.TimeoutExpired:
-        print("❌ Weekly generation timeout")
-        raise HTTPException(status_code=408, detail="Generation timeout after 5 minutes")
+        # Get analytics data
+        top_dest = get_top_destination(days=7)
+        top_act = get_top_activity(days=7)
+        authors = get_random_authors(count=2)
+        
+        if len(authors) < 2:
+            raise HTTPException(status_code=500, detail="Not enough authors in database")
+        
+        results = []
+        
+        # Generate destination article
+        dest_articles = generate_destination_article(
+            top_dest['destination'],
+            top_dest['views'],
+            authors[0]
+        )
+        if dest_articles:
+            for article in dest_articles:
+                blog_posts.insert_one(article)
+            results.append(f"✅ Destination article generated: {top_dest['destination']}")
+        
+        # Generate activity article  
+        act_articles = generate_activity_article(
+            top_act['activity_id'],
+            top_act['activity_title'],
+            top_act['destination'],
+            top_act['views'],
+            authors[1]
+        )
+        if act_articles:
+            for article in act_articles:
+                blog_posts.insert_one(article)
+            results.append(f"✅ Activity article generated: {top_act['activity_title']}")
+        
+        total = (len(dest_articles) if dest_articles else 0) + (len(act_articles) if act_articles else 0)
+        
+        return {
+            'success': True,
+            'message': f'Weekly articles generated successfully ({total} articles)',
+            'details': results,
+            'top_destination': top_dest,
+            'top_activity': top_act
+        }
     except HTTPException:
         raise
     except Exception as e:
