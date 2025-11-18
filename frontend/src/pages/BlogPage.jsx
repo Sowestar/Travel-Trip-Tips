@@ -51,7 +51,7 @@ const BlogPage = () => {
     try {
       setLoading(true);
       const API = process.env.REACT_APP_BACKEND_URL;
-      let url = `${API}/api/blog/published?limit=20&language=${i18n.language}`;
+      let url = `${API}/api/blog/published?limit=50&language=${i18n.language}`;
       if (search) url += `&search=${encodeURIComponent(search)}`;
       const response = await axios.get(url);
       if (response.data.success) {
