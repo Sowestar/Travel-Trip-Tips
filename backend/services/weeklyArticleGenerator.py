@@ -1,0 +1,310 @@
+"""
+Weekly Article Generation Service for TTT Blog
+"""
+import os
+import random
+import uuid
+import requests
+import re
+from datetime import datetime, timezone, timedelta
+from pymongo import MongoClient
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# MongoDB connection
+MONGO_URL = os.getenv('MONGO_URL', 'mongodb://localhost:27017')
+DB_NAME = os.getenv('DB_NAME', 'test_database')
+UNSPLASH_ACCESS_KEY = os.getenv('UNSPLASH_ACCESS_KEY')
+CLOUDINARY_CLOUD_NAME = os.getenv('CLOUD_NAME')
+CLOUDINARY_API_KEY = os.getenv('CLOUDINARY_API_KEY')
+CLOUDINARY_API_SECRET = os.getenv('CLOUDINARY_API_SECRET')
+
+client = MongoClient(MONGO_URL)
+db = client[DB_NAME]
+blog_posts = db['blog_posts']
+blog_authors = db['blog_authors']
+analytics_collection = db['analytics']
+
+
+def get_top_destination(days=7):
+    """Get the most viewed destination"""
+    cutoff_date = datetime.now(timezone.utc) - timedelta(days=days)
+    
+    pipeline = [
+        {'$match': {'type': 'destination_view', 'timestamp': {'$gte': cutoff_date}}},
+        {'$group': {'_id': '$destination', 'count': {'$sum': 1}}},
+        {'$sort': {'count': -1}},
+        {'$limit': 1}
+    ]
+    
+    result = list(analytics_collection.aggregate(pipeline))
+    
+    if result:
+        return {'destination': result[0]['_id'], 'views': result[0]['count']}
+    else:
+        popular = ['Paris, France', 'Rome, Italy', 'Barcelona, Spain']
+        return {'destination': random.choice(popular), 'views': random.randint(50, 200)}
+
+
+def get_top_activity(days=7):
+    """Get the most viewed activity"""
+    cutoff_date = datetime.now(timezone.utc) - timedelta(days=days)
+    
+    pipeline = [
+        {'$match': {'type': 'activity_view', 'timestamp': {'$gte': cutoff_date}}},
+        {'$group': {
+            '_id': {
+                'activity_id': '$activity_id',
+                'activity_title': '$activity_title',
+                'destination': '$destination'
+            },
+            'count': {'$sum': 1}
+        }},
+        {'$sort': {'count': -1}},
+        {'$limit': 1}
+    ]
+    
+    result = list(analytics_collection.aggregate(pipeline))
+    
+    if result:
+        return {
+            'activity_id': result[0]['_id']['activity_id'],
+            'activity_title': result[0]['_id']['activity_title'],
+            'destination': result[0]['_id']['destination'],
+            'views': result[0]['count']
+        }
+    else:
+        activities = [
+            {'title': 'Visite guidée du Louvre', 'destination': 'Paris, France'},
+            {'title': 'Tour du Colisée', 'destination': 'Rome, Italy'},
+        ]
+        activity = random.choice(activities)
+        return {
+            'activity_id': str(uuid.uuid4()),
+            'activity_title': activity['title'],
+            'destination': activity['destination'],
+            'views': random.randint(30, 150)
+        }
+
+
+def get_random_authors(count=2):
+    """Get random authors"""
+    authors = list(blog_authors.aggregate([{'$sample': {'size': count}}]))
+    return authors
+
+
+def generate_with_llm(prompt, language='fr'):
+    """Generate content using Emergent LLM"""
+    try:
+        from emergentintegrations.llm import ChatLLM
+        llm = ChatLLM()
+        messages = [
+            {
+                'role': 'system',
+                'content': f'Tu es un rédacteur de blog de voyage expert. Réponds uniquement en HTML propre sans balises ```html. Langue: {language}'
+            },
+            {
+                'role': 'user',
+                'content': prompt
+            }
+        ]
+        response = llm.chat(messages=messages, temperature=0.8, max_tokens=800)
+        content = response.get('content', '')
+        content = content.replace('```html', '').replace('```', '').strip()
+        return content
+    except Exception as e:
+        print(f"❌ LLM Error: {str(e)}")
+        return None
+
+
+def fetch_unsplash_image(query):
+    """Fetch image from Unsplash"""
+    if not UNSPLASH_ACCESS_KEY:
+        return f"https://source.unsplash.com/800x600/?{query.replace(' ', ',')}"
+    
+    try:
+        response = requests.get(
+            'https://api.unsplash.com/search/photos',
+            params={'query': query, 'per_page': 1, 'orientation': 'landscape'},
+            headers={'Authorization': f'Client-ID {UNSPLASH_ACCESS_KEY}'},
+            timeout=10
+        )
+        response.raise_for_status()
+        data = response.json()
+        if data['results']:
+            return data['results'][0]['urls']['regular']
+        else:
+            return f"https://source.unsplash.com/800x600/?{query.replace(' ', ',')}"
+    except Exception as e:
+        print(f"⚠️ Unsplash error: {str(e)}")
+        return f"https://source.unsplash.com/800x600/?{query.replace(' ', ',')}"
+
+
+def translate_article(title, content, target_language):
+    """Translate article"""
+    prompt = f"""Traduis cet article de blog en {target_language}.
+Retourne UNIQUEMENT le HTML traduit, sans balises ```html.
+
+TITRE: {title}
+
+CONTENU:
+{content}
+
+Format de réponse:
+<h2>[Titre traduit]</h2>
+[Contenu HTML traduit]
+"""
+    return generate_with_llm(prompt, target_language)
+
+
+def generate_destination_article(destination, views, author):
+    """Generate destination article in 4 languages"""
+    print(f"\n📍 Generating destination article for: {destination}")
+    
+    title_fr = f"Pourquoi {destination} séduit de plus en plus les voyageurs TTT"
+    
+    prompt_fr = f"""Rédige un article de blog de 400-600 mots sur: {destination}
+
+TITRE: {title_fr}
+
+STRUCTURE (HTML propre, sans ```html):
+- Introduction ({views} vues cette semaine)
+- Activités principales
+- Météo et meilleure période
+- Coût de la vie
+- Conseil culturel
+- Conclusion avec CTA
+
+FORMAT: HTML avec <h3>, <p>, <ul>, <strong>."""
+    
+    content_fr = generate_with_llm(prompt_fr, 'fr')
+    if not content_fr:
+        return None
+    
+    # Fetch image
+    print(f"🖼️  Fetching image...")
+    image_url = fetch_unsplash_image(destination.replace(',', ' '))
+    
+    article_id = str(uuid.uuid4())
+    
+    # Translations
+    print("🌍 Translating...")
+    content_en = translate_article(title_fr, content_fr, 'English')
+    content_es = translate_article(title_fr, content_fr, 'Spanish')
+    content_de = translate_article(title_fr, content_fr, 'German')
+    
+    # Extract titles
+    title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"Why {destination} is attracting TTT travelers"
+    title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"Por qué {destination} seduce a los viajeros TTT"
+    title_de = re.search(r'<h2>(.*?)</h2>', content_de).group(1) if content_de and '<h2>' in content_de else f"Warum {destination} TTT-Reisende anzieht"
+    
+    # Clean content
+    content_en = re.sub(r'<h2>.*?</h2>', '', content_en) if content_en else ''
+    content_es = re.sub(r'<h2>.*?</h2>', '', content_es) if content_es else ''
+    content_de = re.sub(r'<h2>.*?</h2>', '', content_de) if content_de else ''
+    
+    now_utc = datetime.now(timezone.utc)
+    
+    articles = []
+    for lang, title, content in [
+        ('fr', title_fr, content_fr),
+        ('en', title_en, content_en),
+        ('es', title_es, content_es),
+        ('de', title_de, content_de)
+    ]:
+        article = {
+            'id': f"{article_id}_{lang}",
+            'title': title,
+            'language': lang,
+            'destination': destination,
+            'category': 'destinations',
+            'content': content,
+            'author_name': author['name'],
+            'author_email': author.get('email', ''),
+            'images': [image_url],
+            'status': 'published',
+            'views_count': views,
+            'is_auto_generated': True,
+            'auto_generation_type': 'weekly_destination',
+            'created_at': now_utc,
+            'updated_at': now_utc
+        }
+        articles.append(article)
+    
+    return articles
+
+
+def generate_activity_article(activity_id, activity_title, destination, views, author):
+    """Generate activity article in 4 languages"""
+    print(f"\n🎢 Generating activity article for: {activity_title}")
+    
+    title_fr = f"Top TTT : {activity_title} est la préférence n°1 de nos voyageurs"
+    
+    prompt_fr = f"""Rédige un article de blog de 400-600 mots sur: {activity_title} à {destination}
+
+TITRE: {title_fr}
+
+STRUCTURE (HTML propre, sans ```html):
+- Introduction ({views} vues)
+- Description de l'activité
+- Avis voyageurs (2-3 témoignages courts)
+- Conseils pratiques
+- Catégorie
+- CTA
+
+FORMAT: HTML avec <h3>, <p>, <blockquote>, <strong>."""
+    
+    content_fr = generate_with_llm(prompt_fr, 'fr')
+    if not content_fr:
+        return None
+    
+    print(f"🖼️  Fetching image...")
+    image_url = fetch_unsplash_image(f"{activity_title} {destination}".replace(',', ' '))
+    
+    article_id = str(uuid.uuid4())
+    
+    print("🌍 Translating...")
+    content_en = translate_article(title_fr, content_fr, 'English')
+    content_es = translate_article(title_fr, content_fr, 'Spanish')
+    content_de = translate_article(title_fr, content_fr, 'German')
+    
+    title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"TTT Top: {activity_title}"
+    title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"Top TTT: {activity_title}"
+    title_de = re.search(r'<h2>(.*?)</h2>', content_de).group(1) if content_de and '<h2>' in content_de else f"TTT Top: {activity_title}"
+    
+    content_en = re.sub(r'<h2>.*?</h2>', '', content_en) if content_en else ''
+    content_es = re.sub(r'<h2>.*?</h2>', '', content_es) if content_es else ''
+    content_de = re.sub(r'<h2>.*?</h2>', '', content_de) if content_de else ''
+    
+    now_utc = datetime.now(timezone.utc)
+    
+    articles = []
+    for lang, title, content in [
+        ('fr', title_fr, content_fr),
+        ('en', title_en, content_en),
+        ('es', title_es, content_es),
+        ('de', title_de, content_de)
+    ]:
+        article = {
+            'id': f"{article_id}_{lang}",
+            'title': title,
+            'language': lang,
+            'destination': destination,
+            'category': 'conseils',
+            'content': content,
+            'author_name': author['name'],
+            'author_email': author.get('email', ''),
+            'images': [image_url],
+            'status': 'published',
+            'views_count': views,
+            'activity_id': activity_id,
+            'activity_title': activity_title,
+            'is_auto_generated': True,
+            'auto_generation_type': 'weekly_activity',
+            'created_at': now_utc,
+            'updated_at': now_utc
+        }
+        articles.append(article)
+    
+    return articles
