@@ -425,7 +425,6 @@ async def auto_generate_weekly_articles(token: str = Query(...)):
         print("🤖 Starting weekly article generation...")
         
         # Run the generation script
-        import subprocess
         result = subprocess.run(
             ['python3', 'generate_weekly_articles.py'],
             cwd='/app/backend',
