@@ -231,7 +231,7 @@
     file: "backend/routes/blog.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
@@ -245,6 +245,9 @@
         - working: true
         - agent: "main"
         - comment: "✅ FIXED - Pagination limit issue resolved. User reported seeing only 20 articles per language instead of 50. Root cause: Backend had default limit=20 and frontend also hardcoded limit=20 in API call. Verified database contains all 200 articles (50 per language: FR, EN, ES, DE). Fixed: 1) Backend limit changed from 20 to 50 (max 100), 2) Frontend BlogPage.jsx changed API call from limit=20 to limit=50. Tested with curl: all 4 languages now return 50 articles correctly."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ PAGINATION FIX VERIFIED - Comprehensive testing completed with 100% success rate (7/7 tests passed). All requirements met: ✅ French (FR): exactly 50 articles returned, all with language='fr' ✅ English (EN): exactly 50 articles returned, all with language='en' ✅ Spanish (ES): exactly 50 articles returned, all with language='es' ✅ German (DE): exactly 50 articles returned, all with language='de' ✅ Custom limit parameter working (tested limit=30, returned 30 articles) ✅ Default language behavior correct (defaults to 'fr') ✅ Response structure valid (success, count, language, posts fields). The pagination limit fix is working correctly - backend default limit changed from 20 to 50, and all 4 languages now return exactly 50 articles as expected. Database contains 200 total articles (50 per language) and filtering by language works perfectly."
 
   - task: "TTT Community Blog - Article by ID with Translation"
     implemented: false
