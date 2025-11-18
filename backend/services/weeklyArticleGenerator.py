@@ -97,24 +97,37 @@ def get_random_authors(count=2):
 def generate_with_llm(prompt, language='fr'):
     """Generate content using Emergent LLM"""
     try:
-        from emergentintegrations.llm import ChatLLM
-        llm = ChatLLM()
-        messages = [
-            {
-                'role': 'system',
-                'content': f'Tu es un rédacteur de blog de voyage expert. Réponds uniquement en HTML propre sans balises ```html. Langue: {language}'
-            },
-            {
-                'role': 'user',
-                'content': prompt
-            }
-        ]
-        response = llm.chat(messages=messages, temperature=0.8, max_tokens=800)
-        content = response.get('content', '')
+        import asyncio
+        from emergentintegrations.llm.chat import LlmChat, UserMessage
+        
+        EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY')
+        if not EMERGENT_LLM_KEY:
+            print("❌ No EMERGENT_LLM_KEY found")
+            return None
+        
+        system_msg = f'Tu es un rédacteur de blog de voyage expert. Réponds uniquement en HTML propre sans balises ```html. Langue: {language}'
+        
+        chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=f"weekly_gen_{datetime.now().timestamp()}",
+            system_message=system_msg
+        ).with_model("openai", "gpt-4o-mini")
+        
+        user_message = UserMessage(text=prompt)
+        
+        # Run async function
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        response = loop.run_until_complete(chat.send_message(user_message))
+        loop.close()
+        
+        content = str(response)
         content = content.replace('```html', '').replace('```', '').strip()
         return content
     except Exception as e:
         print(f"❌ LLM Error: {str(e)}")
+        import traceback
+        traceback.print_exc()
         return None
 
 
