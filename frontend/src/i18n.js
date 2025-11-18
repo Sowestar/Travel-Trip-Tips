@@ -1955,6 +1955,8 @@ const translations = {
     "try_different_search": "Versuche es mit anderen Stichworten",
     "clear_search": "Suche löschen",
     "search": "Suchen",
+    "load_more": "Mehr Artikel laden",
+    "loading_more": "Laden...",
     "translated": "Übersetzt",
     "more_photos": "Mehr Fotos",
     "about_author": "Über den Autor",
