@@ -901,6 +901,8 @@ const translations = {
     "try_different_search": "Try different keywords",
     "clear_search": "Clear search",
     "search": "Search",
+    "load_more": "Load more articles",
+    "loading_more": "Loading...",
     "translated": "Translated",
     "more_photos": "More photos",
     "about_author": "About the author",
