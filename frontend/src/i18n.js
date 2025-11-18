@@ -1980,6 +1980,14 @@ const translations = {
     "search": "Suchen",
     "load_more": "Mehr Artikel laden",
     "loading_more": "Laden...",
+    
+    // Blog Categories
+    "category.aventure": "Abenteuer",
+    "category.conseils": "Tipps",
+    "category.destinations": "Reiseziele",
+    "category.gastronomie": "Gastronomie",
+    "category.voyager-autrement": "Anders reisen",
+    
     "translated": "Übersetzt",
     "more_photos": "Mehr Fotos",
     "about_author": "Über den Autor",
