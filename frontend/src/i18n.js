@@ -1445,6 +1445,14 @@ const translations = {
     "search": "Buscar",
     "load_more": "Cargar más artículos",
     "loading_more": "Cargando...",
+    
+    // Blog Categories
+    "category.aventure": "Aventura",
+    "category.conseils": "Consejos",
+    "category.destinations": "Destinos",
+    "category.gastronomie": "Gastronomía",
+    "category.voyager-autrement": "Viajar de otra manera",
+    
     "translated": "Traducido",
     "more_photos": "Más fotos",
     "about_author": "Sobre el autor",
