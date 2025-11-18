@@ -199,9 +199,9 @@ FORMAT: HTML avec <h3>, <p>, <ul>, <strong>."""
     
     # Translations
     print("🌍 Translating...")
-    content_en = translate_article(title_fr, content_fr, 'English')
-    content_es = translate_article(title_fr, content_fr, 'Spanish')
-    content_de = translate_article(title_fr, content_fr, 'German')
+    content_en = await translate_article(title_fr, content_fr, 'English')
+    content_es = await translate_article(title_fr, content_fr, 'Spanish')
+    content_de = await translate_article(title_fr, content_fr, 'German')
     
     # Extract titles
     title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"Why {destination} is attracting TTT travelers"
