@@ -453,6 +453,8 @@
 ## agent_communication:
   - agent: "main"
     message: "Implemented fixes per user choices: kept only global nav back on blog detail, ensured nav renders on blog pages; added Google Places typeahead to ShareExperience; added simple moderator dashboard accessible via email link button; updated moderation email to include dashboard link and stronger overflow guards. Please run backend tests first, then automated UI tests as requested."
+  - agent: "main"
+    message: "✅ PAGINATION BUG FIXED - User reported only 20 articles visible per language instead of expected 50. Investigation confirmed: 200 articles in database (50 FR + 50 EN + 50 ES + 50 DE), but pagination was limited. Fixed backend/routes/blog.py (limit 20→50) and frontend/src/pages/BlogPage.jsx (API call limit 20→50). Curl tests confirm all 4 languages now return 50 articles. Ready for backend testing to validate fix."
   - agent: "testing"
     message: "✅ BACKEND TESTING COMPLETE - All TTT Community Blog and moderation features tested successfully (10/10 test suites passed, 18/18 individual API calls passed). All requested functionality working correctly: moderation dashboard with token authentication, approve/reject endpoints, published posts with language/search support, article translation by ID, moderation email template with dashboard link and overflow prevention, and proper /api prefix routing. Backend continues to bind correctly on 0.0.0.0:8001. Ready for frontend testing if needed."
   - agent: "testing"
