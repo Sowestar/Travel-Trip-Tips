@@ -167,7 +167,7 @@ Format de réponse:
     return await generate_with_llm(prompt, target_language)
 
 
-def generate_destination_article(destination, views, author):
+async def generate_destination_article(destination, views, author):
     """Generate destination article in 4 languages"""
     print(f"\n📍 Generating destination article for: {destination}")
     
@@ -187,7 +187,7 @@ STRUCTURE (HTML propre, sans ```html):
 
 FORMAT: HTML avec <h3>, <p>, <ul>, <strong>."""
     
-    content_fr = generate_with_llm(prompt_fr, 'fr')
+    content_fr = await generate_with_llm(prompt_fr, 'fr')
     if not content_fr:
         return None
     
