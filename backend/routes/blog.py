@@ -145,7 +145,8 @@ async def get_published_posts(
     language: Optional[str] = Query('fr'),
     category: Optional[str] = Query(None),
     search: Optional[str] = Query(None),
-    limit: int = Query(50, le=100)
+    limit: int = Query(50, le=100),
+    skip: int = Query(0, ge=0)
 ):
     try:
         query = {'status': 'published'}
@@ -164,7 +165,12 @@ async def get_published_posts(
                 {'category': {'$regex': search, '$options': 'i'}},
                 {'author_name': {'$regex': search, '$options': 'i'}}
             ]
-        posts = list(blog_posts.find(query).sort('created_at', -1).limit(limit))
+        
+        # Get total count for pagination
+        total = blog_posts.count_documents(query)
+        
+        # Get paginated posts
+        posts = list(blog_posts.find(query).sort('created_at', -1).skip(skip).limit(limit))
         translated_posts = []
         for post in posts:
             post['_id'] = str(post['_id'])
@@ -193,7 +199,20 @@ async def get_published_posts(
             else:
                 post['translated'] = False
             translated_posts.append(post)
-        return {'success': True, 'count': len(translated_posts), 'language': language, 'posts': translated_posts}
+        
+        # Calculate has_more for frontend
+        has_more = (skip + len(translated_posts)) < total
+        
+        return {
+            'success': True, 
+            'count': len(translated_posts), 
+            'total': total,
+            'skip': skip,
+            'limit': limit,
+            'has_more': has_more,
+            'language': language, 
+            'posts': translated_posts
+        }
     except Exception as e:
         print(f"❌ Error getting published posts: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
