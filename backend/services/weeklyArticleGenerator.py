@@ -244,7 +244,7 @@ FORMAT: HTML avec <h3>, <p>, <ul>, <strong>."""
     return articles
 
 
-def generate_activity_article(activity_id, activity_title, destination, views, author):
+async def generate_activity_article(activity_id, activity_title, destination, views, author):
     """Generate activity article in 4 languages"""
     print(f"\n🎢 Generating activity article for: {activity_title}")
     
@@ -264,7 +264,7 @@ STRUCTURE (HTML propre, sans ```html):
 
 FORMAT: HTML avec <h3>, <p>, <blockquote>, <strong>."""
     
-    content_fr = generate_with_llm(prompt_fr, 'fr')
+    content_fr = await generate_with_llm(prompt_fr, 'fr')
     if not content_fr:
         return None
     
