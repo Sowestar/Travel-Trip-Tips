@@ -424,10 +424,8 @@ async def auto_generate_weekly_articles(token: str = Query(...)):
         
         print("🤖 Starting weekly article generation...")
         
-        # Import and run generation function directly
-        import sys
-        sys.path.insert(0, '/app/backend')
-        from generate_weekly_articles import (
+        # Import generation service
+        from services.weeklyArticleGenerator import (
             get_top_destination, get_top_activity, get_random_authors,
             generate_destination_article, generate_activity_article
         )
@@ -451,7 +449,7 @@ async def auto_generate_weekly_articles(token: str = Query(...)):
         if dest_articles:
             for article in dest_articles:
                 blog_posts.insert_one(article)
-            results.append(f"✅ Destination article generated: {top_dest['destination']}")
+            results.append(f"✅ Destination: {top_dest['destination']} ({len(dest_articles)} articles)")
         
         # Generate activity article  
         act_articles = generate_activity_article(
@@ -464,13 +462,13 @@ async def auto_generate_weekly_articles(token: str = Query(...)):
         if act_articles:
             for article in act_articles:
                 blog_posts.insert_one(article)
-            results.append(f"✅ Activity article generated: {top_act['activity_title']}")
+            results.append(f"✅ Activity: {top_act['activity_title']} ({len(act_articles)} articles)")
         
         total = (len(dest_articles) if dest_articles else 0) + (len(act_articles) if act_articles else 0)
         
         return {
             'success': True,
-            'message': f'Weekly articles generated successfully ({total} articles)',
+            'message': f'Weekly articles generated successfully! {total} articles created.',
             'details': results,
             'top_destination': top_dest,
             'top_activity': top_act
