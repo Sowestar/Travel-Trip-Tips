@@ -5,7 +5,7 @@ import useTheme from '../hooks/useTheme';
 import './BlogCard.css';
 
 const BlogCard = ({ article }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { theme } = useTheme();
 
@@ -18,7 +18,15 @@ const BlogCard = ({ article }) => {
 
   const formatDate = (dateString) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
+    // Map i18n language codes to locale strings
+    const localeMap = {
+      'fr': 'fr-FR',
+      'en': 'en-US',
+      'es': 'es-ES',
+      'de': 'de-DE'
+    };
+    const locale = localeMap[i18n.language] || 'fr-FR';
+    return date.toLocaleDateString(locale, {
       year: 'numeric',
       month: 'long',
       day: 'numeric'
