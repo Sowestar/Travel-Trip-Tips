@@ -150,7 +150,7 @@ def fetch_unsplash_image(query):
         return f"https://source.unsplash.com/800x600/?{query.replace(' ', ',')}"
 
 
-def translate_article(title, content, target_language):
+async def translate_article(title, content, target_language):
     """Translate article"""
     prompt = f"""Traduis cet article de blog en {target_language}.
 Retourne UNIQUEMENT le HTML traduit, sans balises ```html.
@@ -164,7 +164,7 @@ Format de réponse:
 <h2>[Titre traduit]</h2>
 [Contenu HTML traduit]
 """
-    return generate_with_llm(prompt, target_language)
+    return await generate_with_llm(prompt, target_language)
 
 
 def generate_destination_article(destination, views, author):
