@@ -274,9 +274,9 @@ FORMAT: HTML avec <h3>, <p>, <blockquote>, <strong>."""
     article_id = str(uuid.uuid4())
     
     print("🌍 Translating...")
-    content_en = translate_article(title_fr, content_fr, 'English')
-    content_es = translate_article(title_fr, content_fr, 'Spanish')
-    content_de = translate_article(title_fr, content_fr, 'German')
+    content_en = await translate_article(title_fr, content_fr, 'English')
+    content_es = await translate_article(title_fr, content_fr, 'Spanish')
+    content_de = await translate_article(title_fr, content_fr, 'German')
     
     title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"TTT Top: {activity_title}"
     title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"Top TTT: {activity_title}"
