@@ -24,9 +24,11 @@ const BlogPage = () => {
   const { theme } = useTheme();
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0 });
+  const [pagination, setPagination] = useState({ skip: 0, total: 0, hasMore: false });
   const userSession = getUserSession();
 
   useEffect(() => {
