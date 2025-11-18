@@ -859,6 +859,226 @@ class TTTSystemTester:
         print(f"   ✅ All TTT system endpoints use proper TTT terminology")
         return True
 
+    def test_blog_pagination_smart_system(self):
+        """Test Smart Pagination System for TTT Community Blog as requested in French review"""
+        print(f"\n📖 Testing Smart Pagination System - TTT Community Blog")
+        print("=" * 70)
+        
+        # Test 1: Initial Load (skip=0, limit=50)
+        print(f"\n1️⃣ Test Initial Load (skip=0)")
+        success, response = self.run_test(
+            "Blog Pagination - Initial Load",
+            "GET",
+            "blog/published",
+            200,
+            params={"language": "fr", "skip": 0, "limit": 50}
+        )
+        
+        if not success:
+            print("   ❌ Initial load test failed")
+            return False
+        
+        # Verify initial load structure
+        required_fields = ['success', 'count', 'total', 'skip', 'limit', 'has_more', 'language', 'posts']
+        missing_fields = [field for field in required_fields if field not in response]
+        
+        if missing_fields:
+            print(f"   ❌ Missing fields in response: {missing_fields}")
+            return False
+        
+        initial_count = response.get('count', 0)
+        initial_total = response.get('total', 0)
+        initial_skip = response.get('skip', 0)
+        initial_has_more = response.get('has_more', False)
+        
+        print(f"   Count: {initial_count}, Total: {initial_total}, Skip: {initial_skip}, Has More: {initial_has_more}")
+        
+        # Verify initial load values
+        if initial_skip != 0:
+            print(f"   ❌ Skip should be 0, got {initial_skip}")
+            return False
+        
+        if initial_count != 50 or initial_total != 50:
+            print(f"   ❌ Expected count=50, total=50, got count={initial_count}, total={initial_total}")
+            return False
+        
+        if initial_has_more != False:
+            print(f"   ❌ Has_more should be False for 50 total articles, got {initial_has_more}")
+            return False
+        
+        print(f"   ✅ Initial load test passed")
+        
+        # Test 2: Pagination with skip=10, limit=20
+        print(f"\n2️⃣ Test Pagination with skip=10")
+        success, response = self.run_test(
+            "Blog Pagination - Skip 10",
+            "GET",
+            "blog/published",
+            200,
+            params={"language": "fr", "skip": 10, "limit": 20}
+        )
+        
+        if not success:
+            print("   ❌ Skip pagination test failed")
+            return False
+        
+        skip_count = response.get('count', 0)
+        skip_total = response.get('total', 0)
+        skip_skip = response.get('skip', 0)
+        skip_has_more = response.get('has_more', False)
+        
+        print(f"   Count: {skip_count}, Total: {skip_total}, Skip: {skip_skip}, Has More: {skip_has_more}")
+        
+        # Verify skip pagination values
+        if skip_skip != 10:
+            print(f"   ❌ Skip should be 10, got {skip_skip}")
+            return False
+        
+        if skip_count != 20:
+            print(f"   ❌ Count should be 20, got {skip_count}")
+            return False
+        
+        if skip_total != 50:
+            print(f"   ❌ Total should be 50, got {skip_total}")
+            return False
+        
+        # Has_more should be true because 10+20=30 < 50
+        if skip_has_more != True:
+            print(f"   ❌ Has_more should be True (10+20=30 < 50), got {skip_has_more}")
+            return False
+        
+        print(f"   ✅ Skip pagination test passed")
+        
+        # Test 3: Last page pagination (skip=40, limit=20)
+        print(f"\n3️⃣ Test Last Page Pagination (skip=40)")
+        success, response = self.run_test(
+            "Blog Pagination - Last Page",
+            "GET",
+            "blog/published",
+            200,
+            params={"language": "fr", "skip": 40, "limit": 20}
+        )
+        
+        if not success:
+            print("   ❌ Last page test failed")
+            return False
+        
+        last_count = response.get('count', 0)
+        last_total = response.get('total', 0)
+        last_skip = response.get('skip', 0)
+        last_has_more = response.get('has_more', False)
+        
+        print(f"   Count: {last_count}, Total: {last_total}, Skip: {last_skip}, Has More: {last_has_more}")
+        
+        # Verify last page values
+        if last_skip != 40:
+            print(f"   ❌ Skip should be 40, got {last_skip}")
+            return False
+        
+        if last_count != 10:  # Only 10 articles remaining (50-40=10)
+            print(f"   ❌ Count should be 10 (remaining articles), got {last_count}")
+            return False
+        
+        if last_total != 50:
+            print(f"   ❌ Total should be 50, got {last_total}")
+            return False
+        
+        # Has_more should be false because we've reached the end
+        if last_has_more != False:
+            print(f"   ❌ Has_more should be False (no more articles), got {last_has_more}")
+            return False
+        
+        print(f"   ✅ Last page test passed")
+        
+        # Test 4: Multi-language pagination
+        print(f"\n4️⃣ Test Multi-language Pagination")
+        languages = ["en", "es"]
+        
+        for lang in languages:
+            print(f"   Testing {lang.upper()} language pagination")
+            success, response = self.run_test(
+                f"Blog Pagination - {lang.upper()}",
+                "GET",
+                "blog/published",
+                200,
+                params={"language": lang, "skip": 0, "limit": 25}
+            )
+            
+            if not success:
+                print(f"   ❌ {lang.upper()} pagination test failed")
+                return False
+            
+            lang_count = response.get('count', 0)
+            lang_total = response.get('total', 0)
+            lang_has_more = response.get('has_more', False)
+            lang_language = response.get('language', '')
+            
+            print(f"     Count: {lang_count}, Total: {lang_total}, Has More: {lang_has_more}, Language: {lang_language}")
+            
+            # Verify language-specific pagination
+            if lang_language != lang:
+                print(f"     ❌ Language should be {lang}, got {lang_language}")
+                return False
+            
+            if lang_count != 25:
+                print(f"     ❌ Count should be 25, got {lang_count}")
+                return False
+            
+            if lang_total != 50:
+                print(f"     ❌ Total should be 50, got {lang_total}")
+                return False
+            
+            # Has_more should be true because 25 < 50
+            if lang_has_more != True:
+                print(f"     ❌ Has_more should be True (25 < 50), got {lang_has_more}")
+                return False
+            
+            print(f"     ✅ {lang.upper()} pagination test passed")
+        
+        # Test 5: Pagination with search
+        print(f"\n5️⃣ Test Pagination with Search")
+        success, response = self.run_test(
+            "Blog Pagination - With Search",
+            "GET",
+            "blog/published",
+            200,
+            params={"language": "fr", "search": "voyage", "skip": 0, "limit": 10}
+        )
+        
+        if not success:
+            print("   ❌ Search pagination test failed")
+            return False
+        
+        search_count = response.get('count', 0)
+        search_total = response.get('total', 0)
+        search_skip = response.get('skip', 0)
+        search_has_more = response.get('has_more', False)
+        
+        print(f"   Search Results - Count: {search_count}, Total: {search_total}, Skip: {search_skip}, Has More: {search_has_more}")
+        
+        # Verify search pagination structure (values may vary based on search results)
+        if search_skip != 0:
+            print(f"   ❌ Skip should be 0, got {search_skip}")
+            return False
+        
+        # Verify has_more calculation is correct
+        expected_has_more = (search_skip + search_count) < search_total
+        if search_has_more != expected_has_more:
+            print(f"   ❌ Has_more calculation incorrect. Expected: {expected_has_more}, got: {search_has_more}")
+            return False
+        
+        print(f"   ✅ Search pagination test passed")
+        
+        print(f"\n🎉 ALL SMART PAGINATION TESTS PASSED!")
+        print("✅ Skip parameter working correctly")
+        print("✅ Total field returns correct count")
+        print("✅ Has_more field calculated correctly")
+        print("✅ Complete response structure with all required fields")
+        print("✅ Multi-language pagination working")
+        print("✅ Search + pagination compatibility verified")
+        
+        return True
+
     def run_all_ttt_tests(self):
         """Run all TTT system tests"""
         print("🚀 STARTING COMPREHENSIVE TTT (Travel Trip & Tips) TOKEN SYSTEM TESTING")
@@ -874,7 +1094,8 @@ class TTTSystemTester:
             ("Activity Generation with TTT", self.test_activity_generation_with_ttt),
             ("Activity Generation - Insufficient TTT", self.test_activity_generation_insufficient_ttt),
             ("Premium User TTT Bypass", self.test_premium_user_bypass),
-            ("TTT System Integrity", self.test_ttt_system_integrity)
+            ("TTT System Integrity", self.test_ttt_system_integrity),
+            ("Blog Smart Pagination System", self.test_blog_pagination_smart_system)
         ]
         
         passed_tests = 0
@@ -908,6 +1129,7 @@ class TTTSystemTester:
             print("✅ Premium user bypass functioning")
             print("✅ French error messages and TTT terminology correct")
             print("✅ All pricing structures (1.99€, 6.99€, 14.99€) verified")
+            print("✅ Blog smart pagination system working correctly")
             return True
         else:
             print("❌ SOME TTT SYSTEM TESTS FAILED")
