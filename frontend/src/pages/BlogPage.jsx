@@ -95,7 +95,7 @@ const BlogPage = () => {
 
   const handleClearSearch = () => {
     setSearchQuery('');
-    loadArticles();
+    loadArticles('', true);
   };
 
   const handleWriteClick = () => {
