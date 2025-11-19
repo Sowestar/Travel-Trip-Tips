@@ -1,269 +1,203 @@
-/* Editorial Section - SEO & AdSense Ready */
-.editorial-section {
+/**
+ * Editorial Section - Apple Design Style
+ */
+
+@import '../styles/apple-design-tokens.css';
+
+.editorial-section-apple {
   width: 100%;
-  padding: 48px 16px;
-  margin-top: 48px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: var(--spacing-4xl) 0;
+  background: var(--background-primary);
 }
 
-/* Light Theme */
-.editorial-section.light {
-  background-color: #f8f9fa;
-  color: #222;
-}
-
-/* Dark Theme */
-.editorial-section.dark {
-  background-color: #1a1a1a;
-  color: #eee;
-}
-
-/* System Theme (default to light) */
-.editorial-section.system {
-  background-color: #f8f9fa;
-  color: #222;
-}
-
-/* Dark mode media query for system theme */
-@media (prefers-color-scheme: dark) {
-  .editorial-section.system {
-    background-color: #1a1a1a;
-    color: #eee;
-  }
-}
-
-/* Container */
-.editorial-container {
-  max-width: 800px;
+.editorial-container-apple {
+  max-width: var(--max-width-content);
   margin: 0 auto;
-  line-height: 1.8;
+  padding: 0 var(--spacing-xl);
 }
 
-/* Title */
-.editorial-title {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 24px;
+/* Typography */
+.editorial-title-apple {
+  font-family: var(--font-primary);
+  font-size: 2.5rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
   text-align: center;
+  margin: 0 0 var(--spacing-2xl) 0;
 }
 
-.editorial-section.light .editorial-title {
-  color: #1a1a1a;
+.editorial-paragraph-apple {
+  font-family: var(--font-primary);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0 0 var(--spacing-2xl) 0;
+  max-width: var(--max-width-narrow);
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.editorial-section.dark .editorial-title {
-  color: #ffffff;
-}
-
-/* Paragraphs */
-.editorial-paragraph {
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-  text-align: justify;
-}
-
-.editorial-section.light .editorial-paragraph {
-  color: #333;
-}
-
-.editorial-section.dark .editorial-paragraph {
-  color: #ddd;
-}
-
-/* Travel Collage Image */
-.editorial-image-wrapper {
-  margin: 24px 0;
-  border-radius: 16px;
+/* Image Section */
+.editorial-image-wrapper-apple {
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin: var(--spacing-3xl) auto;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--shadow-elevated);
 }
 
-.editorial-section.dark .editorial-image-wrapper {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-}
-
-.editorial-image-wrapper:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-}
-
-.editorial-section.dark .editorial-image-wrapper:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-}
-
-.editorial-image {
+.editorial-image-apple {
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
-  max-height: 400px;
+  transition: transform var(--transition-slow);
+}
+
+.editorial-image-wrapper-apple:hover .editorial-image-apple {
+  transform: scale(1.02);
 }
 
 /* AdSense Block */
 .editorial-ad-block {
-  display: none;
-  margin: 0;
-  padding: 0;
-  text-align: center;
-  min-height: 0;
-  max-height: 10px;
-  overflow: hidden;
-}
-
-/* Show AdSense in production mode */
-.editorial-ad-block.production {
-  display: block;
-  margin: 20px 0;
+  margin: var(--spacing-3xl) 0;
   min-height: 100px;
-  max-height: none;
 }
 
-/* Advantages Section */
-.editorial-advantages {
-  margin-top: 32px;
-  padding: 24px;
-  border-radius: 12px;
-  transition: background-color 0.3s ease;
+/* Advantages Section - iOS Settings Style */
+.advantages-section-apple {
+  margin-top: var(--spacing-4xl);
 }
 
-.editorial-section.light .editorial-advantages {
-  background-color: #ffffff;
-  border: 1px solid #e0e0e0;
-}
-
-.editorial-section.dark .editorial-advantages {
-  background-color: #2a2a2a;
-  border: 1px solid #444;
-}
-
-.editorial-advantages-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 16px;
+.advantages-title-apple {
+  font-family: var(--font-primary);
+  font-size: 1.75rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
   text-align: center;
+  margin: 0 0 var(--spacing-2xl) 0;
 }
 
-.editorial-section.light .editorial-advantages-title {
-  color: #1a1a1a;
+.advantages-list-apple {
+  background: var(--card-background);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  border: 1px solid var(--card-border);
 }
 
-.editorial-section.dark .editorial-advantages-title {
-  color: #ffffff;
+.advantage-item-apple {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  gap: var(--spacing-md);
+  border-bottom: 1px solid var(--border-light);
+  transition: background var(--transition-fast);
 }
 
-/* Advantages List */
-.editorial-advantages-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.editorial-advantages-list li {
-  font-size: 1.05rem;
-  padding: 12px 0;
-  border-bottom: 1px solid;
-  transition: all 0.3s ease;
-}
-
-.editorial-section.light .editorial-advantages-list li {
-  border-bottom-color: #f0f0f0;
-}
-
-.editorial-section.dark .editorial-advantages-list li {
-  border-bottom-color: #3a3a3a;
-}
-
-.editorial-advantages-list li:last-child {
+.advantage-item-apple:last-child {
   border-bottom: none;
 }
 
-.editorial-advantages-list li:hover {
-  transform: translateX(8px);
+.advantage-item-apple:hover {
+  background: var(--background-secondary);
+}
+
+/* Icon Wrapper */
+.advantage-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.advantage-icon {
+  width: 18px;
+  height: 18px;
+  color: white;
+}
+
+.advantage-text {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  color: var(--text-primary);
+  line-height: 1.5;
+  flex: 1;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .editorial-section {
-    padding: 28px 16px;
-    margin-top: 28px;
+  .editorial-section-apple {
+    padding: var(--spacing-2xl) 0;
   }
 
-  .editorial-title {
-    font-size: 1.5rem;
-    margin-bottom: 16px;
+  .editorial-container-apple {
+    padding: 0 var(--spacing-md);
   }
 
-  .editorial-paragraph {
+  .editorial-title-apple {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .editorial-paragraph-apple {
     font-size: 1rem;
-    text-align: left;
-    margin-bottom: 16px;
+    margin-bottom: var(--spacing-xl);
   }
 
-  .editorial-image-wrapper {
-    margin: 20px 0;
+  .editorial-image-wrapper-apple {
+    margin: var(--spacing-2xl) auto;
   }
 
-  .editorial-image {
-    max-height: 300px;
+  .advantages-title-apple {
+    font-size: 1.5rem;
   }
 
-  .editorial-ad-block {
-    margin: 0;
-    padding: 0;
-    min-height: 0;
-    max-height: 5px;
-  }
-
-  .editorial-advantages {
-    padding: 16px;
-    margin-top: 24px;
-  }
-
-  .editorial-advantages-title {
-    font-size: 1.25rem;
-  }
-
-  .editorial-advantages-list li {
-    font-size: 0.95rem;
-    padding: 10px 0;
+  .advantage-item-apple {
+    padding: var(--spacing-md) var(--spacing-lg);
   }
 }
 
 @media (max-width: 480px) {
-  .editorial-section {
-    padding: 20px 12px;
+  .editorial-title-apple {
+    font-size: 1.75rem;
   }
 
-  .editorial-title {
-    font-size: 1.25rem;
+  .editorial-paragraph-apple {
+    font-size: 0.9375rem;
   }
 
-  .editorial-paragraph {
-    font-size: 0.95rem;
-    margin-bottom: 14px;
+  .advantage-item-apple {
+    padding: var(--spacing-sm) var(--spacing-md);
   }
 
-  .editorial-image-wrapper {
-    margin: 16px 0;
-    border-radius: 12px;
+  .advantage-icon-wrapper {
+    width: 28px;
+    height: 28px;
   }
 
-  .editorial-image {
-    max-height: 250px;
+  .advantage-icon {
+    width: 16px;
+    height: 16px;
   }
 
-  .editorial-ad-block {
-    margin: 0;
-    min-height: 0;
-    max-height: 5px;
+  .advantage-text {
+    font-size: 0.9375rem;
   }
+}
 
-  .editorial-advantages {
-    margin-top: 20px;
-  }
+/* Dark Mode Specific Adjustments */
+.dark .advantages-list-apple {
+  background: var(--background-secondary);
+}
 
-  .editorial-advantages-list li {
-    font-size: 0.9rem;
-  }
+.dark .advantage-item-apple:hover {
+  background: var(--background-tertiary);
 }
