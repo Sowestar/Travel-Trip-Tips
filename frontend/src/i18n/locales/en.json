@@ -246,7 +246,5 @@
     "unauthorized": "Unauthorized",
     "timeout": "Request timeout"
   },
-  "blog": {
-    "subscribe_to_rss": "Subscribe"
-  }
+  "subscribe_to_rss": "Subscribe"
 }
