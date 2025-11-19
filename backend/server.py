@@ -5248,8 +5248,10 @@ async def get_static_map(lat: float, lng: float, zoom: int = 14, size: str = "60
 # Import and include blog routes
 from routes.blog import router as blog_router
 from routes.analytics import router as analytics_router
+from routes.blogAnalytics import router as blog_analytics_router
 api_router.include_router(blog_router, prefix="/blog", tags=["blog"])
 api_router.include_router(analytics_router, prefix="/analytics", tags=["analytics"])
+api_router.include_router(blog_analytics_router, prefix="/blog-analytics", tags=["blog-analytics"])
 
 # Include the router in the main app
 app.include_router(api_router)
