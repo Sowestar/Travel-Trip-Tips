@@ -47,15 +47,15 @@ const CommunityBlock = () => {
               {latest.map((a) => (
                 <button key={a.id} className="latest-item" onClick={() => navigate(`/blog/${a.id}`)}>
                   <div className="latest-thumb">
-                    {a.image_urls && a.image_urls.length > 0 ? (
-                      <img src={a.image_urls[0]} alt={a.title} loading="lazy" />
+                    {a.images && a.images.length > 0 ? (
+                      <img src={a.images[0]} alt={a.title} loading="lazy" />
                     ) : (
                       <div className="thumb-placeholder">🖼️</div>
                     )}
                   </div>
                   <div className="latest-info">
                     <div className="latest-title" title={a.title}>{a.title}</div>
-                    <div className="latest-meta">{a.destination}</div>
+                    <div className="latest-meta">{a.destination || a.category}</div>
                   </div>
                 </button>
               ))}
