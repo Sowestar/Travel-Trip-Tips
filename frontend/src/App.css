@@ -1,3 +1,6 @@
+/* Import Apple Design Tokens */
+@import './styles/apple-design-tokens.css';
+
 /* Affiliate Buttons Styling */
 .affiliate-button {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
