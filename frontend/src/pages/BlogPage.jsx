@@ -222,6 +222,13 @@ const BlogPage = () => {
               </div>
             )}
           </div>
+
+          {/* Copy Notification */}
+          {showCopyNotification && (
+            <div className="copy-notification">
+              ✅ {i18n.language === 'fr' ? 'Lien RSS copié !' : i18n.language === 'es' ? '¡Enlace RSS copiado!' : i18n.language === 'de' ? 'RSS-Link kopiert!' : 'RSS link copied!'}
+            </div>
+          )}
         </div>
 
         {/* Search Bar */}
