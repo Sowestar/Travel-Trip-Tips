@@ -53,6 +53,74 @@
 .blog-header p {
   font-size: 1.2rem;
   opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+/* RSS Button - Apple Minimalist Style */
+.rss-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin-top: 12px;
+}
+
+.blog-page.light .rss-button {
+  background: rgba(255, 255, 255, 0.8);
+  color: #1d1d1f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.blog-page.dark .rss-button {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.rss-button:hover {
+  transform: translateY(-2px);
+}
+
+.blog-page.light .rss-button:hover {
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.blog-page.dark .rss-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.rss-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.85;
+}
+
+.rss-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .rss-button {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+  }
+  
+  .rss-icon {
+    width: 14px;
+    height: 14px;
+  }
 }
 
 
