@@ -442,7 +442,7 @@ async def auto_generate_weekly_form(token: Optional[str] = Query(None)):
                 <h1>⚠️ Méthode HTTP incorrecte</h1>
                 <p>Cet endpoint nécessite une requête <strong>POST</strong>, pas GET.</p>
                 <h3>Utiliser curl :</h3>
-                <p><code>curl -X POST "https://seo-travel-content.preview.emergentagent.com/api/blog/auto-generate-weekly?token={token}"</code></p>
+                <p><code>curl -X POST "https://weekly-travel-blog.preview.emergentagent.com/api/blog/auto-generate-weekly?token={token}"</code></p>
                 <h3>Ou cliquez ci-dessous :</h3>
                 <button class='btn' onclick="generateArticles()">🤖 Générer les articles hebdomadaires</button>
                 <div id="result" style="margin-top: 20px;"></div>

@@ -18,7 +18,7 @@ from datetime import datetime
 import time
 
 class ActivityStructureTester:
-    def __init__(self, base_url="https://seo-travel-content.preview.emergentagent.com"):
+    def __init__(self, base_url="https://weekly-travel-blog.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.test_session = f"test_structure_{int(time.time())}"
