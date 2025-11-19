@@ -8,7 +8,7 @@ from datetime import datetime
 def test_single_activity_generation():
     """Test a single activity generation request"""
     
-    base_url = "https://weekly-travel-blog.preview.emergentagent.com"
+    base_url = "https://blog-seo-boost-1.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     profile = {

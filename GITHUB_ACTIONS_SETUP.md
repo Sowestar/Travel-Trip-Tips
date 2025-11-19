@@ -46,7 +46,7 @@ git push -u origin main
 
 ```
 Name: BACKEND_URL
-Value: https://weekly-travel-blog.preview.emergentagent.com
+Value: https://blog-seo-boost-1.preview.emergentagent.com
 ```
 
 **⚠️ Important** : Pas de slash `/` à la fin de l'URL !
@@ -232,10 +232,10 @@ Après chaque exécution réussie, vérifiez que les articles sont bien créés 
 
 ```bash
 # Via curl
-curl "https://weekly-travel-blog.preview.emergentagent.com/api/blog/published?language=fr&limit=10"
+curl "https://blog-seo-boost-1.preview.emergentagent.com/api/blog/published?language=fr&limit=10"
 
 # Ou via navigateur
-https://weekly-travel-blog.preview.emergentagent.com/blog
+https://blog-seo-boost-1.preview.emergentagent.com/blog
 ```
 
 Vous devriez voir les 2 nouveaux articles (destination + activité) en tête de liste.

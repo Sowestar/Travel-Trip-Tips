@@ -1848,7 +1848,7 @@ async def get_auth_redirect_url():
     """Get the Emergent Auth redirect URL"""
     try:
         # Get the current app URL from environment or use default
-        app_url = os.environ.get('REACT_APP_BACKEND_URL', 'https://weekly-travel-blog.preview.emergentagent.com')
+        app_url = os.environ.get('REACT_APP_BACKEND_URL', 'https://blog-seo-boost-1.preview.emergentagent.com')
         redirect_url = f"{app_url}/profile"
         
         # Use environment variable for auth service URL

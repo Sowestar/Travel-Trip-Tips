@@ -12,7 +12,7 @@ from datetime import datetime
 import os
 
 class ImageDiagnosticTester:
-    def __init__(self, base_url="https://weekly-travel-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://blog-seo-boost-1.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.test_session = "diagnostic_images_001"
