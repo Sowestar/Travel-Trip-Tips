@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { PlusCircle, Loader, Search, X } from 'lucide-react';
+import { PlusCircle, Loader, Search, X, Rss } from 'lucide-react';
 import useTheme from '../hooks/useTheme';
 import BlogCard from '../components/BlogCard';
 import NavigationBar from '../components/NavigationBar';
