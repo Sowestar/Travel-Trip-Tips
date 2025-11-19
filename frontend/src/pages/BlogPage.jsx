@@ -137,6 +137,23 @@ const BlogPage = () => {
     return `${API}/api/blog/rss.xml?language=${i18n.language}`;
   };
 
+  const handleRssClick = (e) => {
+    e.preventDefault();
+    setShowRssMenu(!showRssMenu);
+  };
+
+  const copyRssUrl = () => {
+    const url = getRSSFeedURL();
+    navigator.clipboard.writeText(url);
+    alert(i18n.language === 'fr' ? '✅ Lien RSS copié !' : i18n.language === 'es' ? '✅ Enlace RSS copiado!' : i18n.language === 'de' ? '✅ RSS-Link kopiert!' : '✅ RSS link copied!');
+    setShowRssMenu(false);
+  };
+
+  const openRssInNewTab = () => {
+    window.open(getRSSFeedURL(), '_blank');
+    setShowRssMenu(false);
+  };
+
   return (
     <div className={`blog-page ${theme}`}>
       <div className="blog-container">
