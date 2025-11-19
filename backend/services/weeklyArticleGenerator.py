@@ -325,6 +325,11 @@ async def generate_activity_article(activity_id, activity_title, destination, vi
     """Generate activity article in 4 languages"""
     print(f"\n🎢 Generating activity article for: {activity_title}")
     
+    # Check for duplicates first
+    if check_duplicate_article(activity_id=activity_id, article_type='activity'):
+        print(f"⚠️ Skipping duplicate activity article for: {activity_title}")
+        return None
+    
     title_fr = f"Top TTT : {activity_title} est la préférence n°1 de nos voyageurs"
     
     prompt_fr = f"""Rédige un article de blog de 400-600 mots sur: {activity_title} à {destination}
