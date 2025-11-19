@@ -28,6 +28,71 @@ blog_authors = db['blog_authors']
 analytics_collection = db['analytics']
 
 
+def get_week_id():
+    """Generate unique week identifier (YYYY-Www format, e.g., '2024-W52')"""
+    now = datetime.now(timezone.utc)
+    week_num = now.isocalendar()[1]
+    year = now.year
+    return f"{year}-W{week_num:02d}"
+
+def check_duplicate_article(destination=None, activity_id=None, article_type='destination'):
+    """
+    Check if an article with the same destination/activity already exists for current week
+    
+    Args:
+        destination: Destination name (for destination articles)
+        activity_id: Activity ID (for activity articles)
+        article_type: 'destination' or 'activity'
+    
+    Returns:
+        bool: True if duplicate exists, False otherwise
+    """
+    week_id = get_week_id()
+    
+    # Check by week_id and type first (most specific)
+    query = {
+        'is_auto_generated': True,
+        'auto_generation_type': f'weekly_{article_type}',
+        'week_id': week_id
+    }
+    
+    # Add specific identifier
+    if article_type == 'destination' and destination:
+        query['destination'] = destination
+    elif article_type == 'activity' and activity_id:
+        query['activity_id'] = activity_id
+    
+    existing = db['blog_posts'].find_one(query)
+    
+    if existing:
+        print(f"⚠️ Duplicate detected: {article_type} article for week {week_id} already exists")
+        return True
+    
+    # Additional check: similar title in last 14 days to catch edge cases
+    fourteen_days_ago = datetime.now(timezone.utc) - timedelta(days=14)
+    
+    if article_type == 'destination' and destination:
+        recent_similar = db['blog_posts'].find_one({
+            'destination': destination,
+            'auto_generation_type': 'weekly_destination',
+            'created_at': {'$gte': fourteen_days_ago}
+        })
+        if recent_similar:
+            print(f"⚠️ Similar destination article found in last 14 days: {destination}")
+            return True
+    
+    elif article_type == 'activity' and activity_id:
+        recent_similar = db['blog_posts'].find_one({
+            'activity_id': activity_id,
+            'auto_generation_type': 'weekly_activity',
+            'created_at': {'$gte': fourteen_days_ago}
+        })
+        if recent_similar:
+            print(f"⚠️ Similar activity article found in last 14 days: {activity_id}")
+            return True
+    
+    return False
+
 def get_top_destination(days=7):
     """Get the most viewed destination"""
     cutoff_date = datetime.now(timezone.utc) - timedelta(days=days)
