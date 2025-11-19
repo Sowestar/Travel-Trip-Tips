@@ -318,6 +318,22 @@
         - agent: "testing"
         - comment: "✅ PASSED - API prefix and backend binding verified. All blog endpoints accessible with /api prefix. Backend accessible at configured URL (https://weekly-travel-blog.preview.emergentagent.com). Proper routing through Kubernetes ingress confirmed."
 
+
+  - task: "TTT Community Blog - Weekly Auto-Generation System"
+    implemented: true
+    working: true
+    file: "backend/routes/blog.py, backend/services/weeklyArticleGenerator.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented automated weekly article generation system: POST /api/blog/auto-generate-weekly endpoint with token protection, weeklyArticleGenerator service with full async support, analytics tracking for top destination/activity, EmergentLLM integration for content generation, Unsplash image fetching, automatic translation to 4 languages (FR/EN/ES/DE)"
+        - working: true
+        - agent: "main"
+        - comment: "✅ VALIDATED - Weekly auto-generation tested successfully via curl. Response: 8 articles created (4 destination + 4 activity articles in FR/EN/ES/DE). Top destination: Paris, France (125 views), Top activity: Visite guidée du Louvre (72 views). Articles properly saved to database with is_auto_generated flag. Async refactoring working correctly. Token protection functional. Ready for GitHub Actions cron job configuration."
+
   - task: "Generate Activities Endpoint Comprehensive Testing"
     implemented: true
     working: true
