@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Clock, Map, Ticket, Crown } from 'lucide-react';
 import useTheme from '../hooks/useTheme';
 import './EditorialSection.css';
 
@@ -18,29 +19,52 @@ const EditorialSection = () => {
     }
   }, []);
 
+  const advantages = [
+    {
+      icon: Clock,
+      text: t('editorial.advantage1'),
+      color: '#007AFF' // Bleu
+    },
+    {
+      icon: Map,
+      text: t('editorial.advantage2'),
+      color: '#34C759' // Vert
+    },
+    {
+      icon: Ticket,
+      text: t('editorial.advantage3'),
+      color: '#FF9500' // Orange
+    },
+    {
+      icon: Crown,
+      text: t('editorial.advantage4'),
+      color: '#FFD60A' // Or
+    }
+  ];
+
   return (
-    <section className={`editorial-section ${theme}`}>
-      <div className="editorial-container">
+    <section className={`editorial-section-apple ${theme}`}>
+      <div className="editorial-container-apple">
         {/* Title */}
-        <h2 className="editorial-title">{t('editorial.title')}</h2>
+        <h2 className="editorial-title-apple">{t('editorial.title')}</h2>
         
         {/* First Paragraph */}
-        <p className="editorial-paragraph">
+        <p className="editorial-paragraph-apple">
           {t('editorial.content')}
         </p>
 
         {/* Travel Collage Image */}
-        <div className="editorial-image-wrapper">
+        <div className="editorial-image-wrapper-apple">
           <img 
             src="https://images.pexels.com/photos/5653734/pexels-photo-5653734.jpeg?auto=compress&cs=tinysrgb&w=1200" 
             alt="Travel destinations collage"
-            className="editorial-image"
+            className="editorial-image-apple"
             loading="lazy"
           />
         </div>
 
         {/* Second Paragraph */}
-        <p className="editorial-paragraph">
+        <p className="editorial-paragraph-apple">
           {t('editorial.paragraph2')}
         </p>
 
@@ -56,15 +80,22 @@ const EditorialSection = () => {
           />
         </div>
 
-        {/* Advantages List */}
-        <div className="editorial-advantages">
-          <h3 className="editorial-advantages-title">{t('editorial.advantages_title')}</h3>
-          <ul className="editorial-advantages-list">
-            <li>✅ {t('editorial.advantage1')}</li>
-            <li>✅ {t('editorial.advantage2')}</li>
-            <li>✅ {t('editorial.advantage3')}</li>
-            <li>✅ {t('editorial.advantage4')}</li>
-          </ul>
+        {/* Advantages List - iOS Settings Style */}
+        <div className="advantages-section-apple">
+          <h3 className="advantages-title-apple">{t('editorial.advantages_title')}</h3>
+          <div className="advantages-list-apple">
+            {advantages.map((advantage, index) => {
+              const IconComponent = advantage.icon;
+              return (
+                <div key={index} className="advantage-item-apple">
+                  <div className="advantage-icon-wrapper" style={{ backgroundColor: advantage.color }}>
+                    <IconComponent className="advantage-icon" />
+                  </div>
+                  <div className="advantage-text">{advantage.text}</div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
