@@ -372,7 +372,7 @@ class AntiDoublonTester:
         print(f"\n📅 ADDITIONAL TEST - Week ID Format Validation")
         print("=" * 60)
         
-        if not self.db:
+        if self.db is None:
             print(f"   ⚠️  MongoDB not available, skipping week_id validation")
             return True
         
