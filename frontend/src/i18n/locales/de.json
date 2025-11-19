@@ -64,5 +64,8 @@
       "accommodation": "Unterkunft",
       "groceries": "Lebensmittel"
     }
+  },
+  "blog": {
+    "subscribe_to_rss": "Abonnieren"
   }
 }
