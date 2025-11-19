@@ -245,5 +245,8 @@
     "not_found": "Non trouvé",
     "unauthorized": "Non autorisé",
     "timeout": "Délai d'attente dépassé"
+  },
+  "blog": {
+    "subscribe_to_rss": "S'abonner"
   }
 }
