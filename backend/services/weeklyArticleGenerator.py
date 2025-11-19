@@ -263,7 +263,7 @@ FORMAT: HTML avec <h3>, <p>, <ul>, <strong>."""
         return None
     
     # Fetch image
-    print(f"🖼️  Fetching image...")
+    print("🖼️  Fetching image...")
     image_url = fetch_unsplash_image(destination.replace(',', ' '))
     
     article_id = str(uuid.uuid4())
@@ -350,7 +350,7 @@ FORMAT: HTML avec <h3>, <p>, <blockquote>, <strong>."""
     if not content_fr:
         return None
     
-    print(f"🖼️  Fetching image...")
+    print("🖼️  Fetching image...")
     image_url = fetch_unsplash_image(f"{activity_title} {destination}".replace(',', ' '))
     
     article_id = str(uuid.uuid4())
