@@ -398,6 +398,7 @@ FORMAT: HTML avec <h3>, <p>, <blockquote>, <strong>."""
             'activity_title': activity_title,
             'is_auto_generated': True,
             'auto_generation_type': 'weekly_activity',
+            'week_id': get_week_id(),
             'created_at': now_utc,
             'updated_at': now_utc
         }
