@@ -237,6 +237,11 @@ async def generate_destination_article(destination, views, author):
     """Generate destination article in 4 languages"""
     print(f"\n📍 Generating destination article for: {destination}")
     
+    # Check for duplicates first
+    if check_duplicate_article(destination=destination, article_type='destination'):
+        print(f"⚠️ Skipping duplicate destination article for: {destination}")
+        return None
+    
     title_fr = f"Pourquoi {destination} séduit de plus en plus les voyageurs TTT"
     
     prompt_fr = f"""Rédige un article de blog de 400-600 mots sur: {destination}
