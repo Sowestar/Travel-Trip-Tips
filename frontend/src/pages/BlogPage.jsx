@@ -155,10 +155,29 @@ const BlogPage = () => {
     setShowRssMenu(!showRssMenu);
   };
 
-  const copyRssUrl = () => {
+  const copyRssUrl = async () => {
     const url = getRSSFeedURL();
-    navigator.clipboard.writeText(url);
-    alert(i18n.language === 'fr' ? '✅ Lien RSS copié !' : i18n.language === 'es' ? '✅ Enlace RSS copiado!' : i18n.language === 'de' ? '✅ RSS-Link kopiert!' : '✅ RSS link copied!');
+    try {
+      await navigator.clipboard.writeText(url);
+      setShowCopyNotification(true);
+      setTimeout(() => setShowCopyNotification(false), 3000);
+    } catch (err) {
+      // Fallback for browsers that don't support clipboard API
+      const textArea = document.createElement('textarea');
+      textArea.value = url;
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        setShowCopyNotification(true);
+        setTimeout(() => setShowCopyNotification(false), 3000);
+      } catch (e) {
+        console.error('Copy failed:', e);
+      }
+      document.body.removeChild(textArea);
+    }
     setShowRssMenu(false);
   };
 
