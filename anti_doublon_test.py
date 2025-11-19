@@ -328,7 +328,7 @@ class AntiDoublonTester:
         print(f"\n🗄️ TEST 3 - Database Verification")
         print("=" * 60)
         
-        if not self.db:
+        if self.db is None:
             print(f"   ⚠️  MongoDB not available, skipping database verification")
             return True  # Don't fail the test if DB is not available
         
