@@ -118,6 +118,89 @@
   letter-spacing: -0.02em;
 }
 
+/* RSS Menu Dropdown */
+.rss-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 280px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+  z-index: 1000;
+  animation: rssMenuFadeIn 0.2s ease;
+}
+
+.blog-page.dark .rss-menu {
+  background: #2a2a2a;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes rssMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.rss-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.blog-page.light .rss-menu-item {
+  color: #1d1d1f;
+}
+
+.blog-page.dark .rss-menu-item {
+  color: #f5f5f7;
+}
+
+.rss-menu-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.blog-page.dark .rss-menu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.rss-menu-icon {
+  font-size: 1.2rem;
+}
+
+.rss-menu-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 8px 0;
+}
+
+.blog-page.dark .rss-menu-divider {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.rss-menu-info {
+  padding: 12px 16px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  line-height: 1.4;
+}
+
 @media (max-width: 640px) {
   .rss-button {
     font-size: 0.85rem;
@@ -127,6 +210,25 @@
   .rss-icon {
     width: 14px;
     height: 14px;
+  }
+
+  .rss-menu {
+    min-width: 260px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  @keyframes rssMenuFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
