@@ -36,6 +36,18 @@ const BlogPage = () => {
     loadArticles();
   }, [i18n.language]);
 
+  // Close RSS menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (showRssMenu && !event.target.closest('.rss-container')) {
+        setShowRssMenu(false);
+      }
+    };
+    
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [showRssMenu]);
+
   useEffect(() => {
     // Load minimal status for NavigationBar
     const loadUserStatus = async () => {
