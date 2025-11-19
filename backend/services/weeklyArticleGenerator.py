@@ -223,6 +223,10 @@ FORMAT: HTML avec <h3>, <p>, <ul>, <strong>."""
         ('es', title_es, content_es),
         ('de', title_de, content_de)
     ]:
+        # Generate SEO meta description
+        print(f"🔍 Generating meta description for {lang}...")
+        meta_description = await generate_meta_description(title, content, lang)
+        
         article = {
             'id': f"{article_id}_{lang}",
             'title': title,
@@ -233,6 +237,7 @@ FORMAT: HTML avec <h3>, <p>, <ul>, <strong>."""
             'author_name': author['name'],
             'author_email': author.get('email', ''),
             'images': [image_url],
+            'meta_description': meta_description,
             'status': 'published',
             'views_count': views,
             'is_auto_generated': True,
