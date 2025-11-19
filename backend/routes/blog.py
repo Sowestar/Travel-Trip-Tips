@@ -58,6 +58,139 @@ async def blog_sitemap(public_base: Optional[str] = Query(None)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+
+# -----------------------------
+# Blog RSS Feed
+# -----------------------------
+@router.get('/rss.xml')
+async def blog_rss_feed(
+    language: Optional[str] = Query(None),
+    public_base: Optional[str] = Query(None)
+):
+    """
+    RSS 2.0 feed for blog articles
+    
+    Parameters:
+    - language: Filter by language (fr, en, es, de). If None, returns all languages
+    - public_base: Base URL for links (optional, uses PUBLIC_SITE_URL env if not provided)
+    """
+    try:
+        from email.utils import formatdate
+        from html import escape
+        
+        PUBLIC_SITE_URL = public_base or os.getenv('PUBLIC_SITE_URL', 'https://weekly-travel-blog.preview.emergentagent.com')
+        
+        # Query for articles
+        query = {'status': 'published'}
+        if language:
+            query['language'] = language
+        
+        posts = list(blog_posts.find(query).sort('created_at', -1).limit(50))
+        
+        # Language-specific titles and descriptions
+        feed_titles = {
+            'fr': 'Blog Communautaire TTT - Récits de Voyage',
+            'en': 'TTT Community Blog - Travel Stories',
+            'es': 'Blog Comunitario TTT - Relatos de Viaje',
+            'de': 'TTT Community-Blog - Reiseberichte',
+            None: 'TTT Community Blog - Travel Stories (All Languages)'
+        }
+        
+        feed_descriptions = {
+            'fr': 'Découvrez des expériences de voyage authentiques, des conseils pratiques et des destinations inspirantes partagés par notre communauté de voyageurs.',
+            'en': 'Discover authentic travel experiences, practical tips, and inspiring destinations shared by our community of travelers.',
+            'es': 'Descubre experiencias de viaje auténticas, consejos prácticos y destinos inspiradores compartidos por nuestra comunidad de viajeros.',
+            'de': 'Entdecken Sie authentische Reiseerlebnisse, praktische Tipps und inspirierende Reiseziele, die von unserer Reisegemeinschaft geteilt werden.',
+            None: 'Discover authentic travel experiences and inspiring destinations from our global travel community.'
+        }
+        
+        feed_title = feed_titles.get(language, feed_titles[None])
+        feed_description = feed_descriptions.get(language, feed_descriptions[None])
+        feed_link = f"{PUBLIC_SITE_URL}/blog"
+        rss_self_link = f"{PUBLIC_SITE_URL}/api/blog/rss.xml"
+        if language:
+            rss_self_link += f"?language={language}"
+        
+        # Start RSS XML
+        rss_lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
+            '  <channel>',
+            f'    <title>{escape(feed_title)}</title>',
+            f'    <link>{feed_link}</link>',
+            f'    <description>{escape(feed_description)}</description>',
+            f'    <language>{language or "fr"}</language>',
+            f'    <atom:link href="{rss_self_link}" rel="self" type="application/rss+xml"/>',
+            '    <generator>TTT Blog RSS Generator</generator>',
+        ]
+        
+        # Add items
+        for post in posts:
+            post_id = post.get('id', '')
+            post_title = post.get('title', 'Sans titre')
+            post_link = f"{PUBLIC_SITE_URL}/blog/{post_id}"
+            
+            # Get meta description or create excerpt
+            post_description = post.get('meta_description', '')
+            if not post_description:
+                content = post.get('content', '')
+                # Clean HTML for description
+                import re
+                clean_text = re.sub(r'<[^>]+>', '', content)
+                post_description = clean_text[:200] + '...' if len(clean_text) > 200 else clean_text
+            
+            # Format date (RFC 822)
+            pub_date = post.get('created_at')
+            if isinstance(pub_date, datetime):
+                pub_date_str = formatdate(pub_date.timestamp(), usegmt=True)
+            elif isinstance(pub_date, str):
+                try:
+                    dt = datetime.fromisoformat(pub_date.replace('Z', '+00:00'))
+                    pub_date_str = formatdate(dt.timestamp(), usegmt=True)
+                except:
+                    pub_date_str = formatdate(usegmt=True)
+            else:
+                pub_date_str = formatdate(usegmt=True)
+            
+            # Author
+            author_name = post.get('author_name', 'TTT Community')
+            author_email = post.get('author_email', 'community@ttt.com')
+            
+            # Category
+            category = post.get('category', 'voyage')
+            
+            # Image (enclosure for RSS readers)
+            images = post.get('images', [])
+            image_url = images[0] if images else ''
+            
+            rss_lines.extend([
+                '    <item>',
+                f'      <title>{escape(post_title)}</title>',
+                f'      <link>{post_link}</link>',
+                f'      <guid isPermaLink="true">{post_link}</guid>',
+                f'      <description>{escape(post_description)}</description>',
+                f'      <pubDate>{pub_date_str}</pubDate>',
+                f'      <author>{author_email} ({escape(author_name)})</author>',
+                f'      <category>{escape(category)}</category>',
+            ])
+            
+            if image_url:
+                rss_lines.append(f'      <enclosure url="{image_url}" type="image/jpeg"/>')
+            
+            rss_lines.append('    </item>')
+        
+        rss_lines.extend([
+            '  </channel>',
+            '</rss>'
+        ])
+        
+        rss_content = '\n'.join(rss_lines)
+        return Response(content=rss_content, media_type='application/rss+xml')
+        
+    except Exception as e:
+        print(f"❌ Error generating RSS feed: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # -----------------------------
 # Submit Blog Post
 # -----------------------------
