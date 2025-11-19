@@ -150,10 +150,10 @@ const BlogPage = () => {
             target="_blank" 
             rel="noopener noreferrer"
             className="rss-button"
-            aria-label={t('subscribe_to_rss')}
+            aria-label={t('subscribe_to_rss', 'Subscribe')}
           >
             <Rss className="rss-icon" />
-            <span className="rss-text">{t('subscribe_to_rss')}</span>
+            <span className="rss-text">{t('subscribe_to_rss', { defaultValue: i18n.language === 'fr' ? 'S\'abonner' : i18n.language === 'es' ? 'Suscribirse' : i18n.language === 'de' ? 'Abonnieren' : 'Subscribe' })}</span>
           </a>
         </div>
 
