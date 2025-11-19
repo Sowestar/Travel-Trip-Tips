@@ -9,6 +9,7 @@ import re
 from datetime import datetime, timezone, timedelta
 from pymongo import MongoClient
 from dotenv import load_dotenv
+from services.seoMetaGenerator import generate_meta_description
 
 load_dotenv()
 
