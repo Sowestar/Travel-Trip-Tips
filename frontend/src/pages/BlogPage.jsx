@@ -150,10 +150,10 @@ const BlogPage = () => {
             target="_blank" 
             rel="noopener noreferrer"
             className="rss-button"
-            aria-label={t('subscribe_to_rss') || 'Subscribe to RSS'}
+            aria-label={t('blog.subscribe_to_rss')}
           >
             <Rss className="rss-icon" />
-            <span className="rss-text">{t('subscribe_to_rss') || 'RSS'}</span>
+            <span className="rss-text">{t('blog.subscribe_to_rss')}</span>
           </a>
         </div>
 
