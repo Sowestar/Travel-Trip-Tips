@@ -131,6 +131,11 @@ const BlogPage = () => {
     return result;
   };
 
+  const getRSSFeedURL = () => {
+    const API = process.env.REACT_APP_BACKEND_URL;
+    return `${API}/api/blog/rss.xml?language=${i18n.language}`;
+  };
+
   return (
     <div className={`blog-page ${theme}`}>
       <div className="blog-container">
@@ -138,6 +143,18 @@ const BlogPage = () => {
         <div className="blog-header">
           <h1>📰 {t('community_blog')}</h1>
           <p>{t('blog_description')}</p>
+          
+          {/* RSS Button - Apple Style */}
+          <a 
+            href={getRSSFeedURL()} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="rss-button"
+            aria-label={t('subscribe_to_rss') || 'Subscribe to RSS'}
+          >
+            <Rss className="rss-icon" />
+            <span className="rss-text">{t('subscribe_to_rss') || 'RSS'}</span>
+          </a>
         </div>
 
         {/* Search Bar */}
