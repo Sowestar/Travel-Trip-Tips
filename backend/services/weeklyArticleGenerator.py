@@ -312,6 +312,7 @@ FORMAT: HTML avec <h3>, <p>, <ul>, <strong>."""
             'views_count': views,
             'is_auto_generated': True,
             'auto_generation_type': 'weekly_destination',
+            'week_id': get_week_id(),
             'created_at': now_utc,
             'updated_at': now_utc
         }
