@@ -162,17 +162,34 @@ const BlogPage = () => {
           <h1>📰 {t('community_blog')}</h1>
           <p>{t('blog_description')}</p>
           
-          {/* RSS Button - Apple Style */}
-          <a 
-            href={getRSSFeedURL()} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="rss-button"
-            aria-label={t('subscribe_to_rss', 'Subscribe')}
-          >
-            <Rss className="rss-icon" />
-            <span className="rss-text">{t('subscribe_to_rss', { defaultValue: i18n.language === 'fr' ? 'S\'abonner' : i18n.language === 'es' ? 'Suscribirse' : i18n.language === 'de' ? 'Abonnieren' : 'Subscribe' })}</span>
-          </a>
+          {/* RSS Button - Apple Style with Menu */}
+          <div className="rss-container">
+            <button 
+              onClick={handleRssClick}
+              className="rss-button"
+              aria-label={t('subscribe_to_rss', 'Subscribe')}
+            >
+              <Rss className="rss-icon" />
+              <span className="rss-text">{t('subscribe_to_rss', { defaultValue: i18n.language === 'fr' ? 'S\'abonner' : i18n.language === 'es' ? 'Suscribirse' : i18n.language === 'de' ? 'Abonnieren' : 'Subscribe' })}</span>
+            </button>
+            
+            {showRssMenu && (
+              <div className="rss-menu">
+                <button onClick={copyRssUrl} className="rss-menu-item">
+                  <span className="rss-menu-icon">📋</span>
+                  <span>{i18n.language === 'fr' ? 'Copier le lien RSS' : i18n.language === 'es' ? 'Copiar enlace RSS' : i18n.language === 'de' ? 'RSS-Link kopieren' : 'Copy RSS link'}</span>
+                </button>
+                <button onClick={openRssInNewTab} className="rss-menu-item">
+                  <span className="rss-menu-icon">🔗</span>
+                  <span>{i18n.language === 'fr' ? 'Ouvrir le flux RSS' : i18n.language === 'es' ? 'Abrir feed RSS' : i18n.language === 'de' ? 'RSS-Feed öffnen' : 'Open RSS feed'}</span>
+                </button>
+                <div className="rss-menu-divider"></div>
+                <div className="rss-menu-info">
+                  <small>{i18n.language === 'fr' ? 'Collez ce lien dans votre lecteur RSS favori (Feedly, Inoreader, etc.)' : i18n.language === 'es' ? 'Pegue este enlace en su lector RSS favorito (Feedly, Inoreader, etc.)' : i18n.language === 'de' ? 'Fügen Sie diesen Link in Ihren bevorzugten RSS-Reader ein (Feedly, Inoreader, etc.)' : 'Paste this link into your favorite RSS reader (Feedly, Inoreader, etc.)'}</small>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Search Bar */}
