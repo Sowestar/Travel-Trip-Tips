@@ -116,7 +116,7 @@ class AntiDoublonTester:
     
     def count_auto_generated_articles(self, minutes_ago=5):
         """Count auto-generated articles created in the last N minutes"""
-        if not self.db:
+        if self.db is None:
             print(f"   ⚠️  MongoDB not available, skipping database verification")
             return None
         
