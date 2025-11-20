@@ -4561,8 +4561,8 @@ const ConseilsExclusifsPage = () => {
 
           <div className="grid grid-cols-1 gap-8">
           {/* Météo et climat avec charte bleue */}
-          <Card className="card-clean border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100">
-            <CardHeader className="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-t-lg">
+          <Card className="tips-card weather-section">
+            <CardHeader className="section-header">
               <CardTitle className="text-xl flex items-center gap-2">
                 🌤️ {t('weather')} & {t('annual_climate')}
               </CardTitle>
@@ -4571,30 +4571,30 @@ const ConseilsExclusifsPage = () => {
               {weatherInfo ? (
                 <div className="space-y-6">
                   {/* Informations actuelles avec design amélioré */}
-                  <div className="bg-white p-4 rounded-xl border-2 border-blue-200 shadow-sm">
-                    <h3 className="font-semibold mb-3 flex items-center gap-2 text-blue-900">
+                  <div className="tips-card p-4 rounded-xl shadow-sm">
+                    <h3 className="font-semibold mb-3 flex items-center gap-2 exclusive-tips-title">
                       🌡️ {t('current_conditions')}
                     </h3>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      <div className="text-center p-3 bg-blue-50 rounded-lg">
+                      <div className="info-box">
                         <div className="text-2xl mb-1">🌡️</div>
-                        <div className="text-sm text-gray-600">{t('temperature')}</div>
-                        <div className="font-bold text-blue-600">{weatherInfo.current?.temperature}°C</div>
+                        <div className="info-box-label">{t('temperature')}</div>
+                        <div className="info-box-value">{weatherInfo.current?.temperature}°C</div>
                       </div>
-                      <div className="text-center p-3 bg-blue-50 rounded-lg">
+                      <div className="info-box">
                         <div className="text-2xl mb-1">☁️</div>
-                        <div className="text-sm text-gray-600">{t('condition')}</div>
-                        <div className="font-medium text-blue-600 text-sm">{translateWeatherCondition(weatherInfo.current?.condition)}</div>
+                        <div className="info-box-label">{t('condition')}</div>
+                        <div className="info-box-value text-sm">{translateWeatherCondition(weatherInfo.current?.condition)}</div>
                       </div>
-                      <div className="text-center p-3 bg-blue-50 rounded-lg">
+                      <div className="info-box">
                         <div className="text-2xl mb-1">💧</div>
-                        <div className="text-sm text-gray-600">{t('humidity')}</div>
-                        <div className="font-bold text-blue-600">{Math.round(weatherInfo.current?.humidity || 0)}%</div>
+                        <div className="info-box-label">{t('humidity')}</div>
+                        <div className="info-box-value">{Math.round(weatherInfo.current?.humidity || 0)}%</div>
                       </div>
-                      <div className="text-center p-3 bg-blue-50 rounded-lg">
+                      <div className="info-box">
                         <div className="text-2xl mb-1">💨</div>
-                        <div className="text-sm text-gray-600">{t('wind')}</div>
-                        <div className="font-bold text-blue-600">{Math.round(weatherInfo.current?.wind_speed || 0)} km/h</div>
+                        <div className="info-box-label">{t('wind')}</div>
+                        <div className="info-box-value">{Math.round(weatherInfo.current?.wind_speed || 0)} km/h</div>
                       </div>
                     </div>
                   </div>
