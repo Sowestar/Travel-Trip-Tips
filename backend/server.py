@@ -2517,7 +2517,18 @@ async def get_cultural_tips(city: str, language: str = "fr"):
         }
         
         city_key = city.split(",")[0].strip()
-        tips = mock_cultural_tips.get(city_key)
+        city_data = mock_cultural_tips.get(city_key)
+        
+        # Get tips in the requested language, fallback to French
+        tips = None
+        if city_data:
+            if isinstance(city_data, dict) and language in city_data:
+                tips = city_data[language]
+            elif isinstance(city_data, dict) and "fr" in city_data:
+                tips = city_data["fr"]  # Fallback to French
+            elif isinstance(city_data, dict) and not any(k in city_data for k in ["fr", "en", "es", "de"]):
+                # Old format without language keys
+                tips = city_data
         
         # Si pas de données spécifiques pour la ville, fallback par pays amélioré
         if not tips:
