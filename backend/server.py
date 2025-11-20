@@ -988,43 +988,48 @@ class UnsplashService:
                 key_concepts = self.extract_activity_concepts(title_clean)
                 location_specific = f"{city_clean}" if city_clean else ""
                 
-                # 🚀 ENHANCED: Create intelligent search queries prioritizing visual descriptors
+                # 🚀 ENHANCED: Create intelligent search queries prioritizing LOCATION FIRST
                 search_queries = []
                 
-                # 🎯 PRIORITY 1: Landmark + Visual Descriptors (MOST SPECIFIC)
+                # 🎯 PRIORITY 1: Location + Landmark (MOST LOCATION-SPECIFIC)
+                # Always prioritize photos FROM the destination
+                if location_specific:
+                    if key_concepts['landmark']:
+                        search_queries.extend([
+                            f"{location_specific} {key_concepts['landmark']}",
+                            f"{key_concepts['landmark']} {location_specific}",
+                            f"{key_concepts['landmark']} in {location_specific}"
+                        ])
+                    
+                    # 🎯 PRIORITY 2: Location + Activity Type
+                    if key_concepts['activity_type']:
+                        search_queries.extend([
+                            f"{location_specific} {key_concepts['activity_type']}",
+                            f"{key_concepts['activity_type']} in {location_specific}"
+                        ])
+                    
+                    # 🎯 PRIORITY 3: Location + Category
+                    if key_concepts['category']:
+                        search_queries.extend([
+                            f"{location_specific} {key_concepts['category']}",
+                            f"{key_concepts['category']} in {location_specific}"
+                        ])
+                    
+                    # 🎯 PRIORITY 4: Location + Visual Descriptors
+                    if key_concepts.get('visual_descriptors'):
+                        for visual_desc in key_concepts['visual_descriptors'][:2]:
+                            search_queries.append(f"{location_specific} {visual_desc}")
+                
+                # 🎯 PRIORITY 5: Landmark + Visual Descriptors (if no location match)
                 if key_concepts['landmark'] and key_concepts.get('visual_descriptors'):
-                    for visual_desc in key_concepts['visual_descriptors'][:2]:  # Top 2 visual descriptors
-                        search_queries.append(f"{key_concepts['landmark']} {visual_desc} {location_specific}")
+                    for visual_desc in key_concepts['visual_descriptors'][:2]:
                         search_queries.append(f"{key_concepts['landmark']} {visual_desc}")
                 
-                # 🎯 PRIORITY 2: Landmark + Location (VERY SPECIFIC)
-                if key_concepts['landmark']:
-                    search_queries.extend([
-                        f"{key_concepts['landmark']} {location_specific}",
-                        f"{location_specific} {key_concepts['landmark']}",
-                        f"{key_concepts['landmark']}"
-                    ])
-                
-                # 🎯 PRIORITY 3: Visual Descriptors + Activity Type (DESCRIPTIVE)
-                if key_concepts.get('visual_descriptors') and key_concepts['activity_type']:
-                    for visual_desc in key_concepts['visual_descriptors'][:1]:
-                        search_queries.append(f"{visual_desc} {key_concepts['activity_type']} {location_specific}")
-                
-                # 🎯 PRIORITY 4: Activity-focused queries
+                # 🎯 PRIORITY 6: Activity-focused queries without location
                 if key_concepts['activity_type']:
-                    search_queries.extend([
-                        f"{key_concepts['activity_type']} {location_specific}",
-                        f"{location_specific} {key_concepts['activity_type']}"
-                    ])
+                    search_queries.append(f"{key_concepts['activity_type']}")
                 
-                # 🎯 PRIORITY 5: Category-based queries
-                if key_concepts['category']:
-                    search_queries.extend([
-                        f"{key_concepts['category']} {location_specific}",
-                        f"{location_specific} {key_concepts['category']}"
-                    ])
-                
-                # 🎯 PRIORITY 6: Original title fallback
+                # 🎯 PRIORITY 7: Original title fallback
                 search_queries.extend([
                     f"{title_clean} {location_specific}",
                     title_clean
