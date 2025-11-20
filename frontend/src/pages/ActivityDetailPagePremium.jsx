@@ -721,16 +721,8 @@ const ActivityDetailPagePremium = () => {
           </div>
         </section>
 
-        {/* ADSENSE */}
-        <section className="adsense-section-premium">
-          <AdSenseBlock
-            blockId="inarticle_tips"
-            blockName="Activity Detail Tips"
-            slot="2422105667"
-            format="fluid"
-            layout="in-article"
-          />
-        </section>
+        {/* ADSENSE REMOVED: Premium pages ne doivent pas afficher de publicités
+            Conforme aux règles Google AdSense */}
       </div>
 
       {/* LIGHTBOX */}
