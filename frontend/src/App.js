@@ -3580,7 +3580,7 @@ const ResultsPage = () => {
               toast.error(t('update_error'));
             }
           }}
-          onShare={(activity) => {
+          onShare={async (activity) => {
             // Handle share activity
             const activityUrl = `${window.location.origin}/activity/${activity.id}`;
             const shareText = `${activity.title}\n${activity.description?.substring(0, 150) || ''}...\n\n🌍 Découvrez cette activité sur TravelTripNTips`;
