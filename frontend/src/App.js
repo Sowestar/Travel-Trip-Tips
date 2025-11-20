@@ -46,6 +46,7 @@ import OptimizedPremiumModal from './components/ui/OptimizedPremiumModal';
 import OptimizedTTTShopModal from './components/ui/OptimizedTTTShopModal';
 import ConsentBanner from './components/ui/ConsentBanner';
 import AdSenseScript from './components/ui/AdSenseScript';
+import AdSenseRouteHandler from './components/ui/AdSenseRouteHandler';
 import ImmersiveLoadingScreen from './components/ui/ImmersiveLoadingScreen';
 import AdSenseBlock from './components/ui/AdSenseBlock';
 import NavigationBar from './components/NavigationBar';
