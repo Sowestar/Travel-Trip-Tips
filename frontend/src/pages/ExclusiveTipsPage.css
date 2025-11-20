@@ -1,0 +1,184 @@
+/* Styles pour la page Our Exclusive Tips - Compatible mode sombre/clair */
+
+.exclusive-tips-page {
+  min-height: 100vh;
+  background-color: var(--background-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Titres et textes */
+.exclusive-tips-title {
+  color: var(--text-primary);
+}
+
+.exclusive-tips-subtitle {
+  color: var(--text-secondary);
+}
+
+/* Cartes météo, coût de vie, etc. */
+.tips-card {
+  background: var(--background-secondary);
+  border-radius: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.tips-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Info boxes (température, humidité, etc.) */
+.info-box {
+  background: var(--background-tertiary);
+  border-radius: 8px;
+  padding: 12px;
+  text-center;
+  transition: background-color 0.3s ease;
+}
+
+.info-box-label {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 4px;
+}
+
+.info-box-value {
+  color: var(--text-primary);
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+/* Sections avec couleurs */
+.weather-section {
+  border: 2px solid var(--border-color, #e5e7eb);
+  background: linear-gradient(135deg, var(--background-secondary) 0%, var(--background-tertiary) 100%);
+}
+
+.cost-section {
+  border: 2px solid var(--border-color, #e5e7eb);
+  background: linear-gradient(135deg, var(--background-secondary) 0%, var(--background-tertiary) 100%);
+}
+
+.cultural-section {
+  border: 2px solid var(--border-color, #e5e7eb);
+  background: linear-gradient(135deg, var(--background-secondary) 0%, var(--background-tertiary) 100%);
+}
+
+/* Headers de sections */
+.section-header {
+  background: linear-gradient(90deg, var(--cta-blue) 0%, var(--primary-color) 100%);
+  color: white;
+  padding: 16px;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Mode sombre spécifique */
+.dark .tips-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .info-box {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dark .section-header {
+  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+/* Empty state */
+.empty-state-tips {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-secondary);
+}
+
+.empty-state-tips svg {
+  margin: 0 auto 16px;
+  opacity: 0.5;
+}
+
+/* Graphiques compatibles mode sombre */
+.chart-container {
+  padding: 16px;
+  background: var(--background-secondary);
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+.dark .chart-container {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Liste de conseils culturels */
+.cultural-tip-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: var(--background-tertiary);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.cultural-tip-item:hover {
+  transform: translateX(4px);
+}
+
+.cultural-tip-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.cultural-tip-text {
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.dark .cultural-tip-item {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Loading shimmer adaptif */
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--background-secondary) 0%,
+    var(--background-tertiary) 50%,
+    var(--background-secondary) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Navigation bar au bas de la page */
+.exclusive-tips-page .navigation-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .exclusive-tips-page {
+    padding-bottom: 80px; /* Espace pour la navigation */
+  }
+  
+  .info-box {
+    padding: 8px;
+  }
+  
+  .info-box-value {
+    font-size: 1rem;
+  }
+}
