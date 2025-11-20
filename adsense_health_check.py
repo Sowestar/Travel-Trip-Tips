@@ -153,6 +153,12 @@ class AdSenseHealthCheck:
                 with open(file_path, 'r', encoding='utf-8') as f:
                     content = f.read()
                 
+                # Chercher AdSenseRouteHandler component
+                if 'AdSenseRouteHandler' in content:
+                    found_push_handler = True
+                    self.results["success"].append(f"✅ Gestion SPA React trouvée dans {app_file} (AdSenseRouteHandler)")
+                    break
+                
                 # Chercher useEffect avec adsbygoogle.push
                 if 'adsbygoogle' in content and 'push' in content:
                     # Vérifier si c'est lié à la navigation
@@ -160,6 +166,12 @@ class AdSenseHealthCheck:
                         found_push_handler = True
                         self.results["success"].append(f"✅ Gestion SPA React trouvée dans {app_file}")
                         break
+        
+        # Chercher également AdSenseRouteHandler.jsx
+        route_handler_path = f"{self.src_path}/components/ui/AdSenseRouteHandler.jsx"
+        if os.path.exists(route_handler_path):
+            found_push_handler = True
+            self.results["success"].append("✅ Composant AdSenseRouteHandler.jsx trouvé (gestion SPA)")
         
         if not found_push_handler:
             self.results["warnings"].append(
