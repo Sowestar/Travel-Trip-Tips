@@ -2308,32 +2308,101 @@ async def get_cost_of_living(city: str, origin_country: str = "France"):
 
 # Wikivoyage API Integration for Cultural Tips
 @api_router.get("/cultural-tips/{city}")
-async def get_cultural_tips(city: str):
-    """Get cultural tips and local information using Wikivoyage-style mock data"""
+async def get_cultural_tips(city: str, language: str = "fr"):
+    """Get cultural tips and local information using Wikivoyage-style mock data - Multilingual support"""
     try:
         # Mock cultural tips - in real implementation, would call Wikivoyage API
+        # Multilingual data structure
         mock_cultural_tips = {
             "Paris": {
-                "currency": "Euro (EUR)",
-                "language": "Français",
-                "tipping": "10-15% dans les restaurants, arrondir pour les taxis",
-                "dress_code": "Tenue décontractée chic, éviter les vêtements trop décontractés dans les restaurants",
-                "cultural_norms": [
-                    "Saluer les commerçants en entrant et sortant des magasins",
-                    "Dire 'Bonjour' avant de poser une question",
-                    "Le dîner est généralement servi après 20h",
-                    "Les démonstrations d'affection en public sont courantes et acceptées"
-                ],
-                "safety_tips": [
-                    "Attention aux pickpockets dans les zones touristiques",
-                    "Gardez vos objets de valeur en sécurité dans les transports",
-                    "Numéro d'urgence : 112"
-                ],
-                "local_customs": [
-                    "Se serrer la main en rencontrant quelqu'un",
-                    "Faire la bise sur les deux joues entre amis",
-                    "Attendre d'être placé dans les restaurants"
-                ]
+                "fr": {
+                    "currency": "Euro (EUR)",
+                    "language": "Français",
+                    "tipping": "10-15% dans les restaurants, arrondir pour les taxis",
+                    "dress_code": "Tenue décontractée chic, éviter les vêtements trop décontractés dans les restaurants",
+                    "cultural_norms": [
+                        "Saluer les commerçants en entrant et sortant des magasins",
+                        "Dire 'Bonjour' avant de poser une question",
+                        "Le dîner est généralement servi après 20h",
+                        "Les démonstrations d'affection en public sont courantes et acceptées"
+                    ],
+                    "safety_tips": [
+                        "Attention aux pickpockets dans les zones touristiques",
+                        "Gardez vos objets de valeur en sécurité dans les transports",
+                        "Numéro d'urgence : 112"
+                    ],
+                    "local_customs": [
+                        "Se serrer la main en rencontrant quelqu'un",
+                        "Faire la bise sur les deux joues entre amis",
+                        "Attendre d'être placé dans les restaurants"
+                    ]
+                },
+                "es": {
+                    "currency": "Euro (EUR)",
+                    "language": "Francés",
+                    "tipping": "10-15% en restaurantes, redondear para taxis",
+                    "dress_code": "Vestimenta casual elegante, evitar ropa demasiado informal en restaurantes",
+                    "cultural_norms": [
+                        "Saludar a los comerciantes al entrar y salir de las tiendas",
+                        "Decir 'Bonjour' antes de hacer una pregunta",
+                        "La cena se sirve generalmente después de las 20h",
+                        "Las demostraciones de afecto en público son comunes y aceptadas"
+                    ],
+                    "safety_tips": [
+                        "Cuidado con los carteristas en zonas turísticas",
+                        "Mantenga sus objetos de valor seguros en el transporte",
+                        "Número de emergencia: 112"
+                    ],
+                    "local_customs": [
+                        "Dar la mano al conocer a alguien",
+                        "Besar en ambas mejillas entre amigos",
+                        "Esperar a ser ubicado en los restaurantes"
+                    ]
+                },
+                "en": {
+                    "currency": "Euro (EUR)",
+                    "language": "French",
+                    "tipping": "10-15% in restaurants, round up for taxis",
+                    "dress_code": "Smart casual attire, avoid overly casual clothing in restaurants",
+                    "cultural_norms": [
+                        "Greet shopkeepers when entering and leaving stores",
+                        "Say 'Bonjour' before asking a question",
+                        "Dinner is usually served after 8 PM",
+                        "Public displays of affection are common and accepted"
+                    ],
+                    "safety_tips": [
+                        "Watch out for pickpockets in tourist areas",
+                        "Keep your valuables secure on public transport",
+                        "Emergency number: 112"
+                    ],
+                    "local_customs": [
+                        "Shake hands when meeting someone",
+                        "Kiss on both cheeks between friends",
+                        "Wait to be seated in restaurants"
+                    ]
+                },
+                "de": {
+                    "currency": "Euro (EUR)",
+                    "language": "Französisch",
+                    "tipping": "10-15% in Restaurants, aufrunden für Taxis",
+                    "dress_code": "Schick-lässige Kleidung, zu legere Kleidung in Restaurants vermeiden",
+                    "cultural_norms": [
+                        "Ladenbesitzer beim Betreten und Verlassen begrüßen",
+                        "Sagen Sie 'Bonjour' bevor Sie eine Frage stellen",
+                        "Das Abendessen wird normalerweise nach 20 Uhr serviert",
+                        "Öffentliche Zuneigungsbekundungen sind üblich und akzeptiert"
+                    ],
+                    "safety_tips": [
+                        "Vorsicht vor Taschendieben in touristischen Gebieten",
+                        "Bewahren Sie Ihre Wertsachen sicher in öffentlichen Verkehrsmitteln auf",
+                        "Notrufnummer: 112"
+                    ],
+                    "local_customs": [
+                        "Händeschütteln beim Kennenlernen",
+                        "Küssen auf beide Wangen unter Freunden",
+                        "In Restaurants auf Platzzuweisung warten"
+                    ]
+                }
             },
             "Tokyo": {
                 "currency": "Yen japonais (JPY)",
