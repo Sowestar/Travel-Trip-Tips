@@ -42,7 +42,7 @@
 .editorial-image-wrapper-apple {
   width: 100%;
   max-width: var(--max-width-content);
-  margin: var(--spacing-3xl) auto;
+  margin: var(--spacing-xl) auto;
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-elevated);
