@@ -1,0 +1,265 @@
+/* Power Button - Style bouton d'alimentation avec couleurs chaudes */
+
+.power-button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 20px 0;
+}
+
+.power-button {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.5);
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.power-button:hover {
+  transform: scale(1.05);
+  box-shadow: 
+    0 12px 24px rgba(255, 107, 53, 0.3),
+    0 0 40px rgba(255, 107, 53, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.power-button:active,
+.power-button.pressed {
+  transform: scale(0.98);
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.power-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Inner container */
+.power-button-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Glow effect */
+.power-button-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 107, 53, 0.6) 0%,
+    rgba(255, 107, 53, 0.3) 30%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.power-button:hover .power-button-glow {
+  opacity: 1;
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Icon styling */
+.power-icon-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+  border-radius: 50%;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.power-icon {
+  width: 48px;
+  height: 48px;
+  color: #ff6b35;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.8));
+  transition: all 0.3s ease;
+}
+
+.power-button:hover .power-icon {
+  color: #ff8c5a;
+  filter: drop-shadow(0 0 16px rgba(255, 107, 53, 1));
+  transform: scale(1.1);
+}
+
+.power-button:active .power-icon,
+.power-button.pressed .power-icon {
+  color: #ff4500;
+  transform: scale(0.95);
+}
+
+/* Pulsing ring effect */
+.power-pulse-ring {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border: 3px solid #ff6b35;
+  border-radius: 50%;
+  opacity: 0;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.power-button:hover .power-pulse-ring {
+  opacity: 1;
+}
+
+/* Button label */
+.power-button-label {
+  position: absolute;
+  bottom: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary, #1a1a1a);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, #ff6b35, #ff8c5a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.3s ease;
+}
+
+.power-button:hover .power-button-label {
+  transform: translateX(-50%) translateY(-2px);
+  filter: drop-shadow(0 2px 8px rgba(255, 107, 53, 0.4));
+}
+
+/* Loading state */
+.power-button.loading .power-icon {
+  animation: rotate 1s linear infinite;
+}
+
+.power-button.loading .power-button-glow {
+  opacity: 1;
+  animation: glow-pulse 1s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dark theme adjustments */
+.dark .power-button-label {
+  color: #e0e0e0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .power-button {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .power-icon-container {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .power-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .power-pulse-ring {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .power-button-label {
+    font-size: 14px;
+    bottom: -40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .power-button {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .power-icon-container {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .power-icon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .power-pulse-ring {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .power-button-label {
+    font-size: 13px;
+    bottom: -35px;
+  }
+}
