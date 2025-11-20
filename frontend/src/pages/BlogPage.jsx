@@ -339,22 +339,35 @@ const BlogPage = () => {
       <NavigationBar 
         userSession={userSession}
         userStatus={userStatus}
-        onTTTShopClick={() => {
-          // Navigate to home with TTT shop modal
-          navigate('/?showTTTShop=true');
-        }}
-        onPremiumClick={() => {
-          // Navigate to home with premium modal
-          navigate('/?showPremium=true');
-        }}
-        onFeedbackClick={() => {
-          // Navigate to home with feedback modal
-          navigate('/?showFeedback=true');
-        }}
-        onSettingsClick={() => {
-          // Navigate to home with settings modal
-          navigate('/?showSettings=true');
-        }}
+        onTTTShopClick={() => setShowTTTShop(true)}
+        onPremiumClick={() => setShowPremiumModal(true)}
+        onFeedbackClick={() => setShowFeedbackModal(true)}
+        onSettingsClick={() => setShowSettingsModal(true)}
+      />
+
+      {/* Modals */}
+      <OptimizedTTTShopModal 
+        isOpen={showTTTShop}
+        onClose={() => setShowTTTShop(false)}
+        userSession={userSession}
+      />
+
+      <OptimizedPremiumModal 
+        isOpen={showPremiumModal}
+        onClose={() => setShowPremiumModal(false)}
+        userSession={userSession}
+      />
+
+      <FeedbackModal 
+        isOpen={showFeedbackModal}
+        onClose={() => setShowFeedbackModal(false)}
+      />
+
+      <SettingsModal 
+        isOpen={showSettingsModal}
+        onClose={() => setShowSettingsModal(false)}
+        userSession={userSession}
+        isPremium={userStatus.is_premium}
       />
     </div>
   );
