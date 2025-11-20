@@ -35,6 +35,10 @@ const BlogPage = () => {
   const [pagination, setPagination] = useState({ skip: 0, total: 0, hasMore: false });
   const [showRssMenu, setShowRssMenu] = useState(false);
   const [showCopyNotification, setShowCopyNotification] = useState(false);
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [showTTTShop, setShowTTTShop] = useState(false);
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
   const userSession = getUserSession();
 
   useEffect(() => {
