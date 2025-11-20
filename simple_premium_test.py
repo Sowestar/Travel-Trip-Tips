@@ -5,7 +5,7 @@ import json
 
 def test_premium_endpoints():
     """Simple test of Premium endpoints"""
-    base_url = "https://blog-seo-boost-1.preview.emergentagent.com/api"
+    base_url = "https://trip-guide.preview.emergentagent.com/api"
     
     print("🌟 Testing Premium Features Endpoints")
     print("=" * 50)
