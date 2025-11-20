@@ -2199,6 +2199,25 @@ const HomePage = () => {
     }
   }, [userSession]);
 
+  // Détecter les paramètres URL pour ouvrir les modals
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('showPremium') === 'true') {
+      setShowPremiumModal(true);
+      // Nettoyer l'URL
+      window.history.replaceState({}, '', '/');
+    } else if (params.get('showTTTShop') === 'true') {
+      setShowTTTShop(true);
+      window.history.replaceState({}, '', '/');
+    } else if (params.get('showFeedback') === 'true') {
+      setShowFeedbackModal(true);
+      window.history.replaceState({}, '', '/');
+    } else if (params.get('showSettings') === 'true') {
+      setShowSettingsModal(true);
+      window.history.replaceState({}, '', '/');
+    }
+  }, []);
+
   const handleLogin = async () => {
     try {
       const response = await axios.get(`${API}/auth/redirect-url`);
