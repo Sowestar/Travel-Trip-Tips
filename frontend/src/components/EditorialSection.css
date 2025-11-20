@@ -157,6 +157,7 @@
 
   .editorial-image-wrapper-apple {
     margin: var(--spacing-2xl) auto;
+    max-width: 500px; /* Slightly smaller on tablets */
   }
 
   .advantages-title-apple {
