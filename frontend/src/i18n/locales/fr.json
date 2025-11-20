@@ -246,5 +246,10 @@
     "unauthorized": "Non autorisé",
     "timeout": "Délai d'attente dépassé"
   },
-  "subscribe_to_rss": "S'abonner"
+  "subscribe_to_rss": "S'abonner",
+  "currency": "Monnaie",
+  "language": "Langue",
+  "tipping": "Pourboire",
+  "safety": "Sécurité",
+  "good_to_know": "Bon à Savoir"
 }
