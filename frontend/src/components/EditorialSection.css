@@ -178,6 +178,10 @@
     font-size: 0.9375rem;
   }
 
+  .editorial-image-wrapper-apple {
+    max-width: 100%; /* Full width on mobile */
+  }
+
   .advantage-item-apple {
     padding: var(--spacing-sm) var(--spacing-md);
   }
