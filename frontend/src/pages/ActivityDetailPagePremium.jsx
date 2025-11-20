@@ -9,7 +9,7 @@ import {
   Info, AlertCircle, TrendingUp, ThumbsUp
 } from 'lucide-react';
 import NavigationBar from '../components/NavigationBar';
-import AdSenseBlock from '../components/ui/AdSenseBlock';
+// AdSenseBlock removed - Premium pages don't display ads (AdSense compliant)
 import './ActivityDetailPagePremium.css';
 
 const API = process.env.REACT_APP_BACKEND_URL + '/api';
