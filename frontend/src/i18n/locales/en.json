@@ -246,5 +246,9 @@
     "unauthorized": "Unauthorized",
     "timeout": "Request timeout"
   },
-  "subscribe_to_rss": "Subscribe"
+  "subscribe_to_rss": "Subscribe",
+  "exclusive_tips": "Exclusive Tips",
+  "detailed_data_visualizations": "Detailed data and visualizations",
+  "loading_exclusive_tips": "Loading exclusive tips...",
+  "annual_climate": "Annual Climate"
 }
