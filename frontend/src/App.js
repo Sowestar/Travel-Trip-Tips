@@ -309,11 +309,26 @@ const CreditsStatusBanner = ({ userSession }) => {
 
   const handleUpgradeToPremium = async (type) => {
     try {
-      await axios.post(`${API}/premium/subscribe?user_session=${userSession}&subscription_type=${type}`);
-      const price = type === 'monthly' ? '2.99€' : '24.99€';
-      toast.success(`${t('premium_activated')} (${price}) !`);
-      loadCreditsInfo(); // Refresh TTT info
+      // Determine package type based on subscription type
+      let packageType;
+      if (type === 'monthly') {
+        packageType = 'premium_monthly';
+      } else if (type === 'yearly') {
+        packageType = 'premium_yearly';
+      }
+      
+      // Create Stripe checkout session
+      const checkoutResponse = await axios.post(`${API}/api/stripe/checkout`, {
+        user_session: userSession,
+        package_type: packageType,
+        origin_url: window.location.origin
+      });
+      
+      // Redirect to Stripe checkout
+      window.location.href = checkoutResponse.data.checkout_url;
+      
     } catch (error) {
+      console.error('Error creating checkout session:', error);
       toast.error(t('subscription_error'));
     }
   };
