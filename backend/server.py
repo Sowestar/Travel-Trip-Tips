@@ -2050,7 +2050,7 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
             # Combiner : villes touristiques en premier
             combined_matches = tourist_matches + matches
             
-            for city, priority in matches[:15]:
+            for city, priority, tourist_priority in combined_matches[:15]:
                 city_name = city.get('name', '')
                 country_code = city.get('country', '')
                 country_name = COUNTRY_NAMES.get(country_code, country_code)
