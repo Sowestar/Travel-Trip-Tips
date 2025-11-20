@@ -7,6 +7,10 @@ import useTheme from '../hooks/useTheme';
 import BlogCard from '../components/BlogCard';
 import NavigationBar from '../components/NavigationBar';
 import AdSenseBlock from '../components/ui/AdSenseBlock';
+import FeedbackModal from '../components/ui/FeedbackModal';
+import SettingsModal from '../components/SettingsModal';
+import OptimizedPremiumModal from '../components/ui/OptimizedPremiumModal';
+import OptimizedTTTShopModal from '../components/ui/OptimizedTTTShopModal';
 import './BlogPage.css';
 
 const getUserSession = () => {
