@@ -71,5 +71,8 @@
       "groceries": "Lebensmittel"
     }
   },
-  "subscribe_to_rss": "Abonnieren"
+  "subscribe_to_rss": "Abonnieren",
+  "exclusive_tips": "Exklusive Tipps",
+  "detailed_data_visualizations": "Detaillierte Daten und Visualisierungen",
+  "loading_exclusive_tips": "Lade exklusive Tipps..."
 }
