@@ -1,0 +1,44 @@
+import React, { useState } from 'react';
+import { Power } from 'lucide-react';
+import './PowerButton.css';
+
+const PowerButton = ({ onClick, children, disabled = false, loading = false }) => {
+  const [isPressed, setIsPressed] = useState(false);
+
+  const handleMouseDown = () => setIsPressed(true);
+  const handleMouseUp = () => setIsPressed(false);
+  const handleMouseLeave = () => setIsPressed(false);
+
+  return (
+    <div className="power-button-container">
+      <button
+        onClick={onClick}
+        disabled={disabled || loading}
+        className={`power-button ${isPressed ? 'pressed' : ''} ${loading ? 'loading' : ''}`}
+        onMouseDown={handleMouseDown}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseLeave}
+      >
+        <div className="power-button-inner">
+          {/* Glow effect */}
+          <div className="power-button-glow"></div>
+          
+          {/* Icon container */}
+          <div className="power-icon-container">
+            <Power className="power-icon" strokeWidth={3} />
+          </div>
+          
+          {/* Pulsing ring */}
+          <div className="power-pulse-ring"></div>
+        </div>
+        
+        {/* Label text */}
+        <div className="power-button-label">
+          {children}
+        </div>
+      </button>
+    </div>
+  );
+};
+
+export default PowerButton;
