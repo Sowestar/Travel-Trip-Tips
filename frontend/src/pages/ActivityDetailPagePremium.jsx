@@ -68,6 +68,10 @@ const ActivityDetailPagePremium = () => {
   const [error, setError] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
   const [copied, setCopied] = useState(false);
+  const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [showTTTShop, setShowTTTShop] = useState(false);
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   const userSession = localStorage.getItem('user_session') || '';
   const userStatusStr = localStorage.getItem('user_status');
