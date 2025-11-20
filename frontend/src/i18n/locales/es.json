@@ -51,10 +51,16 @@
   "weather": {
     "title": "Clima y tiempo anual",
     "current_conditions": "Condiciones actuales",
+    "temperature": "Temperatura",
+    "condition": "Condición",
+    "humidity": "Humedad",
+    "wind": "Viento",
     "forecast": "Pronóstico",
     "today": "Hoy",
     "tomorrow": "Mañana",
-    "day_after_tomorrow": "Pasado mañana"
+    "day_after_tomorrow": "Pasado mañana",
+    "annual_climate": "Clima anual",
+    "ideal_conditions": "Condiciones ideales para visitar"
   },
   "cost_of_living": {
     "title": "Costo de vida",
