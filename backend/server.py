@@ -2004,8 +2004,9 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
                 country_code = city.get('country', '')
                 country_name = COUNTRY_NAMES.get(country_code, country_code)
                 
-                # Vérifier si c'est une ville touristique
-                is_tourist = city_name_lower in TOURIST_CITIES
+                # Vérifier si c'est une ville touristique (nom + pays)
+                is_tourist = (city_name_lower in TOURIST_CITIES and 
+                            TOURIST_CITIES[city_name_lower].get('country') == country_code)
                 tourist_priority = TOURIST_CITIES.get(city_name_lower, {}).get('priority', 0) if is_tourist else 0
                 
                 # Pass 1: Correspondance exacte de début (priorité maximale)
