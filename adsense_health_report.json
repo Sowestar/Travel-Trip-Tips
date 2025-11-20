@@ -1,8 +1,6 @@
 {
   "errors": [],
   "warnings": [
-    "⚠️ Pub sur page interdite: pages/ActivityDetailPagePremium.jsx (1 blocs)",
-    "⚠️ Pub sur page interdite: components/ui/PremiumActivitiesDisplay.jsx (2 blocs)",
     "⚠️ Pas de gestion SPA React détectée (push() à chaque changement de page)"
   ],
   "success": [
@@ -25,12 +23,6 @@
       "file": "App.js",
       "count": 3,
       "is_forbidden": false,
-      "is_allowed": true
-    },
-    {
-      "file": "pages/ActivityDetailPagePremium.jsx",
-      "count": 1,
-      "is_forbidden": true,
       "is_allowed": true
     },
     {
@@ -76,26 +68,13 @@
       "is_allowed": false
     },
     {
-      "file": "components/ui/PremiumActivitiesDisplay.jsx",
-      "count": 2,
-      "is_forbidden": true,
+      "file": "components/ui/AdSenseRouteHandler.jsx",
+      "count": 0,
+      "is_forbidden": false,
       "is_allowed": false
     }
   ],
-  "forbidden_ads": [
-    {
-      "file": "pages/ActivityDetailPagePremium.jsx",
-      "count": 1,
-      "is_forbidden": true,
-      "is_allowed": true
-    },
-    {
-      "file": "components/ui/PremiumActivitiesDisplay.jsx",
-      "count": 2,
-      "is_forbidden": true,
-      "is_allowed": false
-    }
-  ],
+  "forbidden_ads": [],
   "allowed_ads": [
     {
       "file": "App.js",
