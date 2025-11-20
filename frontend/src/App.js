@@ -4542,19 +4542,19 @@ const ConseilsExclusifsPage = () => {
   }
 
   return (
-    <div className={`min-h-screen font-primary ${theme}`} style={{ backgroundColor: 'var(--background-primary)' }}>
+    <div className={`exclusive-tips-page font-primary ${theme}`}>
       {/* BackButton supprimé - redondant avec barre navigation du bas */}
       {/* <BackButton onClick={() => navigate('/results')} /> */}
       <LanguageSelector />
       
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 pb-24">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8 animate-slide-in">
-            <h1 className="text-3xl font-bold mb-2 flex items-center justify-center gap-3" style={{ color: 'var(--text-primary)' }}>
+            <h1 className="exclusive-tips-title text-3xl font-bold mb-2 flex items-center justify-center gap-3">
               <Star className="h-8 w-8 text-yellow-500" />
               {t('exclusive_tips')} 🌟
             </h1>
-            <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
+            <p className="exclusive-tips-subtitle text-lg">
               {destination} • {t('detailed_data_visualizations')}
             </p>
           </div>
