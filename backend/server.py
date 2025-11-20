@@ -2052,8 +2052,12 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
             
             for city, priority, tourist_priority in combined_matches[:15]:
                 city_name = city.get('name', '')
+                city_name_lower = city_name.lower()
                 country_code = city.get('country', '')
                 country_name = COUNTRY_NAMES.get(country_code, country_code)
+                
+                # Vérifier si c'est une ville touristique
+                is_tourist = city_name_lower in TOURIST_CITIES
                 
                 formatted_city = {
                     "place_id": f"world_{city_name.lower().replace(' ', '_')}_{country_code}",
@@ -2066,7 +2070,9 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
                         "lat": float(city.get('lat', 0)),
                         "lng": float(city.get('lng', 0))
                     },
-                    "source": "world_cities"
+                    "source": "world_cities",
+                    "is_tourist_city": is_tourist,
+                    "priority": tourist_priority if is_tourist else 0
                 }
                 filtered_results.append(formatted_city)
             
