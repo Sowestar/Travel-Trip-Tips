@@ -2308,7 +2308,9 @@ async def get_cost_of_living(city: str, origin_country: str = "France"):
 
 # Wikivoyage API Integration for Cultural Tips
 @api_router.get("/cultural-tips/{city}")
-async def get_cultural_tips(city: str, language: str = "fr"):
+async def get_cultural_tips(city: str, lang: str = "fr", language: str = None):
+    # Support both 'lang' and 'language' parameters for backwards compatibility
+    language = language or lang
     """Get cultural tips and local information using Wikivoyage-style mock data - Multilingual support"""
     try:
         # Mock cultural tips - in real implementation, would call Wikivoyage API
