@@ -63,6 +63,7 @@ import BlogDetailPage from './pages/BlogDetailPage';
 import { ThemeProvider } from './contexts/ThemeContext';
 import useTheme from './hooks/useTheme';
 import './i18n.js';
+import './pages/ExclusiveTipsPage.css';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
