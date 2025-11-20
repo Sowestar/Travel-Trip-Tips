@@ -1,0 +1,13 @@
+# 🔧 CONFIGURATION POUR LA PRODUCTION
+
+## Variables d'environnement à configurer sur Emergent :
+
+MONGO_URL=mongodb+srv://ttt_admin:b4EXPQH_rx%40ALNc@ttt.pyuhane.mongodb.net/?retryWrites=true&w=majority&appName=TTT
+DB_NAME=traveltripntips
+
+## OU pour plus de sécurité, configurez séparément :
+
+PROD_MONGO_URL=mongodb+srv://ttt_admin:b4EXPQH_rx%40ALNc@ttt.pyuhane.mongodb.net/?retryWrites=true&w=majority&appName=TTT
+DB_NAME=traveltripntips
+
+## Les 214 articles sont maintenant dans cette base MongoDB Atlas !
