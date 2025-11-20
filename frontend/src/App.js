@@ -2650,6 +2650,7 @@ const ProfilePage = () => {
     has_children: false,
     interests: [],
     transport_mode: "walking",
+    language: i18n.language || 'fr', // Langue de l'utilisateur
     // Premium features
     premium_categories: [],
     premium_subcategories: [],
