@@ -3238,15 +3238,17 @@ const ResultsPage = () => {
       const cachedActivities = localStorage.getItem('cached_activities');
       const cacheTimestamp = localStorage.getItem('cache_timestamp');
       const cacheDestination = localStorage.getItem('cache_destination');
+      const cacheLanguage = localStorage.getItem('cache_language'); // Ajouter la langue au cache
       
-      // Vérifier si le cache est valide (même destination et moins de 30 minutes)
+      // Vérifier si le cache est valide (même destination, même langue et moins de 30 minutes)
       const cacheAge = cacheTimestamp ? Date.now() - parseInt(cacheTimestamp) : Infinity;
       const cacheValid = cachedActivities && 
                         cacheDestination === destination && 
+                        cacheLanguage === i18n.language && // Vérifier la langue
                         cacheAge < 30 * 60 * 1000; // 30 minutes
       
       if (cacheValid) {
-        console.log('✅ CACHE HIT: Loading activities from cache (age: ' + Math.round(cacheAge / 60000) + ' minutes)');
+        console.log(`✅ CACHE HIT: Loading activities from cache (age: ${Math.round(cacheAge / 60000)} minutes, language: ${i18n.language})`);
         try {
           const activitiesData = JSON.parse(cachedActivities);
           activities.current = activitiesData;
@@ -3259,7 +3261,7 @@ const ResultsPage = () => {
           // Continue to fetch fresh data if cache is corrupted
         }
       } else {
-        console.log('⚠️ CACHE MISS or EXPIRED: Fetching fresh activities');
+        console.log(`⚠️ CACHE MISS or EXPIRED: Fetching fresh activities (current language: ${i18n.language}, cached language: ${cacheLanguage})`);
       }
     } else {
       console.log('🔄 FORCE REFRESH: Ignoring cache');
