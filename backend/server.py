@@ -1208,9 +1208,13 @@ class UnsplashService:
         }
     
     def select_best_image(self, results: list, concepts: dict, query: str) -> dict:
-        """Select the best image from results based on ENHANCED relevance scoring with visual descriptors"""
+        """Select the best image from results based on ENHANCED relevance scoring with LOCATION PRIORITY"""
         if not results:
             return None
+        
+        # Extract location from query for prioritization
+        query_lower = query.lower()
+        city_keywords = query_lower.split()[:2]  # First 2 words usually contain city name
         
         # Score each image based on description and tags relevance
         scored_images = []
@@ -1220,30 +1224,44 @@ class UnsplashService:
             description = (img.get('description', '') or '').lower()
             alt_description = (img.get('alt_description', '') or '').lower()
             tags = [tag.get('title', '').lower() for tag in img.get('tags', [])]
+            user_location = (img.get('user', {}).get('location', '') or '').lower()
             
             # Combine all text for analysis
-            all_text = f"{description} {alt_description} {' '.join(tags)}"
+            all_text = f"{description} {alt_description} {' '.join(tags)} {user_location}"
             
-            # 🎯 ENHANCED: Score based on visual descriptors (HIGHEST PRIORITY)
-            if concepts.get('visual_descriptors'):
-                for visual_desc in concepts['visual_descriptors']:
-                    # Each visual descriptor word found adds significant score
-                    for word in visual_desc.split():
-                        if len(word) > 3 and word in all_text:
-                            score += 8  # HIGH score for visual matches
+            # 🌍 PRIORITY 1: LOCATION MATCH (HIGHEST PRIORITY)
+            # Photos taken IN the destination get massive bonus
+            location_match = False
+            for city_keyword in city_keywords:
+                if len(city_keyword) > 3 and city_keyword in all_text:
+                    score += 20  # HUGE bonus for location match
+                    location_match = True
             
-            # 🎯 Score based on landmark matches (VERY HIGH PRIORITY)
+            # Extra bonus if location is in Unsplash location field
+            if location_match and user_location:
+                for city_keyword in city_keywords:
+                    if city_keyword in user_location:
+                        score += 10  # Extra bonus for photographer location
+            
+            # 🎯 PRIORITY 2: Landmark matches (VERY HIGH PRIORITY)
             if concepts.get('landmark'):
                 if concepts['landmark'] in all_text:
-                    score += 10
+                    score += 12
             
-            # 🎯 Score based on activity type
+            # 🎯 PRIORITY 3: Visual descriptors
+            if concepts.get('visual_descriptors'):
+                for visual_desc in concepts['visual_descriptors']:
+                    for word in visual_desc.split():
+                        if len(word) > 3 and word in all_text:
+                            score += 6
+            
+            # 🎯 PRIORITY 4: Activity type
             if concepts.get('activity_type'):
                 for word in concepts['activity_type'].split():
                     if word in all_text:
-                        score += 5
+                        score += 4
                         
-            # 🎯 Score based on category
+            # 🎯 PRIORITY 5: Category
             if concepts.get('category'):
                 if concepts['category'] in all_text:
                     score += 3
