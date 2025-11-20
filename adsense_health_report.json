@@ -1,8 +1,6 @@
 {
   "errors": [],
-  "warnings": [
-    "⚠️ Pas de gestion SPA React détectée (push() à chaque changement de page)"
-  ],
+  "warnings": [],
   "success": [
     "✅ Tag global AdSense correctement placé dans <head>",
     "✅ Clé client correcte: ca-pub-9482993566608598",
@@ -12,6 +10,8 @@
     "✅ Pub sur page autorisée: pages/ActivityDetailPage.jsx (1 blocs)",
     "✅ Pub sur page autorisée: pages/BlogDetailPage.jsx (1 blocs)",
     "✅ Pub sur page autorisée: components/EditorialSection.jsx (0 blocs)",
+    "✅ Gestion SPA React trouvée dans App.js (AdSenseRouteHandler)",
+    "✅ Composant AdSenseRouteHandler.jsx trouvé (gestion SPA)",
     "✅ Attribut data-ad-client présent dans AdSenseBlock",
     "✅ Attribut data-ad-slot présent dans AdSenseBlock",
     "✅ Attribut data-ad-format présent dans AdSenseBlock",
