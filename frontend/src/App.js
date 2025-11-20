@@ -1758,9 +1758,40 @@ const ShareActivity = ({ activity, url }) => {
   const shareUrl = url || window.location.href;
   const shareText = `${t('share_activity')}: ${activity.title}`;
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(shareUrl);
-    toast.success(t('link_copied'));
+  const copyToClipboard = async () => {
+    try {
+      // Méthode 1 : Clipboard API moderne (préférée)
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        toast.success(t('link_copied'));
+      } else {
+        // Méthode 2 : Fallback avec textarea cachée (compatible tous navigateurs)
+        const textarea = document.createElement('textarea');
+        textarea.value = shareUrl;
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        
+        const successful = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        
+        if (successful) {
+          toast.success(t('link_copied'));
+        } else {
+          throw new Error('Copy command failed');
+        }
+      }
+    } catch (error) {
+      console.error('Copy to clipboard failed:', error);
+      // Méthode 3 : Fallback ultime - afficher l'URL pour copie manuelle
+      toast.error(t('copy_failed_manual') || 'Copiez manuellement : ' + shareUrl, {
+        duration: 5000
+      });
+    }
   };
 
   return (
