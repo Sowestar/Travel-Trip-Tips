@@ -61,10 +61,11 @@
 
 /* AdSense Block */
 .editorial-ad-block {
-  margin: var(--spacing-xl) 0;
-  min-height: 90px;
-  max-height: 250px;
+  margin: var(--spacing-md) 0;
+  min-height: 0px;
+  max-height: 150px;
   overflow: hidden;
+  display: none; /* Temporarily hide AdSense to remove empty space */
 }
 
 /* Advantages Section - iOS Settings Style */
