@@ -3508,7 +3508,16 @@ async def generate_activities(request: GenerateActivitiesRequest):
         Profile: {request.profile.travelers_count} traveler(s), {children_text}
         Interests: {interests_text}
         Transport: {transport_mode} (max {max_distance}km from center)
-        Language: {request.profile.language}
+        
+        🌍 CRITICAL LANGUAGE REQUIREMENT:
+        ALL content (title and description) MUST be in {request.profile.language} language ONLY.
+        User language: {request.profile.language}
+        - If language is "es", write EVERYTHING in Spanish
+        - If language is "en", write EVERYTHING in English  
+        - If language is "de", write EVERYTHING in German
+        - If language is "fr", write EVERYTHING in French
+        DO NOT mix languages. Respect the user's language choice strictly.
+        
         {personalization_hint}
         {premium_filter_text}
         
