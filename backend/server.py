@@ -2090,12 +2090,16 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
                 }
                 filtered_results.append(custom_suggestion)
             
+            # Compter les villes touristiques dans les résultats
+            tourist_count = sum(1 for r in filtered_results if r.get('is_tourist_city', False))
+            
             return {
                 "predictions": filtered_results,
                 "status": "OK",
                 "source": "world_atlas_fallback",
                 "total_cities_available": len(WORLD_CITIES),
-                "search_coverage": "1.2+ million cities worldwide"
+                "search_coverage": "1.2+ million cities worldwide",
+                "tourist_cities_first": tourist_count > 0
             }
         
         # Final fallback vers l'ancienne base si la mondiale n'est pas disponible
