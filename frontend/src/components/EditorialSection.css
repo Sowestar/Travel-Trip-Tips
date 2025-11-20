@@ -41,7 +41,7 @@
 /* Image Section */
 .editorial-image-wrapper-apple {
   width: 100%;
-  max-width: var(--max-width-content);
+  max-width: 600px; /* Reduced from var(--max-width-content) to 600px */
   margin: var(--spacing-xl) auto;
   border-radius: var(--radius-lg);
   overflow: hidden;
