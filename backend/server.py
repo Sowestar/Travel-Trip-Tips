@@ -1863,9 +1863,48 @@ async def get_auth_redirect_url():
 
 # Google Places Test Implementation avec ATLAS MONDIAL (1.2+ million de villes)
 # Enhanced Places Autocomplete with real Google Places API
+# Liste des villes touristiques majeures à prioriser (avec variantes linguistiques)
+TOURIST_CITIES = {
+    # Europe
+    'paris': {'country': 'FR', 'priority': 100, 'translations': {'en': 'Paris', 'fr': 'Paris', 'es': 'París', 'de': 'Paris'}},
+    'londres': {'country': 'GB', 'priority': 95, 'translations': {'en': 'London', 'fr': 'Londres', 'es': 'Londres', 'de': 'London'}},
+    'london': {'country': 'GB', 'priority': 95, 'translations': {'en': 'London', 'fr': 'Londres', 'es': 'Londres', 'de': 'London'}},
+    'rome': {'country': 'IT', 'priority': 95, 'translations': {'en': 'Rome', 'fr': 'Rome', 'es': 'Roma', 'de': 'Rom'}},
+    'roma': {'country': 'IT', 'priority': 95, 'translations': {'en': 'Rome', 'fr': 'Rome', 'es': 'Roma', 'de': 'Rom'}},
+    'barcelona': {'country': 'ES', 'priority': 90, 'translations': {'en': 'Barcelona', 'fr': 'Barcelone', 'es': 'Barcelona', 'de': 'Barcelona'}},
+    'barcelone': {'country': 'ES', 'priority': 90, 'translations': {'en': 'Barcelona', 'fr': 'Barcelone', 'es': 'Barcelona', 'de': 'Barcelona'}},
+    'amsterdam': {'country': 'NL', 'priority': 85, 'translations': {'en': 'Amsterdam', 'fr': 'Amsterdam', 'es': 'Ámsterdam', 'de': 'Amsterdam'}},
+    'venise': {'country': 'IT', 'priority': 85, 'translations': {'en': 'Venice', 'fr': 'Venise', 'es': 'Venecia', 'de': 'Venedig'}},
+    'venice': {'country': 'IT', 'priority': 85, 'translations': {'en': 'Venice', 'fr': 'Venise', 'es': 'Venecia', 'de': 'Venedig'}},
+    'venezia': {'country': 'IT', 'priority': 85, 'translations': {'en': 'Venice', 'fr': 'Venise', 'es': 'Venecia', 'de': 'Venedig'}},
+    'madrid': {'country': 'ES', 'priority': 80, 'translations': {'en': 'Madrid', 'fr': 'Madrid', 'es': 'Madrid', 'de': 'Madrid'}},
+    'berlin': {'country': 'DE', 'priority': 80, 'translations': {'en': 'Berlin', 'fr': 'Berlin', 'es': 'Berlín', 'de': 'Berlin'}},
+    'prague': {'country': 'CZ', 'priority': 80, 'translations': {'en': 'Prague', 'fr': 'Prague', 'es': 'Praga', 'de': 'Prag'}},
+    'praga': {'country': 'CZ', 'priority': 80, 'translations': {'en': 'Prague', 'fr': 'Prague', 'es': 'Praga', 'de': 'Prag'}},
+    'lisboa': {'country': 'PT', 'priority': 75, 'translations': {'en': 'Lisbon', 'fr': 'Lisbonne', 'es': 'Lisboa', 'de': 'Lissabon'}},
+    'lisbon': {'country': 'PT', 'priority': 75, 'translations': {'en': 'Lisbon', 'fr': 'Lisbonne', 'es': 'Lisboa', 'de': 'Lissabon'}},
+    'lisbonne': {'country': 'PT', 'priority': 75, 'translations': {'en': 'Lisbon', 'fr': 'Lisbonne', 'es': 'Lisboa', 'de': 'Lissabon'}},
+    'vienna': {'country': 'AT', 'priority': 75, 'translations': {'en': 'Vienna', 'fr': 'Vienne', 'es': 'Viena', 'de': 'Wien'}},
+    'vienne': {'country': 'AT', 'priority': 75, 'translations': {'en': 'Vienna', 'fr': 'Vienne', 'es': 'Viena', 'de': 'Wien'}},
+    'wien': {'country': 'AT', 'priority': 75, 'translations': {'en': 'Vienna', 'fr': 'Vienne', 'es': 'Viena', 'de': 'Wien'}},
+    
+    # Asie
+    'tokyo': {'country': 'JP', 'priority': 95, 'translations': {'en': 'Tokyo', 'fr': 'Tokyo', 'es': 'Tokio', 'de': 'Tokio'}},
+    'bangkok': {'country': 'TH', 'priority': 90, 'translations': {'en': 'Bangkok', 'fr': 'Bangkok', 'es': 'Bangkok', 'de': 'Bangkok'}},
+    'dubai': {'country': 'AE', 'priority': 85, 'translations': {'en': 'Dubai', 'fr': 'Dubaï', 'es': 'Dubái', 'de': 'Dubai'}},
+    'singapore': {'country': 'SG', 'priority': 80, 'translations': {'en': 'Singapore', 'fr': 'Singapour', 'es': 'Singapur', 'de': 'Singapur'}},
+    'singapour': {'country': 'SG', 'priority': 80, 'translations': {'en': 'Singapore', 'fr': 'Singapour', 'es': 'Singapur', 'de': 'Singapur'}},
+    
+    # Amérique
+    'new york': {'country': 'US', 'priority': 100, 'translations': {'en': 'New York', 'fr': 'New York', 'es': 'Nueva York', 'de': 'New York'}},
+    'los angeles': {'country': 'US', 'priority': 85, 'translations': {'en': 'Los Angeles', 'fr': 'Los Angeles', 'es': 'Los Ángeles', 'de': 'Los Angeles'}},
+    'san francisco': {'country': 'US', 'priority': 80, 'translations': {'en': 'San Francisco', 'fr': 'San Francisco', 'es': 'San Francisco', 'de': 'San Francisco'}},
+    'miami': {'country': 'US', 'priority': 75, 'translations': {'en': 'Miami', 'fr': 'Miami', 'es': 'Miami', 'de': 'Miami'}},
+}
+
 @api_router.get("/places/autocomplete")
 async def places_autocomplete(query: str, types: str = "cities", language: str = "fr"):
-    """Enhanced places autocomplete using real Google Places API with fallback - supports user language"""
+    """Enhanced places autocomplete using real Google Places API with fallback - supports user language and prioritizes tourist cities"""
     
     if not query or len(query) < 2:
         return {"predictions": [], "status": "OK", "source": "none"}
@@ -1898,7 +1937,12 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
                         data = await response.json()
                         
                         predictions = []
+                        tourist_cities_predictions = []  # Séparer les villes touristiques
+                        other_predictions = []
+                        
                         for place in data.get('places', []):
+                            city_name = place.get('displayName', {}).get('text', '').lower()
+                            
                             prediction = {
                                 "place_id": place.get('id', ''),
                                 "description": place.get('formattedAddress', ''),
@@ -1913,14 +1957,28 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
                                 "types": place.get('types', []),
                                 "source": "google_places"
                             }
-                            predictions.append(prediction)
+                            
+                            # Prioriser les villes touristiques
+                            if city_name in TOURIST_CITIES:
+                                prediction["is_tourist_city"] = True
+                                prediction["priority"] = TOURIST_CITIES[city_name]['priority']
+                                tourist_cities_predictions.append(prediction)
+                            else:
+                                other_predictions.append(prediction)
+                        
+                        # Trier les villes touristiques par priorité
+                        tourist_cities_predictions.sort(key=lambda x: x.get('priority', 0), reverse=True)
+                        
+                        # Combiner : villes touristiques en premier, puis autres
+                        predictions = tourist_cities_predictions + other_predictions
                         
                         if predictions:
                             return {
                                 "predictions": predictions,
                                 "status": "OK",
                                 "source": "google_places_api",
-                                "search_coverage": "Google Places global database"
+                                "search_coverage": "Google Places global database",
+                                "tourist_cities_first": len(tourist_cities_predictions) > 0
                             }
                     else:
                         logging.warning(f"Google Places API error: {response.status}")
