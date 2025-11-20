@@ -1,0 +1,137 @@
+{
+  "errors": [],
+  "warnings": [
+    "⚠️ Pub sur page interdite: pages/ActivityDetailPagePremium.jsx (1 blocs)",
+    "⚠️ Pub sur page interdite: components/ui/PremiumActivitiesDisplay.jsx (2 blocs)",
+    "⚠️ Pas de gestion SPA React détectée (push() à chaque changement de page)"
+  ],
+  "success": [
+    "✅ Tag global AdSense correctement placé dans <head>",
+    "✅ Clé client correcte: ca-pub-9482993566608598",
+    "✅ Pub sur page autorisée: App.js (3 blocs)",
+    "✅ Pub sur page autorisée: pages/ActivityDetailPageOld.jsx (1 blocs)",
+    "✅ Pub sur page autorisée: pages/BlogPage.jsx (1 blocs)",
+    "✅ Pub sur page autorisée: pages/ActivityDetailPage.jsx (1 blocs)",
+    "✅ Pub sur page autorisée: pages/BlogDetailPage.jsx (1 blocs)",
+    "✅ Pub sur page autorisée: components/EditorialSection.jsx (0 blocs)",
+    "✅ Attribut data-ad-client présent dans AdSenseBlock",
+    "✅ Attribut data-ad-slot présent dans AdSenseBlock",
+    "✅ Attribut data-ad-format présent dans AdSenseBlock",
+    "✅ Attribut data-full-width-responsive présent dans AdSenseBlock",
+    "✅ push() présent dans AdSenseBlock"
+  ],
+  "adsense_blocks": [
+    {
+      "file": "App.js",
+      "count": 3,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "pages/ActivityDetailPagePremium.jsx",
+      "count": 1,
+      "is_forbidden": true,
+      "is_allowed": true
+    },
+    {
+      "file": "pages/ActivityDetailPageOld.jsx",
+      "count": 1,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "pages/BlogPage.jsx",
+      "count": 1,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "pages/ActivityDetailPage.jsx",
+      "count": 1,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "pages/BlogDetailPage.jsx",
+      "count": 1,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "components/EditorialSection.jsx",
+      "count": 0,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "components/ui/AdSenseScript.jsx",
+      "count": 0,
+      "is_forbidden": false,
+      "is_allowed": false
+    },
+    {
+      "file": "components/ui/AdSenseBlock.jsx",
+      "count": 0,
+      "is_forbidden": false,
+      "is_allowed": false
+    },
+    {
+      "file": "components/ui/PremiumActivitiesDisplay.jsx",
+      "count": 2,
+      "is_forbidden": true,
+      "is_allowed": false
+    }
+  ],
+  "forbidden_ads": [
+    {
+      "file": "pages/ActivityDetailPagePremium.jsx",
+      "count": 1,
+      "is_forbidden": true,
+      "is_allowed": true
+    },
+    {
+      "file": "components/ui/PremiumActivitiesDisplay.jsx",
+      "count": 2,
+      "is_forbidden": true,
+      "is_allowed": false
+    }
+  ],
+  "allowed_ads": [
+    {
+      "file": "App.js",
+      "count": 3,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "pages/ActivityDetailPageOld.jsx",
+      "count": 1,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "pages/BlogPage.jsx",
+      "count": 1,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "pages/ActivityDetailPage.jsx",
+      "count": 1,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "pages/BlogDetailPage.jsx",
+      "count": 1,
+      "is_forbidden": false,
+      "is_allowed": true
+    },
+    {
+      "file": "components/EditorialSection.jsx",
+      "count": 0,
+      "is_forbidden": false,
+      "is_allowed": true
+    }
+  ]
+}
