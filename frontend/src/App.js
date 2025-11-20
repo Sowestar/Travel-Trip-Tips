@@ -4531,17 +4531,17 @@ const ConseilsExclusifsPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
+      <div className={`min-h-screen flex items-center justify-center font-primary ${theme}`} style={{ backgroundColor: 'var(--background-primary)' }}>
         <div className="text-center">
           <div className="loading-shimmer rounded-full h-16 w-16 mx-auto mb-4" style={{ backgroundColor: 'var(--cta-blue)' }}></div>
-          <p className="text-lg text-gray-600">{t('loading_exclusive_tips')}</p>
+          <p className="text-lg" style={{ color: 'var(--text-primary)' }}>{t('loading_exclusive_tips')}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
+    <div className={`min-h-screen font-primary ${theme}`} style={{ backgroundColor: 'var(--background-primary)' }}>
       {/* BackButton supprimé - redondant avec barre navigation du bas */}
       {/* <BackButton onClick={() => navigate('/results')} /> */}
       <LanguageSelector />
@@ -4549,11 +4549,11 @@ const ConseilsExclusifsPage = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8 animate-slide-in">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2 flex items-center justify-center gap-3">
+            <h1 className="text-3xl font-bold mb-2 flex items-center justify-center gap-3" style={{ color: 'var(--text-primary)' }}>
               <Star className="h-8 w-8 text-yellow-500" />
               {t('exclusive_tips')} 🌟
             </h1>
-            <p className="text-gray-600 text-lg">
+            <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
               {destination} • {t('detailed_data_visualizations')}
             </p>
           </div>
