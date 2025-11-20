@@ -9,7 +9,7 @@ import {
   Star, Users, Award, TrendingUp, MapPin
 } from 'lucide-react';
 import ActivityCard from './ActivityCard';
-import AdSenseBlock from './AdSenseBlock';
+// AdSenseBlock removed - Premium pages don't display ads (AdSense compliant)
 
 const PremiumActivitiesDisplay = ({ 
   activities = [], 
