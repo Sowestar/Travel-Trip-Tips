@@ -3551,15 +3551,23 @@ const ResultsPage = () => {
           }}
           onShare={(activity) => {
             // Handle share activity
+            const activityUrl = `${window.location.origin}/activity/${activity.id}`;
+            const shareText = `${activity.title}\n${activity.description?.substring(0, 150) || ''}...\n\n🌍 Découvrez cette activité sur TravelTripNTips`;
+            
             if (navigator.share) {
               navigator.share({
                 title: activity.title,
-                text: activity.description,
-                url: window.location.href
+                text: shareText,
+                url: activityUrl
+              }).catch((error) => {
+                // Si le partage échoue, copier dans le presse-papier
+                navigator.clipboard.writeText(activityUrl);
+                toast.success(t('link_copied') || '✅ Lien copié !');
               });
             } else {
-              navigator.clipboard.writeText(`${activity.title} - ${window.location.href}`);
-              toast.success(t('link_copied'));
+              // Fallback: copier dans le presse-papier
+              navigator.clipboard.writeText(activityUrl);
+              toast.success(t('link_copied') || '✅ Lien copié !');
             }
           }}
           onRate={(activity) => {
