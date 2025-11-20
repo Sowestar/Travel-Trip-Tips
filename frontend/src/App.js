@@ -3361,7 +3361,8 @@ const ResultsPage = () => {
         localStorage.setItem('cached_activities', JSON.stringify(activitiesData));
         localStorage.setItem('cache_timestamp', Date.now().toString());
         localStorage.setItem('cache_destination', destination);
-        console.log('💾 Activities cached successfully');
+        localStorage.setItem('cache_language', i18n.language); // Sauvegarder la langue
+        console.log(`💾 Activities cached successfully (language: ${i18n.language})`);
       } catch (error) {
         console.error('❌ Error caching activities:', error);
       }
