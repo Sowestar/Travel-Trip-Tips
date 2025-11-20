@@ -4280,6 +4280,7 @@ const CostOfLivingChart = ({ costData, t, destination, originCountry }) => {
 const ConseilsExclusifsPage = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const { theme } = useTheme(); // Ajout du hook useTheme
   const [loading, setLoading] = useState(true);
   const [weatherInfo, setWeatherInfo] = useState(null);
   const [costOfLiving, setCostOfLiving] = useState(null);
