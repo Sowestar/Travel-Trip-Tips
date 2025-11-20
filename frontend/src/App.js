@@ -2318,11 +2318,31 @@ const HomePage = () => {
 
   const handlePremiumSubscribe = async (type) => {
     try {
-      await axios.post(`${API}/premium/subscribe?user_session=${userSession}&subscription_type=${type}`);
-      const price = type === 'monthly' ? '2.99€' : '24.99€';
-      toast.success(`${t('premium_activated')} (${price}) !`);
-      setShowPremiumModal(false);
+      // Determine package type based on subscription type
+      let packageType;
+      if (type === 'monthly') {
+        packageType = 'premium_monthly';
+      } else if (type === 'yearly') {
+        packageType = 'premium_yearly';
+      } else if (type === 'ttt') {
+        // If user clicks "Buy TTT Credits", open TTT shop instead
+        setShowPremiumModal(false);
+        setShowTTTShop(true);
+        return;
+      }
+      
+      // Create Stripe checkout session
+      const checkoutResponse = await axios.post(`${API}/api/stripe/checkout`, {
+        user_session: userSession,
+        package_type: packageType,
+        origin_url: window.location.origin
+      });
+      
+      // Redirect to Stripe checkout
+      window.location.href = checkoutResponse.data.checkout_url;
+      
     } catch (error) {
+      console.error('Error creating checkout session:', error);
       toast.error(t('subscription_error'));
     }
   };
@@ -2899,11 +2919,31 @@ const ProfilePage = () => {
 
   const handlePremiumSubscribe = async (type) => {
     try {
-      await axios.post(`${API}/premium/subscribe?user_session=${userSession}&subscription_type=${type}`);
-      const price = type === 'monthly' ? '2.99€' : '24.99€';
-      toast.success(`${t('premium_activated')} (${price}) !`);
-      setShowPremiumModal(false);
+      // Determine package type based on subscription type
+      let packageType;
+      if (type === 'monthly') {
+        packageType = 'premium_monthly';
+      } else if (type === 'yearly') {
+        packageType = 'premium_yearly';
+      } else if (type === 'ttt') {
+        // If user clicks "Buy TTT Credits", open TTT shop instead
+        setShowPremiumModal(false);
+        setShowTTTShop(true);
+        return;
+      }
+      
+      // Create Stripe checkout session
+      const checkoutResponse = await axios.post(`${API}/api/stripe/checkout`, {
+        user_session: userSession,
+        package_type: packageType,
+        origin_url: window.location.origin
+      });
+      
+      // Redirect to Stripe checkout
+      window.location.href = checkoutResponse.data.checkout_url;
+      
     } catch (error) {
+      console.error('Error creating checkout session:', error);
       toast.error(t('subscription_error'));
     }
   };
@@ -3513,11 +3553,31 @@ const ResultsPage = () => {
 
   const handlePremiumSubscribe = async (type) => {
     try {
-      await axios.post(`${API}/premium/subscribe?user_session=${userSession}&subscription_type=${type}`);
-      const price = type === 'monthly' ? '2.99€' : '24.99€';
-      toast.success(`${t('premium_activated')} (${price}) !`);
-      setShowPremiumModal(false);
+      // Determine package type based on subscription type
+      let packageType;
+      if (type === 'monthly') {
+        packageType = 'premium_monthly';
+      } else if (type === 'yearly') {
+        packageType = 'premium_yearly';
+      } else if (type === 'ttt') {
+        // If user clicks "Buy TTT Credits", open TTT shop instead
+        setShowPremiumModal(false);
+        setShowTTTShop(true);
+        return;
+      }
+      
+      // Create Stripe checkout session
+      const checkoutResponse = await axios.post(`${API}/api/stripe/checkout`, {
+        user_session: userSession,
+        package_type: packageType,
+        origin_url: window.location.origin
+      });
+      
+      // Redirect to Stripe checkout
+      window.location.href = checkoutResponse.data.checkout_url;
+      
     } catch (error) {
+      console.error('Error creating checkout session:', error);
       toast.error(t('subscription_error'));
     }
   };
@@ -4540,11 +4600,31 @@ const ConseilsExclusifsPage = () => {
 
   const handlePremiumSubscribe = async (type) => {
     try {
-      await axios.post(`${API}/premium/subscribe?user_session=${userSession}&subscription_type=${type}`);
-      const price = type === 'monthly' ? '2.99€' : '24.99€';
-      toast.success(`${t('premium_activated')} (${price}) !`);
-      setShowPremiumModal(false);
+      // Determine package type based on subscription type
+      let packageType;
+      if (type === 'monthly') {
+        packageType = 'premium_monthly';
+      } else if (type === 'yearly') {
+        packageType = 'premium_yearly';
+      } else if (type === 'ttt') {
+        // If user clicks "Buy TTT Credits", open TTT shop instead
+        setShowPremiumModal(false);
+        setShowTTTShop(true);
+        return;
+      }
+      
+      // Create Stripe checkout session
+      const checkoutResponse = await axios.post(`${API}/api/stripe/checkout`, {
+        user_session: userSession,
+        package_type: packageType,
+        origin_url: window.location.origin
+      });
+      
+      // Redirect to Stripe checkout
+      window.location.href = checkoutResponse.data.checkout_url;
+      
     } catch (error) {
+      console.error('Error creating checkout session:', error);
       toast.error(t('subscription_error'));
     }
   };
