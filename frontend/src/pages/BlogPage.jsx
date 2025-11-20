@@ -331,6 +331,22 @@ const BlogPage = () => {
       <NavigationBar 
         userSession={userSession}
         userStatus={userStatus}
+        onTTTShopClick={() => {
+          // Navigate to home with TTT shop modal
+          navigate('/?showTTTShop=true');
+        }}
+        onPremiumClick={() => {
+          // Navigate to home with premium modal
+          navigate('/?showPremium=true');
+        }}
+        onFeedbackClick={() => {
+          // Navigate to home with feedback modal
+          navigate('/?showFeedback=true');
+        }}
+        onSettingsClick={() => {
+          // Navigate to home with settings modal
+          navigate('/?showSettings=true');
+        }}
       />
     </div>
   );
