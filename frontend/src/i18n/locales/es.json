@@ -74,5 +74,12 @@
   "subscribe_to_rss": "Suscribirse",
   "exclusive_tips": "Consejos Exclusivos",
   "detailed_data_visualizations": "Datos detallados y visualizaciones",
-  "loading_exclusive_tips": "Cargando consejos exclusivos..."
+  "loading_exclusive_tips": "Cargando consejos exclusivos...",
+  "currency": "Moneda",
+  "language": "Idioma",
+  "tipping": "Propinas",
+  "safety": "Seguridad",
+  "cultural_tips": "Consejos Culturales",
+  "good_to_know": "Bueno Saber",
+  "safety_tips": "Consejos de Seguridad"
 }
