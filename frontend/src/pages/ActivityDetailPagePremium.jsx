@@ -9,6 +9,10 @@ import {
   Info, AlertCircle, TrendingUp, ThumbsUp
 } from 'lucide-react';
 import NavigationBar from '../components/NavigationBar';
+import FeedbackModal from '../components/ui/FeedbackModal';
+import SettingsModal from '../components/SettingsModal';
+import OptimizedPremiumModal from '../components/ui/OptimizedPremiumModal';
+import OptimizedTTTShopModal from '../components/ui/OptimizedTTTShopModal';
 // AdSenseBlock removed - Premium pages don't display ads (AdSense compliant)
 import './ActivityDetailPagePremium.css';
 
