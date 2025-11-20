@@ -80,22 +80,7 @@ const PremiumActivitiesDisplay = ({
         />
       );
       
-      // Insert AdSense block after every 3 activities
-      if ((index + 1) % AD_INTERVAL === 0 && index < activitiesList.length - 1) {
-        result.push(
-          <div key={`ad-${index}`} className="col-span-1 md:col-span-2 lg:col-span-3">
-            <AdSenseBlock
-              blockId="infeed_activity_list"
-              blockName={`Activity Feed Ad ${Math.floor((index + 1) / AD_INTERVAL)}`}
-              slot="1384356162"
-              format="fluid"
-              layoutKey="-6t+ed+2i-1n-4w"
-              fullWidthResponsive={false}
-              style={{ margin: '16px 0' }}
-            />
-          </div>
-        );
-      }
+      // AdSense blocks removed from Premium display - Compliant with AdSense policies
     });
     
     // Add final ad block at the end
