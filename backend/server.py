@@ -1994,6 +1994,7 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
             
             # Recherche dans la base mondiale (optimisée pour performance)
             matches = []
+            tourist_matches = []  # Villes touristiques séparées
             query_words = query_lower.split()
             
             # Recherche plus efficace avec plusieurs passes
@@ -2003,25 +2004,51 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
                 country_code = city.get('country', '')
                 country_name = COUNTRY_NAMES.get(country_code, country_code)
                 
+                # Vérifier si c'est une ville touristique
+                is_tourist = city_name_lower in TOURIST_CITIES
+                tourist_priority = TOURIST_CITIES.get(city_name_lower, {}).get('priority', 0) if is_tourist else 0
+                
                 # Pass 1: Correspondance exacte de début (priorité maximale)
                 if city_name_lower.startswith(query_lower):
-                    matches.append((city, 1))
+                    match = (city, 1, tourist_priority)
+                    if is_tourist:
+                        tourist_matches.append(match)
+                    else:
+                        matches.append(match)
                 # Pass 2: Correspondance exacte partielle (priorité haute)
                 elif query_lower in city_name_lower:
-                    matches.append((city, 2))
+                    match = (city, 2, tourist_priority)
+                    if is_tourist:
+                        tourist_matches.append(match)
+                    else:
+                        matches.append(match)
                 # Pass 3: Correspondance de mots (priorité moyenne)
                 elif any(word.startswith(query_lower) for word in city_name_lower.split()):
-                    matches.append((city, 3))
+                    match = (city, 3, tourist_priority)
+                    if is_tourist:
+                        tourist_matches.append(match)
+                    else:
+                        matches.append(match)
                 # Pass 4: Recherche fuzzy dans les mots (priorité basse)
                 elif any(any(query_word in word for query_word in query_words) for word in city_name_lower.split()):
-                    matches.append((city, 4))
+                    match = (city, 4, tourist_priority)
+                    if is_tourist:
+                        tourist_matches.append(match)
+                    else:
+                        matches.append(match)
                     
                 # Arrêter après 100 résultats pour performance
-                if len(matches) >= 100:
+                if len(matches) + len(tourist_matches) >= 100:
                     break
             
-            # Trier par priorité et formater les résultats
+            # Trier les villes touristiques par priorité (score de ville, puis priorité touristique)
+            tourist_matches.sort(key=lambda x: (x[1], -x[2]))  # Priorité de match, puis priorité touristique décroissante
+            
+            # Trier les autres villes par priorité de match uniquement
             matches.sort(key=lambda x: x[1])
+            
+            # Combiner : villes touristiques en premier
+            combined_matches = tourist_matches + matches
             
             for city, priority in matches[:15]:
                 city_name = city.get('name', '')
