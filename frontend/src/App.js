@@ -4753,6 +4753,9 @@ function App() {
         <ConsentBanner />
         
         <BrowserRouter>
+          {/* AdSense Route Handler - CRITIQUE pour SPA React */}
+          <AdSenseRouteHandler />
+          
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/profile" element={<ProfilePage />} />
