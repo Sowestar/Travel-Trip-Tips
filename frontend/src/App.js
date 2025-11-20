@@ -3301,6 +3301,7 @@ const ResultsPage = () => {
         search_type: searchType,
         profile: {
           ...profile,
+          language: i18n.language, // Ajouter la langue de l'utilisateur
           force_fresh: true,
           timestamp: Date.now()
         }
