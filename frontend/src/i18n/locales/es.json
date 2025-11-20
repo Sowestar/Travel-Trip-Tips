@@ -71,5 +71,8 @@
       "groceries": "Comestibles"
     }
   },
-  "subscribe_to_rss": "Suscribirse"
+  "subscribe_to_rss": "Suscribirse",
+  "exclusive_tips": "Consejos Exclusivos",
+  "detailed_data_visualizations": "Datos detallados y visualizaciones",
+  "loading_exclusive_tips": "Cargando consejos exclusivos..."
 }
