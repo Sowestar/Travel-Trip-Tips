@@ -2450,12 +2450,12 @@ const HomePage = () => {
                 </Button>
               </div>
               
-              <Button
-                onClick={handleContinue}
-                className="w-full py-6 text-lg btn-cta font-semibold"
-              >
-                {t('start_my_journey')}
-              </Button>
+              {/* Power Button - Style bouton d'alimentation */}
+              <div className="flex justify-center mt-8 mb-4">
+                <PowerButton onClick={handleContinue}>
+                  {t('start_my_journey')}
+                </PowerButton>
+              </div>
             </CardContent>
           </Card>
 
