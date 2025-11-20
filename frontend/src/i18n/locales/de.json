@@ -74,5 +74,12 @@
   "subscribe_to_rss": "Abonnieren",
   "exclusive_tips": "Exklusive Tipps",
   "detailed_data_visualizations": "Detaillierte Daten und Visualisierungen",
-  "loading_exclusive_tips": "Lade exklusive Tipps..."
+  "loading_exclusive_tips": "Lade exklusive Tipps...",
+  "currency": "Währung",
+  "language": "Sprache",
+  "tipping": "Trinkgeld",
+  "safety": "Sicherheit",
+  "cultural_tips": "Kulturelle Tipps",
+  "good_to_know": "Gut zu Wissen",
+  "safety_tips": "Sicherheitstipps"
 }
