@@ -99,7 +99,20 @@ Si vous utilisez la plateforme Emergent pour héberger votre production :
 
 ---
 
-## 🔍 TESTS APRÈS DÉPLOIEMENT
+## ✅ VÉRIFICATION AVANT DÉPLOIEMENT
+
+### Test Local (Environnement de développement)
+
+Les articles fonctionnent déjà parfaitement en local :
+```bash
+curl "https://trip-guide.preview.emergentagent.com/api/blog/published?language=fr&limit=3"
+```
+
+**Résultat actuel :** ✅ 52 articles français disponibles
+
+---
+
+## 🔍 TESTS APRÈS DÉPLOIEMENT EN PRODUCTION
 
 ### Test 1 : API Backend
 ```bash
@@ -116,6 +129,8 @@ curl "https://traveltripntips.com/api/blog/published?language=fr&limit=5"
   "posts": [...]
 }
 ```
+
+⚠️ **Si vous obtenez `"total": 0`**, cela signifie que les variables d'environnement ne sont pas correctement configurées en production.
 
 ### Test 2 : Page Blog
 1. Ouvrir https://traveltripntips.com/blog
