@@ -3590,15 +3590,49 @@ const ResultsPage = () => {
                 title: activity.title,
                 text: shareText,
                 url: activityUrl
-              }).catch((error) => {
-                // Si le partage échoue, copier dans le presse-papier
-                navigator.clipboard.writeText(activityUrl);
-                toast.success(t('link_copied') || '✅ Lien copié !');
+              }).catch(async (error) => {
+                // Si le partage échoue, copier dans le presse-papier avec fallback
+                try {
+                  if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(activityUrl);
+                    toast.success(t('link_copied') || '✅ Lien copié !');
+                  } else {
+                    // Fallback avec textarea
+                    const textarea = document.createElement('textarea');
+                    textarea.value = activityUrl;
+                    textarea.style.position = 'fixed';
+                    textarea.style.top = '-9999px';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    toast.success(t('link_copied') || '✅ Lien copié !');
+                  }
+                } catch (err) {
+                  toast.error('Impossible de copier le lien');
+                }
               });
             } else {
-              // Fallback: copier dans le presse-papier
-              navigator.clipboard.writeText(activityUrl);
-              toast.success(t('link_copied') || '✅ Lien copié !');
+              // Fallback: copier dans le presse-papier avec fallback
+              try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  await navigator.clipboard.writeText(activityUrl);
+                  toast.success(t('link_copied') || '✅ Lien copié !');
+                } else {
+                  // Fallback avec textarea
+                  const textarea = document.createElement('textarea');
+                  textarea.value = activityUrl;
+                  textarea.style.position = 'fixed';
+                  textarea.style.top = '-9999px';
+                  document.body.appendChild(textarea);
+                  textarea.select();
+                  document.execCommand('copy');
+                  document.body.removeChild(textarea);
+                  toast.success(t('link_copied') || '✅ Lien copié !');
+                }
+              } catch (err) {
+                toast.error('Impossible de copier le lien');
+              }
             }
           }}
           onRate={(activity) => {
