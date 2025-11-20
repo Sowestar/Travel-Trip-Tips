@@ -250,5 +250,12 @@
   "exclusive_tips": "Exclusive Tips",
   "detailed_data_visualizations": "Detailed data and visualizations",
   "loading_exclusive_tips": "Loading exclusive tips...",
-  "annual_climate": "Annual Climate"
+  "annual_climate": "Annual Climate",
+  "currency": "Currency",
+  "language": "Language",
+  "tipping": "Tipping",
+  "safety": "Safety",
+  "cultural_tips": "Cultural Tips",
+  "good_to_know": "Good to Know",
+  "safety_tips": "Safety Tips"
 }
