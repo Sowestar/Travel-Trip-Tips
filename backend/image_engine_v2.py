@@ -109,23 +109,25 @@ class ImageValidator:
                 score += 20
                 reasons.append("city_in_description")
         
-        # ✅ VALIDATION 4: Catégorie d'activité mentionnée
+        # ✅ VALIDATION 4: Catégorie d'activité mentionnée (BONUS IMPORTANT)
         if activity_category:
             category_keywords = self._get_category_keywords(activity_category)
             for keyword in category_keywords:
                 if keyword in all_text:
-                    score += 15
+                    score += 25  # Augmenté de 15 → 25 pour valoriser la pertinence thématique
                     reasons.append(f"category_match_{keyword}")
                     break
         
         # ✅ VALIDATION 5: Photographe basé dans la ville
         if self.target_city in user_location or self.target_country in user_location:
-            score += 10
+            score += 15  # Augmenté de 10 → 15
             reasons.append("photographer_location_match")
         
-        # 🎯 SCORE MINIMUM : 50 points requis
-        if score < 50:
-            return False, f"insufficient_score_{score}_minimum_50", score
+        # 🎯 SCORE MINIMUM : 25 points requis (réduit de 50 pour accepter images génériques pertinentes)
+        # Exemples acceptés : intérieur musée sans ville (0 geo + 25 category = 25 ✓)
+        #                     restaurant sans ville (0 geo + 25 category = 25 ✓)
+        if score < 25:
+            return False, f"insufficient_score_{score}_minimum_25", score
         
         reason = " + ".join(reasons)
         return True, reason, score
