@@ -2235,8 +2235,23 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
             combined_matches = tourist_matches + matches
             
             # Traduction des noms de pays selon la langue
+            country_translations_fr = {
+                'FR': 'France', 'GB': 'Royaume-Uni', 'IT': 'Italie', 'ES': 'Espagne',
+                'DE': 'Allemagne', 'NL': 'Pays-Bas', 'BE': 'Belgique', 'CH': 'Suisse',
+                'AT': 'Autriche', 'PT': 'Portugal', 'GR': 'Grèce', 'PL': 'Pologne',
+                'CZ': 'République Tchèque', 'HU': 'Hongrie', 'RO': 'Roumanie', 'SE': 'Suède',
+                'NO': 'Norvège', 'DK': 'Danemark', 'FI': 'Finlande', 'IE': 'Irlande',
+                'US': 'États-Unis', 'CA': 'Canada', 'MX': 'Mexique', 'BR': 'Brésil',
+                'AR': 'Argentine', 'CL': 'Chili', 'CO': 'Colombie', 'PE': 'Pérou',
+                'JP': 'Japon', 'CN': 'Chine', 'IN': 'Inde', 'TH': 'Thaïlande',
+                'SG': 'Singapour', 'MY': 'Malaisie', 'ID': 'Indonésie', 'PH': 'Philippines',
+                'KR': 'Corée du Sud', 'TW': 'Taïwan', 'VN': 'Viêt Nam', 'AU': 'Australie',
+                'NZ': 'Nouvelle-Zélande', 'ZA': 'Afrique du Sud', 'EG': 'Égypte', 'MA': 'Maroc',
+                'TR': 'Turquie', 'AE': 'Émirats Arabes Unis', 'SA': 'Arabie Saoudite'
+            }
+            
             country_translations = {
-                'fr': COUNTRY_NAMES,  # Déjà en français
+                'fr': country_translations_fr
                 'en': {
                     'FR': 'France', 'GB': 'United Kingdom', 'IT': 'Italy', 'ES': 'Spain',
                     'DE': 'Germany', 'NL': 'Netherlands', 'BE': 'Belgium', 'CH': 'Switzerland',
