@@ -9,7 +9,8 @@ const NavigationBar = ({
   onTTTShopClick,
   onPremiumClick,
   onFeedbackClick,
-  onSettingsClick 
+  onSettingsClick,
+  onLogoClick  // New prop for PWA install
 }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
