@@ -1245,8 +1245,9 @@ class UnsplashService:
         
         logging.info(f"🔍 Selecting image with STRICT validation for city: {city_name}")
         
-        # Score each image based on description and tags relevance
+        # Score each image with ULTRA-STRICT geographical and thematic validation
         scored_images = []
+        rejected_images = []  # Track rejected images for logging
         
         for img in results:
             score = 0
@@ -1257,6 +1258,30 @@ class UnsplashService:
             
             # Combine all text for analysis
             all_text = f"{description} {alt_description} {' '.join(tags)} {user_location}"
+            
+            # 🚫 CRITICAL VALIDATION: Reject if image mentions OTHER cities/countries
+            forbidden_cities = ['paris', 'london', 'rome', 'new york', 'tokyo', 'barcelona', 
+                              'madrid', 'berlin', 'amsterdam', 'prague', 'venice', 'florence',
+                              'milan', 'vienna', 'athens', 'istanbul', 'moscow', 'sydney']
+            
+            # Remove current city from forbidden list
+            if city_name:
+                forbidden_cities = [c for c in forbidden_cities if c != city_name]
+            
+            # Check if image mentions forbidden cities
+            found_forbidden = False
+            for forbidden in forbidden_cities:
+                if forbidden in all_text:
+                    rejected_images.append({
+                        'reason': f'mentions_other_city_{forbidden}',
+                        'description': description[:50],
+                        'photo_id': img.get('id')
+                    })
+                    found_forbidden = True
+                    break
+            
+            if found_forbidden:
+                continue  # Skip this image completely
             
             # 🌍 PRIORITY 1: LOCATION MATCH (HIGHEST PRIORITY)
             # Photos taken IN the destination get massive bonus
