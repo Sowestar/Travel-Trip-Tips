@@ -1,0 +1,8 @@
+<svg width="192" height="192" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+  <rect width="192" height="192" fill="#2C3E50" rx="24"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="80" font-weight="bold" fill="#ffffff">TTT</text>
+  <path d="M40 130 Q96 110, 152 130" stroke="#3498db" stroke-width="4" fill="none"/>
+  <circle cx="60" cy="135" r="3" fill="#e74c3c"/>
+  <circle cx="96" cy="125" r="3" fill="#f39c12"/>
+  <circle cx="132" cy="135" r="3" fill="#2ecc71"/>
+</svg>
