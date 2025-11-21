@@ -766,6 +766,7 @@ class GenerateActivitiesRequest(BaseModel):
 
 class GenerateActivitiesResponse(BaseModel):
     activities: List[Activity]
+    fallback_used: bool = False  # Indique si un fallback catégories simples a été utilisé
 
 class Favorite(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
