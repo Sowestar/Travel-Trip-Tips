@@ -1262,21 +1262,31 @@ class UnsplashService:
             # 🌍 PRIORITY 1: LOCATION MATCH (HIGHEST PRIORITY)
             # Photos taken IN the destination get massive bonus
             location_match = False
+            location_exact_match = False
             for city_keyword in city_keywords:
-                if len(city_keyword) > 3 and city_keyword in all_text:
-                    score += 20  # HUGE bonus for location match
-                    location_match = True
+                if len(city_keyword) > 3:
+                    if city_keyword in all_text:
+                        score += 25  # MASSIVE bonus for location match
+                        location_match = True
+                    # Check for exact match in main fields
+                    if city_keyword in description or city_keyword in alt_description:
+                        score += 10  # Extra for description match
+                        location_exact_match = True
             
             # Extra bonus if location is in Unsplash location field
             if location_match and user_location:
                 for city_keyword in city_keywords:
                     if city_keyword in user_location:
-                        score += 10  # Extra bonus for photographer location
+                        score += 15  # HUGE Extra bonus for photographer location
             
             # 🎯 PRIORITY 2: Landmark matches (VERY HIGH PRIORITY)
             if concepts.get('landmark'):
-                if concepts['landmark'] in all_text:
-                    score += 12
+                landmark_lower = concepts['landmark'].lower()
+                # Exact landmark match in description
+                if landmark_lower in description or landmark_lower in alt_description:
+                    score += 20  # HUGE bonus for landmark in description
+                elif landmark_lower in all_text:
+                    score += 12  # Good bonus for landmark in tags
             
             # 🎯 PRIORITY 3: Visual descriptors
             if concepts.get('visual_descriptors'):
