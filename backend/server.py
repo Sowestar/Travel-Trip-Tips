@@ -1306,6 +1306,12 @@ class UnsplashService:
                 if concepts['category'] in all_text:
                     score += 3
             
+            # 🎯 Bonus for tourism/travel keywords
+            tourism_keywords = ['tourism', 'tourist', 'travel', 'landmark', 'attraction', 'destination', 'photography', 'visit']
+            for keyword in tourism_keywords:
+                if keyword in all_text:
+                    score += 3  # Bonus for tourism-related content
+            
             # 🎯 Bonus for query word matches
             for word in query.lower().split():
                 if len(word) > 3 and word in all_text:
@@ -1313,7 +1319,7 @@ class UnsplashService:
             
             # 🎯 Prefer images with descriptions (usually higher quality)
             if description or alt_description:
-                score += 1
+                score += 2  # Increased from 1
                 
             # 🎯 Prefer images with reasonable dimensions
             width = img.get('width', 0)
