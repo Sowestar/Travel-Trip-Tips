@@ -6321,6 +6321,8 @@ if __name__ == "__main__":
         sys.exit(main_cultural())
     elif len(sys.argv) > 1 and sys.argv[1] == "review":
         sys.exit(main_review())
+    elif len(sys.argv) > 1 and sys.argv[1] == "v2_corrections":
+        sys.exit(main_v2_corrections())
     else:
         # Initialize TTT System Tester
         ttt_tester = TTTSystemTester()
