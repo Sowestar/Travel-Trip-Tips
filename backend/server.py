@@ -1582,6 +1582,9 @@ class UnsplashService:
         return 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800'
 
 unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
+
+# 🎨 Nouveau moteur d'images V2 - ULTRA-STRICT
+image_search_engine_v2 = ImageSearchEngine(os.environ.get('UNSPLASH_ACCESS_KEY'))
 enhanced_image_search = EnhancedImageSearch(unsplash_service)
 
 # Authentication utilities
