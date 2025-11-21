@@ -971,21 +971,31 @@ class UnsplashService:
         }
     
     async def search_specific_image(self, activity_title: str, city: str, diversity_index: int = 0) -> str:
-        """Search for a very specific image based on exact activity title and location with MAXIMUM ENHANCED relevance and DIVERSITY"""
+        """🎯 ULTRA-INTELLIGENT image search with STRICT geographical and thematic relevance"""
         try:
             # 🎯 PRIORITY 0: Try curated images first (instant, always relevant)
             curated_image = await self.get_curated_image(activity_title, "", city)
             if curated_image:
+                logging.info(f"✅ Using curated image for '{activity_title}'")
                 return curated_image
             
             async with httpx.AsyncClient(timeout=httpx.Timeout(15.0, connect=5.0)) as client:
                 # Clean inputs
                 title_clean = activity_title.strip()
-                city_clean = city.split(",")[0].strip()
+                city_parts = city.split(",")
+                city_clean = city_parts[0].strip()
+                country_clean = city_parts[1].strip() if len(city_parts) > 1 else ""
                 
-                # Extract key concepts from the activity title for better matching
+                # 🔍 Extract ENHANCED concepts with strict geographical context
                 key_concepts = self.extract_activity_concepts(title_clean)
-                location_specific = f"{city_clean}" if city_clean else ""
+                
+                # 🌍 CRITICAL: ALWAYS include city + country in base query
+                location_base = f"{city_clean} {country_clean}".strip()
+                
+                logging.info(f"🔍 INTELLIGENT IMAGE SEARCH for '{activity_title}' in {location_base}")
+                logging.info(f"   📍 Landmark: {key_concepts.get('landmark')}")
+                logging.info(f"   🎨 Activity: {key_concepts.get('activity_type')}")
+                logging.info(f"   📂 Category: {key_concepts.get('category')}")
                 
                 # 🚀 ENHANCED: Create intelligent search queries prioritizing LOCATION + ACTIVITY + LANDMARK
                 search_queries = []
