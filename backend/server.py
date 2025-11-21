@@ -1243,14 +1243,17 @@ class UnsplashService:
             'all_concepts': list(set(all_concepts))  # Remove duplicates
         }
     
-    def select_best_image(self, results: list, concepts: dict, query: str) -> dict:
-        """Select the best image from results based on ENHANCED relevance scoring with LOCATION PRIORITY"""
+    def select_best_image(self, results: list, concepts: dict, query: str, diversity_index: int = 0) -> dict:
+        """Select the best image from results based on ENHANCED relevance scoring with LOCATION PRIORITY and DIVERSITY"""
         if not results:
             return None
         
         # Extract location from query for prioritization
         query_lower = query.lower()
         city_keywords = query_lower.split()[:2]  # First 2 words usually contain city name
+        
+        # 🎨 DIVERSITY: Skip first N results based on diversity_index to get different images
+        start_index = min(diversity_index, len(results) - 1)
         
         # Score each image based on description and tags relevance
         scored_images = []
