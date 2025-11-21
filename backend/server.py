@@ -1409,7 +1409,7 @@ class UnsplashService:
                 return scored_images[0][1]
         
         # Last resort: return first result
-        logging.warning(f"⚠️ No scored images available, using first result")
+        logging.warning("⚠️ No scored images available, using first result")
         return results[0] if results else None
     
     async def get_curated_image(self, activity_title: str, category: str, city: str) -> str:
