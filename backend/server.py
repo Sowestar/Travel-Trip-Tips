@@ -3975,6 +3975,9 @@ async def generate_activities(request: GenerateActivitiesRequest):
         logging.info(f"🚀 Starting optimized parallel processing for {len(ai_data.get('activities', []))} activities")
         start_time = time.time()
         
+        # 🎨 SESSION IMAGE TRACKER: Éviter les images en double
+        used_images_in_session = set()
+        
         # Préparer les tâches de traitement en parallèle
         async def process_activity_with_image(i, activity_data):
             """Process a single activity with optimized image search"""
@@ -3988,13 +3991,14 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 if distance > max_distance:
                     return None
                 
-                # 🎯 SIMPLE UNSPLASH SEARCH - More reliable for unique images
+                # 🎯 ENHANCED UNSPLASH SEARCH with diversity index
                 city = request.destination.split(",")[0].strip()
                 
-                # Use OLD system that works reliably
+                # Add diversity parameter to force unique images
                 image_search_task = unsplash_service.search_specific_image(
                     activity_data["title"], 
-                    city
+                    city,
+                    diversity_index=i  # Pass index to force image diversity
                 )
                 
                 return {
