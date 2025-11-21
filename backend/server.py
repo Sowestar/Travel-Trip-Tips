@@ -18,8 +18,6 @@ from emergentintegrations.llm.chat import LlmChat, UserMessage
 from emergentintegrations.payments.stripe.checkout import StripeCheckout, CheckoutSessionResponse, CheckoutStatusResponse, CheckoutSessionRequest
 import httpx
 import json
-import os
-from pathlib import Path
 
 # Google Sheets Analytics imports
 import gspread
@@ -1119,7 +1117,7 @@ class UnsplashService:
                                 logging.warning(f"No results for enhanced query: '{query}'")
                                 
                         elif response.status_code == 403:
-                            logging.warning(f"Unsplash API rate limited or forbidden")
+                            logging.warning("Unsplash API rate limited or forbidden")
                             break  # Stop trying if rate limited
                         else:
                             logging.warning(f"Unsplash API returned status {response.status_code} for query: '{query}'")
