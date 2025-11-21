@@ -4461,7 +4461,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
             }
         )
         
-        return GenerateActivitiesResponse(activities=activities)
+        return GenerateActivitiesResponse(activities=activities, fallback_used=fallback_used)
     
     except HTTPException:
         raise  # Re-raise HTTPException to preserve status codes (like 402 for insufficient TTT)
