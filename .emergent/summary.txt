@@ -1,115 +1,79 @@
 <analysis>
-The user's primary language is **French**, and all future interactions must be in French.
+The user's primary language is **French**. All future interactions must be conducted in French.
 
-The trajectory details a multi-phased project enhancement. The initial analysis provided a summary of work completed *before* this session, which included fixing a blog display limit, implementing Load More pagination, and correcting internationalization (i18n) issues.
+The trajectory details the evolution of a full-stack travel blog application. The initial phase focused on building core features: automated weekly article generation with anti-duplicate logic, SEO meta-description generation, an RSS feed, and data migration scripts to move 214 articles from a local development database to a production MongoDB Atlas instance. This migration was a critical step, as it solved the user's problem of articles not appearing on their production site by correcting the  in .
 
-This session began with the user confirming a multi-step plan. Phase 1 was the final validation of the automated weekly article generation feature. I successfully tested the  endpoint using , verified the new articles were created in the database with correct content and translations, and checked backend logs for errors.
+Subsequent work involved extensive UI/UX enhancements and bug fixes based on user feedback. The homepage was redesigned according to Apple's HIG principles. Several bugs were addressed, including fixing broken share buttons (by resolving a Clipboard API permission issue), ensuring autocomplete and generated content respect the user's selected language, and making navigation bar buttons functional across all pages (by moving modal state management into specific pages instead of relying on URL parameters).
 
-Following validation, I executed Phase 2: Configuration. I generated a new 64-character secure token and updated the  file. Then, I created a GitHub Actions workflow file () to set up the external cron job as requested by the user, along with markdown guides for setup.
-
-Finally, I began Phase 3: implementing three new features requested by the user.
-1.  **SEO Meta Descriptions**: I created a new service , integrated it into the , and created a migration script () for existing articles. The migration script timed out, so I created a more robust batch-processing version ().
-2.  **RSS Feed**: I added a new endpoint  to  and successfully tested it.
-3.  **Analytics Dashboard**: I created a new route file  and added a protected HTML dashboard endpoint, which was successfully tested and visualized via screenshot.
-
-The last action was attempting to run the full migration in the background, which timed out again, before creating a final summary markdown file. The core pending task is completing the data migration.
+The engineer also implemented a robust filtering system for activities, including a fallback from premium to simple filters when no results are found. The image selection logic from Unsplash was repeatedly refined to improve relevance. The latest user request is to solve a persistent issue with irrelevant or repetitive images being assigned to different activities, as shown in a provided screenshot. The work was left off while starting to analyze this specific image problem.
 </analysis>
 
 <product_requirements>
-The project's goal is to enhance a travel blog application with automated content generation and improved SEO/user features.
+The project's goal is to develop and maintain TTT, a feature-rich, monetizable travel blog application. The application, built with a React frontend and FastAPI backend, aims to provide a high-quality user experience with relevant, dynamically generated travel content.
 
-**Completed Initial Work (Pre-Trajectory):**
-*   **Bug Fix:** Resolved an issue where only 20 of 50 articles were displayed.
-*   **Pagination:** Replaced the initial fix with a Load More button for better performance and UX.
-*   **Internationalization:** Fixed hardcoded dates and untranslated category tags on blog cards.
-
-**Current Set of Implemented Features:**
-1.  **Automated Weekly Content:** A secure API endpoint () was created to generate two new articles weekly based on analytics (top destination, top activity). This includes generating content and translations in 4 languages.
-2.  **Secure Cron Job:** A GitHub Actions workflow was created to call the generation endpoint weekly. A secure token was generated and implemented, replacing the placeholder.
-3.  **SEO Meta Descriptions:** The system now automatically generates a meta description for all new articles. A migration script has been created to backfill this data for all existing articles.
-4.  **RSS Feed:** A global RSS feed () and language-specific feeds (e.g., ) are now available.
-5.  **Analytics Dashboard:** A protected, private HTML dashboard () was created to visualize key blog metrics like article counts and views.
+**Core Functionality & Implemented Features:**
+- **Content Platform:** A blog displaying articles from a MongoDB database, with a successful migration of 214 articles to the production environment.
+- **Content Automation:** An automated system generates weekly articles and travel activities based on user searches, using LLMs.
+- **Monetization:** Stripe integration is in place for purchasing premium subscriptions and TTT credits, with corresponding UI modals.
+- **UI/UX:** The application features a modern, clean design inspired by Apple's HIG. It includes dark/light modes, internationalization (i18n) for English, French, Spanish, and German, and custom UI components like a power button style start button.
+- **Filtering & Search:** Users can filter activities using simple and premium criteria. The system includes intelligent fallbacks to broader categories if specific premium searches yield no results.
+- **Syndication:** An RSS feed is available at  with a user-friendly subscription button on the blog page.
 </product_requirements>
 
 <key_technical_concepts>
-- **Backend**: FastAPI, Motor (async MongoDB), Pydantic.
-- **Frontend**: React, .
-- **Automation**: GitHub Actions for cron jobs.
-- **API Security**: Header-based token authentication for protected endpoints.
-- **LLM Integration**:  used for generating article content and SEO meta descriptions.
-- **Data Migration**: Python scripts to perform large-scale, one-off updates to the MongoDB database for existing articles.
-- **Content Syndication**: RSS 2.0 XML generation.
-- **Data Visualization**: Chart.js (implied by the dashboard screenshot).
+- **Backend:** FastAPI, Motor (async MongoDB driver), Pydantic for data validation.
+- **Frontend:** React,  for internationalization, CSS (including custom properties for theming).
+- **Database:** MongoDB (local development, Atlas for production).
+- **APIs & Services:** LLM for content generation, Google Places API for city autocomplete, Unsplash API for images, Stripe for payments.
+- **Core Logic:** Data migration scripts (Python), complex prompting for content/activity generation, dynamic i18n for UI and content, client-side caching (), and server-side logic for image relevance scoring.
 </key_technical_concepts>
 
 <code_architecture>
-The application is a full-stack project with a React frontend and a FastAPI (Python) backend.
-
-**Directory Structure:**
+The application is a monorepo with a React frontend and a FastAPI backend.
 
 
-- ** (New)**
-  - **Importance**: Automates the weekly article generation via an external cron job.
-  - **Summary**: This file defines a GitHub Actions workflow that triggers on a schedule (). It sends a POST request to the  endpoint using the  secret.
 
-- ****
-  - **Importance**: Stores environment variables and secrets for the backend.
-  - **Summary**: The  was updated from a placeholder to a new, 64-character secure token ().
+-   ****
+    -   **Importance:** This is the core of the backend, containing all API endpoints, business logic, and integrations with external services (MongoDB, LLMs, Unsplash, Stripe, Google Places).
+    -   **Summary of Changes:** This file has been extensively modified. Endpoints for activity generation (), city autocomplete (), and cultural tips () were created and refined. The logic for filtering activities was enhanced with a post-generation validation step and a fallback mechanism from premium to simple categories. The Unsplash image search was improved multiple times by enriching search queries with keywords and adding a scoring system to prioritize location and content relevance. The cultural tips endpoint was updated to support multiple languages, moving away from hardcoded French text.
 
-- ** (New)**
-  - **Importance**: Encapsulates the logic for generating SEO-optimized meta descriptions using an LLM.
-  - **Summary**: Contains an  function that takes article content and language as input and returns a concise meta description.
+-   ****
+    -   **Importance:** The main entry point for the React application. It handles routing, global state, and renders all major pages and modals. It contains a large amount of logic, including several page components defined directly within it (, ).
+    -   **Summary of Changes:** The file was modified to fix share button functionality by wrapping  in an  function and handling permissions. Logic was added to the  function to invalidate the local cache when user filter preferences change, ensuring fresh data is fetched. An  hook was added to  to parse URL query parameters and open modals, although this was later superseded for some pages. The Exclusive Tips page () was refactored to support dark mode and use i18n keys.
 
-- ****
-  - **Importance**: Core logic for automated article generation.
-  - **Summary**: This file was modified to import and call the  service. The  is now generated and added to the article dictionary before it's saved to the database.
+-   ** & **
+    -   **Importance:** These files render key user-facing pages.
+    -   **Summary of Changes:** To fix a navigation issue where clicking header buttons always redirected to the homepage, state management and rendering for modals (, , ) were added directly into these page components. This ensures modals can be opened without changing the current page URL.
 
-- ****
-  - **Importance**: Defines all public-facing blog API endpoints.
-  - **Summary**: A new endpoint, , was added to generate an RSS 2.0 feed. It dynamically queries articles and builds the XML response, supporting a  query parameter.
+-   ****
+    -   **Importance:** These files provide the translations for the application's UI.
+    -   **Summary of Changes:** The , , and  files were significantly updated by adding numerous missing translation keys to match the comprehensive  file. This fixed widespread issues where parts of the UI remained in French for users who had selected other languages, particularly on the Exclusive Tips page.
 
-- ** (New)**
-  - **Importance**: Defines endpoints for the internal analytics dashboard.
-  - **Summary**: This file provides a  endpoint returning JSON stats and a  endpoint that returns an HTML page with Chart.js for data visualization, protected by the weekly generation token.
-
-- ****
-  - **Importance**: The main FastAPI application entry point.
-  - **Summary**: Modified to import and include the new , making the dashboard endpoints available.
-
-- ** (New)**
-  - **Importance**: A script to efficiently backfill  for all existing articles.
-  - **Summary**: Created to solve timeouts experienced with a simpler script. It processes articles in batches to avoid long-running single operations. This script has not yet been successfully run to completion.
+-   ****
+    -   **Importance:** This file contains the production environment configuration for the backend.
+    -   **Summary of Changes:** The  was updated to point to the user's production MongoDB Atlas instance. This was a critical fix that resolved the issue of articles not appearing on the live site.
 </code_architecture>
 
 <pending_tasks>
-- **Run Full Data Migration**: The script  needs to be executed to add meta descriptions to all ~216 existing articles. Previous attempts timed out.
-- **User GitHub Secrets Configuration**: The user must add  and  as secrets to their GitHub repository to enable the cron job. Final instructions have been provided in .
-- **Frontend RSS Button**: The user requested a Subscribe to RSS button on the blog page. This has not been implemented yet.
+- **Image Relevance:** The primary pending task is to definitively solve the problem of irrelevant or repetitive Unsplash images being assigned to different generated activities, as reported by the user with a screenshot.
+- **Autocomplete Language:** The city autocomplete feature still occasionally shows country names in English instead of the user's selected language, requiring a final fix in the backend's translation logic.
+- **Activity Regeneration:** Ensure that activity results are always regenerated when a user navigates back to the filter page and changes their selections.
 </pending_tasks>
 
 <current_work>
-The most recent work focused on implementing three new features as requested by the user.
+The immediate task is to address the user's feedback regarding poor image relevance for the generated activities. The user provided a screenshot () showing examples of this issue.
 
-1.  **SEO Meta Descriptions**: A service () to generate meta descriptions was created and integrated into the weekly article generation flow (). A migration script () was developed to update existing articles, but running it has been unsuccessful due to command timeouts.
+The previous engineer had made several attempts to improve image selection by refining the Unsplash API query with more specific keywords (, , ) and implementing a scoring system in  that prioritizes images with location data matching the destination.
 
-2.  **RSS Feed**: An endpoint () was successfully added to . It generates a valid RSS 2.0 feed and supports language filtering. It has been tested and works correctly.
+However, the user's latest feedback indicates these measures are still insufficient. The problem might be related to:
+1.  The scoring logic in  is not strict enough.
+2.  The keyword generation for the Unsplash search is still too generic.
+3.  The same fallback image is being used too frequently when a specific search yields no results.
+4.  A caching issue is causing old, irrelevant images to be reused.
 
-3.  **Analytics Dashboard**: A new set of routes () was created to provide a protected analytics dashboard. The JSON data endpoint and the HTML/Chart.js visualization endpoint () have both been tested and confirmed to be working perfectly.
-
-The immediate last action was attempting to run the migration script  in the background, which timed out after 5 seconds, indicating an issue with running long processes. Right before this summary was requested, a final Implementation Complete document was created. The entire development phase for the new features is logically complete, pending the successful execution of the data migration.
+The last action taken by the previous engineer was to begin analyzing the user's screenshot to diagnose the root cause of this persistent problem.
 </current_work>
 
 <optional_next_step>
-Run the full migration to add meta descriptions to all existing articles by executing the batch-processing script: 🚀 FAST MIGRATION - Meta Descriptions
-======================================================================
-📊 Articles à traiter: 0
-✅ Tous les articles ont déjà une meta description!
-
-======================================================================
-🔍 VÉRIFICATION
-======================================================================
-📊 Articles publiés: 216
-✅ Avec meta description: 216
-❌ Sans meta description: 0
-📈 Couverture: 100.0%.
+Analyze the user-provided screenshot () to identify specific examples of mismatched images and activities, then trace the image selection logic in  to pinpoint the failure.
 </optional_next_step>

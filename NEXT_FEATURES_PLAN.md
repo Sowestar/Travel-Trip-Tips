@@ -77,17 +77,17 @@ Créer un flux RSS XML standard pour permettre aux utilisateurs de s'abonner au 
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Blog Communautaire TTT</title>
-    <link>https://trip-guide.preview.emergentagent.com/blog</link>
+    <link>https://voyageur-blog.preview.emergentagent.com/blog</link>
     <description>Découvrez des expériences de voyage uniques...</description>
     <language>fr</language>
-    <atom:link href="https://trip-guide.preview.emergentagent.com/api/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://voyageur-blog.preview.emergentagent.com/api/blog/rss.xml" rel="self" type="application/rss+xml"/>
     
     <item>
       <title>Titre de l'article</title>
-      <link>https://trip-guide.preview.emergentagent.com/blog/{article_id}</link>
+      <link>https://voyageur-blog.preview.emergentagent.com/blog/{article_id}</link>
       <description>Meta description ou extrait</description>
       <pubDate>Sun, 19 Jan 2025 10:00:00 GMT</pubDate>
-      <guid>https://trip-guide.preview.emergentagent.com/blog/{article_id}</guid>
+      <guid>https://voyageur-blog.preview.emergentagent.com/blog/{article_id}</guid>
       <category>destinations</category>
       <author>{author_email} ({author_name})</author>
     </item>
@@ -320,13 +320,13 @@ Créer un tableau de bord protégé pour visualiser les statistiques détaillée
 ### Tests Backend
 ```bash
 # Test meta descriptions
-curl -X POST "https://trip-guide.preview.emergentagent.com/api/blog/auto-generate-weekly?token={TOKEN}"
+curl -X POST "https://voyageur-blog.preview.emergentagent.com/api/blog/auto-generate-weekly?token={TOKEN}"
 
 # Test RSS
-curl "https://trip-guide.preview.emergentagent.com/api/blog/rss.xml?language=fr"
+curl "https://voyageur-blog.preview.emergentagent.com/api/blog/rss.xml?language=fr"
 
 # Test analytics
-curl "https://trip-guide.preview.emergentagent.com/api/blog-analytics/overview?token={TOKEN}"
+curl "https://voyageur-blog.preview.emergentagent.com/api/blog-analytics/overview?token={TOKEN}"
 ```
 
 ### Tests Frontend
