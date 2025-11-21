@@ -4167,24 +4167,53 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 activity_data = activity_info['data']
                 distance = activity_info['distance']
                 
-                # Handle image result from old UnsplashService (returns string)
+                # 🎯 PIPELINE IMAGES STRICT - PRIORITÉ AUX PARTENAIRES
                 images = []
-                if isinstance(image_result, Exception):
-                    logging.warning(f"⚠️ Image search failed for '{activity_data['title']}': {image_result}")
-                    # Generate unique fallback per activity using title hash
-                    title_hash = abs(hash(activity_data['title'])) % 900 + 100  # Range 100-999
-                    image_url = f"https://images.unsplash.com/photo-{title_hash}?w=800&q=80"
-                    images = [image_url]
+                image_url = None
+                
+                # 1️⃣ PRIORITY 1: Check if activity has partner image (GetYourGuide, Viator, Klook)
+                partner_image = activity_data.get('partner_image')  # Si LLM fournit une image partenaire
+                if partner_image and isinstance(partner_image, str) and partner_image.startswith('http'):
+                    image_url = partner_image
+                    images = [partner_image]
+                    logging.info(f"✅ Using PARTNER image for '{activity_data['title'][:40]}'")
+                
+                # 2️⃣ PRIORITY 2: Unsplash with enriched query
                 elif isinstance(image_result, str) and len(image_result) > 0:
-                    # Old UnsplashService returned a single URL string
                     image_url = image_result
                     images = [image_url]
-                    logging.info(f"✅ Image found for '{activity_data['title'][:40]}': {image_url[:50]}...")
+                    logging.info(f"✅ Using UNSPLASH image for '{activity_data['title'][:40]}': {image_url[:50]}...")
+                
+                # 3️⃣ PRIORITY 3: Handle search errors or exceptions
+                elif isinstance(image_result, Exception):
+                    logging.warning(f"⚠️ Image search failed for '{activity_data['title']}': {image_result}")
+                    # City-specific fallback
+                    city = request.destination.split(",")[0].strip().lower()
+                    city_fallbacks = {
+                        'paris': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80',
+                        'london': 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80',
+                        'rome': 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80',
+                        'tokyo': 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80',
+                        'barcelona': 'https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&q=80',
+                        'new york': 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80',
+                    }
+                    image_url = city_fallbacks.get(city, f"https://images.unsplash.com/photo-{abs(hash(activity_data['title'])) % 900 + 100}?w=800&q=80")
+                    images = [image_url]
+                    logging.info(f"🔄 Using CITY FALLBACK for {city}")
+                
+                # 4️⃣ PRIORITY 4: No result at all
                 else:
-                    # Fallback - generate unique image per activity
-                    logging.warning(f"⚠️ No images returned for '{activity_data['title']}', using smart fallback")
-                    title_hash = abs(hash(activity_data['title'])) % 900 + 100  # Range 100-999
-                    image_url = f"https://images.unsplash.com/photo-{title_hash}?w=800&q=80"
+                    logging.warning(f"⚠️ No images returned for '{activity_data['title']}', using destination fallback")
+                    city = request.destination.split(",")[0].strip().lower()
+                    city_fallbacks = {
+                        'paris': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80',
+                        'london': 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80',
+                        'rome': 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80',
+                        'tokyo': 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80',
+                        'barcelona': 'https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&q=80',
+                        'new york': 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80',
+                    }
+                    image_url = city_fallbacks.get(city, f"https://images.unsplash.com/photo-{abs(hash(activity_data['title'])) % 900 + 100}?w=800&q=80")
                     images = [image_url]
                 
                 # 🚀 Optimized link generation (no external calls)
