@@ -90,17 +90,11 @@ class ImageValidator:
                 if forbidden_word in all_text:
                     return False, f"forbidden_keyword_{forbidden_word}_for_urban_activity", 0
         
-        # ✅ VALIDATION 3: La ville cible DOIT être mentionnée
+        # ✅ VALIDATION 3: Géolocalisation (ville/pays)
         city_mentioned = self.target_city in all_text
-        if not city_mentioned:
-            # Essayer avec le nom du pays
-            country_mentioned = self.target_country in all_text
-            if not country_mentioned:
-                return False, "city_and_country_not_mentioned", 0
-            else:
-                score += 30  # Pays mentionné, mais pas ville
-                reasons.append("country_mentioned")
-        else:
+        country_mentioned = self.target_country in all_text
+        
+        if city_mentioned:
             score += 70  # Ville mentionnée - EXCELLENT
             reasons.append("city_mentioned")
             
@@ -108,6 +102,15 @@ class ImageValidator:
             if self.target_city in description or self.target_city in alt_description:
                 score += 20
                 reasons.append("city_in_description")
+        elif country_mentioned:
+            score += 30  # Pays mentionné, mais pas ville
+            reasons.append("country_mentioned")
+        else:
+            # 🎨 EXCEPTION: Accepter images génériques pertinentes même sans géo
+            # Ex: intérieur musée générique, restaurant générique, parc générique
+            # Ces images seront validées si catégorie correspond (score +25)
+            score += 0  # Pas de bonus géographique
+            reasons.append("generic_image_no_geo")
         
         # ✅ VALIDATION 4: Catégorie d'activité mentionnée (BONUS IMPORTANT)
         if activity_category:
