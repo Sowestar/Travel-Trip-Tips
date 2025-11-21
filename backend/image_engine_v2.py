@@ -136,15 +136,15 @@ class ImageValidator:
         return True, reason, score
     
     def _get_category_keywords(self, category: str) -> List[str]:
-        """Retourne les mots-clés associés à une catégorie"""
+        """Retourne les mots-clés associés à une catégorie (ENRICHIS pour meilleure détection)"""
         category_map = {
-            'museum': ['museum', 'art', 'gallery', 'exhibition', 'collection'],
-            'culture': ['culture', 'historic', 'heritage', 'monument', 'architecture'],
-            'nature': ['park', 'garden', 'botanical', 'green', 'trees', 'plants'],
-            'gastronomie': ['food', 'restaurant', 'cafe', 'bistro', 'dining', 'cuisine'],
-            'architecture': ['building', 'architecture', 'facade', 'structure'],
-            'river': ['river', 'waterfront', 'bridge', 'quay'],
-            'history': ['historic', 'medieval', 'old', 'ancient', 'heritage']
+            'museum': ['museum', 'musée', 'art', 'gallery', 'exhibition', 'collection', 'painting', 'sculpture'],
+            'culture': ['culture', 'historic', 'heritage', 'monument', 'architecture', 'cultural', 'traditional'],
+            'nature': ['park', 'garden', 'botanical', 'green', 'trees', 'plants', 'nature', 'outdoor', 'forest'],
+            'gastronomie': ['food', 'restaurant', 'cafe', 'bistro', 'dining', 'cuisine', 'meal', 'dish', 'culinary', 'cooking'],
+            'architecture': ['building', 'architecture', 'facade', 'structure', 'architectural', 'urban'],
+            'river': ['river', 'waterfront', 'bridge', 'quay', 'water', 'canal'],
+            'history': ['historic', 'medieval', 'old', 'ancient', 'heritage', 'historical', 'history']
         }
         return category_map.get(category.lower(), [])
 
