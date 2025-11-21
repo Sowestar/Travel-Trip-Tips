@@ -1338,15 +1338,22 @@ class UnsplashService:
             
             scored_images.append((score, img))
         
-        # Sort by score descending and return best match
+        # Sort by score descending
         scored_images.sort(key=lambda x: x[0], reverse=True)
         
-        if scored_images and scored_images[0][0] > 0:
-            logging.info(f"Selected image with relevance score: {scored_images[0][0]}")
-            return scored_images[0][1]
+        # 🎨 DIVERSITY: Select from different positions based on diversity_index
+        if scored_images:
+            # Take from top 5 results but rotate based on diversity_index
+            selection_pool_size = min(5, len(scored_images))
+            selection_index = diversity_index % selection_pool_size
+            
+            if scored_images[selection_index][0] > 0:
+                logging.info(f"Selected image at position {selection_index} with score: {scored_images[selection_index][0]} (diversity_index: {diversity_index})")
+                return scored_images[selection_index][1]
         
-        # If no good matches, return first result
-        return results[0]
+        # If no good matches, return result based on diversity_index
+        fallback_index = diversity_index % len(results)
+        return results[fallback_index]
     
     async def get_curated_image(self, activity_title: str, category: str, city: str) -> str:
         """Get a curated, high-quality image based on activity type and location"""
