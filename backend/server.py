@@ -2251,7 +2251,7 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
             }
             
             country_translations = {
-                'fr': country_translations_fr
+                'fr': country_translations_fr,
                 'en': {
                     'FR': 'France', 'GB': 'United Kingdom', 'IT': 'Italy', 'ES': 'Spain',
                     'DE': 'Germany', 'NL': 'Netherlands', 'BE': 'Belgium', 'CH': 'Switzerland',
