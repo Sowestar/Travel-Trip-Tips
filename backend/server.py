@@ -1039,19 +1039,30 @@ class UnsplashService:
                     combined = " ".join(title_keywords[:3])
                     search_queries.append(f"{location_specific} {combined}")
                 
-                # 🎯 PRIORITY 5: Landmark + Visual Descriptors (if no location match)
-                if key_concepts['landmark'] and key_concepts.get('visual_descriptors'):
-                    for visual_desc in key_concepts['visual_descriptors'][:2]:
-                        search_queries.append(f"{key_concepts['landmark']} {visual_desc}")
+                # 🎯 PRIORITY 5: Landmark + Tourism keywords (ENHANCE RELEVANCE)
+                if key_concepts['landmark']:
+                    search_queries.extend([
+                        f"{key_concepts['landmark']} landmark tourism",
+                        f"{key_concepts['landmark']} travel photography",
+                        f"{key_concepts['landmark']} tourist attraction"
+                    ])
+                    if key_concepts.get('visual_descriptors'):
+                        for visual_desc in key_concepts['visual_descriptors'][:2]:
+                            search_queries.append(f"{key_concepts['landmark']} {visual_desc}")
                 
-                # 🎯 PRIORITY 6: Activity-focused queries without location
+                # 🎯 PRIORITY 6: Activity + Tourism keywords
                 if key_concepts['activity_type']:
-                    search_queries.append(f"{key_concepts['activity_type']}")
+                    search_queries.extend([
+                        f"{key_concepts['activity_type']} tourism",
+                        f"{key_concepts['activity_type']} travel"
+                    ])
                 
-                # 🎯 PRIORITY 7: Original title fallback
+                # 🎯 PRIORITY 7: Original title + tourism keywords
                 search_queries.extend([
+                    f"{title_clean} {location_specific} landmark",
+                    f"{title_clean} {location_specific} tourism",
                     f"{title_clean} {location_specific}",
-                    title_clean
+                    f"{title_clean} travel photography"
                 ])
                 
                 # Remove duplicates while preserving order
