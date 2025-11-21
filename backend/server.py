@@ -2025,37 +2025,85 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
                         tourist_cities_predictions = []  # Séparer les villes touristiques
                         other_predictions = []
                         
-                        # Dictionnaires de traduction des pays pour Google Places
+                        # Dictionnaires de traduction COMPLETS des pays pour Google Places
                         country_translations = {
                             'fr': {
+                                # Europe
                                 'Austria': 'Autriche', 'Germany': 'Allemagne', 'Netherlands': 'Pays-Bas',
                                 'Belgium': 'Belgique', 'Switzerland': 'Suisse', 'Italy': 'Italie',
                                 'Spain': 'Espagne', 'Portugal': 'Portugal', 'Greece': 'Grèce',
                                 'United Kingdom': 'Royaume-Uni', 'France': 'France', 'Poland': 'Pologne',
                                 'Czech Republic': 'République Tchèque', 'Hungary': 'Hongrie',
+                                'Denmark': 'Danemark', 'Sweden': 'Suède', 'Norway': 'Norvège',
+                                'Finland': 'Finlande', 'Iceland': 'Islande', 'Ireland': 'Irlande',
+                                'Romania': 'Roumanie', 'Bulgaria': 'Bulgarie', 'Croatia': 'Croatie',
+                                'Slovenia': 'Slovénie', 'Serbia': 'Serbie', 'Slovakia': 'Slovaquie',
+                                # Amériques
                                 'United States': 'États-Unis', 'Canada': 'Canada', 'Mexico': 'Mexique',
+                                'Brazil': 'Brésil', 'Argentina': 'Argentine', 'Chile': 'Chili',
+                                'Peru': 'Pérou', 'Colombia': 'Colombie', 'Venezuela': 'Venezuela',
+                                # Asie
                                 'Japan': 'Japon', 'China': 'Chine', 'Thailand': 'Thaïlande',
-                                'Australia': 'Australie', 'Brazil': 'Brésil', 'Argentina': 'Argentine'
+                                'Vietnam': 'Viêt Nam', 'South Korea': 'Corée du Sud', 'India': 'Inde',
+                                'Indonesia': 'Indonésie', 'Malaysia': 'Malaisie', 'Singapore': 'Singapour',
+                                'Philippines': 'Philippines', 'Taiwan': 'Taïwan',
+                                # Océanie
+                                'Australia': 'Australie', 'New Zealand': 'Nouvelle-Zélande',
+                                # Moyen-Orient & Afrique
+                                'United Arab Emirates': 'Émirats Arabes Unis', 'Egypt': 'Égypte',
+                                'Morocco': 'Maroc', 'South Africa': 'Afrique du Sud', 'Turkey': 'Turquie'
                             },
                             'es': {
+                                # Europe
                                 'Austria': 'Austria', 'Germany': 'Alemania', 'Netherlands': 'Países Bajos',
                                 'Belgium': 'Bélgica', 'Switzerland': 'Suiza', 'Italy': 'Italia',
                                 'Spain': 'España', 'Portugal': 'Portugal', 'Greece': 'Grecia',
                                 'United Kingdom': 'Reino Unido', 'France': 'Francia', 'Poland': 'Polonia',
                                 'Czech Republic': 'República Checa', 'Hungary': 'Hungría',
+                                'Denmark': 'Dinamarca', 'Sweden': 'Suecia', 'Norway': 'Noruega',
+                                'Finland': 'Finlandia', 'Iceland': 'Islandia', 'Ireland': 'Irlanda',
+                                'Romania': 'Rumanía', 'Bulgaria': 'Bulgaria', 'Croatia': 'Croacia',
+                                'Slovenia': 'Eslovenia', 'Serbia': 'Serbia', 'Slovakia': 'Eslovaquia',
+                                # Amériques
                                 'United States': 'Estados Unidos', 'Canada': 'Canadá', 'Mexico': 'México',
+                                'Brazil': 'Brasil', 'Argentina': 'Argentina', 'Chile': 'Chile',
+                                'Peru': 'Perú', 'Colombia': 'Colombia', 'Venezuela': 'Venezuela',
+                                # Asie
                                 'Japan': 'Japón', 'China': 'China', 'Thailand': 'Tailandia',
-                                'Australia': 'Australia', 'Brazil': 'Brasil', 'Argentina': 'Argentina'
+                                'Vietnam': 'Vietnam', 'South Korea': 'Corea del Sur', 'India': 'India',
+                                'Indonesia': 'Indonesia', 'Malaysia': 'Malasia', 'Singapore': 'Singapur',
+                                'Philippines': 'Filipinas', 'Taiwan': 'Taiwán',
+                                # Océanie
+                                'Australia': 'Australia', 'New Zealand': 'Nueva Zelanda',
+                                # Moyen-Orient & Afrique
+                                'United Arab Emirates': 'Emiratos Árabes Unidos', 'Egypt': 'Egipto',
+                                'Morocco': 'Marruecos', 'South Africa': 'Sudáfrica', 'Turkey': 'Turquía'
                             },
                             'de': {
+                                # Europe
                                 'Austria': 'Österreich', 'Germany': 'Deutschland', 'Netherlands': 'Niederlande',
                                 'Belgium': 'Belgien', 'Switzerland': 'Schweiz', 'Italy': 'Italien',
                                 'Spain': 'Spanien', 'Portugal': 'Portugal', 'Greece': 'Griechenland',
                                 'United Kingdom': 'Vereinigtes Königreich', 'France': 'Frankreich', 'Poland': 'Polen',
                                 'Czech Republic': 'Tschechische Republik', 'Hungary': 'Ungarn',
+                                'Denmark': 'Dänemark', 'Sweden': 'Schweden', 'Norway': 'Norwegen',
+                                'Finland': 'Finnland', 'Iceland': 'Island', 'Ireland': 'Irland',
+                                'Romania': 'Rumänien', 'Bulgaria': 'Bulgarien', 'Croatia': 'Kroatien',
+                                'Slovenia': 'Slowenien', 'Serbia': 'Serbien', 'Slovakia': 'Slowakei',
+                                # Amériques
                                 'United States': 'Vereinigte Staaten', 'Canada': 'Kanada', 'Mexico': 'Mexiko',
+                                'Brazil': 'Brasilien', 'Argentina': 'Argentinien', 'Chile': 'Chile',
+                                'Peru': 'Peru', 'Colombia': 'Kolumbien', 'Venezuela': 'Venezuela',
+                                # Asie
                                 'Japan': 'Japan', 'China': 'China', 'Thailand': 'Thailand',
-                                'Australia': 'Australien', 'Brazil': 'Brasilien', 'Argentina': 'Argentinien'
+                                'Vietnam': 'Vietnam', 'South Korea': 'Südkorea', 'India': 'Indien',
+                                'Indonesia': 'Indonesien', 'Malaysia': 'Malaysia', 'Singapore': 'Singapur',
+                                'Philippines': 'Philippinen', 'Taiwan': 'Taiwan',
+                                # Océanie
+                                'Australia': 'Australien', 'New Zealand': 'Neuseeland',
+                                # Moyen-Orient & Afrique
+                                'United Arab Emirates': 'Vereinigte Arabische Emirate', 'Egypt': 'Ägypten',
+                                'Morocco': 'Marokko', 'South Africa': 'Südafrika', 'Turkey': 'Türkei'
                             },
                             'en': {}  # Pas de traduction nécessaire en anglais
                         }
