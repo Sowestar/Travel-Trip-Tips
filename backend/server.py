@@ -3606,13 +3606,33 @@ async def generate_activities(request: GenerateActivitiesRequest):
             children_text = "with children" if request.profile.has_children else "without children"
             interests_text = interests_text.replace("gastronomie", "gastronomy").replace("détente", "relaxation").replace("vie nocturne", "nightlife")
         
+        # Build STRICT interest filtering
+        strict_interest_text = ""
+        if interests_text and interests_text.strip():
+            strict_interest_text = f"""
+        ⚠️ CRITICAL REQUIREMENT - STRICT INTEREST MATCHING:
+        User selected these interests: {interests_text}
+        
+        YOU MUST GENERATE ONLY ACTIVITIES THAT MATCH THESE INTERESTS!
+        - If user selected "shopping", generate ONLY shopping activities (boutiques, markets, malls)
+        - If user selected "culture", generate ONLY cultural activities (museums, monuments, galleries)
+        - If user selected "gastronomie", generate ONLY food activities (restaurants, tastings, markets)
+        - If user selected "nature", generate ONLY nature activities (parks, gardens, hiking)
+        - If user selected "sport", generate ONLY sports activities (biking, water sports, fitness)
+        - If user selected "vie nocturne", generate ONLY nightlife activities (bars, clubs, shows)
+        
+        DO NOT generate activities outside the selected interests!
+        DO NOT mix different categories if user selected specific ones!
+        """
+        
         prompt = f"""
         IMPORTANT: Respond ONLY with valid JSON, no explanatory text.
 
         Generate exactly 6 very specific tourist activities for {request.destination}.
         Profile: {request.profile.travelers_count} traveler(s), {children_text}
-        Interests: {interests_text}
         Transport: {transport_mode} (max {max_distance}km from center)
+        
+        {strict_interest_text}
         
         🌍 CRITICAL LANGUAGE REQUIREMENT:
         ALL content (title and description) MUST be in {request.profile.language} language ONLY.
