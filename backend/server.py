@@ -18,6 +18,8 @@ from emergentintegrations.llm.chat import LlmChat, UserMessage
 from emergentintegrations.payments.stripe.checkout import StripeCheckout, CheckoutSessionResponse, CheckoutStatusResponse, CheckoutSessionRequest
 import httpx
 import json
+# Import du nouveau moteur d'images V2
+from image_engine_v2 import ImageSearchEngine, FallbackImageProvider, ImageSearchResult
 
 # Google Sheets Analytics imports
 import gspread
