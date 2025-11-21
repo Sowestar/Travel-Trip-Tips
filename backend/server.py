@@ -972,8 +972,8 @@ class UnsplashService:
             'market': ['market', 'bazaar', 'souk', 'vendor', 'stall', 'shopping', 'crafts']
         }
     
-    async def search_specific_image(self, activity_title: str, city: str) -> str:
-        """Search for a very specific image based on exact activity title and location with MAXIMUM ENHANCED relevance"""
+    async def search_specific_image(self, activity_title: str, city: str, diversity_index: int = 0) -> str:
+        """Search for a very specific image based on exact activity title and location with MAXIMUM ENHANCED relevance and DIVERSITY"""
         try:
             # 🎯 PRIORITY 0: Try curated images first (instant, always relevant)
             curated_image = await self.get_curated_image(activity_title, "", city)
