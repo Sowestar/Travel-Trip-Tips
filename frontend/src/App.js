@@ -3347,12 +3347,16 @@ const ResultsPage = () => {
       const cacheTimestamp = localStorage.getItem('cache_timestamp');
       const cacheDestination = localStorage.getItem('cache_destination');
       const cacheLanguage = localStorage.getItem('cache_language'); // Ajouter la langue au cache
+      const cacheProfile = localStorage.getItem('cache_profile'); // NOUVEAU : Ajouter le profil au cache
       
-      // Vérifier si le cache est valide (même destination, même langue et moins de 30 minutes)
+      // Vérifier si le cache est valide (même destination, même langue, même profil et moins de 30 minutes)
       const cacheAge = cacheTimestamp ? Date.now() - parseInt(cacheTimestamp) : Infinity;
+      const profileChanged = cacheProfile !== profileStr; // Détecter changement de profil/filtres
+      
       const cacheValid = cachedActivities && 
                         cacheDestination === destination && 
                         cacheLanguage === i18n.language && // Vérifier la langue
+                        !profileChanged && // NOUVEAU : Vérifier que le profil n'a pas changé
                         cacheAge < 30 * 60 * 1000; // 30 minutes
       
       if (cacheValid) {
