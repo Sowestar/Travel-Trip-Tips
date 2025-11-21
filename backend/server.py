@@ -1283,25 +1283,37 @@ class UnsplashService:
             if found_forbidden:
                 continue  # Skip this image completely
             
-            # 🌍 PRIORITY 1: LOCATION MATCH (HIGHEST PRIORITY)
-            # Photos taken IN the destination get massive bonus
-            location_match = False
-            location_exact_match = False
-            for city_keyword in city_keywords:
-                if len(city_keyword) > 3:
-                    if city_keyword in all_text:
-                        score += 25  # MASSIVE bonus for location match
-                        location_match = True
-                    # Check for exact match in main fields
-                    if city_keyword in description or city_keyword in alt_description:
-                        score += 10  # Extra for description match
-                        location_exact_match = True
+            # 🌍 PRIORITY 1: STRICT GEOGRAPHICAL VALIDATION (MANDATORY)
+            # Image MUST mention the target city to be considered
+            city_mentioned = False
+            city_in_description = False
+            city_in_photographer_location = False
             
-            # Extra bonus if location is in Unsplash location field
-            if location_match and user_location:
-                for city_keyword in city_keywords:
-                    if city_keyword in user_location:
-                        score += 15  # HUGE Extra bonus for photographer location
+            if city_name:
+                # Check if city is mentioned ANYWHERE
+                if city_name in all_text:
+                    city_mentioned = True
+                    score += 50  # HUGE bonus for city match
+                    
+                # Extra validation: city in key fields
+                if city_name in description or city_name in alt_description:
+                    city_in_description = True
+                    score += 30  # Description mentions city - very good
+                    
+                # Photographer location validation
+                if city_name in user_location:
+                    city_in_photographer_location = True
+                    score += 20  # Photo taken in the city - excellent
+                
+                # 🚫 REJECT if city not mentioned at all
+                if not city_mentioned:
+                    rejected_images.append({
+                        'reason': 'city_not_mentioned',
+                        'expected_city': city_name,
+                        'description': description[:50],
+                        'photo_id': img.get('id')
+                    })
+                    continue  # Skip this image - doesn't match city
             
             # 🎯 PRIORITY 2: Landmark matches (VERY HIGH PRIORITY)
             if concepts.get('landmark'):
