@@ -4036,9 +4036,6 @@ async def generate_activities(request: GenerateActivitiesRequest):
         logging.info(f"🚀 Starting optimized parallel processing for {len(ai_data.get('activities', []))} activities")
         start_time = time.time()
         
-        # 🎨 SESSION IMAGE TRACKER: Éviter les images en double
-        used_images_in_session = set()
-        
         # Préparer les tâches de traitement en parallèle
         async def process_activity_with_image(i, activity_data):
             """Process a single activity with optimized image search"""
