@@ -1105,14 +1105,15 @@ class UnsplashService:
                             results = data.get("results", [])
                             
                             if results and len(results) > 0:
-                                # Enhanced image selection with relevance scoring
-                                best_image = self.select_best_image(results, key_concepts, query)
+                                # Enhanced image selection with relevance scoring and diversity
+                                best_image = self.select_best_image(results, key_concepts, query, diversity_index)
                                 if best_image:
                                     # Get the best quality image with cache buster
                                     image_data = best_image
-                                    image_url = f"{image_data['urls']['regular']}?w=800&q=80&fm=jpg&fit=crop&crop=entropy&auto=format&ixlib=rb-4.0.3&t={int(time.time())}"
+                                    # Add diversity_index to ensure unique URLs
+                                    image_url = f"{image_data['urls']['regular']}?w=800&q=80&fm=jpg&fit=crop&crop=entropy&auto=format&ixlib=rb-4.0.3&t={int(time.time())}&v={diversity_index}"
                                     
-                                    logging.info(f"✅ Enhanced match for '{activity_title}' using query '{query}': {image_url}")
+                                    logging.info(f"✅ Enhanced match for '{activity_title}' using query '{query}' (diversity: {diversity_index}): {image_url}")
                                     return image_url
                             else:
                                 logging.warning(f"No results for enhanced query: '{query}'")
