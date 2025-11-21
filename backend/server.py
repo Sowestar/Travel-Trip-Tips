@@ -3697,8 +3697,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
         prompt = f"""
         IMPORTANT: Respond ONLY with valid JSON, no explanatory text.
 
-        Generate exactly 5 very specific tourist activities for {request.destination}.
-        (Reduced from 6 to 5 for faster generation)
+        Generate exactly 6 very specific tourist activities for {request.destination}.
         Profile: {request.profile.travelers_count} traveler(s), {children_text}
         Transport: {transport_mode} (max {max_distance}km from center)
         
