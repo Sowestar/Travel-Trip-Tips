@@ -3474,6 +3474,7 @@ const ResultsPage = () => {
         localStorage.setItem('cache_timestamp', Date.now().toString());
         localStorage.setItem('cache_destination', destination);
         localStorage.setItem('cache_language', i18n.language); // Sauvegarder la langue
+        localStorage.setItem('cache_profile', profileStr); // NOUVEAU : Sauvegarder le profil
         console.log(`💾 Activities cached successfully (language: ${i18n.language})`);
       } catch (error) {
         console.error('❌ Error caching activities:', error);
