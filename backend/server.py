@@ -2009,15 +2009,67 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
                         tourist_cities_predictions = []  # Séparer les villes touristiques
                         other_predictions = []
                         
+                        # Dictionnaires de traduction des pays pour Google Places
+                        country_translations = {
+                            'fr': {
+                                'Austria': 'Autriche', 'Germany': 'Allemagne', 'Netherlands': 'Pays-Bas',
+                                'Belgium': 'Belgique', 'Switzerland': 'Suisse', 'Italy': 'Italie',
+                                'Spain': 'Espagne', 'Portugal': 'Portugal', 'Greece': 'Grèce',
+                                'United Kingdom': 'Royaume-Uni', 'France': 'France', 'Poland': 'Pologne',
+                                'Czech Republic': 'République Tchèque', 'Hungary': 'Hongrie',
+                                'United States': 'États-Unis', 'Canada': 'Canada', 'Mexico': 'Mexique',
+                                'Japan': 'Japon', 'China': 'Chine', 'Thailand': 'Thaïlande',
+                                'Australia': 'Australie', 'Brazil': 'Brésil', 'Argentina': 'Argentine'
+                            },
+                            'es': {
+                                'Austria': 'Austria', 'Germany': 'Alemania', 'Netherlands': 'Países Bajos',
+                                'Belgium': 'Bélgica', 'Switzerland': 'Suiza', 'Italy': 'Italia',
+                                'Spain': 'España', 'Portugal': 'Portugal', 'Greece': 'Grecia',
+                                'United Kingdom': 'Reino Unido', 'France': 'Francia', 'Poland': 'Polonia',
+                                'Czech Republic': 'República Checa', 'Hungary': 'Hungría',
+                                'United States': 'Estados Unidos', 'Canada': 'Canadá', 'Mexico': 'México',
+                                'Japan': 'Japón', 'China': 'China', 'Thailand': 'Tailandia',
+                                'Australia': 'Australia', 'Brazil': 'Brasil', 'Argentina': 'Argentina'
+                            },
+                            'de': {
+                                'Austria': 'Österreich', 'Germany': 'Deutschland', 'Netherlands': 'Niederlande',
+                                'Belgium': 'Belgien', 'Switzerland': 'Schweiz', 'Italy': 'Italien',
+                                'Spain': 'Spanien', 'Portugal': 'Portugal', 'Greece': 'Griechenland',
+                                'United Kingdom': 'Vereinigtes Königreich', 'France': 'Frankreich', 'Poland': 'Polen',
+                                'Czech Republic': 'Tschechische Republik', 'Hungary': 'Ungarn',
+                                'United States': 'Vereinigte Staaten', 'Canada': 'Kanada', 'Mexico': 'Mexiko',
+                                'Japan': 'Japan', 'China': 'China', 'Thailand': 'Thailand',
+                                'Australia': 'Australien', 'Brazil': 'Brasilien', 'Argentina': 'Argentinien'
+                            },
+                            'en': {}  # Pas de traduction nécessaire en anglais
+                        }
+                        
+                        # Fonction pour traduire le nom du pays dans le secondary_text
+                        def translate_country_in_text(text, lang):
+                            if not text or lang == 'en':
+                                return text
+                            
+                            translations = country_translations.get(lang, {})
+                            for eng_name, translated_name in translations.items():
+                                if eng_name in text:
+                                    text = text.replace(eng_name, translated_name)
+                            return text
+                        
                         for place in data.get('places', []):
                             city_name = place.get('displayName', {}).get('text', '').lower()
+                            formatted_address = place.get('formattedAddress', '')
+                            main_text = place.get('displayName', {}).get('text', '')
+                            
+                            # Extraire le secondary_text et le traduire
+                            secondary_text = formatted_address.replace(main_text + ', ', '')
+                            secondary_text = translate_country_in_text(secondary_text, language)
                             
                             prediction = {
                                 "place_id": place.get('id', ''),
-                                "description": place.get('formattedAddress', ''),
+                                "description": f"{main_text}, {secondary_text}",
                                 "structured_formatting": {
-                                    "main_text": place.get('displayName', {}).get('text', ''),
-                                    "secondary_text": place.get('formattedAddress', '').replace(place.get('displayName', {}).get('text', '') + ', ', '')
+                                    "main_text": main_text,
+                                    "secondary_text": secondary_text
                                 },
                                 "coordinates": {
                                     "lat": place.get('location', {}).get('latitude', 0),
