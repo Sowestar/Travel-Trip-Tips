@@ -3373,7 +3373,11 @@ const ResultsPage = () => {
           // Continue to fetch fresh data if cache is corrupted
         }
       } else {
-        console.log(`⚠️ CACHE MISS or EXPIRED: Fetching fresh activities (current language: ${i18n.language}, cached language: ${cacheLanguage})`);
+        if (profileChanged) {
+          console.log(`🔄 PROFILE CHANGED: Fetching fresh activities (filters changed)`);
+        } else {
+          console.log(`⚠️ CACHE MISS or EXPIRED: Fetching fresh activities (current language: ${i18n.language}, cached language: ${cacheLanguage})`);
+        }
       }
     } else {
       console.log('🔄 FORCE REFRESH: Ignoring cache');
