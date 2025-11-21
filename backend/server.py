@@ -1081,7 +1081,10 @@ class UnsplashService:
                         break
                         
                     try:
-                        logging.info(f"Trying enhanced query {i+1}: '{query}'")
+                        logging.info(f"Trying enhanced query {i+1}: '{query}' (diversity_index: {diversity_index})")
+                        
+                        # 🎨 Add page parameter based on diversity_index to get different results
+                        page_num = (diversity_index % 3) + 1  # Rotate between pages 1, 2, 3
                         
                         response = await client.get(
                             f"{self.base_url}/search/photos",
@@ -1089,6 +1092,7 @@ class UnsplashService:
                                 "client_id": self.access_key,
                                 "query": query,
                                 "per_page": 20,  # More results for better selection
+                                "page": page_num,  # Diversify results by page
                                 "orientation": "landscape",
                                 "content_filter": "high",
                                 "order_by": "relevance"
