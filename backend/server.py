@@ -4317,22 +4317,30 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 activity_data = activity_info['data']
                 distance = activity_info['distance']
                 
-                # 🎯 PIPELINE IMAGES STRICT - PRIORITÉ AUX PARTENAIRES
+                # 🎯 PIPELINE IMAGES V2 - ULTRA-STRICT avec nouveau moteur
                 images = []
                 image_url = None
                 
                 # 1️⃣ PRIORITY 1: Check if activity has partner image (GetYourGuide, Viator, Klook)
-                partner_image = activity_data.get('partner_image')  # Si LLM fournit une image partenaire
+                partner_image = activity_data.get('partner_image')
                 if partner_image and isinstance(partner_image, str) and partner_image.startswith('http'):
                     image_url = partner_image
                     images = [partner_image]
                     logging.info(f"✅ Using PARTNER image for '{activity_data['title'][:40]}'")
                 
-                # 2️⃣ PRIORITY 2: Unsplash with enriched query
+                # 2️⃣ PRIORITY 2: Image Engine V2 result (ImageSearchResult object)
+                elif isinstance(image_result, ImageSearchResult):
+                    image_url = image_result.url
+                    images = [image_url]
+                    logging.info(f"✅ V2 ENGINE SUCCESS for '{activity_data['title'][:40]}'")
+                    logging.info(f"   📸 Photo ID: {image_result.photo_id}, Score: {image_result.score}")
+                    logging.info(f"   📋 Reason: {image_result.reason}")
+                
+                # 2️⃣-B PRIORITY 2B: Ancienne méthode (string URL) - backwards compatibility
                 elif isinstance(image_result, str) and len(image_result) > 0:
                     image_url = image_result
                     images = [image_url]
-                    logging.info(f"✅ Using UNSPLASH image for '{activity_data['title'][:40]}': {image_url[:50]}...")
+                    logging.info(f"✅ Using UNSPLASH image (legacy) for '{activity_data['title'][:40]}'")
                 
                 # 3️⃣ PRIORITY 3: Handle search errors or exceptions
                 elif isinstance(image_result, Exception):
