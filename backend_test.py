@@ -5,6 +5,7 @@ from datetime import datetime
 import time
 import os
 import smtplib
+import subprocess
 from unittest.mock import patch, MagicMock
 
 class TTTSystemTester:
