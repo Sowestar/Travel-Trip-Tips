@@ -1280,7 +1280,8 @@ class TTTSystemTester:
             ("Activity Generation - Insufficient TTT", self.test_activity_generation_insufficient_ttt),
             ("Premium User TTT Bypass", self.test_premium_user_bypass),
             ("TTT System Integrity", self.test_ttt_system_integrity),
-            ("Blog Smart Pagination System", self.test_blog_pagination_smart_system)
+            ("Blog Smart Pagination System", self.test_blog_pagination_smart_system),
+            ("V2 Image Engine Corrections", self.test_v2_image_engine_corrections)
         ]
         
         passed_tests = 0
