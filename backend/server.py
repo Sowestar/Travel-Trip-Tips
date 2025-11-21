@@ -1365,22 +1365,44 @@ class UnsplashService:
             
             scored_images.append((score, img))
         
+        # Log rejected images
+        if rejected_images:
+            logging.warning(f"🚫 Rejected {len(rejected_images)} images:")
+            for rejected in rejected_images[:3]:  # Log first 3
+                logging.warning(f"   - Reason: {rejected['reason']}, Photo ID: {rejected.get('photo_id')}")
+        
         # Sort by score descending
         scored_images.sort(key=lambda x: x[0], reverse=True)
         
-        # 🎨 DIVERSITY: Select from different positions based on diversity_index
+        # Log scoring results
         if scored_images:
-            # Take from top 5 results but rotate based on diversity_index
-            selection_pool_size = min(5, len(scored_images))
-            selection_index = diversity_index % selection_pool_size
-            
-            if scored_images[selection_index][0] > 0:
-                logging.info(f"Selected image at position {selection_index} with score: {scored_images[selection_index][0]} (diversity_index: {diversity_index})")
-                return scored_images[selection_index][1]
+            logging.info(f"✅ Scored {len(scored_images)} images. Top 3 scores: {[s[0] for s in scored_images[:3]]}")
         
-        # If no good matches, return result based on diversity_index
-        fallback_index = diversity_index % len(results)
-        return results[fallback_index]
+        # 🎨 DIVERSITY: Select from different positions based on diversity_index
+        # BUT ONLY if score is above minimum threshold
+        MINIMUM_SCORE = 30  # Require decent geographical + thematic match
+        
+        if scored_images:
+            # Filter to only high-quality matches
+            quality_images = [(score, img) for score, img in scored_images if score >= MINIMUM_SCORE]
+            
+            if quality_images:
+                # Take from top quality results but rotate based on diversity_index
+                selection_pool_size = min(5, len(quality_images))
+                selection_index = diversity_index % selection_pool_size
+                
+                selected_score = quality_images[selection_index][0]
+                selected_id = quality_images[selection_index][1].get('id', 'unknown')
+                logging.info(f"✅ Selected image {selected_id} at position {selection_index} with score: {selected_score}")
+                return quality_images[selection_index][1]
+            else:
+                logging.warning(f"⚠️ No images met minimum score ({MINIMUM_SCORE}). Best score: {scored_images[0][0]}")
+                # Return best match even if below threshold
+                return scored_images[0][1]
+        
+        # Last resort: return first result
+        logging.warning(f"⚠️ No scored images available, using first result")
+        return results[0] if results else None
     
     async def get_curated_image(self, activity_title: str, category: str, city: str) -> str:
         """Get a curated, high-quality image based on activity type and location"""
