@@ -466,10 +466,13 @@
 
 ## test_plan:
   current_focus:
-    - "ActivityDetailPage immersive design"
+    - "Images Unsplash - Système de diversité avec diversity_index"
+    - "Autocomplete - Traductions enrichies multilingues"
     - "TTT Community Blog - Published Posts API"
     - "TTT Community Blog - Article by ID with Translation"
   stuck_tasks:
+    - "Images Unsplash - Système de diversité avec diversity_index"
+    - "Autocomplete - Traductions enrichies multilingues"
     - "TTT Community Blog - Published Posts API"
     - "TTT Community Blog - Article by ID with Translation"
   test_all: false
