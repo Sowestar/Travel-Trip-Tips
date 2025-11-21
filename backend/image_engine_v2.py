@@ -351,26 +351,57 @@ class ImageSearchEngine:
 
 
 class FallbackImageProvider:
-    """Fournit des images génériques SÛRES par catégorie"""
+    """Fournit des images génériques SÛRES par catégorie avec DIVERSITÉ"""
     
-    # Images génériques neutres (PAS de monuments spécifiques)
+    # Images génériques neutres (PAS de monuments spécifiques) - MULTIPLES par catégorie
     SAFE_GENERIC_IMAGES = {
-        'museum': 'https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=800&q=80',  # Museum interior generic
-        'nature': 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',  # Park generic
-        'gastronomie': 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',  # Restaurant generic
-        'culture': 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80',  # City generic
-        'architecture': 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&q=80',  # Building generic
-        'history': 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&q=80',  # Historic generic
-        'default': 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80'  # Travel generic
+        'museum': [
+            'https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=800&q=80',  # Museum interior 1
+            'https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=800&q=80',  # Museum interior 2
+            'https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=800&q=80',  # Art gallery
+        ],
+        'nature': [
+            'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',  # Park 1
+            'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=800&q=80',  # Park 2
+            'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=800&q=80',  # Garden
+        ],
+        'gastronomie': [
+            'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',  # Restaurant 1
+            'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',  # Restaurant 2
+            'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',  # Restaurant 3
+        ],
+        'culture': [
+            'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80',  # City 1
+            'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&q=80',  # City 2
+            'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80',  # City 3
+        ],
+        'architecture': [
+            'https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&q=80',  # Building 1
+            'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=800&q=80',  # Building 2
+            'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80',  # Building 3
+        ],
+        'history': [
+            'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&q=80',  # Historic 1
+            'https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=800&q=80',  # Historic 2
+            'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=800&q=80',  # Historic 3
+        ],
+        'default': [
+            'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',  # Travel 1
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',  # Travel 2
+            'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80',  # Travel 3
+        ]
     }
     
     @classmethod
     def get_fallback(cls, category: str = 'default', diversity_index: int = 0) -> str:
-        """Retourne une image générique sûre"""
-        logger.warning(f"🔄 Using FALLBACK image for category: {category}")
+        """Retourne une image générique sûre avec DIVERSITÉ"""
+        logger.warning(f"🔄 Using FALLBACK image for category: {category}, diversity: {diversity_index}")
         
-        # Obtenir l'image pour la catégorie
-        image_url = cls.SAFE_GENERIC_IMAGES.get(category.lower(), cls.SAFE_GENERIC_IMAGES['default'])
+        # Obtenir le tableau d'images pour la catégorie
+        images = cls.SAFE_GENERIC_IMAGES.get(category.lower(), cls.SAFE_GENERIC_IMAGES['default'])
         
-        # Ajouter diversity parameter
-        return f"{image_url}&v={diversity_index}"
+        # Sélectionner une image basée sur diversity_index
+        selected_image = images[diversity_index % len(images)]
+        
+        # Ajouter diversity parameter pour forcer le rafraîchissement
+        return f"{selected_image}&v={diversity_index}"
