@@ -2093,11 +2093,61 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
             # Combiner : villes touristiques en premier
             combined_matches = tourist_matches + matches
             
+            # Traduction des noms de pays selon la langue
+            country_translations = {
+                'fr': COUNTRY_NAMES,  # Déjà en français
+                'en': {
+                    'FR': 'France', 'GB': 'United Kingdom', 'IT': 'Italy', 'ES': 'Spain',
+                    'DE': 'Germany', 'NL': 'Netherlands', 'BE': 'Belgium', 'CH': 'Switzerland',
+                    'AT': 'Austria', 'PT': 'Portugal', 'GR': 'Greece', 'PL': 'Poland',
+                    'CZ': 'Czech Republic', 'HU': 'Hungary', 'RO': 'Romania', 'SE': 'Sweden',
+                    'NO': 'Norway', 'DK': 'Denmark', 'FI': 'Finland', 'IE': 'Ireland',
+                    'US': 'United States', 'CA': 'Canada', 'MX': 'Mexico', 'BR': 'Brazil',
+                    'AR': 'Argentina', 'CL': 'Chile', 'CO': 'Colombia', 'PE': 'Peru',
+                    'JP': 'Japan', 'CN': 'China', 'IN': 'India', 'TH': 'Thailand',
+                    'SG': 'Singapore', 'MY': 'Malaysia', 'ID': 'Indonesia', 'PH': 'Philippines',
+                    'KR': 'South Korea', 'TW': 'Taiwan', 'VN': 'Vietnam', 'AU': 'Australia',
+                    'NZ': 'New Zealand', 'AE': 'United Arab Emirates', 'SA': 'Saudi Arabia',
+                    'EG': 'Egypt', 'ZA': 'South Africa', 'MA': 'Morocco', 'TN': 'Tunisia'
+                },
+                'es': {
+                    'FR': 'Francia', 'GB': 'Reino Unido', 'IT': 'Italia', 'ES': 'España',
+                    'DE': 'Alemania', 'NL': 'Países Bajos', 'BE': 'Bélgica', 'CH': 'Suiza',
+                    'AT': 'Austria', 'PT': 'Portugal', 'GR': 'Grecia', 'PL': 'Polonia',
+                    'CZ': 'República Checa', 'HU': 'Hungría', 'RO': 'Rumania', 'SE': 'Suecia',
+                    'NO': 'Noruega', 'DK': 'Dinamarca', 'FI': 'Finlandia', 'IE': 'Irlanda',
+                    'US': 'Estados Unidos', 'CA': 'Canadá', 'MX': 'México', 'BR': 'Brasil',
+                    'AR': 'Argentina', 'CL': 'Chile', 'CO': 'Colombia', 'PE': 'Perú',
+                    'JP': 'Japón', 'CN': 'China', 'IN': 'India', 'TH': 'Tailandia',
+                    'SG': 'Singapur', 'MY': 'Malasia', 'ID': 'Indonesia', 'PH': 'Filipinas',
+                    'KR': 'Corea del Sur', 'TW': 'Taiwán', 'VN': 'Vietnam', 'AU': 'Australia',
+                    'NZ': 'Nueva Zelanda', 'AE': 'Emiratos Árabes Unidos', 'SA': 'Arabia Saudita',
+                    'EG': 'Egipto', 'ZA': 'Sudáfrica', 'MA': 'Marruecos', 'TN': 'Túnez'
+                },
+                'de': {
+                    'FR': 'Frankreich', 'GB': 'Vereinigtes Königreich', 'IT': 'Italien', 'ES': 'Spanien',
+                    'DE': 'Deutschland', 'NL': 'Niederlande', 'BE': 'Belgien', 'CH': 'Schweiz',
+                    'AT': 'Österreich', 'PT': 'Portugal', 'GR': 'Griechenland', 'PL': 'Polen',
+                    'CZ': 'Tschechische Republik', 'HU': 'Ungarn', 'RO': 'Rumänien', 'SE': 'Schweden',
+                    'NO': 'Norwegen', 'DK': 'Dänemark', 'FI': 'Finnland', 'IE': 'Irland',
+                    'US': 'Vereinigte Staaten', 'CA': 'Kanada', 'MX': 'Mexiko', 'BR': 'Brasilien',
+                    'AR': 'Argentinien', 'CL': 'Chile', 'CO': 'Kolumbien', 'PE': 'Peru',
+                    'JP': 'Japan', 'CN': 'China', 'IN': 'Indien', 'TH': 'Thailand',
+                    'SG': 'Singapur', 'MY': 'Malaysia', 'ID': 'Indonesien', 'PH': 'Philippinen',
+                    'KR': 'Südkorea', 'TW': 'Taiwan', 'VN': 'Vietnam', 'AU': 'Australien',
+                    'NZ': 'Neuseeland', 'AE': 'Vereinigte Arabische Emirate', 'SA': 'Saudi-Arabien',
+                    'EG': 'Ägypten', 'ZA': 'Südafrika', 'MA': 'Marokko', 'TN': 'Tunesien'
+                }
+            }
+            
+            # Sélectionner le dictionnaire de traduction
+            country_dict = country_translations.get(language, COUNTRY_NAMES)
+            
             for city, priority, tourist_priority in combined_matches[:15]:
                 city_name = city.get('name', '')
                 city_name_lower = city_name.lower()
                 country_code = city.get('country', '')
-                country_name = COUNTRY_NAMES.get(country_code, country_code)
+                country_name = country_dict.get(country_code, country_code)
                 
                 # Vérifier si c'est une ville touristique (nom + pays)
                 is_tourist = (city_name_lower in TOURIST_CITIES and 
