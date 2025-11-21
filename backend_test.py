@@ -6263,6 +6263,31 @@ def main_review():
     
     return 0 if review_success else 1
 
+def main_v2_corrections():
+    """Main function for V2 Image Engine corrections testing"""
+    print("🎨 V2 IMAGE ENGINE CORRECTIONS TESTING")
+    print("=" * 70)
+    print("Testing score minimum réduit + diversité fallbacks")
+    
+    tester = TTTSystemTester()
+    
+    # Run V2 image engine corrections test
+    v2_success = tester.test_v2_image_engine_corrections()
+    
+    if v2_success:
+        print("\n🎉 V2 IMAGE ENGINE CORRECTIONS TESTING COMPLETED SUCCESSFULLY!")
+        print("✅ Score minimum réduit (50 → 25 points) working")
+        print("✅ Diversité fallbacks améliorée (3 images par catégorie)")
+        print("✅ ZÉRO duplication d'images détectée")
+        print("✅ Images pertinentes et uniques pour chaque destination")
+        print("✅ Système prêt pour la production")
+        return 0
+    else:
+        print("\n❌ V2 IMAGE ENGINE CORRECTIONS TESTING FAILED!")
+        print("❌ Des corrections sont nécessaires")
+        print("❌ Révision du système V2 requise")
+        return 1
+
 if __name__ == "__main__":
     print("🚀 Starting Triptease API Testing Suite")
     print("=" * 50)
