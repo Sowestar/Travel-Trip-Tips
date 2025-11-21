@@ -4115,11 +4115,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
         logging.info(f"🚀 Starting optimized parallel processing for {len(ai_data.get('activities', []))} activities")
         start_time = time.time()
         
-        # Préparer les tâches de traitement en parallèle
+        # Préparer les tâches de traitement en parallèle avec le nouveau moteur V2
         async def process_activity_with_image(i, activity_data):
-            """Process a single activity with optimized image search"""
+            """🎨 Process activity with NEW IMAGE ENGINE V2 - ULTRA-STRICT validation"""
             try:
-                # Remove AI-provided image_url to force enhanced Unsplash search
+                # Remove AI-provided image_url to force new V2 engine
                 if "image_url" in activity_data:
                     del activity_data["image_url"]
                 
@@ -4128,14 +4128,23 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 if distance > max_distance:
                     return None
                 
-                # 🎯 ENHANCED UNSPLASH SEARCH with diversity index
-                city = request.destination.split(",")[0].strip()
+                # 🎨 NEW IMAGE ENGINE V2 - Extraction géographique précise
+                destination_parts = request.destination.split(",")
+                city = destination_parts[0].strip()
+                country = destination_parts[1].strip() if len(destination_parts) > 1 else ""
                 
-                # Add diversity parameter to force unique images
-                image_search_task = unsplash_service.search_specific_image(
-                    activity_data["title"], 
-                    city,
-                    diversity_index=i  # Pass index to force image diversity
+                # Extraire la catégorie
+                category = activity_data.get("category", "")
+                
+                logging.info(f"🎨 Using IMAGE ENGINE V2 for activity {i}: {activity_data.get('title', '')[:50]}")
+                
+                # Lancer la recherche avec le nouveau moteur V2
+                image_search_task = image_search_engine_v2.search(
+                    city=city,
+                    country=country,
+                    activity_title=activity_data["title"],
+                    activity_category=category,
+                    diversity_index=i
                 )
                 
                 return {
@@ -4145,7 +4154,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     'distance': distance
                 }
             except Exception as e:
-                logging.error(f"Error preparing activity {i}: {e}")
+                logging.error(f"❌ Error preparing activity {i} with V2 engine: {e}")
                 return None
         
         # 🚀 Phase 1: Préparer toutes les tâches en parallèle
