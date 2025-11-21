@@ -6078,11 +6078,51 @@ def main_review():
     return 0 if review_success else 1
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "stability":
+    print("🚀 Starting Triptease API Testing Suite")
+    print("=" * 50)
+    
+    # Check if V2 Image Engine testing is requested
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "v2":
+        print("🎨 MOTEUR D'IMAGES V2 - VALIDATION ULTRA-STRICTE")
+        print("=" * 60)
+        
+        # Initialize V2 Image Engine Tester
+        v2_tester = ImageEngineV2Tester()
+        
+        # Run V2 tests as requested in French review
+        v2_success = v2_tester.run_all_v2_tests()
+        
+        if v2_success:
+            print("\n🎉 MOTEUR D'IMAGES V2 VALIDÉ AVEC SUCCÈS!")
+            print("✅ Toutes les règles ULTRA-STRICTES sont respectées")
+            print("✅ ZÉRO erreur géographique ou thématique")
+            print("✅ Système prêt pour la production")
+            sys.exit(0)
+        else:
+            print("\n❌ MOTEUR D'IMAGES V2 NÉCESSITE DES CORRECTIONS!")
+            print("❌ Des erreurs ont été détectées")
+            print("❌ Révision nécessaire avant production")
+            sys.exit(1)
+    elif len(sys.argv) > 1 and sys.argv[1] == "stability":
         sys.exit(main_stability())
     elif len(sys.argv) > 1 and sys.argv[1] == "cultural":
         sys.exit(main_cultural())
     elif len(sys.argv) > 1 and sys.argv[1] == "review":
         sys.exit(main_review())
     else:
-        sys.exit(main())
+        # Initialize TTT System Tester
+        ttt_tester = TTTSystemTester()
+        
+        # Run TTT system tests
+        ttt_success = ttt_tester.run_all_ttt_tests()
+        
+        if ttt_success:
+            print("\n🎉 TTT SYSTEM TESTING COMPLETED SUCCESSFULLY!")
+            print("✅ All TTT token system features are working correctly")
+            print("✅ Ready for production use")
+            sys.exit(0)
+        else:
+            print("\n❌ TTT SYSTEM TESTING FAILED!")
+            print("❌ Some features need attention before production")
+            sys.exit(1)
