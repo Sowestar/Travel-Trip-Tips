@@ -1231,17 +1231,19 @@ class UnsplashService:
             'all_concepts': list(set(all_concepts))  # Remove duplicates
         }
     
-    def select_best_image(self, results: list, concepts: dict, query: str, diversity_index: int = 0) -> dict:
-        """Select the best image from results based on ENHANCED relevance scoring with LOCATION PRIORITY and DIVERSITY"""
+    def select_best_image(self, results: list, concepts: dict, query: str, diversity_index: int = 0, city: str = "") -> dict:
+        """🔍 ULTRA-STRICT image selection with geographical and thematic validation"""
         if not results:
             return None
         
-        # Extract location from query for prioritization
+        # Extract city and country from query for STRICT validation
         query_lower = query.lower()
-        city_keywords = query_lower.split()[:2]  # First 2 words usually contain city name
+        city_keywords = [word for word in query_lower.split() if len(word) > 3]
         
-        # 🎨 DIVERSITY: Skip first N results based on diversity_index to get different images
-        start_index = min(diversity_index, len(results) - 1)
+        # Extract city name for validation
+        city_name = city.split(",")[0].strip().lower() if city else ""
+        
+        logging.info(f"🔍 Selecting image with STRICT validation for city: {city_name}")
         
         # Score each image based on description and tags relevance
         scored_images = []
