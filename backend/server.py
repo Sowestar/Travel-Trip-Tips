@@ -4342,53 +4342,18 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     images = [image_url]
                     logging.info(f"✅ Using UNSPLASH image (legacy) for '{activity_data['title'][:40]}'")
                 
-                # 3️⃣ PRIORITY 3: Handle search errors or exceptions
-                elif isinstance(image_result, Exception):
-                    logging.warning(f"⚠️ Image search failed for '{activity_data['title']}': {image_result}")
-                    # City-specific fallback with DIVERSITY
-                    city = request.destination.split(",")[0].strip().lower()
-                    city_fallbacks = {
-                        'paris': [
-                            'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80',
-                            'https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=800&q=80',
-                            'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800&q=80'
-                        ],
-                        'london': [
-                            'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80',
-                            'https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?w=800&q=80',
-                            'https://images.unsplash.com/photo-1505761671935-60b3a7427bad?w=800&q=80'
-                        ],
-                        'rome': [
-                            'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80',
-                            'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80',
-                            'https://images.unsplash.com/photo-1531572753322-ad063cecc140?w=800&q=80'
-                        ],
-                        'tokyo': [
-                            'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80',
-                            'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=800&q=80',
-                            'https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=800&q=80'
-                        ],
-                        'barcelona': [
-                            'https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&q=80',
-                            'https://images.unsplash.com/photo-1562883676-8c7feb83f09b?w=800&q=80',
-                            'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=800&q=80'
-                        ],
-                        'new york': [
-                            'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80',
-                            'https://images.unsplash.com/photo-1543716627-839b54c40519?w=800&q=80',
-                            'https://images.unsplash.com/photo-1522083165195-3424ed129620?w=800&q=80'
-                        ],
-                    }
+                # 3️⃣ PRIORITY 3: Handle search errors or No Result (use V2 Fallback)
+                elif isinstance(image_result, Exception) or image_result is None:
+                    if isinstance(image_result, Exception):
+                        logging.warning(f"⚠️ V2 Engine failed for '{activity_data['title']}': {image_result}")
+                    else:
+                        logging.warning(f"⚠️ V2 Engine returned None for '{activity_data['title']}'")
                     
-                    # 🎨 Use index to rotate through fallback images
-                    fallback_images = city_fallbacks.get(city, [
-                        'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',
-                        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
-                        'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80'
-                    ])
-                    image_url = fallback_images[i % len(fallback_images)]
+                    # 🎨 USE V2 FALLBACK PROVIDER - Generic safe images
+                    category = activity_data.get('category', 'default')
+                    image_url = FallbackImageProvider.get_fallback(category, diversity_index=i)
                     images = [image_url]
-                    logging.info(f"🔄 Using CITY FALLBACK {i % len(fallback_images)} for {city}")
+                    logging.info(f"🔄 Using V2 FALLBACK ({category}) for activity {i}")
                 
                 # 4️⃣ PRIORITY 4: No result at all
                 else:
