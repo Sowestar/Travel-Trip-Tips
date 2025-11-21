@@ -4053,6 +4053,79 @@ async def generate_activities(request: GenerateActivitiesRequest):
             valid_activities = filtered_activities
             logging.info(f"🎯 After filtering: {len(valid_activities)} activities match user interests")
         
+        # 🔄 FALLBACK: Si filtrage premium trop strict et pas assez de résultats
+        fallback_used = False
+        if is_premium and request.profile.premium_subcategories and len(valid_activities) < 3:
+            logging.warning(f"⚠️ Only {len(valid_activities)} activities after premium filtering. Attempting fallback to simple categories...")
+            
+            # Mapping Premium subcategories → Simple categories
+            premium_to_simple_mapping = {
+                # Shopping
+                'shopping_haut_de_gamme': 'shopping',
+                'shopping_luxe': 'shopping',
+                'centres_commerciaux': 'shopping',
+                'boutiques_createurs': 'shopping',
+                'marches_locaux': 'shopping',
+                # Culture
+                'musees_art': 'culture',
+                'monuments_historiques': 'culture',
+                'architecture': 'culture',
+                'galeries_art': 'culture',
+                # Gastronomie
+                'restaurants_etoiles': 'gastronomie',
+                'cuisine_locale': 'gastronomie',
+                'street_food': 'gastronomie',
+                'degustations': 'gastronomie',
+                # Nature
+                'parcs_naturels': 'nature',
+                'randonnees': 'nature',
+                'plages': 'nature',
+                # Autres
+                'vie_nocturne': 'vie nocturne',
+                'sport': 'sport'
+            }
+            
+            # Trouver la catégorie simple correspondante
+            simple_categories = []
+            for subcat in request.profile.premium_subcategories:
+                simple_cat = premium_to_simple_mapping.get(subcat)
+                if simple_cat and simple_cat not in simple_categories:
+                    simple_categories.append(simple_cat)
+            
+            if simple_categories:
+                logging.info(f"🔄 FALLBACK: Trying with simple categories: {simple_categories}")
+                # Reconstruire le profil avec catégories simples
+                fallback_profile = request.profile.copy()
+                fallback_profile.interests = simple_categories
+                fallback_profile.premium_subcategories = []
+                
+                # Relancer la génération avec catégories simples
+                try:
+                    fallback_request = GenerateActivitiesRequest(
+                        destination=request.destination,
+                        profile=fallback_profile,
+                        origin_url=request.origin_url
+                    )
+                    # Récursion avec profil simplifié (is_premium=False pour éviter boucle infinie)
+                    # Note: Limiter la récursion à 1 seul niveau
+                    fallback_response = await generate_activities(fallback_request, user_session, False)
+                    
+                    if fallback_response and len(fallback_response['activities']) > len(valid_activities):
+                        logging.info(f"✅ FALLBACK SUCCESS: Got {len(fallback_response['activities'])} activities with simple categories")
+                        fallback_used = True
+                        # Utiliser les activités du fallback
+                        valid_activities = [
+                            {
+                                'activity_data': act,
+                                'image_task': None,  # Images déjà traitées
+                                'index': i,
+                                'distance': act.get('distance', 0)
+                            }
+                            for i, act in enumerate(fallback_response['activities'])
+                        ]
+                except Exception as e:
+                    logging.error(f"❌ FALLBACK FAILED: {e}")
+        
         logging.info(f"⚡ Prepared {len(valid_activities)} valid activities in {time.time() - start_time:.2f}s")
         
         # 🚀 Phase 2: Exécuter toutes les recherches d'images EN PARALLÈLE
