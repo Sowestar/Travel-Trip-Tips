@@ -3936,6 +3936,44 @@ async def generate_activities(request: GenerateActivitiesRequest):
         prepared_activities = await asyncio.gather(*prep_tasks, return_exceptions=True)
         valid_activities = [act for act in prepared_activities if act and not isinstance(act, Exception)]
         
+        # 🎯 POST-FILTERING: Validate activities match user interests
+        if request.profile.interests and len(request.profile.interests) > 0:
+            logging.info(f"🔍 FILTERING activities based on interests: {request.profile.interests}")
+            
+            # Create interest keywords mapping
+            interest_keywords = {
+                'shopping': ['shopping', 'boutique', 'marché', 'mall', 'magasin', 'market', 'store', 'shop', 'galeries', 'outlet'],
+                'culture': ['musée', 'museum', 'monument', 'galerie', 'gallery', 'temple', 'église', 'church', 'cathédrale', 'château', 'palace', 'art', 'histoire', 'history', 'culture'],
+                'gastronomie': ['restaurant', 'food', 'cuisine', 'dégustation', 'tasting', 'gastronomie', 'culinary', 'marché', 'market', 'café', 'bistro', 'eating'],
+                'nature': ['parc', 'park', 'jardin', 'garden', 'nature', 'randonnée', 'hiking', 'montagne', 'mountain', 'forêt', 'forest', 'plage', 'beach'],
+                'sport': ['sport', 'vélo', 'bike', 'cycling', 'kayak', 'surf', 'fitness', 'running', 'jogging', 'escalade', 'climbing'],
+                'vie nocturne': ['bar', 'club', 'nightlife', 'spectacle', 'show', 'concert', 'théâtre', 'theater', 'nuit', 'night', 'soirée']
+            }
+            
+            filtered_activities = []
+            for act_info in valid_activities:
+                activity_text = f"{act_info['activity_data'].get('title', '')} {act_info['activity_data'].get('description', '')} {act_info['activity_data'].get('category', '')}".lower()
+                
+                # Check if activity matches ANY selected interest
+                matches_interest = False
+                for interest in request.profile.interests:
+                    interest_lower = interest.lower()
+                    keywords = interest_keywords.get(interest_lower, [interest_lower])
+                    
+                    # Activity matches if ANY keyword is found
+                    if any(keyword in activity_text for keyword in keywords):
+                        matches_interest = True
+                        break
+                
+                if matches_interest:
+                    filtered_activities.append(act_info)
+                    logging.info(f"✅ KEPT: {act_info['activity_data'].get('title', 'Unknown')} - matches interests")
+                else:
+                    logging.warning(f"❌ FILTERED OUT: {act_info['activity_data'].get('title', 'Unknown')} - doesn't match interests: {request.profile.interests}")
+            
+            valid_activities = filtered_activities
+            logging.info(f"🎯 After filtering: {len(valid_activities)} activities match user interests")
+        
         logging.info(f"⚡ Prepared {len(valid_activities)} valid activities in {time.time() - start_time:.2f}s")
         
         # 🚀 Phase 2: Exécuter toutes les recherches d'images EN PARALLÈLE
