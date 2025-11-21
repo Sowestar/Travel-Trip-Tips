@@ -997,85 +997,65 @@ class UnsplashService:
                 logging.info(f"   🎨 Activity: {key_concepts.get('activity_type')}")
                 logging.info(f"   📂 Category: {key_concepts.get('category')}")
                 
-                # 🚀 ENHANCED: Create intelligent search queries prioritizing LOCATION + ACTIVITY + LANDMARK
+                # 🚀 ULTRA-INTELLIGENT QUERIES: ALWAYS include city+country for geographical accuracy
                 search_queries = []
                 
-                # Extract ALL important keywords from title for maximum relevance
-                title_keywords = []
-                if key_concepts['landmark']:
-                    title_keywords.append(key_concepts['landmark'])
-                if key_concepts['activity_type']:
-                    title_keywords.append(key_concepts['activity_type'])
+                # 🌍 RULE 1: EVERY query MUST start with location (city + country)
+                # This prevents images from OTHER cities/countries
+                
+                # 🎯 PRIORITY 1: Exact landmark in the city (HIGHEST SPECIFICITY)
+                if key_concepts.get('landmark'):
+                    landmark = key_concepts['landmark']
+                    search_queries.extend([
+                        f"{location_base} {landmark}",  # "Frankfurt Germany Städel"
+                        f"{landmark} {location_base}",  # "Städel Frankfurt Germany"
+                        f"{city_clean} {landmark} {key_concepts.get('category', '')}"  # "Frankfurt Städel museum"
+                    ])
+                    logging.info(f"   🏛️ Added landmark queries for: {landmark}")
+                
+                # 🎯 PRIORITY 2: Activity type + Location (VERY SPECIFIC)
+                if key_concepts.get('activity_type'):
+                    activity = key_concepts['activity_type']
+                    search_queries.extend([
+                        f"{location_base} {activity}",  # "Frankfurt Germany medieval buildings"
+                        f"{city_clean} {activity} {key_concepts.get('category', '')}",  # "Frankfurt tour historic"
+                        f"{activity} {city_clean} {country_clean}"  # "medieval buildings Frankfurt Germany"
+                    ])
+                    logging.info(f"   🎭 Added activity queries for: {activity}")
+                
+                # 🎯 PRIORITY 3: Category + Location (THEMATIC MATCH)
+                if key_concepts.get('category'):
+                    category = key_concepts['category']
+                    search_queries.extend([
+                        f"{location_base} {category}",  # "Frankfurt Germany museum"
+                        f"{city_clean} {category} architecture",  # "Frankfurt museum architecture"
+                        f"{city_clean} {category} interior"  # "Frankfurt museum interior"
+                    ])
+                    logging.info(f"   📂 Added category queries for: {category}")
+                
+                # 🎯 PRIORITY 4: Visual descriptors + Location (for unique features)
                 if key_concepts.get('visual_descriptors'):
-                    title_keywords.extend(key_concepts['visual_descriptors'][:2])
+                    for visual in key_concepts['visual_descriptors'][:2]:
+                        search_queries.append(f"{location_base} {visual}")
+                        logging.info(f"   🎨 Added visual query: {visual}")
                 
-                # 🎯 PRIORITY 1: Location + Landmark + Activity (MOST SPECIFIC)
-                if location_specific and key_concepts['landmark'] and key_concepts['activity_type']:
-                    search_queries.extend([
-                        f"{location_specific} {key_concepts['landmark']} {key_concepts['activity_type']}",
-                        f"{key_concepts['landmark']} {location_specific}",
-                        f"{key_concepts['landmark']} in {location_specific}"
-                    ])
-                elif location_specific and key_concepts['landmark']:
-                    search_queries.extend([
-                        f"{location_specific} {key_concepts['landmark']}",
-                        f"{key_concepts['landmark']} {location_specific}",
-                        f"{key_concepts['landmark']} in {location_specific}"
-                    ])
-                
-                # 🎯 PRIORITY 2: Location + Activity Type + Visual
-                if location_specific and key_concepts['activity_type']:
-                    if key_concepts.get('visual_descriptors'):
-                        visual = key_concepts['visual_descriptors'][0]
-                        search_queries.append(f"{location_specific} {key_concepts['activity_type']} {visual}")
-                    search_queries.extend([
-                        f"{location_specific} {key_concepts['activity_type']}",
-                        f"{key_concepts['activity_type']} in {location_specific}"
-                    ])
-                
-                # 🎯 PRIORITY 3: Location + Category + Visual
-                if location_specific and key_concepts['category']:
-                    if key_concepts.get('visual_descriptors'):
-                        visual = key_concepts['visual_descriptors'][0]
-                        search_queries.append(f"{location_specific} {key_concepts['category']} {visual}")
-                    search_queries.extend([
-                        f"{location_specific} {key_concepts['category']}",
-                        f"{key_concepts['category']} in {location_specific}"
-                    ])
-                
-                # 🎯 PRIORITY 4: All keywords combined
-                if len(title_keywords) >= 2 and location_specific:
-                    combined = " ".join(title_keywords[:3])
-                    search_queries.append(f"{location_specific} {combined}")
-                
-                # 🎯 PRIORITY 5: Landmark + Tourism keywords (ENHANCE RELEVANCE)
-                if key_concepts['landmark']:
-                    search_queries.extend([
-                        f"{key_concepts['landmark']} landmark tourism",
-                        f"{key_concepts['landmark']} travel photography",
-                        f"{key_concepts['landmark']} tourist attraction"
-                    ])
-                    if key_concepts.get('visual_descriptors'):
-                        for visual_desc in key_concepts['visual_descriptors'][:2]:
-                            search_queries.append(f"{key_concepts['landmark']} {visual_desc}")
-                
-                # 🎯 PRIORITY 6: Activity + Tourism keywords
-                if key_concepts['activity_type']:
-                    search_queries.extend([
-                        f"{key_concepts['activity_type']} tourism",
-                        f"{key_concepts['activity_type']} travel"
-                    ])
-                
-                # 🎯 PRIORITY 7: Original title + tourism keywords
+                # 🎯 PRIORITY 5: Generic city queries (SAFE FALLBACK - always shows the city)
                 search_queries.extend([
-                    f"{title_clean} {location_specific} landmark",
-                    f"{title_clean} {location_specific} tourism",
-                    f"{title_clean} {location_specific}",
-                    f"{title_clean} travel photography"
+                    f"{location_base} skyline",  # "Frankfurt Germany skyline"
+                    f"{location_base} cityscape",  # "Frankfurt Germany cityscape"
+                    f"{location_base} architecture",  # "Frankfurt Germany architecture"
+                    f"{city_clean} {country_clean} landmark"  # "Frankfurt Germany landmark"
                 ])
+                
+                # 🚫 CRITICAL: Remove any query that doesn't contain the city name
+                # This prevents showing Paris, London, etc. for Frankfurt activities
+                search_queries = [q for q in search_queries if city_clean.lower() in q.lower()]
                 
                 # Remove duplicates while preserving order
                 search_queries = list(dict.fromkeys(search_queries))
+                
+                logging.info(f"   📝 Generated {len(search_queries)} STRICT geographical queries")
+                logging.info(f"   🔝 Top queries: {search_queries[:3]}")
                 
                 logging.info(f"🔍 ENHANCED Unsplash search for '{activity_title}'")
                 logging.info(f"   Landmark: {key_concepts['landmark']}")
