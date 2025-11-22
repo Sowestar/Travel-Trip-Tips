@@ -338,31 +338,40 @@ class ImageSearchEngine:
         return list(dict.fromkeys(keywords))
     
     def _build_queries(self, city: str, country: str, keywords: List[str]) -> List[str]:
-        """Construit des requêtes SIMPLES et PRÉCISES"""
+        """Construit des requêtes ULTRA-SPÉCIFIQUES avec multiple variations"""
         queries = []
         base = f"{city} {country}"
         
         # RÈGLE ABSOLUE : Toujours inclure ville + pays
         
-        # Query 1: Base + premier mot-clé spécifique
+        # Query 1-3: Base + mots-clés spécifiques (combinaisons)
         if keywords:
-            queries.append(f"{base} {keywords[0]}")
+            # Très spécifique
+            queries.append(f"{base} {keywords[0]} authentic")
+            if len(keywords) >= 2:
+                queries.append(f"{base} {keywords[0]} {keywords[1]}")
+                queries.append(f"{city} {keywords[0]} {keywords[1]} {country}")
+            else:
+                queries.append(f"{base} {keywords[0]}")
         
-        # Query 2: Base + deux mots-clés
-        if len(keywords) >= 2:
-            queries.append(f"{base} {keywords[0]} {keywords[1]}")
+        # Query 4-6: Variations avec "inside", "interior", "exterior"
+        if keywords and keywords[0] in ['museum', 'musée', 'gallery']:
+            queries.append(f"{base} museum interior")
+            queries.append(f"{city} art gallery")
+        elif keywords and keywords[0] in ['park', 'garden', 'botanical']:
+            queries.append(f"{base} botanical garden")
+            queries.append(f"{city} park green")
+        elif keywords and keywords[0] in ['restaurant', 'cafe', 'bistro', 'food']:
+            queries.append(f"{base} local food")
+            queries.append(f"{city} restaurant interior")
         
-        # Query 3: Base + catégorie générique
-        queries.append(f"{base} landmark")
+        # Query 7-9: Landmarks et architecture spécifique
+        queries.append(f"{base} landmark building")
+        queries.append(f"{base} famous place")
+        queries.append(f"{base} city view")
+        
+        # Query 10: Ville + pays + tourism (fallback)
         queries.append(f"{base} tourism")
-        queries.append(f"{base} architecture")
-        
-        # Query 4: Ville seule + mot-clé (si pas de résultats)
-        if keywords:
-            queries.append(f"{city} {keywords[0]}")
-        
-        # Query 5: Fallback minimal
-        queries.append(f"{base}")
         
         return queries
 
