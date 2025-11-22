@@ -69,13 +69,13 @@ class DirectUnsplash:
                         params={
                             "client_id": self.access_key,
                             "query": query,
-                            "per_page": 30,  # Augmenté de 20 à 30 pour plus de choix
+                            "per_page": 15,  # Réduit à 15 pour RAPIDITÉ
                             "page": page,
                             "orientation": "landscape",
                             "content_filter": "high",
                             "order_by": "relevance"
                         },
-                        timeout=10.0
+                        timeout=8.0  # Réduit à 8s
                     )
                     
                     if response.status_code != 200:
