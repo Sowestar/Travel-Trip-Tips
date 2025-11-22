@@ -1588,8 +1588,9 @@ class UnsplashService:
 
 unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
 
-# 📸 SOLUTION FINALE : Images HARDCODÉES (pas d'API, 100% fiable)
-# Pas besoin d'instanciation - classe statique
+# 🎯 SOLUTION FINALE : Unsplash DIRECT avec clé API utilisateur
+UNSPLASH_API_KEY = "vXUgRK_aBwljn2WHSbll0MM2K8ya2rOo97FYhE6xbOg"
+direct_unsplash = DirectUnsplash(UNSPLASH_API_KEY)
 enhanced_image_search = EnhancedImageSearch(unsplash_service)
 
 # Authentication utilities
