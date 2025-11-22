@@ -1783,6 +1783,20 @@ async def analyze_user_preferences(user_session: str):
 async def root():
     return {"message": "Bienvenue sur TRIPTEASE - Votre guide de voyage personnalisé"}
 
+@api_router.get("/health")
+async def health_check():
+    """Health check endpoint"""
+    return {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
+
+@api_router.get("/image-cache/stats")
+async def get_cache_stats():
+    """Statistiques du cache d'images"""
+    stats = await image_cache.get_stats()
+    return {
+        "status": "success",
+        "cache_stats": stats
+    }
+
 # AdSense Configuration
 @api_router.get("/premium/categories")
 async def get_premium_categories():
