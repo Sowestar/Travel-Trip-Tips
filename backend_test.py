@@ -6323,6 +6323,11 @@ if __name__ == "__main__":
         sys.exit(main_review())
     elif len(sys.argv) > 1 and sys.argv[1] == "v2_corrections":
         sys.exit(main_v2_corrections())
+    elif len(sys.argv) > 1 and sys.argv[1] == "direct_unsplash":
+        # Run Direct Unsplash tests as requested in review
+        direct_tester = DirectUnsplashTester()
+        success = direct_tester.run_direct_unsplash_tests()
+        sys.exit(0 if success else 1)
     else:
         # Initialize TTT System Tester
         ttt_tester = TTTSystemTester()
