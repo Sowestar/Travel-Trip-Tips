@@ -4327,26 +4327,26 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     images = [image_url]
                     logging.info(f"✅ SIMPLE ENGINE SUCCESS for '{activity_data['title'][:40]}'")
                 
-                # 3️⃣ PRIORITY 3: Handle search errors or No Result (use V2 Fallback)
+                # 3️⃣ PRIORITY 3: Handle search errors or No Result (use SIMPLE Fallback)
                 elif isinstance(image_result, Exception) or image_result is None:
                     if isinstance(image_result, Exception):
-                        logging.warning(f"⚠️ V2 Engine failed for '{activity_data['title']}': {image_result}")
+                        logging.warning(f"⚠️ SIMPLE Engine failed for '{activity_data['title']}': {image_result}")
                     else:
-                        logging.warning(f"⚠️ V2 Engine returned None for '{activity_data['title']}'")
+                        logging.warning(f"⚠️ SIMPLE Engine returned None for '{activity_data['title']}'")
                     
-                    # 🎨 USE V2 FALLBACK PROVIDER - Generic safe images
-                    category = activity_data.get('category', 'default')
-                    image_url = FallbackImageProvider.get_fallback(category, diversity_index=i)
+                    # 🎯 USE SIMPLE FALLBACK - Basé sur le titre
+                    title = activity_data.get('title', '')
+                    image_url = SimpleFallbackProvider.get(title, diversity_index=i)
                     images = [image_url]
-                    logging.info(f"🔄 Using V2 FALLBACK ({category}) for activity {i}")
+                    logging.info(f"🔄 Using SIMPLE FALLBACK for activity {i}")
                 
-                # 4️⃣ PRIORITY 4: No result at all (fallback V2)
+                # 4️⃣ PRIORITY 4: No result at all (fallback SIMPLE)
                 else:
-                    logging.warning(f"⚠️ No images returned for '{activity_data['title']}', using V2 fallback")
+                    logging.warning(f"⚠️ No images returned for '{activity_data['title']}', using SIMPLE fallback")
                     
-                    # 🎨 USE V2 FALLBACK PROVIDER - Generic safe images
-                    category = activity_data.get('category', 'default')
-                    image_url = FallbackImageProvider.get_fallback(category, diversity_index=i)
+                    # 🎯 USE SIMPLE FALLBACK
+                    title = activity_data.get('title', '')
+                    image_url = SimpleFallbackProvider.get(title, diversity_index=i)
                     images = [image_url]
                 
                 # 🚀 Optimized link generation (no external calls)
