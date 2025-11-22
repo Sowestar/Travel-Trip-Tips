@@ -143,14 +143,15 @@ class ImageValidator:
             score += 15  # Augmenté de 10 → 15
             reasons.append("photographer_location_match")
         
-        # 🎯 SCORE MINIMUM : 40 points requis (augmenté pour FORCER la pertinence)
-        # Exemples requis :
-        # - Pays + catégorie : 30 + 25 = 55 ✓
-        # - Ville seule : 70 ✓
+        # 🎯 SCORE MINIMUM : 30 points requis (ÉQUILIBRÉ entre pertinence et disponibilité)
+        # Exemples acceptés :
+        # - Pays + catégorie : 30 + 25 = 55 ✓✓ (excellent)
+        # - Ville seule : 70 ✓✓✓ (parfait)
         # - Catégorie seule : 25 ✗ (trop faible, rejeté)
-        if score < 40:
-            logger.warning(f"      🚫 REJECTED: score {score} < minimum 40")
-            return False, f"insufficient_score_{score}_minimum_40", score
+        # - Catégorie + photographe : 25 + 15 = 40 ✓ (acceptable)
+        if score < 30:
+            logger.warning(f"      🚫 REJECTED: score {score} < minimum 30")
+            return False, f"insufficient_score_{score}_minimum_30", score
         
         reason = " + ".join(reasons)
         return True, reason, score
