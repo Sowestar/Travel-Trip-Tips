@@ -18,11 +18,12 @@ from emergentintegrations.llm.chat import LlmChat, UserMessage
 from emergentintegrations.payments.stripe.checkout import StripeCheckout, CheckoutSessionResponse, CheckoutStatusResponse, CheckoutSessionRequest
 import httpx
 import json
-# Import du nouveau moteur d'images V2 (désactivé - trop complexe)
+# TOUS LES MOTEURS PRÉCÉDENTS ABANDONNÉS (trop complexes, API limitée)
 # from image_engine_v2 import ImageSearchEngine, FallbackImageProvider, ImageSearchResult
+# from simple_image_engine import SimpleImageEngine, SimpleFallbackProvider
 
-# Import du moteur SIMPLE (basé uniquement sur titre + ville)
-from simple_image_engine import SimpleImageEngine, SimpleFallbackProvider
+# Solution FINALE : Images HARDCODÉES (fiable, rapide, ZÉRO API)
+from hardcoded_images import HardcodedImageProvider
 
 # Google Sheets Analytics imports
 import gspread
