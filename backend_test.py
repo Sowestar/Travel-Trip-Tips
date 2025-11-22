@@ -6535,19 +6535,27 @@ class DirectUnsplashTester:
         print("OBJECTIF: Voir logs DIRECT UNSPLASH et vérifier fonctionnement")
         
         try:
-            # Lire les logs backend
-            result = subprocess.run(
+            # Lire les logs backend (both output and error logs)
+            result_out = subprocess.run(
                 ["tail", "-n", "200", "/var/log/supervisor/backend.out.log"],
                 capture_output=True,
                 text=True,
                 timeout=10
             )
             
-            if result.returncode != 0:
+            result_err = subprocess.run(
+                ["tail", "-n", "200", "/var/log/supervisor/backend.err.log"],
+                capture_output=True,
+                text=True,
+                timeout=10
+            )
+            
+            if result_out.returncode != 0 and result_err.returncode != 0:
                 print("❌ Impossible de lire les logs backend")
                 return False
             
-            logs = result.stdout
+            # Combine both logs
+            logs = result_out.stdout + "\n" + result_err.stdout
             
             # Rechercher les traces DIRECT UNSPLASH
             direct_patterns = [
