@@ -18,12 +18,13 @@ from emergentintegrations.llm.chat import LlmChat, UserMessage
 from emergentintegrations.payments.stripe.checkout import StripeCheckout, CheckoutSessionResponse, CheckoutStatusResponse, CheckoutSessionRequest
 import httpx
 import json
-# TOUS LES MOTEURS PRÉCÉDENTS ABANDONNÉS (trop complexes, API limitée)
+# TOUS LES MOTEURS PRÉCÉDENTS ABANDONNÉS (trop complexes)
 # from image_engine_v2 import ImageSearchEngine, FallbackImageProvider, ImageSearchResult
 # from simple_image_engine import SimpleImageEngine, SimpleFallbackProvider
+# from hardcoded_images import HardcodedImageProvider
 
-# Solution FINALE : Images HARDCODÉES (fiable, rapide, ZÉRO API)
-from hardcoded_images import HardcodedImageProvider
+# SOLUTION FINALE : Unsplash DIRECT avec clé API utilisateur
+from direct_unsplash import DirectUnsplash, get_fallback
 
 # Google Sheets Analytics imports
 import gspread
