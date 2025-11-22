@@ -74,7 +74,7 @@ class DirectUnsplash:
                         params={
                             "client_id": self.access_key,
                             "query": query,
-                            "per_page": 20,
+                            "per_page": 30,  # Augmenté de 20 à 30 pour plus de choix
                             "page": page,
                             "orientation": "landscape",
                             "content_filter": "high",
