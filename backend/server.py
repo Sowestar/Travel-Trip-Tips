@@ -4118,11 +4118,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
         logging.info(f"🚀 Starting optimized parallel processing for {len(ai_data.get('activities', []))} activities")
         start_time = time.time()
         
-        # Préparer les tâches de traitement en parallèle avec le nouveau moteur V2
+        # Préparer les tâches avec le moteur SIMPLE (titre + ville uniquement)
         async def process_activity_with_image(i, activity_data):
-            """🎨 Process activity with NEW IMAGE ENGINE V2 - ULTRA-STRICT validation"""
+            """🎯 Process activity with SIMPLE ENGINE - Titre + Ville seulement"""
             try:
-                # Remove AI-provided image_url to force new V2 engine
+                # Remove AI-provided image_url to force new engine
                 if "image_url" in activity_data:
                     del activity_data["image_url"]
                 
@@ -4131,22 +4131,12 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 if distance > max_distance:
                     return None
                 
-                # 🎨 NEW IMAGE ENGINE V2 - Extraction géographique précise
-                destination_parts = request.destination.split(",")
-                city = destination_parts[0].strip()
-                country = destination_parts[1].strip() if len(destination_parts) > 1 else ""
+                logging.info(f"🎯 Using SIMPLE ENGINE for activity {i}: {activity_data.get('title', '')[:50]}")
                 
-                # Extraire la catégorie
-                category = activity_data.get("category", "")
-                
-                logging.info(f"🎨 Using IMAGE ENGINE V2 for activity {i}: {activity_data.get('title', '')[:50]}")
-                
-                # Lancer la recherche avec le nouveau moteur V2
-                image_search_task = image_search_engine_v2.search(
-                    city=city,
-                    country=country,
+                # Lancer la recherche avec le moteur SIMPLE
+                image_search_task = simple_image_engine.search(
                     activity_title=activity_data["title"],
-                    activity_category=category,
+                    city=request.destination,
                     diversity_index=i
                 )
                 
@@ -4157,7 +4147,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     'distance': distance
                 }
             except Exception as e:
-                logging.error(f"❌ Error preparing activity {i} with V2 engine: {e}")
+                logging.error(f"❌ Error preparing activity {i} with SIMPLE engine: {e}")
                 return None
         
         # 🚀 Phase 1: Préparer toutes les tâches en parallèle
