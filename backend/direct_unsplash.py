@@ -103,8 +103,48 @@ class DirectUnsplash:
                     logger.error(f"      ❌ Exception: {e}")
                     continue
         
-        # Si tout échoue
-        logger.warning(f"   ⚠️  NO IMAGE FOUND")
+        # Si les 3 requêtes échouent, essayer une requête TRÈS GÉNÉRIQUE mais qui retourne toujours quelque chose
+        logger.warning(f"   ⚠️  Specific queries failed, trying generic fallback")
+        
+        try:
+            # Requête ultra-générique qui retourne TOUJOURS des résultats
+            generic_query = f"{city_name} tourism"
+            logger.info(f"   🔍 GENERIC: '{generic_query}'")
+            
+            page = (diversity_index % 3) + 1
+            
+            response = await client.get(
+                f"{self.base_url}/search/photos",
+                params={
+                    "client_id": self.access_key,
+                    "query": generic_query,
+                    "per_page": 20,
+                    "page": page,
+                    "orientation": "landscape",
+                    "content_filter": "high",
+                    "order_by": "relevance"
+                },
+                timeout=10.0
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                results = data.get('results', [])
+                
+                if results:
+                    result_index = diversity_index % min(len(results), 10)
+                    selected = results[result_index]
+                    image_url = f"{selected['urls']['regular']}?w=800&q=80&fm=jpg&fit=crop"
+                    photo_id = selected.get('id', 'unknown')
+                    
+                    logger.info(f"      ✅ Generic fallback: {photo_id}")
+                    return image_url
+        
+        except Exception as e:
+            logger.error(f"      ❌ Generic fallback failed: {e}")
+        
+        # DERNIER RECOURS : Retourner None seulement si VRAIMENT tout a échoué
+        logger.error(f"   ❌ COMPLETE FAILURE - NO IMAGE FOUND")
         return None
     
     def _clean_title(self, title: str) -> str:
