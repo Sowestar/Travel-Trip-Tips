@@ -23,8 +23,9 @@ import json
 # from simple_image_engine import SimpleImageEngine, SimpleFallbackProvider
 # from hardcoded_images import HardcodedImageProvider
 
-# SOLUTION FINALE : Unsplash DIRECT avec clé API utilisateur (ZÉRO fallback)
+# SOLUTION FINALE : Unsplash DIRECT avec clé API utilisateur + CACHE
 from direct_unsplash import DirectUnsplash
+from image_cache import ImageCache
 
 # Google Sheets Analytics imports
 import gspread
