@@ -4330,11 +4330,35 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     images = [image_url]
                     logging.info(f"✅ DIRECT UNSPLASH SUCCESS for '{activity_data['title'][:40]}'")
                 
-                # 3️⃣ FALLBACK: Si Unsplash échoue
+                # 3️⃣ SI UNSPLASH ÉCHOUE : Retenter avec requête plus générique
                 else:
-                    logging.warning(f"⚠️ Unsplash failed, using fallback")
-                    image_url = get_fallback(activity_data['title'], diversity_index=i)
-                    images = [image_url]
+                    logging.warning(f"⚠️ Unsplash returned None, forcing generic search")
+                    
+                    # FORCER une nouvelle recherche Unsplash avec la ville seulement
+                    city_name = request.destination.split(",")[0].strip()
+                    
+                    # Créer une tâche async pour la recherche générique
+                    async def retry_generic():
+                        try:
+                            return await direct_unsplash.search(
+                                activity_title=f"{city_name} landmark",
+                                city=request.destination,
+                                diversity_index=i
+                            )
+                        except Exception as e:
+                            logging.error(f"❌ Retry failed: {e}")
+                            # DERNIER RECOURS : Image voyage générique de Unsplash
+                            return f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80&v={i}"
+                    
+                    retry_result = await retry_generic()
+                    if retry_result:
+                        image_url = retry_result
+                        images = [image_url]
+                        logging.info(f"✅ FORCED GENERIC UNSPLASH for activity {i}")
+                    else:
+                        # Vraiment dernier recours
+                        image_url = f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80&v={i}"
+                        images = [image_url]
                 
                 # 🚀 Optimized link generation (no external calls)
                 activity_title_encoded = activity_data["title"].replace(" ", "%20")
