@@ -4121,9 +4121,9 @@ async def generate_activities(request: GenerateActivitiesRequest):
         logging.info(f"🚀 Starting optimized parallel processing for {len(ai_data.get('activities', []))} activities")
         start_time = time.time()
         
-        # SOLUTION FINALE : Images HARDCODÉES (pas de requête API, instantané)
+        # 🎯 SOLUTION FINALE : Unsplash DIRECT avec recherche simple
         async def process_activity_with_image(i, activity_data):
-            """📸 HARDCODED IMAGES - Solution finale et fiable"""
+            """🎯 DIRECT UNSPLASH - Recherche simple et directe"""
             try:
                 # Remove AI-provided image_url
                 if "image_url" in activity_data:
@@ -4134,22 +4134,23 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 if distance > max_distance:
                     return None
                 
-                logging.info(f"📸 HARDCODED IMAGE for activity {i}: {activity_data.get('title', '')[:50]}")
+                logging.info(f"🎯 DIRECT UNSPLASH for activity {i}: {activity_data.get('title', '')[:50]}")
                 
-                # Obtenir l'image HARDCODÉE (instantané, pas d'async)
-                image_url = HardcodedImageProvider.get_image(
+                # Recherche DIRECTE sur Unsplash
+                image_search_task = direct_unsplash.search(
                     activity_title=activity_data["title"],
+                    city=request.destination,
                     diversity_index=i
                 )
                 
                 return {
                     'index': i,
                     'activity_data': activity_data,
-                    'image_task': image_url,  # Déjà l'URL finale
+                    'image_task': image_search_task,
                     'distance': distance
                 }
             except Exception as e:
-                logging.error(f"❌ Error with HARDCODED image for activity {i}: {e}")
+                logging.error(f"❌ Error with DIRECT UNSPLASH for activity {i}: {e}")
                 return None
         
         # 🚀 Phase 1: Préparer toutes les tâches en parallèle
