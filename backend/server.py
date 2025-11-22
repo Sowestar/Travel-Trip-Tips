@@ -4347,7 +4347,19 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 elif isinstance(image_result, str) and len(image_result) > 0:
                     image_url = image_result
                     images = [image_url]
-                    logging.info(f"✅ DIRECT UNSPLASH SUCCESS for '{activity_data['title'][:40]}'")
+                    
+                    # 💾 METTRE EN CACHE si c'est une nouvelle image
+                    if prepared_activity.get('needs_caching'):
+                        asyncio.create_task(
+                            image_cache.set(
+                                activity_data['title'],
+                                request.destination,
+                                image_url
+                            )
+                        )
+                        logging.info(f"✅ UNSPLASH + CACHED for '{activity_data['title'][:40]}'")
+                    else:
+                        logging.info(f"✅ FROM CACHE for '{activity_data['title'][:40]}'")
                 
                 # 3️⃣ SI UNSPLASH ÉCHOUE : Retenter avec requête ULTRA-GÉNÉRIQUE
                 else:
