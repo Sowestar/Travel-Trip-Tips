@@ -214,10 +214,10 @@ class ImageSearchEngine:
         queries = self._build_queries(city, country, keywords)
         logger.info(f"   📝 Generated {len(queries)} queries")
         
-        # Tenter chaque requête
-        async with httpx.AsyncClient(timeout=httpx.Timeout(15.0)) as client:
-            for i, query in enumerate(queries[:5]):  # Max 5 tentatives
-                logger.info(f"\n   🔍 Query {i+1}: '{query}'")
+        # Tenter chaque requête avec plus d'insistance
+        async with httpx.AsyncClient(timeout=httpx.Timeout(20.0)) as client:
+            for i, query in enumerate(queries[:10]):  # Max 10 tentatives (augmenté de 5)
+                logger.info(f"\n   🔍 Query {i+1}/{len(queries[:10])}: '{query}'")
                 
                 try:
                     # Calculer la page basée sur diversity_index
@@ -228,13 +228,13 @@ class ImageSearchEngine:
                         params={
                             "client_id": self.access_key,
                             "query": query,
-                            "per_page": 15,
+                            "per_page": 25,  # Augmenté de 15 à 25 pour plus de choix
                             "page": page,
                             "orientation": "landscape",
                             "content_filter": "high",
                             "order_by": "relevance"
                         },
-                        timeout=10.0
+                        timeout=15.0  # Augmenté de 10 à 15
                     )
                     
                     if response.status_code != 200:
