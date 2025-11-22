@@ -4313,7 +4313,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 activity_data = activity_info['data']
                 distance = activity_info['distance']
                 
-                # 📸 PIPELINE HARDCODED IMAGES - Simple et fiable
+                # 🎯 PIPELINE DIRECT UNSPLASH - Simple et pertinent
                 images = []
                 image_url = None
                 
@@ -4324,16 +4324,16 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     images = [partner_image]
                     logging.info(f"✅ Using PARTNER image for '{activity_data['title'][:40]}'")
                 
-                # 2️⃣ PRIORITY 2: Hardcoded image (déjà l'URL finale)
+                # 2️⃣ PRIORITY 2: Direct Unsplash result (string URL)
                 elif isinstance(image_result, str) and len(image_result) > 0:
                     image_url = image_result
                     images = [image_url]
-                    logging.info(f"✅ HARDCODED IMAGE for '{activity_data['title'][:40]}'")
+                    logging.info(f"✅ DIRECT UNSPLASH SUCCESS for '{activity_data['title'][:40]}'")
                 
-                # 3️⃣ FALLBACK: Si tout échoue (rare)
+                # 3️⃣ FALLBACK: Si Unsplash échoue
                 else:
-                    logging.warning(f"⚠️ Getting default hardcoded image")
-                    image_url = HardcodedImageProvider.get_image('default', diversity_index=i)
+                    logging.warning(f"⚠️ Unsplash failed, using fallback")
+                    image_url = get_fallback(activity_data['title'], diversity_index=i)
                     images = [image_url]
                 
                 # 🚀 Optimized link generation (no external calls)
