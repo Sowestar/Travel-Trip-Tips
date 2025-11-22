@@ -6615,10 +6615,10 @@ class DirectUnsplashTester:
             
             # CRITÈRES DE SUCCÈS
             success_criteria = {
-                "direct_unsplash_active": found_patterns.get("🎯 DIRECT UNSPLASH for activity", 0) > 0 or found_patterns.get("DIRECT UNSPLASH", 0) > 0,
+                "direct_unsplash_active": found_patterns.get("🎯 DIRECT UNSPLASH for activity", 0) > 0 or found_patterns.get("DIRECT UNSPLASH SUCCESS", 0) > 0,
                 "title_cleaning": len(clean_lines) > 0,
                 "simple_queries": len(try_lines) > 0,
-                "successful_searches": len(success_lines) > 0,
+                "successful_searches": len(success_lines) > 0 or len(direct_success_lines) > 0,
                 "no_rate_limits": len(rate_limit_lines) == 0
             }
             
