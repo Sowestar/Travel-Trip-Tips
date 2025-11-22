@@ -1587,8 +1587,8 @@ class UnsplashService:
 
 unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
 
-# 🎨 Moteur d'images SIMPLE - Basé uniquement sur TITRE + VILLE
-simple_image_engine = SimpleImageEngine(os.environ.get('UNSPLASH_ACCESS_KEY'))
+# 📸 SOLUTION FINALE : Images HARDCODÉES (pas d'API, 100% fiable)
+# Pas besoin d'instanciation - classe statique
 enhanced_image_search = EnhancedImageSearch(unsplash_service)
 
 # Authentication utilities
