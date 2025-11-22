@@ -520,9 +520,7 @@
 
 ## test_plan:
   current_focus:
-    - "Autocomplete - Traductions enrichies multilingues"
-    - "TTT Community Blog - Published Posts API"
-    - "TTT Community Blog - Article by ID with Translation"
+    - "Direct Unsplash System - ULTRA-SIMPLE avec clé API utilisateur"
   stuck_tasks:
     - "Autocomplete - Traductions enrichies multilingues"
     - "TTT Community Blog - Published Posts API"
