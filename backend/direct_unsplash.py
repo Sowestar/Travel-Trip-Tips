@@ -46,11 +46,16 @@ class DirectUnsplash:
         clean_title = self._clean_title(activity_title)
         city_name = city.split(",")[0].strip()
         
-        # Construire les requêtes (SIMPLES)
+        # Construire BEAUCOUP de requêtes pour maximiser les chances
         queries = [
-            f"{clean_title} {city_name}",  # Ex: "Tour Eiffel Paris"
-            f"{clean_title}",               # Ex: "Tour Eiffel"
-            f"{city_name} {clean_title}"   # Ex: "Paris Tour Eiffel"
+            f"{clean_title} {city_name}",      # Ex: "Tour Eiffel Paris"
+            f"{clean_title}",                   # Ex: "Tour Eiffel"
+            f"{city_name} {clean_title}",      # Ex: "Paris Tour Eiffel"
+            f"{clean_title} tourism",           # Ex: "Tour Eiffel tourism"
+            f"{clean_title} travel",            # Ex: "Tour Eiffel travel"
+            f"{city_name} attraction",          # Ex: "Paris attraction"
+            f"{city_name} landmark",            # Ex: "Paris landmark"
+            f"{city_name} tourism"              # Ex: "Paris tourism"
         ]
         
         logger.info(f"   Queries: {queries}")
