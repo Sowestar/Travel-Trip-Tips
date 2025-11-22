@@ -382,42 +382,43 @@ class ImageSearchEngine:
 class FallbackImageProvider:
     """Fournit des images génériques SÛRES par catégorie avec DIVERSITÉ"""
     
-    # Images génériques neutres (PAS de monuments spécifiques) - MULTIPLES par catégorie
+    # Images génériques 100% NEUTRES (ZÉRO monument/ville spécifique) - MULTIPLES par catégorie
+    # ⚠️ CRITIQUE : AUCUNE image ne doit montrer un landmark identifiable d'une ville
     SAFE_GENERIC_IMAGES = {
         'museum': [
-            'https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=800&q=80',  # Museum interior 1
-            'https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=800&q=80',  # Museum interior 2
-            'https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=800&q=80',  # Art gallery
+            'https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=800&q=80',  # Museum interior neutral 1
+            'https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=800&q=80',  # Museum interior neutral 2
+            'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=800&q=80',  # Art gallery neutral 3
         ],
         'nature': [
-            'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',  # Park 1
-            'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=800&q=80',  # Park 2
-            'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=800&q=80',  # Garden
+            'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',  # Park path 1
+            'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=800&q=80',  # Forest path 2
+            'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800&q=80',  # Nature greenery 3
         ],
         'gastronomie': [
-            'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',  # Restaurant 1
-            'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',  # Restaurant 2
-            'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',  # Restaurant 3
+            'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',  # Restaurant interior 1
+            'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',  # Restaurant table 2
+            'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=800&q=80',  # Food plate 3
         ],
         'culture': [
-            'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80',  # City 1
-            'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&q=80',  # City 2
-            'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80',  # City 3
+            'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&q=80',  # Books/culture 1
+            'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80',  # Art/culture 2
+            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80',  # Cultural generic 3
         ],
         'architecture': [
-            'https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&q=80',  # Building 1
-            'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=800&q=80',  # Building 2
-            'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80',  # Building 3
+            'https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&q=80',  # Modern building generic 1
+            'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=800&q=80',  # Building detail 2
+            'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80',  # Architecture abstract 3
         ],
         'history': [
-            'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&q=80',  # Historic 1
-            'https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=800&q=80',  # Historic 2
-            'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=800&q=80',  # Historic 3
+            'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=80',  # Old book history 1
+            'https://images.unsplash.com/photo-1495001258031-d1b407bc1776?w=800&q=80',  # History artifacts 2
+            'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80',  # Historical generic 3
         ],
         'default': [
-            'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',  # Travel 1
-            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',  # Travel 2
-            'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80',  # Travel 3
+            'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',  # Travel map 1
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',  # Travel compass 2
+            'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80',  # Travel camera 3
         ]
     }
     
