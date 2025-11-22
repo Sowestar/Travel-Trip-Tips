@@ -4330,34 +4330,44 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     images = [image_url]
                     logging.info(f"✅ DIRECT UNSPLASH SUCCESS for '{activity_data['title'][:40]}'")
                 
-                # 3️⃣ SI UNSPLASH ÉCHOUE : Retenter avec requête plus générique
+                # 3️⃣ SI UNSPLASH ÉCHOUE : Retenter avec requête ULTRA-GÉNÉRIQUE
                 else:
-                    logging.warning(f"⚠️ Unsplash returned None, forcing generic search")
+                    logging.warning(f"⚠️ Unsplash returned None, FORCING with city name")
                     
-                    # FORCER une nouvelle recherche Unsplash avec la ville seulement
+                    # FORCER une recherche Unsplash avec seulement la ville
                     city_name = request.destination.split(",")[0].strip()
                     
-                    # Créer une tâche async pour la recherche générique
-                    async def retry_generic():
+                    # Essayer plusieurs requêtes génériques jusqu'à trouver quelque chose
+                    generic_queries = [
+                        f"{city_name} tourism",
+                        f"{city_name} city",
+                        f"{city_name} skyline",
+                        f"{city_name}",
+                        "travel destination"  # Dernier recours absolu
+                    ]
+                    
+                    forced_result = None
+                    for gq in generic_queries:
                         try:
-                            return await direct_unsplash.search(
-                                activity_title=f"{city_name} landmark",
+                            forced_result = await direct_unsplash.search(
+                                activity_title=gq,
                                 city=request.destination,
                                 diversity_index=i
                             )
+                            if forced_result:
+                                logging.info(f"✅ FORCED UNSPLASH with '{gq}' for activity {i}")
+                                break
                         except Exception as e:
-                            logging.error(f"❌ Retry failed: {e}")
-                            # DERNIER RECOURS : Image voyage générique de Unsplash
-                            return f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80&v={i}"
+                            logging.error(f"❌ Force attempt '{gq}' failed: {e}")
+                            continue
                     
-                    retry_result = await retry_generic()
-                    if retry_result:
-                        image_url = retry_result
+                    if forced_result:
+                        image_url = forced_result
                         images = [image_url]
-                        logging.info(f"✅ FORCED GENERIC UNSPLASH for activity {i}")
                     else:
-                        # Vraiment dernier recours
-                        image_url = f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80&v={i}"
+                        logging.error(f"❌ COMPLETE FAILURE - Using absolute last resort")
+                        # Vraiment dernier recours : recherche 'travel' sur Unsplash
+                        image_url = f"https://source.unsplash.com/800x600/?travel,destination&sig={i}"
                         images = [image_url]
                 
                 # 🚀 Optimized link generation (no external calls)
