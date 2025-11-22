@@ -6584,7 +6584,7 @@ class DirectUnsplashTester:
                     print(f"      🧹 {line.strip()}")
             
             # Rechercher les requêtes simples
-            try_lines = [line for line in log_lines if "Try 1:" in line]
+            try_lines = [line for line in log_lines if "🔍 Try 1:" in line]
             if try_lines:
                 print(f"   ✅ Found simple queries: {len(try_lines)} occurrences")
                 for line in try_lines[:3]:
@@ -6596,6 +6596,13 @@ class DirectUnsplashTester:
                 print(f"   ✅ Found successful searches: {len(success_lines)} occurrences")
                 for line in success_lines[:3]:
                     print(f"      🎯 {line.strip()}")
+            
+            # Rechercher les succès DIRECT UNSPLASH
+            direct_success_lines = [line for line in log_lines if "DIRECT UNSPLASH SUCCESS" in line]
+            if direct_success_lines:
+                print(f"   ✅ Found DIRECT UNSPLASH SUCCESS: {len(direct_success_lines)} occurrences")
+                for line in direct_success_lines[:3]:
+                    print(f"      🎉 {line.strip()}")
             
             # Rechercher les erreurs de rate limit
             rate_limit_lines = [line for line in log_lines if "Rate Limit" in line or "HTTP 403" in line]
