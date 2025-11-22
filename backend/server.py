@@ -4290,15 +4290,15 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 'distance': act_info['distance']
             })
         
-        # Exécuter toutes les recherches d'images EN PARALLÈLE avec timeout
+        # Exécuter toutes les recherches d'images EN PARALLÈLE avec timeout TRÈS LONG
         try:
             image_results = await asyncio.wait_for(
                 asyncio.gather(*image_tasks, return_exceptions=True),
-                timeout=15.0  # Augmenté à 15 secondes pour laisser le temps aux requêtes Unsplash
+                timeout=60.0  # AUGMENTÉ à 60 secondes pour laisser VRAIMENT le temps
             )
             logging.info(f"🖼️ All {len(image_results)} images processed in {time.time() - image_start_time:.2f}s")
         except asyncio.TimeoutError:
-            logging.warning("⏰ Image search timeout, using fallback images")
+            logging.error("⏰ Image search TIMEOUT après 60s - utilisation fallback")
             image_results = [f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}" 
                            for _ in image_tasks]
         except Exception as e:
