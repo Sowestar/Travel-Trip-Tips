@@ -180,22 +180,4 @@ class DirectUnsplash:
         return result if result else title
 
 
-# Fallback simple si Unsplash échoue
-FALLBACK_IMAGES = {
-    'default': 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',  # Travel
-    'museum': 'https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=800&q=80',  # Museum
-    'park': 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',  # Park
-    'restaurant': 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',  # Restaurant
-    'cathedral': 'https://images.unsplash.com/photo-1519677100203-a0e668c92439?w=800&q=80',  # Cathedral
-    'river': 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80',  # River
-}
-
-def get_fallback(title: str, diversity_index: int = 0) -> str:
-    """Fallback simple si recherche échoue"""
-    title_lower = title.lower()
-    
-    for key, url in FALLBACK_IMAGES.items():
-        if key in title_lower:
-            return f"{url}&v={diversity_index}"
-    
-    return f"{FALLBACK_IMAGES['default']}&v={diversity_index}"
+# ❌ FALLBACKS SUPPRIMÉS - On force Unsplash dans 100% des cas
