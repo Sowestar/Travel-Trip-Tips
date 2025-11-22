@@ -79,10 +79,27 @@ class ImageValidator:
         score = 0
         reasons = []
         
-        # 🚫 VALIDATION 1: Rejeter si mentionne une autre ville
+        # 🚫 VALIDATION 1: Rejeter si mentionne une autre ville (ULTRA-STRICT)
         for forbidden_city in self.forbidden_cities:
             if forbidden_city in all_text:
+                logger.warning(f"      🚫 REJECTED: mentions forbidden city '{forbidden_city}'")
                 return False, f"mentions_forbidden_city_{forbidden_city}", 0
+        
+        # 🚫 VALIDATION 1B: Rejeter monuments iconiques d'autres villes
+        forbidden_landmarks = [
+            'tower bridge', 'big ben', 'eiffel tower', 'tour eiffel', 'colosseum', 'colosseo',
+            'statue of liberty', 'times square', 'empire state', 'brooklyn bridge',
+            'louvre', 'arc de triomphe', 'notre dame', 'sacre coeur',
+            'sagrada familia', 'park güell', 'ramblas',
+            'duomo', 'trevi fountain', 'spanish steps',
+            'brandenburg gate', 'reichstag', 'fernsehturm',
+            'acropolis', 'parthenon', 'red square', 'kremlin'
+        ]
+        
+        for landmark in forbidden_landmarks:
+            if landmark in all_text:
+                logger.warning(f"      🚫 REJECTED: mentions forbidden landmark '{landmark}'")
+                return False, f"mentions_forbidden_landmark_{landmark}", 0
         
         # 🚫 VALIDATION 2: Rejeter si mots-clés interdits pour ville urbaine
         if activity_category in ['culture', 'gastronomie', 'museum']:
