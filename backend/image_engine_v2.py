@@ -143,11 +143,14 @@ class ImageValidator:
             score += 15  # Augmenté de 10 → 15
             reasons.append("photographer_location_match")
         
-        # 🎯 SCORE MINIMUM : 25 points requis (réduit de 50 pour accepter images génériques pertinentes)
-        # Exemples acceptés : intérieur musée sans ville (0 geo + 25 category = 25 ✓)
-        #                     restaurant sans ville (0 geo + 25 category = 25 ✓)
-        if score < 25:
-            return False, f"insufficient_score_{score}_minimum_25", score
+        # 🎯 SCORE MINIMUM : 40 points requis (augmenté pour FORCER la pertinence)
+        # Exemples requis :
+        # - Pays + catégorie : 30 + 25 = 55 ✓
+        # - Ville seule : 70 ✓
+        # - Catégorie seule : 25 ✗ (trop faible, rejeté)
+        if score < 40:
+            logger.warning(f"      🚫 REJECTED: score {score} < minimum 40")
+            return False, f"insufficient_score_{score}_minimum_40", score
         
         reason = " + ".join(reasons)
         return True, reason, score
