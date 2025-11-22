@@ -18,8 +18,11 @@ from emergentintegrations.llm.chat import LlmChat, UserMessage
 from emergentintegrations.payments.stripe.checkout import StripeCheckout, CheckoutSessionResponse, CheckoutStatusResponse, CheckoutSessionRequest
 import httpx
 import json
-# Import du nouveau moteur d'images V2
-from image_engine_v2 import ImageSearchEngine, FallbackImageProvider, ImageSearchResult
+# Import du nouveau moteur d'images V2 (désactivé - trop complexe)
+# from image_engine_v2 import ImageSearchEngine, FallbackImageProvider, ImageSearchResult
+
+# Import du moteur SIMPLE (basé uniquement sur titre + ville)
+from simple_image_engine import SimpleImageEngine, SimpleFallbackProvider
 
 # Google Sheets Analytics imports
 import gspread
