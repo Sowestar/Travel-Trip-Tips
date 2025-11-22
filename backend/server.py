@@ -4119,11 +4119,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
         logging.info(f"🚀 Starting optimized parallel processing for {len(ai_data.get('activities', []))} activities")
         start_time = time.time()
         
-        # Préparer les tâches avec le moteur SIMPLE (titre + ville uniquement)
+        # SOLUTION FINALE : Images HARDCODÉES (pas de requête API, instantané)
         async def process_activity_with_image(i, activity_data):
-            """🎯 Process activity with SIMPLE ENGINE - Titre + Ville seulement"""
+            """📸 HARDCODED IMAGES - Solution finale et fiable"""
             try:
-                # Remove AI-provided image_url to force new engine
+                # Remove AI-provided image_url
                 if "image_url" in activity_data:
                     del activity_data["image_url"]
                 
@@ -4132,23 +4132,22 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 if distance > max_distance:
                     return None
                 
-                logging.info(f"🎯 Using SIMPLE ENGINE for activity {i}: {activity_data.get('title', '')[:50]}")
+                logging.info(f"📸 HARDCODED IMAGE for activity {i}: {activity_data.get('title', '')[:50]}")
                 
-                # Lancer la recherche avec le moteur SIMPLE
-                image_search_task = simple_image_engine.search(
+                # Obtenir l'image HARDCODÉE (instantané, pas d'async)
+                image_url = HardcodedImageProvider.get_image(
                     activity_title=activity_data["title"],
-                    city=request.destination,
                     diversity_index=i
                 )
                 
                 return {
                     'index': i,
                     'activity_data': activity_data,
-                    'image_task': image_search_task,
+                    'image_task': image_url,  # Déjà l'URL finale
                     'distance': distance
                 }
             except Exception as e:
-                logging.error(f"❌ Error preparing activity {i} with SIMPLE engine: {e}")
+                logging.error(f"❌ Error with HARDCODED image for activity {i}: {e}")
                 return None
         
         # 🚀 Phase 1: Préparer toutes les tâches en parallèle
