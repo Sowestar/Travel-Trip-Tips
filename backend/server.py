@@ -4125,9 +4125,9 @@ async def generate_activities(request: GenerateActivitiesRequest):
         logging.info(f"🚀 Starting optimized parallel processing for {len(ai_data.get('activities', []))} activities")
         start_time = time.time()
         
-        # 🎯 SOLUTION FINALE : Unsplash DIRECT avec recherche simple
+        # 🎯 SOLUTION FINALE : Cache + Unsplash DIRECT
         async def process_activity_with_image(i, activity_data):
-            """🎯 DIRECT UNSPLASH - Recherche simple et directe"""
+            """🗄️ CACHE FIRST, puis Unsplash si nécessaire"""
             try:
                 # Remove AI-provided image_url
                 if "image_url" in activity_data:
@@ -4138,11 +4138,25 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 if distance > max_distance:
                     return None
                 
-                logging.info(f"🎯 DIRECT UNSPLASH for activity {i}: {activity_data.get('title', '')[:50]}")
+                title = activity_data.get('title', '')
+                logging.info(f"🔍 Activity {i}: {title[:50]}")
                 
-                # Recherche DIRECTE sur Unsplash
+                # 1️⃣ ESSAYER LE CACHE D'ABORD
+                cached_image = await image_cache.get(title, request.destination)
+                
+                if cached_image:
+                    # Image trouvée en cache - ZÉRO appel API !
+                    return {
+                        'index': i,
+                        'activity_data': activity_data,
+                        'image_task': cached_image,  # URL directe du cache
+                        'distance': distance
+                    }
+                
+                # 2️⃣ PAS EN CACHE : Rechercher sur Unsplash
+                logging.info(f"   🌐 Fetching from Unsplash...")
                 image_search_task = direct_unsplash.search(
-                    activity_title=activity_data["title"],
+                    activity_title=title,
                     city=request.destination,
                     diversity_index=i
                 )
@@ -4151,10 +4165,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     'index': i,
                     'activity_data': activity_data,
                     'image_task': image_search_task,
-                    'distance': distance
+                    'distance': distance,
+                    'needs_caching': True  # Flag pour savoir qu'il faut mettre en cache
                 }
             except Exception as e:
-                logging.error(f"❌ Error with DIRECT UNSPLASH for activity {i}: {e}")
+                logging.error(f"❌ Error for activity {i}: {e}")
                 return None
         
         # 🚀 Phase 1: Préparer toutes les tâches en parallèle
