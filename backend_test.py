@@ -6553,10 +6553,10 @@ class DirectUnsplashTester:
             direct_patterns = [
                 "🎯 DIRECT UNSPLASH for activity",
                 "Clean:",
-                "Try 1:",
-                "Found:",
-                "DIRECT UNSPLASH",
-                "DirectUnsplash"
+                "🔍 Try 1:",
+                "✅ Found:",
+                "DIRECT UNSPLASH SUCCESS",
+                "DIRECT UNSPLASH SEARCH"
             ]
             
             found_patterns = {}
