@@ -1586,8 +1586,8 @@ class UnsplashService:
 
 unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
 
-# 🎨 Nouveau moteur d'images V2 - ULTRA-STRICT
-image_search_engine_v2 = ImageSearchEngine(os.environ.get('UNSPLASH_ACCESS_KEY'))
+# 🎨 Moteur d'images SIMPLE - Basé uniquement sur TITRE + VILLE
+simple_image_engine = SimpleImageEngine(os.environ.get('UNSPLASH_ACCESS_KEY'))
 enhanced_image_search = EnhancedImageSearch(unsplash_service)
 
 # Authentication utilities
