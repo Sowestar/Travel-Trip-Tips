@@ -4310,7 +4310,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 activity_data = activity_info['data']
                 distance = activity_info['distance']
                 
-                # 🎯 PIPELINE IMAGES SIMPLE - Titre + Ville uniquement
+                # 📸 PIPELINE HARDCODED IMAGES - Simple et fiable
                 images = []
                 image_url = None
                 
@@ -4321,32 +4321,16 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     images = [partner_image]
                     logging.info(f"✅ Using PARTNER image for '{activity_data['title'][:40]}'")
                 
-                # 2️⃣ PRIORITY 2: Simple Engine result (string URL)
+                # 2️⃣ PRIORITY 2: Hardcoded image (déjà l'URL finale)
                 elif isinstance(image_result, str) and len(image_result) > 0:
                     image_url = image_result
                     images = [image_url]
-                    logging.info(f"✅ SIMPLE ENGINE SUCCESS for '{activity_data['title'][:40]}'")
+                    logging.info(f"✅ HARDCODED IMAGE for '{activity_data['title'][:40]}'")
                 
-                # 3️⃣ PRIORITY 3: Handle search errors or No Result (use SIMPLE Fallback)
-                elif isinstance(image_result, Exception) or image_result is None:
-                    if isinstance(image_result, Exception):
-                        logging.warning(f"⚠️ SIMPLE Engine failed for '{activity_data['title']}': {image_result}")
-                    else:
-                        logging.warning(f"⚠️ SIMPLE Engine returned None for '{activity_data['title']}'")
-                    
-                    # 🎯 USE SIMPLE FALLBACK - Basé sur le titre
-                    title = activity_data.get('title', '')
-                    image_url = SimpleFallbackProvider.get(title, diversity_index=i)
-                    images = [image_url]
-                    logging.info(f"🔄 Using SIMPLE FALLBACK for activity {i}")
-                
-                # 4️⃣ PRIORITY 4: No result at all (fallback SIMPLE)
+                # 3️⃣ FALLBACK: Si tout échoue (rare)
                 else:
-                    logging.warning(f"⚠️ No images returned for '{activity_data['title']}', using SIMPLE fallback")
-                    
-                    # 🎯 USE SIMPLE FALLBACK
-                    title = activity_data.get('title', '')
-                    image_url = SimpleFallbackProvider.get(title, diversity_index=i)
+                    logging.warning(f"⚠️ Getting default hardcoded image")
+                    image_url = HardcodedImageProvider.get_image('default', diversity_index=i)
                     images = [image_url]
                 
                 # 🚀 Optimized link generation (no external calls)
