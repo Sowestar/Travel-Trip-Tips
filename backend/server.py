@@ -1589,9 +1589,12 @@ class UnsplashService:
 
 unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
 
-# 🎯 SOLUTION FINALE : Unsplash DIRECT avec clé API utilisateur
+# 🎯 SOLUTION FINALE : Unsplash DIRECT avec clé API utilisateur + CACHE
 UNSPLASH_API_KEY = "vXUgRK_aBwljn2WHSbll0MM2K8ya2rOo97FYhE6xbOg"
 direct_unsplash = DirectUnsplash(UNSPLASH_API_KEY)
+
+# 🗄️ Cache d'images pour économiser les appels API
+image_cache = ImageCache(db)
 enhanced_image_search = EnhancedImageSearch(unsplash_service)
 
 # Authentication utilities
