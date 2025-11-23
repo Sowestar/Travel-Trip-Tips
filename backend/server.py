@@ -1598,6 +1598,9 @@ direct_unsplash = DirectUnsplash(UNSPLASH_API_KEY)
 image_cache = ImageCache(db)
 enhanced_image_search = EnhancedImageSearch(unsplash_service)
 
+# ☁️ Cloudinary service pour stockage permanent des images
+cloudinary_service = CloudinaryService()
+
 # Authentication utilities
 security = HTTPBearer(auto_error=False)
 
