@@ -1818,16 +1818,43 @@ async def get_destination_photos(city: str, count: int = 12):
         count: Nombre de photos à récupérer (défaut: 12)
     
     Returns:
-        Liste d'URLs d'images depuis Cloudinary (priorité) ou Unsplash (fallback)
+        Liste d'URLs d'images depuis Pexels (priorité) ou Unsplash (fallback)
     """
     try:
         city_name = city.split(",")[0].strip()
         photos = []
         
-        # 1️⃣ Essayer de récupérer depuis Cloudinary d'abord
         logging.info(f"🎨 Fetching {count} photos for {city_name}")
         
-        # 2️⃣ Fallback : Rechercher sur Unsplash
+        # 1️⃣ PRIORITÉ : Pexels (plus généreux en limites)
+        if pexels_service:
+            queries = [
+                f"{city_name} landmark tourism architecture",
+                f"{city_name} cityscape panorama",
+                f"{city_name} street culture"
+            ]
+            
+            for query in queries:
+                pexels_photos = await pexels_service.search_multiple_photos(query, count=count)
+                if pexels_photos and len(pexels_photos) >= count:
+                    photos = pexels_photos
+                    logging.info(f"✅ Pexels: Found {len(photos)} photos for {city_name}")
+                    break
+                elif pexels_photos:
+                    photos.extend(pexels_photos)
+            
+            # Si on a assez de photos, retourner
+            if len(photos) >= count:
+                return {
+                    "success": True,
+                    "city": city_name,
+                    "photos": photos[:count],
+                    "count": len(photos[:count]),
+                    "source": "pexels"
+                }
+        
+        # 2️⃣ FALLBACK : Unsplash
+        logging.info(f"⚠️ Pexels insufficient, trying Unsplash for {city_name}")
         async with httpx.AsyncClient(timeout=httpx.Timeout(15.0)) as client:
             response = await client.get(
                 "https://api.unsplash.com/search/photos",
@@ -1856,7 +1883,7 @@ async def get_destination_photos(city: str, count: int = 12):
                         "photographer": img.get('user', {}).get('name', 'Unknown')
                     })
                 
-                logging.info(f"✅ Found {len(photos)} photos for {city_name}")
+                logging.info(f"✅ Unsplash: Found {len(photos)} photos for {city_name}")
             else:
                 logging.warning(f"⚠️ Unsplash API returned {response.status_code}")
         
@@ -1864,7 +1891,8 @@ async def get_destination_photos(city: str, count: int = 12):
             "success": True,
             "city": city_name,
             "photos": photos,
-            "count": len(photos)
+            "count": len(photos),
+            "source": "unsplash" if photos else "none"
         }
     
     except Exception as e:
