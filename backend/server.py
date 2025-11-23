@@ -4268,8 +4268,24 @@ async def generate_activities(request: GenerateActivitiesRequest):
                         'from_cloudinary': True
                     }
                 
-                # 3️⃣ PAS DANS CLOUDINARY NI CACHE : Rechercher sur Unsplash
-                logging.info(f"   🌐 Fetching from Unsplash...")
+                # 3️⃣ PAS DANS CLOUDINARY NI CACHE : Essayer Pexels (plus généreux qu'Unsplash)
+                if pexels_service:
+                    logging.info(f"   🎨 Trying Pexels...")
+                    pexels_image = await pexels_service.search_activity_image(title, request.destination)
+                    
+                    if pexels_image:
+                        logging.info(f"   ✅ FROM PEXELS: {title[:40]}")
+                        return {
+                            'index': i,
+                            'activity_data': activity_data,
+                            'image_task': pexels_image,
+                            'distance': distance,
+                            'needs_cloudinary_upload': True,
+                            'from_pexels': True
+                        }
+                
+                # 4️⃣ DERNIER RECOURS : Unsplash (peut avoir rate limit)
+                logging.info(f"   🌐 Fallback to Unsplash...")
                 image_search_task = direct_unsplash.search(
                     activity_title=title,
                     city=request.destination,
