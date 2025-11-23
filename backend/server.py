@@ -4015,14 +4015,52 @@ async def generate_activities(request: GenerateActivitiesRequest):
         if is_premium and request.profile.premium_subcategories:
             # Map subcategory keys to readable names
             subcategory_names = []
+            subcategory_details = []
             for subcat_key in request.profile.premium_subcategories:
                 for cat_key, cat_data in PREMIUM_CATEGORIES.items():
                     if subcat_key in cat_data.get("subcategories", {}):
-                        subcategory_names.append(cat_data["subcategories"][subcat_key])
+                        subcat_name = cat_data["subcategories"][subcat_key]
+                        subcategory_names.append(subcat_name)
+                        subcategory_details.append({
+                            'key': subcat_key,
+                            'name': subcat_name,
+                            'category': cat_key
+                        })
                         break
             
             if subcategory_names:
-                premium_filter_text += f" FOCUS PREMIUM SUBCATEGORIES: {', '.join(subcategory_names)}."
+                premium_filter_text += f"""
+                
+                🎯 PREMIUM SUBCATEGORY FILTER - MANDATORY COMPLIANCE:
+                User has selected these SPECIFIC subcategories: {', '.join(subcategory_names)}
+                
+                CRITICAL INSTRUCTIONS:
+                1. Generate ONLY activities that match these subcategories EXACTLY
+                2. If subcategory is "Centres commerciaux" (shopping_centers):
+                   - Search for shopping malls, shopping centers, commercial complexes
+                   - Include both in the city center AND nearby areas (up to {max_distance}km)
+                   - Use terms: "centre commercial", "shopping center", "mall", "galerie marchande"
+                   - If not enough in city center, expand to suburbs and nearby towns
+                   
+                3. If subcategory is "Restaurants locaux":
+                   - Focus on authentic local restaurants, family-owned places
+                   - NOT chains or international franchises
+                   
+                4. If subcategory is "Musées & expositions":
+                   - Include all types of museums (art, history, science, specialized)
+                   - Include current exhibitions and temporary displays
+                   
+                5. QUANTITY REQUIREMENT:
+                   - You MUST generate 6 activities matching the selected subcategories
+                   - If not enough exact matches in city center, expand search radius
+                   - Include activities in nearby neighborhoods, suburbs, or adjacent towns
+                   - NEVER generate activities outside the selected subcategories
+                   
+                6. GEOGRAPHIC FLEXIBILITY:
+                   - Start with city center locations
+                   - If insufficient, search in surrounding areas within {max_distance}km
+                   - Prioritize closer locations but ensure all 6 activities match the subcategory
+                """
         
         if is_premium and request.profile.show_only_off_beaten_path:
             premium_filter_text += " CRITICAL: Focus ONLY on local, authentic, hidden, off-the-beaten-path experiences. Avoid mainstream tourist attractions, use words like 'local', 'authentic', 'secret', 'traditional', 'artisan', 'community', 'unique', 'hidden gem'. Prioritize activities in local neighborhoods, away from tourist centers."
