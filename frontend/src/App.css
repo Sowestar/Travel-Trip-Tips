@@ -3770,4 +3770,22 @@ body.ttt-modal-open .ttt-shop-modal-container {
   to { transform: rotate(360deg); }
 }
 
+
+
+/* Consent Banner Animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
 /* TTT Header Counter Styles */
