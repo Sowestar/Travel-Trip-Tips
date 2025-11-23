@@ -1408,6 +1408,11 @@ const translations = {
     "consent.refuse": "✗ Rechazar",
     "consent.processing": "Procesando...",
     "consent.premium_info": "💡 Los usuarios Premium no ven anuncios",
+
+    // PWA Installation
+    "pwa.install": "Instalar app",
+    "pwa.installed": "App instalada",
+
     
     // === SOPORTE E INFORMACIÓN DE SESIÓN ===
     "support_info_title": "Soporte e Información",
