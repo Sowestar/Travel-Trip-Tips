@@ -4478,13 +4478,13 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     images = [partner_image]
                     logging.info(f"✅ Using PARTNER image for '{activity_data['title'][:40]}'")
                 
-                # 2️⃣ PRIORITY 2: Direct Unsplash result (string URL)
+                # 2️⃣ PRIORITY 2: Direct result (string URL from Pexels/Unsplash/Cache)
                 elif isinstance(image_result, str) and len(image_result) > 0:
                     image_url = image_result
                     images = [image_url]
                     
                     # 💾 NOUVELLE LOGIQUE : Uploader vers Cloudinary + Mettre en cache
-                    if prepared_activity.get('needs_cloudinary_upload'):
+                    if activity_info.get('needs_cloudinary_upload'):
                         # Upload vers Cloudinary en arrière-plan
                         async def upload_and_cache():
                             try:
@@ -4500,10 +4500,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
                                     request.destination,
                                     cloudinary_url
                                 )
-                                logging.info(f"✅ UNSPLASH → CLOUDINARY → CACHE for '{activity_data['title'][:40]}'")
+                                source = "PEXELS" if activity_info.get('from_pexels') else "UNSPLASH"
+                                logging.info(f"✅ {source} → CLOUDINARY → CACHE for '{activity_data['title'][:40]}'")
                             except Exception as e:
-                                # Si Cloudinary échoue, mettre quand même l'URL Unsplash en cache
-                                logging.error(f"⚠️ Cloudinary upload failed: {e}, caching Unsplash URL")
+                                # Si Cloudinary échoue, mettre quand même l'URL en cache
+                                logging.error(f"⚠️ Cloudinary upload failed: {e}, caching original URL")
                                 await image_cache.set(
                                     activity_data['title'],
                                     request.destination,
@@ -4511,10 +4512,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
                                 )
                         
                         asyncio.create_task(upload_and_cache())
-                        logging.info(f"✅ UNSPLASH (uploading to Cloudinary...) for '{activity_data['title'][:40]}'")
-                    elif prepared_activity.get('from_cloudinary'):
+                        source = "PEXELS" if activity_info.get('from_pexels') else "UNSPLASH"
+                        logging.info(f"✅ {source} (uploading to Cloudinary...) for '{activity_data['title'][:40]}'")
+                    elif activity_info.get('from_cloudinary'):
                         logging.info(f"✅ FROM CLOUDINARY for '{activity_data['title'][:40]}'")
-                    elif prepared_activity.get('from_cache'):
+                    elif activity_info.get('from_cache'):
                         logging.info(f"✅ FROM CACHE for '{activity_data['title'][:40]}'")
                 
                 # 3️⃣ SI UNSPLASH ÉCHOUE : Retenter avec requête ULTRA-GÉNÉRIQUE
