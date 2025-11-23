@@ -69,7 +69,7 @@ const PhotoCarousel = ({ city, isLoading }) => {
           <img
             src={currentPhoto.url}
             alt={currentPhoto.alt || city}
-            className="photo-carousel-image"
+            className={`photo-carousel-image ${isTransitioning ? 'transitioning' : ''}`}
             loading="eager"
           />
           <div className="photo-carousel-overlay"></div>
