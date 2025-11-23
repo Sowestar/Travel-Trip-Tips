@@ -144,22 +144,66 @@ class PexelsService:
         # Extraire le nom de la ville seul (sans pays)
         city_name = city.split(",")[0].strip()
         
-        # Détecter le type d'activité pour des mots-clés génériques
-        activity_type = "tourism"
+        # Détecter le type d'activité pour des mots-clés ULTRA-SPÉCIFIQUES
+        activity_type = "landmark tourism"
         title_lower = activity_title.lower()
         
-        if any(word in title_lower for word in ["parc", "jardin", "nature", "forêt"]):
-            activity_type = "park nature"
-        elif any(word in title_lower for word in ["église", "cathédrale", "basilique", "chapelle"]):
-            activity_type = "church architecture"
-        elif any(word in title_lower for word in ["musée", "exposition", "galerie", "art"]):
-            activity_type = "museum art"
-        elif any(word in title_lower for word in ["restaurant", "café", "pâtisserie", "chocolaterie"]):
-            activity_type = "food restaurant"
-        elif any(word in title_lower for word in ["château", "palais", "monument"]):
-            activity_type = "monument architecture"
-        elif any(word in title_lower for word in ["marché", "boutique", "shopping"]):
-            activity_type = "market shopping"
+        # NATURE & PARCS
+        if any(word in title_lower for word in ["parc", "jardin", "nature", "forêt", "bois", "étang"]):
+            if "enfant" in title_lower or "jeux" in title_lower or "aire de jeux" in title_lower:
+                activity_type = "playground park children"
+            else:
+                activity_type = "park garden nature trees"
+        
+        # ÉGLISES & LIEUX DE CULTE (TRÈS SPÉCIFIQUE)
+        elif any(word in title_lower for word in ["église", "cathédrale", "basilique", "chapelle", "temple"]):
+            if "moderne" in title_lower:
+                activity_type = "modern church interior architecture"
+            else:
+                activity_type = "church cathedral interior stained glass"
+        
+        # MUSÉES (ULTRA-SPÉCIFIQUE PAR TYPE)
+        elif "musée" in title_lower or "museum" in title_lower:
+            if any(word in title_lower for word in ["musique", "music", "instrument"]):
+                activity_type = "musical instruments museum exhibition"
+            elif any(word in title_lower for word in ["art", "peinture", "tableau"]):
+                activity_type = "art museum painting gallery"
+            elif any(word in title_lower for word in ["histoire", "history"]):
+                activity_type = "history museum exhibition artifacts"
+            elif any(word in title_lower for word in ["science", "dinosaure", "fossile"]):
+                activity_type = "dinosaur fossil museum exhibition"
+            else:
+                activity_type = "museum exhibition interior"
+        
+        # GASTRONOMIE (TRÈS SPÉCIFIQUE)
+        elif any(word in title_lower for word in ["restaurant", "café", "bistro"]):
+            activity_type = "restaurant food french cuisine"
+        elif any(word in title_lower for word in ["pâtisserie", "pâtissier", "gâteau", "dessert"]):
+            activity_type = "french pastry cake dessert bakery"
+        elif any(word in title_lower for word in ["chocolat", "chocolaterie"]):
+            activity_type = "chocolate factory workshop confectionery"
+        elif any(word in title_lower for word in ["vin", "cave", "vigne", "dégustation"]):
+            activity_type = "wine tasting cellar bottles"
+        elif "dégustation" in title_lower:
+            activity_type = "food tasting gastronomy"
+        
+        # MONUMENTS & ARCHITECTURE
+        elif any(word in title_lower for word in ["château", "palais"]):
+            activity_type = "castle palace architecture garden"
+        elif any(word in title_lower for word in ["monument", "mémorial"]):
+            activity_type = "monument memorial architecture"
+        elif any(word in title_lower for word in ["vieille ville", "old town", "centre historique"]):
+            activity_type = "old town historic street half-timbered"
+        
+        # SHOPPING & MARCHÉS
+        elif any(word in title_lower for word in ["marché", "market"]):
+            activity_type = "market food stalls vendors"
+        elif any(word in title_lower for word in ["boutique", "shopping"]):
+            activity_type = "shopping street boutique"
+        
+        # ACTIVITÉS FLUVIALES
+        elif any(word in title_lower for word in ["croisière", "bateau", "cruise", "rivière"]):
+            activity_type = "river cruise boat panoramic view"
         
         # STRATÉGIE DE REQUÊTES AMÉLIORÉE
         # Priorité 1 : Lieu spécifique + Ville
