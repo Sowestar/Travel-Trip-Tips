@@ -3614,13 +3614,20 @@ const ResultsPage = () => {
 
   if (loading) {
     return (
-      <ImmersiveLoadingScreen 
-        destination={localStorage.getItem('triptease_destination') || destination}
-        progress={loadingProgress}
-        onComplete={() => {
-          // Loading complete, transition handled by state
-        }}
-      />
+      <>
+        {/* Carrousel de photos de destination pendant le chargement */}
+        <PhotoCarousel 
+          city={localStorage.getItem('triptease_destination') || destination}
+          isLoading={loading}
+        />
+        <ImmersiveLoadingScreen 
+          destination={localStorage.getItem('triptease_destination') || destination}
+          progress={loadingProgress}
+          onComplete={() => {
+            // Loading complete, transition handled by state
+          }}
+        />
+      </>
     );
   }
 
