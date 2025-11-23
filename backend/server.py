@@ -4159,19 +4159,39 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 title = activity_data.get('title', '')
                 logging.info(f"🔍 Activity {i}: {title[:50]}")
                 
-                # 1️⃣ ESSAYER LE CACHE D'ABORD
+                # 🎯 NOUVELLE STRATÉGIE D'IMAGES : Cache MongoDB → Cloudinary → Unsplash
+                
+                # 1️⃣ ESSAYER LE CACHE MONGODB D'ABORD (le plus rapide)
                 cached_image = await image_cache.get(title, request.destination)
                 
                 if cached_image:
                     # Image trouvée en cache - ZÉRO appel API !
+                    logging.info(f"   ✅ FROM CACHE: {title[:40]}")
                     return {
                         'index': i,
                         'activity_data': activity_data,
                         'image_task': cached_image,  # URL directe du cache
-                        'distance': distance
+                        'distance': distance,
+                        'from_cache': True
                     }
                 
-                # 2️⃣ PAS EN CACHE : Rechercher sur Unsplash
+                # 2️⃣ SI PAS EN CACHE : Vérifier Cloudinary
+                cloudinary_image = cloudinary_service.get_url(title, request.destination)
+                
+                if cloudinary_image:
+                    # Image trouvée dans Cloudinary - stockage permanent !
+                    logging.info(f"   ☁️ FROM CLOUDINARY: {title[:40]}")
+                    # Mettre aussi dans le cache MongoDB pour accès ultra-rapide
+                    await image_cache.set(title, request.destination, cloudinary_image)
+                    return {
+                        'index': i,
+                        'activity_data': activity_data,
+                        'image_task': cloudinary_image,
+                        'distance': distance,
+                        'from_cloudinary': True
+                    }
+                
+                # 3️⃣ PAS DANS CLOUDINARY NI CACHE : Rechercher sur Unsplash
                 logging.info(f"   🌐 Fetching from Unsplash...")
                 image_search_task = direct_unsplash.search(
                     activity_title=title,
@@ -4184,7 +4204,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     'activity_data': activity_data,
                     'image_task': image_search_task,
                     'distance': distance,
-                    'needs_caching': True  # Flag pour savoir qu'il faut mettre en cache
+                    'needs_cloudinary_upload': True  # Flag pour uploader vers Cloudinary
                 }
             except Exception as e:
                 logging.error(f"❌ Error for activity {i}: {e}")
