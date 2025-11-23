@@ -104,7 +104,7 @@ class GeographicValidator:
                         return False, 0, reason
         
         # Vérifier les environnements incompatibles
-        incompatible = cls.INCOMPATIBLE_ENVIRONMENTS.get(city_lower, [])
+        incompatible = cls.INCOMPATIBLE_ENVIRONMENTS.get(city_normalized, [])
         for env in incompatible:
             if env in desc_lower:
                 reason = f"❌ REJET: Environnement incompatible ({env}) pour {city}"
@@ -114,15 +114,16 @@ class GeographicValidator:
         # Calculer le score de confiance
         confidence = 50  # Score de base
         
-        # Bonus si la ville est mentionnée
-        if city_lower in desc_lower:
+        # Bonus si la ville est mentionnée (vérifier les deux formes)
+        city_lower = city.lower().strip()
+        if city_lower in desc_lower or city_normalized in desc_lower:
             confidence += 30
             reason = f"✅ Ville mentionnée dans la description"
         else:
             reason = f"⚠️ Ville non mentionnée mais pas de conflit détecté"
         
         # Bonus si cohérent avec les monuments locaux
-        local_landmarks = cls.FAMOUS_LANDMARKS.get(city_lower, [])
+        local_landmarks = cls.FAMOUS_LANDMARKS.get(city_normalized, [])
         for landmark in local_landmarks:
             if landmark in desc_lower or landmark in title_lower:
                 confidence = min(100, confidence + 20)
