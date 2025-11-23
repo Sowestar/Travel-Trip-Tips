@@ -26,6 +26,7 @@ import json
 # SOLUTION FINALE : Unsplash DIRECT avec clé API utilisateur + CACHE
 from direct_unsplash import DirectUnsplash
 from image_cache import ImageCache
+from cloudinary_service import CloudinaryService
 
 # Google Sheets Analytics imports
 import gspread
