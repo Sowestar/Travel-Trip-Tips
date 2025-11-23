@@ -1,17 +1,26 @@
 import React, { useState } from 'react';
 import { Power } from 'lucide-react';
+import haptics from '../utils/haptics';
 import './PowerButton.css';
 
 const PowerButton = ({ onClick, children, disabled = false, loading = false }) => {
   const [isPressed, setIsPressed] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
 
-  const handleMouseDown = () => setIsPressed(true);
+  const handleMouseDown = () => {
+    setIsPressed(true);
+    // Vibration légère au toucher
+    haptics.light();
+  };
+  
   const handleMouseUp = () => setIsPressed(false);
   const handleMouseLeave = () => setIsPressed(false);
 
   const handleClick = (e) => {
     setIsClicked(true);
+    // Vibration forte pour l'action principale
+    haptics.heavy();
+    
     if (onClick) {
       onClick(e);
     }
