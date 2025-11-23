@@ -65,6 +65,9 @@ const TTTLogo = ({ size = 'medium', clickable = true }) => {
 
     // Si PWA peut être installé, afficher le prompt au lieu de naviguer
     if (canInstall) {
+      // Vibration heavy pour action importante (installation PWA)
+      haptics.heavy();
+      
       if (isIOS) {
         // iOS : Afficher le modal avec instructions
         setShowIOSModal(true);
@@ -78,6 +81,8 @@ const TTTLogo = ({ size = 'medium', clickable = true }) => {
         console.log(`👤 PWA: User choice: ${outcome}`);
         
         if (outcome === 'accepted') {
+          // Vibration de succès
+          haptics.success();
           localStorage.setItem('pwa_installed', 'true');
           setCanInstall(false);
         }
@@ -86,6 +91,8 @@ const TTTLogo = ({ size = 'medium', clickable = true }) => {
       }
     } else {
       // Comportement normal : navigation
+      // Vibration légère pour navigation
+      haptics.light();
       navigate('/');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
