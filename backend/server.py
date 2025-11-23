@@ -4561,7 +4561,8 @@ async def generate_activities(request: GenerateActivitiesRequest):
         
         # 🔄 FALLBACK: Si filtrage premium trop strict et pas assez de résultats
         fallback_used = False
-        if is_premium_search and request.profile.premium_subcategories and len(valid_activities) < 3:
+        if is_premium_search and request.profile.premium_subcategories and len(valid_activities) < 5:
+            # Target is 6 activities, so trigger fallback if we have less than 5
             logging.warning(f"⚠️ Only {len(valid_activities)} activities after premium filtering. Attempting fallback to simple categories...")
             
             # Mapping Premium subcategories → Simple categories
