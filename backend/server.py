@@ -27,6 +27,7 @@ import json
 from direct_unsplash import DirectUnsplash
 from image_cache import ImageCache
 from cloudinary_service import CloudinaryService
+from pexels_service import PexelsService
 
 # Google Sheets Analytics imports
 import gspread
