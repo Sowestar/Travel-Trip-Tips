@@ -18,6 +18,7 @@ const NavigationBar = ({
   const location = useLocation();
 
   const handleGoBack = () => {
+    haptics.light();
     if (window.history.length > 1) {
       navigate(-1);
     } else {
