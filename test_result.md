@@ -590,7 +590,7 @@
 
 ## test_plan:
   current_focus:
-    - "Image Optimization System - Ultra-Specific Activity Detection"
+    - "Premium Filter Logic - Shopping Centers Subcategory"
   stuck_tasks:
     - "Autocomplete - Traductions enrichies multilingues"
     - "TTT Community Blog - Published Posts API"
