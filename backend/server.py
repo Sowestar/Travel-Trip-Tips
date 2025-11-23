@@ -4438,13 +4438,68 @@ async def generate_activities(request: GenerateActivitiesRequest):
         prepared_activities = await asyncio.gather(*prep_tasks, return_exceptions=True)
         valid_activities = [act for act in prepared_activities if act and not isinstance(act, Exception)]
         
-        # 🎯 POST-FILTERING: Validate activities match user interests
-        if request.profile.interests and len(request.profile.interests) > 0:
+        # 🎯 POST-FILTERING PHASE 1: Premium Subcategories (MOST SPECIFIC)
+        if is_premium and request.profile.premium_subcategories and len(request.profile.premium_subcategories) > 0:
+            logging.info(f"🎯 PREMIUM FILTERING: Validating activities match subcategories: {request.profile.premium_subcategories}")
+            
+            # Create premium subcategory keywords mapping (ULTRA SPECIFIC)
+            subcategory_keywords = {
+                # Shopping & lifestyle
+                'shopping_centers': ['centre commercial', 'mall', 'shopping center', 'shopping centre', 'galerie marchande', 'plaza', 'centro comercial', 'einkaufszentrum'],
+                'local_boutiques': ['boutique', 'shop', 'magasin', 'store', 'tienda', 'laden'],
+                'crafts_souvenirs': ['artisanat', 'craft', 'souvenir', 'artesanía', 'kunsthandwerk'],
+                'luxury_fashion': ['luxe', 'luxury', 'fashion', 'mode', 'designer', 'haute couture'],
+                
+                # Gastronomy
+                'local_restaurants': ['restaurant', 'bistro', 'café', 'eatery', 'dining'],
+                'street_food': ['street food', 'food truck', 'market food', 'marché'],
+                'traditional_markets': ['marché', 'market', 'mercado', 'markt'],
+                
+                # Culture
+                'museums_exhibitions': ['musée', 'museum', 'exposition', 'exhibition', 'museo'],
+                'historical_monuments': ['monument', 'historical', 'patrimoine', 'heritage'],
+                
+                # Nature
+                'natural_parks': ['parc', 'park', 'parque', 'naturel', 'natural'],
+                'gardens_botanic': ['jardin', 'garden', 'botanic', 'jardín'],
+                
+                # Add more as needed...
+            }
+            
+            filtered_activities = []
+            for act_info in valid_activities:
+                activity_text = f"{act_info['activity_data'].get('title', '')} {act_info['activity_data'].get('description', '')} {act_info['activity_data'].get('category', '')}".lower()
+                
+                # Check if activity matches ANY selected premium subcategory
+                matches_subcategory = False
+                for subcat in request.profile.premium_subcategories:
+                    keywords = subcategory_keywords.get(subcat, [subcat])
+                    
+                    # Activity matches if ANY keyword is found
+                    if any(keyword.lower() in activity_text for keyword in keywords):
+                        matches_subcategory = True
+                        logging.info(f"✅ PREMIUM MATCH: {act_info['activity_data'].get('title', '')[:50]} matches '{subcat}'")
+                        break
+                
+                if matches_subcategory:
+                    filtered_activities.append(act_info)
+                else:
+                    logging.warning(f"❌ PREMIUM FILTERED: {act_info['activity_data'].get('title', '')[:50]} doesn't match subcategories: {request.profile.premium_subcategories}")
+            
+            valid_activities = filtered_activities
+            logging.info(f"🎯 After PREMIUM subcategory filtering: {len(valid_activities)} activities")
+            
+            # If not enough results after premium filtering, log warning
+            if len(valid_activities) < 3:
+                logging.warning(f"⚠️ PREMIUM FILTER TOO STRICT: Only {len(valid_activities)} activities match subcategories. May need to relax filtering or expand search radius.")
+        
+        # 🎯 POST-FILTERING PHASE 2: General Interests (LESS SPECIFIC)
+        elif request.profile.interests and len(request.profile.interests) > 0:
             logging.info(f"🔍 FILTERING activities based on interests: {request.profile.interests}")
             
             # Create interest keywords mapping
             interest_keywords = {
-                'shopping': ['shopping', 'boutique', 'marché', 'mall', 'magasin', 'market', 'store', 'shop', 'galeries', 'outlet'],
+                'shopping': ['shopping', 'boutique', 'marché', 'mall', 'magasin', 'market', 'store', 'shop', 'galeries', 'outlet', 'centre commercial'],
                 'culture': ['musée', 'museum', 'monument', 'galerie', 'gallery', 'temple', 'église', 'church', 'cathédrale', 'château', 'palace', 'art', 'histoire', 'history', 'culture'],
                 'gastronomie': ['restaurant', 'food', 'cuisine', 'dégustation', 'tasting', 'gastronomie', 'culinary', 'marché', 'market', 'café', 'bistro', 'eating'],
                 'nature': ['parc', 'park', 'jardin', 'garden', 'nature', 'randonnée', 'hiking', 'montagne', 'mountain', 'forêt', 'forest', 'plage', 'beach'],
@@ -4474,7 +4529,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     logging.warning(f"❌ FILTERED OUT: {act_info['activity_data'].get('title', 'Unknown')} - doesn't match interests: {request.profile.interests}")
             
             valid_activities = filtered_activities
-            logging.info(f"🎯 After filtering: {len(valid_activities)} activities match user interests")
+            logging.info(f"🎯 After interest filtering: {len(valid_activities)} activities match user interests")
         
         # 🔄 FALLBACK: Si filtrage premium trop strict et pas assez de résultats
         fallback_used = False
