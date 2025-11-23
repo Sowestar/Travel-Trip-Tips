@@ -1607,6 +1607,9 @@ cloudinary_service = CloudinaryService()
 PEXELS_API_KEY = os.environ.get('PEXELS_API_KEY', '')
 pexels_service = PexelsService(PEXELS_API_KEY) if PEXELS_API_KEY else None
 
+# 🚀 MULTI-IMAGE ENGINE - Moteur intelligent multi-API avec validation stricte
+multi_image_engine = MultiImageEngine(UNSPLASH_API_KEY, PEXELS_API_KEY) if (UNSPLASH_API_KEY and PEXELS_API_KEY) else None
+
 # Authentication utilities
 security = HTTPBearer(auto_error=False)
 
