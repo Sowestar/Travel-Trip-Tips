@@ -97,25 +97,47 @@ const TTTLogo = ({ size = 'medium', clickable = true }) => {
   };
 
   return (
-    <div 
-      className={`ttt-logo-container ${sizeClasses[size]} ${clickable ? 'ttt-logo-clickable' : ''}`}
-      onClick={handleClick}
-      role={clickable ? 'button' : 'img'}
-      tabIndex={clickable ? 0 : -1}
-      aria-label="Travel Trip and Tips Logo"
-    >
-      <div className="ttt-logo-wrapper">
-        <img 
-          src="/logo-ttt.png" 
-          alt="TTT Logo" 
-          className="ttt-logo-image"
+    <>
+      <div 
+        className={`ttt-logo-container ${sizeClasses[size]} ${clickable ? 'ttt-logo-clickable' : ''} ${canInstall ? 'ttt-logo-installable' : ''}`}
+        onClick={handleClick}
+        role={clickable ? 'button' : 'img'}
+        tabIndex={clickable ? 0 : -1}
+        aria-label={canInstall ? "Installer l'application" : "Travel Trip and Tips Logo"}
+        title={canInstall ? "📱 Cliquez pour installer l'application" : ""}
+      >
+        {/* Badge d'installation si disponible */}
+        {canInstall && (
+          <div className="ttt-logo-install-badge">
+            <span className="ttt-logo-install-icon">📲</span>
+          </div>
+        )}
+        
+        <div className="ttt-logo-wrapper">
+          <img 
+            src="/logo-ttt.png" 
+            alt="TTT Logo" 
+            className="ttt-logo-image"
+          />
+        </div>
+        <div className="ttt-logo-text">
+          <span className="ttt-logo-title">Travel Trip & Tips</span>
+          <span className="ttt-logo-subtitle">
+            AI Travel Companion
+            {canInstall && <span className="ttt-logo-install-hint"> • Tap to Install</span>}
+          </span>
+        </div>
+      </div>
+
+      {/* Modal pour iOS */}
+      {isIOS && (
+        <IOSInstallModal
+          isOpen={showIOSModal}
+          onClose={() => setShowIOSModal(false)}
+          language={i18n.language}
         />
-      </div>
-      <div className="ttt-logo-text">
-        <span className="ttt-logo-title">Travel Trip & Tips</span>
-        <span className="ttt-logo-subtitle">AI Travel Companion</span>
-      </div>
-    </div>
+      )}
+    </>
   );
 };
 
