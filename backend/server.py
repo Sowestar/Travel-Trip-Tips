@@ -4524,16 +4524,31 @@ async def generate_activities(request: GenerateActivitiesRequest):
             })
         
         # Exécuter toutes les recherches d'images EN PARALLÈLE avec timeout TRÈS LONG
+        # Gérer les strings (déjà résolues) ET les coroutines
         try:
-            image_results = await asyncio.wait_for(
-                asyncio.gather(*image_tasks, return_exceptions=True),
-                timeout=60.0  # AUGMENTÉ à 60 secondes pour laisser VRAIMENT le temps
-            )
+            resolved_tasks = []
+            for task in image_tasks:
+                if isinstance(task, str):
+                    # Si c'est déjà une string (depuis multi-engine), l'utiliser directement
+                    resolved_tasks.append(task)
+                else:
+                    # Sinon c'est une coroutine, il faut l'await
+                    resolved_tasks.append(task)
+            
+            # Await uniquement les coroutines
+            image_results = []
+            for task in resolved_tasks:
+                if isinstance(task, str):
+                    image_results.append(task)
+                else:
+                    try:
+                        result = await asyncio.wait_for(task, timeout=15.0)
+                        image_results.append(result)
+                    except Exception as e:
+                        logging.warning(f"⚠️ Image task failed: {e}")
+                        image_results.append(None)
+            
             logging.info(f"🖼️ All {len(image_results)} images processed in {time.time() - image_start_time:.2f}s")
-        except asyncio.TimeoutError:
-            logging.error("⏰ Image search TIMEOUT après 60s - utilisation fallback")
-            image_results = [f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}" 
-                           for _ in image_tasks]
         except Exception as e:
             logging.error(f"❌ Error in parallel image processing: {e}")
             image_results = [f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}" 
