@@ -1801,6 +1801,78 @@ async def get_cache_stats():
         "cache_stats": stats
     }
 
+
+# 🎨 Endpoint pour récupérer les photos d'une destination (carrousel de chargement)
+@api_router.get("/destination-photos")
+async def get_destination_photos(city: str, count: int = 12):
+    """
+    Récupère des photos d'une destination pour le carrousel de chargement
+    
+    Args:
+        city: Nom de la ville (ex: "Paris, France")
+        count: Nombre de photos à récupérer (défaut: 12)
+    
+    Returns:
+        Liste d'URLs d'images depuis Cloudinary (priorité) ou Unsplash (fallback)
+    """
+    try:
+        city_name = city.split(",")[0].strip()
+        photos = []
+        
+        # 1️⃣ Essayer de récupérer depuis Cloudinary d'abord
+        logging.info(f"🎨 Fetching {count} photos for {city_name}")
+        
+        # 2️⃣ Fallback : Rechercher sur Unsplash
+        async with httpx.AsyncClient(timeout=httpx.Timeout(15.0)) as client:
+            response = await client.get(
+                "https://api.unsplash.com/search/photos",
+                params={
+                    "client_id": UNSPLASH_API_KEY,
+                    "query": f"{city_name} tourism landmark",
+                    "per_page": count,
+                    "page": 1,
+                    "orientation": "landscape",
+                    "content_filter": "high",
+                    "order_by": "relevance"
+                },
+                timeout=10.0
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                results = data.get('results', [])
+                
+                for img in results:
+                    photo_url = f"{img['urls']['regular']}?w=800&q=80&fm=jpg&fit=crop"
+                    photos.append({
+                        "url": photo_url,
+                        "id": img.get('id', 'unknown'),
+                        "alt": img.get('alt_description', city_name),
+                        "photographer": img.get('user', {}).get('name', 'Unknown')
+                    })
+                
+                logging.info(f"✅ Found {len(photos)} photos for {city_name}")
+            else:
+                logging.warning(f"⚠️ Unsplash API returned {response.status_code}")
+        
+        return {
+            "success": True,
+            "city": city_name,
+            "photos": photos,
+            "count": len(photos)
+        }
+    
+    except Exception as e:
+        logging.error(f"❌ Error fetching destination photos: {e}")
+        return {
+            "success": False,
+            "city": city,
+            "photos": [],
+            "count": 0,
+            "error": str(e)
+        }
+
+
 # AdSense Configuration
 @api_router.get("/premium/categories")
 async def get_premium_categories():
