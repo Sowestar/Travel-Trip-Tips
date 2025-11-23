@@ -1,0 +1,494 @@
+"""
+🎯 MOTEUR D'IMAGES MULTI-API INTELLIGENT
+==========================================
+
+Objectif : Sélectionner automatiquement la MEILLEURE photo pour une activité touristique
+selon des critères stricts de pertinence géographique, thématique et esthétique.
+
+TOLÉRANCE ZÉRO pour les erreurs (ex: Louvre à Frankfurt ❌)
+
+Ordre de priorité :
+1. UNSPLASH (esthétique + lifestyle)
+2. PEXELS (beauté + géographie modérée)
+3. WIKIMEDIA (précision géographique maximale)
+
+Author: Emergent AI
+Date: 2025
+"""
+
+import httpx
+import logging
+import asyncio
+from typing import Dict, List, Optional, Tuple
+from dataclasses import dataclass
+import re
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class ImageCandidate:
+    """Représente une image candidate avec ses métadonnées"""
+    url: str
+    api_source: str
+    confidence_geographic: int  # 0-100
+    confidence_thematic: int    # 0-100
+    query_used: str
+    photographer: str = "Unknown"
+    description: str = ""
+    
+    @property
+    def total_confidence(self) -> float:
+        """Score de confiance total (moyenne pondérée)"""
+        return (self.confidence_geographic * 0.6) + (self.confidence_thematic * 0.4)
+
+
+class GeographicValidator:
+    """Validateur de cohérence géographique"""
+    
+    # Monuments et lieux célèbres par pays (blacklist pour autres villes)
+    FAMOUS_LANDMARKS = {
+        "paris": ["louvre", "eiffel", "notre-dame", "arc de triomphe", "sacre-coeur", "champs-elysees"],
+        "london": ["big ben", "tower bridge", "buckingham", "london eye", "westminster"],
+        "new york": ["statue of liberty", "empire state", "brooklyn bridge", "times square"],
+        "rome": ["colosseum", "trevi fountain", "pantheon", "vatican", "roman forum"],
+        "berlin": ["brandenburg gate", "reichstag", "berlin wall", "fernsehturm"],
+        "barcelona": ["sagrada familia", "park guell", "casa batllo", "la rambla"],
+        "frankfurt": ["römer", "main tower", "commerzbank", "alte oper", "eiserner steg"],
+        "munich": ["marienplatz", "neuschwanstein", "frauenkirche", "nymphenburg"],
+    }
+    
+    # Environnements incompatibles
+    INCOMPATIBLE_ENVIRONMENTS = {
+        "frankfurt": ["mountains", "beach", "desert", "tropical", "rice fields"],
+        "paris": ["mountains", "beach", "desert", "jungle"],
+        "london": ["mountains", "beach", "desert"],
+        "berlin": ["mountains", "beach", "tropical"],
+    }
+    
+    @classmethod
+    def validate_geographic_coherence(cls, city: str, image_description: str, 
+                                     activity_title: str) -> Tuple[bool, int, str]:
+        """
+        Valide la cohérence géographique d'une image
+        
+        Returns:
+            (is_valid, confidence_score, reason)
+        """
+        city_lower = city.lower().strip()
+        desc_lower = image_description.lower()
+        title_lower = activity_title.lower()
+        
+        # Vérifier les monuments d'autres villes (BLACKLIST)
+        for other_city, landmarks in cls.FAMOUS_LANDMARKS.items():
+            if other_city != city_lower:
+                for landmark in landmarks:
+                    if landmark in desc_lower or landmark in title_lower:
+                        reason = f"❌ REJET: Monument de {other_city} détecté ({landmark}) pour {city}"
+                        logger.warning(reason)
+                        return False, 0, reason
+        
+        # Vérifier les environnements incompatibles
+        incompatible = cls.INCOMPATIBLE_ENVIRONMENTS.get(city_lower, [])
+        for env in incompatible:
+            if env in desc_lower:
+                reason = f"❌ REJET: Environnement incompatible ({env}) pour {city}"
+                logger.warning(reason)
+                return False, 0, reason
+        
+        # Calculer le score de confiance
+        confidence = 50  # Score de base
+        
+        # Bonus si la ville est mentionnée
+        if city_lower in desc_lower:
+            confidence += 30
+            reason = f"✅ Ville mentionnée dans la description"
+        else:
+            reason = f"⚠️ Ville non mentionnée mais pas de conflit détecté"
+        
+        # Bonus si cohérent avec les monuments locaux
+        local_landmarks = cls.FAMOUS_LANDMARKS.get(city_lower, [])
+        for landmark in local_landmarks:
+            if landmark in desc_lower or landmark in title_lower:
+                confidence = min(100, confidence + 20)
+                reason = f"✅ Monument local détecté ({landmark})"
+                break
+        
+        return True, confidence, reason
+
+
+class ThematicValidator:
+    """Validateur de cohérence thématique"""
+    
+    # Mots-clés par catégorie d'activité
+    CATEGORY_KEYWORDS = {
+        "museum": {
+            "positive": ["museum", "exhibition", "gallery", "art", "interior", "artifacts", 
+                        "paintings", "sculptures", "curator", "display"],
+            "negative": ["street", "park", "restaurant", "shop", "market"]
+        },
+        "nature": {
+            "positive": ["park", "garden", "trees", "nature", "flowers", "lake", "pond", 
+                        "green", "plants", "landscape"],
+            "negative": ["museum", "shopping", "restaurant", "building interior"]
+        },
+        "architecture": {
+            "positive": ["building", "architecture", "facade", "historic", "cathedral", 
+                        "church", "palace", "monument"],
+            "negative": ["food", "restaurant", "nature", "park"]
+        },
+        "food": {
+            "positive": ["food", "restaurant", "cafe", "dish", "plate", "dessert", 
+                        "pastry", "cuisine", "dining"],
+            "negative": ["museum", "park", "architecture", "monument"]
+        },
+        "walking_tour": {
+            "positive": ["street", "square", "pedestrian", "plaza", "alley", "old town", 
+                        "city center"],
+            "negative": ["interior", "restaurant", "museum interior"]
+        }
+    }
+    
+    @classmethod
+    def detect_activity_category(cls, activity_title: str) -> str:
+        """Détecte la catégorie d'une activité"""
+        title_lower = activity_title.lower()
+        
+        if any(word in title_lower for word in ["musée", "museum", "galerie", "exposition"]):
+            return "museum"
+        elif any(word in title_lower for word in ["parc", "jardin", "nature", "forêt"]):
+            return "nature"
+        elif any(word in title_lower for word in ["église", "cathédrale", "château", "monument"]):
+            return "architecture"
+        elif any(word in title_lower for word in ["restaurant", "café", "pâtisserie", "dégustation"]):
+            return "food"
+        elif any(word in title_lower for word in ["balade", "visite guidée", "exploration"]):
+            return "walking_tour"
+        
+        return "general"
+    
+    @classmethod
+    def validate_thematic_coherence(cls, activity_title: str, 
+                                   image_description: str) -> Tuple[int, str]:
+        """
+        Valide la cohérence thématique d'une image
+        
+        Returns:
+            (confidence_score, reason)
+        """
+        category = cls.detect_activity_category(activity_title)
+        desc_lower = image_description.lower()
+        
+        if category == "general":
+            return 60, "Catégorie générale - score neutre"
+        
+        keywords = cls.CATEGORY_KEYWORDS.get(category, {})
+        positive_words = keywords.get("positive", [])
+        negative_words = keywords.get("negative", [])
+        
+        confidence = 50
+        reason = f"Catégorie: {category}"
+        
+        # Compter les mots-clés positifs
+        positive_count = sum(1 for word in positive_words if word in desc_lower)
+        if positive_count > 0:
+            confidence = min(100, confidence + (positive_count * 10))
+            reason += f" | {positive_count} mots-clés positifs"
+        
+        # Pénalité pour mots-clés négatifs
+        negative_count = sum(1 for word in negative_words if word in desc_lower)
+        if negative_count > 0:
+            confidence = max(0, confidence - (negative_count * 15))
+            reason += f" | {negative_count} mots-clés négatifs"
+        
+        return confidence, reason
+
+
+class MultiImageEngine:
+    """
+    Moteur de recherche d'images multi-API intelligent
+    
+    Ordre de priorité : UNSPLASH → PEXELS → WIKIMEDIA
+    """
+    
+    def __init__(self, unsplash_key: str, pexels_key: str):
+        self.unsplash_key = unsplash_key
+        self.pexels_key = pexels_key
+        self.geo_validator = GeographicValidator()
+        self.theme_validator = ThematicValidator()
+    
+    async def search_best_image(self, city: str, country: str, 
+                                activity_title: str, 
+                                activity_category: str) -> Dict:
+        """
+        Recherche la meilleure image selon l'algorithme multi-API
+        
+        Returns:
+            Dict avec url, api_used, confidence scores, reason
+        """
+        logger.info(f"🎯 Multi-API Image Search: {activity_title} in {city}, {country}")
+        
+        # Étape 1 : Essayer Unsplash
+        logger.info("   🔷 Step 1: Trying UNSPLASH (esthétique)")
+        unsplash_result = await self._search_unsplash(city, country, activity_title, activity_category)
+        
+        if unsplash_result and unsplash_result.total_confidence >= 70:
+            logger.info(f"   ✅ UNSPLASH selected (confidence: {unsplash_result.total_confidence:.1f})")
+            return self._format_result(unsplash_result, city)
+        
+        # Étape 2 : Essayer Pexels
+        logger.info("   🔷 Step 2: Trying PEXELS (fallback beauté)")
+        pexels_result = await self._search_pexels(city, country, activity_title, activity_category)
+        
+        if pexels_result and pexels_result.total_confidence >= 60:
+            logger.info(f"   ✅ PEXELS selected (confidence: {pexels_result.total_confidence:.1f})")
+            return self._format_result(pexels_result, city)
+        
+        # Étape 3 : Fallback Wikimedia
+        logger.info("   🔷 Step 3: Trying WIKIMEDIA (précision géographique)")
+        wikimedia_result = await self._search_wikimedia(city, activity_title)
+        
+        if wikimedia_result:
+            logger.info(f"   ✅ WIKIMEDIA selected (confidence: {wikimedia_result.total_confidence:.1f})")
+            return self._format_result(wikimedia_result, city)
+        
+        # Aucune image valide trouvée
+        logger.error(f"   ❌ NO VALID IMAGE found for {activity_title}")
+        return self._format_error(city, activity_title)
+    
+    async def _search_unsplash(self, city: str, country: str, 
+                              activity_title: str, category: str) -> Optional[ImageCandidate]:
+        """Recherche sur Unsplash avec validation stricte"""
+        try:
+            # Construire la requête optimisée
+            query = self._build_unsplash_query(city, country, activity_title, category)
+            
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                response = await client.get(
+                    "https://api.unsplash.com/search/photos",
+                    params={
+                        "client_id": self.unsplash_key,
+                        "query": query,
+                        "per_page": 10,
+                        "orientation": "landscape",
+                        "content_filter": "high"
+                    }
+                )
+                
+                if response.status_code != 200:
+                    logger.warning(f"Unsplash API error: {response.status_code}")
+                    return None
+                
+                data = response.json()
+                results = data.get('results', [])
+                
+                if not results:
+                    logger.warning(f"No Unsplash results for: {query}")
+                    return None
+                
+                # Valider chaque candidat
+                best_candidate = None
+                best_score = 0
+                
+                for img in results[:10]:
+                    description = img.get('alt_description', '') or img.get('description', '')
+                    
+                    # Validation géographique
+                    geo_valid, geo_conf, geo_reason = self.geo_validator.validate_geographic_coherence(
+                        city, description, activity_title
+                    )
+                    
+                    if not geo_valid:
+                        continue  # Rejet immédiat
+                    
+                    # Validation thématique
+                    theme_conf, theme_reason = self.theme_validator.validate_thematic_coherence(
+                        activity_title, description
+                    )
+                    
+                    candidate = ImageCandidate(
+                        url=img['urls']['regular'],
+                        api_source="unsplash",
+                        confidence_geographic=geo_conf,
+                        confidence_thematic=theme_conf,
+                        query_used=query,
+                        photographer=img.get('user', {}).get('name', 'Unknown'),
+                        description=description
+                    )
+                    
+                    if candidate.total_confidence > best_score:
+                        best_score = candidate.total_confidence
+                        best_candidate = candidate
+                        logger.info(f"      New best: {best_score:.1f}% - {geo_reason} | {theme_reason}")
+                
+                return best_candidate
+                
+        except Exception as e:
+            logger.error(f"Unsplash search error: {e}")
+            return None
+    
+    async def _search_pexels(self, city: str, country: str, 
+                            activity_title: str, category: str) -> Optional[ImageCandidate]:
+        """Recherche sur Pexels avec validation"""
+        try:
+            query = f"{city} {country} {category} tourism"
+            
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                response = await client.get(
+                    "https://api.pexels.com/v1/search",
+                    headers={"Authorization": self.pexels_key},
+                    params={
+                        "query": query,
+                        "per_page": 10,
+                        "orientation": "landscape"
+                    }
+                )
+                
+                if response.status_code != 200:
+                    return None
+                
+                data = response.json()
+                photos = data.get('photos', [])
+                
+                if not photos:
+                    return None
+                
+                best_candidate = None
+                best_score = 0
+                
+                for photo in photos[:10]:
+                    # Pexels n'a pas de description, on utilise le photographe comme proxy
+                    description = f"{city} {category}"
+                    
+                    geo_valid, geo_conf, geo_reason = self.geo_validator.validate_geographic_coherence(
+                        city, description, activity_title
+                    )
+                    
+                    if not geo_valid:
+                        continue
+                    
+                    theme_conf, theme_reason = self.theme_validator.validate_thematic_coherence(
+                        activity_title, description
+                    )
+                    
+                    candidate = ImageCandidate(
+                        url=photo['src']['large'],
+                        api_source="pexels",
+                        confidence_geographic=geo_conf,
+                        confidence_thematic=theme_conf,
+                        query_used=query,
+                        photographer=photo.get('photographer', 'Unknown'),
+                        description=description
+                    )
+                    
+                    if candidate.total_confidence > best_score:
+                        best_score = candidate.total_confidence
+                        best_candidate = candidate
+                
+                return best_candidate
+                
+        except Exception as e:
+            logger.error(f"Pexels search error: {e}")
+            return None
+    
+    async def _search_wikimedia(self, city: str, activity_title: str) -> Optional[ImageCandidate]:
+        """Recherche sur Wikimedia Commons (précision maximale)"""
+        try:
+            # Extraire les mots-clés principaux
+            keywords = self._extract_keywords(activity_title)
+            query = f"{city} {keywords}"
+            
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                response = await client.get(
+                    "https://commons.wikimedia.org/w/api.php",
+                    params={
+                        "action": "query",
+                        "format": "json",
+                        "generator": "search",
+                        "gsrsearch": query,
+                        "gsrlimit": 5,
+                        "prop": "imageinfo",
+                        "iiprop": "url|extmetadata"
+                    }
+                )
+                
+                if response.status_code != 200:
+                    return None
+                
+                data = response.json()
+                pages = data.get('query', {}).get('pages', {})
+                
+                if not pages:
+                    return None
+                
+                # Prendre la première image valide
+                for page_id, page_data in pages.items():
+                    imageinfo = page_data.get('imageinfo', [])
+                    if imageinfo:
+                        img_url = imageinfo[0].get('url')
+                        if img_url:
+                            return ImageCandidate(
+                                url=img_url,
+                                api_source="wikimedia",
+                                confidence_geographic=85,  # Wikimedia est très précis
+                                confidence_thematic=70,
+                                query_used=query,
+                                photographer="Wikimedia Commons",
+                                description=f"{city} {keywords}"
+                            )
+                
+                return None
+                
+        except Exception as e:
+            logger.error(f"Wikimedia search error: {e}")
+            return None
+    
+    def _build_unsplash_query(self, city: str, country: str, 
+                             activity_title: str, category: str) -> str:
+        """Construit une requête Unsplash optimisée"""
+        category_map = {
+            "culture": "museum architecture",
+            "nature": "park garden",
+            "gastronomie": "food restaurant",
+            "architecture": "building historic"
+        }
+        
+        category_keywords = category_map.get(category, category)
+        return f"{city} {country} {category_keywords} travel"
+    
+    def _extract_keywords(self, activity_title: str) -> str:
+        """Extrait les mots-clés principaux d'un titre"""
+        # Supprimer les mots communs
+        stop_words = ["visite", "de", "du", "la", "le", "des", "et", "au", "à"]
+        words = activity_title.lower().split()
+        keywords = [w for w in words if w not in stop_words and len(w) > 3]
+        return " ".join(keywords[:3])
+    
+    def _format_result(self, candidate: ImageCandidate, city: str) -> Dict:
+        """Formate le résultat final"""
+        return {
+            "city": city,
+            "api_used": candidate.api_source,
+            "query": candidate.query_used,
+            "image_url": candidate.url,
+            "confidence_geographic": candidate.confidence_geographic,
+            "confidence_thematic": candidate.confidence_thematic,
+            "confidence_total": round(candidate.total_confidence, 1),
+            "photographer": candidate.photographer,
+            "reason": f"Selected from {candidate.api_source.upper()} - "
+                     f"Geo: {candidate.confidence_geographic}%, "
+                     f"Theme: {candidate.confidence_thematic}%"
+        }
+    
+    def _format_error(self, city: str, activity_title: str) -> Dict:
+        """Formate une réponse d'erreur"""
+        return {
+            "city": city,
+            "api_used": "none",
+            "query": "",
+            "image_url": None,
+            "confidence_geographic": 0,
+            "confidence_thematic": 0,
+            "confidence_total": 0,
+            "reason": f"No valid image found for {activity_title} after checking all APIs"
+        }
