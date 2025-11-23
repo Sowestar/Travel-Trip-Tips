@@ -1935,6 +1935,11 @@ const translations = {
     "consent.refuse": "✗ Ablehnen",
     "consent.processing": "Verarbeitung...",
     "consent.premium_info": "💡 Premium-Nutzer sehen keine Anzeigen",
+
+    // PWA Installation
+    "pwa.install": "App installieren",
+    "pwa.installed": "App installiert",
+
     "share_feedback": "Ihr Feedback teilen",
     
     // === SUPPORT & SITZUNGSINFORMATIONEN ===
