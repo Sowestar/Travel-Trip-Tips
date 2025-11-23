@@ -864,6 +864,11 @@ const translations = {
     "consent.refuse": "✗ Refuse",
     "consent.processing": "Processing...",
     "consent.premium_info": "💡 Premium users see no ads",
+
+    // PWA Installation
+    "pwa.install": "Install app",
+    "pwa.installed": "App installed",
+
     "share_feedback": "Share your feedback",
     
     // === SUPPORT & SESSION INFO ===
