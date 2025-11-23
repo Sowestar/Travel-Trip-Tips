@@ -108,22 +108,26 @@ const PremiumAdvancedSearch = ({
       show_only_off_beaten_path: showOnlyOffBeatenPath
     };
 
-    // Apply filters to profile
-    onFiltersChange(filters);
+    console.log('🎯 Applying Premium filters:', filters);
     
     // Mark this as a PREMIUM search (will consume 1 TTT if not Premium user)
     localStorage.setItem('search_type', 'premium');
     
-    console.log('🎯 Applying Premium filters:', filters);
+    // Apply filters to profile (this will save to localStorage via handlePremiumFiltersChange)
+    onFiltersChange(filters);
     
-    // Close the modal first
+    // Close the modal
     onClose();
     
-    // Wait a bit for the modal to close and filters to be applied
-    setTimeout(() => {
-      // Navigate to results page with the filters applied
-      navigate('/results');
-    }, 500);
+    // Wait for state updates to complete before navigating
+    // Use a longer timeout to ensure localStorage is updated
+    await new Promise(resolve => setTimeout(resolve, 100));
+    
+    // Navigate to results page with the filters applied
+    navigate('/results', { 
+      state: { forceRefresh: true }, // Force refresh to use new filters
+      replace: false 
+    });
   };
 
   // Clear all filters
