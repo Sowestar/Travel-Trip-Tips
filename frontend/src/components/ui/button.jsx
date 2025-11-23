@@ -35,12 +35,30 @@ const buttonVariants = cva(
   }
 )
 
-const Button = React.forwardRef(({ className, variant, size, asChild = false, ...props }, ref) => {
+const Button = React.forwardRef(({ className, variant, size, asChild = false, onClick, ...props }, ref) => {
   const Comp = asChild ? Slot : "button"
+  
+  const handleClick = (e) => {
+    // Vibration selon le type de bouton
+    if (variant === 'destructive') {
+      haptics.warning();
+    } else if (variant === 'default' || variant === 'primary') {
+      haptics.medium();
+    } else {
+      haptics.light();
+    }
+    
+    // Appeler le onClick original
+    if (onClick) {
+      onClick(e);
+    }
+  };
+  
   return (
     <Comp
       className={cn(buttonVariants({ variant, size, className }))}
       ref={ref}
+      onClick={handleClick}
       {...props} />
   );
 })
