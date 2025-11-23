@@ -4,17 +4,25 @@ import './PowerButton.css';
 
 const PowerButton = ({ onClick, children, disabled = false, loading = false }) => {
   const [isPressed, setIsPressed] = useState(false);
+  const [isClicked, setIsClicked] = useState(false);
 
   const handleMouseDown = () => setIsPressed(true);
   const handleMouseUp = () => setIsPressed(false);
   const handleMouseLeave = () => setIsPressed(false);
 
+  const handleClick = (e) => {
+    setIsClicked(true);
+    if (onClick) {
+      onClick(e);
+    }
+  };
+
   return (
     <div className="power-button-container">
       <button
-        onClick={onClick}
+        onClick={handleClick}
         disabled={disabled || loading}
-        className={`power-button ${isPressed ? 'pressed' : ''} ${loading ? 'loading' : ''}`}
+        className={`power-button ${isPressed ? 'pressed' : ''} ${loading ? 'loading' : ''} ${isClicked ? 'clicked' : ''}`}
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseLeave}
