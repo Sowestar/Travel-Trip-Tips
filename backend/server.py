@@ -4000,8 +4000,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
             personalization_hint = f"L'utilisateur préfère particulièrement: {', '.join(preferences.favorite_categories)}. "
         
         # Add premium filtering text
+        # Apply premium filters if user is Premium subscriber OR if search_type is "premium" (paid with TTT)
         premium_filter_text = ""
-        if is_premium and request.profile.premium_categories:
+        is_premium_search = is_premium or search_type == "premium"
+        
+        if is_premium_search and request.profile.premium_categories:
             # Map category keys to readable names
             category_names = []
             for cat_key in request.profile.premium_categories:
