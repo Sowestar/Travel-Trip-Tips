@@ -3912,6 +3912,10 @@ async def generate_activities(request: GenerateActivitiesRequest):
         premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
         is_premium = False
         
+        logging.info(f"🔍 DEBUG: premium_status found: {premium_status is not None}")
+        if premium_status:
+            logging.info(f"🔍 DEBUG: is_active={premium_status.get('is_active')}, end_date={premium_status.get('end_date')}")
+        
         if premium_status and premium_status.get('is_active'):
             end_date = premium_status.get('end_date')
             if isinstance(end_date, str):
