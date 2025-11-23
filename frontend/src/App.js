@@ -634,7 +634,7 @@ const UniversalHeader = ({ userSession }) => {
       {/* Fixed Header */}
       <div className="universal-header">
         <div className="universal-header-content">
-          {/* Left side - Logo/Brand */}
+          {/* Left side - Logo/Brand + PWA Install */}
           <div className="universal-header-left">
             <button 
               onClick={() => navigate('/')}
@@ -642,6 +642,8 @@ const UniversalHeader = ({ userSession }) => {
             >
               🌍 TTT
             </button>
+            {/* PWA Install Button */}
+            <PWAInstallButton />
           </div>
 
           {/* Right side - CTAs */}
