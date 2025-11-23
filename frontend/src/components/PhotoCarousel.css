@@ -29,7 +29,12 @@
   height: 100%;
   object-fit: cover;
   animation: kenBurnsZoom 20s ease-in-out infinite alternate;
-  transition: opacity 1s ease-in-out;
+  transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  opacity: 1;
+}
+
+.photo-carousel-image.transitioning {
+  opacity: 0.3;
 }
 
 /* Animation Ken Burns - Zoom lent et fluide */
