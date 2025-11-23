@@ -101,13 +101,13 @@ const ConsentBanner = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-end justify-center pointer-events-none">
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/50 pointer-events-auto" />
+    <div className="fixed bottom-0 left-0 right-0 z-[9999] flex items-end justify-center pointer-events-none">
+      {/* Overlay - semi-transparent sur tout l'écran SANS bloquer les clics */}
+      <div className="fixed inset-0 bg-black/30 pointer-events-none" />
 
-      {/* Banner */}
-      <Card className="relative max-w-4xl mx-4 mb-4 shadow-2xl pointer-events-auto animate-slide-up">
-        <CardContent className="p-6">
+      {/* Banner - positionné en bas sans cacher le contenu au-dessus */}
+      <Card className="relative w-full max-w-4xl mx-4 mb-4 shadow-2xl pointer-events-auto animate-slide-up">
+        <CardContent className="p-4 sm:p-6">
           <div className="flex flex-col gap-4">
             {/* Icon and Title */}
             <div className="flex items-start gap-3">
