@@ -4039,10 +4039,22 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 CRITICAL INSTRUCTIONS:
                 1. Generate ONLY activities that match these subcategories EXACTLY
                 2. If subcategory is "Centres commerciaux" (shopping_centers):
-                   - Search for shopping malls, shopping centers, commercial complexes
-                   - Include both in the city center AND nearby areas (up to {max_distance}km)
-                   - Use terms: "centre commercial", "shopping center", "mall", "galerie marchande"
-                   - If not enough in city center, expand to suburbs and nearby towns
+                   PRIMARY (1-3 activities): Large shopping malls, shopping centers, commercial complexes
+                   - Use terms: "centre commercial", "shopping center", "mall", "shopping mall"
+                   
+                   SECONDARY (if needed to reach 6): Commercial shopping areas and districts
+                   - Shopping galleries: "galerie marchande", "shopping gallery", "passage couvert"
+                   - Pedestrian shopping streets: "rue commerçante", "shopping street", "zone piétonne commerciale"
+                   - Outlet centers: "outlet", "factory outlet", "centre de magasins d'usine"
+                   - Department stores: "grand magasin", "department store" (like Galeries Lafayette, Kaufhof)
+                   - Shopping districts: "quartier commerçant", "shopping district", "zone commerciale"
+                   
+                   GEOGRAPHIC EXPANSION:
+                   - Start with city center locations (0-5km)
+                   - Expand to nearby suburbs and towns ({max_distance}km radius)
+                   - Include major regional shopping destinations
+                   
+                   MANDATORY: Generate EXACTLY 6 shopping-related activities using this progressive approach
                    
                 3. If subcategory is "Restaurants locaux":
                    - Focus on authentic local restaurants, family-owned places
