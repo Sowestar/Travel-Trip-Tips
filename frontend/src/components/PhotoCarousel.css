@@ -123,17 +123,31 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.4);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1);
 }
 
 .photo-carousel-indicator.active {
   background: white;
-  width: 24px;
+  width: 28px;
   border-radius: 4px;
+  transform: scale(1.1);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+  }
 }
 
 .photo-carousel-indicator:hover {
   background: rgba(255, 255, 255, 0.7);
+  transform: scale(1.2);
 }
 
 .photo-carousel-counter {
