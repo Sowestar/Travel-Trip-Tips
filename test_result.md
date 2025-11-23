@@ -556,7 +556,7 @@
 
 ## test_plan:
   current_focus:
-    - "Pexels Integration for Activity Images - Priority Alternative to Unsplash"
+    - "Geographical Relevance of Activity Images - Critical Fix"
   stuck_tasks:
     - "Autocomplete - Traductions enrichies multilingues"
     - "TTT Community Blog - Published Posts API"
