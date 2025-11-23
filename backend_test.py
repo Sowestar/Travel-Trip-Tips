@@ -8173,9 +8173,31 @@ if __name__ == "__main__":
     print("🚀 Starting Triptease API Testing Suite")
     print("=" * 50)
     
-    # Check if V2 Image Engine testing is requested
+    # Check if specific testing is requested
     import sys
-    if len(sys.argv) > 1 and sys.argv[1] == "v2":
+    if len(sys.argv) > 1 and sys.argv[1] == "premium_shopping":
+        print("🛍️ PREMIUM FILTER LOGIC TESTING - SHOPPING CENTERS SUBCATEGORY")
+        print("=" * 80)
+        
+        # Initialize Premium Filter Tester
+        premium_tester = PremiumFilterTester()
+        
+        # Run Premium Filter tests as requested in review
+        premium_success = premium_tester.run_all_premium_filter_tests()
+        
+        if premium_success:
+            print("\n🎉 PREMIUM FILTER LOGIC TESTING COMPLETED SUCCESSFULLY!")
+            print("✅ is_premium detected as True for test users")
+            print("✅ Premium filtering applied (visible in logs)")
+            print("✅ All returned activities match shopping_centers subcategory")
+            print("✅ Activities are geographically relevant to requested cities")
+            print("✅ No generic activities when shopping_centers filter is active")
+            sys.exit(0)
+        else:
+            print("\n❌ PREMIUM FILTER LOGIC TESTING FAILED!")
+            print("❌ Some premium filter features need attention")
+            sys.exit(1)
+    elif len(sys.argv) > 1 and sys.argv[1] == "v2":
         print("🎨 MOTEUR D'IMAGES V2 - VALIDATION ULTRA-STRICTE")
         print("=" * 60)
         
