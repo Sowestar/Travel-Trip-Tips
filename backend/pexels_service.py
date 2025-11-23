@@ -17,13 +17,14 @@ class PexelsService:
         self.api_key = api_key
         self.headers = {"Authorization": api_key}  # Pexels utilise directement la clé
         
-    async def search_photo(self, query: str, orientation: str = "landscape") -> str:
+    async def search_photo(self, query: str, orientation: str = "landscape", per_page: int = 1) -> str:
         """
         Recherche une photo sur Pexels
         
         Args:
             query: Terme de recherche
             orientation: landscape, portrait ou square
+            per_page: Nombre de résultats (1 par défaut, peut aller jusqu'à 80)
             
         Returns:
             URL de l'image ou None
@@ -35,7 +36,7 @@ class PexelsService:
                     headers=self.headers,
                     params={
                         "query": query,
-                        "per_page": 1,
+                        "per_page": per_page,
                         "page": 1,
                         "orientation": orientation
                     }
@@ -60,6 +61,57 @@ class PexelsService:
         except Exception as e:
             logger.error(f"❌ Pexels search failed: {e}")
             return None
+    
+    async def search_multiple_photos(self, query: str, count: int = 12, orientation: str = "landscape") -> list:
+        """
+        Recherche plusieurs photos sur Pexels pour un carrousel
+        
+        Args:
+            query: Terme de recherche
+            count: Nombre d'images à récupérer (max 80)
+            orientation: landscape, portrait ou square
+            
+        Returns:
+            Liste d'URLs d'images
+        """
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                response = await client.get(
+                    f"{self.BASE_URL}/search",
+                    headers=self.headers,
+                    params={
+                        "query": query,
+                        "per_page": min(count, 80),
+                        "page": 1,
+                        "orientation": orientation
+                    }
+                )
+                
+                if response.status_code == 200:
+                    data = response.json()
+                    photos = data.get('photos', [])
+                    
+                    if photos:
+                        photo_urls = [
+                            {
+                                "url": photo['src']['large'],
+                                "photographer": photo.get('photographer', 'Unknown'),
+                                "id": photo.get('id', 'unknown')
+                            }
+                            for photo in photos
+                        ]
+                        logger.info(f"✅ Pexels: Found {len(photo_urls)} images for '{query[:40]}'")
+                        return photo_urls
+                    else:
+                        logger.warning(f"⚠️ Pexels: No results for '{query}'")
+                        return []
+                else:
+                    logger.error(f"❌ Pexels API error: {response.status_code}")
+                    return []
+                    
+        except Exception as e:
+            logger.error(f"❌ Pexels search failed: {e}")
+            return []
     
     async def search_activity_image(self, activity_title: str, city: str) -> str:
         """
