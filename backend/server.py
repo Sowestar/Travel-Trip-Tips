@@ -4541,7 +4541,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     images = [partner_image]
                     logging.info(f"✅ Using PARTNER image for '{activity_data['title'][:40]}'")
                 
-                # 2️⃣ PRIORITY 2: Direct result (string URL from Pexels/Unsplash/Cache)
+                # 2️⃣ PRIORITY 2: Direct result (string URL from Multi-Engine/Pexels/Unsplash/Cache)
                 elif isinstance(image_result, str) and len(image_result) > 0:
                     image_url = image_result
                     images = [image_url]
@@ -4563,8 +4563,17 @@ async def generate_activities(request: GenerateActivitiesRequest):
                                     request.destination,
                                     cloudinary_url
                                 )
-                                source = "PEXELS" if activity_info.get('from_pexels') else "UNSPLASH"
-                                logging.info(f"✅ {source} → CLOUDINARY → CACHE for '{activity_data['title'][:40]}'")
+                                
+                                # Déterminer la source
+                                if activity_info.get('from_multi_engine'):
+                                    source = f"MULTI-ENGINE ({activity_info.get('api_used', 'unknown').upper()})"
+                                    confidence = activity_info.get('confidence', 0)
+                                    logging.info(f"✅ {source} → CLOUDINARY → CACHE "
+                                               f"(confidence: {confidence}%) for '{activity_data['title'][:40]}'")
+                                elif activity_info.get('from_pexels'):
+                                    logging.info(f"✅ PEXELS → CLOUDINARY → CACHE for '{activity_data['title'][:40]}'")
+                                else:
+                                    logging.info(f"✅ UNSPLASH → CLOUDINARY → CACHE for '{activity_data['title'][:40]}'")
                             except Exception as e:
                                 # Si Cloudinary échoue, mettre quand même l'URL en cache
                                 logging.error(f"⚠️ Cloudinary upload failed: {e}, caching original URL")
@@ -4575,8 +4584,18 @@ async def generate_activities(request: GenerateActivitiesRequest):
                                 )
                         
                         asyncio.create_task(upload_and_cache())
-                        source = "PEXELS" if activity_info.get('from_pexels') else "UNSPLASH"
-                        logging.info(f"✅ {source} (uploading to Cloudinary...) for '{activity_data['title'][:40]}'")
+                        
+                        # Log immédiat
+                        if activity_info.get('from_multi_engine'):
+                            source = f"MULTI-ENGINE ({activity_info.get('api_used', 'unknown').upper()})"
+                            confidence = activity_info.get('confidence', 0)
+                            logging.info(f"✅ {source} (confidence: {confidence}%, uploading to Cloudinary...) "
+                                       f"for '{activity_data['title'][:40]}'")
+                        elif activity_info.get('from_pexels'):
+                            logging.info(f"✅ PEXELS (uploading to Cloudinary...) for '{activity_data['title'][:40]}'")
+                        else:
+                            logging.info(f"✅ UNSPLASH (uploading to Cloudinary...) for '{activity_data['title'][:40]}'")
+                    
                     elif activity_info.get('from_cloudinary'):
                         logging.info(f"✅ FROM CLOUDINARY for '{activity_data['title'][:40]}'")
                     elif activity_info.get('from_cache'):
