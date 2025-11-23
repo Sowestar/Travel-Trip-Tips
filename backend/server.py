@@ -4166,7 +4166,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 {{
                     "title": "VERY specific activity name with exact landmark/venue name + visual descriptive keywords in {request.profile.language}",
                     "description": "Detailed description in {request.profile.language} (max 120 characters)",
-                    "category": "culture|gastronomie|sport|nature|détente|vie nocturne",
+                    "category": "culture|gastronomie|sport|nature|détente|vie nocturne|shopping",
                     "coordinates": [latitude, longitude],
                     "distance_from_center": 2.5,
                     "duration_minutes": 120
