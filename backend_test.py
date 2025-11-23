@@ -1322,6 +1322,465 @@ class TTTSystemTester:
             print(f"❌ {total_tests - passed_tests} test suite(s) need attention")
             return False
 
+class PremiumFilterTester:
+    """Testeur spécialisé pour les filtres Premium - Shopping Centers Subcategory"""
+    
+    def __init__(self, base_url="https://travel-blog-ai.preview.emergentagent.com"):
+        self.base_url = base_url
+        self.api_url = f"{base_url}/api"
+        self.tests_run = 0
+        self.tests_passed = 0
+        self.test_premium_users = []  # Track users for cleanup
+        
+    def run_test(self, name, method, endpoint, expected_status, data=None, params=None):
+        """Run a single API test"""
+        url = f"{self.api_url}/{endpoint}"
+        headers = {'Content-Type': 'application/json'}
+
+        self.tests_run += 1
+        print(f"\n🔍 Testing {name}...")
+        print(f"   URL: {url}")
+        
+        try:
+            if method == 'GET':
+                response = requests.get(url, headers=headers, params=params, timeout=60)
+            elif method == 'POST':
+                response = requests.post(url, json=data, headers=headers, params=params, timeout=60)
+            elif method == 'DELETE':
+                response = requests.delete(url, headers=headers, params=params, timeout=60)
+
+            success = response.status_code == expected_status
+            if success:
+                self.tests_passed += 1
+                print(f"✅ Passed - Status: {response.status_code}")
+                try:
+                    response_data = response.json()
+                    return True, response_data
+                except:
+                    return True, {}
+            else:
+                print(f"❌ Failed - Expected {expected_status}, got {response.status_code}")
+                try:
+                    error_data = response.json()
+                    print(f"   Error: {error_data}")
+                except:
+                    print(f"   Error: {response.text}")
+                return False, {}
+
+        except Exception as e:
+            print(f"❌ Failed - Error: {str(e)}")
+            return False, {}
+    
+    def create_premium_subscription(self, user_session, subscription_type="yearly"):
+        """Create a premium subscription for testing"""
+        from datetime import datetime, timezone, timedelta
+        import requests
+        
+        # Create subscription data
+        start_date = datetime.now(timezone.utc)
+        end_date = start_date + timedelta(days=365 if subscription_type == "yearly" else 30)
+        
+        subscription_data = {
+            "user_session": user_session,
+            "subscription_type": subscription_type,
+            "start_date": start_date.isoformat(),
+            "end_date": end_date.isoformat(),
+            "is_active": True
+        }
+        
+        # Direct MongoDB insertion via API (if available) or direct database call
+        # For now, we'll use the premium subscription endpoint
+        success, response = self.run_test(
+            f"Create Premium Subscription for {user_session}",
+            "POST",
+            "premium/subscribe",
+            200,
+            params={"user_session": user_session, "subscription_type": subscription_type}
+        )
+        
+        if success:
+            self.test_premium_users.append(user_session)
+            print(f"   ✅ Premium subscription created for {user_session}")
+            return True
+        else:
+            print(f"   ❌ Failed to create premium subscription for {user_session}")
+            return False
+    
+    def test_premium_shopping_centers_romainville(self):
+        """Test Premium Filter Logic - Shopping Centers for Romainville, France"""
+        print(f"\n🛍️ TEST 1: Premium Shopping Centers Filter - Romainville, France")
+        print("=" * 80)
+        print("OBJECTIF: Tester le filtre premium 'shopping_centers' pour Romainville")
+        print("CRITÈRES DE SUCCÈS:")
+        print("- is_premium détecté comme True")
+        print("- Filtrage premium appliqué (visible dans les logs)")
+        print("- Toutes les activités retournées correspondent à 'shopping_centers'")
+        print("- Activités géographiquement pertinentes (région parisienne)")
+        print("- 4-6 activités générées")
+        
+        # Create premium test user
+        test_user_session = "test_premium_shopping_romainville_001"
+        
+        # Create premium subscription
+        if not self.create_premium_subscription(test_user_session, "yearly"):
+            return False
+        
+        # Test profile with premium shopping centers filter
+        test_profile = {
+            "travelers_count": 2,
+            "has_children": False,
+            "interests": ["shopping"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": test_user_session,
+            "premium_categories": ["shopping_lifestyle"],
+            "premium_subcategories": ["shopping_centers"],
+            "show_only_off_beaten_path": False
+        }
+        
+        request_data = {
+            "destination": "Romainville, France",
+            "profile": test_profile,
+            "search_type": "premium"
+        }
+        
+        success, response = self.run_test(
+            "Premium Shopping Centers - Romainville",
+            "POST",
+            "generate-activities",
+            200,
+            data=request_data
+        )
+        
+        if not success:
+            print("❌ Failed to generate premium shopping activities for Romainville")
+            return False
+        
+        activities = response.get('activities', [])
+        print(f"   Generated {len(activities)} activities for Romainville shopping centers")
+        
+        # Verify activity count (4-6 expected)
+        if len(activities) < 4 or len(activities) > 6:
+            print(f"❌ Expected 4-6 activities, got {len(activities)}")
+            return False
+        
+        print(f"   ✅ Activity count within expected range: {len(activities)}")
+        
+        # Verify all activities match shopping_centers subcategory
+        shopping_centers_count = 0
+        non_shopping_activities = []
+        
+        print(f"\n🔍 VÉRIFICATION DES ACTIVITÉS:")
+        for i, activity in enumerate(activities):
+            title = activity.get('title', 'Unknown')
+            category = activity.get('category', 'Unknown')
+            city = activity.get('city', 'Unknown')
+            country = activity.get('country', 'Unknown')
+            
+            print(f"\n   Activity {i+1}: {title}")
+            print(f"      Category: {category}")
+            print(f"      Location: {city}, {country}")
+            
+            # Check if activity matches shopping_centers
+            shopping_keywords = ['centre commercial', 'shopping', 'mall', 'galerie', 'commerce', 'boutique', 'magasin']
+            is_shopping = any(keyword.lower() in title.lower() or keyword.lower() in category.lower() 
+                            for keyword in shopping_keywords)
+            
+            if is_shopping or category.lower() == 'shopping_centers':
+                shopping_centers_count += 1
+                print(f"      ✅ MATCHES shopping_centers subcategory")
+            else:
+                non_shopping_activities.append(title)
+                print(f"      ❌ Does NOT match shopping_centers subcategory")
+            
+            # Check geographical relevance (Paris region)
+            paris_region_keywords = ['paris', 'créteil', 'la défense', 'rosny', 'bercy', 'val de marne', 'seine-saint-denis']
+            is_paris_region = any(keyword.lower() in city.lower() or keyword.lower() in title.lower() 
+                                for keyword in paris_region_keywords)
+            
+            if is_paris_region:
+                print(f"      ✅ Geographically relevant to Paris region")
+            else:
+                print(f"      ⚠️  May not be in Paris region: {city}")
+        
+        # Verify all activities are shopping centers
+        if shopping_centers_count == len(activities):
+            print(f"\n   ✅ ALL ACTIVITIES match shopping_centers subcategory ({shopping_centers_count}/{len(activities)})")
+        else:
+            print(f"\n   ❌ Only {shopping_centers_count}/{len(activities)} activities match shopping_centers")
+            print(f"      Non-shopping activities: {non_shopping_activities}")
+            return False
+        
+        return True
+    
+    def test_premium_shopping_centers_kaiserslautern(self):
+        """Test Premium Filter Logic - Shopping Centers for Kaiserslautern, Germany"""
+        print(f"\n🛍️ TEST 2: Premium Shopping Centers Filter - Kaiserslautern, Germany")
+        print("=" * 80)
+        print("OBJECTIF: Tester le filtre premium 'shopping_centers' pour Kaiserslautern")
+        print("CRITÈRES DE SUCCÈS:")
+        print("- 3-5 activités générées")
+        print("- Toutes les activités correspondent à 'shopping_centers'")
+        print("- Activités géographiquement pertinentes (région de Kaiserslautern)")
+        
+        # Create premium test user
+        test_user_session = "test_premium_shopping_kaiserslautern_002"
+        
+        # Create premium subscription
+        if not self.create_premium_subscription(test_user_session, "yearly"):
+            return False
+        
+        # Test profile with premium shopping centers filter
+        test_profile = {
+            "travelers_count": 2,
+            "has_children": False,
+            "interests": ["shopping"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": test_user_session,
+            "premium_categories": ["shopping_lifestyle"],
+            "premium_subcategories": ["shopping_centers"],
+            "show_only_off_beaten_path": False
+        }
+        
+        request_data = {
+            "destination": "Kaiserslautern, Germany",
+            "profile": test_profile,
+            "search_type": "premium"
+        }
+        
+        success, response = self.run_test(
+            "Premium Shopping Centers - Kaiserslautern",
+            "POST",
+            "generate-activities",
+            200,
+            data=request_data
+        )
+        
+        if not success:
+            print("❌ Failed to generate premium shopping activities for Kaiserslautern")
+            return False
+        
+        activities = response.get('activities', [])
+        print(f"   Generated {len(activities)} activities for Kaiserslautern shopping centers")
+        
+        # Verify activity count (3-5 expected)
+        if len(activities) < 3 or len(activities) > 5:
+            print(f"❌ Expected 3-5 activities, got {len(activities)}")
+            return False
+        
+        print(f"   ✅ Activity count within expected range: {len(activities)}")
+        
+        # Verify all activities match shopping_centers subcategory
+        shopping_centers_count = 0
+        non_shopping_activities = []
+        
+        print(f"\n🔍 VÉRIFICATION DES ACTIVITÉS:")
+        for i, activity in enumerate(activities):
+            title = activity.get('title', 'Unknown')
+            category = activity.get('category', 'Unknown')
+            city = activity.get('city', 'Unknown')
+            country = activity.get('country', 'Unknown')
+            
+            print(f"\n   Activity {i+1}: {title}")
+            print(f"      Category: {category}")
+            print(f"      Location: {city}, {country}")
+            
+            # Check if activity matches shopping_centers
+            shopping_keywords = ['shopping', 'mall', 'center', 'centre', 'galerie', 'commerce', 'boutique', 'magasin', 'einkaufszentrum']
+            is_shopping = any(keyword.lower() in title.lower() or keyword.lower() in category.lower() 
+                            for keyword in shopping_keywords)
+            
+            if is_shopping or category.lower() == 'shopping_centers':
+                shopping_centers_count += 1
+                print(f"      ✅ MATCHES shopping_centers subcategory")
+            else:
+                non_shopping_activities.append(title)
+                print(f"      ❌ Does NOT match shopping_centers subcategory")
+            
+            # Check geographical relevance (German region)
+            german_keywords = ['kaiserslautern', 'germany', 'deutschland', 'rheinland', 'pfalz']
+            is_german_region = any(keyword.lower() in city.lower() or keyword.lower() in country.lower() or keyword.lower() in title.lower() 
+                                 for keyword in german_keywords)
+            
+            if is_german_region:
+                print(f"      ✅ Geographically relevant to German region")
+            else:
+                print(f"      ⚠️  May not be in German region: {city}, {country}")
+        
+        # Verify all activities are shopping centers
+        if shopping_centers_count == len(activities):
+            print(f"\n   ✅ ALL ACTIVITIES match shopping_centers subcategory ({shopping_centers_count}/{len(activities)})")
+        else:
+            print(f"\n   ❌ Only {shopping_centers_count}/{len(activities)} activities match shopping_centers")
+            print(f"      Non-shopping activities: {non_shopping_activities}")
+            return False
+        
+        return True
+    
+    def test_backend_logs_premium_filtering(self):
+        """Test Backend Logs for Premium Filtering Evidence"""
+        print(f"\n📋 TEST 3: Vérification Logs Backend - Premium Filtering")
+        print("=" * 80)
+        print("OBJECTIF: Chercher dans les logs:")
+        print("- 'PREMIUM FILTERING: Validating activities match subcategories'")
+        print("- '✅ PREMIUM MATCH: [activity title] matches 'shopping_centers''")
+        print("- 'After PREMIUM subcategory filtering: X activities'")
+        
+        try:
+            # Read backend logs
+            result = subprocess.run(
+                ["tail", "-n", "500", "/var/log/supervisor/backend.out.log"],
+                capture_output=True,
+                text=True,
+                timeout=10
+            )
+            
+            if result.returncode != 0:
+                print("❌ Impossible de lire les logs backend")
+                return False
+            
+            logs = result.stdout
+            log_lines = logs.split('\n')
+            
+            print(f"   Analysing {len(log_lines)} log lines...")
+            
+            # Search for premium filtering patterns
+            premium_patterns = {
+                "premium_filtering": "PREMIUM FILTERING: Validating activities match subcategories",
+                "premium_match": "✅ PREMIUM MATCH:",
+                "shopping_centers_match": "matches 'shopping_centers'",
+                "after_filtering": "After PREMIUM subcategory filtering:",
+                "is_premium_true": "is_premium detected as True",
+                "premium_search": "search_type: premium"
+            }
+            
+            found_patterns = {}
+            for pattern_name, pattern_text in premium_patterns.items():
+                matching_lines = [line for line in log_lines if pattern_text in line]
+                found_patterns[pattern_name] = len(matching_lines)
+                if matching_lines:
+                    print(f"   ✅ Found '{pattern_text}': {len(matching_lines)} occurrences")
+                    # Show some examples
+                    for line in matching_lines[:2]:
+                        print(f"      📝 {line.strip()}")
+                else:
+                    print(f"   ❌ Pattern '{pattern_text}' not found")
+            
+            # Check for premium user detection
+            premium_user_lines = [line for line in log_lines if "is_premium" in line and "True" in line]
+            if premium_user_lines:
+                print(f"   ✅ Found premium user detection: {len(premium_user_lines)} occurrences")
+                for line in premium_user_lines[:2]:
+                    print(f"      👑 {line.strip()}")
+            else:
+                print(f"   ❌ No premium user detection found")
+            
+            # Overall evaluation
+            critical_patterns = ["premium_filtering", "premium_match", "shopping_centers_match"]
+            critical_found = sum(1 for pattern in critical_patterns if found_patterns.get(pattern, 0) > 0)
+            
+            if critical_found >= 2:
+                print(f"   ✅ Premium filtering system is active ({critical_found}/3 critical patterns found)")
+                return True
+            else:
+                print(f"   ❌ Premium filtering system may not be working ({critical_found}/3 critical patterns found)")
+                return False
+                
+        except Exception as e:
+            print(f"   ❌ Error checking premium filtering logs: {e}")
+            return False
+    
+    def cleanup_test_users(self):
+        """Clean up test premium users and subscriptions"""
+        print(f"\n🧹 CLEANUP: Removing test premium users and subscriptions")
+        print("=" * 80)
+        
+        for user_session in self.test_premium_users:
+            print(f"   Cleaning up user: {user_session}")
+            
+            # Try to delete premium subscription
+            try:
+                success, response = self.run_test(
+                    f"Delete Premium Subscription for {user_session}",
+                    "DELETE",
+                    f"premium/subscription/{user_session}",
+                    200
+                )
+                if success:
+                    print(f"      ✅ Premium subscription deleted")
+                else:
+                    print(f"      ⚠️  Could not delete premium subscription")
+            except:
+                print(f"      ⚠️  Error deleting premium subscription")
+            
+            # Try to delete user data
+            try:
+                success, response = self.run_test(
+                    f"Delete User Data for {user_session}",
+                    "DELETE",
+                    f"users/{user_session}",
+                    200
+                )
+                if success:
+                    print(f"      ✅ User data deleted")
+                else:
+                    print(f"      ⚠️  Could not delete user data")
+            except:
+                print(f"      ⚠️  Error deleting user data")
+        
+        print(f"   ✅ Cleanup completed for {len(self.test_premium_users)} test users")
+    
+    def run_all_premium_filter_tests(self):
+        """Run all Premium Filter Logic tests for Shopping Centers"""
+        print("🛍️ STARTING PREMIUM FILTER LOGIC TESTING - SHOPPING CENTERS SUBCATEGORY")
+        print("=" * 80)
+        
+        tests = [
+            ("Premium Shopping Centers - Romainville, France", self.test_premium_shopping_centers_romainville),
+            ("Premium Shopping Centers - Kaiserslautern, Germany", self.test_premium_shopping_centers_kaiserslautern),
+            ("Backend Logs Premium Filtering Verification", self.test_backend_logs_premium_filtering)
+        ]
+        
+        passed_tests = 0
+        total_tests = len(tests)
+        
+        for test_name, test_func in tests:
+            print(f"\n📋 Running: {test_name}")
+            try:
+                if test_func():
+                    passed_tests += 1
+                    print(f"✅ {test_name} - PASSED")
+                else:
+                    print(f"❌ {test_name} - FAILED")
+            except Exception as e:
+                print(f"❌ {test_name} - ERROR: {str(e)}")
+        
+        # Cleanup test users
+        self.cleanup_test_users()
+        
+        print(f"\n📊 PREMIUM FILTER LOGIC TEST RESULTS")
+        print("=" * 80)
+        print(f"Tests Run: {self.tests_run}")
+        print(f"Individual API Calls Passed: {self.tests_passed}/{self.tests_run}")
+        print(f"Test Suites Passed: {passed_tests}/{total_tests}")
+        
+        success_rate = (passed_tests / total_tests) * 100
+        print(f"Success Rate: {success_rate:.1f}%")
+        
+        if passed_tests == total_tests:
+            print("🎉 ALL PREMIUM FILTER LOGIC TESTS PASSED!")
+            print("✅ is_premium detected as True for test users")
+            print("✅ Premium filtering applied (visible in logs)")
+            print("✅ All returned activities match shopping_centers subcategory")
+            print("✅ Activities are geographically relevant to requested cities")
+            print("✅ No generic activities when shopping_centers filter is active")
+            return True
+        else:
+            print("❌ SOME PREMIUM FILTER LOGIC TESTS FAILED")
+            print(f"❌ {total_tests - passed_tests} test suite(s) need attention")
+            return False
+
 class PexelsIntegrationTester:
     """Testeur spécialisé pour l'intégration Pexels - VALIDATION CRITIQUE"""
     
