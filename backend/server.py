@@ -4441,7 +4441,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
         valid_activities = [act for act in prepared_activities if act and not isinstance(act, Exception)]
         
         # 🎯 POST-FILTERING PHASE 1: Premium Subcategories (MOST SPECIFIC)
-        if is_premium and request.profile.premium_subcategories and len(request.profile.premium_subcategories) > 0:
+        if is_premium_search and request.profile.premium_subcategories and len(request.profile.premium_subcategories) > 0:
             logging.info(f"🎯 PREMIUM FILTERING: Validating activities match subcategories: {request.profile.premium_subcategories}")
             
             # Create premium subcategory keywords mapping (ULTRA SPECIFIC)
