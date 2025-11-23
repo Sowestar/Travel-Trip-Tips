@@ -4300,21 +4300,22 @@ async def generate_activities(request: GenerateActivitiesRequest):
                         'from_cloudinary': True
                     }
                 
-                # 3️⃣ PAS DANS CLOUDINARY NI CACHE : Utiliser le MULTI-IMAGE ENGINE
+                # 3️⃣ PAS DANS CLOUDINARY NI CACHE : Utiliser le MULTI-IMAGE ENGINE avec DIVERSITÉ
                 if multi_image_engine:
-                    logging.info(f"   🚀 Using MULTI-IMAGE ENGINE (Unsplash+Pexels+Wikimedia)...")
+                    logging.info(f"   🚀 Using MULTI-IMAGE ENGINE (Unsplash+Pexels+Wikimedia) - diversity_index={i}...")
                     
                     # Extraire ville et pays
                     city_parts = request.destination.split(",")
                     city_name = city_parts[0].strip()
                     country_name = city_parts[1].strip() if len(city_parts) > 1 else ""
                     
-                    # Recherche intelligente multi-API
+                    # Recherche intelligente multi-API avec index de diversité
                     image_result = await multi_image_engine.search_best_image(
                         city=city_name,
                         country=country_name,
                         activity_title=title,
-                        activity_category=activity_data.get('category', 'general')
+                        activity_category=activity_data.get('category', 'general'),
+                        diversity_index=i  # NOUVEAU: garantit la diversité
                     )
                     
                     if image_result and image_result.get('image_url'):
