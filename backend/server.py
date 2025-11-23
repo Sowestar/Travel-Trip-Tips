@@ -4014,7 +4014,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
             if category_names:
                 premium_filter_text = f" FOCUS PREMIUM CATEGORIES: {', '.join(category_names)}."
         
-        if is_premium and request.profile.premium_subcategories:
+        if is_premium_search and request.profile.premium_subcategories:
             # Map subcategory keys to readable names
             subcategory_names = []
             subcategory_details = []
@@ -4093,7 +4093,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
         
         # Adjust max distance for premium subcategory filters
         effective_max_distance = max_distance
-        if is_premium and request.profile.premium_subcategories:
+        if is_premium_search and request.profile.premium_subcategories:
             # For premium subcategories, allow up to 2x the normal distance to ensure we find matches
             effective_max_distance = max_distance * 2
             logging.info(f"🎯 Premium subcategory filter: Expanding search radius from {max_distance}km to {effective_max_distance}km")
