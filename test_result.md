@@ -538,7 +538,7 @@
 
 ## test_plan:
   current_focus:
-    - "Direct Unsplash System - ULTRA-SIMPLE avec clé API utilisateur"
+    - "Pexels Integration for Activity Images - Priority Alternative to Unsplash"
   stuck_tasks:
     - "Autocomplete - Traductions enrichies multilingues"
     - "TTT Community Blog - Published Posts API"
