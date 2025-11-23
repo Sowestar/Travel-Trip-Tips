@@ -103,7 +103,13 @@ const NavigationBar = ({
               className={`nav-item ${item.className || ''} ${active ? 'nav-item-active' : ''} ${
                 !item.onClick && !item.path ? 'nav-item-disabled' : ''
               }`}
-              onClick={item.onClick}
+              onClick={() => {
+                // Vibration sélection pour navigation
+                haptics.selection();
+                if (item.onClick) {
+                  item.onClick();
+                }
+              }}
               disabled={!item.onClick && !item.path}
             >
               <div className="nav-icon">{item.icon}</div>
