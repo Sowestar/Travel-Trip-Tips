@@ -23,16 +23,21 @@ class CloudinaryService:
     
     def __init__(self):
         # Configuration Cloudinary depuis environnement
-        cloud_name = os.environ.get('CLOUD_NAME', 'dtzdckq9h')
-        api_key = os.environ.get('CLOUDINARY_API_KEY', '351834271255338')
-        api_secret = os.environ.get('CLOUDINARY_API_SECRET', 'w01H6lMtVVj5bWoZ52d80r2hHiQ')
+        self.cloud_name = os.environ.get('CLOUD_NAME', 'dtzdckq9h')
+        self.api_key = os.environ.get('CLOUDINARY_API_KEY', '351834271255338')
+        self.api_secret = os.environ.get('CLOUDINARY_API_SECRET', 'w01H6lMtVVj5bWoZ52d80r2hHiQ')
         
+        # Configure Cloudinary
+        self._configure_cloudinary()
+        logger.info(f"✅ CloudinaryService initialized (cloud: {self.cloud_name})")
+    
+    def _configure_cloudinary(self):
+        """Configure Cloudinary with current environment variables"""
         cloudinary.config(
-            cloud_name=cloud_name,
-            api_key=api_key,
-            api_secret=api_secret
+            cloud_name=self.cloud_name,
+            api_key=self.api_key,
+            api_secret=self.api_secret
         )
-        logger.info(f"✅ CloudinaryService initialized (cloud: {cloud_name})")
     
     @staticmethod
     def _generate_key(activity_title: str, city: str) -> str:
