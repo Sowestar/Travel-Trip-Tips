@@ -73,6 +73,9 @@ const PWAInstallButton = () => {
   }, []);
 
   const handleInstallClick = async () => {
+    // Vibration medium pour l'action d'installation
+    haptics.medium();
+    
     if (isIOS) {
       // iOS : Afficher le modal avec instructions
       setShowIOSModal(true);
@@ -92,6 +95,8 @@ const PWAInstallButton = () => {
     console.log(`👤 PWA: User choice: ${outcome}`);
 
     if (outcome === 'accepted') {
+      // Vibration de succès
+      haptics.success();
       localStorage.setItem('pwa_installed', 'true');
       setIsInstalled(true);
     }
