@@ -4089,12 +4089,20 @@ async def generate_activities(request: GenerateActivitiesRequest):
         DO NOT mix different categories if user selected specific ones!
         """
         
+        # Adjust max distance for premium subcategory filters
+        effective_max_distance = max_distance
+        if is_premium and request.profile.premium_subcategories:
+            # For premium subcategories, allow up to 2x the normal distance to ensure we find matches
+            effective_max_distance = max_distance * 2
+            logging.info(f"🎯 Premium subcategory filter: Expanding search radius from {max_distance}km to {effective_max_distance}km")
+        
         prompt = f"""
         IMPORTANT: Respond ONLY with valid JSON, no explanatory text.
 
         Generate exactly 6 very specific tourist activities for {request.destination}.
         Profile: {request.profile.travelers_count} traveler(s), {children_text}
-        Transport: {transport_mode} (max {max_distance}km from center)
+        Transport: {transport_mode} (max {effective_max_distance}km from center)
+        {f"NOTE: Search radius expanded to {effective_max_distance}km to ensure sufficient matches for selected subcategories" if effective_max_distance > max_distance else ""}
         
         {strict_interest_text}
         
