@@ -430,56 +430,176 @@ class MultiImageEngine:
             return None
     
     async def _search_wikimedia(self, city: str, activity_title: str) -> Optional[ImageCandidate]:
-        """Recherche sur Wikimedia Commons (précision maximale)"""
+        """
+        Recherche sur Wikimedia Commons avec sélection intelligente
+        
+        Critères de sélection :
+        - Géolocalisation exacte
+        - Nom du monument  
+        - Contexte architectural réel
+        - Qualité (netteté, cadrage)
+        """
         try:
-            # Extraire les mots-clés principaux
+            # Extraire les mots-clés principaux et le nom du monument
             keywords = self._extract_keywords(activity_title)
-            query = f"{city} {keywords}"
             
-            async with httpx.AsyncClient(timeout=10.0) as client:
-                response = await client.get(
-                    "https://commons.wikimedia.org/w/api.php",
-                    params={
-                        "action": "query",
-                        "format": "json",
-                        "generator": "search",
-                        "gsrsearch": query,
-                        "gsrlimit": 5,
-                        "prop": "imageinfo",
-                        "iiprop": "url|extmetadata"
-                    }
-                )
-                
-                if response.status_code != 200:
-                    return None
-                
-                data = response.json()
-                pages = data.get('query', {}).get('pages', {})
-                
-                if not pages:
-                    return None
-                
-                # Prendre la première image valide
-                for page_id, page_data in pages.items():
-                    imageinfo = page_data.get('imageinfo', [])
-                    if imageinfo:
-                        img_url = imageinfo[0].get('url')
-                        if img_url:
-                            return ImageCandidate(
-                                url=img_url,
-                                api_source="wikimedia",
-                                confidence_geographic=85,  # Wikimedia est très précis
-                                confidence_thematic=70,
-                                query_used=query,
-                                photographer="Wikimedia Commons",
-                                description=f"{city} {keywords}"
+            # Essayer plusieurs stratégies de recherche
+            search_queries = [
+                f"{city} {keywords}",  # Stratégie 1: Ville + mots-clés
+                keywords,               # Stratégie 2: Juste le monument/lieu
+                f"{city} landmark"      # Stratégie 3: Landmarks de la ville
+            ]
+            
+            best_candidate = None
+            best_score = 0
+            
+            async with httpx.AsyncClient(timeout=15.0) as client:
+                for query in search_queries:
+                    try:
+                        # Recherche avec plus de résultats pour mieux sélectionner
+                        response = await client.get(
+                            "https://commons.wikimedia.org/w/api.php",
+                            params={
+                                "action": "query",
+                                "format": "json",
+                                "generator": "search",
+                                "gsrsearch": f"filetype:bitmap|drawing {query}",
+                                "gsrlimit": 10,  # Plus de résultats
+                                "prop": "imageinfo|categories",
+                                "iiprop": "url|size|extmetadata",
+                                "cllimit": 10
+                            },
+                            timeout=10.0
+                        )
+                        
+                        if response.status_code != 200:
+                            continue
+                        
+                        data = response.json()
+                        pages = data.get('query', {}).get('pages', {})
+                        
+                        if not pages:
+                            continue
+                        
+                        # Analyser chaque image et la scorer
+                        for page_id, page_data in pages.items():
+                            imageinfo = page_data.get('imageinfo', [])
+                            if not imageinfo:
+                                continue
+                            
+                            img_data = imageinfo[0]
+                            img_url = img_data.get('url')
+                            
+                            if not img_url:
+                                continue
+                            
+                            # Extraire métadonnées
+                            extmeta = img_data.get('extmetadata', {})
+                            description = extmeta.get('ImageDescription', {}).get('value', '')
+                            object_name = extmeta.get('ObjectName', {}).get('value', '')
+                            categories = [cat.get('title', '') for cat in page_data.get('categories', [])]
+                            
+                            # Calculer score de qualité
+                            quality_score = self._score_wikimedia_image(
+                                img_url, img_data, description, object_name, 
+                                categories, city, activity_title, keywords
                             )
-                
-                return None
+                            
+                            if quality_score > best_score:
+                                best_score = quality_score
+                                
+                                # Bonus de confiance si c'est un bon match
+                                geo_conf = 90 if quality_score > 70 else 85
+                                theme_conf = 80 if quality_score > 70 else 70
+                                
+                                best_candidate = ImageCandidate(
+                                    url=img_url,
+                                    api_source="wikimedia",
+                                    confidence_geographic=geo_conf,
+                                    confidence_thematic=theme_conf,
+                                    query_used=query,
+                                    photographer="Wikimedia Commons",
+                                    description=f"{object_name or description[:100]}"
+                                )
+                                
+                                logger.info(f"      Wikimedia candidate: score={quality_score:.1f}, {object_name[:50]}")
+                    
+                    except Exception as e:
+                        logger.warning(f"Wikimedia query '{query}' failed: {e}")
+                        continue
+            
+            if best_candidate:
+                logger.info(f"   ✅ Wikimedia best: {best_score:.1f}% - {best_candidate.description[:50]}")
+            
+            return best_candidate
                 
         except Exception as e:
             logger.error(f"Wikimedia search error: {e}")
             return None
+    
+    def _score_wikimedia_image(self, url: str, img_data: dict, 
+                               description: str, object_name: str,
+                               categories: list, city: str, 
+                               activity_title: str, keywords: str) -> float:
+        """
+        Score une image Wikimedia selon plusieurs critères
+        
+        Returns:
+            Score de 0-100
+        """
+        score = 50.0  # Score de base
+        
+        desc_lower = description.lower()
+        obj_lower = object_name.lower()
+        city_lower = city.lower()
+        keywords_lower = keywords.lower()
+        title_lower = activity_title.lower()
+        
+        # 1. Géolocalisation (30 points max)
+        if city_lower in desc_lower or city_lower in obj_lower:
+            score += 30
+        elif city_lower in ' '.join(categories).lower():
+            score += 20
+        
+        # 2. Nom du monument/lieu (25 points max)
+        keyword_list = keywords_lower.split()
+        matching_keywords = sum(1 for kw in keyword_list if kw in obj_lower or kw in desc_lower)
+        if matching_keywords > 0:
+            score += min(25, matching_keywords * 10)
+        
+        # 3. Qualité de l'image (20 points max)
+        width = img_data.get('width', 0)
+        height = img_data.get('height', 0)
+        
+        # Bonus pour haute résolution
+        if width >= 1920 or height >= 1080:
+            score += 15
+        elif width >= 1280 or height >= 720:
+            score += 10
+        elif width >= 800 or height >= 600:
+            score += 5
+        
+        # Bonus pour ratio landscape approprié
+        if width > 0 and height > 0:
+            ratio = width / height
+            if 1.3 <= ratio <= 2.0:  # Ratios landscape idéaux
+                score += 5
+        
+        # 4. Contexte architectural (15 points max)
+        architecture_keywords = ['building', 'architecture', 'facade', 'monument', 
+                                 'church', 'cathedral', 'museum', 'palace', 'castle']
+        if any(kw in desc_lower or kw in obj_lower for kw in architecture_keywords):
+            score += 15
+        
+        # 5. Catégories pertinentes (10 points max)
+        relevant_categories = ['buildings', 'architecture', 'monuments', 'museums', 
+                              'churches', 'landmarks', 'tourism']
+        cat_text = ' '.join(categories).lower()
+        matching_cats = sum(1 for cat in relevant_categories if cat in cat_text)
+        if matching_cats > 0:
+            score += min(10, matching_cats * 3)
+        
+        return min(100.0, score)
     
     def _build_unsplash_query(self, city: str, country: str, 
                              activity_title: str, category: str) -> str:
