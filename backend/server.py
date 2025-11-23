@@ -4437,7 +4437,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
             activity_data_list.append({
                 'index': act_info['index'],
                 'data': act_info['activity_data'],
-                'distance': act_info['distance']
+                'distance': act_info['distance'],
+                'needs_cloudinary_upload': act_info.get('needs_cloudinary_upload', False),
+                'from_pexels': act_info.get('from_pexels', False),
+                'from_cloudinary': act_info.get('from_cloudinary', False),
+                'from_cache': act_info.get('from_cache', False)
             })
         
         # Exécuter toutes les recherches d'images EN PARALLÈLE avec timeout TRÈS LONG
