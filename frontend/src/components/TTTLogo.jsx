@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../contexts/ThemeContext';
 import IOSInstallModal from './IOSInstallModal';
 import { useTranslation } from 'react-i18next';
+import haptics from '../utils/haptics';
 import './TTTLogo.css';
 
 const TTTLogo = ({ size = 'medium', clickable = true }) => {
