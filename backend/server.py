@@ -1602,6 +1602,10 @@ enhanced_image_search = EnhancedImageSearch(unsplash_service)
 # ☁️ Cloudinary service pour stockage permanent des images
 cloudinary_service = CloudinaryService()
 
+# 🎨 Pexels service - Alternative à Unsplash avec limite plus généreuse
+PEXELS_API_KEY = os.environ.get('PEXELS_API_KEY', '')
+pexels_service = PexelsService(PEXELS_API_KEY) if PEXELS_API_KEY else None
+
 # Authentication utilities
 security = HTTPBearer(auto_error=False)
 
