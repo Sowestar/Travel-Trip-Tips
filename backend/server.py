@@ -3921,6 +3921,8 @@ async def generate_activities(request: GenerateActivitiesRequest):
             if isinstance(end_date, str):
                 end_date = datetime.fromisoformat(end_date.replace('Z', '+00:00'))
             
+            
+            logging.info(f"🔍 DEBUG: end_date parsed={end_date}, now={datetime.now(timezone.utc)}, end_date > now = {end_date > datetime.now(timezone.utc)}")
             if end_date > datetime.now(timezone.utc):
                 is_premium = True
         
