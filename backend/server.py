@@ -4275,10 +4275,15 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     
                     if pexels_image:
                         logging.info(f"   ✅ FROM PEXELS: {title[:40]}")
+                        
+                        # Create an async function that returns the Pexels URL
+                        async def pexels_task():
+                            return pexels_image
+                        
                         return {
                             'index': i,
                             'activity_data': activity_data,
-                            'image_task': pexels_image,
+                            'image_task': pexels_task(),
                             'distance': distance,
                             'needs_cloudinary_upload': True,
                             'from_pexels': True
