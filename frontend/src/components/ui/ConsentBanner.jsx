@@ -110,17 +110,17 @@ const ConsentBanner = () => {
         <CardContent className="p-4 sm:p-6">
           <div className="flex flex-col gap-4">
             {/* Icon and Title */}
-            <div className="flex items-start gap-3">
-              <div className="text-3xl">🍪</div>
+            <div className="flex items-start gap-2 sm:gap-3">
+              <div className="text-2xl sm:text-3xl">🍪</div>
               <div className="flex-1">
-                <h3 className="text-lg font-bold mb-2">
+                <h3 className="text-base sm:text-lg font-bold mb-1 sm:mb-2">
                   {t('consent.title') || 'Gestion des cookies et données personnelles'}
                 </h3>
-                <p className="text-sm text-gray-600 mb-3">
+                <p className="text-xs sm:text-sm text-gray-600 mb-2">
                   {t('consent.description') || 
                     'Nous utilisons Google AdSense pour afficher des publicités personnalisées. Ces publicités nous aident à maintenir ce service gratuit. En acceptant, vous consentez à l\'utilisation de cookies et au traitement de vos données personnelles conformément au RGPD.'}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-[10px] sm:text-xs text-gray-500">
                   {t('consent.learn_more') || 
                     'Vous pouvez consulter notre politique de confidentialité et modifier vos préférences à tout moment dans les paramètres.'}
                 </p>
