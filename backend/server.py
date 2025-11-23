@@ -4567,6 +4567,10 @@ async def generate_activities(request: GenerateActivitiesRequest):
             # Mapping Premium subcategories → Simple categories
             premium_to_simple_mapping = {
                 # Shopping
+                'shopping_centers': 'shopping',
+                'local_boutiques': 'shopping',
+                'crafts_souvenirs': 'shopping',
+                'luxury_fashion': 'shopping',
                 'shopping_haut_de_gamme': 'shopping',
                 'shopping_luxe': 'shopping',
                 'centres_commerciaux': 'shopping',
