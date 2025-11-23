@@ -4064,7 +4064,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                    - Prioritize closer locations but ensure all 6 activities match the subcategory
                 """
         
-        if is_premium and request.profile.show_only_off_beaten_path:
+        if is_premium_search and request.profile.show_only_off_beaten_path:
             premium_filter_text += " CRITICAL: Focus ONLY on local, authentic, hidden, off-the-beaten-path experiences. Avoid mainstream tourist attractions, use words like 'local', 'authentic', 'secret', 'traditional', 'artisan', 'community', 'unique', 'hidden gem'. Prioritize activities in local neighborhoods, away from tourist centers."
         
         # Adjust language
@@ -4896,7 +4896,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
         logging.info(f"🎯 Total processing time: {time.time() - start_time:.2f}s for {len(activities)} activities")
         
         # Apply off-beaten-path filter if requested (Premium only)
-        if is_premium and request.profile.show_only_off_beaten_path:
+        if is_premium_search and request.profile.show_only_off_beaten_path:
             # Filter activities to only include those with authenticity score >= 60
             filtered_activities = [activity for activity in activities if activity.authenticity_score >= 60]
             
