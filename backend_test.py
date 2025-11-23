@@ -7266,6 +7266,11 @@ if __name__ == "__main__":
         direct_tester = DirectUnsplashTester()
         success = direct_tester.run_direct_unsplash_tests()
         sys.exit(0 if success else 1)
+    elif len(sys.argv) > 1 and sys.argv[1] == "pexels":
+        # Run Pexels integration tests as requested in review
+        pexels_tester = PexelsIntegrationTester()
+        success = pexels_tester.run_all_pexels_tests()
+        sys.exit(0 if success else 1)
     else:
         # Initialize TTT System Tester
         ttt_tester = TTTSystemTester()
