@@ -4459,7 +4459,21 @@ async def generate_activities(request: GenerateActivitiesRequest):
             # Create premium subcategory keywords mapping (ULTRA SPECIFIC)
             subcategory_keywords = {
                 # Shopping & lifestyle
-                'shopping_centers': ['centre commercial', 'mall', 'shopping center', 'shopping centre', 'galerie marchande', 'plaza', 'centro comercial', 'einkaufszentrum'],
+                'shopping_centers': [
+                    # Large shopping centers
+                    'centre commercial', 'mall', 'shopping center', 'shopping centre', 'shopping mall',
+                    'plaza', 'centro comercial', 'einkaufszentrum', 'commercial complex',
+                    # Shopping galleries and passages
+                    'galerie marchande', 'shopping gallery', 'passage couvert', 'shopping passage',
+                    'galerie', 'arcade', 'shopping arcade',
+                    # Shopping districts and streets
+                    'rue commerçante', 'shopping street', 'pedestrian shopping', 'zone piétonne',
+                    'quartier commerçant', 'shopping district', 'zone commerciale', 'commercial zone',
+                    # Outlets and department stores
+                    'outlet', 'factory outlet', 'grand magasin', 'department store',
+                    # Generic shopping terms
+                    'shopping', 'boutiques', 'magasins', 'shops', 'stores', 'commerce'
+                ],
                 'local_boutiques': ['boutique', 'shop', 'magasin', 'store', 'tienda', 'laden'],
                 'crafts_souvenirs': ['artisanat', 'craft', 'souvenir', 'artesanía', 'kunsthandwerk'],
                 'luxury_fashion': ['luxe', 'luxury', 'fashion', 'mode', 'designer', 'haute couture'],
