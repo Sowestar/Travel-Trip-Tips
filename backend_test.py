@@ -7271,6 +7271,11 @@ if __name__ == "__main__":
         pexels_tester = PexelsIntegrationTester()
         success = pexels_tester.run_all_pexels_tests()
         sys.exit(0 if success else 1)
+    elif len(sys.argv) > 1 and sys.argv[1] == "geographical":
+        # Run Geographical Relevance tests as requested in review
+        geo_tester = GeographicalRelevanceTester()
+        success = geo_tester.run_geographical_relevance_tests()
+        sys.exit(0 if success else 1)
     else:
         # Initialize TTT System Tester
         ttt_tester = TTTSystemTester()
