@@ -355,10 +355,14 @@ class MultiImageEngine:
             return None
     
     async def _search_pexels(self, city: str, country: str, 
-                            activity_title: str, category: str) -> Optional[ImageCandidate]:
-        """Recherche sur Pexels avec validation"""
+                            activity_title: str, category: str,
+                            diversity_index: int = 0) -> Optional[ImageCandidate]:
+        """Recherche sur Pexels avec validation + diversité"""
         try:
             query = f"{city} {country} {category} tourism"
+            
+            # Utiliser des pages différentes pour diversité
+            page = (diversity_index % 5) + 1  # Rotation sur 5 pages
             
             async with httpx.AsyncClient(timeout=10.0) as client:
                 response = await client.get(
@@ -366,7 +370,8 @@ class MultiImageEngine:
                     headers={"Authorization": self.pexels_key},
                     params={
                         "query": query,
-                        "per_page": 10,
+                        "per_page": 15,  # Plus de résultats pour plus de diversité
+                        "page": page,
                         "orientation": "landscape"
                     }
                 )
@@ -380,10 +385,16 @@ class MultiImageEngine:
                 if not photos:
                     return None
                 
+                # Offset basé sur diversity_index pour différentes sélections
+                start_index = diversity_index % len(photos)
+                
                 best_candidate = None
                 best_score = 0
                 
-                for photo in photos[:10]:
+                for offset in range(len(photos)):
+                    photo_index = (start_index + offset) % len(photos)
+                    photo = photos[photo_index]
+                    
                     # Pexels n'a pas de description, on utilise le photographe comme proxy
                     description = f"{city} {category}"
                     
