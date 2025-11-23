@@ -47,6 +47,54 @@
     inset 0 2px 8px rgba(0, 0, 0, 0.7);
 }
 
+
+/* Clicked state - Change to green */
+.power-button.clicked {
+  background: linear-gradient(145deg, #1a3a1a, #0a2a0a);
+}
+
+.power-button.clicked:hover {
+  box-shadow: 
+    0 12px 24px rgba(16, 185, 129, 0.3),
+    0 0 40px rgba(16, 185, 129, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.power-button.clicked .power-button-glow {
+  background: radial-gradient(
+    circle at center,
+    rgba(16, 185, 129, 0.6) 0%,
+    rgba(16, 185, 129, 0.3) 30%,
+    transparent 70%
+  );
+  opacity: 1;
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.power-button.clicked .power-icon {
+  color: #10b981;
+  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.8));
+}
+
+.power-button.clicked:hover .power-icon {
+  color: #34d399;
+  filter: drop-shadow(0 0 16px rgba(16, 185, 129, 1));
+}
+
+.power-button.clicked .power-pulse-ring {
+  border-color: #10b981;
+  opacity: 1;
+}
+
+.power-button.clicked .power-button-label {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
 .power-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
