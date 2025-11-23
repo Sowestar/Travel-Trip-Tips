@@ -235,33 +235,45 @@ class MultiImageEngine:
     
     async def search_best_image(self, city: str, country: str, 
                                 activity_title: str, 
-                                activity_category: str) -> Dict:
+                                activity_category: str,
+                                diversity_index: int = 0) -> Dict:
         """
         Recherche la meilleure image selon l'algorithme multi-API
+        
+        Args:
+            city: Ville de l'activité
+            country: Pays
+            activity_title: Titre de l'activité
+            activity_category: Catégorie (culture, nature, etc.)
+            diversity_index: Index pour garantir la diversité (0, 1, 2, ...)
         
         Returns:
             Dict avec url, api_used, confidence scores, reason
         """
-        logger.info(f"🎯 Multi-API Image Search: {activity_title} in {city}, {country}")
+        logger.info(f"🎯 Multi-API Image Search #{diversity_index}: {activity_title[:50]} in {city}")
         
-        # Étape 1 : Essayer Unsplash
+        # Étape 1 : Essayer Unsplash avec diversité
         logger.info("   🔷 Step 1: Trying UNSPLASH (esthétique)")
-        unsplash_result = await self._search_unsplash(city, country, activity_title, activity_category)
+        unsplash_result = await self._search_unsplash(
+            city, country, activity_title, activity_category, diversity_index
+        )
         
         if unsplash_result and unsplash_result.total_confidence >= 70:
             logger.info(f"   ✅ UNSPLASH selected (confidence: {unsplash_result.total_confidence:.1f})")
             return self._format_result(unsplash_result, city)
         
-        # Étape 2 : Essayer Pexels
+        # Étape 2 : Essayer Pexels avec diversité
         logger.info("   🔷 Step 2: Trying PEXELS (fallback beauté)")
-        pexels_result = await self._search_pexels(city, country, activity_title, activity_category)
+        pexels_result = await self._search_pexels(
+            city, country, activity_title, activity_category, diversity_index
+        )
         
         if pexels_result and pexels_result.total_confidence >= 60:
             logger.info(f"   ✅ PEXELS selected (confidence: {pexels_result.total_confidence:.1f})")
             return self._format_result(pexels_result, city)
         
-        # Étape 3 : Fallback Wikimedia
-        logger.info("   🔷 Step 3: Trying WIKIMEDIA (précision géographique)")
+        # Étape 3 : Fallback Wikimedia (AMÉLIORÉ avec géolocalisation exacte)
+        logger.info("   🔷 Step 3: Trying WIKIMEDIA (précision géographique maximale)")
         wikimedia_result = await self._search_wikimedia(city, activity_title)
         
         if wikimedia_result:
