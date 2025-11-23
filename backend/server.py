@@ -4268,7 +4268,8 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 title = activity_data.get('title', '')
                 logging.info(f"🔍 Activity {i}: {title[:50]}")
                 
-                # 🎯 NOUVELLE STRATÉGIE D'IMAGES : Cache MongoDB → Cloudinary → Unsplash
+                # 🚀 NOUVELLE STRATÉGIE MULTI-API INTELLIGENTE
+                # Cache MongoDB → Cloudinary → Multi-Image Engine (Unsplash+Pexels+Wikimedia)
                 
                 # 1️⃣ ESSAYER LE CACHE MONGODB D'ABORD (le plus rapide)
                 cached_image = await image_cache.get(title, request.destination)
@@ -4279,7 +4280,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     return {
                         'index': i,
                         'activity_data': activity_data,
-                        'image_task': cached_image,  # URL directe du cache
+                        'image_task': cached_image,
                         'distance': distance,
                         'from_cache': True
                     }
@@ -4290,7 +4291,6 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 if cloudinary_image:
                     # Image trouvée dans Cloudinary - stockage permanent !
                     logging.info(f"   ☁️ FROM CLOUDINARY: {title[:40]}")
-                    # Mettre aussi dans le cache MongoDB pour accès ultra-rapide
                     await image_cache.set(title, request.destination, cloudinary_image)
                     return {
                         'index': i,
@@ -4300,29 +4300,55 @@ async def generate_activities(request: GenerateActivitiesRequest):
                         'from_cloudinary': True
                     }
                 
-                # 3️⃣ PAS DANS CLOUDINARY NI CACHE : Essayer Pexels (plus généreux qu'Unsplash)
-                if pexels_service:
-                    logging.info(f"   🎨 Trying Pexels...")
-                    pexels_image = await pexels_service.search_activity_image(title, request.destination)
+                # 3️⃣ PAS DANS CLOUDINARY NI CACHE : Utiliser le MULTI-IMAGE ENGINE
+                if multi_image_engine:
+                    logging.info(f"   🚀 Using MULTI-IMAGE ENGINE (Unsplash+Pexels+Wikimedia)...")
                     
-                    if pexels_image:
-                        logging.info(f"   ✅ FROM PEXELS: {title[:40]}")
-                        
-                        # Create an async function that returns the Pexels URL
-                        async def pexels_task():
-                            return pexels_image
+                    # Extraire ville et pays
+                    city_parts = request.destination.split(",")
+                    city_name = city_parts[0].strip()
+                    country_name = city_parts[1].strip() if len(city_parts) > 1 else ""
+                    
+                    # Recherche intelligente multi-API
+                    image_result = await multi_image_engine.search_best_image(
+                        city=city_name,
+                        country=country_name,
+                        activity_title=title,
+                        activity_category=activity_data.get('category', 'general')
+                    )
+                    
+                    if image_result and image_result.get('image_url'):
+                        logging.info(f"   ✅ FROM {image_result['api_used'].upper()}: "
+                                   f"{title[:40]} (confidence: {image_result['confidence_total']}%)")
                         
                         return {
                             'index': i,
                             'activity_data': activity_data,
-                            'image_task': pexels_task(),
+                            'image_task': image_result['image_url'],
+                            'distance': distance,
+                            'needs_cloudinary_upload': True,
+                            'from_multi_engine': True,
+                            'api_used': image_result['api_used'],
+                            'confidence': image_result['confidence_total']
+                        }
+                
+                # 4️⃣ FALLBACK : Pexels simple (si multi-engine désactivé)
+                if pexels_service and not multi_image_engine:
+                    logging.info(f"   🎨 Fallback: Pexels simple...")
+                    pexels_image = await pexels_service.search_activity_image(title, request.destination)
+                    
+                    if pexels_image:
+                        return {
+                            'index': i,
+                            'activity_data': activity_data,
+                            'image_task': pexels_image,
                             'distance': distance,
                             'needs_cloudinary_upload': True,
                             'from_pexels': True
                         }
                 
-                # 4️⃣ DERNIER RECOURS : Unsplash (peut avoir rate limit)
-                logging.info(f"   🌐 Fallback to Unsplash...")
+                # 5️⃣ DERNIER RECOURS : Unsplash direct
+                logging.info(f"   ⚠️ Last resort: Unsplash direct...")
                 image_search_task = direct_unsplash.search(
                     activity_title=title,
                     city=request.destination,
@@ -4334,7 +4360,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     'activity_data': activity_data,
                     'image_task': image_search_task,
                     'distance': distance,
-                    'needs_cloudinary_upload': True  # Flag pour uploader vers Cloudinary
+                    'needs_cloudinary_upload': True
                 }
             except Exception as e:
                 logging.error(f"❌ Error for activity {i}: {e}")
