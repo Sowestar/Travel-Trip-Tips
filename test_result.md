@@ -556,7 +556,7 @@
 
 ## test_plan:
   current_focus:
-    - "Geographical Relevance of Activity Images - Critical Fix"
+    - "Image Optimization System - Ultra-Specific Activity Detection"
   stuck_tasks:
     - "Autocomplete - Traductions enrichies multilingues"
     - "TTT Community Blog - Published Posts API"
