@@ -1,18 +1,92 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../contexts/ThemeContext';
+import IOSInstallModal from './IOSInstallModal';
+import { useTranslation } from 'react-i18next';
 import './TTTLogo.css';
 
 const TTTLogo = ({ size = 'medium', clickable = true }) => {
   const navigate = useNavigate();
   const { isDark } = useTheme();
+  const { i18n } = useTranslation();
+  
+  // PWA Installation state
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [showIOSModal, setShowIOSModal] = useState(false);
+  const [isIOS, setIsIOS] = useState(false);
+  const [canInstall, setCanInstall] = useState(false);
 
-  const handleClick = () => {
-    if (clickable) {
+  useEffect(() => {
+    // Détecter iOS
+    const userAgent = window.navigator.userAgent.toLowerCase();
+    const iOS = /iphone|ipad|ipod/.test(userAgent);
+    setIsIOS(iOS);
+
+    // Vérifier si déjà installé
+    const isInstalled = window.matchMedia('(display-mode: standalone)').matches || 
+                       localStorage.getItem('pwa_installed') === 'true';
+    
+    if (isInstalled) {
+      setCanInstall(false);
+      return;
+    }
+
+    // Pour iOS, toujours permettre l'affichage des instructions
+    if (iOS) {
+      setCanInstall(true);
+    }
+
+    // Pour Android/Chrome : Capturer l'événement beforeinstallprompt
+    const handleBeforeInstallPrompt = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setCanInstall(true);
+      console.log('💾 PWA: Install prompt captured');
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+
+    // Détecter l'installation réussie
+    window.addEventListener('appinstalled', () => {
+      localStorage.setItem('pwa_installed', 'true');
+      setCanInstall(false);
+      setDeferredPrompt(null);
+      console.log('✅ PWA: App installed successfully');
+    });
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    };
+  }, []);
+
+  const handleClick = async () => {
+    if (!clickable) return;
+
+    // Si PWA peut être installé, afficher le prompt au lieu de naviguer
+    if (canInstall) {
+      if (isIOS) {
+        // iOS : Afficher le modal avec instructions
+        setShowIOSModal(true);
+        console.log('📱 PWA: Showing iOS install modal');
+      } else if (deferredPrompt) {
+        // Android/Chrome : Afficher le prompt natif
+        console.log('📲 PWA: Showing install prompt');
+        deferredPrompt.prompt();
+        
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`👤 PWA: User choice: ${outcome}`);
+        
+        if (outcome === 'accepted') {
+          localStorage.setItem('pwa_installed', 'true');
+          setCanInstall(false);
+        }
+        
+        setDeferredPrompt(null);
+      }
+    } else {
+      // Comportement normal : navigation
       navigate('/');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      // Optionally reload page
-      // window.location.reload();
     }
   };
 
