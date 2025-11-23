@@ -128,11 +128,11 @@ const ConsentBanner = () => {
             </div>
 
             {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
               <Button
                 onClick={() => handleConsent(true)}
                 disabled={isLoading}
-                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm py-2"
               >
                 {isLoading ? (
                   <span className="flex items-center justify-center gap-2">
@@ -148,14 +148,14 @@ const ConsentBanner = () => {
                 onClick={() => handleConsent(false)}
                 disabled={isLoading}
                 variant="outline"
-                className="flex-1 border-gray-300"
+                className="flex-1 border-gray-300 text-sm py-2"
               >
                 {t('consent.refuse') || '✗ Refuser'}
               </Button>
             </div>
 
-            {/* Additional info */}
-            <div className="text-xs text-gray-500 text-center pt-2 border-t">
+            {/* Additional info - masqué sur mobile */}
+            <div className="hidden sm:block text-xs text-gray-500 text-center pt-2 border-t">
               {t('consent.premium_info') || 
                 '💡 Les utilisateurs Premium ne voient aucune publicité'}
             </div>
