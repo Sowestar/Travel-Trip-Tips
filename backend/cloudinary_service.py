@@ -53,6 +53,12 @@ class CloudinaryService:
             URL Cloudinary de l'image
         """
         try:
+            # Ensure Cloudinary is configured
+            if not self.cloud_name:
+                raise ValueError("Cloudinary cloud_name not configured")
+            
+            # Re-configure to ensure environment variables are current
+            self._configure_cloudinary()
             public_id = f"activities/{self._generate_key(activity_title, city)}"
             
             result = cloudinary.uploader.upload(
