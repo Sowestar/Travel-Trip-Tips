@@ -3277,6 +3277,7 @@ const ProfilePage = () => {
 const ResultsPage = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const userSession = getUserSession();
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   
@@ -3295,14 +3296,18 @@ const ResultsPage = () => {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   useEffect(() => {
-    loadActivities();
+    // Check if navigation state requests a force refresh (e.g., from premium filters)
+    const forceRefresh = location.state?.forceRefresh || false;
+    console.log('🔄 ResultsPage mounted with forceRefresh:', forceRefresh);
+    
+    loadActivities(forceRefresh);
     loadFavorites();
     loadAiRecommendations();
     checkPremiumStatus();
     if (userSession) {
       loadUserStatus();
     }
-  }, [userSession]);
+  }, [userSession, location.state]);
 
   const checkPremiumStatus = async () => {
     try {
