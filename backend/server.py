@@ -4347,20 +4347,36 @@ async def generate_activities(request: GenerateActivitiesRequest):
                             'from_pexels': True
                         }
                 
-                # 5️⃣ DERNIER RECOURS : Unsplash direct
-                logging.info(f"   ⚠️ Last resort: Unsplash direct...")
-                image_search_task = direct_unsplash.search(
-                    activity_title=title,
-                    city=request.destination,
-                    diversity_index=i
-                )
+                # 5️⃣ DERNIER RECOURS : Pexels simple (ancien système validé)
+                logging.info(f"   ⚠️ Last resort: Pexels simple (ancien système)...")
+                if pexels_service:
+                    pexels_image = await pexels_service.search_activity_image(title, request.destination)
+                    
+                    if pexels_image:
+                        return {
+                            'index': i,
+                            'activity_data': activity_data,
+                            'image_task': pexels_image,
+                            'distance': distance,
+                            'needs_cloudinary_upload': True,
+                            'from_pexels_fallback': True
+                        }
+                
+                # 6️⃣ ULTIME FALLBACK : Image générique mais diversifiée
+                logging.warning(f"   ⚠️ Using diversified generic fallback...")
+                # Utiliser différentes catégories pour diversifier
+                fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
+                category_index = i % len(fallback_categories)
+                fallback_category = fallback_categories[category_index]
+                
+                image_search_task = f"https://source.unsplash.com/800x600/?{fallback_category},{request.destination.split(',')[0]}&sig={i}"
                 
                 return {
                     'index': i,
                     'activity_data': activity_data,
                     'image_task': image_search_task,
                     'distance': distance,
-                    'needs_cloudinary_upload': True
+                    'from_generic_fallback': True
                 }
             except Exception as e:
                 logging.error(f"❌ Error for activity {i}: {e}")
