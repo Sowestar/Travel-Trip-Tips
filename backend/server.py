@@ -3926,6 +3926,8 @@ async def generate_activities(request: GenerateActivitiesRequest):
             if end_date > datetime.now(timezone.utc):
                 is_premium = True
         
+        
+        logging.info(f"🔍 DEBUG: Final is_premium={is_premium}")
         # IMPORTANT: Only consume TTT for PREMIUM searches, NOT for simple searches
         # Simple searches are ALWAYS free and available to everyone
         if search_type == "premium" and not is_premium:
