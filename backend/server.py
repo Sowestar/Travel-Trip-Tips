@@ -3912,22 +3912,13 @@ async def generate_activities(request: GenerateActivitiesRequest):
         premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
         is_premium = False
         
-        logging.info(f"🔍 DEBUG: premium_status found: {premium_status is not None}")
-        if premium_status:
-            logging.info(f"🔍 DEBUG: is_active={premium_status.get('is_active')}, end_date={premium_status.get('end_date')}")
-        
         if premium_status and premium_status.get('is_active'):
             end_date = premium_status.get('end_date')
             if isinstance(end_date, str):
                 end_date = datetime.fromisoformat(end_date.replace('Z', '+00:00'))
             
-            
-            logging.info(f"🔍 DEBUG: end_date parsed={end_date}, now={datetime.now(timezone.utc)}, end_date > now = {end_date > datetime.now(timezone.utc)}")
             if end_date > datetime.now(timezone.utc):
                 is_premium = True
-        
-        
-        logging.info(f"🔍 DEBUG: Final is_premium={is_premium}")
         # IMPORTANT: Only consume TTT for PREMIUM searches, NOT for simple searches
         # Simple searches are ALWAYS free and available to everyone
         if search_type == "premium" and not is_premium:
