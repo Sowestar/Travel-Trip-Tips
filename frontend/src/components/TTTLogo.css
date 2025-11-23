@@ -176,3 +176,89 @@
     font-size: 0.875rem;
   }
 }
+
+
+
+/* PWA Installation Badge */
+.ttt-logo-installable {
+  position: relative;
+}
+
+.ttt-logo-install-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+  animation: pulse-install 2s ease-in-out infinite;
+  z-index: 10;
+}
+
+.ttt-logo-install-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+@keyframes pulse-install {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.7);
+  }
+}
+
+/* Installable state - effet visuel */
+.ttt-logo-installable .ttt-logo-wrapper {
+  border: 2px solid #667eea;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+}
+
+.ttt-logo-installable:hover .ttt-logo-wrapper {
+  border-color: #764ba2;
+  box-shadow: 0 8px 28px rgba(102, 126, 234, 0.5);
+}
+
+/* Install hint text */
+.ttt-logo-install-hint {
+  color: #667eea;
+  font-size: 0.75em;
+  font-weight: 600;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Responsive pour le badge */
+@media (max-width: 768px) {
+  .ttt-logo-install-badge {
+    width: 28px;
+    height: 28px;
+    top: -6px;
+    right: -6px;
+  }
+  
+  .ttt-logo-install-icon {
+    font-size: 16px;
+  }
+  
+  .ttt-logo-install-hint {
+    display: none; /* Masquer le texte sur mobile */
+  }
+}
