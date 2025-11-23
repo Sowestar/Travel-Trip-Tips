@@ -67,6 +67,20 @@ class GeographicValidator:
     }
     
     @classmethod
+    def _normalize_city_name(cls, city: str) -> str:
+        """Normalise un nom de ville pour la comparaison"""
+        city_lower = city.lower().strip()
+        # Gérer les variations communes
+        city_map = {
+            "frankfurt am main": "frankfurt",
+            "frankfurt/main": "frankfurt",
+            "new york city": "new york",
+            "london (uk)": "london",
+            "paris (france)": "paris"
+        }
+        return city_map.get(city_lower, city_lower)
+    
+    @classmethod
     def validate_geographic_coherence(cls, city: str, image_description: str, 
                                      activity_title: str) -> Tuple[bool, int, str]:
         """
@@ -75,13 +89,14 @@ class GeographicValidator:
         Returns:
             (is_valid, confidence_score, reason)
         """
-        city_lower = city.lower().strip()
+        city_normalized = cls._normalize_city_name(city)
         desc_lower = image_description.lower()
         title_lower = activity_title.lower()
         
         # Vérifier les monuments d'autres villes (BLACKLIST)
         for other_city, landmarks in cls.FAMOUS_LANDMARKS.items():
-            if other_city != city_lower:
+            # Ne rejeter que si c'est une AUTRE ville
+            if other_city != city_normalized:
                 for landmark in landmarks:
                     if landmark in desc_lower or landmark in title_lower:
                         reason = f"❌ REJET: Monument de {other_city} détecté ({landmark}) pour {city}"
