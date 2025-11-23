@@ -4386,17 +4386,38 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     image_url = image_result
                     images = [image_url]
                     
-                    # 💾 METTRE EN CACHE si c'est une nouvelle image
-                    if prepared_activity.get('needs_caching'):
-                        asyncio.create_task(
-                            image_cache.set(
-                                activity_data['title'],
-                                request.destination,
-                                image_url
-                            )
-                        )
-                        logging.info(f"✅ UNSPLASH + CACHED for '{activity_data['title'][:40]}'")
-                    else:
+                    # 💾 NOUVELLE LOGIQUE : Uploader vers Cloudinary + Mettre en cache
+                    if prepared_activity.get('needs_cloudinary_upload'):
+                        # Upload vers Cloudinary en arrière-plan
+                        async def upload_and_cache():
+                            try:
+                                # 1. Upload vers Cloudinary
+                                cloudinary_url = cloudinary_service.upload_from_url(
+                                    image_result,
+                                    activity_data['title'],
+                                    request.destination
+                                )
+                                # 2. Mettre en cache MongoDB
+                                await image_cache.set(
+                                    activity_data['title'],
+                                    request.destination,
+                                    cloudinary_url
+                                )
+                                logging.info(f"✅ UNSPLASH → CLOUDINARY → CACHE for '{activity_data['title'][:40]}'")
+                            except Exception as e:
+                                # Si Cloudinary échoue, mettre quand même l'URL Unsplash en cache
+                                logging.error(f"⚠️ Cloudinary upload failed: {e}, caching Unsplash URL")
+                                await image_cache.set(
+                                    activity_data['title'],
+                                    request.destination,
+                                    image_result
+                                )
+                        
+                        asyncio.create_task(upload_and_cache())
+                        logging.info(f"✅ UNSPLASH (uploading to Cloudinary...) for '{activity_data['title'][:40]}'")
+                    elif prepared_activity.get('from_cloudinary'):
+                        logging.info(f"✅ FROM CLOUDINARY for '{activity_data['title'][:40]}'")
+                    elif prepared_activity.get('from_cache'):
                         logging.info(f"✅ FROM CACHE for '{activity_data['title'][:40]}'")
                 
                 # 3️⃣ SI UNSPLASH ÉCHOUE : Retenter avec requête ULTRA-GÉNÉRIQUE
