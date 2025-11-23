@@ -24,7 +24,11 @@ const PhotoCarousel = ({ city, isLoading }) => {
     if (photos.length > 0 && isLoading) {
       // Changer de photo toutes les 4 secondes (plus fluide)
       const interval = setInterval(() => {
-        setCurrentIndex((prev) => (prev + 1) % photos.length);
+        setIsTransitioning(true);
+        setTimeout(() => {
+          setCurrentIndex((prev) => (prev + 1) % photos.length);
+          setIsTransitioning(false);
+        }, 300); // Durée de la transition fade
       }, 4000);
 
       return () => clearInterval(interval);
