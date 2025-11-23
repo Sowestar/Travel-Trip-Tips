@@ -273,11 +273,15 @@ class MultiImageEngine:
         return self._format_error(city, activity_title)
     
     async def _search_unsplash(self, city: str, country: str, 
-                              activity_title: str, category: str) -> Optional[ImageCandidate]:
-        """Recherche sur Unsplash avec validation stricte"""
+                              activity_title: str, category: str, 
+                              diversity_index: int = 0) -> Optional[ImageCandidate]:
+        """Recherche sur Unsplash avec validation stricte + diversité"""
         try:
             # Construire la requête optimisée
             query = self._build_unsplash_query(city, country, activity_title, category)
+            
+            # Utiliser des pages différentes pour la diversité
+            page = (diversity_index % 3) + 1  # Rotation sur 3 pages
             
             async with httpx.AsyncClient(timeout=10.0) as client:
                 response = await client.get(
@@ -286,6 +290,7 @@ class MultiImageEngine:
                         "client_id": self.unsplash_key,
                         "query": query,
                         "per_page": 10,
+                        "page": page,  # Diversité par page
                         "orientation": "landscape",
                         "content_filter": "high"
                     }
@@ -302,11 +307,17 @@ class MultiImageEngine:
                     logger.warning(f"No Unsplash results for: {query}")
                     return None
                 
-                # Valider chaque candidat
+                # Utiliser un offset basé sur diversity_index pour sélectionner différentes images
+                start_index = diversity_index % len(results)
+                
+                # Valider chaque candidat en commençant par l'offset
                 best_candidate = None
                 best_score = 0
                 
-                for img in results[:10]:
+                for offset in range(len(results)):
+                    img_index = (start_index + offset) % len(results)
+                    img = results[img_index]
+                    
                     description = img.get('alt_description', '') or img.get('description', '')
                     
                     # Validation géographique
