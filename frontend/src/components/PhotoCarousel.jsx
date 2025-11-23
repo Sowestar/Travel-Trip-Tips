@@ -21,10 +21,10 @@ const PhotoCarousel = ({ city, isLoading }) => {
 
   useEffect(() => {
     if (photos.length > 0 && isLoading) {
-      // Changer de photo toutes les 3 secondes
+      // Changer de photo toutes les 4 secondes (plus fluide)
       const interval = setInterval(() => {
         setCurrentIndex((prev) => (prev + 1) % photos.length);
-      }, 3000);
+      }, 4000);
 
       return () => clearInterval(interval);
     }
