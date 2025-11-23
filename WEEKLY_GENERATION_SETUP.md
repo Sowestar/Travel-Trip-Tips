@@ -18,7 +18,7 @@ Allez dans **Settings → Secrets and variables → Actions** de votre dépôt G
 
 | Secret Name | Valeur | Description |
 |------------|--------|-------------|
-| `BACKEND_URL` | `https://voyageur-blog.preview.emergentagent.com` | URL de votre backend (sans slash final) |
+| `BACKEND_URL` | `https://triptipspro.preview.emergentagent.com` | URL de votre backend (sans slash final) |
 | `WEEKLY_GENERATION_TOKEN` | `TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh` | Token de sécurité (64 caractères) |
 
 ### Étape 2 : Activer GitHub Actions
@@ -67,7 +67,7 @@ Puis mettez à jour :
 
 ### Avec curl
 ```bash
-curl -X POST "https://voyageur-blog.preview.emergentagent.com/api/blog/auto-generate-weekly?token=TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh"
+curl -X POST "https://triptipspro.preview.emergentagent.com/api/blog/auto-generate-weekly?token=TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh"
 ```
 
 ### Réponse attendue
@@ -100,10 +100,10 @@ curl -X POST "https://voyageur-blog.preview.emergentagent.com/api/blog/auto-gene
 
 ```bash
 # Articles en français
-curl "https://voyageur-blog.preview.emergentagent.com/api/blog/published?language=fr&limit=10"
+curl "https://triptipspro.preview.emergentagent.com/api/blog/published?language=fr&limit=10"
 
 # Filtrer les articles auto-générés
-curl -s "https://voyageur-blog.preview.emergentagent.com/api/blog/published?language=fr&limit=50" | \
+curl -s "https://triptipspro.preview.emergentagent.com/api/blog/published?language=fr&limit=50" | \
   python3 -c "import json, sys; data=json.load(sys.stdin); auto=[p for p in data['posts'] if p.get('is_auto_generated')]; print(f'Auto-generated: {len(auto)}'); [print(f\"  - {p['title']}\") for p in auto[:10]]"
 ```
 
@@ -138,7 +138,7 @@ Ajoutez à `vercel.json` :
 
 1. Créez un compte sur https://cron-job.org
 2. Ajoutez une nouvelle tâche :
-   - **URL** : `https://voyageur-blog.preview.emergentagent.com/api/blog/auto-generate-weekly?token=YOUR_TOKEN`
+   - **URL** : `https://triptipspro.preview.emergentagent.com/api/blog/auto-generate-weekly?token=YOUR_TOKEN`
    - **Méthode** : POST
    - **Schedule** : Tous les dimanches à 10:00
    - **Timezone** : UTC
@@ -150,7 +150,7 @@ Ajoutez à `vercel.json` :
 crontab -e
 
 # Ajouter cette ligne
-0 10 * * 0 curl -X POST "https://voyageur-blog.preview.emergentagent.com/api/blog/auto-generate-weekly?token=YOUR_TOKEN"
+0 10 * * 0 curl -X POST "https://triptipspro.preview.emergentagent.com/api/blog/auto-generate-weekly?token=YOUR_TOKEN"
 ```
 
 ---

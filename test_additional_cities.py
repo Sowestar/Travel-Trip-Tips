@@ -4,7 +4,7 @@ import json
 
 def test_additional_cities():
     """Test additional cities to verify fallback logic robustness"""
-    base_url = "https://voyageur-blog.preview.emergentagent.com"
+    base_url = "https://triptipspro.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     # Test additional cities that should use fallback logic

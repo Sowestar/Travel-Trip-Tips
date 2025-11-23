@@ -9,7 +9,7 @@ import subprocess
 from unittest.mock import patch, MagicMock
 
 class TTTSystemTester:
-    def __init__(self, base_url="https://voyageur-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://triptipspro.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -1325,7 +1325,7 @@ class TTTSystemTester:
 class ImageEngineV2Tester:
     """Testeur spécialisé pour le moteur d'images V2 - VALIDATION ULTRA-STRICTE"""
     
-    def __init__(self, base_url="https://voyageur-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://triptipspro.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -1784,7 +1784,7 @@ class ImageEngineV2Tester:
             return False
 
 class TripteaseAPITester:
-    def __init__(self, base_url="https://voyageur-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://triptipspro.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -5018,7 +5018,7 @@ class TripteaseAPITester:
 class GenerateActivitiesReviewTester:
     """Specific tester for the generate-activities endpoint as requested in review"""
     
-    def __init__(self, base_url="https://voyageur-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://triptipspro.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -5712,7 +5712,7 @@ def main():
 class TranslationStabilityTester:
     """Quick stability tester for backend endpoints after translation fixes"""
     
-    def __init__(self, base_url="https://voyageur-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://triptipspro.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -5955,7 +5955,7 @@ def main_stability():
     return 0 if success else 1
 
 class CulturalTipsTranslationTester:
-    def __init__(self, base_url="https://voyageur-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://triptipspro.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
@@ -6250,7 +6250,7 @@ class CulturalTipsTranslationTester:
 class DirectUnsplashTester:
     """Testeur spécialisé pour le système DIRECT UNSPLASH avec clé API utilisateur"""
     
-    def __init__(self, base_url="https://voyageur-blog.preview.emergentagent.com"):
+    def __init__(self, base_url="https://triptipspro.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
