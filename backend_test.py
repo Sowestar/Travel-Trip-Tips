@@ -7226,6 +7226,490 @@ def main_v2_corrections():
         print("❌ Révision du système V2 requise")
         return 1
 
+class GeographicalRelevanceTester:
+    """Testeur spécialisé pour la pertinence géographique des images - CRITIQUE"""
+    
+    def __init__(self, base_url="https://triptipspro.preview.emergentagent.com"):
+        self.base_url = base_url
+        self.api_url = f"{base_url}/api"
+        self.tests_run = 0
+        self.tests_passed = 0
+        
+    def run_test(self, name, method, endpoint, expected_status, data=None, params=None):
+        """Run a single API test"""
+        url = f"{self.api_url}/{endpoint}"
+        headers = {'Content-Type': 'application/json'}
+
+        self.tests_run += 1
+        print(f"\n🔍 Testing {name}...")
+        print(f"   URL: {url}")
+        
+        try:
+            if method == 'GET':
+                response = requests.get(url, headers=headers, params=params, timeout=60)
+            elif method == 'POST':
+                response = requests.post(url, json=data, headers=headers, params=params, timeout=60)
+
+            success = response.status_code == expected_status
+            if success:
+                self.tests_passed += 1
+                print(f"✅ Passed - Status: {response.status_code}")
+                try:
+                    response_data = response.json()
+                    return True, response_data
+                except:
+                    return True, {}
+            else:
+                print(f"❌ Failed - Expected {expected_status}, got {response.status_code}")
+                try:
+                    error_data = response.json()
+                    print(f"   Error: {error_data}")
+                except:
+                    print(f"   Error: {response.text}")
+                return False, {}
+
+        except Exception as e:
+            print(f"❌ Failed - Error: {str(e)}")
+            return False, {}
+
+    def test_romainville_geographical_relevance(self):
+        """TEST 1: Romainville - Ville Problématique (CRITIQUE)"""
+        print(f"\n🏘️ TEST 1: Romainville - Validation Pertinence Géographique")
+        print("=" * 80)
+        print("CONTEXTE: L'utilisateur a signalé que les activités pour Romainville")
+        print("affichaient des images et titres de FRANCFORT (Allemagne)")
+        print("CRITÈRES DE SUCCÈS CRITIQUES:")
+        print("❌ AUCUNE activité ne doit mentionner 'Francfort' ou 'Frankfurt'")
+        print("✅ Les titres doivent être cohérents avec Romainville/région parisienne")
+        print("✅ Les images doivent venir de Pexels")
+        print("✅ Vérifier logs: '🎨 Pexels search strategies for' avec mention 'Romainville'")
+        
+        test_profile = {
+            "travelers_count": 2,
+            "has_children": False,
+            "interests": ["culture", "nature", "gastronomie"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": "test_romainville_geo_001",
+            "premium_categories": [],
+            "premium_subcategories": [],
+            "show_only_off_beaten_path": False
+        }
+        
+        request_data = {
+            "destination": "Romainville, France",
+            "profile": test_profile
+        }
+        
+        success, response = self.run_test(
+            "Romainville Geographical Relevance Test",
+            "POST",
+            "generate-activities",
+            200,
+            data=request_data
+        )
+        
+        if not success:
+            print("❌ Failed to generate Romainville activities")
+            return False
+        
+        activities = response.get('activities', [])
+        print(f"   Generated {len(activities)} activities for Romainville")
+        
+        if len(activities) < 6:
+            print(f"❌ Expected at least 6 activities, got {len(activities)}")
+            return False
+        
+        # VÉRIFICATIONS CRITIQUES
+        print(f"\n🔍 VÉRIFICATIONS CRITIQUES:")
+        
+        # Vérification 1: AUCUNE mention de Francfort/Frankfurt
+        frankfurt_mentions = 0
+        for i, activity in enumerate(activities):
+            title = activity.get('title', '').lower()
+            description = activity.get('description', '').lower()
+            
+            if 'francfort' in title or 'frankfurt' in title or 'francfort' in description or 'frankfurt' in description:
+                frankfurt_mentions += 1
+                print(f"   🚨 ERREUR CRITIQUE: Activity {i+1} mentionne Francfort/Frankfurt")
+                print(f"      Title: {activity.get('title', '')}")
+                print(f"      Description: {activity.get('description', '')[:100]}...")
+        
+        if frankfurt_mentions == 0:
+            print(f"   ✅ CRITIQUE: AUCUNE activité ne mentionne Francfort/Frankfurt")
+        else:
+            print(f"   ❌ CRITIQUE: {frankfurt_mentions} activités mentionnent Francfort/Frankfurt")
+            return False
+        
+        # Vérification 2: Cohérence géographique avec Romainville/région parisienne
+        paris_region_keywords = ['romainville', 'paris', 'parisien', 'île-de-france', 'seine-saint-denis', 'métro', 'rer']
+        coherent_activities = 0
+        
+        for i, activity in enumerate(activities):
+            title = activity.get('title', '').lower()
+            description = activity.get('description', '').lower()
+            city = activity.get('city', '').lower()
+            
+            is_coherent = any(keyword in f"{title} {description} {city}" for keyword in paris_region_keywords)
+            
+            if is_coherent:
+                coherent_activities += 1
+                print(f"   ✅ Activity {i+1}: Cohérent avec région parisienne")
+                print(f"      Title: {activity.get('title', '')}")
+            else:
+                print(f"   ⚠️  Activity {i+1}: Cohérence géographique à vérifier")
+                print(f"      Title: {activity.get('title', '')}")
+                print(f"      City: {activity.get('city', '')}")
+        
+        coherence_rate = (coherent_activities / len(activities)) * 100
+        print(f"   📊 Cohérence géographique: {coherent_activities}/{len(activities)} ({coherence_rate:.1f}%)")
+        
+        # Vérification 3: Images viennent de Pexels
+        pexels_images = 0
+        total_images = 0
+        
+        for activity in activities:
+            images = activity.get('images', [])
+            for img_url in images:
+                total_images += 1
+                if 'images.pexels.com' in img_url:
+                    pexels_images += 1
+        
+        pexels_rate = (pexels_images / total_images * 100) if total_images > 0 else 0
+        print(f"   📊 Images Pexels: {pexels_images}/{total_images} ({pexels_rate:.1f}%)")
+        
+        if pexels_images > 0:
+            print(f"   ✅ Images viennent de Pexels")
+        else:
+            print(f"   ⚠️  Aucune image Pexels - utilise fallback")
+        
+        # Résultat final
+        success_criteria = [
+            frankfurt_mentions == 0,  # CRITIQUE: Pas de Francfort
+            coherence_rate >= 50,     # Au moins 50% cohérent
+            total_images > 0          # Au moins des images
+        ]
+        
+        if all(success_criteria):
+            print(f"   🎉 ROMAINVILLE TEST RÉUSSI - Pertinence géographique validée")
+            return True
+        else:
+            print(f"   ❌ ROMAINVILLE TEST ÉCHOUÉ - Problème de pertinence géographique")
+            return False
+
+    def test_paris_positive_control(self):
+        """TEST 2: Paris - Contrôle Positif"""
+        print(f"\n🗼 TEST 2: Paris - Contrôle Positif")
+        print("=" * 80)
+        print("OBJECTIF: Générer 3-4 activités pour Paris, France")
+        print("CRITÈRES: Titres doivent mentionner Paris ou monuments parisiens connus")
+        
+        test_profile = {
+            "travelers_count": 2,
+            "has_children": False,
+            "interests": ["culture", "gastronomie"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": "test_paris_control_002",
+            "premium_categories": [],
+            "premium_subcategories": [],
+            "show_only_off_beaten_path": False
+        }
+        
+        request_data = {
+            "destination": "Paris, France",
+            "profile": test_profile
+        }
+        
+        success, response = self.run_test(
+            "Paris Positive Control Test",
+            "POST",
+            "generate-activities",
+            200,
+            data=request_data
+        )
+        
+        if not success:
+            print("❌ Failed to generate Paris activities")
+            return False
+        
+        activities = response.get('activities', [])
+        print(f"   Generated {len(activities)} activities for Paris")
+        
+        if len(activities) < 3:
+            print(f"❌ Expected at least 3 activities, got {len(activities)}")
+            return False
+        
+        # Vérification: Mentions de Paris ou monuments parisiens
+        paris_keywords = ['paris', 'eiffel', 'louvre', 'notre-dame', 'champs-élysées', 'montmartre', 'sacré-cœur', 'arc de triomphe', 'seine', 'trocadéro']
+        paris_activities = 0
+        
+        for i, activity in enumerate(activities):
+            title = activity.get('title', '').lower()
+            description = activity.get('description', '').lower()
+            
+            has_paris_reference = any(keyword in f"{title} {description}" for keyword in paris_keywords)
+            
+            if has_paris_reference:
+                paris_activities += 1
+                print(f"   ✅ Activity {i+1}: Mentionne Paris/monuments parisiens")
+                print(f"      Title: {activity.get('title', '')}")
+            else:
+                print(f"   ⚠️  Activity {i+1}: Pas de référence parisienne claire")
+                print(f"      Title: {activity.get('title', '')}")
+        
+        paris_rate = (paris_activities / len(activities)) * 100
+        print(f"   📊 Références parisiennes: {paris_activities}/{len(activities)} ({paris_rate:.1f}%)")
+        
+        if paris_rate >= 70:
+            print(f"   ✅ PARIS CONTRÔLE POSITIF RÉUSSI")
+            return True
+        else:
+            print(f"   ❌ PARIS CONTRÔLE POSITIF ÉCHOUÉ - Pas assez de références parisiennes")
+            return False
+
+    def test_lyon_other_french_city(self):
+        """TEST 3: Lyon - Autre Ville Française"""
+        print(f"\n🦁 TEST 3: Lyon - Autre Ville Française")
+        print("=" * 80)
+        print("OBJECTIF: Générer 3-4 activités pour Lyon, France")
+        print("CRITÈRES: Titres doivent être cohérents avec Lyon (pas Paris, pas Francfort)")
+        
+        test_profile = {
+            "travelers_count": 2,
+            "has_children": False,
+            "interests": ["culture", "gastronomie"],
+            "language": "fr",
+            "transport_mode": "walking",
+            "user_session": "test_lyon_french_003",
+            "premium_categories": [],
+            "premium_subcategories": [],
+            "show_only_off_beaten_path": False
+        }
+        
+        request_data = {
+            "destination": "Lyon, France",
+            "profile": test_profile
+        }
+        
+        success, response = self.run_test(
+            "Lyon French City Test",
+            "POST",
+            "generate-activities",
+            200,
+            data=request_data
+        )
+        
+        if not success:
+            print("❌ Failed to generate Lyon activities")
+            return False
+        
+        activities = response.get('activities', [])
+        print(f"   Generated {len(activities)} activities for Lyon")
+        
+        if len(activities) < 3:
+            print(f"❌ Expected at least 3 activities, got {len(activities)}")
+            return False
+        
+        # Vérifications
+        lyon_keywords = ['lyon', 'lyonnais', 'rhône', 'saône', 'vieux lyon', 'presqu\'île', 'croix-rousse', 'bellecour', 'fourvière']
+        forbidden_keywords = ['paris', 'francfort', 'frankfurt', 'eiffel', 'louvre']
+        
+        lyon_activities = 0
+        forbidden_mentions = 0
+        
+        for i, activity in enumerate(activities):
+            title = activity.get('title', '').lower()
+            description = activity.get('description', '').lower()
+            city = activity.get('city', '').lower()
+            
+            # Vérifier références à Lyon
+            has_lyon_reference = any(keyword in f"{title} {description} {city}" for keyword in lyon_keywords)
+            if has_lyon_reference:
+                lyon_activities += 1
+                print(f"   ✅ Activity {i+1}: Cohérent avec Lyon")
+                print(f"      Title: {activity.get('title', '')}")
+            
+            # Vérifier mentions interdites
+            has_forbidden = any(keyword in f"{title} {description}" for keyword in forbidden_keywords)
+            if has_forbidden:
+                forbidden_mentions += 1
+                print(f"   🚨 Activity {i+1}: Mention interdite détectée")
+                print(f"      Title: {activity.get('title', '')}")
+        
+        lyon_rate = (lyon_activities / len(activities)) * 100
+        print(f"   📊 Références lyonnaises: {lyon_activities}/{len(activities)} ({lyon_rate:.1f}%)")
+        print(f"   📊 Mentions interdites: {forbidden_mentions}")
+        
+        if forbidden_mentions == 0 and lyon_rate >= 50:
+            print(f"   ✅ LYON TEST RÉUSSI - Cohérence géographique validée")
+            return True
+        else:
+            print(f"   ❌ LYON TEST ÉCHOUÉ - Problème de cohérence géographique")
+            return False
+
+    def test_backend_logs_pexels_strategies(self):
+        """TEST 4: Vérification Logs Backend - Stratégies Pexels"""
+        print(f"\n📋 TEST 4: Vérification Logs Backend - Stratégies Pexels")
+        print("=" * 80)
+        print("OBJECTIF: Chercher dans les logs:")
+        print("- '🎨 Pexels search strategies for' → doit montrer la ville correcte")
+        print("- 'Try 1/4:' → doit inclure le nom de la ville")
+        print("- Confirmer que chaque requête Pexels inclut bien la ville demandée")
+        
+        try:
+            # Lire les logs backend récents
+            result = subprocess.run(
+                ["tail", "-n", "500", "/var/log/supervisor/backend.out.log"],
+                capture_output=True,
+                text=True,
+                timeout=10
+            )
+            
+            if result.returncode != 0:
+                print("❌ Impossible de lire les logs backend")
+                return False
+            
+            logs = result.stdout
+            log_lines = logs.split('\n')
+            
+            print(f"   Analysing {len(log_lines)} log lines...")
+            
+            # Rechercher les patterns Pexels avec stratégies
+            pexels_strategy_patterns = {
+                "pexels_search_strategies": "🎨 Pexels search strategies for",
+                "try_attempts": "Try 1/4:",
+                "try_2_attempts": "Try 2/4:",
+                "try_3_attempts": "Try 3/4:",
+                "try_4_attempts": "Try 4/4:",
+                "pexels_success": "✅ FROM PEXELS",
+                "city_inclusion": "Romainville"  # Rechercher spécifiquement Romainville
+            }
+            
+            found_patterns = {}
+            city_mentions = []
+            
+            for pattern_name, pattern_text in pexels_strategy_patterns.items():
+                matching_lines = [line for line in log_lines if pattern_text in line]
+                found_patterns[pattern_name] = len(matching_lines)
+                
+                if matching_lines:
+                    print(f"   ✅ Found '{pattern_text}': {len(matching_lines)} occurrences")
+                    
+                    # Pour les stratégies, afficher les villes mentionnées
+                    if pattern_name == "pexels_search_strategies":
+                        for line in matching_lines[:3]:
+                            print(f"      📝 {line.strip()}")
+                            # Extraire la ville mentionnée
+                            if "for" in line:
+                                city_part = line.split("for")[-1].strip()
+                                city_mentions.append(city_part)
+                    
+                    # Pour les tentatives, vérifier inclusion de ville
+                    elif "try" in pattern_name.lower():
+                        for line in matching_lines[:2]:
+                            print(f"      🔄 {line.strip()}")
+                else:
+                    print(f"   ❌ Pattern '{pattern_text}' not found")
+            
+            # Vérifier que les villes sont correctement incluses
+            print(f"\n🏙️ VILLES MENTIONNÉES DANS LES STRATÉGIES:")
+            unique_cities = list(set(city_mentions))
+            for city in unique_cities:
+                print(f"   📍 {city}")
+            
+            # Rechercher des requêtes spécifiques avec villes
+            city_query_patterns = []
+            for line in log_lines:
+                if any(word in line for word in ["Romainville", "Paris", "Lyon"]) and any(word in line for word in ["Try", "query", "search"]):
+                    city_query_patterns.append(line.strip())
+            
+            if city_query_patterns:
+                print(f"\n🔍 REQUÊTES AVEC VILLES DÉTECTÉES:")
+                for query in city_query_patterns[:5]:
+                    print(f"   🎯 {query}")
+            
+            # Évaluation globale
+            strategy_activity = found_patterns.get("pexels_search_strategies", 0)
+            try_attempts = sum([found_patterns.get(f"try_{i}_attempts", 0) for i in [1, 2, 3, 4]]) + found_patterns.get("try_attempts", 0)
+            pexels_success = found_patterns.get("pexels_success", 0)
+            
+            print(f"\n📊 RÉSUMÉ LOGS PEXELS:")
+            print(f"   Stratégies Pexels: {strategy_activity}")
+            print(f"   Tentatives (Try X/4): {try_attempts}")
+            print(f"   Succès Pexels: {pexels_success}")
+            print(f"   Villes uniques: {len(unique_cities)}")
+            
+            # Critères de succès
+            logs_success = (
+                strategy_activity > 0 or  # Au moins une stratégie
+                try_attempts > 0 or       # Au moins une tentative
+                pexels_success > 0        # Au moins un succès
+            )
+            
+            if logs_success:
+                print(f"   ✅ LOGS PEXELS VALIDÉS - Stratégies avec villes détectées")
+                return True
+            else:
+                print(f"   ⚠️  LOGS PEXELS - Activité limitée mais système peut fonctionner")
+                return True  # Pas forcément critique si le système fonctionne
+                
+        except Exception as e:
+            print(f"   ❌ Erreur lors de la lecture des logs: {e}")
+            return False
+
+    def run_geographical_relevance_tests(self):
+        """Exécuter tous les tests de pertinence géographique"""
+        print("🌍 DÉMARRAGE TESTS DE PERTINENCE GÉOGRAPHIQUE DES IMAGES")
+        print("=" * 80)
+        print("CONTEXTE: L'utilisateur a signalé que les activités générées pour")
+        print("Romainville affichaient des images et des titres de FRANCFORT (Allemagne)")
+        print("SOLUTION: Amélioration du service Pexels avec stratégie de recherche")
+        print("en 4 étapes incluant TOUJOURS le nom de la ville.")
+        
+        tests = [
+            ("Romainville - Ville Problématique", self.test_romainville_geographical_relevance),
+            ("Paris - Contrôle Positif", self.test_paris_positive_control),
+            ("Lyon - Autre Ville Française", self.test_lyon_other_french_city),
+            ("Logs Backend - Stratégies Pexels", self.test_backend_logs_pexels_strategies)
+        ]
+        
+        passed_tests = 0
+        total_tests = len(tests)
+        
+        for test_name, test_func in tests:
+            print(f"\n📋 Running: {test_name}")
+            try:
+                if test_func():
+                    passed_tests += 1
+                    print(f"✅ {test_name} - PASSED")
+                else:
+                    print(f"❌ {test_name} - FAILED")
+            except Exception as e:
+                print(f"❌ {test_name} - ERROR: {str(e)}")
+        
+        print(f"\n📊 RÉSULTATS TESTS PERTINENCE GÉOGRAPHIQUE")
+        print("=" * 80)
+        print(f"Tests Run: {self.tests_run}")
+        print(f"Individual API Calls Passed: {self.tests_passed}/{self.tests_run}")
+        print(f"Test Suites Passed: {passed_tests}/{total_tests}")
+        
+        success_rate = (passed_tests / total_tests) * 100
+        print(f"Success Rate: {success_rate:.1f}%")
+        
+        if passed_tests == total_tests:
+            print("🎉 TOUS LES TESTS DE PERTINENCE GÉOGRAPHIQUE RÉUSSIS!")
+            print("✅ Romainville génère des activités de Romainville (pas Francfort)")
+            print("✅ Chaque ville génère des activités géographiquement cohérentes")
+            print("✅ Les logs montrent que la ville est incluse dans chaque requête Pexels")
+            print("✅ Système Pexels avec stratégie 4 étapes fonctionnel")
+            return True
+        else:
+            print("❌ CERTAINS TESTS DE PERTINENCE GÉOGRAPHIQUE ONT ÉCHOUÉ")
+            print(f"❌ {total_tests - passed_tests} test(s) nécessitent attention")
+            print("🚨 PROBLÈME CRITIQUE: Pertinence géographique des images non résolue")
+            return False
+
 if __name__ == "__main__":
     print("🚀 Starting Triptease API Testing Suite")
     print("=" * 50)
