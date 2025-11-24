@@ -615,33 +615,100 @@ class MultiImageEngine:
     
     def _build_unsplash_query(self, city: str, country: str, 
                              activity_title: str, category: str) -> str:
-        """Construit une requête Unsplash optimisée"""
-        # Extraire mots-clés spécifiques du titre
+        """Construit une requête Unsplash optimisée avec détection contextuelle"""
         title_lower = activity_title.lower()
         
-        # Détection d'activités sportives spécifiques
-        if "escalade" in title_lower or "climbing" in title_lower or "bloc" in title_lower:
-            # Pour escalade : priorité aux salles d'escalade et blocs
+        # 🎯 DÉTECTION ULTRA-SPÉCIFIQUE PAR ACTIVITÉ
+        
+        # ESCALADE / CLIMBING
+        if any(word in title_lower for word in ["escalade", "climbing", "climb", "bloc", "boulder"]):
             if "bloc" in title_lower or "bouldering" in title_lower:
-                return f"bouldering gym climbing wall indoor"
+                return "bouldering gym colorful holds indoor climbing"
+            elif "salle" in title_lower or "indoor" in title_lower or "gym" in title_lower:
+                return "indoor climbing wall gym colorful routes"
             elif "via ferrata" in title_lower:
-                return f"via ferrata climbing mountain"
+                return "via ferrata mountain climbing adventure"
+            elif "outdoor" in title_lower or "falaise" in title_lower:
+                return "outdoor rock climbing cliff nature"
             else:
-                return f"rock climbing gym wall indoor"
+                # Générique escalade
+                return "climbing wall gym indoor bouldering"
+        
+        # SHOPPING
+        if any(word in title_lower for word in ["shopping", "mall", "centre commercial", "boutique", "galerie"]):
+            if "mall" in title_lower or "centre commercial" in title_lower:
+                return "shopping mall interior modern architecture"
+            elif "galerie" in title_lower or "arcade" in title_lower:
+                return "shopping gallery passage covered arcade"
+            elif "rue commerçant" in title_lower or "shopping street" in title_lower:
+                return "pedestrian shopping street cafes boutiques"
+            elif "outlet" in title_lower:
+                return "outlet shopping stores exterior"
+            elif "grand magasin" in title_lower or "department store" in title_lower:
+                return "department store interior elegant"
+            else:
+                return "shopping boutiques stores fashion"
+        
+        # VÉLO / CYCLING
+        if any(word in title_lower for word in ["vélo", "bike", "cycling", "vtt"]):
+            if "vtt" in title_lower or "mountain bike" in title_lower:
+                return "mountain biking trail forest nature"
+            else:
+                return "cycling city street bicycle urban"
+        
+        # SPORTS NAUTIQUES
+        if any(word in title_lower for word in ["surf", "kayak", "plongée", "dive", "snorkel"]):
+            if "surf" in title_lower:
+                return "surfing waves ocean beach"
+            elif "kayak" in title_lower or "canoë" in title_lower:
+                return "kayaking river lake paddle"
+            elif "plongée" in title_lower or "dive" in title_lower or "snorkel" in title_lower:
+                return "scuba diving underwater coral reef"
+        
+        # GASTRONOMIE
+        if any(word in title_lower for word in ["restaurant", "dégustation", "food", "cuisine"]):
+            if "dégustation" in title_lower or "tasting" in title_lower:
+                return "food tasting culinary gourmet platter"
+            elif "marché" in title_lower or "market" in title_lower:
+                return "food market stalls colorful fresh produce"
+            else:
+                return "restaurant dining food platter elegant"
+        
+        # NATURE & PARCS
+        if any(word in title_lower for word in ["parc", "park", "jardin", "garden"]):
+            if "jardin" in title_lower or "garden" in title_lower:
+                return "botanical garden flowers paths nature"
+            else:
+                return "park green trees landscape nature"
+        
+        # MUSÉES & CULTURE
+        if any(word in title_lower for word in ["musée", "museum", "exposition", "exhibition"]):
+            return "museum interior art exhibition gallery"
+        
+        # SPA & DÉTENTE
+        if any(word in title_lower for word in ["spa", "thermes", "massage", "wellness"]):
+            return "spa wellness relaxation massage therapy"
         
         # Mapping général pour autres catégories
         category_map = {
-            "culture": "museum architecture",
-            "nature": "park garden",
-            "gastronomie": "food restaurant",
-            "architecture": "building historic",
-            "sport": "sports activity fitness",
-            "shopping": "shopping mall boutique store",
-            "détente": "spa relaxation wellness"
+            "culture": "museum architecture art heritage",
+            "nature": "park garden landscape natural",
+            "gastronomie": "food restaurant dining culinary",
+            "architecture": "building historic monument facade",
+            "sport": "sports fitness activity outdoor",
+            "shopping": "shopping mall boutiques stores",
+            "détente": "spa relaxation wellness zen",
+            "vie nocturne": "nightlife bar club lights evening"
         }
         
         category_keywords = category_map.get(category, category)
-        return f"{city} {country} {category_keywords} travel"
+        
+        # Si ville générique, ne pas l'inclure dans la query
+        generic_cities = ["romainville", "small town", "petite ville"]
+        if any(generic in city.lower() for generic in generic_cities):
+            return category_keywords
+        
+        return f"{city} {country} {category_keywords}"
     
     def _extract_keywords(self, activity_title: str) -> str:
         """Extrait les mots-clés principaux d'un titre"""
