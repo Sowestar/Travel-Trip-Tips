@@ -371,7 +371,8 @@ class MultiImageEngine:
                             diversity_index: int = 0) -> Optional[ImageCandidate]:
         """Recherche sur Pexels avec validation + diversité"""
         try:
-            query = f"{city} {country} {category} tourism"
+            # Utiliser la MÊME logique de détection contextuelle que pour Unsplash
+            query = self._build_unsplash_query(city, country, activity_title, category)
             
             # Utiliser des pages différentes pour diversité
             page = (diversity_index % 5) + 1  # Rotation sur 5 pages
