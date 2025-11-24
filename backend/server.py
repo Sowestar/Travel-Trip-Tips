@@ -3901,71 +3901,7 @@ async def get_ai_recommendations(user_session: str, destination: str, language: 
         raise HTTPException(status_code=500, detail=str(e))
 
 
-async def generate_activities_with_intelligent_fallback(
-    request: GenerateActivitiesRequest,
-    is_premium_search: bool,
-    max_distance: int
-) -> Tuple[List, bool]:
-    """
-    🎯 SYSTÈME DE FALLBACK INTELLIGENT EN 3 NIVEAUX
-    
-    Garantit toujours 6 activités en élargissant progressivement les critères :
-    
-    NIVEAU 1: Recherche stricte avec sous-catégorie exacte
-    NIVEAU 2: Recherche élargie avec catégorie parente
-    NIVEAU 3: Recherche très large (villes voisines + rayon étendu)
-    
-    Returns:
-        Tuple[List[activities], bool] - (liste d'activités, fallback_used)
-    """
-    TARGET_ACTIVITIES = 6
-    MIN_ACCEPTABLE = 4
-    
-    # Mapper les sous-catégories vers leurs catégories parentes
-    subcategory_to_parent = {
-        # Shopping
-        'shopping_centers': 'shopping_lifestyle',
-        'local_boutiques': 'shopping_lifestyle',
-        'crafts_souvenirs': 'shopping_lifestyle',
-        'luxury_fashion': 'shopping_lifestyle',
-        # Sport
-        'climbing': 'sports_adventure',
-        'cycling_mountain_biking': 'sports_adventure',
-        'surfing_water_sports': 'sports_adventure',
-        'diving_snorkeling': 'sports_adventure',
-        'skiing_snowboarding': 'sports_adventure',
-        'kayaking_rafting': 'sports_adventure',
-        'paragliding_aerial': 'sports_adventure',
-        'running_urban_jogging': 'sports_adventure',
-        # Nature
-        'hiking_trekking': 'nature_outdoors',
-        'natural_parks': 'nature_outdoors',
-        'beaches': 'nature_outdoors',
-        'mountains_skiing': 'nature_outdoors',
-        'wildlife_safaris': 'nature_outdoors',
-        'gardens_botanic': 'nature_outdoors',
-        # Culture
-        'museums_exhibitions': 'culture_heritage',
-        'historical_monuments': 'culture_heritage',
-        'architecture': 'culture_heritage',
-        # Gastro
-        'local_restaurants': 'gastronomy_drinks',
-        'street_food': 'gastronomy_drinks',
-        'traditional_markets': 'gastronomy_drinks',
-        # Wellness
-        'spas_thermal': 'relaxation_wellness',
-        'yoga_meditation': 'relaxation_wellness',
-    }
-    
-    # NIVEAU 1: Recherche stricte avec sous-catégorie exacte
-    logging.info(f"🎯 FALLBACK LEVEL 1: Strict search with subcategory {request.profile.premium_subcategories}")
-    
-    # Cette fonction sera appelée depuis generate_activities après la première tentative
-    # On suppose que les activités de niveau 1 sont déjà générées
-    # Donc on ne fait rien ici pour le niveau 1
-    
-    return [], False  # Placeholder - la vraie logique sera dans generate_activities
-
+ 
 
 @api_router.post("/generate-activities", response_model=GenerateActivitiesResponse)
 async def generate_activities(request: GenerateActivitiesRequest):
