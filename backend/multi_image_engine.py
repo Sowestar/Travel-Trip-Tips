@@ -618,6 +618,7 @@ class MultiImageEngine:
                              activity_title: str, category: str) -> str:
         """Construit une requête Unsplash optimisée avec détection contextuelle"""
         title_lower = activity_title.lower()
+        logger.info(f"🔍 Building query for: '{activity_title}' (category: {category})")
         
         # 🎯 DÉTECTION ULTRA-SPÉCIFIQUE PAR ACTIVITÉ
         
