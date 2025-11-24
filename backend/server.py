@@ -4056,11 +4056,29 @@ async def generate_activities(request: GenerateActivitiesRequest):
                    
                    MANDATORY: Generate EXACTLY 6 shopping-related activities using this progressive approach
                    
-                3. If subcategory is "Restaurants locaux":
+                3. If subcategory is "Escalade" (climbing):
+                   PRIMARY (1-2 activities): Indoor climbing gyms, bouldering centers
+                   - Use terms: "salle d'escalade", "climbing gym", "bloc", "bouldering", "mur d'escalade"
+                   
+                   SECONDARY (if needed to reach 6): Outdoor climbing and related activities
+                   - Via ferrata routes: "via ferrata", "parcours aérien"
+                   - Outdoor climbing spots: "escalade outdoor", "falaise", "site d'escalade naturel"
+                   - Adventure parks with climbing: "parcours aventure", "accrobranche"
+                   - Sports complexes with climbing walls
+                   
+                   GEOGRAPHIC EXPANSION:
+                   - Start with city locations (0-10km)
+                   - Expand to metropolitan area ({max_distance}km radius)
+                   - Include regional climbing destinations and gyms
+                   
+                   CATEGORY: Must use "sport" category for ALL climbing activities
+                   MANDATORY: Generate EXACTLY 6 climbing-related activities using this progressive approach
+                   
+                4. If subcategory is "Restaurants locaux":
                    - Focus on authentic local restaurants, family-owned places
                    - NOT chains or international franchises
                    
-                4. If subcategory is "Musées & expositions":
+                5. If subcategory is "Musées & expositions":
                    - Include all types of museums (art, history, science, specialized)
                    - Include current exhibitions and temporary displays
                    
