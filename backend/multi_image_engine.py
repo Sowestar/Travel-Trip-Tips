@@ -625,15 +625,20 @@ class MultiImageEngine:
         # ESCALADE / CLIMBING
         if any(word in title_lower for word in ["escalade", "climbing", "climb", "bloc", "boulder"]):
             if "bloc" in title_lower or "bouldering" in title_lower:
+                logger.info(f"   ✅ DETECTED: Bouldering/Bloc")
                 return "bouldering gym colorful holds indoor climbing"
-            elif "salle" in title_lower or "indoor" in title_lower or "gym" in title_lower:
+            elif "salle" in title_lower or "indoor" in title_lower or "gym" in title_lower or "mur" in title_lower:
+                logger.info(f"   ✅ DETECTED: Indoor climbing gym")
                 return "indoor climbing wall gym colorful routes"
             elif "via ferrata" in title_lower:
+                logger.info(f"   ✅ DETECTED: Via ferrata")
                 return "via ferrata mountain climbing adventure"
             elif "outdoor" in title_lower or "falaise" in title_lower:
+                logger.info(f"   ✅ DETECTED: Outdoor climbing")
                 return "outdoor rock climbing cliff nature"
             else:
                 # Générique escalade
+                logger.info(f"   ✅ DETECTED: Generic climbing")
                 return "climbing wall gym indoor bouldering"
         
         # SHOPPING
