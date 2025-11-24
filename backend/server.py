@@ -4072,7 +4072,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                    - Include regional climbing destinations and gyms
                    
                    CATEGORY: Must use "sport" category for ALL climbing activities
-                   MANDATORY: Generate EXACTLY 6 climbing-related activities using this progressive approach
+                   TARGET: Generate 4-6 climbing-related activities (minimum 4 if limited infrastructure in the area)
                    
                 4. If subcategory is "Restaurants locaux":
                    - Focus on authentic local restaurants, family-owned places
