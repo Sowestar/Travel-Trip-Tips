@@ -4054,7 +4054,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                    - Expand to nearby suburbs and towns ({max_distance}km radius)
                    - Include major regional shopping destinations
                    
-                   MANDATORY: Generate EXACTLY 6 shopping-related activities using this progressive approach
+                   TARGET: Generate 6 shopping-related activities using this progressive approach
                    
                 3. If subcategory is "Escalade" (climbing):
                    PRIMARY (1-2 activities): Indoor climbing gyms, bouldering centers
