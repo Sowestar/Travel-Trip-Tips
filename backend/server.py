@@ -4132,6 +4132,12 @@ async def generate_activities(request: GenerateActivitiesRequest):
         IMPORTANT: Respond ONLY with valid JSON, no explanatory text.
 
         Generate exactly 6 very specific tourist activities for {request.destination}.
+        
+        🚨 CRITICAL: You MUST generate EXACTLY 6 activities. Do not generate less than 6.
+        If the destination is small or specific subcategories limit options, expand your search:
+        - Include nearby towns/suburbs within {effective_max_distance}km radius
+        - Be creative with activity types while staying within the selected categories
+        - NEVER return less than 6 activities unless physically impossible
         Profile: {request.profile.travelers_count} traveler(s), {children_text}
         Transport: {transport_mode} (max {effective_max_distance}km from center)
         {f"NOTE: Search radius expanded to {effective_max_distance}km to ensure sufficient matches for selected subcategories" if effective_max_distance > max_distance else ""}
