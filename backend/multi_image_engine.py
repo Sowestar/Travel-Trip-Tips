@@ -708,9 +708,12 @@ class MultiImageEngine:
         # Si ville générique, ne pas l'inclure dans la query
         generic_cities = ["romainville", "small town", "petite ville"]
         if any(generic in city.lower() for generic in generic_cities):
+            logger.info(f"   → Final query (no city): '{category_keywords}'")
             return category_keywords
         
-        return f"{city} {country} {category_keywords}"
+        final_query = f"{city} {country} {category_keywords}"
+        logger.info(f"   → Final query: '{final_query}'")
+        return final_query
     
     def _extract_keywords(self, activity_title: str) -> str:
         """Extrait les mots-clés principaux d'un titre"""
