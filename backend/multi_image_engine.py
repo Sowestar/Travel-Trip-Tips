@@ -616,11 +616,28 @@ class MultiImageEngine:
     def _build_unsplash_query(self, city: str, country: str, 
                              activity_title: str, category: str) -> str:
         """Construit une requête Unsplash optimisée"""
+        # Extraire mots-clés spécifiques du titre
+        title_lower = activity_title.lower()
+        
+        # Détection d'activités sportives spécifiques
+        if "escalade" in title_lower or "climbing" in title_lower or "bloc" in title_lower:
+            # Pour escalade : priorité aux salles d'escalade et blocs
+            if "bloc" in title_lower or "bouldering" in title_lower:
+                return f"bouldering gym climbing wall indoor"
+            elif "via ferrata" in title_lower:
+                return f"via ferrata climbing mountain"
+            else:
+                return f"rock climbing gym wall indoor"
+        
+        # Mapping général pour autres catégories
         category_map = {
             "culture": "museum architecture",
             "nature": "park garden",
             "gastronomie": "food restaurant",
-            "architecture": "building historic"
+            "architecture": "building historic",
+            "sport": "sports activity fitness",
+            "shopping": "shopping mall boutique store",
+            "détente": "spa relaxation wellness"
         }
         
         category_keywords = category_map.get(category, category)
