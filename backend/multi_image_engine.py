@@ -623,12 +623,12 @@ class MultiImageEngine:
         # 🎯 DÉTECTION ULTRA-SPÉCIFIQUE PAR ACTIVITÉ
         
         # ESCALADE / CLIMBING
-        if any(word in title_lower for word in ["escalade", "climbing", "climb", "bloc", "boulder"]):
+        if any(word in title_lower for word in ["escalade", "climbing", "climb", "bloc", "boulder", "grimpe"]):
             if "bloc" in title_lower or "bouldering" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Bouldering/Bloc → 'bouldering gym colorful holds indoor climbing'")
+                logger.warning(f"   ✅ DETECTED: Bouldering/Bloc → query='bouldering gym colorful holds indoor climbing'")
                 return "bouldering gym colorful holds indoor climbing"
-            elif "salle" in title_lower or "indoor" in title_lower or "gym" in title_lower or "mur" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Indoor climbing gym → 'indoor climbing wall gym colorful routes'")
+            elif any(word in title_lower for word in ["salle", "indoor", "gym", "mur d'", "mur ", "wall"]):
+                logger.warning(f"   ✅ DETECTED: Indoor climbing gym → query='indoor climbing wall gym colorful routes'")
                 return "indoor climbing wall gym colorful routes"
             elif "via ferrata" in title_lower:
                 logger.info(f"   ✅ DETECTED: Via ferrata")
