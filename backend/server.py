@@ -4490,6 +4490,29 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 # Nature
                 'natural_parks': ['parc', 'park', 'parque', 'naturel', 'natural'],
                 'gardens_botanic': ['jardin', 'garden', 'botanic', 'jardín'],
+                'hiking_trekking': ['randonnée', 'hiking', 'trekking', 'trail', 'sentier', 'walking'],
+                'beaches': ['plage', 'beach', 'seaside', 'côte', 'coast'],
+                'wildlife_safaris': ['faune', 'wildlife', 'safari', 'animals', 'animaux'],
+                
+                # Sports & Adventure
+                'climbing': ['escalade', 'climbing', 'climb', 'boulder', 'bouldering', 'mur d\'escalade', 'salle d\'escalade', 'climbing wall', 'via ferrata'],
+                'cycling_mountain_biking': ['vélo', 'bike', 'cycling', 'vtt', 'mountain bike', 'cyclisme'],
+                'surfing_water_sports': ['surf', 'surfing', 'water sport', 'sport nautique', 'kitesurf', 'windsurf'],
+                'diving_snorkeling': ['plongée', 'diving', 'snorkeling', 'scuba', 'dive'],
+                'skiing_snowboarding': ['ski', 'skiing', 'snowboard', 'snowboarding', 'piste', 'slope'],
+                'kayaking_rafting': ['kayak', 'kayaking', 'rafting', 'canoë', 'canoe', 'paddle'],
+                'paragliding_aerial': ['parapente', 'paragliding', 'aerial', 'vol', 'flying', 'air'],
+                'running_urban_jogging': ['running', 'jogging', 'course', 'run', 'parcours'],
+                
+                # Relaxation & Wellness
+                'spas_thermal': ['spa', 'thermes', 'thermal', 'bain', 'massage', 'wellness'],
+                'yoga_meditation': ['yoga', 'méditation', 'meditation', 'zen', 'relaxation'],
+                
+                # Nightlife
+                'bars_pubs': ['bar', 'pub', 'tavern', 'café', 'drink'],
+                'clubs_discotheques': ['club', 'discothèque', 'disco', 'nightclub', 'boîte'],
+                'concerts_festivals': ['concert', 'festival', 'music', 'musique', 'live'],
+                'theater_shows': ['théâtre', 'theater', 'show', 'spectacle', 'performance'],
                 
                 # Add more as needed...
             }
