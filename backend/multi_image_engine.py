@@ -243,7 +243,7 @@ class ThematicValidator:
         # QUARTIERS & ARCHITECTURE URBAINE
         "historic_district": {
             "required": ["street", "rue", "building", "bâtiment", "architecture", "facade", "district", "quartier", "neighborhood", "urban", "city", "ville", "historic", "historique", "old town"],
-            "negative": ["flower", "flowers", "fleur", "fleurs", "plant", "plants", "plante", "plantes", "garden close-up", "botanical garden", "forest", "mountain", "beach"]
+            "negative": ["botanical garden", "flower close-up", "plant close-up", "forest", "mountain peak", "beach sand", "desert"]
         }
     }
     
