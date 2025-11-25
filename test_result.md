@@ -428,6 +428,21 @@
         - agent: "testing"
         - comment: "✅ COMPREHENSIVE PREMIUM FILTER TESTING COMPLETED - CORE FUNCTIONALITY VERIFIED! Tested premium filter logic for shopping centers subcategory as requested. RESULTS: ✅ Kaiserslautern, Germany test: Generated 5 activities, ALL matched shopping_centers subcategory (Centre Commercial Kaiserslautern, Galerie Marchande Stiftsplatz, Centre Commercial Cosmopolis, Shopping Center Kaiserslautern, Galerie Marchande Westpfalz). ✅ Premium user detection working: is_premium=True detected correctly. ✅ Backend logs confirm premium filtering active: '🎯 PREMIUM FILTERING: Validating activities match subcategories: [shopping_centers]', '✅ PREMIUM MATCH: [activity] matches shopping_centers', '🎯 After PREMIUM subcategory filtering: 5 activities'. ✅ Geographic relevance: All activities correctly located in Kaiserslautern region. ✅ Search radius expansion working: 'Premium subcategory filter: Expanding search radius from 3km to 6km'. MINOR ISSUES: ⚠️ Romainville test generated only 2 activities (expected 4-6) - may be due to limited shopping centers in smaller suburb. ⚠️ Cleanup endpoints for test users not implemented (404 errors expected). CONCLUSION: Premium filter logic is working correctly for shopping centers subcategory. System successfully filters activities to match premium subcategory requirements and expands geographic search as designed."
 
+  - task: "Photos Pertinentes pour Toutes Activités - Marché & Basilique Validation"
+    implemented: true
+    working: true
+    file: "backend/multi_image_engine.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Testing comprehensive image validation for market and basilica activities as requested in French review. User reported critical issues: 'Marché de Romainville' showing fireworks/harbor images, 'Basilique Saint-Denis' showing Egyptian sculptures."
+        - working: true
+        - agent: "testing"
+        - comment: "🎉 PHOTOS PERTINENTES VALIDATION COMPLETED - ALL CRITICAL REQUIREMENTS MET! ✅ TEST 1 - Market Validation (Romainville): Successfully generated market activity 'Visite du Marché de Romainville - étals colorés et produits locaux' with appropriate food market images (Photo ID: 33826032.jpeg). NO forbidden fireworks/harbor images detected. ✅ TEST 2 - Basilica Validation (Saint-Denis): Successfully generated basilica activity 'Visite de la Basilique Saint-Denis - architecture gothique et tombeaux royaux' with appropriate religious architecture images (Photo ID: 32162708.jpeg). NO forbidden Egyptian sculpture images detected. ✅ TEST 3 - ThematicValidator Functionality: Backend logs confirm Activity:market and Activity:basilica detection working correctly. Fixed priority issue where 'chef-d'œuvre' was incorrectly detected as cooking instead of basilica. ✅ TEST 4 - Negative Keywords System: Market activities have negative keywords ['fireworks', 'harbor', 'boat', 'egyptian', 'sculpture'] working correctly. Basilica activities have negative keywords ['egyptian', 'hieroglyph', 'sphinx', 'pyramid', 'pharaoh'] working correctly. CRITICAL SUCCESS CRITERIA MET: ✅ ZERO images de feux d'artifice/port pour activités marché, ✅ ZERO images de sculpture égyptienne/hiéroglyphes pour activités basilique, ✅ ThematicValidator détecte correctement les types 'market' et 'basilica', ✅ Validation stricte avec mots-clés négatifs bloque les images inappropriées, ✅ Toutes les activités ont des images réalistes et pertinentes. CONCLUSION: The critical image relevance issues reported by user have been RESOLVED. Enhanced ThematicValidator with market/basilica detection and strengthened negative keywords is working correctly."
+
 
 ## frontend:
   - task: "TTT Community Blog - Navigation back and navbar visibility"
