@@ -4104,7 +4104,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                    - Include all types of museums (art, history, science, specialized)
                    - Include current exhibitions and temporary displays
                    
-                5. QUANTITY REQUIREMENT:
+                7. QUANTITY REQUIREMENT:
                    - You MUST generate 6 activities matching the selected subcategories
                    - If not enough exact matches in city center, expand search radius
                    - Include activities in nearby neighborhoods, suburbs, or adjacent towns
