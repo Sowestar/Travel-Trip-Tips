@@ -4110,7 +4110,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                    - Include activities in nearby neighborhoods, suburbs, or adjacent towns
                    - NEVER generate activities outside the selected subcategories
                    
-                6. GEOGRAPHIC FLEXIBILITY:
+                8. GEOGRAPHIC FLEXIBILITY:
                    - Start with city center locations
                    - If insufficient, search in surrounding areas within {max_distance}km
                    - Prioritize closer locations but ensure all 6 activities match the subcategory
