@@ -286,6 +286,57 @@ class ThematicValidator:
         return "general"
     
     @classmethod
+    def validate_image_relevance(cls, activity_title: str, image_description: str, image_tags: List[str] = None) -> Tuple[bool, int, str]:
+        """
+        Valide si une image correspond bien à l'activité
+        
+        Returns:
+            (is_valid, confidence_score, reason)
+            - is_valid: True si l'image est acceptable (score >= 60)
+            - confidence_score: 0-100
+            - reason: Explication du score
+        """
+        activity_type = cls.detect_activity_type(activity_title)
+        
+        if activity_type == "general":
+            # Pas de validation stricte pour les activités génériques
+            return (True, 70, "General activity - no strict validation")
+        
+        keywords = cls.ACTIVITY_KEYWORDS.get(activity_type, {})
+        if not keywords:
+            return (True, 70, f"No keywords defined for {activity_type}")
+        
+        required_keywords = keywords.get("required", [])
+        negative_keywords = keywords.get("negative", [])
+        
+        # Combiner description et tags pour l'analyse
+        search_text = (image_description or "").lower()
+        if image_tags:
+            search_text += " " + " ".join(image_tags).lower()
+        
+        # Vérifier présence de mots-clés requis
+        required_found = sum(1 for kw in required_keywords if kw.lower() in search_text)
+        required_ratio = required_found / len(required_keywords) if required_keywords else 0
+        
+        # Vérifier absence de mots-clés négatifs
+        negative_found = sum(1 for kw in negative_keywords if kw.lower() in search_text)
+        negative_penalty = (negative_found / len(negative_keywords)) * 50 if negative_keywords else 0
+        
+        # Calcul du score
+        confidence = int((required_ratio * 100) - negative_penalty)
+        confidence = max(0, min(100, confidence))  # Clamp entre 0 et 100
+        
+        # Décision
+        is_valid = confidence >= 50  # Seuil d'acceptation à 50%
+        
+        reason = f"Activity:{activity_type} | Required:{required_found}/{len(required_keywords)} | Negative:{negative_found} | Score:{confidence}"
+        
+        if not is_valid:
+            logger.warning(f"   ❌ IMAGE REJECTED: {reason}")
+        
+        return (is_valid, confidence, reason)
+    
+    @classmethod
     def validate_thematic_coherence(cls, activity_title: str, 
                                    image_description: str) -> Tuple[int, str]:
         """
