@@ -260,8 +260,18 @@ class ThematicValidator:
         """Détecte le type d'activité de manière ultra-précise"""
         title_lower = activity_title.lower()
         
+        # CULTURE (priorité haute pour éviter les conflits avec "chef-d'œuvre")
+        if any(word in title_lower for word in ["basilique", "basilica", "cathédrale", "cathedral"]):
+            return "basilica"
+        elif any(word in title_lower for word in ["église", "church"]) and "saint" in title_lower:
+            return "basilica"  # Églises célèbres comme "Saint-Denis"
+        elif any(word in title_lower for word in ["musée", "museum", "exposition", "exhibition"]):
+            return "museum"
+        elif any(word in title_lower for word in ["cathédrale", "cathedral", "église", "church", "monument"]):
+            return "architecture"
+        
         # ARTISANAT
-        if any(word in title_lower for word in ["poterie", "pottery", "céramique", "ceramic", "argile", "clay"]):
+        elif any(word in title_lower for word in ["poterie", "pottery", "céramique", "ceramic", "argile", "clay"]):
             return "pottery"
         elif any(word in title_lower for word in ["bijoux", "jewelry", "bijouterie"]):
             return "jewelry"
@@ -271,7 +281,7 @@ class ThematicValidator:
             return "engraving"
         elif any(word in title_lower for word in ["écriture", "writing", "écrivain", "writer", "atelier d'écriture"]):
             return "writing"
-        elif any(word in title_lower for word in ["cuisine", "cooking", "cook", "recette", "chef"]):
+        elif any(word in title_lower for word in ["cuisine", "cooking", "cook", "recette"]) or ("chef" in title_lower and "œuvre" not in title_lower):
             return "cooking"
         elif any(word in title_lower for word in ["danse", "dance", "dancing"]):
             return "dance"
@@ -290,16 +300,6 @@ class ThematicValidator:
             return "surfing"
         elif "ski" in title_lower or "snowboard" in title_lower:
             return "skiing"
-        
-        # CULTURE
-        elif any(word in title_lower for word in ["basilique", "basilica", "cathédrale", "cathedral"]):
-            return "basilica"
-        elif any(word in title_lower for word in ["église", "church"]) and "saint" in title_lower:
-            return "basilica"  # Églises célèbres comme "Saint-Denis"
-        elif any(word in title_lower for word in ["musée", "museum", "exposition", "exhibition"]):
-            return "museum"
-        elif any(word in title_lower for word in ["cathédrale", "cathedral", "église", "church", "monument"]):
-            return "architecture"
         
         # NATURE
         elif any(word in title_lower for word in ["jardin", "garden", "botanique", "botanical"]):
