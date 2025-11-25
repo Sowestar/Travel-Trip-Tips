@@ -237,7 +237,7 @@ class ThematicValidator:
         # LIQUEURS & SPIRITUEUX
         "liquor": {
             "required": ["liquor", "liqueur", "spirit", "alcohol", "bottle", "bouteille", "glass", "verre", "distillery", "distillerie", "bar", "drink", "boisson"],
-            "negative": ["flower", "flowers", "fleur", "fleurs", "plant", "plants", "plante", "plantes", "garden", "jardin", "botanical", "tree", "forest"]
+            "negative": ["botanical garden close-up", "flower bouquet", "plant pot", "tree trunk close-up", "forest path", "garden landscaping"]
         },
         
         # QUARTIERS & ARCHITECTURE URBAINE
