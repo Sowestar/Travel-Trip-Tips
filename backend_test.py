@@ -1,21 +1,31 @@
-import requests
-import sys
-import json
-from datetime import datetime
-import time
-import os
-import smtplib
-import subprocess
-from unittest.mock import patch, MagicMock
+#!/usr/bin/env python3
+"""
+🧪 BACKEND TESTING - Loading Intelligence System
+Tests complets pour le système de Loading Intelligence avec validation stricte des photos
+"""
 
-class TTTSystemTester:
-    def __init__(self, base_url="https://voyagetips.preview.emergentagent.com"):
-        self.base_url = base_url
-        self.api_url = f"{base_url}/api"
-        self.tests_run = 0
-        self.tests_passed = 0
-        self.test_user_session = f"test_ttt_user_{datetime.now().strftime('%H%M%S')}"
-        self.premium_user_session = f"premium_ttt_user_{datetime.now().strftime('%H%M%S')}"
+import asyncio
+import httpx
+import json
+import logging
+import os
+import sys
+from typing import Dict, List, Any
+
+# Configuration des logs
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+
+# Configuration de l'environnement de test
+BACKEND_URL = "https://voyagetips.preview.emergentagent.com/api"
+TIMEOUT = 30.0
+
+class LoadingIntelligenceTests:
+    """Tests pour le système Loading Intelligence"""
+    
+    def __init__(self):
+        self.client = None
+        self.test_results = []
 
     def run_test(self, name, method, endpoint, expected_status, data=None, params=None):
         """Run a single API test"""
