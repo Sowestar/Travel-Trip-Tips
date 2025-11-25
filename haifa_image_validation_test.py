@@ -477,7 +477,7 @@ class HaifaImageValidationTester:
         
         # Check final cache status
         final_cache_count = initial_cache_count
-        if self.db:
+        if self.db is not None:
             try:
                 final_cache_count = self.db.image_cache.count_documents({})
                 cache_growth = final_cache_count - initial_cache_count
