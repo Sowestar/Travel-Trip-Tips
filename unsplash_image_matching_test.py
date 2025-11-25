@@ -5,7 +5,7 @@ from datetime import datetime
 import time
 
 class UnsplashImageMatchingTester:
-    def __init__(self, base_url="https://travel-blog-ai.preview.emergentagent.com"):
+    def __init__(self, base_url="https://voyagetips.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0

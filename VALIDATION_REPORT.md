@@ -26,7 +26,7 @@
 ### 1. Test de l'Endpoint
 
 ```bash
-curl -X POST "https://travel-blog-ai.preview.emergentagent.com/api/blog/auto-generate-weekly?token=TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh"
+curl -X POST "https://voyagetips.preview.emergentagent.com/api/blog/auto-generate-weekly?token=TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh"
 ```
 
 **Réponse :**
@@ -59,7 +59,7 @@ curl -X POST "https://travel-blog-ai.preview.emergentagent.com/api/blog/auto-gen
 
 **Requête** :
 ```bash
-curl "https://travel-blog-ai.preview.emergentagent.com/api/blog/published?language=fr&limit=100"
+curl "https://voyagetips.preview.emergentagent.com/api/blog/published?language=fr&limit=100"
 ```
 
 **Résultats** :
@@ -163,14 +163,14 @@ INFO:     10.64.139.6:57600 - "POST /api/blog/auto-generate-weekly?token=*** HTT
 
 #### Test avec token invalide
 ```bash
-curl -X POST "https://travel-blog-ai.preview.emergentagent.com/api/blog/auto-generate-weekly?token=invalid"
+curl -X POST "https://voyagetips.preview.emergentagent.com/api/blog/auto-generate-weekly?token=invalid"
 ```
 
 **Réponse attendue** : `403 Forbidden` ✅
 
 #### Test sans token
 ```bash
-curl -X POST "https://travel-blog-ai.preview.emergentagent.com/api/blog/auto-generate-weekly"
+curl -X POST "https://voyagetips.preview.emergentagent.com/api/blog/auto-generate-weekly"
 ```
 
 **Réponse attendue** : `422 Unprocessable Entity` (paramètre manquant) ✅
@@ -315,4 +315,4 @@ Le système de génération automatique hebdomadaire est **pleinement fonctionne
 **Validé par** : Agent Principal  
 **Date** : 2025-01-XX  
 **Version** : 1.0  
-**Environnement** : Production (https://travel-blog-ai.preview.emergentagent.com)
+**Environnement** : Production (https://voyagetips.preview.emergentagent.com)
