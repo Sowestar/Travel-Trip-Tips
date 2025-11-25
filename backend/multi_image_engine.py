@@ -148,8 +148,16 @@ class ThematicValidator:
             "negative": ["mosque", "architecture", "building", "cathedral", "plaza", "street", "monument"]
         },
         "painting": {
-            "required": ["painting", "peinture", "canvas", "toile", "brush", "pinceau", "easel", "chevalet", "palette", "art studio"],
-            "negative": ["sculpture", "statue", "ancient", "hieroglyph", "stone", "monument", "architecture"]
+            "required": ["painting", "peinture", "canvas", "toile", "brush", "pinceau", "easel", "chevalet", "palette", "art studio", "paint", "color", "couleur"],
+            "negative": ["sculpture", "statue", "ancient", "hieroglyph", "stone", "monument", "architecture", "building", "facade"]
+        },
+        "engraving": {
+            "required": ["engraving", "gravure", "etching", "burin", "tool", "outil", "metal", "copper", "plate", "press", "printing", "workshop"],
+            "negative": ["architecture", "building", "arch", "arche", "cathedral", "monument", "plaza", "street", "exterior"]
+        },
+        "writing": {
+            "required": ["writing", "écriture", "writer", "écrivain", "notebook", "carnet", "pen", "stylo", "paper", "papier", "desk", "bureau", "person", "people"],
+            "negative": ["sculpture", "statue", "ancient", "hieroglyph", "stone", "monument", "architecture", "artifact", "museum exhibit"]
         },
         "cooking": {
             "required": ["food", "cooking", "cuisine", "dish", "plate", "ingredient", "chef", "kitchen", "recipe"],
