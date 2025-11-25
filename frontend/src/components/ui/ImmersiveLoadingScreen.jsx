@@ -23,11 +23,12 @@ const ImmersiveLoadingScreen = ({
   const [images, setImages] = useState([]);
   const [loadingMessage, setLoadingMessage] = useState(0);
   const [isImagesLoaded, setIsImagesLoaded] = useState(false);
+  const [loadingMessages, setLoadingMessages] = useState([]);
   const carouselInterval = useRef(null);
   const messageInterval = useRef(null);
 
-  // Loading messages that rotate
-  const loadingMessages = [
+  // Default loading messages (fallback)
+  const defaultLoadingMessages = [
     t('loading.searching_activities'),
     t('loading.analyzing_experiences'),
     t('loading.optimizing_results'),
