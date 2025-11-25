@@ -4077,11 +4077,30 @@ async def generate_activities(request: GenerateActivitiesRequest):
                    CATEGORY: Must use "sport" category for ALL climbing activities
                    TARGET: Generate 4-6 climbing-related activities (minimum 4 if limited infrastructure in the area)
                    
-                4. If subcategory is "Restaurants locaux":
+                4. If subcategory is "Écotourisme" (ecotourism):
+                   PRIMARY (1-2 activities): Eco-friendly tours, sustainable farms, nature reserves
+                   - Use terms: "écotourisme", "ferme biologique", "agriculture durable", "éco-responsable"
+                   
+                   SECONDARY (if needed to reach 6): Nature activities with eco focus
+                   - Organic farms visits: "ferme bio", "permaculture", "agriculture biologique"
+                   - Nature reserves: "réserve naturelle", "observation faune", "biodiversité"
+                   - Eco-museums: "écomusée", "musée environnement", "centre nature"
+                   - Green spaces: "parc écologique", "jardin durable", "espace vert préservé"
+                   - Sustainable activities: "vélo électrique", "balade nature guidée", "atelier écologique"
+                   
+                   GEOGRAPHIC EXPANSION:
+                   - Start with city eco-initiatives (0-15km)
+                   - Expand to rural/suburban eco-farms and nature reserves ({max_distance}km radius)
+                   - Include regional ecotourism destinations
+                   
+                   CATEGORY: Must use "nature" or "écotourisme" category for ALL ecotourism activities
+                   TARGET: Generate 4-6 ecotourism-related activities
+                   
+                5. If subcategory is "Restaurants locaux":
                    - Focus on authentic local restaurants, family-owned places
                    - NOT chains or international franchises
                    
-                5. If subcategory is "Musées & expositions":
+                6. If subcategory is "Musées & expositions":
                    - Include all types of museums (art, history, science, specialized)
                    - Include current exhibitions and temporary displays
                    
