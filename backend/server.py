@@ -4502,72 +4502,285 @@ async def generate_activities(request: GenerateActivitiesRequest):
         if is_premium_search and request.profile.premium_subcategories and len(request.profile.premium_subcategories) > 0:
             logging.info(f"🎯 PREMIUM FILTERING: Validating activities match subcategories: {request.profile.premium_subcategories}")
             
-            # Create premium subcategory keywords mapping (ULTRA SPECIFIC)
+            # Create premium subcategory keywords mapping (ULTRA SPECIFIC - COMPLETE)
             subcategory_keywords = {
-                # Shopping & lifestyle
-                'shopping_centers': [
-                    # Large shopping centers
-                    'centre commercial', 'mall', 'shopping center', 'shopping centre', 'shopping mall',
-                    'plaza', 'centro comercial', 'einkaufszentrum', 'commercial complex',
-                    # Shopping galleries and passages
-                    'galerie marchande', 'shopping gallery', 'passage couvert', 'shopping passage',
-                    'galerie', 'arcade', 'shopping arcade',
-                    # Shopping districts and streets
-                    'rue commerçante', 'shopping street', 'pedestrian shopping', 'zone piétonne',
-                    'quartier commerçant', 'shopping district', 'zone commerciale', 'commercial zone',
-                    # Outlets and department stores
-                    'outlet', 'factory outlet', 'grand magasin', 'department store',
-                    # Generic shopping terms
-                    'shopping', 'boutiques', 'magasins', 'shops', 'stores', 'commerce'
+                # ========== CULTURE & PATRIMOINE ==========
+                'museums_exhibitions': [
+                    'musée', 'museum', 'museo', 'exposition', 'exhibition', 'exhibit',
+                    'galerie', 'gallery', 'collection', 'art', 'cultural', 'culturel'
                 ],
-                'local_boutiques': ['boutique', 'shop', 'magasin', 'store', 'tienda', 'laden'],
-                'crafts_souvenirs': ['artisanat', 'craft', 'souvenir', 'artesanía', 'kunsthandwerk'],
-                'luxury_fashion': ['luxe', 'luxury', 'fashion', 'mode', 'designer', 'haute couture'],
+                'historical_monuments': [
+                    'monument', 'historical', 'historique', 'patrimoine', 'heritage',
+                    'château', 'castle', 'fortress', 'fort', 'palais', 'palace',
+                    'ruines', 'ruins', 'ancient', 'ancien', 'mémorial', 'memorial'
+                ],
+                'architecture': [
+                    'architecture', 'architectural', 'building', 'bâtiment', 'édifice',
+                    'cathédrale', 'cathedral', 'église', 'church', 'basilique', 'basilica',
+                    'tour', 'tower', 'pont', 'bridge', 'design', 'moderne', 'modern',
+                    'contemporain', 'contemporary', 'historique', 'historic'
+                ],
+                'art_design': [
+                    'art', 'design', 'artiste', 'artist', 'peinture', 'painting',
+                    'sculpture', 'street art', 'graffiti', 'fresque', 'mural',
+                    'galerie', 'gallery', 'atelier', 'workshop', 'créatif', 'creative'
+                ],
+                'local_history': [
+                    'histoire', 'history', 'historical', 'historique', 'local', 'locale',
+                    'patrimoine', 'heritage', 'tradition', 'mémoire', 'memory',
+                    'musée', 'museum', 'visite guidée', 'guided tour'
+                ],
+                'religion_spirituality': [
+                    'religion', 'spiritualité', 'spirituality', 'église', 'church',
+                    'cathédrale', 'cathedral', 'temple', 'mosque', 'mosquée',
+                    'synagogue', 'basilique', 'basilica', 'chapelle', 'chapel',
+                    'monastère', 'monastery', 'abbaye', 'abbey', 'sacré', 'sacred'
+                ],
+                'geek_pop_culture': [
+                    'geek', 'pop culture', 'manga', 'anime', 'gaming', 'video game',
+                    'jeux vidéo', 'comics', 'bd', 'cosplay', 'cinema', 'cinéma',
+                    'sci-fi', 'fantasy', 'fantastique', 'convention', 'escape game'
+                ],
                 
-                # Gastronomy
-                'local_restaurants': ['restaurant', 'bistro', 'café', 'eatery', 'dining'],
-                'street_food': ['street food', 'food truck', 'market food', 'marché'],
-                'traditional_markets': ['marché', 'market', 'mercado', 'markt'],
+                # ========== GASTRONOMIE & BOISSONS ==========
+                'local_restaurants': [
+                    'restaurant', 'bistro', 'brasserie', 'café', 'eatery', 'dining',
+                    'cuisine locale', 'local food', 'gastronomie', 'gastronomy',
+                    'traditionnel', 'traditional', 'authentique', 'authentic'
+                ],
+                'street_food': [
+                    'street food', 'food truck', 'camion', 'marché', 'market',
+                    'stand', 'kiosque', 'snack', 'fast food', 'take away',
+                    'à emporter', 'food stall'
+                ],
+                'wines_vineyards': [
+                    'vin', 'wine', 'vino', 'vignoble', 'vineyard', 'vigne',
+                    'cave', 'cellar', 'dégustation', 'tasting', 'winery',
+                    'domaine', 'château', 'viticulture', 'sommelier'
+                ],
+                'craft_beers_breweries': [
+                    'bière', 'beer', 'cerveza', 'brasserie', 'brewery',
+                    'artisanale', 'craft', 'dégustation', 'tasting', 'pub',
+                    'microbrasserie', 'microbrewery', 'bière locale', 'local beer'
+                ],
+                'cooking_classes': [
+                    'cours de cuisine', 'cooking class', 'atelier', 'workshop',
+                    'cuisine', 'cooking', 'chef', 'recette', 'recipe',
+                    'gastronomie', 'culinary', 'culinaire', 'apprentissage'
+                ],
+                'traditional_markets': [
+                    'marché', 'market', 'mercado', 'markt', 'traditionnel', 'traditional',
+                    'local', 'fermier', 'farmer', 'producteur', 'producer',
+                    'alimentaire', 'food', 'frais', 'fresh', 'bio', 'organic'
+                ],
                 
-                # Culture
-                'museums_exhibitions': ['musée', 'museum', 'exposition', 'exhibition', 'museo'],
-                'historical_monuments': ['monument', 'historical', 'patrimoine', 'heritage'],
-                
-                # Nature
-                'natural_parks': ['parc', 'park', 'parque', 'naturel', 'natural', 'réserve', 'reserve'],
-                'gardens_botanic': ['jardin', 'garden', 'botanic', 'jardín', 'botanique', 'fleurs', 'flowers'],
-                'hiking_trekking': ['randonnée', 'hiking', 'trekking', 'trail', 'sentier', 'walking', 'marche'],
-                'beaches': ['plage', 'beach', 'seaside', 'côte', 'coast', 'sable', 'sand'],
-                'wildlife_safaris': ['faune', 'wildlife', 'safari', 'animals', 'animaux', 'observation', 'oiseaux', 'birds'],
+                # ========== NATURE & PLEIN AIR ==========
+                'hiking_trekking': [
+                    'randonnée', 'hiking', 'trekking', 'trail', 'sentier', 'walking',
+                    'marche', 'balade', 'trek', 'montagne', 'mountain', 'nature'
+                ],
+                'natural_parks': [
+                    'parc', 'park', 'parque', 'naturel', 'natural', 'réserve', 'reserve',
+                    'nature', 'national park', 'parc national', 'régional', 'regional'
+                ],
+                'beaches': [
+                    'plage', 'beach', 'playa', 'seaside', 'côte', 'coast',
+                    'sable', 'sand', 'mer', 'sea', 'océan', 'ocean', 'balnéaire'
+                ],
+                'mountains_skiing': [
+                    'montagne', 'mountain', 'ski', 'skiing', 'station', 'resort',
+                    'sommet', 'peak', 'alpin', 'alpine', 'neige', 'snow',
+                    'téléphérique', 'cable car', 'remontée', 'lift'
+                ],
+                'wildlife_safaris': [
+                    'faune', 'wildlife', 'safari', 'animals', 'animaux',
+                    'observation', 'watching', 'oiseaux', 'birds', 'birdwatching',
+                    'nature', 'sauvage', 'wild', 'réserve', 'reserve'
+                ],
+                'gardens_botanic': [
+                    'jardin', 'garden', 'jardín', 'botanic', 'botanique', 'botanical',
+                    'fleurs', 'flowers', 'plantes', 'plants', 'arbres', 'trees',
+                    'serre', 'greenhouse', 'parc', 'park'
+                ],
                 'ecotourism': [
-                    'écotourisme', 'ecotourism', 'eco', 'durable', 'sustainable', 
+                    'écotourisme', 'ecotourism', 'eco', 'durable', 'sustainable',
                     'environnement', 'environment', 'vert', 'green', 'bio', 'organic',
                     'nature', 'naturel', 'natural', 'écologie', 'ecology',
                     'préservation', 'conservation', 'responsable', 'responsible',
                     'ferme', 'farm', 'agriculture', 'permaculture', 'biodiversité', 'biodiversity'
                 ],
                 
-                # Sports & Adventure
-                'climbing': ['escalade', 'climbing', 'climb', 'boulder', 'bouldering', 'mur d\'escalade', 'salle d\'escalade', 'climbing wall', 'via ferrata'],
-                'cycling_mountain_biking': ['vélo', 'bike', 'cycling', 'vtt', 'mountain bike', 'cyclisme'],
-                'surfing_water_sports': ['surf', 'surfing', 'water sport', 'sport nautique', 'kitesurf', 'windsurf'],
-                'diving_snorkeling': ['plongée', 'diving', 'snorkeling', 'scuba', 'dive'],
-                'skiing_snowboarding': ['ski', 'skiing', 'snowboard', 'snowboarding', 'piste', 'slope'],
-                'kayaking_rafting': ['kayak', 'kayaking', 'rafting', 'canoë', 'canoe', 'paddle'],
-                'paragliding_aerial': ['parapente', 'paragliding', 'aerial', 'vol', 'flying', 'air'],
-                'running_urban_jogging': ['running', 'jogging', 'course', 'run', 'parcours'],
+                # ========== SPORT & AVENTURE ==========
+                'cycling_mountain_biking': [
+                    'vélo', 'bike', 'bicycle', 'cycling', 'vtt', 'mountain bike',
+                    'cyclisme', 'cyclotourisme', 'piste cyclable', 'bike path'
+                ],
+                'surfing_water_sports': [
+                    'surf', 'surfing', 'water sport', 'sport nautique', 'kitesurf',
+                    'windsurf', 'paddle', 'stand up paddle', 'planche', 'board'
+                ],
+                'diving_snorkeling': [
+                    'plongée', 'diving', 'dive', 'snorkeling', 'scuba',
+                    'sous-marin', 'underwater', 'palmes', 'fins', 'masque', 'mask',
+                    'récif', 'reef', 'corail', 'coral'
+                ],
+                'climbing': [
+                    'escalade', 'climbing', 'climb', 'boulder', 'bouldering',
+                    'mur d\'escalade', 'mur ', 'salle d\'escalade', 'climbing wall',
+                    'via ferrata', 'bloc', 'rocher', 'rock', 'grimpe'
+                ],
+                'skiing_snowboarding': [
+                    'ski', 'skiing', 'snowboard', 'snowboarding', 'piste', 'slope',
+                    'neige', 'snow', 'station', 'resort', 'montagne', 'mountain'
+                ],
+                'kayaking_rafting': [
+                    'kayak', 'kayaking', 'rafting', 'canoë', 'canoe', 'paddle',
+                    'rivière', 'river', 'eau vive', 'white water', 'pagaie'
+                ],
+                'paragliding_aerial': [
+                    'parapente', 'paragliding', 'aerial', 'vol', 'flying', 'flight',
+                    'air', 'parachute', 'deltaplane', 'hang gliding', 'cerf-volant'
+                ],
+                'running_urban_jogging': [
+                    'running', 'jogging', 'course', 'run', 'parcours', 'trail',
+                    'marathon', 'semi', 'course à pied', 'urbain', 'urban'
+                ],
                 
-                # Relaxation & Wellness
-                'spas_thermal': ['spa', 'thermes', 'thermal', 'bain', 'massage', 'wellness'],
-                'yoga_meditation': ['yoga', 'méditation', 'meditation', 'zen', 'relaxation'],
+                # ========== DÉTENTE & BIEN-ÊTRE ==========
+                'spas_thermal': [
+                    'spa', 'thermes', 'thermal', 'bain', 'bath', 'massage',
+                    'wellness', 'bien-être', 'hammam', 'sauna', 'jacuzzi',
+                    'relaxation', 'détente', 'soin', 'treatment'
+                ],
+                'yoga_meditation': [
+                    'yoga', 'méditation', 'meditation', 'zen', 'relaxation',
+                    'mindfulness', 'pleine conscience', 'spirituel', 'spiritual',
+                    'retraite', 'retreat', 'cours', 'class'
+                ],
+                'wellness_retreats': [
+                    'retraite', 'retreat', 'bien-être', 'wellness', 'spa',
+                    'détente', 'relaxation', 'ressourcement', 'zen', 'santé', 'health'
+                ],
+                'river_cruises': [
+                    'croisière', 'cruise', 'bateau', 'boat', 'rivière', 'river',
+                    'fluvial', 'navigation', 'tour', 'excursion', 'water'
+                ],
+                'private_beaches': [
+                    'plage', 'beach', 'privée', 'private', 'transat', 'sunbed',
+                    'détente', 'relaxation', 'bord de mer', 'seaside', 'exclusive'
+                ],
                 
-                # Nightlife
-                'bars_pubs': ['bar', 'pub', 'tavern', 'café', 'drink'],
-                'clubs_discotheques': ['club', 'discothèque', 'disco', 'nightclub', 'boîte'],
-                'concerts_festivals': ['concert', 'festival', 'music', 'musique', 'live'],
-                'theater_shows': ['théâtre', 'theater', 'show', 'spectacle', 'performance'],
+                # ========== VIE NOCTURNE & DIVERTISSEMENT ==========
+                'bars_pubs': [
+                    'bar', 'pub', 'tavern', 'taverne', 'café', 'drink', 'boisson',
+                    'cocktail', 'bière', 'beer', 'nightlife', 'vie nocturne'
+                ],
+                'clubs_discotheques': [
+                    'club', 'discothèque', 'disco', 'nightclub', 'boîte',
+                    'dance', 'danse', 'dj', 'party', 'soirée', 'nightlife'
+                ],
+                'concerts_festivals': [
+                    'concert', 'festival', 'music', 'musique', 'live', 'show',
+                    'spectacle', 'performance', 'scène', 'stage', 'groupe', 'band'
+                ],
+                'theater_shows': [
+                    'théâtre', 'theater', 'show', 'spectacle', 'performance',
+                    'pièce', 'play', 'comédie', 'comedy', 'drame', 'drama',
+                    'scène', 'stage', 'acteur', 'actor'
+                ],
+                'casinos': [
+                    'casino', 'jeu', 'gaming', 'game', 'gambling', 'poker',
+                    'roulette', 'machine à sous', 'slot machine', 'blackjack'
+                ],
                 
-                # Add more as needed...
+                # ========== FAMILLE & ENFANTS ==========
+                'zoos_aquariums': [
+                    'zoo', 'aquarium', 'animals', 'animaux', 'faune', 'wildlife',
+                    'parc animalier', 'safari', 'océanarium', 'marineland'
+                ],
+                'amusement_parks': [
+                    'parc d\'attractions', 'amusement park', 'theme park', 'parc thématique',
+                    'manège', 'ride', 'attraction', 'roller coaster', 'montagne russe',
+                    'fête foraine', 'carnival', 'luna park'
+                ],
+                'creative_workshops': [
+                    'atelier', 'workshop', 'créatif', 'creative', 'enfants', 'children',
+                    'kids', 'art', 'craft', 'artisanat', 'peinture', 'painting',
+                    'activité', 'activity', 'famille', 'family'
+                ],
+                'playgrounds_educational': [
+                    'aire de jeux', 'playground', 'jeux', 'games', 'enfants', 'children',
+                    'éducatif', 'educational', 'ludique', 'fun', 'activité', 'activity',
+                    'parc', 'park', 'famille', 'family'
+                ],
+                
+                # ========== SHOPPING & LIFESTYLE ==========
+                'local_boutiques': [
+                    'boutique', 'shop', 'magasin', 'store', 'tienda', 'laden',
+                    'local', 'locale', 'créateur', 'designer', 'artisan', 'craft'
+                ],
+                'shopping_centers': [
+                    'centre commercial', 'mall', 'shopping center', 'shopping centre', 'shopping mall',
+                    'plaza', 'centro comercial', 'einkaufszentrum', 'commercial complex',
+                    'galerie marchande', 'shopping gallery', 'passage couvert', 'shopping passage',
+                    'galerie', 'arcade', 'shopping arcade',
+                    'rue commerçante', 'shopping street', 'pedestrian shopping', 'zone piétonne',
+                    'quartier commerçant', 'shopping district', 'zone commerciale', 'commercial zone',
+                    'outlet', 'factory outlet', 'grand magasin', 'department store',
+                    'shopping', 'boutiques', 'magasins', 'shops', 'stores', 'commerce'
+                ],
+                'crafts_souvenirs': [
+                    'artisanat', 'craft', 'crafts', 'souvenir', 'souvenirs',
+                    'artesanía', 'kunsthandwerk', 'fait main', 'handmade',
+                    'local', 'traditionnel', 'traditional', 'artisan'
+                ],
+                'luxury_fashion': [
+                    'luxe', 'luxury', 'fashion', 'mode', 'designer', 'haute couture',
+                    'couture', 'marque', 'brand', 'boutique', 'haut de gamme',
+                    'premium', 'exclusive', 'chic', 'élégant', 'elegant'
+                ],
+                
+                # ========== EXPÉRIENCES LOCALES & IMMERSIVES ==========
+                'traditional_villages': [
+                    'village', 'traditionnel', 'traditional', 'authentique', 'authentic',
+                    'patrimoine', 'heritage', 'typique', 'typical', 'local', 'locale',
+                    'pittoresque', 'picturesque', 'rural', 'countryside'
+                ],
+                'local_guided_tours': [
+                    'visite guidée', 'guided tour', 'guide local', 'local guide',
+                    'habitant', 'resident', 'local', 'walking tour', 'balade',
+                    'découverte', 'discovery', 'authentique', 'authentic'
+                ],
+                'classes_courses': [
+                    'cours', 'class', 'classe', 'atelier', 'workshop', 'lesson',
+                    'leçon', 'apprentissage', 'learning', 'langue', 'language',
+                    'artisanat', 'craft', 'danse', 'dance', 'musique', 'music'
+                ],
+                'volunteering_solidarity': [
+                    'volontariat', 'volunteering', 'volunteer', 'solidaire', 'solidarity',
+                    'bénévolat', 'humanitaire', 'humanitarian', 'communauté', 'community',
+                    'social', 'local', 'aide', 'help', 'impact'
+                ],
+                'digital_nomads': [
+                    'coworking', 'co-working', 'nomade', 'nomad', 'digital',
+                    'workspace', 'espace de travail', 'café', 'coffee shop',
+                    'wifi', 'internet', 'remote', 'télétravail', 'work'
+                ],
+                'sustainable_responsible': [
+                    'durable', 'sustainable', 'responsable', 'responsible',
+                    'éthique', 'ethical', 'eco', 'écologique', 'ecological',
+                    'vert', 'green', 'environnement', 'environment', 'local'
+                ],
+                'photo_tours': [
+                    'photo', 'photography', 'photographique', 'shooting',
+                    'paysage', 'landscape', 'panorama', 'vue', 'view',
+                    'instagrammable', 'instagram', 'picture', 'image'
+                ],
+                'road_trips': [
+                    'road trip', 'route', 'road', 'voiture', 'car', 'drive',
+                    'van', 'camper', 'moto', 'motorcycle', 'itinéraire', 'itinerary',
+                    'parcours', 'journey', 'scenic', 'panoramique'
+                ]
             }
             
             filtered_activities = []
