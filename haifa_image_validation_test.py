@@ -447,7 +447,7 @@ class HaifaImageValidationTester:
         
         # Record initial cache status
         initial_cache_count = 0
-        if self.db:
+        if self.db is not None:
             try:
                 initial_cache_count = self.db.image_cache.count_documents({})
                 print(f"📊 Initial cache entries: {initial_cache_count}")
