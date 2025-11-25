@@ -35,50 +35,51 @@ const ImmersiveLoadingScreen = ({
     t('loading.personalizing_recommendations')
   ];
 
-  // Fetch destination images from Unsplash
+  // Fetch destination images with validation from Loading Intelligence API
   useEffect(() => {
-    const fetchDestinationImages = async () => {
+    const fetchLoadingIntelligence = async () => {
       if (!destination) return;
 
       try {
-        const UNSPLASH_ACCESS_KEY = 'vXUgRK_aBwljn2WHSbll0MM2K8ya2rOo97FYhE6xbOg';
+        const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
+        const language = localStorage.getItem('language') || 'fr';
+        
         const response = await axios.get(
-          `https://api.unsplash.com/search/photos`,
+          `${BACKEND_URL}/api/loading-intelligence`,
           {
             params: {
-              client_id: UNSPLASH_ACCESS_KEY,
-              query: destination,
-              orientation: 'landscape',
-              per_page: 10,
-              content_filter: 'high',
-              order_by: 'relevance'
+              city: destination,
+              language: language
             },
-            timeout: 5000
+            timeout: 10000
           }
         );
 
-        if (response.data.results && response.data.results.length > 0) {
-          const imageUrls = response.data.results.map(img => ({
-            url: img.urls.regular,
-            alt: img.alt_description || destination,
-            photographer: img.user.name,
-            color: img.color || '#000000'
+        if (response.data && response.data.photos && response.data.photos.length > 0) {
+          // Images validées (pas de visages, pas d'animaux)
+          const imageUrls = response.data.photos.map(img => ({
+            url: img.url,
+            alt: img.description || destination,
+            source: img.source,
+            color: '#1a1a2e'
           }));
           setImages(imageUrls);
           setIsImagesLoaded(true);
+          
+          console.log(`✅ Loaded ${imageUrls.length} validated photos from Loading Intelligence`);
         } else {
           // Fallback to generic travel images
           setImages(getFallbackImages());
           setIsImagesLoaded(true);
         }
       } catch (error) {
-        console.error('Error fetching destination images:', error);
+        console.error('Error fetching loading intelligence:', error);
         setImages(getFallbackImages());
         setIsImagesLoaded(true);
       }
     };
 
-    fetchDestinationImages();
+    fetchLoadingIntelligence();
   }, [destination]);
 
   // Fallback images for when Unsplash fails or no results
