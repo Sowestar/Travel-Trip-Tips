@@ -199,6 +199,10 @@ class ThematicValidator:
             "required": ["museum", "musée", "exhibition", "exposition", "gallery", "galerie", "art", "interior", "display"],
             "negative": ["street market", "restaurant", "shop window", "outdoor market"]
         },
+        "basilica": {
+            "required": ["church", "église", "cathedral", "cathédrale", "basilica", "basilique", "gothic", "gothique", "religious", "religieux", "chapel", "chapelle", "stained glass", "vitrail", "altar", "autel", "nave", "nef"],
+            "negative": ["egyptian", "égyptien", "hieroglyph", "hiéroglyphe", "sphinx", "pyramid", "pyramide", "ancient egypt", "pharaoh", "pharaon", "sarcophagus", "mummy", "momie", "temple ruins", "marketplace", "fireworks"]
+        },
         "architecture": {
             "required": ["building", "bâtiment", "architecture", "facade", "cathedral", "cathédrale", "church", "église", "monument"],
             "negative": ["food", "dish", "plate", "nature", "forest", "beach"]
