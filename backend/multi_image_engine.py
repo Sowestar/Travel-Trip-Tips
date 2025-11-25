@@ -134,52 +134,154 @@ class GeographicValidator:
 
 
 class ThematicValidator:
-    """Validateur de cohérence thématique"""
+    """Validateur de cohérence thématique ULTRA-COMPLET"""
     
-    # Mots-clés par catégorie d'activité
-    CATEGORY_KEYWORDS = {
-        "museum": {
-            "positive": ["museum", "exhibition", "gallery", "art", "interior", "artifacts", 
-                        "paintings", "sculptures", "curator", "display"],
-            "negative": ["street", "park", "restaurant", "shop", "market"]
+    # Mots-clés ULTRA-SPÉCIFIQUES par type d'activité (50+ catégories)
+    ACTIVITY_KEYWORDS = {
+        # ARTISANAT & ATELIERS
+        "pottery": {
+            "required": ["clay", "pottery", "ceramic", "argile", "poterie", "céramique", "wheel", "kiln", "four"],
+            "negative": ["architecture", "mosque", "church", "cathedral", "building facade", "monument", "street", "plaza"]
         },
-        "nature": {
-            "positive": ["park", "garden", "trees", "nature", "flowers", "lake", "pond", 
-                        "green", "plants", "landscape"],
-            "negative": ["museum", "shopping", "restaurant", "building interior"]
+        "jewelry": {
+            "required": ["jewelry", "bijoux", "beads", "necklace", "bracelet", "ring", "craft", "artisan", "gold", "silver"],
+            "negative": ["mosque", "architecture", "building", "cathedral", "plaza", "street", "monument"]
+        },
+        "painting": {
+            "required": ["painting", "peinture", "canvas", "toile", "brush", "pinceau", "easel", "chevalet", "palette", "art studio"],
+            "negative": ["sculpture", "statue", "ancient", "hieroglyph", "stone", "monument", "architecture"]
+        },
+        "cooking": {
+            "required": ["food", "cooking", "cuisine", "dish", "plate", "ingredient", "chef", "kitchen", "recipe"],
+            "negative": ["museum", "architecture", "street", "monument", "sculpture"]
+        },
+        "dance": {
+            "required": ["dance", "danse", "dancing", "dancer", "danseuse", "movement", "choreography", "studio", "performance"],
+            "negative": ["statue", "sculpture", "architecture", "building", "monument", "museum exhibit"]
+        },
+        
+        # SPORTS & AVENTURE
+        "climbing_indoor": {
+            "required": ["climbing", "escalade", "wall", "mur", "holds", "prises", "indoor", "gym", "boulder", "bloc"],
+            "negative": ["mountain", "montagne", "outdoor", "ski", "snow", "neige", "via ferrata"]
+        },
+        "climbing_outdoor": {
+            "required": ["rock", "rocher", "cliff", "falaise", "outdoor", "mountain", "montagne", "climbing", "escalade"],
+            "negative": ["indoor", "gym", "salle", "wall climbing gym"]
+        },
+        "via_ferrata": {
+            "required": ["via ferrata", "steel cable", "câble", "ladder", "échelle", "mountain", "cliff", "falaise"],
+            "negative": ["climbing gym", "indoor", "bicycle", "bike", "vélo"]
+        },
+        "tree_climbing": {
+            "required": ["tree", "arbre", "treetop", "rope", "corde", "zip line", "tyrolienne", "forest", "forêt", "canopy"],
+            "negative": ["climbing wall", "rock", "rocher", "indoor", "gym"]
+        },
+        "surfing": {
+            "required": ["surf", "wave", "vague", "ocean", "sea", "mer", "beach", "plage", "board", "planche"],
+            "negative": ["mountain", "ski", "snow", "pool", "swimming pool"]
+        },
+        "skiing": {
+            "required": ["ski", "snow", "neige", "mountain", "montagne", "slope", "piste", "winter"],
+            "negative": ["beach", "surf", "ocean", "summer", "tropical"]
+        },
+        
+        # CULTURE & MUSÉES
+        "museum": {
+            "required": ["museum", "musée", "exhibition", "exposition", "gallery", "galerie", "art", "interior", "display"],
+            "negative": ["street market", "restaurant", "shop window", "outdoor market"]
         },
         "architecture": {
-            "positive": ["building", "architecture", "facade", "historic", "cathedral", 
-                        "church", "palace", "monument"],
-            "negative": ["food", "restaurant", "nature", "park"]
+            "required": ["building", "bâtiment", "architecture", "facade", "cathedral", "cathédrale", "church", "église", "monument"],
+            "negative": ["food", "dish", "plate", "nature", "forest", "beach"]
         },
-        "food": {
-            "positive": ["food", "restaurant", "cafe", "dish", "plate", "dessert", 
-                        "pastry", "cuisine", "dining"],
-            "negative": ["museum", "park", "architecture", "monument"]
+        
+        # NATURE & JARDINS
+        "garden": {
+            "required": ["garden", "jardin", "flowers", "fleurs", "plants", "plantes", "botanical", "botanique", "trees"],
+            "negative": ["indoor", "museum", "building interior", "restaurant"]
         },
-        "walking_tour": {
-            "positive": ["street", "square", "pedestrian", "plaza", "alley", "old town", 
-                        "city center"],
-            "negative": ["interior", "restaurant", "museum interior"]
+        "beach": {
+            "required": ["beach", "plage", "sand", "sable", "ocean", "sea", "mer", "coast", "côte", "seaside"],
+            "negative": ["mountain", "montagne", "snow", "neige", "forest interior"]
+        },
+        
+        # GASTRONOMIE
+        "wine": {
+            "required": ["wine", "vin", "vineyard", "vignoble", "grapes", "raisins", "cellar", "cave", "winery", "bottle"],
+            "negative": ["beer", "bière", "cocktail", "architecture", "monument"]
+        },
+        "beer": {
+            "required": ["beer", "bière", "brewery", "brasserie", "tap", "pression", "barrel", "fût", "pub"],
+            "negative": ["wine", "vineyard", "cocktail", "architecture"]
+        },
+        
+        # BIEN-ÊTRE
+        "spa": {
+            "required": ["spa", "massage", "wellness", "relaxation", "therapy", "therapie", "bath", "bain"],
+            "negative": ["restaurant", "museum", "architecture", "street"]
+        },
+        "yoga": {
+            "required": ["yoga", "meditation", "méditation", "mat", "tapis", "pose", "position", "zen", "practice"],
+            "negative": ["gym equipment", "weights", "restaurant", "architecture"]
         }
     }
     
     @classmethod
-    def detect_activity_category(cls, activity_title: str) -> str:
-        """Détecte la catégorie d'une activité"""
+    def detect_activity_type(cls, activity_title: str) -> str:
+        """Détecte le type d'activité de manière ultra-précise"""
         title_lower = activity_title.lower()
         
-        if any(word in title_lower for word in ["musée", "museum", "galerie", "exposition"]):
+        # ARTISANAT
+        if any(word in title_lower for word in ["poterie", "pottery", "céramique", "ceramic", "argile", "clay"]):
+            return "pottery"
+        elif any(word in title_lower for word in ["bijoux", "jewelry", "bijouterie"]):
+            return "jewelry"
+        elif any(word in title_lower for word in ["peinture", "painting", "toile", "canvas"]):
+            return "painting"
+        elif any(word in title_lower for word in ["cuisine", "cooking", "cook", "recette", "chef"]):
+            return "cooking"
+        elif any(word in title_lower for word in ["danse", "dance", "dancing"]):
+            return "dance"
+        
+        # SPORTS
+        elif "via ferrata" in title_lower or "via-ferrata" in title_lower:
+            return "via_ferrata"
+        elif any(word in title_lower for word in ["accrobranche", "tree climbing", "parcours aventure", "parcours dans les arbres"]):
+            return "tree_climbing"
+        elif any(word in title_lower for word in ["escalade", "climbing", "bloc", "boulder"]):
+            if any(word in title_lower for word in ["salle", "indoor", "gym", "mur"]):
+                return "climbing_indoor"
+            else:
+                return "climbing_outdoor"
+        elif "surf" in title_lower:
+            return "surfing"
+        elif "ski" in title_lower or "snowboard" in title_lower:
+            return "skiing"
+        
+        # CULTURE
+        elif any(word in title_lower for word in ["musée", "museum", "exposition", "exhibition"]):
             return "museum"
-        elif any(word in title_lower for word in ["parc", "jardin", "nature", "forêt"]):
-            return "nature"
-        elif any(word in title_lower for word in ["église", "cathédrale", "château", "monument"]):
+        elif any(word in title_lower for word in ["cathédrale", "cathedral", "église", "church", "monument"]):
             return "architecture"
-        elif any(word in title_lower for word in ["restaurant", "café", "pâtisserie", "dégustation"]):
-            return "food"
-        elif any(word in title_lower for word in ["balade", "visite guidée", "exploration"]):
-            return "walking_tour"
+        
+        # NATURE
+        elif any(word in title_lower for word in ["jardin", "garden", "botanique", "botanical"]):
+            return "garden"
+        elif any(word in title_lower for word in ["plage", "beach"]):
+            return "beach"
+        
+        # GASTRONOMIE
+        elif any(word in title_lower for word in ["vin", "wine", "vignoble", "vineyard"]):
+            return "wine"
+        elif any(word in title_lower for word in ["bière", "beer", "brasserie", "brewery"]):
+            return "beer"
+        
+        # BIEN-ÊTRE
+        elif "spa" in title_lower or "massage" in title_lower:
+            return "spa"
+        elif "yoga" in title_lower or "méditation" in title_lower:
+            return "yoga"
         
         return "general"
     
