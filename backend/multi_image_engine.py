@@ -227,11 +227,23 @@ class ThematicValidator:
         # BIEN-ÊTRE
         "spa": {
             "required": ["spa", "massage", "wellness", "relaxation", "therapy", "therapie", "bath", "bain"],
-            "negative": ["restaurant", "museum", "architecture", "street"]
+            "negative": ["restaurant", "museum", "architecture", "street", "flower", "plant"]
         },
         "yoga": {
             "required": ["yoga", "meditation", "méditation", "mat", "tapis", "pose", "position", "zen", "practice"],
-            "negative": ["gym equipment", "weights", "restaurant", "architecture"]
+            "negative": ["gym equipment", "weights", "restaurant", "architecture", "flower", "plant"]
+        },
+        
+        # LIQUEURS & SPIRITUEUX
+        "liquor": {
+            "required": ["liquor", "liqueur", "spirit", "alcohol", "bottle", "bouteille", "glass", "verre", "distillery", "distillerie", "bar", "drink", "boisson"],
+            "negative": ["flower", "flowers", "fleur", "fleurs", "plant", "plants", "plante", "plantes", "garden", "jardin", "botanical", "tree", "forest"]
+        },
+        
+        # QUARTIERS & ARCHITECTURE URBAINE
+        "historic_district": {
+            "required": ["street", "rue", "building", "bâtiment", "architecture", "facade", "district", "quartier", "neighborhood", "urban", "city", "ville", "historic", "historique", "old town"],
+            "negative": ["flower", "flowers", "fleur", "fleurs", "plant", "plants", "plante", "plantes", "garden close-up", "botanical garden", "forest", "mountain", "beach"]
         }
     }
     
