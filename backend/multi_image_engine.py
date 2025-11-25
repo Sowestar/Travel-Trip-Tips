@@ -664,11 +664,30 @@ class MultiImageEngine:
                 return "shopping boutiques stores fashion"
         
         # VÉLO / CYCLING
-        if any(word in title_lower for word in ["vélo", "bike", "cycling", "vtt"]):
-            if "vtt" in title_lower or "mountain bike" in title_lower:
-                return "mountain biking trail forest nature"
+        if any(word in title_lower for word in ["vélo", "bike", "bicycle", "cycling", "vtt", "cyclisme"]):
+            if "vtt" in title_lower or "mountain bike" in title_lower or "mountain-bike" in title_lower:
+                logger.warning(f"   ✅ DETECTED: VTT/Mountain biking → query='mountain biking trail forest'")
+                return "mountain biking trail forest dirt path"
+            elif "route" in title_lower or "cyclisme" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Road cycling → query='road cycling cyclist'")
+                return "road cycling cyclist scenic route"
             else:
-                return "cycling city street bicycle urban"
+                logger.warning(f"   ✅ DETECTED: Urban cycling → query='cycling city bicycle'")
+                return "cycling city street bicycle urban path"
+        
+        # PARAPENTE / PARAGLIDING
+        if any(word in title_lower for word in ["parapente", "paragliding", "vol", "flying"]):
+            logger.warning(f"   ✅ DETECTED: Paragliding → query='paragliding sky mountain view'")
+            return "paragliding sky mountain aerial view flight"
+        
+        # RANDONNÉE / HIKING
+        if any(word in title_lower for word in ["randonnée", "hiking", "trek", "trekking", "sentier", "trail"]):
+            if "montagne" in title_lower or "mountain" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Mountain hiking → query='mountain hiking trail'")
+                return "mountain hiking trail nature scenic vista"
+            else:
+                logger.warning(f"   ✅ DETECTED: Hiking/Randonnée → query='hiking trail forest'")
+                return "hiking trail forest path nature walkers"
         
         # SPORTS NAUTIQUES
         if any(word in title_lower for word in ["surf", "kayak", "plongée", "dive", "snorkel"]):
