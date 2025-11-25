@@ -338,15 +338,17 @@ class ThematicValidator:
         confidence = int((required_ratio * 100) - negative_penalty)
         confidence = max(0, min(100, confidence))  # Clamp entre 0 et 100
         
-        # VALIDATION STRICTE RENFORCÉE :
-        # 1. REJET IMMÉDIAT si mots négatifs présents
-        # 2. Nécessite au moins 2 mots requis sur 3 premiers keywords OU score >= 40
-        min_required_keywords = min(3, len(required_keywords))  # Au moins 2 sur les 3 premiers
-        has_enough_required = required_found >= max(2, min_required_keywords * 0.5)
+        # VALIDATION ÉQUILIBRÉE :
+        # 1. REJET IMMÉDIAT si mots négatifs présents (dealbreaker)
+        # 2. Acceptation si aucun négatif ET (au moins 1 requis OU score >= 20)
+        # Rationale : Les APIs ont des descriptions limitées, mais si on a construit
+        # une query spécifique (ex: "dance"), les résultats sont probablement bons
+        has_any_required = required_found >= 1
         has_no_negatives = negative_found == 0
         
-        # REJET si mots négatifs OU pas assez de mots requis ET score faible
-        is_valid = has_no_negatives and (has_enough_required or confidence >= 40)
+        # REJET STRICT si présence de mots négatifs (ex: "mosque" pour "pottery")
+        # ACCEPTATION SOUPLE si pas de négatifs + au moins un indice positif
+        is_valid = has_no_negatives and (has_any_required or confidence >= 20)
         
         reason = f"Activity:{activity_type} | Required:{required_found}/{len(required_keywords)} | Negative:{negative_found} | Score:{confidence}"
         
