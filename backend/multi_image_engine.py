@@ -141,31 +141,31 @@ class ThematicValidator:
         # ARTISANAT & ATELIERS
         "pottery": {
             "required": ["clay", "pottery", "ceramic", "argile", "poterie", "céramique", "wheel", "kiln", "four"],
-            "negative": ["architecture", "mosque", "church", "cathedral", "building facade", "monument", "street", "plaza"]
+            "negative": ["architecture", "mosque", "church", "cathedral", "building facade", "monument", "street", "plaza", "flower", "plant", "garden"]
         },
         "jewelry": {
             "required": ["jewelry", "bijoux", "beads", "necklace", "bracelet", "ring", "craft", "artisan", "gold", "silver"],
-            "negative": ["mosque", "architecture", "building", "cathedral", "plaza", "street", "monument"]
+            "negative": ["mosque", "architecture", "building", "cathedral", "plaza", "street", "monument", "flower", "plant", "garden"]
         },
         "painting": {
             "required": ["painting", "peinture", "canvas", "toile", "brush", "pinceau", "easel", "chevalet", "palette", "art studio", "paint", "color", "couleur"],
-            "negative": ["sculpture", "statue", "ancient", "hieroglyph", "stone", "monument", "architecture", "building", "facade"]
+            "negative": ["sculpture", "statue", "ancient", "hieroglyph", "stone", "monument", "architecture", "building", "facade", "flower", "plant"]
         },
         "engraving": {
             "required": ["engraving", "gravure", "etching", "burin", "tool", "outil", "metal", "copper", "plate", "press", "printing", "workshop"],
-            "negative": ["architecture", "building", "arch", "arche", "cathedral", "monument", "plaza", "street", "exterior"]
+            "negative": ["architecture", "building", "arch", "arche", "cathedral", "monument", "plaza", "street", "exterior", "flower", "plant"]
         },
         "writing": {
             "required": ["writing", "écriture", "writer", "écrivain", "notebook", "carnet", "pen", "stylo", "paper", "papier", "desk", "bureau", "person", "people"],
-            "negative": ["sculpture", "statue", "ancient", "hieroglyph", "stone", "monument", "architecture", "artifact", "museum exhibit"]
+            "negative": ["sculpture", "statue", "ancient", "hieroglyph", "stone", "monument", "architecture", "artifact", "museum exhibit", "flower", "plant"]
         },
         "cooking": {
             "required": ["food", "cooking", "cuisine", "dish", "plate", "ingredient", "chef", "kitchen", "recipe"],
-            "negative": ["museum", "architecture", "street", "monument", "sculpture"]
+            "negative": ["museum", "architecture", "street", "monument", "sculpture", "flower", "plant", "garden"]
         },
         "dance": {
             "required": ["dance", "danse", "dancing", "dancer", "danseuse", "movement", "choreography", "studio", "performance", "person", "woman", "people", "body", "costume"],
-            "negative": ["statue", "sculpture", "architecture", "building", "monument", "museum exhibit", "harbor", "boat", "ferris wheel", "cityscape", "landscape"]
+            "negative": ["statue", "sculpture", "architecture", "building", "monument", "museum exhibit", "harbor", "boat", "ferris wheel", "cityscape", "landscape", "flower", "plant"]
         },
         
         # SPORTS & AVENTURE
