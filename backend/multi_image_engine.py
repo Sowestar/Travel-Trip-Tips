@@ -690,13 +690,34 @@ class MultiImageEngine:
                 return "hiking trail forest path nature walkers"
         
         # SPORTS NAUTIQUES
-        if any(word in title_lower for word in ["surf", "kayak", "plongée", "dive", "snorkel"]):
-            if "surf" in title_lower:
-                return "surfing waves ocean beach"
-            elif "kayak" in title_lower or "canoë" in title_lower:
-                return "kayaking river lake paddle"
-            elif "plongée" in title_lower or "dive" in title_lower or "snorkel" in title_lower:
-                return "scuba diving underwater coral reef"
+        if any(word in title_lower for word in ["surf", "kayak", "plongée", "dive", "snorkel", "paddle", "rafting"]):
+            if "surf" in title_lower and "wind" not in title_lower and "kite" not in title_lower:
+                logger.warning(f"   ✅ DETECTED: Surfing → query='surfing waves ocean surfer'")
+                return "surfing waves ocean beach surfer board"
+            elif "windsurf" in title_lower or "wind surf" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Windsurfing → query='windsurfing sail ocean'")
+                return "windsurfing sail ocean wind water sport"
+            elif "kitesurf" in title_lower or "kite surf" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Kitesurfing → query='kitesurfing kite ocean'")
+                return "kitesurfing kite ocean beach aerial"
+            elif "kayak" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Kayaking → query='kayaking river paddle'")
+                return "kayaking river lake paddle water calm"
+            elif "canoë" in title_lower or "canoe" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Canoeing → query='canoeing river paddle'")
+                return "canoeing canoe river paddle nature"
+            elif "rafting" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Rafting → query='rafting white water river'")
+                return "rafting white water river rapids adventure"
+            elif "paddle" in title_lower or "sup" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Stand-up paddle → query='stand up paddle board lake'")
+                return "stand up paddle board lake calm water"
+            elif "plongée" in title_lower or "dive" in title_lower or "diving" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Scuba diving → query='scuba diving underwater coral'")
+                return "scuba diving underwater coral reef fish"
+            elif "snorkel" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Snorkeling → query='snorkeling underwater mask'")
+                return "snorkeling underwater mask fish coral shallow"
         
         # GASTRONOMIE
         if any(word in title_lower for word in ["restaurant", "dégustation", "food", "cuisine"]):
