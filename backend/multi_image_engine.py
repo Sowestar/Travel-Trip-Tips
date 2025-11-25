@@ -247,6 +247,10 @@ class ThematicValidator:
             return "jewelry"
         elif any(word in title_lower for word in ["peinture", "painting", "toile", "canvas"]):
             return "painting"
+        elif any(word in title_lower for word in ["gravure", "engraving", "etching", "burin"]):
+            return "engraving"
+        elif any(word in title_lower for word in ["écriture", "writing", "écrivain", "writer", "atelier d'écriture"]):
+            return "writing"
         elif any(word in title_lower for word in ["cuisine", "cooking", "cook", "recette", "chef"]):
             return "cooking"
         elif any(word in title_lower for word in ["danse", "dance", "dancing"]):
