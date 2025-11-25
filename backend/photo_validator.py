@@ -1,0 +1,124 @@
+"""
+🔒 PHOTO VALIDATOR - Validation stricte pour écran de chargement
+Bloque les visages humains identifiables et animaux domestiques
+"""
+
+import logging
+
+logger = logging.getLogger(__name__)
+
+class LoadingPhotoValidator:
+    """Validateur ultra-strict pour photos d'ambiance de l'écran de chargement"""
+    
+    # Mots-clés INTERDITS (visages humains, animaux domestiques)
+    FORBIDDEN_KEYWORDS = [
+        # Visages humains
+        "portrait", "face", "person", "people", "human", "selfie", "woman", "man", 
+        "child", "baby", "tourist", "traveler", "crowd close-up", "group photo",
+        "headshot", "close-up person", "facial", "smile", "eyes", "looking at camera",
+        
+        # Animaux domestiques
+        "dog", "cat", "pet", "puppy", "kitten", "domestic animal", "chien", "chat",
+        "animal domestique", "perro", "gato", "hund", "katze",
+        
+        # Contenus non pertinents
+        "food close-up", "dish", "plate", "restaurant interior", "shop window",
+        "indoor selfie", "gym", "office"
+    ]
+    
+    # Mots-clés AUTORISÉS (paysages, architecture, monuments)
+    REQUIRED_KEYWORDS = [
+        # Paysages
+        "landscape", "cityscape", "skyline", "panorama", "aerial view", "vista",
+        "mountain", "beach", "sea", "ocean", "river", "lake", "forest", "nature",
+        "sunset", "sunrise", "night sky", "stars",
+        
+        # Architecture et monuments
+        "architecture", "building", "monument", "landmark", "cathedral", "church",
+        "temple", "palace", "castle", "bridge", "tower", "street", "square",
+        "historic", "ancient", "modern building", "skyscraper",
+        
+        # Vues urbaines
+        "city view", "town", "urban", "downtown", "neighborhood", "plaza",
+        "alley", "promenade", "waterfront", "harbor", "port"
+    ]
+    
+    @classmethod
+    def validate_loading_photo(cls, image_description: str, image_alt: str = "") -> dict:
+        """
+        Valide une photo pour l'écran de chargement
+        
+        Args:
+            image_description: Description/tags de l'image
+            image_alt: Texte alternatif de l'image
+            
+        Returns:
+            dict: {"valid": bool, "reason": str, "score": int}
+        """
+        full_text = f"{image_description} {image_alt}".lower()
+        
+        # Vérifier les mots-clés interdits (priorité absolue)
+        forbidden_found = []
+        for keyword in cls.FORBIDDEN_KEYWORDS:
+            if keyword.lower() in full_text:
+                forbidden_found.append(keyword)
+        
+        if forbidden_found:
+            logger.warning(f"❌ PHOTO REJECTED - Forbidden keywords: {', '.join(forbidden_found[:3])}")
+            return {
+                "valid": False,
+                "reason": f"Contains forbidden content: {', '.join(forbidden_found[:3])}",
+                "score": 0
+            }
+        
+        # Vérifier les mots-clés autorisés
+        required_found = []
+        for keyword in cls.REQUIRED_KEYWORDS:
+            if keyword.lower() in full_text:
+                required_found.append(keyword)
+        
+        # Au moins 1 mot-clé autorisé requis
+        if len(required_found) == 0:
+            logger.warning(f"⚠️  PHOTO REJECTED - No landscape/architecture keywords found")
+            return {
+                "valid": False,
+                "reason": "No relevant landscape or architecture keywords",
+                "score": 0
+            }
+        
+        # Calcul du score (0-100)
+        score = min(100, len(required_found) * 20)
+        
+        logger.info(f"✅ PHOTO VALID - Score: {score}% - Keywords: {', '.join(required_found[:3])}")
+        return {
+            "valid": True,
+            "reason": f"Valid landscape/architecture photo - {len(required_found)} relevant keywords",
+            "score": score
+        }
+    
+    @classmethod
+    def build_loading_query(cls, city_name: str) -> list:
+        """
+        Construit des requêtes optimisées pour Unsplash/Pexels
+        pour l'écran de chargement
+        
+        Args:
+            city_name: Nom de la ville
+            
+        Returns:
+            list: Liste de requêtes de recherche
+        """
+        queries = [
+            f"{city_name} skyline",
+            f"{city_name} cityscape",
+            f"{city_name} architecture",
+            f"{city_name} landmark",
+            f"{city_name} aerial view",
+            f"{city_name} panorama",
+            f"{city_name} street view",
+            f"{city_name} monument",
+            f"{city_name} sunset",
+            f"{city_name} night view"
+        ]
+        
+        return queries
