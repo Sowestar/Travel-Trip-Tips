@@ -4825,13 +4825,17 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 'sport': ['sport', 'vélo', 'bike', 'cycling', 'kayak', 'surf', 'fitness', 'running', 'jogging', 'escalade', 'climbing'],
                 'vie nocturne': ['bar', 'club', 'nightlife', 'spectacle', 'show', 'concert', 'théâtre', 'theater', 'nuit', 'night', 'soirée'],
                 'local_immersive': [
-                    # Expériences locales authentiques - TRÈS LARGE pour ne pas filtrer trop
+                    # Expériences locales authentiques - TRÈS LARGE pour accepter la majorité des activités
                     'local', 'locale', 'authentique', 'authentic', 'traditionnel', 'traditional',
-                    'quartier', 'neighborhood', 'village', 'atelier', 'workshop', 'cours', 'class',
-                    'marché', 'market', 'cuisine', 'cooking', 'artisan', 'craft', 'visite guidée', 'guided tour',
+                    'quartier', 'neighborhood', 'neighbourhood', 'district', 'village', 'old town', 'vieille ville',
+                    'atelier', 'workshop', 'cours', 'class', 'lesson', 'leçon',
+                    'marché', 'market', 'cuisine', 'cooking', 'artisan', 'craft', 'artisanat',
+                    'visite', 'visit', 'tour', 'guided', 'guidée', 'balade', 'walk', 'promenade',
                     'immersion', 'immersive', 'expérience', 'experience', 'découverte', 'discovery',
-                    # Accepter aussi toutes les activités culturelles/gastro car souvent locales
-                    'musée', 'museum', 'restaurant', 'café', 'parc', 'park'
+                    'port', 'harbor', 'jaffa', 'historic', 'historique', 'heritage', 'patrimoine',
+                    # Accepter aussi culture/gastro/nature car souvent des expériences locales
+                    'musée', 'museum', 'restaurant', 'café', 'parc', 'park',
+                    'art', 'culture', 'dégustation', 'tasting', 'spécialité', 'speciality'
                 ],
                 'detente': ['détente', 'relaxation', 'spa', 'wellness', 'plage', 'beach', 'zen', 'calm', 'peaceful', 'tranquil']
             }
