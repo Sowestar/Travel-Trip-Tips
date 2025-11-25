@@ -223,6 +223,10 @@ class ThematicValidator:
             "required": ["beer", "bière", "brewery", "brasserie", "tap", "pression", "barrel", "fût", "pub"],
             "negative": ["wine", "vineyard", "cocktail", "architecture"]
         },
+        "market": {
+            "required": ["market", "marché", "stall", "étal", "food", "produce", "vendor", "vendeur", "fruits", "vegetables", "légumes", "fresh", "frais", "local products"],
+            "negative": ["fireworks", "feux d'artifice", "harbor", "port", "boat", "bateau", "sea", "mer", "ocean", "celebration", "festival lights", "nighttime water", "egyptian", "sculpture", "monument"]
+        },
         
         # BIEN-ÊTRE
         "spa": {
