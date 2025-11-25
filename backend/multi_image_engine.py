@@ -326,11 +326,15 @@ class ThematicValidator:
         confidence = int((required_ratio * 100) - negative_penalty)
         confidence = max(0, min(100, confidence))  # Clamp entre 0 et 100
         
-        # Décision ASSOUPLIE : Accepter si pas de mots négatifs ET au moins 1 mot requis OU si score >= 30
-        has_at_least_one_required = required_found >= 1
+        # VALIDATION STRICTE RENFORCÉE :
+        # 1. REJET IMMÉDIAT si mots négatifs présents
+        # 2. Nécessite au moins 2 mots requis sur 3 premiers keywords OU score >= 40
+        min_required_keywords = min(3, len(required_keywords))  # Au moins 2 sur les 3 premiers
+        has_enough_required = required_found >= max(2, min_required_keywords * 0.5)
         has_no_negatives = negative_found == 0
         
-        is_valid = (has_at_least_one_required and has_no_negatives) or (confidence >= 30)
+        # REJET si mots négatifs OU pas assez de mots requis ET score faible
+        is_valid = has_no_negatives and (has_enough_required or confidence >= 40)
         
         reason = f"Activity:{activity_type} | Required:{required_found}/{len(required_keywords)} | Negative:{negative_found} | Score:{confidence}"
         
