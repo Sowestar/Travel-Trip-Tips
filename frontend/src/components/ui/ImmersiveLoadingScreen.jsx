@@ -67,10 +67,18 @@ const ImmersiveLoadingScreen = ({
           setImages(imageUrls);
           setIsImagesLoaded(true);
           
-          console.log(`✅ Loaded ${imageUrls.length} validated photos from Loading Intelligence`);
+          // Messages split-flap type aéroport
+          if (response.data.split_flap_messages && response.data.split_flap_messages.length > 0) {
+            setLoadingMessages(response.data.split_flap_messages);
+          } else {
+            setLoadingMessages(defaultLoadingMessages);
+          }
+          
+          console.log(`✅ Loaded ${imageUrls.length} validated photos + ${response.data.split_flap_messages?.length || 0} messages from Loading Intelligence`);
         } else {
           // Fallback to generic travel images
           setImages(getFallbackImages());
+          setLoadingMessages(defaultLoadingMessages);
           setIsImagesLoaded(true);
         }
       } catch (error) {
