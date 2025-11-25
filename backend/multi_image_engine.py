@@ -487,6 +487,8 @@ class MultiImageEngine:
                     img = results[img_index]
                     
                     description = img.get('alt_description', '') or img.get('description', '')
+                    tags = img.get('tags', [])
+                    tag_titles = [tag.get('title', '') for tag in tags] if tags else []
                     
                     # Validation géographique
                     geo_valid, geo_conf, geo_reason = self.geo_validator.validate_geographic_coherence(
@@ -496,9 +498,9 @@ class MultiImageEngine:
                     if not geo_valid:
                         continue  # Rejet immédiat
                     
-                    # Validation thématique STRICTE
+                    # Validation thématique STRICTE avec tags
                     theme_valid, theme_conf, theme_reason = self.theme_validator.validate_image_relevance(
-                        activity_title, description, []
+                        activity_title, description, tag_titles
                     )
                     
                     if not theme_valid:
