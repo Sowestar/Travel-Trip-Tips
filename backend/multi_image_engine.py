@@ -622,6 +622,16 @@ class MultiImageEngine:
         
         # 🎯 DÉTECTION ULTRA-SPÉCIFIQUE PAR ACTIVITÉ
         
+        # ACCROBRANCHE / TREE CLIMBING / ADVENTURE PARKS (priorité haute)
+        if any(word in title_lower for word in ["accrobranche", "acrobranche", "tree climbing", "parcours aventure", "parcours dans les arbres"]):
+            logger.warning(f"   ✅ DETECTED: Accrobranche/Tree climbing → query='treetop adventure park ropes course forest'")
+            return "treetop adventure park ropes course forest zip line"
+        
+        # VIA FERRATA (priorité haute - avant escalade générique)
+        if "via ferrata" in title_lower or "via-ferrata" in title_lower:
+            logger.warning(f"   ✅ DETECTED: Via ferrata → query='via ferrata mountain climbing steel cable'")
+            return "via ferrata mountain climbing steel cable ladder"
+        
         # ESCALADE / CLIMBING
         if any(word in title_lower for word in ["escalade", "climbing", "climb", "bloc", "boulder", "grimpe"]):
             if "bloc" in title_lower or "bouldering" in title_lower:
@@ -630,16 +640,13 @@ class MultiImageEngine:
             elif any(word in title_lower for word in ["salle", "indoor", "gym", "mur d'", "mur ", "wall"]):
                 logger.warning(f"   ✅ DETECTED: Indoor climbing gym → query='indoor climbing wall gym colorful routes'")
                 return "indoor climbing wall gym colorful routes"
-            elif "via ferrata" in title_lower:
-                logger.info(f"   ✅ DETECTED: Via ferrata")
-                return "via ferrata mountain climbing adventure"
-            elif "outdoor" in title_lower or "falaise" in title_lower:
-                logger.info(f"   ✅ DETECTED: Outdoor climbing")
-                return "outdoor rock climbing cliff nature"
+            elif "extérieur" in title_lower or "outdoor" in title_lower or "falaise" in title_lower or "rocher" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Outdoor climbing → query='outdoor rock climbing cliff nature'")
+                return "outdoor rock climbing cliff nature mountain"
             else:
-                # Générique escalade
-                logger.info(f"   ✅ DETECTED: Generic climbing")
-                return "climbing wall gym indoor bouldering"
+                # Générique escalade - par défaut indoor
+                logger.warning(f"   ✅ DETECTED: Generic climbing (indoor) → query='climbing wall gym indoor'")
+                return "climbing wall gym indoor colorful holds"
         
         # SHOPPING
         if any(word in title_lower for word in ["shopping", "mall", "centre commercial", "boutique", "galerie"]):
