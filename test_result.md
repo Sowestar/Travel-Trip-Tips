@@ -612,7 +612,7 @@
 
 ## test_plan:
   current_focus:
-    - "Premium Filter Logic - Shopping Centers Subcategory"
+    - "Enhanced Image Search System with Semantic Validation"
   stuck_tasks:
     - "Autocomplete - Traductions enrichies multilingues"
     - "TTT Community Blog - Published Posts API"
