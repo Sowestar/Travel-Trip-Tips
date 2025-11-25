@@ -156,8 +156,8 @@ class ThematicValidator:
             "negative": ["museum", "architecture", "street", "monument", "sculpture"]
         },
         "dance": {
-            "required": ["dance", "danse", "dancing", "dancer", "danseuse", "movement", "choreography", "studio", "performance"],
-            "negative": ["statue", "sculpture", "architecture", "building", "monument", "museum exhibit"]
+            "required": ["dance", "danse", "dancing", "dancer", "danseuse", "movement", "choreography", "studio", "performance", "person", "woman", "people", "body", "costume"],
+            "negative": ["statue", "sculpture", "architecture", "building", "monument", "museum exhibit", "harbor", "boat", "ferris wheel", "cityscape", "landscape"]
         },
         
         # SPORTS & AVENTURE
