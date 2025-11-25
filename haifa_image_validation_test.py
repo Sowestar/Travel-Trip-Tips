@@ -87,7 +87,7 @@ class HaifaImageValidationTester:
         print(f"\n📊 TEST 3 - Vérification Cache MongoDB")
         print("=" * 70)
         
-        if not self.db:
+        if self.db is None:
             print("⚠️ MongoDB connection not available, skipping cache verification")
             return True
         
