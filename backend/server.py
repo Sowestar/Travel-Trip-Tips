@@ -5400,6 +5400,50 @@ async def generate_activities(request: GenerateActivitiesRequest):
         logging.error(f"Error generating activities: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Erreur lors de la génération des activités: {str(e)}")
 
+@api_router.get("/loading-intelligence")
+async def get_loading_intelligence(city: str, language: str = "fr"):
+    """
+    🧠 LOADING INTELLIGENCE ENDPOINT
+    Génère les données pour l'écran de pré-chargement immersif :
+    - 10 photos d'ambiance validées (pas de visages, pas d'animaux)
+    - Coordonnées géographiques (lat/lng pour pin sur mappemonde)
+    - Messages split-flap multilingues type aéroport
+    
+    Args:
+        city: Nom de la ville (ex: "Paris", "Rome", "Tokyo")
+        language: Code langue (fr/en/es/de)
+        
+    Returns:
+        dict: Toutes les données pour l'écran de chargement
+    """
+    try:
+        logger.info(f"🧠 Loading Intelligence request for '{city}' (lang: {language})")
+        
+        service = LoadingIntelligenceService()
+        data = await service.get_city_data(city, language)
+        
+        logger.info(f"✅ Loading Intelligence data generated: {len(data.get('photos', []))} photos, {len(data.get('split_flap_messages', []))} messages")
+        
+        return data
+    
+    except Exception as e:
+        logger.error(f"❌ Error generating loading intelligence: {str(e)}")
+        # Retourner des données fallback en cas d'erreur
+        return {
+            "city_name": city,
+            "coordinates": {"lat": 48.8566, "lng": 2.3522},  # Paris par défaut
+            "photos": [],
+            "split_flap_messages": [
+                f"Vous explorez : {city}",
+                "Chargement des activités...",
+                "Analyse des meilleures expériences...",
+                "Optimisation de votre itinéraire...",
+                "Finalisation de vos recommandations..."
+            ],
+            "worldmap_url": "",
+            "status": "fallback"
+        }
+
 @api_router.post("/favorites/{activity_id}")
 async def add_favorite(activity_id: str, user_session: str, activity_title: str = "", activity_category: str = ""):
     try:
