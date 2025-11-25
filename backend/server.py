@@ -4751,10 +4751,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     'habitant', 'resident', 'local', 'walking tour', 'balade',
                     'découverte', 'discovery', 'authentique', 'authentic'
                 ],
-                'classes_courses': [
+                'classes_workshops': [
                     'cours', 'class', 'classe', 'atelier', 'workshop', 'lesson',
                     'leçon', 'apprentissage', 'learning', 'langue', 'language',
-                    'artisanat', 'craft', 'danse', 'dance', 'musique', 'music'
+                    'artisanat', 'craft', 'danse', 'dance', 'musique', 'music',
+                    'cooking', 'cuisine', 'poterie', 'pottery', 'céramique', 'ceramic'
                 ],
                 'volunteering_solidarity': [
                     'volontariat', 'volunteering', 'volunteer', 'solidaire', 'solidarity',
