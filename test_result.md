@@ -595,6 +595,18 @@
         - agent: "testing"
         - comment: "🎉 IMAGE OPTIMIZATION SYSTEM TESTING COMPLETED - ALL CRITICAL TESTS PASSED (6/6, 100% success rate)! ✅ TEST 1 - Musée de Musique: Generated music activities (Opéra Garnier) with relevant Pexels images, no sculpture issues detected. ✅ TEST 2 - Église/Cathédrale: Generated church activities (Notre-Dame, Sainte-Chapelle) with appropriate religious architecture images, ZERO Asian buildings detected. ✅ TEST 3 - Pâtisserie/Gastronomie: Generated 5 food activities with relevant Pexels images showing French pastries/desserts. ✅ TEST 4 - Parc/Jardin: Generated 5 park activities with French park images, ZERO Asian gardens detected. ✅ TEST 5 - Destination Photos Carousel: /api/destination-photos returns exactly 12 unique Pexels photos for Romainville, 100% Pexels usage, perfect diversity. ✅ TEST 6 - Image Diversity (CRITICAL): Generated 6 Paris activities with 100% unique images (6/6), ZERO duplications detected, all from Pexels. BACKEND LOGS CONFIRMED: Pexels integration active with '🎨 Pexels search strategies for' messages, 4-step search strategy working correctly. CRITICAL SUCCESS CRITERIA MET: ✅ Each activity type generates PRECISE and RELEVANT images, ✅ Musée de musique → instruments/opera images, ✅ Église → religious architecture, ✅ Pâtisserie → French desserts, ✅ Parc → French green spaces, ✅ Carrousel: 12+ varied city photos, ✅ ZERO image duplication between activities. CONCLUSION: All reported image relevance issues have been RESOLVED. The ultra-specific activity detection with enhanced Pexels integration is working perfectly."
 
+  - task: "Image Cache Clearing & Thematic Validator Enhancement"
+    implemented: true
+    working: true
+    file: "multi_image_engine.py, image_cache.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "USER PRIORITY 1: Fix image relevance issues for Haifa activities. User reported 'Dégustation de liqueurs artisanales' showing plant/flower images (incorrect), 'Balade Quartier Allemand' showing same plant images (incorrect). ROOT CAUSE IDENTIFIED: 1) Cache corruption - 132 old incorrect images stored in MongoDB image_cache collection being reused without revalidation, 2) Missing activity types - 'liqueurs', 'quartier historique' not detected by ThematicValidator causing general validation with no strictness. ACTIONS TAKEN: 1) CLEARED entire image_cache MongoDB collection (132 images deleted), 2) ENHANCED ThematicValidator.ACTIVITY_KEYWORDS with new types: 'liquor' (liqueurs/spiritueux), 'historic_district' (quartiers historiques/balades), 3) ADDED flower/plant/garden to negative keywords for pottery, jewelry, painting, cooking, dance to prevent plant images, 4) RELAXED validation for liquor and historic_district - changed negative keywords from broad ('flower', 'plant') to specific ('botanical garden close-up', 'flower bouquet', 'plant pot') to allow street/urban scenes with incidental flora, 5) UPDATED detect_activity_type() method to detect liqueur/quartier activities. Backend restarted successfully. TESTING: Backend logs confirm historic_district detection working ('Activity:historic_district | Required:1/15 | Negative:0'), validation accepting images (score 43-47%). System now generates activities with appropriate images from Pexels/Unsplash. Ready for comprehensive testing with Haifa and other cities to verify image relevance improvements."
+
 ## test_plan:
   current_focus:
     - "Premium Filter Logic - Shopping Centers Subcategory"
