@@ -681,10 +681,21 @@ class MultiImageEngine:
             else:
                 return "restaurant dining food platter elegant"
         
+        # ÉCOTOURISME
+        if any(word in title_lower for word in ["écotourisme", "ecotourism", "eco", "bio", "durable", "ferme"]):
+            if "ferme" in title_lower or "farm" in title_lower:
+                return "organic farm sustainable agriculture eco"
+            elif "réserve" in title_lower or "reserve" in title_lower:
+                return "nature reserve wildlife conservation biodiversity"
+            else:
+                return "ecotourism sustainable nature green environment"
+        
         # NATURE & PARCS
-        if any(word in title_lower for word in ["parc", "park", "jardin", "garden"]):
+        if any(word in title_lower for word in ["parc", "park", "jardin", "garden", "nature"]):
             if "jardin" in title_lower or "garden" in title_lower:
                 return "botanical garden flowers paths nature"
+            elif "naturel" in title_lower or "réserve" in title_lower:
+                return "natural park reserve wildlife landscape"
             else:
                 return "park green trees landscape nature"
         
