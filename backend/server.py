@@ -4515,11 +4515,18 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 'historical_monuments': ['monument', 'historical', 'patrimoine', 'heritage'],
                 
                 # Nature
-                'natural_parks': ['parc', 'park', 'parque', 'naturel', 'natural'],
-                'gardens_botanic': ['jardin', 'garden', 'botanic', 'jardín'],
-                'hiking_trekking': ['randonnée', 'hiking', 'trekking', 'trail', 'sentier', 'walking'],
-                'beaches': ['plage', 'beach', 'seaside', 'côte', 'coast'],
-                'wildlife_safaris': ['faune', 'wildlife', 'safari', 'animals', 'animaux'],
+                'natural_parks': ['parc', 'park', 'parque', 'naturel', 'natural', 'réserve', 'reserve'],
+                'gardens_botanic': ['jardin', 'garden', 'botanic', 'jardín', 'botanique', 'fleurs', 'flowers'],
+                'hiking_trekking': ['randonnée', 'hiking', 'trekking', 'trail', 'sentier', 'walking', 'marche'],
+                'beaches': ['plage', 'beach', 'seaside', 'côte', 'coast', 'sable', 'sand'],
+                'wildlife_safaris': ['faune', 'wildlife', 'safari', 'animals', 'animaux', 'observation', 'oiseaux', 'birds'],
+                'ecotourism': [
+                    'écotourisme', 'ecotourism', 'eco', 'durable', 'sustainable', 
+                    'environnement', 'environment', 'vert', 'green', 'bio', 'organic',
+                    'nature', 'naturel', 'natural', 'écologie', 'ecology',
+                    'préservation', 'conservation', 'responsable', 'responsible',
+                    'ferme', 'farm', 'agriculture', 'permaculture', 'biodiversité', 'biodiversity'
+                ],
                 
                 # Sports & Adventure
                 'climbing': ['escalade', 'climbing', 'climb', 'boulder', 'bouldering', 'mur d\'escalade', 'salle d\'escalade', 'climbing wall', 'via ferrata'],
