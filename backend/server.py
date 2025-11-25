@@ -4823,7 +4823,17 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 'gastronomie': ['restaurant', 'food', 'cuisine', 'dégustation', 'tasting', 'gastronomie', 'culinary', 'marché', 'market', 'café', 'bistro', 'eating'],
                 'nature': ['parc', 'park', 'jardin', 'garden', 'nature', 'randonnée', 'hiking', 'montagne', 'mountain', 'forêt', 'forest', 'plage', 'beach'],
                 'sport': ['sport', 'vélo', 'bike', 'cycling', 'kayak', 'surf', 'fitness', 'running', 'jogging', 'escalade', 'climbing'],
-                'vie nocturne': ['bar', 'club', 'nightlife', 'spectacle', 'show', 'concert', 'théâtre', 'theater', 'nuit', 'night', 'soirée']
+                'vie nocturne': ['bar', 'club', 'nightlife', 'spectacle', 'show', 'concert', 'théâtre', 'theater', 'nuit', 'night', 'soirée'],
+                'local_immersive': [
+                    # Expériences locales authentiques - TRÈS LARGE pour ne pas filtrer trop
+                    'local', 'locale', 'authentique', 'authentic', 'traditionnel', 'traditional',
+                    'quartier', 'neighborhood', 'village', 'atelier', 'workshop', 'cours', 'class',
+                    'marché', 'market', 'cuisine', 'cooking', 'artisan', 'craft', 'visite guidée', 'guided tour',
+                    'immersion', 'immersive', 'expérience', 'experience', 'découverte', 'discovery',
+                    # Accepter aussi toutes les activités culturelles/gastro car souvent locales
+                    'musée', 'museum', 'restaurant', 'café', 'parc', 'park'
+                ],
+                'detente': ['détente', 'relaxation', 'spa', 'wellness', 'plage', 'beach', 'zen', 'calm', 'peaceful', 'tranquil']
             }
             
             filtered_activities = []
