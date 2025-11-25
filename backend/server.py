@@ -4861,6 +4861,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 else:
                     logging.warning(f"❌ FILTERED OUT: {act_info['activity_data'].get('title', 'Unknown')} - doesn't match interests: {request.profile.interests}")
             
+            # PROTECTION : Si le filtering rejette TOUTES les activités, on garde tout (évite page vide)
+            if len(filtered_activities) == 0 and len(valid_activities) > 0:
+                logging.warning(f"⚠️ Interest filtering rejected ALL activities! Keeping original {len(valid_activities)} activities to avoid empty result")
+                filtered_activities = valid_activities
+            
             valid_activities = filtered_activities
             logging.info(f"🎯 After interest filtering: {len(valid_activities)} activities match user interests")
         
