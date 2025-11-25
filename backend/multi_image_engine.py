@@ -751,8 +751,76 @@ class MultiImageEngine:
             return "museum interior art exhibition gallery"
         
         # SPA & DÉTENTE
-        if any(word in title_lower for word in ["spa", "thermes", "massage", "wellness"]):
-            return "spa wellness relaxation massage therapy"
+        if any(word in title_lower for word in ["spa", "thermes", "massage", "wellness", "hammam", "sauna"]):
+            if "hammam" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Hammam → query='hammam steam bath relaxation'")
+                return "hammam steam bath traditional relaxation"
+            elif "sauna" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Sauna → query='sauna wellness wood'")
+                return "sauna wellness wood steam relaxation"
+            else:
+                logger.warning(f"   ✅ DETECTED: Spa/Wellness → query='spa wellness massage'")
+                return "spa wellness relaxation massage therapy"
+        
+        # YOGA & MÉDITATION
+        if any(word in title_lower for word in ["yoga", "méditation", "meditation", "zen"]):
+            logger.warning(f"   ✅ DETECTED: Yoga/Méditation → query='yoga meditation zen'")
+            return "yoga meditation zen peaceful nature practice"
+        
+        # SKI & SNOWBOARD
+        if any(word in title_lower for word in ["ski", "skiing", "snowboard", "neige", "snow", "piste"]):
+            if "snowboard" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Snowboarding → query='snowboarding mountain snow'")
+                return "snowboarding mountain snow slope winter"
+            else:
+                logger.warning(f"   ✅ DETECTED: Skiing → query='skiing mountain snow'")
+                return "skiing mountain snow slope winter alpine"
+        
+        # VIN & VIGNOBLES
+        if any(word in title_lower for word in ["vin", "wine", "vignoble", "vineyard", "cave", "dégustation"]):
+            if "cave" in title_lower and "vin" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Wine cellar → query='wine cellar barrels'")
+                return "wine cellar barrels aging traditional"
+            elif "vignoble" in title_lower or "vineyard" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Vineyard → query='vineyard grapes rows'")
+                return "vineyard grapes rows landscape wine estate"
+            else:
+                logger.warning(f"   ✅ DETECTED: Wine tasting → query='wine tasting glass'")
+                return "wine tasting glass bottles elegant sommelier"
+        
+        # BIÈRE & BRASSERIE
+        if any(word in title_lower for word in ["bière", "beer", "brasserie", "brewery", "craft beer"]):
+            logger.warning(f"   ✅ DETECTED: Brewery/Beer → query='brewery beer craft'")
+            return "brewery beer craft tap barrels pub"
+        
+        # CASINOS & JEUX
+        if any(word in title_lower for word in ["casino", "gambling", "poker", "roulette"]):
+            logger.warning(f"   ✅ DETECTED: Casino → query='casino gaming roulette'")
+            return "casino gaming roulette cards chips luxury"
+        
+        # THÉÂTRE & SPECTACLES
+        if any(word in title_lower for word in ["théâtre", "theater", "spectacle", "show", "comédie"]):
+            logger.warning(f"   ✅ DETECTED: Theater/Show → query='theater stage performance'")
+            return "theater stage performance audience curtain"
+        
+        # CONCERTS & FESTIVALS
+        if any(word in title_lower for word in ["concert", "festival", "musique", "music", "live"]):
+            logger.warning(f"   ✅ DETECTED: Concert/Festival → query='concert stage crowd music'")
+            return "concert stage crowd music festival live"
+        
+        # ZOO & AQUARIUM
+        if any(word in title_lower for word in ["zoo", "aquarium", "animalier"]):
+            if "aquarium" in title_lower:
+                logger.warning(f"   ✅ DETECTED: Aquarium → query='aquarium fish underwater'")
+                return "aquarium fish underwater tank marine life"
+            else:
+                logger.warning(f"   ✅ DETECTED: Zoo → query='zoo animals wildlife'")
+                return "zoo animals wildlife park nature"
+        
+        # PARCS D'ATTRACTIONS
+        if any(word in title_lower for word in ["parc d'attractions", "amusement park", "manège", "roller coaster"]):
+            logger.warning(f"   ✅ DETECTED: Amusement park → query='amusement park rides'")
+            return "amusement park rides roller coaster colorful"
         
         # Mapping général pour autres catégories
         category_map = {
