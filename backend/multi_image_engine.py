@@ -338,17 +338,27 @@ class ThematicValidator:
         confidence = int((required_ratio * 100) - negative_penalty)
         confidence = max(0, min(100, confidence))  # Clamp entre 0 et 100
         
-        # VALIDATION ÉQUILIBRÉE :
-        # 1. REJET IMMÉDIAT si mots négatifs présents (dealbreaker)
-        # 2. Acceptation si aucun négatif ET (au moins 1 requis OU score >= 20)
-        # Rationale : Les APIs ont des descriptions limitées, mais si on a construit
-        # une query spécifique (ex: "dance"), les résultats sont probablement bons
-        has_any_required = required_found >= 1
-        has_no_negatives = negative_found == 0
+        # VALIDATION PRAGMATIQUE :
+        # Problème : Unsplash/Pexels ont des descriptions limitées/absentes
+        # Solution : Faire confiance à notre query intelligente + rejeter seulement si mots NÉGATIFS
+        # 
+        # Logique :
+        # 1. Si mots NÉGATIFS présents → REJET (dealbreaker absolu)
+        # 2. Si aucun négatif → ACCEPTATION (la query spécifique a fait le travail)
+        # 3. Bonus de confiance si mots requis trouvés
         
-        # REJET STRICT si présence de mots négatifs (ex: "mosque" pour "pottery")
-        # ACCEPTATION SOUPLE si pas de négatifs + au moins un indice positif
-        is_valid = has_no_negatives and (has_any_required or confidence >= 20)
+        has_negatives = negative_found > 0
+        
+        # REJET STRICT uniquement si mots négatifs (ex: "architecture" pour "pottery")
+        if has_negatives:
+            is_valid = False
+            logger.warning(f"      ❌ NEGATIVE KEYWORDS FOUND: {negative_found} negative words")
+        else:
+            # Acceptation si pas de négatifs (la query spécifique garantit la pertinence)
+            is_valid = True
+            # Bonus si mots requis trouvés
+            if required_found > 0:
+                confidence = min(100, confidence + 30)  # Bonus de confiance
         
         reason = f"Activity:{activity_type} | Required:{required_found}/{len(required_keywords)} | Negative:{negative_found} | Score:{confidence}"
         
