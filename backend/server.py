@@ -4767,15 +4767,16 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     'workspace', 'espace de travail', 'café', 'coffee shop',
                     'wifi', 'internet', 'remote', 'télétravail', 'work'
                 ],
-                'sustainable_responsible': [
+                'sustainable_experiences': [
                     'durable', 'sustainable', 'responsable', 'responsible',
                     'éthique', 'ethical', 'eco', 'écologique', 'ecological',
-                    'vert', 'green', 'environnement', 'environment', 'local'
+                    'vert', 'green', 'environnement', 'environment', 'local',
+                    'expérience', 'experience', 'tourisme responsable'
                 ],
-                'photo_tours': [
+                'photography_tours': [
                     'photo', 'photography', 'photographique', 'shooting',
                     'paysage', 'landscape', 'panorama', 'vue', 'view',
-                    'instagrammable', 'instagram', 'picture', 'image'
+                    'instagrammable', 'instagram', 'picture', 'image', 'photographe'
                 ],
                 'road_trips': [
                     'road trip', 'route', 'road', 'voiture', 'car', 'drive',
