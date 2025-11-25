@@ -308,6 +308,8 @@ class ThematicValidator:
             return "beach"
         
         # GASTRONOMIE
+        elif any(word in title_lower for word in ["marché", "market"]) and any(word in title_lower for word in ["dégustation", "tasting", "gastronomie", "food", "produits"]):
+            return "market"
         elif any(word in title_lower for word in ["vin", "wine", "vignoble", "vineyard"]):
             return "wine"
         elif any(word in title_lower for word in ["bière", "beer", "brasserie", "brewery"]):
