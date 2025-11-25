@@ -292,6 +292,10 @@ class ThematicValidator:
             return "skiing"
         
         # CULTURE
+        elif any(word in title_lower for word in ["basilique", "basilica", "cathédrale", "cathedral"]):
+            return "basilica"
+        elif any(word in title_lower for word in ["église", "church"]) and "saint" in title_lower:
+            return "basilica"  # Églises célèbres comme "Saint-Denis"
         elif any(word in title_lower for word in ["musée", "museum", "exposition", "exhibition"]):
             return "museum"
         elif any(word in title_lower for word in ["cathédrale", "cathedral", "église", "church", "monument"]):
