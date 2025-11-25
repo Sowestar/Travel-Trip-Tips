@@ -300,12 +300,18 @@ class ThematicValidator:
             return "wine"
         elif any(word in title_lower for word in ["bière", "beer", "brasserie", "brewery"]):
             return "beer"
+        elif any(word in title_lower for word in ["liqueur", "liquor", "spiritueux", "spirits", "distillerie", "distillery", "dégustation", "tasting"]):
+            return "liquor"
         
         # BIEN-ÊTRE
         elif "spa" in title_lower or "massage" in title_lower:
             return "spa"
         elif "yoga" in title_lower or "méditation" in title_lower:
             return "yoga"
+        
+        # QUARTIERS & ARCHITECTURE URBAINE
+        elif any(word in title_lower for word in ["quartier", "district", "balade", "walk", "promenade", "rue", "street"]):
+            return "historic_district"
         
         return "general"
     
