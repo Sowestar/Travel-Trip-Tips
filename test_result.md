@@ -627,6 +627,18 @@
         - working: "NA"
         - agent: "main"
         - comment: "USER PRIORITY: Photos pertinentes pour toutes activités. User screenshot analysis revealed 2 critical image mismatches: 1) 'Marché de Romainville' (gastronomie) showing fireworks over harbor instead of food market, 2) 'Basilique Saint-Denis' showing Egyptian sculpture with hieroglyphs instead of Gothic cathedral. CORRECTIONS APPLIED: 1) ADDED two new activity types to ThematicValidator: 'market' (marché alimentaire with required: market/stall/food/produce/vendor/fruits/vegetables, negative: fireworks/harbor/boat/sea/egyptian/sculpture), 'basilica' (basilique/cathédrale with required: church/cathedral/basilica/gothic/religious/chapel/stained glass/altar/nave, negative: egyptian/hieroglyph/sphinx/pyramid/pharaoh/sarcophagus/mummy/marketplace/fireworks), 2) UPDATED detect_activity_type() to detect 'basilique/basilica/cathédrale' → basilica type, 'marché + dégustation/food/produits' → market type, 3) CLEARED cache again (7 images deleted), 4) Backend restarted. TESTING: Backend logs confirm new types detected correctly - 'Activity:basilica' for Sacré-Cœur, 'Activity:market' for Marché de la Croix-de-Chavaux. Validation working with strict negative keywords blocking inappropriate images (egyptian for basilica, fireworks for market). System ready for comprehensive testing to ensure realistic and pertinent photos for all activity types."
+  
+  - task: "Loading Intelligence - Immersive Pre-loading Screen"
+    implemented: true
+    working: true
+    file: "loading_intelligence_service.py, photo_validator.py, ImmersiveLoadingScreen.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "USER REQUEST: Create Loading Intelligence system during activity search. Requirements: 1) 10 validated ambiance photos (NO human faces, NO domestic animals, only landscapes/architecture/monuments), 2) World map with animated pin drop on destination, 3) Airport-style split-flap panel with geographic data. IMPLEMENTATION: 1) CREATED photo_validator.py with LoadingPhotoValidator class - strict validation with FORBIDDEN_KEYWORDS (portrait/face/person/dog/cat/pet) and REQUIRED_KEYWORDS (landscape/architecture/monument/cityscape), 2) CREATED loading_intelligence_service.py - new endpoint /api/loading-intelligence that fetches 10 validated photos from Unsplash/Pexels, gets city coordinates from Nominatim (lat/lng), generates split-flap messages in 4 languages (FR/EN/ES/DE), 3) ADDED endpoint to server.py at /api/loading-intelligence?city={city}&language={lang}, 4) UPDATED ImmersiveLoadingScreen.jsx - now calls Loading Intelligence API instead of direct Unsplash, displays validated photos, shows split-flap messages. TESTING: Backend endpoint tested successfully with Paris - returns 10 validated photos (100% landscape/architecture), lat/lng coordinates (48.8589°N, 2.3200°E), 7 split-flap messages in French. System ready for frontend integration testing to verify no faces/animals in loading screen photos."
 
 ## test_plan:
   current_focus:
