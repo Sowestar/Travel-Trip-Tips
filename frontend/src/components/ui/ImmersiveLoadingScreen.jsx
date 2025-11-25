@@ -84,12 +84,20 @@ const ImmersiveLoadingScreen = ({
       } catch (error) {
         console.error('Error fetching loading intelligence:', error);
         setImages(getFallbackImages());
+        setLoadingMessages(defaultLoadingMessages);
         setIsImagesLoaded(true);
       }
     };
 
     fetchLoadingIntelligence();
   }, [destination]);
+  
+  // Initialize with default messages if not loaded yet
+  useEffect(() => {
+    if (loadingMessages.length === 0) {
+      setLoadingMessages(defaultLoadingMessages);
+    }
+  }, [defaultLoadingMessages, loadingMessages.length]);
 
   // Fallback images for when Unsplash fails or no results
   const getFallbackImages = () => [
