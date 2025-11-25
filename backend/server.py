@@ -29,6 +29,7 @@ from image_cache import ImageCache
 from cloudinary_service import CloudinaryService
 from pexels_service import PexelsService
 from multi_image_engine import MultiImageEngine
+from loading_intelligence_service import LoadingIntelligenceService
 
 # Google Sheets Analytics imports
 import gspread
