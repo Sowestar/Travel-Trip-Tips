@@ -493,10 +493,14 @@ class MultiImageEngine:
                     if not geo_valid:
                         continue  # Rejet immédiat
                     
-                    # Validation thématique
-                    theme_conf, theme_reason = self.theme_validator.validate_thematic_coherence(
-                        activity_title, description
+                    # Validation thématique STRICTE
+                    theme_valid, theme_conf, theme_reason = self.theme_validator.validate_image_relevance(
+                        activity_title, description, []
                     )
+                    
+                    if not theme_valid:
+                        logger.warning(f"      ⚠️ Theme rejected: {theme_reason}")
+                        continue  # Rejet si pas pertinent
                     
                     candidate = ImageCandidate(
                         url=img['urls']['regular'],
