@@ -35,13 +35,17 @@ blog_authors = db['blog_authors']
 analytics_collection = db['analytics']
 
 # Try to get Emergent LLM key if OpenAI key not found
+USE_EMERGENT_LLM = False
 if not OPENAI_API_KEY:
     try:
         from emergentintegrations.llm import ChatLLM
+        USE_EMERGENT_LLM = True
         print("✅ Using Emergent LLM key")
     except ImportError:
         print("❌ No OpenAI key and emergentintegrations not installed")
         sys.exit(1)
+else:
+    print("✅ Using OpenAI key")
 
 
 def get_top_destination(days=7):
