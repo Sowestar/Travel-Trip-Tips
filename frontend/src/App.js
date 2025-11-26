@@ -2171,6 +2171,7 @@ const HomePage = () => {
   const [showTTTShop, setShowTTTShop] = useState(false);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [showDestinationGuidePopup, setShowDestinationGuidePopup] = useState(false);
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   const navigate = useNavigate();
   const userSession = getUserSession();
