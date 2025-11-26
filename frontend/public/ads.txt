@@ -1,0 +1,12 @@
+# ads.txt file for traveltripntips.com
+# Google AdSense
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+
+# Instructions to configure:
+# 1. Replace pub-XXXXXXXXXXXXXXXX with your actual Google AdSense Publisher ID
+# 2. You can find your Publisher ID in your AdSense account dashboard
+# 3. It starts with "pub-" followed by 16 digits
+# 4. Format: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+
+# Additional sellers (if needed)
+# Example: partnerdomain.com, pub-YYYYYYYY, RESELLER, certification-id
