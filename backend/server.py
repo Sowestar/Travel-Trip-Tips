@@ -4145,12 +4145,45 @@ async def generate_activities(request: GenerateActivitiesRequest):
         DO NOT mix different categories if user selected specific ones!
         """
         
-        # Adjust max distance for premium subcategory filters
-        effective_max_distance = max_distance
+        # INTELLIGENT FALLBACK LOGIC FOR PREMIUM SEARCHES
+        # Calculate search radius based on transport mode and 45-minute limit
+        search_radius = max_distance
+        fallback_to_parent_categories = []
+        geographic_expansion_enabled = False
+        
         if is_premium_search and request.profile.premium_subcategories:
-            # For premium subcategories, allow up to 2x the normal distance to ensure we find matches
-            effective_max_distance = max_distance * 2
-            logging.info(f"🎯 Premium subcategory filter: Expanding search radius from {max_distance}km to {effective_max_distance}km")
+            # Calculate optimal search radius for 45-minute travel time
+            search_radius = PremiumFallbackService.calculate_search_radius(transport_mode)
+            logging.info(f"🎯 Premium subcategory filter: Calculated search radius = {search_radius:.1f} km (45-min limit with {transport_mode})")
+            
+            # Enable geographic expansion for premium searches
+            geographic_expansion_enabled = True
+            
+            # Prepare parent categories for potential fallback
+            for subcat_key in request.profile.premium_subcategories:
+                parent_key = PremiumFallbackService.get_parent_category(subcat_key)
+                if parent_key and parent_key not in fallback_to_parent_categories:
+                    fallback_to_parent_categories.append(parent_key)
+                    parent_name = PREMIUM_CATEGORIES.get(parent_key, {}).get("name", parent_key)
+                    logging.info(f"📋 Prepared fallback: {subcat_key} → {parent_name}")
+        
+        effective_max_distance = search_radius
+        
+        # Build fallback prompt addition if needed
+        fallback_prompt_addition = ""
+        if geographic_expansion_enabled:
+            parent_category_names = []
+            for parent_key in fallback_to_parent_categories:
+                if parent_key in PREMIUM_CATEGORIES:
+                    parent_category_names.append(PREMIUM_CATEGORIES[parent_key]["name"])
+            
+            fallback_prompt_addition = PremiumFallbackService.build_fallback_prompt_addition(
+                subcategory_keys=request.profile.premium_subcategories,
+                parent_categories=parent_category_names,
+                search_radius=search_radius,
+                destination=request.destination,
+                language=request.profile.language
+            )
         
         prompt = f"""
         IMPORTANT: Respond ONLY with valid JSON, no explanatory text.
