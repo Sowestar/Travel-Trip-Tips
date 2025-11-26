@@ -1183,6 +1183,15 @@ const translations = {
     "home.discover_partners": "Descubre nuestros socios de viaje",
     "home.special_offers": "Ofertas especiales disponibles",
     
+    // Destination Guide Popup
+    "destination_guide.title": "📍 Elige tu destino",
+    "destination_guide.description": "¡Para comenzar tu viaje, primero indica a dónde quieres ir!",
+    "destination_guide.step1": "Escribe el nombre de una ciudad o país",
+    "destination_guide.step2": "O usa el botón 📍 para detectar tu ubicación",
+    "destination_guide.step3": "Luego haz clic en el botón verde de nuevo",
+    "destination_guide.example": "Ejemplo: París, Francia o Tokio, Japón",
+    "destination_guide.got_it": "¡Entendido!",
+    
     "search.searching": "Buscando...",
     "search.no_results": "No se encontraron resultados",
     
