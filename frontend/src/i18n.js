@@ -631,6 +631,15 @@ const translations = {
     "home.discover_partners": "Discover our travel partners",
     "home.special_offers": "Special offers available",
     
+    // Destination Guide Popup
+    "destination_guide.title": "📍 Choose your destination",
+    "destination_guide.description": "To start your journey, please first indicate where you want to go!",
+    "destination_guide.step1": "Type the name of a city or country",
+    "destination_guide.step2": "Or use the 📍 button to detect your location",
+    "destination_guide.step3": "Then click the green button again",
+    "destination_guide.example": "Example: Paris, France or Tokyo, Japan",
+    "destination_guide.got_it": "Got it!",
+    
     "search.searching": "Searching...",
     "search.no_results": "No results found",
     
