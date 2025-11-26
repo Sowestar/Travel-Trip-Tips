@@ -4212,6 +4212,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
         
         {personalization_hint}
         {premium_filter_text}
+        {fallback_prompt_addition}
         
         CRITICAL RULE FOR ACTIVITY TITLES - MAXIMUM SPECIFICITY REQUIRED:
         Each activity title MUST include:
