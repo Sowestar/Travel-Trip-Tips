@@ -413,7 +413,6 @@ def get_country_name(country_code: str, language: str = 'en') -> str:
     # Try to translate
     translations = COUNTRY_NAME_TRANSLATIONS.get(language, {})
     return translations.get(country_name_en, country_name_en)
-}
 
 import random
 from enhanced_image_search import EnhancedImageSearch
