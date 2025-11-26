@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import AdSenseContentValidator from './AdSenseContentValidator';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 /**
  * Generic AdSense Block Component with:
+ * - Content validation (ensures sufficient content before showing ads)
  * - Lazy loading (Intersection Observer)
  * - RGPD consent check
  * - Premium user bypass
