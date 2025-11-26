@@ -2330,7 +2330,8 @@ const HomePage = () => {
 
   const handleContinue = () => {
     if (!destination.trim()) {
-      toast.error(t('error_destination'));
+      // Show destination guide popup instead of toast
+      setShowDestinationGuidePopup(true);
       return;
     }
     localStorage.setItem('triptease_destination', destination);
