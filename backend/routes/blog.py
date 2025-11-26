@@ -17,7 +17,7 @@ router = APIRouter()
 
 # MongoDB connection
 MONGO_URL = os.getenv('MONGO_URL', 'mongodb://localhost:27017')
-DB_NAME = os.getenv('DB_NAME', 'test_database')
+DB_NAME = os.getenv('DB_NAME', 'triptease')
 client = MongoClient(MONGO_URL)
 db = client[DB_NAME]
 blog_posts = db['blog_posts']
