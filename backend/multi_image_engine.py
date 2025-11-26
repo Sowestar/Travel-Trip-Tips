@@ -311,11 +311,17 @@ class ThematicValidator:
         elif "ski" in title_lower or "snowboard" in title_lower:
             return "skiing"
         
-        # NATURE
+        # NATURE & PARCS
+        elif any(word in title_lower for word in ["parc", "park"]) and not any(word in title_lower for word in ["attractions", "amusement"]):
+            return "park"
         elif any(word in title_lower for word in ["jardin", "garden", "botanique", "botanical"]):
             return "garden"
         elif any(word in title_lower for word in ["plage", "beach"]):
             return "beach"
+        
+        # PROMENADES & BALADES
+        elif any(word in title_lower for word in ["promenade", "balade"]) and not any(word in title_lower for word in ["quartier", "district"]):
+            return "promenade"
         
         # GASTRONOMIE
         elif any(word in title_lower for word in ["marché", "market"]) and any(word in title_lower for word in ["dégustation", "tasting", "gastronomie", "food", "produits"]):
