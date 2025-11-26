@@ -2548,6 +2548,83 @@ const HomePage = () => {
         isPremium={userStatus.is_premium}
       />
 
+      {/* Destination Guide Popup */}
+      {showDestinationGuidePopup && (
+        <div 
+          className="fixed inset-0 z-[100000] flex items-center justify-center p-4"
+          style={{ backgroundColor: 'rgba(0, 0, 0, 0.75)' }}
+          onClick={() => setShowDestinationGuidePopup(false)}
+        >
+          <div 
+            className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 animate-fade-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header with icon */}
+            <div className="text-center mb-4">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-3">
+                <MapPin className="h-8 w-8 text-green-600" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900">
+                {t('destination_guide.title')}
+              </h3>
+            </div>
+
+            {/* Description */}
+            <p className="text-gray-600 text-center mb-6">
+              {t('destination_guide.description')}
+            </p>
+
+            {/* Steps */}
+            <div className="space-y-3 mb-6">
+              <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg">
+                <div className="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
+                  1
+                </div>
+                <p className="text-sm text-gray-700 flex-1">
+                  {t('destination_guide.step1')}
+                </p>
+              </div>
+
+              <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg">
+                <div className="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
+                  2
+                </div>
+                <p className="text-sm text-gray-700 flex-1">
+                  {t('destination_guide.step2')}
+                </p>
+              </div>
+
+              <div className="flex items-start gap-3 p-3 bg-green-50 rounded-lg">
+                <div className="flex-shrink-0 w-6 h-6 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
+                  3
+                </div>
+                <p className="text-sm text-gray-700 flex-1">
+                  {t('destination_guide.step3')}
+                </p>
+              </div>
+            </div>
+
+            {/* Example */}
+            <div className="bg-gray-50 rounded-lg p-3 mb-6">
+              <p className="text-xs text-gray-500 mb-1 font-semibold">
+                {t('destination_guide.example').split(':')[0]}:
+              </p>
+              <p className="text-sm text-gray-700">
+                {t('destination_guide.example').split(':')[1]}
+              </p>
+            </div>
+
+            {/* Action button */}
+            <button
+              onClick={() => setShowDestinationGuidePopup(false)}
+              className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg"
+            >
+              {t('destination_guide.got_it')}
+            </button>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 };
