@@ -4870,7 +4870,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     'nightlife_entertainment': ['vie nocturne', 'nightlife', 'bar', 'club', 'concert', 'spectacle', 'show', 'théâtre', 'theater', 'casino'],
                     'family_children': ['famille', 'family', 'enfant', 'children', 'zoo', 'aquarium', 'parc d\'attractions', 'amusement', 'atelier', 'workshop'],
                     'shopping_lifestyle': ['shopping', 'boutique', 'shop', 'marché', 'market', 'centre commercial', 'mall', 'artisanat', 'craft'],
-                    'local_immersive': ['local', 'authentique', 'authentic', 'traditionnel', 'traditional', 'village', 'quartier', 'neighborhood', 'atelier', 'workshop', 'immersif', 'immersive', 'volontariat', 'volunteering', 'solidaire', 'solidarity', 'community', 'communauté'],
+                    'local_immersive': ['local', 'locale', 'authentique', 'authentic', 'traditionnel', 'traditional', 'village', 'quartier', 'neighborhood', 'atelier', 'workshop', 'immersif', 'immersive', 'volontariat', 'volunteering', 'solidaire', 'solidarity', 'community', 'communauté', 'visite', 'visit', 'découverte', 'discovery', 'guidée', 'guided', 'balade', 'walk', 'exploration', 'culture', 'culturel', 'cultural', 'musée', 'museum', 'histoire', 'history', 'patrimoine', 'heritage'],
                     'new_traveler_profiles': ['digital nomad', 'coworking', 'café', 'sustainable', 'durable', 'photography', 'photo', 'road trip', 'scenic']
                 }
                 
