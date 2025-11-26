@@ -351,6 +351,70 @@ COUNTRY_NAMES_EN = {
     'YE': 'Yemen', 'YT': 'Mayotte', 'ZA': 'South Africa', 'ZM': 'Zambia', 'ZW': 'Zimbabwe'
 }
 
+# Keep backward compatibility
+COUNTRY_NAMES = COUNTRY_NAMES_EN
+
+# Country name translations for autocomplete
+COUNTRY_NAME_TRANSLATIONS = {
+    'fr': {
+        'United States': 'États-Unis', 'United Kingdom': 'Royaume-Uni', 'Germany': 'Allemagne',
+        'Spain': 'Espagne', 'Italy': 'Italie', 'Switzerland': 'Suisse', 'Netherlands': 'Pays-Bas',
+        'Belgium': 'Belgique', 'Austria': 'Autriche', 'Greece': 'Grèce', 'Portugal': 'Portugal',
+        'Czech Republic': 'République Tchèque', 'Denmark': 'Danemark', 'Sweden': 'Suède',
+        'Norway': 'Norvège', 'Finland': 'Finlande', 'Poland': 'Pologne', 'Hungary': 'Hongrie',
+        'Romania': 'Roumanie', 'Bulgaria': 'Bulgarie', 'Croatia': 'Croatie', 'Ireland': 'Irlande',
+        'Japan': 'Japon', 'China': 'Chine', 'Thailand': 'Thaïlande', 'South Korea': 'Corée du Sud',
+        'Vietnam': 'Viêt Nam', 'India': 'Inde', 'Indonesia': 'Indonésie', 'Singapore': 'Singapour',
+        'Australia': 'Australie', 'New Zealand': 'Nouvelle-Zélande', 'Canada': 'Canada',
+        'Mexico': 'Mexique', 'Brazil': 'Brésil', 'Argentina': 'Argentine', 'Chile': 'Chili',
+        'Egypt': 'Égypte', 'Morocco': 'Maroc', 'Turkey': 'Turquie', 'South Africa': 'Afrique du Sud',
+        'UAE': 'Émirats Arabes Unis', 'Russia': 'Russie'
+    },
+    'es': {
+        'United States': 'Estados Unidos', 'United Kingdom': 'Reino Unido', 'Germany': 'Alemania',
+        'France': 'Francia', 'Italy': 'Italia', 'Switzerland': 'Suiza', 'Netherlands': 'Países Bajos',
+        'Belgium': 'Bélgica', 'Austria': 'Austria', 'Greece': 'Grecia', 'Portugal': 'Portugal',
+        'Czech Republic': 'República Checa', 'Denmark': 'Dinamarca', 'Sweden': 'Suecia',
+        'Norway': 'Noruega', 'Finland': 'Finlandia', 'Poland': 'Polonia', 'Hungary': 'Hungría',
+        'Romania': 'Rumanía', 'Bulgaria': 'Bulgaria', 'Croatia': 'Croacia', 'Ireland': 'Irlanda',
+        'Japan': 'Japón', 'China': 'China', 'Thailand': 'Tailandia', 'South Korea': 'Corea del Sur',
+        'Vietnam': 'Vietnam', 'India': 'India', 'Indonesia': 'Indonesia', 'Singapore': 'Singapur',
+        'Australia': 'Australia', 'New Zealand': 'Nueva Zelanda', 'Canada': 'Canadá',
+        'Mexico': 'México', 'Brazil': 'Brasil', 'Argentina': 'Argentina', 'Chile': 'Chile',
+        'Egypt': 'Egipto', 'Morocco': 'Marruecos', 'Turkey': 'Turquía', 'South Africa': 'Sudáfrica',
+        'UAE': 'Emiratos Árabes Unidos', 'Russia': 'Rusia'
+    },
+    'de': {
+        'United States': 'Vereinigte Staaten', 'United Kingdom': 'Vereinigtes Königreich', 'Germany': 'Deutschland',
+        'France': 'Frankreich', 'Spain': 'Spanien', 'Italy': 'Italien', 'Switzerland': 'Schweiz',
+        'Netherlands': 'Niederlande', 'Belgium': 'Belgien', 'Austria': 'Österreich', 'Greece': 'Griechenland',
+        'Czech Republic': 'Tschechische Republik', 'Denmark': 'Dänemark', 'Sweden': 'Schweden',
+        'Norway': 'Norwegen', 'Finland': 'Finnland', 'Poland': 'Polen', 'Hungary': 'Ungarn',
+        'Romania': 'Rumänien', 'Bulgaria': 'Bulgarien', 'Croatia': 'Kroatien', 'Ireland': 'Irland',
+        'Japan': 'Japan', 'China': 'China', 'Thailand': 'Thailand', 'South Korea': 'Südkorea',
+        'Vietnam': 'Vietnam', 'India': 'Indien', 'Indonesia': 'Indonesien', 'Singapore': 'Singapur',
+        'Australia': 'Australien', 'New Zealand': 'Neuseeland', 'Canada': 'Kanada',
+        'Mexico': 'Mexiko', 'Brazil': 'Brasilien', 'Argentina': 'Argentinien', 'Chile': 'Chile',
+        'Egypt': 'Ägypten', 'Morocco': 'Marokko', 'Turkey': 'Türkei', 'South Africa': 'Südafrika',
+        'UAE': 'Vereinigte Arabische Emirate', 'Russia': 'Russland'
+    },
+    'en': {}  # No translation needed for English
+}
+
+def get_country_name(country_code: str, language: str = 'en') -> str:
+    """Get country name in the specified language"""
+    # Get English name first
+    country_name_en = COUNTRY_NAMES_EN.get(country_code, country_code)
+    
+    # If language is English or no translation available, return English name
+    if language == 'en' or language not in COUNTRY_NAME_TRANSLATIONS:
+        return country_name_en
+    
+    # Try to translate
+    translations = COUNTRY_NAME_TRANSLATIONS.get(language, {})
+    return translations.get(country_name_en, country_name_en)
+}
+
 import random
 from enhanced_image_search import EnhancedImageSearch
 
