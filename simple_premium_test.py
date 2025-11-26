@@ -5,7 +5,7 @@ import json
 
 def test_premium_endpoints():
     """Simple test of Premium endpoints"""
-    base_url = "https://voyagetips.preview.emergentagent.com/api"
+    base_url = "https://tripsight.preview.emergentagent.com/api"
     
     print("🌟 Testing Premium Features Endpoints")
     print("=" * 50)
