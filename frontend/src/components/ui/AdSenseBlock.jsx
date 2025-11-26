@@ -210,34 +210,36 @@ const AdSenseBlock = ({
 
   // Real AdSense ad (personalized if consent=true, non-personalized if consent=false)
   return (
-    <div
-      ref={adRef}
-      className={`adsense-block ${className}`}
-      style={{
-        ...style,
-        minHeight: '250px',
-        display: isVisible ? 'block' : 'none'
-      }}
-      onClick={handleAdClick}
-    >
-      {isVisible && (
-        <ins
-          className="adsbygoogle"
-          style={{
-            display: 'block',
-            width: '100%',
-            minHeight: '250px'
-          }}
-          data-ad-client="ca-pub-9482993566608598"
-          data-ad-slot={slot}
-          data-ad-format={format}
-          {...(layoutKey && { 'data-ad-layout-key': layoutKey })}
-          {...(layout && { 'data-ad-layout': layout })}
-          {...(fullWidthResponsive && { 'data-full-width-responsive': 'true' })}
-          {...(hasConsent === false && { 'data-npa': '1' })} // Non-personalized ads when consent refused
-        />
-      )}
-    </div>
+    <AdSenseContentValidator minWordCount={300} minElements={5}>
+      <div
+        ref={adRef}
+        className={`adsense-block ${className}`}
+        style={{
+          ...style,
+          minHeight: '250px',
+          display: isVisible ? 'block' : 'none'
+        }}
+        onClick={handleAdClick}
+      >
+        {isVisible && (
+          <ins
+            className="adsbygoogle"
+            style={{
+              display: 'block',
+              width: '100%',
+              minHeight: '250px'
+            }}
+            data-ad-client="ca-pub-9482993566608598"
+            data-ad-slot={slot}
+            data-ad-format={format}
+            {...(layoutKey && { 'data-ad-layout-key': layoutKey })}
+            {...(layout && { 'data-ad-layout': layout })}
+            {...(fullWidthResponsive && { 'data-full-width-responsive': 'true' })}
+            {...(hasConsent === false && { 'data-npa': '1' })} // Non-personalized ads when consent refused
+          />
+        )}
+      </div>
+    </AdSenseContentValidator>
   );
 };
 
