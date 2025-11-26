@@ -4874,11 +4874,8 @@ async def generate_activities(request: GenerateActivitiesRequest):
                     'new_traveler_profiles': ['digital nomad', 'coworking', 'café', 'sustainable', 'durable', 'photography', 'photo', 'road trip', 'scenic']
                 }
                 
-                # Re-filter with parent category keywords
-                for act_info in prepared_activities:
-                    if isinstance(act_info, Exception):
-                        continue
-                    
+                # Re-filter with parent category keywords using the saved activities before filtering
+                for act_info in all_valid_activities_before_filter:
                     # Skip activities already in valid_activities
                     if act_info in valid_activities:
                         continue
