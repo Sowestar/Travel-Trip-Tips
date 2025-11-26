@@ -220,15 +220,6 @@ const translations = {
     "destination_guide.example": "Exemple : Paris, France ou Tokyo, Japon",
     "destination_guide.got_it": "J'ai compris !",
     
-    // Destination Guide Popup
-    "destination_guide.title": "📍 Choisissez votre destination",
-    "destination_guide.description": "Pour commencer votre voyage, veuillez d'abord indiquer où vous souhaitez aller !",
-    "destination_guide.step1": "Tapez le nom d'une ville ou d'un pays",
-    "destination_guide.step2": "Ou utilisez le bouton 📍 pour détecter votre position",
-    "destination_guide.step3": "Puis cliquez à nouveau sur le bouton vert",
-    "destination_guide.example": "Exemple : Paris, France ou Tokyo, Japon",
-    "destination_guide.got_it": "J'ai compris !",
-    
     "generation.hd_images": "Images HD",
     "generation.finalization": "Finalisation",
     
