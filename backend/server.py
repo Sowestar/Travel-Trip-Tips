@@ -4534,6 +4534,9 @@ async def generate_activities(request: GenerateActivitiesRequest):
         prepared_activities = await asyncio.gather(*prep_tasks, return_exceptions=True)
         valid_activities = [act for act in prepared_activities if act and not isinstance(act, Exception)]
         
+        # Save all valid activities BEFORE filtering for potential fallback
+        all_valid_activities_before_filter = valid_activities.copy()
+        
         # 🎯 POST-FILTERING PHASE 1: Premium Subcategories (MOST SPECIFIC)
         if is_premium_search and request.profile.premium_subcategories and len(request.profile.premium_subcategories) > 0:
             logging.info(f"🎯 PREMIUM FILTERING: Validating activities match subcategories: {request.profile.premium_subcategories}")
