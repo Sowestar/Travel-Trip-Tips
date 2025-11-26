@@ -4844,9 +4844,63 @@ async def generate_activities(request: GenerateActivitiesRequest):
             valid_activities = filtered_activities
             logging.info(f"🎯 After PREMIUM subcategory filtering: {len(valid_activities)} activities")
             
-            # If not enough results after premium filtering, log warning
-            if len(valid_activities) < 3:
-                logging.warning(f"⚠️ PREMIUM FILTER TOO STRICT: Only {len(valid_activities)} activities match subcategories. May need to relax filtering or expand search radius.")
+            # INTELLIGENT FALLBACK: If not enough results, accept activities matching parent categories
+            if len(valid_activities) < PremiumFallbackService.MIN_RESULTS_THRESHOLD:
+                logging.warning(f"⚠️ PREMIUM SUBCATEGORY FILTER: Only {len(valid_activities)} activities found. Triggering CATEGORY FALLBACK...")
+                
+                # Get parent categories for the selected subcategories
+                parent_categories = []
+                for subcat_key in request.profile.premium_subcategories:
+                    parent_key = PremiumFallbackService.get_parent_category(subcat_key)
+                    if parent_key and parent_key not in parent_categories:
+                        parent_categories.append(parent_key)
+                        parent_name = PREMIUM_CATEGORIES.get(parent_key, {}).get("name", parent_key)
+                        logging.info(f"📋 Applying fallback: {subcat_key} → {parent_name}")
+                
+                # Create parent category keywords
+                parent_category_keywords = {
+                    'culture_heritage': ['culture', 'patrimoine', 'heritage', 'musée', 'museum', 'monument', 'histoire', 'history', 'art', 'architecture'],
+                    'gastronomy_drinks': ['gastronomie', 'gastronomy', 'restaurant', 'cuisine', 'food', 'dégustation', 'tasting', 'marché', 'market', 'vin', 'wine', 'bière', 'beer'],
+                    'nature_outdoors': ['nature', 'parc', 'park', 'jardin', 'garden', 'plage', 'beach', 'montagne', 'mountain', 'randonnée', 'hiking'],
+                    'sports_adventure': ['sport', 'adventure', 'aventure', 'vélo', 'bike', 'escalade', 'climbing', 'ski', 'kayak', 'surf'],
+                    'relaxation_wellness': ['détente', 'relaxation', 'spa', 'wellness', 'bien-être', 'yoga', 'meditation', 'cruise', 'croisière'],
+                    'nightlife_entertainment': ['vie nocturne', 'nightlife', 'bar', 'club', 'concert', 'spectacle', 'show', 'théâtre', 'theater', 'casino'],
+                    'family_children': ['famille', 'family', 'enfant', 'children', 'zoo', 'aquarium', 'parc d\'attractions', 'amusement', 'atelier', 'workshop'],
+                    'shopping_lifestyle': ['shopping', 'boutique', 'shop', 'marché', 'market', 'centre commercial', 'mall', 'artisanat', 'craft'],
+                    'local_immersive': ['local', 'authentique', 'authentic', 'traditionnel', 'traditional', 'village', 'quartier', 'neighborhood', 'atelier', 'workshop', 'immersif', 'immersive', 'volontariat', 'volunteering', 'solidaire', 'solidarity', 'community', 'communauté'],
+                    'new_traveler_profiles': ['digital nomad', 'coworking', 'café', 'sustainable', 'durable', 'photography', 'photo', 'road trip', 'scenic']
+                }
+                
+                # Re-filter with parent category keywords
+                for act_info in prepared_activities:
+                    if isinstance(act_info, Exception):
+                        continue
+                    
+                    # Skip activities already in valid_activities
+                    if act_info in valid_activities:
+                        continue
+                    
+                    activity_text = f"{act_info['activity_data'].get('title', '')} {act_info['activity_data'].get('description', '')} {act_info['activity_data'].get('category', '')}".lower()
+                    
+                    # Check if activity matches ANY parent category
+                    matches_parent = False
+                    for parent_key in parent_categories:
+                        keywords = parent_category_keywords.get(parent_key, [])
+                        
+                        # Activity matches if ANY parent keyword is found
+                        if any(keyword.lower() in activity_text for keyword in keywords):
+                            matches_parent = True
+                            parent_name = PREMIUM_CATEGORIES.get(parent_key, {}).get("name", parent_key)
+                            logging.info(f"✅ FALLBACK MATCH: '{act_info['activity_data'].get('title', '')[:50]}' matches parent category '{parent_name}'")
+                            break
+                    
+                    if matches_parent:
+                        valid_activities.append(act_info)
+                        # Stop if we have enough activities
+                        if len(valid_activities) >= 6:
+                            break
+                
+                logging.info(f"🎯 After CATEGORY FALLBACK: {len(valid_activities)} activities (added {len(valid_activities) - len(filtered_activities)} from parent categories)")
         
         # 🎯 POST-FILTERING PHASE 2: General Interests (LESS SPECIFIC)
         elif request.profile.interests and len(request.profile.interests) > 0:
