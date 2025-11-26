@@ -210,6 +210,15 @@ const translations = {
     "error_author_name_required": "Votre nom ou pseudo est obligatoire",
     "error_invalid_email": "Format d'email invalide",
     "min_100_words": "Min. 100 mots",
+
+    // Destination Guide Popup
+    "destination_guide.title": "📍 Choisissez votre destination",
+    "destination_guide.description": "Pour commencer votre voyage, veuillez d'abord indiquer où vous souhaitez aller !",
+    "destination_guide.step1": "Tapez le nom d'une ville ou d'un pays",
+    "destination_guide.step2": "Ou utilisez le bouton 📍 pour détecter votre position",
+    "destination_guide.step3": "Puis cliquez à nouveau sur le bouton vert",
+    "destination_guide.example": "Exemple : Paris, France ou Tokyo, Japon",
+    "destination_guide.got_it": "J'ai compris !",
     
     // Destination Guide Popup
     "destination_guide.title": "📍 Choisissez votre destination",
