@@ -2453,7 +2453,7 @@ async def places_autocomplete(query: str, types: str = "cities", language: str =
                 city_name = city.get('name', '')
                 city_name_lower = city_name.lower()
                 country_code = city.get('country', '')
-                country_name = COUNTRY_NAMES.get(country_code, country_code)
+                country_name = get_country_name(country_code, language)
                 
                 # Vérifier si c'est une ville touristique (nom + pays)
                 is_tourist = (city_name_lower in TOURIST_CITIES and 
