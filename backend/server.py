@@ -284,7 +284,8 @@ def translate_weather_data(weather_data, lang="fr"):
 load_world_cities()
 
 # Country code to country name mapping (partial)
-COUNTRY_NAMES = {
+# Country names in English (base)
+COUNTRY_NAMES_EN = {
     'AD': 'Andorra', 'AE': 'UAE', 'AF': 'Afghanistan', 'AG': 'Antigua and Barbuda',
     'AI': 'Anguilla', 'AL': 'Albania', 'AM': 'Armenia', 'AO': 'Angola',
     'AQ': 'Antarctica', 'AR': 'Argentina', 'AS': 'American Samoa', 'AT': 'Austria',
