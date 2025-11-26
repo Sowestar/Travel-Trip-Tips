@@ -155,7 +155,7 @@ def get_random_authors(count=2):
 def generate_article_with_llm(prompt, language='fr'):
     """Generate article content using LLM"""
     try:
-        if OPENAI_API_KEY:
+        if OPENAI_API_KEY and not USE_EMERGENT_LLM:
             # Use OpenAI directly
             response = requests.post(
                 'https://api.openai.com/v1/chat/completions',
