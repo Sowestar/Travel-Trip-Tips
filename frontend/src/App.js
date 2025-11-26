@@ -78,7 +78,7 @@ const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLIC_KEY);
 const StripeService = {
   async createCheckoutSession(packageType, userSession) {
     try {
-      const response = await axios.post(`${API}/api/stripe/checkout`, {
+      const response = await axios.post(`${API}/stripe/checkout`, {
         user_session: userSession,
         package_type: packageType,
         origin_url: window.location.origin
@@ -93,7 +93,7 @@ const StripeService = {
 
   async checkPaymentStatus(sessionId) {
     try {
-      const response = await axios.get(`${API}/api/stripe/status/${sessionId}`);
+      const response = await axios.get(`${API}/stripe/status/${sessionId}`);
       return response.data;
     } catch (error) {
       console.error('Error checking payment status:', error);
