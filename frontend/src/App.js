@@ -3374,6 +3374,13 @@ const ResultsPage = () => {
           const activitiesData = JSON.parse(cachedActivities);
           activities.current = activitiesData;
           setDisplayedActivities(activitiesData);
+          
+          // Update map center with cached activities coordinates
+          if (activitiesData.length > 0 && activitiesData[0].coordinates) {
+            setMapCenter(activitiesData[0].coordinates);
+            console.log('🗺️ Map center updated from cache:', activitiesData[0].coordinates);
+          }
+          
           setLoading(false);
           console.log('📦 Loaded', activitiesData.length, 'activities from cache');
           return;
