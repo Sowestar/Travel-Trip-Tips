@@ -252,6 +252,16 @@ class ThematicValidator:
         "historic_district": {
             "required": ["street", "rue", "building", "bâtiment", "architecture", "facade", "district", "quartier", "neighborhood", "urban", "city", "ville", "historic", "historique", "old town"],
             "negative": ["botanical garden", "flower close-up", "plant close-up", "forest", "mountain peak", "beach sand", "desert"]
+        },
+        
+        # PARCS & PROMENADES
+        "park": {
+            "required": ["park", "parc", "garden", "jardin", "green", "vert", "trees", "arbres", "grass", "pelouse", "nature", "landscape", "paysage", "bench", "banc", "path", "chemin"],
+            "negative": ["car", "voiture", "vehicle", "véhicule", "engine", "moteur", "motor", "automobile", "traffic", "trafic", "road", "route", "highway", "autoroute", "parking", "garage"]
+        },
+        "promenade": {
+            "required": ["walk", "walking", "promenade", "balade", "path", "chemin", "pedestrian", "piéton", "stroll", "waterfront", "quai", "boulevard", "avenue", "street", "rue"],
+            "negative": ["car", "voiture", "vehicle", "véhicule", "engine", "moteur", "motor", "automobile", "traffic", "trafic", "highway", "autoroute", "parking", "garage", "mechanic", "mécanicien"]
         }
     }
     
