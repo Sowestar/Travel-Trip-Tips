@@ -1,10 +1,34 @@
 User-agent: *
 Allow: /
+Allow: /blog/
+Allow: /results
+Allow: /conseils-exclusifs
+Allow: /profile
+
+# Disallow private or non-indexable pages
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/js/
+Disallow: /static/css/
+
+# Crawl delay (optional, adjust if needed)
+Crawl-delay: 1
 
 # Sitemaps
-Sitemap: /sitemap.xml
-Sitemap: /sitemap_blog.xml
+Sitemap: https://www.traveltripntips.com/sitemap.xml
+Sitemap: https://www.traveltripntips.com/sitemap_main.xml
+Sitemap: https://www.traveltripntips.com/api/blog/sitemap.xml
 
-# Disallow admin or technical pages (if any)
-# Disallow: /admin/
-# Disallow: /_next/
+# Cache policy hint
+User-agent: *
+Clean-param: utm_source&utm_medium&utm_campaign
+
+# Good bots (explicit allow)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
