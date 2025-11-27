@@ -598,20 +598,27 @@ class LoadingIntelligenceService:
     async def get_city_data(self, city_name: str, language: str = 'en') -> dict:
         """
         Récupère toutes les données pour l'écran de chargement
-        OPTIMISÉ: Retourne immédiatement vidéo + continent, photos de fallback statiques
+        OPTIMISÉ: Retourne immédiatement vidéo + continent + photos du cache si disponible
         
         Args:
             city_name: Nom de la ville
             language: Code langue (fr, en, es, de)
             
         Returns:
-            dict: Données complètes (photos fallback, vidéo, messages, continent)
+            dict: Données complètes (photos, vidéo, messages, continent)
         """
         continent = self.detect_continent(city_name)
         video_url = self.get_globe_video_url(continent)
         
-        # Utiliser des photos de fallback statiques (RAPIDE - pas d'API externe)
-        photos = self._get_fallback_photos()
+        # PRIORITÉ 1: Vérifier si des photos pré-cachées existent pour cette ville
+        precached_photos = get_cached_photos(city_name)
+        if precached_photos:
+            logger.info(f"🎉 Using {len(precached_photos)} pre-cached photos for {city_name} (INSTANT)")
+            photos = precached_photos
+        else:
+            # Fallback: utiliser des photos génériques si ville pas en cache
+            logger.info(f"📸 No pre-cached photos for {city_name}, using generic fallback")
+            photos = self._get_fallback_photos()
         
         # Coordonnées par défaut (Paris) - pas de requête API pour la vitesse
         coordinates = {"lat": 48.8566, "lng": 2.3522, "display_name": city_name}
