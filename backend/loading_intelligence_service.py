@@ -526,6 +526,66 @@ class LoadingIntelligenceService:
         
         return None
     
+    def _get_fallback_photos(self) -> list:
+        """
+        Retourne des photos de fallback statiques (RAPIDE - pas d'API externe)
+        Photos génériques de haute qualité depuis Unsplash avec URLs statiques
+        """
+        fallback_photos = [
+            {
+                "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80",
+                "description": "Beautiful mountain landscape",
+                "source": "fallback_static",
+                "score": 80
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&q=80",
+                "description": "City skyline at sunset",
+                "source": "fallback_static",
+                "score": 80
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=400&q=80",
+                "description": "Ocean waves and beach",
+                "source": "fallback_static",
+                "score": 80
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&q=80",
+                "description": "Forest path in nature",
+                "source": "fallback_static",
+                "score": 80
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400&q=80",
+                "description": "City architecture",
+                "source": "fallback_static",
+                "score": 80
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80",
+                "description": "Travel destination",
+                "source": "fallback_static",
+                "score": 80
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80",
+                "description": "Beautiful landscape view",
+                "source": "fallback_static",
+                "score": 80
+            }
+        ]
+        
+        logger.info(f"🖼️  Using {len(fallback_photos)} static fallback photos (INSTANT)")
+        return fallback_photos
+    
     async def get_city_data(self, city_name: str, language: str = "fr") -> dict:
         """
         Récupère les données complètes d'une ville pour l'écran de chargement
