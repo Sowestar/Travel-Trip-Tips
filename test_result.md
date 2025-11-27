@@ -1491,3 +1491,48 @@ Test the complete user flow:
 
 **This fix should resolve:** Video playing 6 times → plays 1 time, Generic photos → city-specific photos
 
+
+---
+## 🔧 ADSENSE CONSOLE ERRORS FIX - ITERATION 1
+**Date:** $(date)
+**Agent:** E1 (Fork Agent)
+**Status:** COMPLETED
+
+### 🎯 Issues Fixed
+Fixed AdSense JavaScript errors in console that were causing ad display issues:
+
+**Problems Identified:**
+1. **EditorialSection.jsx**: Called `adsbygoogle.push({})` multiple times on component re-mount
+2. **AdSenseBlock.jsx**: Could reinitialize the same ad slot multiple times
+3. **"No slot size for availableWidth=0"**: Ads being initialized in containers without dimensions
+
+### ✅ Solutions Applied
+
+1. **EditorialSection.jsx** (lines 7-31):
+   - Added `adInitialized` useRef to prevent multiple initializations
+   - Check if ad element exists before pushing to adsbygoogle
+   - Check if element already has `data-adsbygoogle-status` attribute
+   - Added delay (500ms) to ensure DOM is ready
+   - Better error logging
+
+2. **AdSenseBlock.jsx** (lines 124-160):
+   - Check if `<ins>` element exists before initialization
+   - Check if element already has `data-adsbygoogle-status` attribute  
+   - Verify container has dimensions (width > 0, height > 0) before loading ad
+   - Better error logging with block name
+   - Increased delay from 100ms to 300ms for proper DOM rendering
+
+### 📊 Results
+- ✅ Console now shows: "⚠️ AdSense already initialized on this element" instead of errors
+- ✅ Prevents multiple `adsbygoogle.push({})` calls on same element
+- ✅ Guards against containers with no dimensions
+- ✅ Better logging for debugging
+
+### 🧪 Testing Done
+- [x] Visual test with screenshot tool
+- [x] Console logs verification
+- [x] No more "AdSense error in editorial section: X" errors
+- [x] Proper guard messages in console
+
+**Status:** AdSense errors are now properly handled and prevented.
+
