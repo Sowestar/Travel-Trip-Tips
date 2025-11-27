@@ -325,6 +325,55 @@ class LoadingIntelligenceService:
             logger.error(f"Error fetching Pexels photos: {e}")
             return []
     
+    async def _fetch_wikimedia_photos(self, query: str, per_page: int = 10) -> list:
+        """Récupère des photos depuis Wikimedia Commons"""
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                # Wikimedia Commons API (via Wikimedia REST API)
+                response = await client.get(
+                    "https://commons.wikimedia.org/w/api.php",
+                    params={
+                        "action": "query",
+                        "format": "json",
+                        "generator": "search",
+                        "gsrnamespace": "6",  # File namespace
+                        "gsrsearch": query,
+                        "gsrlimit": per_page,
+                        "prop": "imageinfo",
+                        "iiprop": "url|extmetadata",
+                        "iiurlwidth": 1200
+                    },
+                    headers={"User-Agent": "TravelTripNTips/1.0"}
+                )
+                
+                if response.status_code == 200:
+                    data = response.json()
+                    pages = data.get('query', {}).get('pages', {})
+                    
+                    photos = []
+                    for page_id, page_data in pages.items():
+                        if 'imageinfo' in page_data and page_data['imageinfo']:
+                            imageinfo = page_data['imageinfo'][0]
+                            
+                            # Filtrer les images non-photo (SVG, etc.)
+                            if imageinfo.get('url', '').endswith(('.svg', '.SVG')):
+                                continue
+                            
+                            photos.append({
+                                "url": imageinfo.get('url', ''),
+                                "thumb": imageinfo.get('thumburl', ''),
+                                "title": page_data.get('title', '').replace('File:', ''),
+                                "description": imageinfo.get('extmetadata', {}).get('ImageDescription', {}).get('value', '')
+                            })
+                    
+                    return photos
+                else:
+                    logger.warning(f"Wikimedia API error: {response.status_code}")
+                    return []
+        except Exception as e:
+            logger.error(f"Error fetching Wikimedia photos: {e}")
+            return []
+    
     async def get_city_coordinates(self, city_name: str) -> Optional[dict]:
         """
         Récupère les coordonnées géographiques d'une ville via Nominatim (OpenStreetMap)
