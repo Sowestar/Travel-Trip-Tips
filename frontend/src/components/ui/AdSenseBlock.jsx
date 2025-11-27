@@ -126,19 +126,41 @@ const AdSenseBlock = ({
 
     const loadAd = () => {
       try {
+        const insElement = adRef.current?.querySelector('.adsbygoogle');
+        
+        if (!insElement) {
+          console.error(`AdSense: <ins> element not found for ${blockName}`);
+          return;
+        }
+
+        // Check if already initialized
+        if (insElement.getAttribute('data-adsbygoogle-status')) {
+          console.log(`⚠️ AdSense ${blockName} already initialized, skipping`);
+          setAdLoaded(true);
+          return;
+        }
+
+        // Check if container has dimensions
+        const rect = adRef.current.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) {
+          console.error(`AdSense: Container has no dimensions for ${blockName} (width: ${rect.width}, height: ${rect.height})`);
+          return;
+        }
+
         if (window.adsbygoogle && adRef.current) {
           (window.adsbygoogle = window.adsbygoogle || []).push({});
           setAdLoaded(true);
+          console.log(`✅ AdSense ${blockName} loaded successfully`);
         }
       } catch (error) {
-        console.error('AdSense loading error:', error);
+        console.error(`AdSense loading error for ${blockName}:`, error);
       }
     };
 
-    // Small delay to ensure DOM is ready
-    const timer = setTimeout(loadAd, 100);
+    // Small delay to ensure DOM is ready and has dimensions
+    const timer = setTimeout(loadAd, 300);
     return () => clearTimeout(timer);
-  }, [isVisible, consentAnswered, isPremium, adLoaded, isTestMode]);
+  }, [isVisible, consentAnswered, isPremium, adLoaded, isTestMode, blockName]);
 
   const trackAdEvent = async (eventType) => {
     try {
