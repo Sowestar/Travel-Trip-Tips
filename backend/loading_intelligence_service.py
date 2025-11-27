@@ -373,6 +373,11 @@ class LoadingIntelligenceService:
                     })
         
         logger.info(f"📸 Total validated photos: {len(validated_photos)}/{count}")
+        
+        # Sauvegarder dans le cache Cloudinary pour la prochaine fois (async, non-bloquant)
+        if len(validated_photos) >= count and len(cached_photos) == 0:
+            asyncio.create_task(self._save_to_cloudinary_cache(city_name, validated_photos))
+        
         return validated_photos[:count]
     
     async def _fetch_unsplash_photos(self, query: str, per_page: int = 10) -> list:
