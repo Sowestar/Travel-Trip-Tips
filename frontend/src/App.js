@@ -1031,12 +1031,18 @@ const ModernBottomNavigation = ({ userSession }) => {
         return;
       }
       
+      console.log(`🎯 Premium subscribe initiated: ${type}`);
       const packageType = type === 'monthly' ? 'premium_monthly' : 'premium_yearly';
       const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
-      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      console.log('✅ Checkout session created, redirecting to Stripe...');
+      
+      // Fermer le modal avant la redirection
       setShowPremiumModal(false);
+      
+      // Redirection Stripe (synchrone, pas d'await)
+      StripeService.redirectToCheckout(checkoutData.checkout_url);
     } catch (error) {
-      console.error('Error subscribing to premium:', error);
+      console.error('❌ Error subscribing to premium:', error);
       toast.error('Erreur lors de l\'abonnement Premium');
     }
   };
