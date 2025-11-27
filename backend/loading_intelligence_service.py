@@ -179,9 +179,77 @@ class LoadingIntelligenceService:
         # Alternative: uploader vos propres vidéos dans Cloudinary
         return "https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_25fps.mp4"
     
+    async def _check_cloudinary_cache(self, city_name: str) -> list:
+        """Vérifie si des photos pour cette ville sont déjà en cache dans Cloudinary"""
+        if not self.cloudinary_enabled:
+            return []
+        
+        try:
+            # Normaliser le nom de ville pour le chemin
+            city_slug = city_name.lower().replace(' ', '_').replace(',', '')
+            folder_path = f"cache/city_photos/{city_slug}"
+            
+            result = cloudinary.api.resources(
+                type="upload",
+                resource_type="image",
+                prefix=folder_path,
+                max_results=10
+            )
+            
+            if result.get('resources'):
+                logger.info(f"💾 Found {len(result['resources'])} cached photos for {city_name}")
+                return [
+                    {
+                        "url": res['secure_url'],
+                        "thumb": res['secure_url'],
+                        "description": f"{city_name} - Cached",
+                        "source": "cloudinary_cache",
+                        "score": 100
+                    }
+                    for res in result['resources']
+                ]
+            else:
+                logger.info(f"📭 No cached photos found for {city_name}")
+                return []
+        except Exception as e:
+            logger.error(f"Error checking Cloudinary cache: {e}")
+            return []
+    
+    async def _save_to_cloudinary_cache(self, city_name: str, photos: list) -> None:
+        """Sauvegarde les photos dans le cache Cloudinary"""
+        if not self.cloudinary_enabled:
+            return
+        
+        try:
+            # Normaliser le nom de ville pour le chemin
+            city_slug = city_name.lower().replace(' ', '_').replace(',', '')
+            folder_path = f"cache/city_photos/{city_slug}"
+            
+            logger.info(f"💾 Saving {len(photos)} photos to Cloudinary cache...")
+            
+            for i, photo in enumerate(photos[:10]):  # Max 10 photos
+                try:
+                    # Upload depuis l'URL externe
+                    result = cloudinary.uploader.upload(
+                        photo['url'],
+                        folder=folder_path,
+                        public_id=f"photo_{i+1}",
+                        overwrite=True,
+                        resource_type="image"
+                    )
+                    logger.info(f"  ✅ Cached photo {i+1}/10: {result['secure_url'][:60]}...")
+                except Exception as upload_error:
+                    logger.warning(f"  ⚠️  Failed to cache photo {i+1}: {upload_error}")
+                    continue
+            
+            logger.info(f"💾 Successfully cached photos for {city_name}")
+        except Exception as e:
+            logger.error(f"Error saving to Cloudinary cache: {e}")
+    
     async def fetch_loading_photos(self, city_name: str, count: int = 10) -> list:
         """
         Récupère 10 photos d'ambiance validées pour l'écran de chargement
+        Pipeline: Cache Cloudinary → Unsplash → Pexels → Wikimedia Commons
         
         Args:
             city_name: Nom de la ville
@@ -190,7 +258,13 @@ class LoadingIntelligenceService:
         Returns:
             list: Liste de dictionnaires avec {url, description, source}
         """
-        validated_photos = []
+        # Étape 1: Vérifier le cache Cloudinary
+        cached_photos = await self._check_cloudinary_cache(city_name)
+        if len(cached_photos) >= count:
+            logger.info(f"🎉 Using {len(cached_photos)} photos from Cloudinary cache!")
+            return cached_photos[:count]
+        
+        validated_photos = cached_photos  # Commencer avec les photos en cache
         queries = LoadingPhotoValidator.build_loading_query(city_name)
         
         logger.info(f"🎨 Fetching {count} loading photos for '{city_name}'")
