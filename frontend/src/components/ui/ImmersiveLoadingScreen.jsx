@@ -203,13 +203,7 @@ const ImmersiveLoadingScreen = ({
     }
   }, [defaultLoadingMessages, loadingMessages.length]);
 
-  // Afficher la vidéo dès que l'URL est disponible
-  useEffect(() => {
-    if (globeVideoUrl && !showVideo) {
-      console.log('🎬 Globe video URL available, showing video element...');
-      setShowVideo(true);
-    }
-  }, [globeVideoUrl]);
+  // Supprimer cet useEffect car showVideo est déjà mis à true dans fetchLoadingIntelligence
 
   // Timer de 5 secondes - NE DÉMARRE QUE quand la vidéo est chargée et en lecture
   useEffect(() => {
