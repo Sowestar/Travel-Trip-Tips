@@ -1,22 +1,41 @@
 """
-🧠 LOADING INTELLIGENCE SERVICE
-Génère l'écran de pré-chargement immersif avec :
-- 10 photos d'ambiance validées
+🧠 LOADING INTELLIGENCE SERVICE - Version 2.0
+Génère l'écran de pré-chargement immersif multimédia avec :
+- Vidéo de globe du continent (Cloudinary)
+- 10 photos d'ambiance validées (Unsplash → Pexels → Wikimedia)
+- Sauvegarde automatique dans Cloudinary
 - Coordonnées géographiques (lat/lng)
-- Données de la ville (population, superficie, densité)
-- Météo actuelle
-- Aéroport le plus proche
 - Messages split-flap multilingues
+- Détection intelligente du continent
 """
 
 import os
 import logging
 import asyncio
 import httpx
+import cloudinary
+import cloudinary.uploader
 from typing import Optional
 from photo_validator import LoadingPhotoValidator
 
 logger = logging.getLogger(__name__)
+
+# Configuration Cloudinary
+cloudinary.config(
+    cloud_name=os.environ.get('CLOUDINARY_CLOUD_NAME', ''),
+    api_key=os.environ.get('CLOUDINARY_API_KEY', ''),
+    api_secret=os.environ.get('CLOUDINARY_API_SECRET', '')
+)
+
+# Mapping continent → Vidéo Cloudinary
+CONTINENT_GLOBE_VIDEOS = {
+    'Europe': 'loading_globes/europe.mp4',
+    'America': 'loading_globes/america.mp4',
+    'Asia': 'loading_globes/asia.mp4',
+    'Oceania': 'loading_globes/oceania.mp4',
+    'Africa': 'loading_globes/africa.mp4',
+    'Antarctica': 'loading_globes/earth_generic.mp4'
+}
 
 class LoadingIntelligenceService:
     """Service pour générer les données de l'écran de chargement intelligent"""
@@ -24,6 +43,7 @@ class LoadingIntelligenceService:
     def __init__(self):
         self.unsplash_key = os.environ.get('UNSPLASH_ACCESS_KEY', '')
         self.pexels_key = os.environ.get('PEXELS_API_KEY', '')
+        self.cloudinary_enabled = bool(cloudinary.config().cloud_name)
     
     async def fetch_loading_photos(self, city_name: str, count: int = 10) -> list:
         """
