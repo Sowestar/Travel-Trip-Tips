@@ -57,10 +57,10 @@ const OptimizedPremiumModal = ({
     }
   };
 
-  const handleUpgradeClick = async (type) => {
+  const handleUpgradeClick = (type) => {
     try {
       console.log(`🎯 Premium upgrade clicked: ${type}`);
-      await onUpgrade(type);
+      onUpgrade(type);
     } catch (error) {
       console.error('❌ Error during premium upgrade:', error);
       alert(`Erreur lors de l'abonnement Premium: ${error.message}`);
