@@ -225,6 +225,7 @@ class LoadingIntelligenceService:
         # Compléter avec Pexels si nécessaire
         if self.pexels_key and len(validated_photos) < count:
             remaining = count - len(validated_photos)
+            logger.info(f"📸 Trying Pexels to get {remaining} more photos...")
             for query in queries[5:]:  # Queries restantes
                 if len(validated_photos) >= count:
                     break
@@ -249,6 +250,35 @@ class LoadingIntelligenceService:
                             "score": validation['score']
                         })
                         logger.info(f"✅ Validated Pexels photo {len(validated_photos)}/{count}")
+        
+        # Compléter avec Wikimedia Commons en dernier recours
+        if len(validated_photos) < count:
+            remaining = count - len(validated_photos)
+            logger.info(f"📸 Trying Wikimedia Commons to get {remaining} more photos...")
+            for query in queries:
+                if len(validated_photos) >= count:
+                    break
+                    
+                photos = await self._fetch_wikimedia_photos(query, per_page=3)
+                for photo in photos:
+                    if len(validated_photos) >= count:
+                        break
+                    
+                    # Valider la photo
+                    validation = LoadingPhotoValidator.validate_loading_photo(
+                        photo.get('description', ''),
+                        photo.get('title', city_name)
+                    )
+                    
+                    if validation['valid']:
+                        validated_photos.append({
+                            "url": photo['url'],
+                            "thumb": photo.get('thumb', photo['url']),
+                            "description": photo.get('title', city_name),
+                            "source": "wikimedia",
+                            "score": validation['score']
+                        })
+                        logger.info(f"✅ Validated Wikimedia photo {len(validated_photos)}/{count}")
         
         # Si pas assez de photos, utiliser des fallbacks génériques
         if len(validated_photos) < count:
