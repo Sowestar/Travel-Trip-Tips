@@ -70,6 +70,12 @@ const ImmersiveLoadingScreen = ({
           setImages(imageUrls);
           setIsImagesLoaded(true);
           
+          // Vidéo du globe spécifique au continent
+          if (response.data.globe_video_url) {
+            setGlobeVideoUrl(response.data.globe_video_url);
+            console.log(`🎬 Globe video loaded: ${response.data.continent} → ${response.data.globe_video_url}`);
+          }
+          
           // Messages split-flap type aéroport
           if (response.data.split_flap_messages && response.data.split_flap_messages.length > 0) {
             setLoadingMessages(response.data.split_flap_messages);
