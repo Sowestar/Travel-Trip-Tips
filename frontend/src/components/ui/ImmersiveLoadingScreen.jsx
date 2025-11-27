@@ -281,6 +281,46 @@ const ImmersiveLoadingScreen = ({
           overflow: hidden;
         }
 
+        .globe-video-container {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: 100%;
+          height: 100%;
+          animation: fadeIn 1s ease-in;
+        }
+
+        .globe-video {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .globe-video-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.4) 0%,
+            rgba(0, 0, 0, 0.5) 50%,
+            rgba(0, 0, 0, 0.7) 100%
+          );
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
         .immersive-loading-background {
           position: absolute;
           top: 0;
