@@ -30,6 +30,8 @@ const ImmersiveLoadingScreen = ({
   const carouselInterval = useRef(null);
   const messageInterval = useRef(null);
   const videoRef = useRef(null);
+  const hasLoadedPhotos = useRef(false); // Track if photos have been loaded
+  const hasInitialized = useRef(false); // Track if component has initialized
 
   // Default loading messages (fallback)
   const defaultLoadingMessages = [
