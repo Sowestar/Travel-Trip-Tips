@@ -179,15 +179,8 @@ class LoadingIntelligenceService:
             cloud_name = cloudinary.config().cloud_name
             video_url = f"https://res.cloudinary.com/{cloud_name}/video/upload/{video_path}"
             
-            # TODO: Une fois que vous aurez uploadé vos vidéos dans Cloudinary sous loading_globes/,
-            # cette URL fonctionnera automatiquement. En attendant, utiliser le fallback.
-            logger.info(f"🎬 Cloudinary video URL (will use once uploaded): {video_url}")
-            
-            # TEMPORAIRE: Utiliser une vidéo de fallback qui fonctionne
-            # Remplacer par video_url une fois les vidéos uploadées
-            fallback_url = "https://res.cloudinary.com/demo/video/upload/v1690476958/samples/sea-turtle.mp4"
-            logger.info(f"🎬 Using fallback video: {fallback_url}")
-            return fallback_url
+            logger.info(f"🎬 Using continent-specific video: {video_url}")
+            return video_url
         else:
             # Fallback vers une vidéo générique si Cloudinary désactivé
             logger.warning("⚠️ Cloudinary not enabled, using fallback video")
