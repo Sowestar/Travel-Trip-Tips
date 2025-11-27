@@ -5556,46 +5556,30 @@ async def generate_activities(request: GenerateActivitiesRequest):
 @api_router.get("/loading-intelligence")
 async def get_loading_intelligence(city: str, language: str = "fr"):
     """
-    🧠 LOADING INTELLIGENCE ENDPOINT
-    Génère les données pour l'écran de pré-chargement immersif :
-    - 10 photos d'ambiance validées (pas de visages, pas d'animaux)
-    - Coordonnées géographiques (lat/lng pour pin sur mappemonde)
-    - Messages split-flap multilingues type aéroport
-    
-    Args:
-        city: Nom de la ville (ex: "Paris", "Rome", "Tokyo")
-        language: Code langue (fr/en/es/de)
-        
-    Returns:
-        dict: Toutes les données pour l'écran de chargement
+    Endpoint pour récupérer les données de l'écran de chargement immersif
+    Retourne INSTANTANÉMENT avec photos de fallback
     """
     try:
-        logger.info(f"🧠 Loading Intelligence request for '{city}' (lang: {language})")
-        
         service = LoadingIntelligenceService()
         data = await service.get_city_data(city, language)
-        
-        logger.info(f"✅ Loading Intelligence data generated: {len(data.get('photos', []))} photos, {len(data.get('split_flap_messages', []))} messages")
-        
-        return data
-    
+        return {"status": "ok", **data}
     except Exception as e:
-        logger.error(f"❌ Error generating loading intelligence: {str(e)}")
-        # Retourner des données fallback en cas d'erreur
-        return {
-            "city_name": city,
-            "coordinates": {"lat": 48.8566, "lng": 2.3522},  # Paris par défaut
-            "photos": [],
-            "split_flap_messages": [
-                f"Vous explorez : {city}",
-                "Chargement des activités...",
-                "Analyse des meilleures expériences...",
-                "Optimisation de votre itinéraire...",
-                "Finalisation de vos recommandations..."
-            ],
-            "worldmap_url": "",
-            "status": "fallback"
-        }
+        logger.error(f"Error in loading intelligence endpoint: {e}")
+        return {"status": "error", "message": str(e)}
+
+@api_router.get("/loading-intelligence/photos")
+async def get_loading_photos(city: str):
+    """
+    Endpoint pour récupérer les VRAIES photos spécifiques à la ville
+    Appelé en arrière-plan pendant que la vidéo joue
+    """
+    try:
+        service = LoadingIntelligenceService()
+        photos = await service.fetch_loading_photos(city, count=7)
+        return {"status": "ok", "photos": photos, "city": city}
+    except Exception as e:
+        logger.error(f"Error fetching loading photos: {e}")
+        return {"status": "error", "message": str(e), "photos": []}
 
 @api_router.post("/favorites/{activity_id}")
 async def add_favorite(activity_id: str, user_session: str, activity_title: str = "", activity_category: str = ""):
