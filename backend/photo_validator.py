@@ -48,18 +48,20 @@ class LoadingPhotoValidator:
     ]
     
     @classmethod
-    def validate_loading_photo(cls, image_description: str, image_alt: str = "") -> dict:
+    def validate_loading_photo(cls, image_description: str, image_alt: str = "", city_name: str = "") -> dict:
         """
-        Valide une photo pour l'écran de chargement
+        Valide une photo pour l'écran de chargement avec vérification de pertinence géographique
         
         Args:
             image_description: Description/tags de l'image
             image_alt: Texte alternatif de l'image
+            city_name: Nom de la ville recherchée (pour vérifier la pertinence)
             
         Returns:
             dict: {"valid": bool, "reason": str, "score": int}
         """
         full_text = f"{image_description} {image_alt}".lower()
+        city_lower = city_name.lower()
         
         # Vérifier les mots-clés interdits (priorité absolue)
         forbidden_found = []
@@ -74,6 +76,27 @@ class LoadingPhotoValidator:
                 "reason": f"Contains forbidden content: {', '.join(forbidden_found[:3])}",
                 "score": 0
             }
+        
+        # NOUVEAU: Vérifier la pertinence géographique
+        # Rejeter si la photo mentionne explicitement une autre ville/pays
+        irrelevant_locations = [
+            'canada', 'montreal', 'toronto', 'vancouver',
+            'usa', 'america', 'new york', 'los angeles',
+            'uk', 'london', 'paris', 'rome', 'tokyo'
+        ]
+        
+        # Retirer la ville recherchée de la liste
+        city_parts = city_lower.split()
+        irrelevant_locations = [loc for loc in irrelevant_locations if loc not in city_parts]
+        
+        for location in irrelevant_locations:
+            if location in full_text and city_lower not in full_text:
+                logger.warning(f"❌ PHOTO REJECTED - Wrong location: mentions '{location}' instead of '{city_name}'")
+                return {
+                    "valid": False,
+                    "reason": f"Photo is from wrong location: {location}",
+                    "score": 0
+                }
         
         # Vérifier les mots-clés autorisés
         required_found = []
@@ -90,10 +113,14 @@ class LoadingPhotoValidator:
                 "score": 0
             }
         
-        # Calcul du score (0-100)
+        # Bonus de score si la ville est mentionnée dans la description
         score = min(100, len(required_found) * 20)
+        if city_lower in full_text:
+            score = min(100, score + 30)
+            logger.info(f"✅ PHOTO VALID - Score: {score}% - City match + Keywords: {', '.join(required_found[:3])}")
+        else:
+            logger.info(f"✅ PHOTO VALID - Score: {score}% - Keywords: {', '.join(required_found[:3])}")
         
-        logger.info(f"✅ PHOTO VALID - Score: {score}% - Keywords: {', '.join(required_found[:3])}")
         return {
             "valid": True,
             "reason": f"Valid landscape/architecture photo - {len(required_found)} relevant keywords",
