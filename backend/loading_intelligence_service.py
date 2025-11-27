@@ -14,6 +14,7 @@ import logging
 import asyncio
 import httpx
 import cloudinary
+import cloudinary.api
 import cloudinary.uploader
 from typing import Optional
 from photo_validator import LoadingPhotoValidator
