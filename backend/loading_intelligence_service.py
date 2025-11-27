@@ -258,7 +258,7 @@ class LoadingIntelligenceService:
     async def fetch_loading_photos(self, city_name: str, count: int = 10) -> list:
         """
         Récupère photos d'ambiance validées pour l'écran de chargement
-        Pipeline: Cache préconfigurées → Cache Cloudinary → Unsplash → Pexels → Wikimedia Commons
+        OPTIMISÉ: Utilise UNIQUEMENT le cache pré-configuré (pas d'APIs externes)
         
         Args:
             city_name: Nom de la ville
@@ -267,11 +267,15 @@ class LoadingIntelligenceService:
         Returns:
             list: Liste de dictionnaires avec {url, description, source}
         """
-        # Étape 0: Vérifier les photos pré-cachées pour grandes villes
+        # UNIQUEMENT: Vérifier les photos pré-cachées pour grandes villes
         precached_photos = get_cached_photos(city_name)
-        if precached_photos and len(precached_photos) >= count:
+        if precached_photos:
             logger.info(f"🎉 Using {len(precached_photos)} pre-cached photos for {city_name}!")
             return precached_photos[:count]
+        
+        # Si ville pas dans le cache, retourner liste vide (pas de photos aléatoires)
+        logger.warning(f"⚠️ No pre-cached photos for {city_name}, returning empty list")
+        return []
         
         # Étape 1: Vérifier le cache Cloudinary
         cached_photos = await self._check_cloudinary_cache(city_name)
