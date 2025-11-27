@@ -73,6 +73,7 @@ const ImmersiveLoadingScreen = ({
           // Vidéo du globe spécifique au continent
           if (response.data.globe_video_url) {
             setGlobeVideoUrl(response.data.globe_video_url);
+            setShowVideo(true); // Afficher la vidéo maintenant qu'on a l'URL
             console.log(`🎬 Globe video loaded: ${response.data.continent} → ${response.data.globe_video_url}`);
           }
           
