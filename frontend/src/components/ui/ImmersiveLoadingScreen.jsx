@@ -72,21 +72,21 @@ const ImmersiveLoadingScreen = ({
         );
 
         if (response.data && response.data.photos && response.data.photos.length > 0) {
-          // Images validées (pas de visages, pas d'animaux)
-          const imageUrls = response.data.photos.map(img => ({
+          // Images de fallback initiales (affichage immédiat)
+          const fallbackImages = response.data.photos.map(img => ({
             url: img.url,
             alt: img.description || destination,
             source: img.source,
             color: '#1a1a2e'
           }));
-          setImages(imageUrls);
+          setImages(fallbackImages);
           setIsImagesLoaded(true);
           
           // Vidéo du globe spécifique au continent
           if (response.data.globe_video_url) {
             setGlobeVideoUrl(response.data.globe_video_url);
-            // Ne pas mettre showVideo à true ici - attendre que la vidéo soit chargée
-            console.log(`🎬 Globe video URL received: ${response.data.continent} → ${response.data.globe_video_url}`);
+            setShowVideo(true);
+            console.log(`🎬 Globe video loaded: ${response.data.continent} → ${response.data.globe_video_url}`);
           }
           
           // Messages split-flap type aéroport
@@ -96,7 +96,10 @@ const ImmersiveLoadingScreen = ({
             setLoadingMessages(defaultLoadingMessages);
           }
           
-          console.log(`✅ Loaded ${imageUrls.length} validated photos + ${response.data.split_flap_messages?.length || 0} messages from Loading Intelligence`);
+          console.log(`✅ Loaded ${fallbackImages.length} fallback photos + ${response.data.split_flap_messages?.length || 0} messages from Loading Intelligence`);
+          
+          // 🔄 CHARGER LES VRAIES PHOTOS EN ARRIÈRE-PLAN (pendant que la vidéo joue)
+          fetchRealPhotos(destination);
         } else {
           // Fallback to generic travel images
           setImages(getFallbackImages());
