@@ -42,39 +42,7 @@ const ImmersiveLoadingScreen = ({
     t('loading.personalizing_recommendations')
   ];
 
-  // Fallback images for when Unsplash fails or no results
-  // Photos de fallback basées sur la destination (pas de génériques)
-  const getFallbackImages = (dest) => {
-    // Si pas de photos spécifiques, utiliser des images de voyage générales
-    // mais PAS la vidéo en fallback
-    return [
-      {
-        url: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80',
-        alt: `${dest} - Loading...`,
-        color: '#4a90e2'
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80',
-        alt: `${dest} - Loading...`,
-        color: '#e67e22'
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=1200&q=80',
-        alt: `${dest} - Loading...`,
-        color: '#3498db'
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=80',
-        alt: `${dest} - Loading...`,
-        color: '#16a085'
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=1200&q=80',
-        alt: `${dest} - Loading...`,
-        color: '#95a5a6'
-      }
-    ];
-  };
+  // Note: Fallback images supprimés - le backend fournit toujours des photos via le cache
 
   // Fonction pour charger les vraies photos en arrière-plan
   const fetchRealPhotos = async (destination) => {
