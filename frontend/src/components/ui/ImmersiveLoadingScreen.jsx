@@ -153,6 +153,45 @@ const ImmersiveLoadingScreen = ({
     }
   ];
 
+  // Fonction pour charger les vraies photos en arrière-plan
+  const fetchRealPhotos = async (destination) => {
+    try {
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
+      const language = localStorage.getItem('language') || 'fr';
+      
+      console.log(`🔄 Fetching real photos for: ${destination}`);
+      
+      const response = await axios.get(
+        `${BACKEND_URL}/api/real-photos`,
+        {
+          params: {
+            city: destination,
+            language: language
+          },
+          timeout: 30000
+        }
+      );
+
+      if (response.data && response.data.photos && response.data.photos.length > 0) {
+        const realImages = response.data.photos.map(img => ({
+          url: img.url,
+          alt: img.description || destination,
+          source: img.source,
+          color: '#1a1a2e'
+        }));
+        
+        // Remplacer les images de fallback par les vraies photos
+        setTimeout(() => {
+          setImages(realImages);
+          console.log(`✅ Replaced with ${realImages.length} real photos`);
+        }, 3000); // Attendre 3 secondes pour laisser la vidéo jouer
+      }
+    } catch (error) {
+      console.error('Error fetching real photos:', error);
+      // Garder les images de fallback en cas d'erreur
+    }
+  };
+
   // Afficher la vidéo dès que l'URL est disponible
   useEffect(() => {
     if (globeVideoUrl && !showVideo) {
