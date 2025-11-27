@@ -140,11 +140,19 @@ const ImmersiveLoadingScreen = ({
   // Transition from video to photos after 8 seconds
   useEffect(() => {
     if (globeVideoUrl) {
+      // Ne commencer le timer que quand la vidéo est vraiment chargée
       const videoTimer = setTimeout(() => {
         setShowVideo(false);
       }, 8000); // Show video for 8 seconds, then switch to photos
       
       return () => clearTimeout(videoTimer);
+    } else {
+      // Pas de vidéo = passer directement aux photos après 1 seconde
+      const fallbackTimer = setTimeout(() => {
+        setShowVideo(false);
+      }, 1000);
+      
+      return () => clearTimeout(fallbackTimer);
     }
   }, [globeVideoUrl]);
 
