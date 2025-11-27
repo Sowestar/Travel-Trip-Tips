@@ -67,7 +67,7 @@ const ImmersiveLoadingScreen = ({
               city: destination,
               language: language
             },
-            timeout: 10000
+            timeout: 30000 // Augmenter à 30 secondes
           }
         );
 
