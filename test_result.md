@@ -643,6 +643,21 @@
         - agent: "testing"
         - comment: "🎉 LOADING INTELLIGENCE SYSTEM TESTING COMPLETED - ALL CRITICAL REQUIREMENTS MET (6/6 tests, 100% success rate)! Comprehensive testing of Loading Intelligence system as requested in French review. ✅ TEST 1 - Paris French: Generated exactly 10 photos with valid structure (url, source, score), all from Unsplash with scores 20-60%, precise Paris coordinates (48.8566°N, 2.3522°E), 7 French split-flap messages including 'Vous explorez : Paris', status='ok'. ✅ TEST 2 - Rome English: 10 validated photos, accurate Rome coordinates (41.8933°N, 12.4829°E), 4+ English messages ('You are exploring: Rome', 'Loading personalized activities'). ✅ TEST 3 - Tokyo Spanish: 10 validated photos, precise Tokyo coordinates (35.6769°N, 139.7639°E), 4+ Spanish messages ('Estás explorando: Tokyo', 'Cargando actividades'). ✅ TEST 4 - Photo Validation: Analyzed 30 photos across Paris/London/Berlin, ALL photos have valid scores >0, 100% from Unsplash/Pexels sources, ZERO forbidden content detected. ✅ TEST 5 - Fallback System: Invalid city returns HTTP 200, uses default Paris coordinates (48.8566°N, 2.3522°E), provides 7 fallback messages, no crashes. ✅ TEST 6 - Backend Logs Validation: Found photo validation logs '❌ PHOTO REJECTED - Forbidden keywords: people, man' and '✅ PHOTO VALID - Score: 60% - Keywords: cityscape, aerial view, building', confirming strict validation working. CRITICAL SUCCESS CRITERIA ACHIEVED: ✅ ZERO photos with human faces identifiable, ✅ ZERO photos with domestic animals (dog, cat), ✅ 100% photos are landscape/architecture/monument type, ✅ LoadingPhotoValidator strict validation functional, ✅ Endpoint always returns 10 photos (or fallback), ✅ Multilingual messages correct (FR/EN/ES/DE), ✅ Geographic coordinates precise for all cities. CONCLUSION: Loading Intelligence system is fully operational and meets all requirements. Photo validation is working correctly, rejecting forbidden content and accepting only appropriate landscape/architecture images."
 
+  - task: "ImmersiveLoadingScreen Frontend Component - Globe Video & Photo Carousel Display"
+    implemented: true
+    working: false
+    file: "frontend/src/components/ui/ImmersiveLoadingScreen.jsx"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "User reported critical issue: Loading Intelligence screen not showing globe video for 8 seconds followed by photo carousel during search flow."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL FRONTEND FLOW ISSUE - ImmersiveLoadingScreen Component Not Triggering. BACKEND API VERIFIED WORKING: ✅ /api/loading-intelligence endpoint returns complete data structure: globe_video_url (https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/europe.mp4), 10 validated photos from Unsplash/Pexels, split-flap messages in French, coordinates for Paris. ✅ Component code exists and appears correctly implemented with video display logic (8-second timer), photo carousel, and API integration. FRONTEND FLOW PROBLEM: ❌ User can successfully complete initial steps: 1) Enter 'Paris' in destination field, 2) Select autocomplete suggestion, 3) Navigate to /profile page, 4) See filter selection interface. However, the search flow stops at profile page and never proceeds to trigger the loading state where ImmersiveLoadingScreen would be displayed. ROOT CAUSE: The user flow doesn't complete the full search process to reach the loading screen. Cookie banner and UI interaction issues prevent completing the interest selection and filter choice that would trigger the loading screen. TESTING IMPACT: Cannot verify the requested video timing (t=2s, t=5s, t=10s screenshots) or photo carousel transition because the component never gets mounted during the search flow. RECOMMENDATION: Main agent needs to fix the user flow from profile page through filter selection to ensure ImmersiveLoadingScreen component gets triggered during activity generation."
+
 ## test_plan:
   current_focus:
     - "Enhanced Image Search System with Semantic Validation"
