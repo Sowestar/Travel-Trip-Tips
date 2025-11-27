@@ -205,18 +205,19 @@ const ImmersiveLoadingScreen = ({
 
   // Supprimer cet useEffect car showVideo est déjà mis à true dans fetchLoadingIntelligence
 
-  // Timer de 5 secondes - NE DÉMARRE QUE quand la vidéo est chargée et en lecture
+  // Timer de 6 secondes - NE DÉMARRE QUE quand la vidéo est chargée et en lecture (UNE SEULE FOIS)
   useEffect(() => {
-    if (videoLoaded) {
-      console.log('🎬 Video is loaded and playing, starting 5-second timer...');
+    if (videoLoaded && showVideo) {
+      console.log('🎬 Video is loaded and playing, starting 6-second timer...');
       const videoTimer = setTimeout(() => {
-        console.log('⏰ 5 seconds elapsed, switching to photos');
+        console.log('⏰ 6 seconds elapsed, switching to photos');
         setShowVideo(false);
-      }, 5000); // Réduit à 5s pour transition plus rapide
+        setVideoLoaded(false); // Reset pour éviter de retriggerer
+      }, 6000);
       
       return () => clearTimeout(videoTimer);
     }
-  }, [videoLoaded]);
+  }, [videoLoaded, showVideo]);
 
   // Auto-scroll images (only when not showing video)
   useEffect(() => {
