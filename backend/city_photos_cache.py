@@ -65,7 +65,7 @@ CITY_PHOTOS_CACHE = {
         {"url": "https://images.unsplash.com/photo-1546412414-e1885259563a?w=1200&q=80", "description": "Burj Al Arab hôtel iconique"},
         {"url": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80", "description": "Palm Jumeirah vue aérienne"},
         {"url": "https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=1200&q=80", "description": "Dubai Fountain spectacle d'eau"},
-        {"url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80", "description": "Souk traditionnel de l'or"},
+        {"url": "https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?w=1200&q=80", "description": "Dubai Mall et centre-ville illuminé"},
         {"url": "https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=1200&q=80", "description": "Désert de Dubaï au coucher du soleil"}
     ],
     
