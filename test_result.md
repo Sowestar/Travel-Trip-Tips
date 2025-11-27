@@ -1653,3 +1653,38 @@ curl /api/loading-intelligence?city=Dubai
 - Photos du carousel sont toutes spécifiques à Dubai
 - Plus d'images génériques (colis, montagnes, etc.)
 
+
+---
+## 🔧 CORRECTIONS FINALES - PHOTOS + BOUTON PREMIUM
+**Date:** $(date)
+**Agent:** E1 (Fork Agent) 
+**Status:** COMPLETED
+
+### ✅ Problème 1 : Photo des colis encore présente dans carrousel Dubai
+**Cause identifiée :**
+- Frontend appelait encore `fetchRealPhotos()` qui chargeait des photos supplémentaires depuis les APIs Unsplash/Pexels
+- Ces photos pouvaient être incorrectes et remplaçaient les bonnes photos du cache
+
+**Corrections appliquées :**
+1. ✅ Suppression de l'appel `fetchRealPhotos(destination)` ligne 146
+2. ✅ Suppression complète de la fonction `fetchRealPhotos()` 
+3. ✅ Le premier endpoint `/api/loading-intelligence` retourne déjà toutes les bonnes photos via le cache
+
+**Résultat :** Plus aucune photo supplémentaire ne sera chargée, uniquement les 7 photos du cache pré-configuré.
+
+### ✅ Problème 2 : Bouton Premium ne redirige pas vers Stripe
+**Cause identifiée par troubleshoot_agent :**
+- `window.location.href = checkoutUrl` est une opération **synchrone**
+- Le code utilisait `await StripeService.redirectToCheckout()` ce qui causait un problème de timing
+- La redirection ne s'exécutait pas correctement
+
+**Corrections appliquées :**
+1. ✅ Suppression de tous les `await` avant `StripeService.redirectToCheckout()` (6 occurrences)
+2. ✅ Ajout de logs console : `🎯 Premium subscribe initiated`, `✅ Checkout session created`
+3. ✅ Fermeture du modal AVANT la redirection pour éviter les conflits
+
+**Fichiers modifiés :**
+- `frontend/src/App.js` : 6 corrections dans différents handlers
+
+**Résultat attendu :** Le bouton Premium devrait maintenant rediriger immédiatement vers Stripe checkout.
+
