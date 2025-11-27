@@ -17,6 +17,7 @@ import cloudinary
 import cloudinary.uploader
 from typing import Optional
 from photo_validator import LoadingPhotoValidator
+from city_photos_cache import get_cached_photos
 
 logger = logging.getLogger(__name__)
 
