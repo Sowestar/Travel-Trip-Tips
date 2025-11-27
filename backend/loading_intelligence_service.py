@@ -377,6 +377,14 @@ class LoadingIntelligenceService:
             logger.warning(f"⚠️  Could not find coordinates for '{city_name}'")
             coordinates = {"lat": 48.8566, "lng": 2.3522, "display_name": city_name}  # Paris par défaut
         
+        # Détecter le continent
+        continent = self.detect_continent(city_name, coordinates)
+        
+        # Obtenir l'URL de la vidéo du globe
+        globe_video_url = self.get_globe_video_url(continent)
+        
+        logger.info(f"📍 Continent detected: {continent} → Video: {globe_video_url}")
+        
         # Récupérer photos d'ambiance
         photos = await self.fetch_loading_photos(city_name, count=10)
         
@@ -389,6 +397,8 @@ class LoadingIntelligenceService:
         
         return {
             "city_name": city_name,
+            "continent": continent,
+            "globe_video_url": globe_video_url,
             "coordinates": {
                 "lat": coordinates['lat'],
                 "lng": coordinates['lng']
