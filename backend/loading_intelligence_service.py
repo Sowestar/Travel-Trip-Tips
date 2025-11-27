@@ -175,12 +175,14 @@ class LoadingIntelligenceService:
         video_path = CONTINENT_GLOBE_VIDEOS.get(continent, CONTINENT_GLOBE_VIDEOS['Europe'])
         
         if self.cloudinary_enabled:
-            # Construire l'URL Cloudinary
             cloud_name = cloudinary.config().cloud_name
-            return f"https://res.cloudinary.com/{cloud_name}/video/upload/{video_path}"
+            # Vérifier si les vidéos spécifiques aux continents existent
+            # Pour l'instant, utiliser une vidéo générique de globe
+            # TODO: Uploader les vidéos spécifiques aux continents
+            return f"https://res.cloudinary.com/{cloud_name}/video/upload/v1/sample_globe_rotation.mp4"
         else:
-            # Fallback vers une vidéo générique si Cloudinary désactivé
-            return "https://res.cloudinary.com/demo/video/upload/earth_generic.mp4"
+            # Fallback vers une vidéo générique depuis une source publique
+            return "https://player.vimeo.com/external/375468729.hd.mp4?s=2b0e9d6f3c2c8f5c0c7f8c3e5f5e5e5e&profile_id=175"
     
     async def fetch_loading_photos(self, city_name: str, count: int = 10) -> list:
         """
