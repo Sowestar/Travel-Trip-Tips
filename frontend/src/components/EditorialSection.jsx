@@ -7,13 +7,42 @@ import './EditorialSection.css';
 const EditorialSection = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const adInitialized = React.useRef(false);
 
-  // Initialize AdSense after component mount
+  // Initialize AdSense after component mount (ONLY ONCE)
   useEffect(() => {
+    // Guard: prevent multiple initializations
+    if (adInitialized.current) {
+      console.log('⚠️ AdSense already initialized in editorial section, skipping');
+      return;
+    }
+
     try {
-      if (window.adsbygoogle) {
-        window.adsbygoogle.push({});
-      }
+      // Wait for AdSense script to be loaded
+      const initAd = () => {
+        const adElement = document.querySelector('.editorial-ad-block .adsbygoogle');
+        
+        if (!adElement) {
+          console.log('⚠️ AdSense element not found in editorial section');
+          return;
+        }
+
+        // Check if element has already been initialized
+        if (adElement.getAttribute('data-adsbygoogle-status')) {
+          console.log('⚠️ AdSense already initialized on this element');
+          return;
+        }
+
+        if (window.adsbygoogle) {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+          adInitialized.current = true;
+          console.log('✅ AdSense initialized in editorial section');
+        }
+      };
+
+      // Delay to ensure DOM is ready
+      const timer = setTimeout(initAd, 500);
+      return () => clearTimeout(timer);
     } catch (e) {
       console.error('AdSense error in editorial section:', e);
     }
