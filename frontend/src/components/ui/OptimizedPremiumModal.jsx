@@ -57,8 +57,14 @@ const OptimizedPremiumModal = ({
     }
   };
 
-  const handleUpgradeClick = (type) => {
-    onUpgrade(type);
+  const handleUpgradeClick = async (type) => {
+    try {
+      console.log(`🎯 Premium upgrade clicked: ${type}`);
+      await onUpgrade(type);
+    } catch (error) {
+      console.error('❌ Error during premium upgrade:', error);
+      alert(`Erreur lors de l'abonnement Premium: ${error.message}`);
+    }
   };
 
   const premiumFeatures = [
