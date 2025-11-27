@@ -48,6 +48,17 @@ const ImmersiveLoadingScreen = ({
         const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
         const language = localStorage.getItem('language') || 'fr';
         
+        // Vérifier que destination n'est pas vide
+        if (!destination || destination === '') {
+          console.error('❌ Destination is empty! Cannot fetch loading intelligence');
+          setImages(getFallbackImages());
+          setLoadingMessages(defaultLoadingMessages);
+          setIsImagesLoaded(true);
+          return;
+        }
+        
+        console.log(`🔍 Fetching loading intelligence for: ${destination}`);
+        
         const response = await axios.get(
           `${BACKEND_URL}/api/loading-intelligence`,
           {
