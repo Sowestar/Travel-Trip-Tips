@@ -173,10 +173,13 @@ const ImmersiveLoadingScreen = ({
           // 🔄 CHARGER LES VRAIES PHOTOS EN ARRIÈRE-PLAN (pendant que la vidéo joue)
           fetchRealPhotos(destination);
         } else {
-          // Fallback to generic travel images
-          setImages(getFallbackImages());
+          // Fallback basé sur la destination (pas de génériques)
+          setImages(getFallbackImages(destination));
           setLoadingMessages(defaultLoadingMessages);
           setIsImagesLoaded(true);
+          
+          // Charger les vraies photos quand même
+          fetchRealPhotos(destination);
         }
       } catch (error) {
         console.error('Error fetching loading intelligence:', error);
