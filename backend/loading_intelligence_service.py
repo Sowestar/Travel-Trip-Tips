@@ -276,9 +276,9 @@ class LoadingIntelligenceService:
         
         logger.info(f"🎨 Fetching {count} loading photos for '{city_name}'")
         
-        # Essayer Unsplash d'abord
+        # Essayer Unsplash d'abord (limite de temps pour éviter timeout)
         if self.unsplash_key and len(validated_photos) < count:
-            for query in queries[:5]:  # 5 premières queries
+            for query in queries[:3]:  # Réduire à 3 queries principales pour performance
                 if len(validated_photos) >= count:
                     break
                     
