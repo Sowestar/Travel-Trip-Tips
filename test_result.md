@@ -660,6 +660,7 @@
 
 ## test_plan:
   current_focus:
+    - "ImmersiveLoadingScreen Frontend Component - Globe Video & Photo Carousel Display"
     - "Enhanced Image Search System with Semantic Validation"
   stuck_tasks:
     - "Autocomplete - Traductions enrichies multilingues"
