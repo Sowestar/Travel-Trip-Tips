@@ -316,7 +316,7 @@
         - comment: "Ensured all blog endpoints use /api prefix and backend continues to bind on 0.0.0.0:8001"
         - working: true
         - agent: "testing"
-        - comment: "✅ PASSED - API prefix and backend binding verified. All blog endpoints accessible with /api prefix. Backend accessible at configured URL (https://travelai-14.preview.emergentagent.com). Proper routing through Kubernetes ingress confirmed."
+        - comment: "✅ PASSED - API prefix and backend binding verified. All blog endpoints accessible with /api prefix. Backend accessible at configured URL (https://travel-load-enhance.preview.emergentagent.com). Proper routing through Kubernetes ingress confirmed."
 
 
   - task: "TTT Community Blog - Weekly Auto-Generation System"
