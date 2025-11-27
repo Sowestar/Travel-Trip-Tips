@@ -172,12 +172,18 @@ class LoadingIntelligenceService:
         Returns:
             str: URL Cloudinary de la vidéo
         """
-        # Pour l'instant, utiliser une vidéo de globe générique en attendant l'upload des vidéos continentales
-        # TODO: Uploader les vidéos spécifiques à chaque continent dans Cloudinary sous loading_globes/
+        video_path = CONTINENT_GLOBE_VIDEOS.get(continent, CONTINENT_GLOBE_VIDEOS['Europe'])
         
-        # Vidéo de globe terrestre en rotation (temporaire via source publique)
-        # Alternative: uploader vos propres vidéos dans Cloudinary
-        return "https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_25fps.mp4"
+        if self.cloudinary_enabled:
+            # Construire l'URL Cloudinary pour les vidéos
+            cloud_name = cloudinary.config().cloud_name
+            video_url = f"https://res.cloudinary.com/{cloud_name}/video/upload/{video_path}"
+            logger.info(f"🎬 Using Cloudinary video: {video_url}")
+            return video_url
+        else:
+            # Fallback vers une vidéo générique si Cloudinary désactivé
+            logger.warning("⚠️ Cloudinary not enabled, using fallback video")
+            return "https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_25fps.mp4"
     
     async def _check_cloudinary_cache(self, city_name: str) -> list:
         """Vérifie si des photos pour cette ville sont déjà en cache dans Cloudinary"""
