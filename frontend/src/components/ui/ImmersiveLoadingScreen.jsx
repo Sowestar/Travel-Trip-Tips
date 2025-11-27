@@ -24,8 +24,11 @@ const ImmersiveLoadingScreen = ({
   const [loadingMessage, setLoadingMessage] = useState(0);
   const [isImagesLoaded, setIsImagesLoaded] = useState(false);
   const [loadingMessages, setLoadingMessages] = useState([]);
+  const [globeVideoUrl, setGlobeVideoUrl] = useState(null);
+  const [showVideo, setShowVideo] = useState(true);
   const carouselInterval = useRef(null);
   const messageInterval = useRef(null);
+  const videoRef = useRef(null);
 
   // Default loading messages (fallback)
   const defaultLoadingMessages = [
