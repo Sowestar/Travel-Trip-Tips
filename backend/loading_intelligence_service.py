@@ -586,32 +586,23 @@ class LoadingIntelligenceService:
         logger.info(f"🖼️  Using {len(fallback_photos)} static fallback photos (INSTANT)")
         return fallback_photos
     
-    async def get_city_data(self, city_name: str, language: str = "fr") -> dict:
+    async def get_city_data(self, city_name: str, language: str = 'en') -> dict:
         """
-        Récupère les données complètes d'une ville pour l'écran de chargement
+        Récupère toutes les données pour l'écran de chargement
+        OPTIMISÉ: Retourne immédiatement vidéo + continent, photos de fallback statiques
         
+        Args:
+            city_name: Nom de la ville
+            language: Code langue (fr, en, es, de)
+            
         Returns:
-            dict: Toutes les données nécessaires pour l'écran de chargement
+            dict: Données complètes (photos fallback, vidéo, messages, continent)
         """
-        logger.info(f"🌍 Fetching loading intelligence data for '{city_name}' (language: {language})")
+        continent = self.detect_continent(city_name)
+        video_url = self.get_globe_video_url(continent)
         
-        # Récupérer coordonnées
-        coordinates = await self.get_city_coordinates(city_name)
-        
-        if not coordinates:
-            logger.warning(f"⚠️  Could not find coordinates for '{city_name}'")
-            coordinates = {"lat": 48.8566, "lng": 2.3522, "display_name": city_name}  # Paris par défaut
-        
-        # Détecter le continent
-        continent = self.detect_continent(city_name, coordinates)
-        
-        # Obtenir l'URL de la vidéo du globe
-        globe_video_url = self.get_globe_video_url(continent)
-        
-        logger.info(f"📍 Continent detected: {continent} → Video: {globe_video_url}")
-        
-        # Récupérer 7 photos d'ambiance (réduit pour performance)
-        photos = await self.fetch_loading_photos(city_name, count=7)
+        # Utiliser des photos de fallback statiques (RAPIDE - pas d'API externe)
+        photos = self._get_fallback_photos()
         
         # Générer messages split-flap
         split_flap_messages = self._generate_split_flap_messages(
