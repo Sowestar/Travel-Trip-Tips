@@ -125,20 +125,14 @@ const ImmersiveLoadingScreen = ({
   // Fetch destination images with validation from Loading Intelligence API
   useEffect(() => {
     const fetchLoadingIntelligence = async () => {
-      if (!destination) return;
+      // Guard: ne charger qu'une seule fois
+      if (hasInitialized.current || !destination) return;
+      
+      hasInitialized.current = true;
 
       try {
         const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
         const language = localStorage.getItem('language') || 'fr';
-        
-        // Vérifier que destination n'est pas vide
-        if (!destination || destination === '') {
-          console.error('❌ Destination is empty! Cannot fetch loading intelligence');
-          setImages(getFallbackImages());
-          setLoadingMessages(defaultLoadingMessages);
-          setIsImagesLoaded(true);
-          return;
-        }
         
         console.log(`🔍 Fetching loading intelligence for: ${destination}`);
         
@@ -149,7 +143,7 @@ const ImmersiveLoadingScreen = ({
               city: destination,
               language: language
             },
-            timeout: 30000 // Augmenter à 30 secondes
+            timeout: 30000
           }
         );
 
@@ -183,7 +177,7 @@ const ImmersiveLoadingScreen = ({
           // 🔄 CHARGER LES VRAIES PHOTOS EN ARRIÈRE-PLAN (pendant que la vidéo joue)
           fetchRealPhotos(destination);
         } else {
-          // Fallback basé sur la destination (pas de génériques)
+          // Fallback basé sur la destination
           setImages(getFallbackImages(destination));
           setLoadingMessages(defaultLoadingMessages);
           setIsImagesLoaded(true);
