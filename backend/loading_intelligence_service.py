@@ -45,6 +45,143 @@ class LoadingIntelligenceService:
         self.pexels_key = os.environ.get('PEXELS_API_KEY', '')
         self.cloudinary_enabled = bool(cloudinary.config().cloud_name)
     
+    def detect_continent(self, city_name: str, coordinates: Optional[dict] = None) -> str:
+        """
+        Détecte le continent d'une ville basé sur le nom ou les coordonnées
+        
+        Args:
+            city_name: Nom de la ville (peut inclure le pays)
+            coordinates: Dict avec lat/lng (optionnel)
+            
+        Returns:
+            str: Nom du continent (Europe, America, Asia, Oceania, Africa, Antarctica)
+        """
+        city_lower = city_name.lower()
+        
+        # Mapping pays → continent
+        # Format: pays clé → continent
+        country_to_continent = {
+            # Europe
+            'france': 'Europe', 'paris': 'Europe', 'lyon': 'Europe', 'marseille': 'Europe',
+            'germany': 'Europe', 'berlin': 'Europe', 'munich': 'Europe', 'frankfurt': 'Europe',
+            'italy': 'Europe', 'rome': 'Europe', 'milan': 'Europe', 'venice': 'Europe',
+            'spain': 'Europe', 'madrid': 'Europe', 'barcelona': 'Europe', 'sevilla': 'Europe',
+            'uk': 'Europe', 'london': 'Europe', 'manchester': 'Europe', 'edinburgh': 'Europe',
+            'portugal': 'Europe', 'lisbon': 'Europe', 'porto': 'Europe',
+            'greece': 'Europe', 'athens': 'Europe', 'santorini': 'Europe',
+            'netherlands': 'Europe', 'amsterdam': 'Europe', 'rotterdam': 'Europe',
+            'belgium': 'Europe', 'brussels': 'Europe', 'bruges': 'Europe',
+            'switzerland': 'Europe', 'zurich': 'Europe', 'geneva': 'Europe',
+            'austria': 'Europe', 'vienna': 'Europe', 'salzburg': 'Europe',
+            'poland': 'Europe', 'warsaw': 'Europe', 'krakow': 'Europe',
+            'czech': 'Europe', 'prague': 'Europe',
+            'russia': 'Europe', 'moscow': 'Europe', 'st petersburg': 'Europe',
+            'sweden': 'Europe', 'stockholm': 'Europe',
+            'norway': 'Europe', 'oslo': 'Europe',
+            'denmark': 'Europe', 'copenhagen': 'Europe',
+            'finland': 'Europe', 'helsinki': 'Europe',
+            'ireland': 'Europe', 'dublin': 'Europe',
+            'croatia': 'Europe', 'zagreb': 'Europe', 'dubrovnik': 'Europe',
+            'hungary': 'Europe', 'budapest': 'Europe',
+            'romania': 'Europe', 'bucharest': 'Europe',
+            
+            # America (North + South)
+            'usa': 'America', 'new york': 'America', 'los angeles': 'America', 'chicago': 'America',
+            'san francisco': 'America', 'miami': 'America', 'boston': 'America', 'washington': 'America',
+            'canada': 'America', 'toronto': 'America', 'vancouver': 'America', 'montreal': 'America',
+            'mexico': 'America', 'mexico city': 'America', 'cancun': 'America',
+            'brazil': 'America', 'rio': 'America', 'sao paulo': 'America',
+            'argentina': 'America', 'buenos aires': 'America',
+            'chile': 'America', 'santiago': 'America',
+            'peru': 'America', 'lima': 'America', 'cusco': 'America',
+            'colombia': 'America', 'bogota': 'America', 'medellin': 'America',
+            'venezuela': 'America', 'caracas': 'America',
+            
+            # Asia
+            'china': 'Asia', 'beijing': 'Asia', 'shanghai': 'Asia', 'hong kong': 'Asia',
+            'japan': 'Asia', 'tokyo': 'Asia', 'kyoto': 'Asia', 'osaka': 'Asia',
+            'korea': 'Asia', 'seoul': 'Asia', 'busan': 'Asia',
+            'india': 'Asia', 'delhi': 'Asia', 'mumbai': 'Asia', 'bangalore': 'Asia',
+            'thailand': 'Asia', 'bangkok': 'Asia', 'phuket': 'Asia', 'chiang mai': 'Asia',
+            'vietnam': 'Asia', 'hanoi': 'Asia', 'ho chi minh': 'Asia', 'saigon': 'Asia',
+            'singapore': 'Asia',
+            'malaysia': 'Asia', 'kuala lumpur': 'Asia',
+            'indonesia': 'Asia', 'jakarta': 'Asia', 'bali': 'Asia',
+            'philippines': 'Asia', 'manila': 'Asia',
+            'taiwan': 'Asia', 'taipei': 'Asia',
+            'uae': 'Asia', 'dubai': 'Asia', 'abu dhabi': 'Asia',
+            'israel': 'Asia', 'tel aviv': 'Asia', 'jerusalem': 'Asia',
+            'turkey': 'Asia', 'istanbul': 'Asia', 'ankara': 'Asia',
+            'saudi': 'Asia', 'riyadh': 'Asia',
+            
+            # Oceania
+            'australia': 'Oceania', 'sydney': 'Oceania', 'melbourne': 'Oceania', 'brisbane': 'Oceania',
+            'new zealand': 'Oceania', 'auckland': 'Oceania', 'wellington': 'Oceania',
+            'fiji': 'Oceania',
+            
+            # Africa
+            'egypt': 'Africa', 'cairo': 'Africa',
+            'morocco': 'Africa', 'marrakech': 'Africa', 'casablanca': 'Africa',
+            'south africa': 'Africa', 'cape town': 'Africa', 'johannesburg': 'Africa',
+            'kenya': 'Africa', 'nairobi': 'Africa',
+            'tanzania': 'Africa',
+            'tunisia': 'Africa', 'tunis': 'Africa',
+            'algeria': 'Africa', 'algiers': 'Africa',
+        }
+        
+        # Recherche par nom de ville/pays
+        for keyword, continent in country_to_continent.items():
+            if keyword in city_lower:
+                logger.info(f"🌍 Detected continent: {continent} (from '{keyword}' in '{city_name}')")
+                return continent
+        
+        # Si coordonnées disponibles, détecter par lat/lng
+        if coordinates:
+            lat = coordinates.get('lat', 0)
+            lng = coordinates.get('lng', 0)
+            
+            # Règles approximatives par coordonnées
+            if -35 <= lat <= 72:
+                if -25 <= lng <= 45:
+                    return 'Europe'
+                elif 45 <= lng <= 180:
+                    return 'Asia'
+                elif -180 <= lng <= -35:
+                    return 'America'
+            elif -50 <= lat <= -10:
+                if 110 <= lng <= 180:
+                    return 'Oceania'
+                elif -25 <= lng <= 60:
+                    return 'Africa'
+                else:
+                    return 'America'
+            elif lat < -60:
+                return 'Antarctica'
+        
+        # Fallback : Europe par défaut (TTT est un site FR)
+        logger.warning(f"⚠️  Could not detect continent for '{city_name}', defaulting to Europe")
+        return 'Europe'
+    
+    def get_globe_video_url(self, continent: str) -> str:
+        """
+        Retourne l'URL Cloudinary de la vidéo du globe correspondant au continent
+        
+        Args:
+            continent: Nom du continent
+            
+        Returns:
+            str: URL Cloudinary de la vidéo
+        """
+        video_path = CONTINENT_GLOBE_VIDEOS.get(continent, CONTINENT_GLOBE_VIDEOS['Europe'])
+        
+        if self.cloudinary_enabled:
+            # Construire l'URL Cloudinary
+            cloud_name = cloudinary.config().cloud_name
+            return f"https://res.cloudinary.com/{cloud_name}/video/upload/{video_path}"
+        else:
+            # Fallback vers une vidéo générique si Cloudinary désactivé
+            return "https://res.cloudinary.com/demo/video/upload/earth_generic.mp4"
+    
     async def fetch_loading_photos(self, city_name: str, count: int = 10) -> list:
         """
         Récupère 10 photos d'ambiance validées pour l'écran de chargement
