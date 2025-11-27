@@ -137,9 +137,20 @@ const ImmersiveLoadingScreen = ({
     }
   ];
 
-  // Auto-scroll images
+  // Transition from video to photos after 8 seconds
   useEffect(() => {
-    if (images.length === 0) return;
+    if (globeVideoUrl) {
+      const videoTimer = setTimeout(() => {
+        setShowVideo(false);
+      }, 8000); // Show video for 8 seconds, then switch to photos
+      
+      return () => clearTimeout(videoTimer);
+    }
+  }, [globeVideoUrl]);
+
+  // Auto-scroll images (only when not showing video)
+  useEffect(() => {
+    if (images.length === 0 || showVideo) return;
 
     carouselInterval.current = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % images.length);
@@ -150,7 +161,7 @@ const ImmersiveLoadingScreen = ({
         clearInterval(carouselInterval.current);
       }
     };
-  }, [images]);
+  }, [images, showVideo]);
 
   // Rotate loading messages
   useEffect(() => {
