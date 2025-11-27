@@ -78,6 +78,14 @@ const ImmersiveLoadingScreen = ({
 
   // Fonction pour charger les vraies photos en arrière-plan
   const fetchRealPhotos = async (destination) => {
+    // Guard: ne charger qu'une seule fois
+    if (hasLoadedPhotos.current) {
+      console.log('⚠️ Photos already loaded, skipping fetch');
+      return;
+    }
+    
+    hasLoadedPhotos.current = true;
+    
     try {
       const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
       const language = localStorage.getItem('language') || 'fr';
@@ -105,12 +113,12 @@ const ImmersiveLoadingScreen = ({
         // Remplacer les images de fallback par les vraies photos
         setTimeout(() => {
           setImages(realImages);
-          console.log(`✅ Replaced with ${realImages.length} real photos`);
-        }, 3000); // Attendre 3 secondes pour laisser la vidéo jouer
+          console.log(`✅ Replaced with ${realImages.length} real photos for ${destination}`);
+        }, 5000); // Attendre 5 secondes (durée de la vidéo)
       }
     } catch (error) {
       console.error('Error fetching real photos:', error);
-      // Garder les images de fallback en cas d'erreur
+      hasLoadedPhotos.current = false; // Reset pour permettre un retry
     }
   };
 
