@@ -140,10 +140,9 @@ const ImmersiveLoadingScreen = ({
             setLoadingMessages(defaultLoadingMessages);
           }
           
-          console.log(`✅ Loaded ${fallbackImages.length} fallback photos + ${response.data.split_flap_messages?.length || 0} messages from Loading Intelligence`);
+          console.log(`✅ Loaded ${fallbackImages.length} photos from Loading Intelligence (city-specific cache)`);
           
-          // 🔄 CHARGER LES VRAIES PHOTOS EN ARRIÈRE-PLAN (pendant que la vidéo joue)
-          fetchRealPhotos(destination);
+          // Note : Plus besoin de fetchRealPhotos() car le backend retourne déjà les bonnes photos via le cache
         } else {
           // Si pas de photos du backend, utiliser un tableau vide
           console.warn('⚠️ No photos returned from backend');
