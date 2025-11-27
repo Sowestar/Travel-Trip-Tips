@@ -3,7 +3,7 @@ import requests
 
 def quick_backend_test():
     """Quick test of main backend endpoints"""
-    base_url = "https://tripsight.preview.emergentagent.com"
+    base_url = "https://travelai-14.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     tests = [
