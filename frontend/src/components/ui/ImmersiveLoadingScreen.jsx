@@ -190,16 +190,36 @@ const ImmersiveLoadingScreen = ({
 
   return (
     <div className="immersive-loading-container">
-      {/* Background Image with Blur */}
-      <div 
-        className="immersive-loading-background"
-        style={{
-          backgroundImage: `url(${currentImage.url})`,
-          backgroundColor: currentImage.color
-        }}
-      >
-        <div className="immersive-loading-overlay"></div>
-      </div>
+      {/* Globe Video Background (shown first 8 seconds) */}
+      {globeVideoUrl && showVideo && (
+        <div className="globe-video-container">
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="globe-video"
+            onLoadedData={() => console.log('✅ Globe video loaded and playing')}
+          >
+            <source src={globeVideoUrl} type="video/mp4" />
+          </video>
+          <div className="globe-video-overlay"></div>
+        </div>
+      )}
+
+      {/* Background Image with Blur (shown after video) */}
+      {(!showVideo || !globeVideoUrl) && (
+        <div 
+          className="immersive-loading-background"
+          style={{
+            backgroundImage: `url(${currentImage.url})`,
+            backgroundColor: currentImage.color
+          }}
+        >
+          <div className="immersive-loading-overlay"></div>
+        </div>
+      )}
 
       {/* Content */}
       <div className="immersive-loading-content">
