@@ -78,11 +78,10 @@ const ImmersiveLoadingScreen = ({
       console.log(`🔄 Fetching real photos for: ${destination}`);
       
       const response = await axios.get(
-        `${BACKEND_URL}/api/real-photos`,
+        `${BACKEND_URL}/api/loading-intelligence/photos`,
         {
           params: {
-            city: destination,
-            language: language
+            city: destination
           },
           timeout: 30000
         }
