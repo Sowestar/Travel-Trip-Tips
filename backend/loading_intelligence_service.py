@@ -617,7 +617,7 @@ class LoadingIntelligenceService:
         return {
             "city_name": city_name,
             "continent": continent,
-            "globe_video_url": globe_video_url,
+            "globe_video_url": video_url,
             "coordinates": {
                 "lat": coordinates['lat'],
                 "lng": coordinates['lng']
