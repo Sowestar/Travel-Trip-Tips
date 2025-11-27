@@ -550,8 +550,8 @@ class LoadingIntelligenceService:
         
         logger.info(f"📍 Continent detected: {continent} → Video: {globe_video_url}")
         
-        # Récupérer photos d'ambiance
-        photos = await self.fetch_loading_photos(city_name, count=10)
+        # Récupérer 7 photos d'ambiance (réduit pour performance)
+        photos = await self.fetch_loading_photos(city_name, count=7)
         
         # Générer messages split-flap
         split_flap_messages = self._generate_split_flap_messages(
