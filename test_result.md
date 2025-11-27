@@ -445,6 +445,18 @@
 
 
 ## frontend:
+  - task: "Loading Intelligence Feature - Critical Bug Fix Verification"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/ui/ImmersiveLoadingScreen.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "CRITICAL BUG FIX: User reported Loading Intelligence video loops 6 times and shows incorrect photos (New York photos for Dubai search). Applied fixes: 1) Added useRef guards (hasInitialized, hasLoadedPhotos) to prevent multiple API calls, 2) Fixed video playback logic to ensure video plays ONLY ONCE, 3) Fixed photo fetching to load city-specific photos after video plays. TESTING REQUIRED: Dubai search (video should play 1 time, photos should be Dubai-specific), Paris search verification, console logs analysis for specific patterns."
+
   - task: "TTT Community Blog - Navigation back and navbar visibility"
     implemented: true
     working: true
