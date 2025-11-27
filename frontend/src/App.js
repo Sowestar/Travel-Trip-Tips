@@ -3709,11 +3709,7 @@ const ResultsPage = () => {
   if (loading) {
     return (
       <>
-        {/* Carrousel de photos de destination pendant le chargement */}
-        <PhotoCarousel 
-          city={localStorage.getItem('triptease_destination') || destination}
-          isLoading={loading}
-        />
+        {/* ImmersiveLoadingScreen avec vidéo globe + photos */}
         <ImmersiveLoadingScreen 
           destination={localStorage.getItem('triptease_destination') || destination}
           progress={loadingProgress}
