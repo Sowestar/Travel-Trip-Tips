@@ -1411,3 +1411,66 @@
     - message: "🎉 COMPREHENSIVE BACKEND VERIFICATION COMPLETED - ALL CRITICAL SERVICES WORKING PERFECTLY! Final comprehensive testing after frontend design and translation improvements as requested in review (17/17 tests passed, 100% success rate): ✅ API FUNCTIONALITY CHECK (6/6): Credits System (10 TTT balance), Premium System (10 categories), Activities Generation (6 activities), Cultural Tips (Euro EUR, Français), Weather (15°C, 3-day forecast), Cost of Living (Index 100). ✅ TRANSLATION SUPPORT (4/4): All languages working perfectly - French (Aujourd'hui, Nuageux), English (Today, Cloudy), Spanish (Hoy, Nublado), German (Heute, Bewölkt). Backend properly handles language parameters (fr, en, es, de) for weather and cultural tips endpoints. ✅ PREMIUM FEATURES (3/3): Premium subscription creation (Monthly), Premium status verification (Active premium), Advanced search categories (3/3 core categories available). ✅ DATABASE OPERATIONS (4/4): Add/Get Favorites (1 favorite), Search History (1 entry), User Preferences (accessible). All user profiles, travel preferences, and search history properly saved and retrieved. ✅ CRITICAL INTEGRATIONS: Unsplash (6/6 activities with images), Google Places (predictions working), Emergent LLM (AI recommendations), all third-party services operational. CONCLUSION: All backend services are working correctly after the extensive frontend design and translation improvements. No critical failures detected. The frontend changes have not broken any backend functionality. All main endpoints (credits, premium, activities, cultural tips, weather, cost of living) are operational with proper translation support and database operations functioning correctly."
     - agent: "testing"
     - message: "🎉 DIRECT UNSPLASH TESTING COMPLETED - SYSTEM FULLY VALIDATED! Comprehensive testing of the DIRECT UNSPLASH system as requested in review with user API key vXUgRK_aBwljn2WHSbll0MM2K8ya2rOo97FYhE6xbOg. ALL 3 CRITICAL TESTS PASSED (100% success rate): ✅ TEST 1 - Frankfurt Images Réalistes: 83.3% realistic images (5/6 activities), exceeding 80% minimum requirement. Generated activities with proper categories (culture, gastronomie, nature) and realistic images for each type. Only 1 fallback image used when specific Unsplash query failed. ✅ TEST 2 - Paris Tour Eiffel: System functional, no Tour Eiffel activity generated (normal behavior for culture interests). ✅ TEST 3 - Backend Logs Verification: Complete DIRECT UNSPLASH system traces confirmed in logs: 🎯 DIRECT UNSPLASH for activity (6 occurrences), Clean: title cleaning working ('Visite du Städel Museum' → 'Städel Museum'), 🔍 Try 1: simple queries working ('Städel Museum Frankfurt'), ✅ Found: successful searches (5 occurrences), ✅ DIRECT UNSPLASH SUCCESS (5 occurrences). CRITICAL SUCCESS CRITERIA MET: ✅ User API key working correctly with Unsplash, ✅ Title cleaning functional (removes 'Visite de' etc.), ✅ Simple direct queries generated correctly, ✅ Realistic images with minimal fallbacks, ✅ ZERO tolerance for map/camera images achieved. CONCLUSION: DIRECT UNSPLASH system is fully operational and delivers the requested ULTRA-SIMPLE functionality with realistic, pertinent images as designed. System ready for production use."
+---
+## 🔧 LOADING INTELLIGENCE BUG FIX - ITERATION 1
+**Date:** $(date)
+**Agent:** E1 (Fork Agent)
+**Status:** TESTING REQUIRED
+
+### 🎯 Changes Made
+Fixed the "Loading Intelligence" video looping bug and incorrect photos issue in `ImmersiveLoadingScreen.jsx`:
+
+1. **Added useRef guards** to prevent multiple re-renders:
+   - `hasInitialized.current`: Ensures `fetchLoadingIntelligence` runs only once
+   - `hasLoadedPhotos.current`: Ensures `fetchRealPhotos` runs only once
+
+2. **Fixed video playback logic**:
+   - Removed redundant `useEffect` that was setting `showVideo` multiple times
+   - Added guard in `onLoadedData` to set `videoLoaded` only once
+   - Video timer now properly resets `videoLoaded` after playing
+   - Increased timer to 6 seconds to match user's requirement (5-6 seconds)
+
+3. **Fixed photo fetching**:
+   - Added guard to prevent `fetchRealPhotos` from being called multiple times
+   - Changed setTimeout delay from 3s to 5s to properly sync with video duration
+   - Photos now replace fallback images only after video has played
+
+### 🧪 Testing Requirements
+**CRITICAL: Frontend testing agent MUST verify:**
+
+1. **Video Playback Test (Dubai)**:
+   - [ ] Video plays EXACTLY ONCE (not 6 times)
+   - [ ] Video duration is approximately 5-6 seconds
+   - [ ] Video shows Asia continent animation for Dubai
+   - [ ] After video ends, photos carousel appears
+
+2. **Photo Relevance Test (Dubai)**:
+   - [ ] Photos displayed are Dubai-specific (Burj Khalifa, Dubai Marina, etc.)
+   - [ ] NO generic photos (mountains, New York streets, etc.)
+   - [ ] At least 5-7 Dubai-relevant photos in carousel
+   - [ ] Photos rotate every 3 seconds
+
+3. **Different City Test (Paris)**:
+   - [ ] Video plays EXACTLY ONCE
+   - [ ] Video shows Europe continent animation
+   - [ ] Photos are Paris-specific (Eiffel Tower, Louvre, etc.)
+
+### 📝 Test Instructions for Frontend Testing Agent
+Test the complete user flow:
+1. Navigate to homepage
+2. Search for "Dubai" in the destination input
+3. Trigger the loading screen
+4. Count how many times the video plays
+5. Verify that photos shown are Dubai-specific landmarks
+6. Repeat test with "Paris, France" to verify Europe continent video
+
+**Expected Result:**
+- Video plays ONCE (5-6 seconds)
+- Photos carousel shows city-specific images after video
+- No mixed or irrelevant photos
+
+**User's Bug Report:**
+"la video est passée au 6 fois, il y a eu uniquement 2 photos (1 montagne et 1 rue de new york)" for Dubai search
+
+**This fix should resolve:** Video playing 6 times → plays 1 time, Generic photos → city-specific photos
+
