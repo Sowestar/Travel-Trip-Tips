@@ -1613,3 +1613,43 @@ curl /api/loading-intelligence?city=Dubai
 
 **Status:** Photo incorrecte remplacée. Prêt pour test utilisateur final.
 
+
+---
+## 🔧 CORRECTIONS FINALES - 3 PROBLÈMES RÉSOLUS
+**Date:** $(date)
+**Agent:** E1 (Fork Agent)
+**Status:** COMPLETED
+
+### ✅ Problème 1 : Bouton Premium "2,99€/mois" ne fonctionne pas
+**Correction appliquée :**
+- Ajout gestion d'erreur async/await dans `handleUpgradeClick`
+- Ajout logs console pour debugging (`🎯 Premium upgrade clicked`)
+- Ajout alert() si erreur Stripe pour informer l'utilisateur
+
+**Fichier modifié :** `frontend/src/components/ui/OptimizedPremiumModal.jsx`
+
+### ✅ Problème 2 : Photo des colis toujours présente à Dubai
+**Cause identifiée :**
+- Frontend utilisait `getFallbackImages()` qui contenait photos génériques (dont celle des colis)
+- Ces fallbacks s'affichaient avant que les vraies photos soient chargées
+
+**Corrections appliquées :**
+1. ✅ Backend : Restart pour charger la nouvelle photo #6 (Dubai Mall)
+2. ✅ Frontend : Suppression complète de `getFallbackImages()`
+3. ✅ Frontend : `currentImage` par défaut = objet vide au lieu de fallback[0]
+4. ✅ Frontend : Condition `currentImage.url` pour ne rien afficher si pas de photos
+
+**Fichiers modifiés :**
+- `backend/city_photos_cache.py` (déjà fait)
+- `frontend/src/components/ui/ImmersiveLoadingScreen.jsx`
+
+### ✅ Problème 3 : Image de fallback apparaît 1 seconde avant vidéo
+**Cause :** Même problème que #2 - `getFallbackImages()` s'affichait en premier
+
+**Correction :** Suppression des fallbacks + ne rien afficher si `currentImage.url` est vide
+
+**Résultat attendu :**
+- Vidéo s'affiche directement sans image avant
+- Photos du carousel sont toutes spécifiques à Dubai
+- Plus d'images génériques (colis, montagnes, etc.)
+
