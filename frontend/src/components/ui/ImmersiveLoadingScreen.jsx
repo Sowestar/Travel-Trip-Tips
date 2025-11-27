@@ -257,7 +257,7 @@ const ImmersiveLoadingScreen = ({
     }
   }, [progress, onComplete]);
 
-  const currentImage = images[currentImageIndex] || getFallbackImages()[0];
+  const currentImage = images[currentImageIndex] || { url: '', alt: '', color: '#1a1a2e' };
 
   return (
     <div className="immersive-loading-container">
