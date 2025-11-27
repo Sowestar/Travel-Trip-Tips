@@ -261,7 +261,7 @@ const ImmersiveLoadingScreen = ({
 
   return (
     <div className="immersive-loading-container">
-      {/* Globe Video Background (shown for 5 seconds only) */}
+      {/* Globe Video Background (shown for 6 seconds only, plays ONCE) */}
       {globeVideoUrl && showVideo && (
         <div className="globe-video-container">
           <video
@@ -269,18 +269,23 @@ const ImmersiveLoadingScreen = ({
             autoPlay
             muted
             playsInline
+            preload="auto"
             className="globe-video"
             onLoadedData={() => {
-              console.log('✅ Globe video loaded and playing');
-              setVideoLoaded(true); // Démarrer le timer de 5s
+              if (!videoLoaded) {
+                console.log('✅ Globe video loaded and playing');
+                setVideoLoaded(true); // Démarrer le timer de 6s (UNE SEULE FOIS)
+              }
             }}
             onEnded={() => {
               console.log('🎬 Video ended naturally, switching to photos');
-              setShowVideo(false); // Passer aux photos quand vidéo termine
+              setShowVideo(false);
+              setVideoLoaded(false);
             }}
             onError={(e) => {
               console.error('❌ Error loading video:', e);
-              setShowVideo(false); // Passer aux photos si erreur
+              setShowVideo(false);
+              setVideoLoaded(false);
             }}
           >
             <source src={globeVideoUrl} type="video/mp4" />
