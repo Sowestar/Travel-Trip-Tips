@@ -1806,3 +1806,42 @@ curl /api/loading-intelligence?city=Dubai
 
 **Si la photo des colis apparaît encore après ces 4 étapes, c'est un cache CDN ou service worker.**
 
+
+---
+## 🔴 ROOT CAUSE FINALE IDENTIFIÉE - COMPOSANT NON AFFICHÉ
+**Date:** $(date)
+**Agent:** E1 (Fork Agent) + Frontend Testing Agent
+**Status:** CRITICAL ISSUE IDENTIFIED
+
+### 🎯 Découverte Majeure
+
+**Frontend Testing Agent a identifié le vrai problème :**
+- ❌ Le composant `ImmersiveLoadingScreen` n'est JAMAIS affiché dans le DOM
+- ✅ Backend API fonctionne parfaitement (retourne 7 photos Dubai correctes)
+- ✅ Composant est bien codé avec useRef guards corrects
+- ❌ **PROBLÈME : Le composant n'est jamais monté/rendu**
+
+**Analyse technique :**
+1. `ImmersiveLoadingScreen` s'affiche seulement si `loading === true` (ligne 3715 App.js)
+2. La state `loading` n'est jamais mis à `true` lors de la recherche Dubai
+3. Résultat : Le système Loading Intelligence est complètement bypassé
+4. L'utilisateur voit des photos par défaut/cache au lieu du système immersif
+
+**Pourquoi la photo des colis apparaît :**
+- Le système Loading Intelligence ne démarre jamais
+- Le frontend utilise probablement un autre système de chargement
+- Les photos affichées ne viennent pas de notre système
+
+**Pourquoi la vidéo ne joue pas :**
+- Le composant n'est jamais rendu dans le DOM
+- `setLoading(true)` n'est jamais appelé lors de la recherche
+
+### ⚠️ Action Requise
+
+Besoin de comprendre le flux complet:
+1. Où est le bouton/action qui déclenche la génération d'activités ?
+2. Quelle fonction est appelée quand l'utilisateur recherche "Dubai" ?
+3. Est-ce que `setLoading(true)` est censé être appelé ?
+
+**Hypothèse :** Il manque probablement un appel `setLoading(true)` dans le handler de recherche.
+
