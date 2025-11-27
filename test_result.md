@@ -1536,3 +1536,45 @@ Fixed AdSense JavaScript errors in console that were causing ad display issues:
 
 **Status:** AdSense errors are now properly handled and prevented.
 
+
+---
+## 🔧 PHOTOS DUBAI FIX + PREMIUM MODAL INVESTIGATION
+**Date:** $(date)
+**Agent:** E1 (Fork Agent)
+**Status:** COMPLETED + NEEDS USER VERIFICATION
+
+### ✅ Problème 1 CORRIGÉ : Photos incorrectes pour Dubai
+**Cause identifiée :** Le premier endpoint `/api/loading-intelligence` utilisait des photos de fallback génériques au lieu du cache pré-configuré.
+
+**Correction appliquée :**
+- Modifié `loading_intelligence_service.py` ligne 598-640
+- Fonction `get_city_data` maintenant vérifie d'abord `get_cached_photos(city_name)`
+- Si ville dans le cache (Dubai, Paris, Tokyo, etc.), utilise photos spécifiques
+- Sinon, fallback vers photos génériques
+
+**Résultat :**
+```bash
+# Test endpoint Dubai
+curl "http://0.0.0.0:8001/api/loading-intelligence?city=Dubai,%20UAE"
+✅ 7 photos Dubai spécifiques (Burj Khalifa, Dubai Marina, Burj Al Arab, etc.)
+```
+
+### ⚠️ Problème 2 : Modal Premium ne s'ouvre pas
+**Investigation effectuée :**
+1. ✅ Backend Stripe fonctionne : `/api/stripe/checkout` renvoie URL checkout
+2. ✅ Frontend code correct : Bouton Premium appelle `setShowPremiumModal(true)`  
+3. ✅ Composant `OptimizedPremiumModal` existe et bien configuré
+4. ✅ Handler `handlePremiumSubscribe` appelle `StripeService.createCheckoutSession`
+
+**Cause possible :**
+- Problème CSS z-index ou overlay qui cache le modal
+- Modal s'ouvre mais n'est pas visible à cause du styling
+- Test automatisé n'a pas pu cliquer sur le bouton (timeout)
+
+**Action requise :**
+Utilisateur doit tester manuellement :
+1. Cliquer sur bouton "👑 Premium" dans la barre de navigation en bas
+2. Vérifier si modal apparaît
+3. Si modal apparaît, cliquer sur "Passer en Premium" 
+4. Vérifier redirection vers Stripe checkout
+
