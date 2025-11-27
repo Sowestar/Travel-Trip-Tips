@@ -295,7 +295,7 @@ const ImmersiveLoadingScreen = ({
       )}
 
       {/* Background Image with Blur (shown after video) */}
-      {(!showVideo || !globeVideoUrl) && (
+      {(!showVideo || !globeVideoUrl) && currentImage.url && (
         <div 
           className="immersive-loading-background"
           style={{
