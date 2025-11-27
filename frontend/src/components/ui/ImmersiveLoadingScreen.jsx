@@ -42,53 +42,8 @@ const ImmersiveLoadingScreen = ({
     t('loading.personalizing_recommendations')
   ];
 
-  // Note: Fallback images supprimés - le backend fournit toujours des photos via le cache
-
-  // Fonction pour charger les vraies photos en arrière-plan
-  const fetchRealPhotos = async (destination) => {
-    // Guard: ne charger qu'une seule fois
-    if (hasLoadedPhotos.current) {
-      console.log('⚠️ Photos already loaded, skipping fetch');
-      return;
-    }
-    
-    hasLoadedPhotos.current = true;
-    
-    try {
-      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
-      const language = localStorage.getItem('language') || 'fr';
-      
-      console.log(`🔄 Fetching real photos for: ${destination}`);
-      
-      const response = await axios.get(
-        `${BACKEND_URL}/api/loading-intelligence/photos`,
-        {
-          params: {
-            city: destination
-          },
-          timeout: 30000
-        }
-      );
-
-      if (response.data && response.data.photos && response.data.photos.length > 0) {
-        const realImages = response.data.photos.map(img => ({
-          url: img.url,
-          alt: img.description || destination,
-          source: img.source,
-          color: '#1a1a2e'
-        }));
-        
-        // Remplacer les images de fallback par les vraies photos
-        setTimeout(() => {
-          setImages(realImages);
-          console.log(`✅ Replaced with ${realImages.length} real photos for ${destination}`);
-        }, 5000); // Attendre 5 secondes (durée de la vidéo)
-      }
-    } catch (error) {
-      console.error('Error fetching real photos:', error);
-      hasLoadedPhotos.current = false; // Reset pour permettre un retry
-    }
-  };
+  // Note: Le backend fournit maintenant toutes les photos via le cache pré-configuré
+  // Plus besoin de charger des photos supplémentaires en arrière-plan
 
   // Fetch destination images with validation from Loading Intelligence API
   useEffect(() => {
