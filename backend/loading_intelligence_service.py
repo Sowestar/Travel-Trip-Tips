@@ -604,6 +604,9 @@ class LoadingIntelligenceService:
         # Utiliser des photos de fallback statiques (RAPIDE - pas d'API externe)
         photos = self._get_fallback_photos()
         
+        # Coordonnées par défaut (Paris) - pas de requête API pour la vitesse
+        coordinates = {"lat": 48.8566, "lng": 2.3522, "display_name": city_name}
+        
         # Générer messages split-flap
         split_flap_messages = self._generate_split_flap_messages(
             city_name, 
