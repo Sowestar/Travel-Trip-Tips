@@ -347,10 +347,11 @@ class LoadingIntelligenceService:
                     if len(validated_photos) >= count:
                         break
                     
-                    # Valider la photo
+                    # Valider la photo avec le nom de ville
                     validation = LoadingPhotoValidator.validate_loading_photo(
                         photo.get('description', ''),
-                        photo.get('title', city_name)
+                        photo.get('title', ''),
+                        city_name
                     )
                     
                     if validation['valid']:
