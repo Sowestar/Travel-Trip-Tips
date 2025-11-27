@@ -131,7 +131,7 @@ class LoadingPhotoValidator:
     def build_loading_query(cls, city_name: str) -> list:
         """
         Construit des requêtes optimisées pour Unsplash/Pexels
-        pour l'écran de chargement
+        pour l'écran de chargement - TRÈS spécifiques à la ville
         
         Args:
             city_name: Nom de la ville
@@ -139,17 +139,20 @@ class LoadingPhotoValidator:
         Returns:
             list: Liste de requêtes de recherche
         """
+        # Nettoyer le nom de ville (enlever le pays si présent)
+        city_clean = city_name.split(',')[0].strip()
+        
         queries = [
-            f"{city_name} skyline",
-            f"{city_name} cityscape",
-            f"{city_name} architecture",
-            f"{city_name} landmark",
-            f"{city_name} aerial view",
-            f"{city_name} panorama",
-            f"{city_name} street view",
-            f"{city_name} monument",
-            f"{city_name} sunset",
-            f"{city_name} night view"
+            f"{city_clean} skyline iconic",
+            f"{city_clean} famous landmark",
+            f"{city_clean} cityscape downtown",
+            f"{city_clean} architecture famous building",
+            f"{city_clean} aerial view city",
+            f"{city_clean} panorama iconic",
+            f"{city_clean} famous monument",
+            f"{city_clean} sunset skyline",
+            f"{city_clean} night illuminated",
+            f"{city_clean} city center"
         ]
         
         return queries
