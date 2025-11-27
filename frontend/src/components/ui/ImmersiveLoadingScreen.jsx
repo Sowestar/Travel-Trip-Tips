@@ -223,7 +223,14 @@ const ImmersiveLoadingScreen = ({
             loop
             playsInline
             className="globe-video"
-            onLoadedData={() => console.log('✅ Globe video loaded and playing')}
+            onLoadedData={() => {
+              console.log('✅ Globe video loaded and playing');
+              setVideoLoaded(true); // Démarrer le timer maintenant
+            }}
+            onError={(e) => {
+              console.error('❌ Error loading video:', e);
+              setShowVideo(false); // Passer aux photos si erreur
+            }}
           >
             <source src={globeVideoUrl} type="video/mp4" />
           </video>
