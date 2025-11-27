@@ -418,7 +418,7 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
       const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
       
       // Redirect to Stripe Checkout
-      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      StripeService.redirectToCheckout(checkoutData.checkout_url);
       
       onClose();
     } catch (error) {
@@ -529,7 +529,7 @@ const PremiumPricingModal = ({ isOpen, onClose, onUpgrade, userSession }) => {
                   try {
                     const packageType = plan.type === 'monthly' ? 'premium_monthly' : 'premium_yearly';
                     const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
-                    await StripeService.redirectToCheckout(checkoutData.checkout_url);
+                    StripeService.redirectToCheckout(checkoutData.checkout_url);
                   } catch (error) {
                     console.error('Error subscribing to premium:', error);
                     toast.error('Erreur lors de l\'abonnement Premium');
@@ -617,7 +617,7 @@ const UniversalHeader = ({ userSession }) => {
     try {
       const packageType = type === 'monthly' ? 'premium_monthly' : 'premium_yearly';
       const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
-      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      StripeService.redirectToCheckout(checkoutData.checkout_url);
       setShowPremiumModal(false);
     } catch (error) {
       console.error('Error subscribing to premium:', error);
@@ -765,7 +765,7 @@ const EnhancedTTTShopModal = ({ isOpen, onClose, userSession }) => {
       }
       
       const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
-      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      StripeService.redirectToCheckout(checkoutData.checkout_url);
       
     } catch (error) {
       console.error('Error purchasing TTT:', error);
@@ -1278,7 +1278,7 @@ const TTTShopModal = ({ isOpen, onClose, userSession }) => {
       const checkoutData = await StripeService.createCheckoutSession(packageType, userSession);
       
       // Redirect to Stripe Checkout
-      await StripeService.redirectToCheckout(checkoutData.checkout_url);
+      StripeService.redirectToCheckout(checkoutData.checkout_url);
       
     } catch (error) {
       console.error('Error purchasing TTT:', error);
