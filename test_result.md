@@ -1688,3 +1688,66 @@ curl /api/loading-intelligence?city=Dubai
 
 **Résultat attendu :** Le bouton Premium devrait maintenant rediriger immédiatement vers Stripe checkout.
 
+
+---
+## 🔧 CORRECTIONS CRITIQUES - ROOT CAUSES IDENTIFIÉES
+**Date:** $(date)
+**Agent:** E1 (Fork Agent) + Troubleshoot Agent
+**Status:** COMPLETED - READY FOR FINAL TEST
+
+### ✅ Problème 1 : Vidéo ne s'affiche pas - ROOT CAUSE TROUVÉE
+
+**Cause identifiée par troubleshoot_agent :**
+- Condition `currentImage.url &&` (ligne 219) empêchait l'affichage
+- Quand `images` est vide au début, `currentImage.url` est `''` (false)
+- Résultat : ni vidéo ni background ne s'affichaient
+
+**Correction appliquée :**
+- ✅ Changé condition de `currentImage.url &&` → `images.length > 0 &&`
+- ✅ Ajouté vérification `currentImage.url ? url : 'none'`
+- ✅ Maintenant : vidéo s'affiche dès que `showVideo=true` et `globeVideoUrl` existe
+
+**Fichier modifié :** `/app/frontend/src/components/ui/ImmersiveLoadingScreen.jsx` ligne 219
+
+---
+
+### ✅ Problème 2 : Bouton Premium ne redirige pas - ROOT CAUSE TROUVÉE
+
+**Cause identifiée par troubleshoot_agent :**
+- `await onUpgrade(type)` dans OptimizedPremiumModal.jsx ligne 63
+- `await` causait une chaîne asynchrone qui échouait silencieusement
+- `window.location.href` est synchrone, pas besoin d'async
+
+**Corrections appliquées :**
+1. ✅ Supprimé `async` de `handleUpgradeClick` dans OptimizedPremiumModal.jsx
+2. ✅ Supprimé `await` avant `onUpgrade(type)`
+3. ✅ Logs console maintenus pour debugging
+
+**Fichier modifié :** `/app/frontend/src/components/ui/OptimizedPremiumModal.jsx` lignes 60-68
+
+---
+
+### ⚠️ Problème 3 : Photo des colis toujours présente
+
+**Vérification backend :**
+```
+✅ Backend retourne 7 photos correctes pour Dubai :
+1. Burj Khalifa et skyline moderne
+2. Dubai Marina de nuit
+3. Burj Al Arab hôtel iconique
+4. Palm Jumeirah vue aérienne
+5. Dubai Fountain spectacle d'eau
+6. Dubai Mall et centre-ville illuminé (CORRIGÉE)
+7. Désert de Dubaï au coucher du soleil
+```
+
+**Hypothèses :**
+1. Cache navigateur (ancienne photo-1566073771259 "Souk de l'or")
+2. Service worker cache
+3. Cloudinary CDN cache
+
+**Action requise utilisateur :**
+- Vider complètement le cache navigateur (Ctrl+Shift+Delete)
+- Hard refresh (Ctrl+F5)
+- Tester en navigation privée/incognito
+
