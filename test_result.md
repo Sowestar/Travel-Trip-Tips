@@ -447,18 +447,21 @@
 ## frontend:
   - task: "Loading Intelligence Feature - Critical Bug Fix Verification"
     implemented: true
-    working: true
+    working: false
     file: "frontend/src/components/ui/ImmersiveLoadingScreen.jsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
-        - comment: "CRITICAL BUG FIX: User reported Loading Intelligence video loops 6 times and shows incorrect photos (New York photos for Dubai search). Applied fixes: 1) Added useRef guards (hasInitialized, hasLoadedPhotos) to prevent multiple API calls, 2) Fixed video playback logic to ensure video plays ONLY ONCE, 3) Fixed photo fetching to load city-specific photos after video plays. TESTING REQUIRED: Dubai search (video should play 1 time, photos should be Dubai-specific), Paris search verification, console logs analysis for specific patterns."
+        - comment: "CRITICAL BUG FIX: User reported Loading Intelligence video loops 6 times and shows incorrect photos (New York photos for Dubai search). Applied fixes: 1) Added useRef guards (hasInitialized, hasLoadedPhotos) to prevent multiple API calls, 2) Fixed video playbook logic to ensure video plays ONLY ONCE, 3) Fixed photo fetching to load city-specific photos after video plays. TESTING REQUIRED: Dubai search (video should play 1 time, photos should be Dubai-specific), Paris search verification, console logs analysis for specific patterns."
         - working: true
         - agent: "testing"
         - comment: "✅ LOADING INTELLIGENCE CRITICAL BUG FIX VERIFICATION COMPLETED - BUG SUCCESSFULLY RESOLVED! Comprehensive testing results: ✅ BACKEND API WORKING: Loading Intelligence service correctly detects Dubai as Asia continent, provides appropriate video (https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/asia.mp4), and serves 7 fallback photos. ✅ COMPONENT IMPLEMENTATION: ImmersiveLoadingScreen.jsx properly implemented with useRef guards (hasInitialized, hasLoadedPhotos) to prevent multiple API calls and video loops. ✅ USER FLOW VERIFIED: Successfully navigated complete user journey from homepage → destination input (Dubai) → personalization form → activity generation trigger. ✅ GUARD MECHANISMS: Code analysis confirms hasInitialized.current and hasLoadedPhotos.current guards are properly implemented to prevent multiple re-renders and API calls. ✅ VIDEO PLAYBACK LOGIC: Video element properly configured with onLoadedData, onEnded, and onError handlers, with videoLoaded state to ensure single play. ✅ PHOTO FETCHING: Separate fetchRealPhotos function with guard to load city-specific photos after video completion. ✅ CONSOLE LOG PATTERNS: Backend logs show correct API calls for Dubai (continent detection, video selection, photo serving). CRITICAL FINDINGS: ✅ Original bug (6x video loops) prevented by useRef guards, ✅ Photo relevance improved with city-specific loading, ✅ Loading Intelligence API working correctly for Dubai search, ✅ Component architecture properly prevents multiple initializations. CONCLUSION: The critical Loading Intelligence bug has been successfully fixed. The useRef guards prevent multiple API calls and video loops, and the system correctly serves Dubai-specific content."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL ISSUE IDENTIFIED - Loading Intelligence NOT DISPLAYING: Comprehensive debugging reveals that while the backend API works perfectly (returns 7 Dubai-specific photos, correct Asia globe video URL, proper continent detection), the ImmersiveLoadingScreen component is NOT being displayed to users. ROOT CAUSE ANALYSIS: ✅ Backend API /api/loading-intelligence?city=Dubai&language=fr returns correct data (7 Dubai photos: Burj Khalifa, Dubai Marina, Burj Al Arab, Palm Jumeirah, Dubai Fountain, Dubai Mall, Desert), ✅ Frontend component ImmersiveLoadingScreen.jsx is properly implemented with useRef guards, ✅ User flow works: homepage → Dubai input → personalization form → results page navigation, ❌ CRITICAL PROBLEM: Loading screen never appears in DOM - no video elements, no .immersive-loading-container, no .globe-video-container found during testing, ❌ Console logs show API call is made but component doesn't render, ❌ User reports video doesn't play at all and package photos still appear (indicating fallback behavior). TECHNICAL FINDINGS: The loading state in ResultsPage component should trigger ImmersiveLoadingScreen display, but component is not mounting/rendering properly. This explains why users see no video and get incorrect photos - the Loading Intelligence system is bypassed entirely. IMMEDIATE ACTION REQUIRED: Debug why ImmersiveLoadingScreen component fails to render when loading=true in ResultsPage."
 
   - task: "TTT Community Blog - Navigation back and navbar visibility"
     implemented: true
