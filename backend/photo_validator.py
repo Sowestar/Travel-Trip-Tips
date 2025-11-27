@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 class LoadingPhotoValidator:
     """Validateur ultra-strict pour photos d'ambiance de l'écran de chargement"""
     
-    # Mots-clés INTERDITS (visages humains, animaux domestiques)
+    # Mots-clés INTERDITS (visages humains, animaux domestiques, images génériques)
     FORBIDDEN_KEYWORDS = [
         # Visages humains
         "portrait", "face", "person", "people", "human", "selfie", "woman", "man", 
@@ -23,7 +23,11 @@ class LoadingPhotoValidator:
         
         # Contenus non pertinents
         "food close-up", "dish", "plate", "restaurant interior", "shop window",
-        "indoor selfie", "gym", "office"
+        "indoor selfie", "gym", "office",
+        
+        # Images trop génériques (ajout pour plus de spécificité)
+        "coffee cup", "notebook", "desk", "laptop", "smartphone", "generic background",
+        "stock photo", "business", "meeting", "indoor", "room interior"
     ]
     
     # Mots-clés AUTORISÉS (paysages, architecture, monuments)
