@@ -199,14 +199,14 @@ const ImmersiveLoadingScreen = ({
     }
   }, [globeVideoUrl]);
 
-  // Timer de 6 secondes - NE DÉMARRE QUE quand la vidéo est chargée et en lecture
+  // Timer de 5 secondes - NE DÉMARRE QUE quand la vidéo est chargée et en lecture
   useEffect(() => {
     if (videoLoaded) {
-      console.log('🎬 Video is loaded and playing, starting 6-second timer...');
+      console.log('🎬 Video is loaded and playing, starting 5-second timer...');
       const videoTimer = setTimeout(() => {
-        console.log('⏰ 6 seconds elapsed, switching to photos');
+        console.log('⏰ 5 seconds elapsed, switching to photos');
         setShowVideo(false);
-      }, 6000); // Réduit de 8s à 6s
+      }, 5000); // Réduit à 5s pour transition plus rapide
       
       return () => clearTimeout(videoTimer);
     }
