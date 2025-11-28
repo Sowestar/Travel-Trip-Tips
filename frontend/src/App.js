@@ -3528,79 +3528,199 @@ const ResultsPage = () => {
       // Get search type from localStorage (default to "simple")
       const searchType = localStorage.getItem('search_type') || 'simple';
       
-      const response = await axios.post(`${API}/generate-activities`, {
-        destination,
-        search_type: searchType,
-        profile: {
-          ...profile,
-          language: i18n.language, // Ajouter la langue de l'utilisateur
-          force_fresh: true,
-          timestamp: Date.now()
+      // 🚀 USE STREAMING API for better UX
+      const USE_STREAMING = true;
+      
+      if (USE_STREAMING) {
+        // STREAMING VERSION - Activities arrive progressively
+        const activitiesData = [];
+        let streamComplete = false;
+        
+        try {
+          const response = await fetch(`${API}/generate-activities-stream`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              destination,
+              search_type: searchType,
+              profile: {
+                ...profile,
+                language: i18n.language,
+                force_fresh: true,
+                timestamp: Date.now()
+              }
+            })
+          });
+          
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+          
+          while (true) {
+            const { done, value } = await reader.read();
+            
+            if (done) {
+              streamComplete = true;
+              break;
+            }
+            
+            // Decode chunk and add to buffer
+            buffer += decoder.decode(value, { stream: true });
+            
+            // Process complete lines (NDJSON format)
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || ''; // Keep incomplete line in buffer
+            
+            for (const line of lines) {
+              if (!line.trim()) continue;
+              
+              try {
+                const data = JSON.parse(line);
+                
+                if (data.type === 'status') {
+                  // Update progress
+                  setLoadingProgress(data.progress);
+                  setLoadingMessage(data.message);
+                  console.log(`📊 ${data.message} (${data.progress}%)`);
+                  
+                } else if (data.type === 'activity') {
+                  // New activity received - display immediately!
+                  activitiesData.push(data.activity);
+                  console.log(`✅ Received activity ${data.index + 1}: ${data.activity.title}`);
+                  
+                  // Update displayed activities in real-time
+                  activities.current = [...activitiesData];
+                  setDisplayedActivities([...activitiesData]);
+                  
+                  // Update map center with first activity
+                  if (activitiesData.length === 1 && data.activity.coordinates) {
+                    setMapCenter(data.activity.coordinates);
+                  }
+                  
+                  // Update progress
+                  setLoadingProgress(data.progress);
+                  
+                } else if (data.type === 'complete') {
+                  // Stream complete
+                  console.log(`🎉 ${data.message} - Total: ${data.total_activities} activities`);
+                  setLoadingProgress(100);
+                  setLoadingMessage(data.message);
+                  streamComplete = true;
+                  
+                } else if (data.type === 'error') {
+                  // Handle errors
+                  console.error('❌ Stream error:', data);
+                  
+                  if (data.error === 'insufficient_ttt') {
+                    toast.error(`${t('insufficient_ttt')} - ${t('ttt_needed', { count: data.ttt_needed })}`);
+                    setTimeout(() => {
+                      setShowPremiumModal(true);
+                    }, 1000);
+                  } else {
+                    toast.error(data.message || 'Erreur lors de la génération');
+                  }
+                  break;
+                }
+                
+              } catch (parseError) {
+                console.error('❌ Error parsing stream line:', parseError, line);
+              }
+            }
+          }
+          
+          clearInterval(progressInterval);
+          
+          const endTime = Date.now();
+          const totalTime = (endTime - startTime) / 1000;
+          
+          console.log(`⚡ STREAMING PERFORMANCE: ${activitiesData.length} activities streamed in ${totalTime.toFixed(2)}s`);
+          
+          // 💾 CACHE: Save activities
+          try {
+            localStorage.setItem('cached_activities', JSON.stringify(activitiesData));
+            localStorage.setItem('cache_timestamp', Date.now().toString());
+            localStorage.setItem('cache_destination', destination);
+            localStorage.setItem('cache_language', i18n.language);
+            localStorage.setItem('cache_profile', profileStr);
+            console.log(`💾 Activities cached successfully (${activitiesData.length} activities)`);
+          } catch (error) {
+            console.error('❌ Error caching activities:', error);
+          }
+          
+          // Success message
+          if (streamComplete && activitiesData.length > 0) {
+            toast.success(`🎉 ${activitiesData.length} activités générées en ${totalTime.toFixed(1)}s !`);
+          }
+          
+        } catch (streamError) {
+          console.error('❌ Streaming error:', streamError);
+          clearInterval(progressInterval);
+          throw streamError;
         }
-      });
-      
-      clearInterval(progressInterval);
-      setLoadingProgress(80);
-      setLoadingMessage('🖼️ Optimisation des images...');
-      
-      const activitiesData = response.data.activities || [];
-      const endTime = Date.now();
-      const totalTime = (endTime - startTime) / 1000;
-      
-      console.log(`⚡ PERFORMANCE: Activities generated in ${totalTime.toFixed(2)}s`);
-      console.log('✅ Activities loaded:', activitiesData.length, 'activities');
-      
-      // Log détaillé des améliorations d'images
-      let unsplashCount = 0;
-      let cacheBustCount = 0;
-      
-      activitiesData.forEach((activity, index) => {
-        const isUnsplash = activity.image_url.includes('unsplash.com');
-        const hasCacheBust = activity.image_url.includes('v=') || activity.image_url.includes('cb=');
         
-        if (isUnsplash) unsplashCount++;
-        if (hasCacheBust) cacheBustCount++;
+      } else {
+        // FALLBACK: Original non-streaming version
+        const response = await axios.post(`${API}/generate-activities`, {
+          destination,
+          search_type: searchType,
+          profile: {
+            ...profile,
+            language: i18n.language,
+            force_fresh: true,
+            timestamp: Date.now()
+          }
+        });
         
-        console.log(`🖼️ Activity ${index + 1}: "${activity.title}"`);
-        console.log(`   Image: ${activity.image_url.substring(0, 80)}...`);
-        console.log(`   Unsplash: ${isUnsplash ? '✅' : '❌'} | Cache-bust: ${hasCacheBust ? '✅' : '❌'}`);
-      });
-      
-      console.log(`📊 Image Quality: ${unsplashCount}/${activitiesData.length} Unsplash, ${cacheBustCount}/${activitiesData.length} cache-bust`);
-      
-      setLoadingProgress(100);
-      setLoadingMessage(`✅ ${t('activities_ready')}`);
-      
-      // 🚀 OPTIMISATION UX : Affichage progressif des activités
-      activities.current = activitiesData;
-      
-      // Afficher les activités une par une pour un effet visuel fluide
-      for (let i = 0; i <= activitiesData.length; i++) {
+        clearInterval(progressInterval);
+        setLoadingProgress(80);
+        setLoadingMessage('🖼️ Optimisation des images...');
+        
+        const activitiesData = response.data.activities || [];
+        const endTime = Date.now();
+        const totalTime = (endTime - startTime) / 1000;
+        
+        console.log(`⚡ PERFORMANCE: Activities generated in ${totalTime.toFixed(2)}s`);
+        console.log('✅ Activities loaded:', activitiesData.length, 'activities');
+        
+        setLoadingProgress(100);
+        setLoadingMessage(`✅ ${t('activities_ready')}`);
+        
+        // Display activities progressively
+        activities.current = activitiesData;
+        
+        for (let i = 0; i <= activitiesData.length; i++) {
+          setTimeout(() => {
+            setDisplayedActivities(activitiesData.slice(0, i));
+          }, i * 100);
+        }
+        
+        if (activitiesData.length > 0 && activitiesData[0].coordinates) {
+          setMapCenter(activitiesData[0].coordinates);
+        }
+        
+        // Cache activities
+        try {
+          localStorage.setItem('cached_activities', JSON.stringify(activitiesData));
+          localStorage.setItem('cache_timestamp', Date.now().toString());
+          localStorage.setItem('cache_destination', destination);
+          localStorage.setItem('cache_language', i18n.language);
+          localStorage.setItem('cache_profile', profileStr);
+          console.log(`💾 Activities cached successfully (language: ${i18n.language})`);
+        } catch (error) {
+          console.error('❌ Error caching activities:', error);
+        }
+        
+        // Success message
         setTimeout(() => {
-          setDisplayedActivities(activitiesData.slice(0, i));
-        }, i * 100); // 100ms entre chaque activité
+          toast.success(`🎉 ${activitiesData.length} activités générées en ${totalTime.toFixed(1)}s !`);
+        }, activitiesData.length * 100 + 500);
       }
-      
-      if (activitiesData.length > 0 && activitiesData[0].coordinates) {
-        setMapCenter(activitiesData[0].coordinates);
-      }
-      
-      // 💾 CACHE: Sauvegarder les activités pour retour rapide
-      try {
-        localStorage.setItem('cached_activities', JSON.stringify(activitiesData));
-        localStorage.setItem('cache_timestamp', Date.now().toString());
-        localStorage.setItem('cache_destination', destination);
-        localStorage.setItem('cache_language', i18n.language); // Sauvegarder la langue
-        localStorage.setItem('cache_profile', profileStr); // NOUVEAU : Sauvegarder le profil
-        console.log(`💾 Activities cached successfully (language: ${i18n.language})`);
-      } catch (error) {
-        console.error('❌ Error caching activities:', error);
-      }
-      
-      // Afficher le message de succès performance
-      setTimeout(() => {
-        toast.success(`🎉 ${activitiesData.length} activités générées en ${totalTime.toFixed(1)}s !`);
-      }, activitiesData.length * 100 + 500);
       
     } catch (error) {
       console.error('❌ Error loading optimized activities:', error);
