@@ -1276,7 +1276,7 @@
 
 ## test_plan:
   current_focus:
-    - "Loading Intelligence Feature - Critical Bug Fix Verification"
+    - "Cairo Corrections Testing - Loading Intelligence and Activity Images"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
