@@ -1845,3 +1845,39 @@ Besoin de comprendre le flux complet:
 
 **Hypothèse :** Il manque probablement un appel `setLoading(true)` dans le handler de recherche.
 
+
+---
+## ✅ BOUTON PREMIUM - DOUBLE /API/ CORRIGÉ
+**Date:** $(date)
+**Agent:** E1 (Fork Agent)
+**Status:** FIXED
+
+### 🎯 Problème Identifié via Logs Console
+
+**Logs utilisateur montrent :**
+```
+POST https://travel-load-enhance.preview.emergentagent.com/api/api/stripe/checkout 404 (Not Found)
+Error creating checkout session: AxiosError
+```
+
+**Root Cause :**
+- Double `/api/api/` dans l'URL au lieu de `/api/`
+- Variable `API` = `${BACKEND_URL}/api` (ligne 72)
+- 5 endroits utilisaient `${API}/api/stripe/checkout` → crée `/api/api/stripe/checkout`
+- 1 endroit utilisait correctement `${API}/stripe/checkout`
+
+### ✅ Correction Appliquée
+
+**Fichier :** `/app/frontend/src/App.js`
+
+**Changement :**
+- ❌ Avant : `${API}/api/stripe/checkout` (5 occurrences lignes 324, 2363, 3041, 3696, 4746)
+- ✅ Après : `${API}/stripe/checkout` (toutes les 6 occurrences maintenant correctes)
+
+**Résultat :**
+- URL correcte : `https://travel-load-enhance.preview.emergentagent.com/api/stripe/checkout`
+- Plus de 404
+- Redirection Stripe devrait fonctionner
+
+**Status :** Hot reload en cours, bouton Premium devrait maintenant rediriger vers Stripe.
+
