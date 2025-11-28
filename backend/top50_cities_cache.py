@@ -300,6 +300,86 @@ TOP50_PHOTOS_CACHE = {
 }
 
 
+    "Milan": [
+        {"url": "https://images.unsplash.com/photo-1543487945-139481f73d3b?w=1200&q=80", "description": "Duomo de Milan cathédrale gothique"},
+        {"url": "https://images.unsplash.com/photo-1568849676085-51415703900f?w=1200&q=80", "description": "Galleria Vittorio Emanuele II arcade"},
+        {"url": "https://images.unsplash.com/photo-1596699778577-73153ec43579?w=1200&q=80", "description": "Château Sforza forteresse"},
+        {"url": "https://images.unsplash.com/photo-1565008576549-57569a49371d?w=1200&q=80", "description": "La Scala opéra célèbre"},
+        {"url": "https://images.unsplash.com/photo-1513581166391-887a96ddeafd?w=1200&q=80", "description": "Navigli canaux pittoresques"},
+        {"url": "https://images.unsplash.com/photo-1531846749798-b0c7e5b2ce09?w=1200&q=80", "description": "Brera quartier artistique"},
+        {"url": "https://images.unsplash.com/photo-1546274112-ebd2eb43e66a?w=1200&q=80", "description": "Fashion district boutiques luxe"}
+    ],
+
+    "Munich": [
+        {"url": "https://images.unsplash.com/photo-1595867818082-083862f3d630?w=1200&q=80", "description": "Marienplatz nouvelle mairie gothique"},
+        {"url": "https://images.unsplash.com/photo-1563225409-127c18758bd5?w=1200&q=80", "description": "Hofbräuhaus brasserie historique"},
+        {"url": "https://images.unsplash.com/photo-1612191796143-c13c6f2db8d6?w=1200&q=80", "description": "Jardin anglais surf rivière"},
+        {"url": "https://images.unsplash.com/photo-1611670411340-39c47bb0981e?w=1200&q=80", "description": "Nymphenburg palais baroque"},
+        {"url": "https://images.unsplash.com/photo-1556636823-23d5d14a6cd7?w=1200&q=80", "description": "Allianz Arena stade futuriste"},
+        {"url": "https://images.unsplash.com/photo-1577986426139-19cb5f6f51f4?w=1200&q=80", "description": "Viktualienmarkt marché animé"},
+        {"url": "https://images.unsplash.com/photo-1591623293485-d83bcbb4c062?w=1200&q=80", "description": "Oktoberfest tentes bière tradition"}
+    ],
+
+    "Delhi": [
+        {"url": "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1200&q=80", "description": "India Gate monument commémoratif"},
+        {"url": "https://images.unsplash.com/photo-1597227772957-85d0288b9bb7?w=1200&q=80", "description": "Lotus Temple architecture moderne"},
+        {"url": "https://images.unsplash.com/photo-1580481072645-022f9a6dbf27?w=1200&q=80", "description": "Red Fort forteresse rouge"},
+        {"url": "https://images.unsplash.com/photo-1587372419628-4f7fa6d5f0b7?w=1200&q=80", "description": "Jama Masjid grande mosquée"},
+        {"url": "https://images.unsplash.com/photo-1534695513-63901ebb49c4?w=1200&q=80", "description": "Qutub Minar tour historique"},
+        {"url": "https://images.unsplash.com/photo-1569053315402-ee54c2e4b9e1?w=1200&q=80", "description": "Chandni Chowk marché traditionnel"},
+        {"url": "https://images.unsplash.com/photo-1573167243872-43c6433b9d40?w=1200&q=80", "description": "Humayun Tomb jardin moghol"}
+    ],
+
+    "Kuala Lumpur": [
+        {"url": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=1200&q=80", "description": "Petronas Towers jumelles iconiques"},
+        {"url": "https://images.unsplash.com/photo-1508062878650-88b52897f298?w=1200&q=80", "description": "Batu Caves temple hindou escaliers"},
+        {"url": "https://images.unsplash.com/photo-1580313870202-12eade0bd4b7?w=1200&q=80", "description": "KL Tower observation panoramique"},
+        {"url": "https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?w=1200&q=80", "description": "Merdeka Square historique"},
+        {"url": "https://images.unsplash.com/photo-1560895162-05c2c3c5e2e7?w=1200&q=80", "description": "Chinatown Petaling Street marché"},
+        {"url": "https://images.unsplash.com/photo-1591159468367-9434607c3f59?w=1200&q=80", "description": "KLCC Park fontaines modernes"},
+        {"url": "https://images.unsplash.com/photo-1559663155-f5c5076365f8?w=1200&q=80", "description": "Jalan Alor food street nocturne"}
+    ],
+
+    "Toronto": [
+        {"url": "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=1200&q=80", "description": "CN Tower tour emblématique"},
+        {"url": "https://images.unsplash.com/photo-1567157419929-3ba95986fb88?w=1200&q=80", "description": "Toronto Skyline depuis lac Ontario"},
+        {"url": "https://images.unsplash.com/photo-1559564484-e48fc6e0cf64?w=1200&q=80", "description": "Distillery District briques victoriennes"},
+        {"url": "https://images.unsplash.com/photo-1568619596829-3f8771b3154f?w=1200&q=80", "description": "Casa Loma château néo-gothique"},
+        {"url": "https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=1200&q=80", "description": "St Lawrence Market food hall"},
+        {"url": "https://images.unsplash.com/photo-1547581683-dea0fbf5bc80?w=1200&q=80", "description": "Harbourfront waterfront promenade"},
+        {"url": "https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?w=1200&q=80", "description": "Graffiti Alley street art coloré"}
+    ],
+
+    "Copenhagen": [
+        {"url": "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?w=1200&q=80", "description": "Nyhavn canal maisons colorées"},
+        {"url": "https://images.unsplash.com/photo-1549340213-e1b006aca29b?w=1200&q=80", "description": "Petite Sirène statue emblématique"},
+        {"url": "https://images.unsplash.com/photo-1565008447742-97f6d5d54c53?w=1200&q=80", "description": "Tivoli Gardens parc attractions"},
+        {"url": "https://images.unsplash.com/photo-1590641794748-2b9d7ba0ac1c?w=1200&q=80", "description": "Château Rosenborg Renaissance"},
+        {"url": "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=1200&q=80", "description": "Amalienborg palais royal"},
+        {"url": "https://images.unsplash.com/photo-1558862107-d49ef8a8d6e3?w=1200&q=80", "description": "Christiania quartier libre alternatif"},
+        {"url": "https://images.unsplash.com/photo-1589519160142-b1dff5543a96?w=1200&q=80", "description": "Strøget rue piétonne shopping"}
+    ],
+
+    "Budapest": [
+        {"url": "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=1200&q=80", "description": "Parlement hongrois Danube illuminé"},
+        {"url": "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=1200&q=80", "description": "Bastion des Pêcheurs néo-roman"},
+        {"url": "https://images.unsplash.com/photo-1554647286-f365d7defc2d?w=1200&q=80", "description": "Pont des Chaînes Széchenyi"},
+        {"url": "https://images.unsplash.com/photo-1600696280747-fbe0c3dc3f09?w=1200&q=80", "description": "Bains thermaux Széchenyi art nouveau"},
+        {"url": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80", "description": "Basilique Saint-Étienne dôme"},
+        {"url": "https://images.unsplash.com/photo-1589562853085-891811b6d0e3?w=1200&q=80", "description": "Quartier du Château Buda colline"},
+        {"url": "https://images.unsplash.com/photo-1578924414914-8fd83adf5f3c?w=1200&q=80", "description": "Grande Synagogue Dohány plus grande"}
+    ],
+
+    "Montreal": [
+        {"url": "https://images.unsplash.com/photo-1568213112326-0e2e9f2b9196?w=1200&q=80", "description": "Vieux-Montréal pavés historiques"},
+        {"url": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200&q=80", "description": "Basilique Notre-Dame intérieur bleu"},
+        {"url": "https://images.unsplash.com/photo-1563656157432-67560011e209?w=1200&q=80", "description": "Mont Royal vue panoramique ville"},
+        {"url": "https://images.unsplash.com/photo-1567280677866-c7b8ab0eb1ff?w=1200&q=80", "description": "Marché Jean-Talon fermier local"},
+        {"url": "https://images.unsplash.com/photo-1576672843344-ec46e0c55b77?w=1200&q=80", "description": "Oratoire Saint-Joseph dôme"},
+        {"url": "https://images.unsplash.com/photo-1550850839-8dc894ed385a?w=1200&q=80", "description": "Quartier Plateau murales colorées"},
+        {"url": "https://images.unsplash.com/photo-1519659528534-7fd733a832a0?w=1200&q=80", "description": "Port de Montréal fleuve Saint-Laurent"}
+    ],
+
 def get_top50_photos(city_name: str):
     """Retourne les photos pré-cachées pour les Top 50 destinations"""
     # Normaliser le nom
