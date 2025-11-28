@@ -5490,6 +5490,289 @@ JSON format:
         logging.error(f"Error generating activities: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Erreur lors de la génération des activités: {str(e)}")
 
+
+@api_router.post("/generate-activities-stream")
+async def generate_activities_stream(request: GenerateActivitiesRequest):
+    """
+    🚀 STREAMING VERSION: Generate activities with real-time streaming for improved UX
+    Sends activities as they are processed instead of waiting for all to complete
+    """
+    
+    async def activity_stream_generator():
+        """Generator function that yields activities as JSON lines"""
+        try:
+            user_session = request.profile.user_session
+            search_type = request.search_type or "simple"
+            
+            logging.info(f"🚀 STREAMING: Generating activities for {user_session} with search_type: {search_type}")
+            
+            # Send initial status
+            yield json.dumps({"type": "status", "message": "Initialisation...", "progress": 5}) + "\n"
+            
+            # Check if user is premium (same logic as original)
+            premium_status = await db.premium_subscriptions.find_one({"user_session": user_session}, {"_id": 0})
+            is_premium = False
+            
+            if premium_status and premium_status.get('is_active'):
+                end_date = premium_status.get('end_date')
+                if isinstance(end_date, str):
+                    end_date = datetime.fromisoformat(end_date.replace('Z', '+00:00'))
+                
+                if end_date > datetime.now(timezone.utc):
+                    is_premium = True
+            
+            # TTT consumption logic (same as original)
+            if search_type == "premium" and not is_premium:
+                credits_needed = 1
+                user_credits = await db.user_credits.find_one({"user_session": user_session}, {"_id": 0})
+                
+                if not user_credits:
+                    user_credits_obj = UserCredits(user_session=user_session)
+                    user_credits_dict = user_credits_obj.dict()
+                    user_credits_dict['created_at'] = user_credits_dict['created_at'].isoformat()
+                    user_credits_dict['updated_at'] = user_credits_dict['updated_at'].isoformat()
+                    await db.user_credits.insert_one(user_credits_dict)
+                    user_credits = user_credits_dict
+                
+                current_balance = user_credits.get('ttt_balance', 0)
+                
+                if current_balance < credits_needed:
+                    yield json.dumps({
+                        "type": "error",
+                        "error": "insufficient_ttt",
+                        "ttt_needed": credits_needed,
+                        "current_balance": current_balance,
+                        "message": "Pas assez de TTT pour une recherche Premium."
+                    }) + "\n"
+                    return
+                
+                # Consume TTT
+                new_balance = current_balance - credits_needed
+                total_consumed = user_credits.get('total_ttt_consumed', 0) + credits_needed
+                
+                await db.user_credits.update_one(
+                    {"user_session": user_session},
+                    {
+                        "$set": {
+                            "ttt_balance": new_balance,
+                            "total_ttt_consumed": total_consumed,
+                            "updated_at": datetime.now(timezone.utc).isoformat()
+                        }
+                    }
+                )
+                
+                transaction = CreditTransaction(
+                    user_session=user_session,
+                    transaction_type="consumption",
+                    ttt_amount=-credits_needed,
+                    description=f"Premium search for {request.destination}"
+                )
+                
+                transaction_dict = transaction.dict()
+                transaction_dict['created_at'] = transaction_dict['created_at'].isoformat()
+                await db.credit_transactions.insert_one(transaction_dict)
+                
+                logging.info(f"✅ Consumed {credits_needed} TTT. New balance: {new_balance}")
+            
+            yield json.dumps({"type": "status", "message": "Génération des activités...", "progress": 15}) + "\n"
+            
+            # Analyze user preferences
+            preferences = await analyze_user_preferences(request.profile.user_session)
+            
+            # Build prompt (reuse logic from original endpoint)
+            interests_text = ", ".join(request.profile.interests)
+            children_text = "avec enfants" if request.profile.has_children else "sans enfants"
+            transport_mode = request.profile.transport_mode
+            max_distance = TRANSPORT_CONFIG[transport_mode]["max_distance"]
+            
+            personalization_hint = ""
+            if preferences and preferences.favorite_categories:
+                personalization_hint = f"L'utilisateur préfère particulièrement: {', '.join(preferences.favorite_categories)}. "
+            
+            premium_filter_text = ""
+            is_premium_search = is_premium or search_type == "premium"
+            
+            if is_premium_search and request.profile.premium_categories:
+                category_names = []
+                for cat_key in request.profile.premium_categories:
+                    if cat_key in PREMIUM_CATEGORIES:
+                        category_names.append(PREMIUM_CATEGORIES[cat_key]["name"])
+                
+                if category_names:
+                    premium_filter_text = f" FOCUS PREMIUM CATEGORIES: {', '.join(category_names)}."
+            
+            # Build prompt
+            prompt = f"""Respond ONLY with valid JSON.
+
+Generate 6 specific activities for {request.destination}.
+Profile: {request.profile.travelers_count} traveler(s), {children_text}, {transport_mode}, max {max_distance}km
+Categories: {interests_text}
+Language: Write ALL content in {request.profile.language}
+{personalization_hint if personalization_hint else ""}
+{premium_filter_text if premium_filter_text else ""}
+
+Titles: Use EXACT landmark names + visual keywords (ex: "Louvre Museum - glass pyramid")
+
+JSON format:
+{{"activities": [{{"title": "specific landmark name", "description": "max 120 chars", "category": "culture|gastronomie|sport|nature|détente|vie nocturne|shopping", "coordinates": [lat, lng], "distance_from_center": 2.5, "duration_minutes": 120}}]}}
+            """
+            
+            yield json.dumps({"type": "status", "message": "Consultation de l'IA...", "progress": 25}) + "\n"
+            
+            message = UserMessage(text=prompt)
+            response = await llm_chat.send_message(message)
+            
+            yield json.dumps({"type": "status", "message": "Traitement des activités...", "progress": 50}) + "\n"
+            
+            # Parse LLM response
+            response_text = response.strip()
+            if response_text.startswith("```json"):
+                response_text = response_text[7:-3]
+            elif response_text.startswith("```"):
+                response_text = response_text[3:-3]
+            
+            try:
+                ai_data = json.loads(response_text)
+            except json.JSONDecodeError as e:
+                logging.error(f"❌ JSON parsing error: {e}")
+                # Use fallback
+                ai_data = {"activities": [
+                    {
+                        "title": f"Visite guidée de {request.destination.split(',')[0]}",
+                        "description": "Découverte des principales attractions",
+                        "category": "culture",
+                        "coordinates": [48.8566, 2.3522],
+                        "distance_from_center": 1.5,
+                        "duration_minutes": 120
+                    }
+                ]}
+            
+            # Process activities one by one and stream them
+            activities_list = ai_data.get("activities", [])
+            total_activities = len(activities_list)
+            
+            for i, activity_data in enumerate(activities_list):
+                try:
+                    # Filter by transport
+                    distance = activity_data.get("distance_from_center", 2.0)
+                    if distance > max_distance:
+                        continue
+                    
+                    title = activity_data.get('title', '')
+                    
+                    # Get image (simplified logic for streaming)
+                    cached_image = await image_cache.get(title, request.destination)
+                    
+                    if cached_image:
+                        image_url = cached_image
+                    else:
+                        # Use generic Unsplash for speed
+                        image_url = f"https://source.unsplash.com/800x600/?{request.destination.split(',')[0]}&sig={i}"
+                    
+                    # Create activity object
+                    activity = Activity(
+                        title=title,
+                        description=activity_data.get('description', ''),
+                        category=activity_data.get('category', 'culture'),
+                        image_url=image_url,
+                        coordinates=activity_data.get('coordinates', [48.8566, 2.3522]),
+                        distance_from_center=distance,
+                        duration_minutes=activity_data.get('duration_minutes', 120),
+                        tripadvisor_rating=random.randint(35, 50) / 10,
+                        tripadvisor_reviews=random.randint(50, 2000),
+                        google_rating=random.randint(35, 50) / 10,
+                        google_reviews=random.randint(100, 5000)
+                    )
+                    
+                    # Save to DB
+                    activity_dict = activity.dict()
+                    activity_dict['user_session'] = user_session
+                    activity_dict['destination'] = request.destination
+                    activity_dict['created_at'] = datetime.now(timezone.utc).isoformat()
+                    
+                    await db.activities.update_one(
+                        {"id": activity_dict["id"]},
+                        {"$set": activity_dict},
+                        upsert=True
+                    )
+                    
+                    # Stream the activity immediately
+                    progress = 50 + int((i + 1) / total_activities * 40)
+                    yield json.dumps({
+                        "type": "activity",
+                        "activity": activity_dict,
+                        "progress": progress,
+                        "index": i
+                    }) + "\n"
+                    
+                    logging.info(f"🚀 STREAMED activity {i+1}/{total_activities}: {title[:50]}")
+                    
+                except Exception as e:
+                    logging.error(f"❌ Error processing activity {i}: {e}")
+                    continue
+            
+            # Save search history
+            search_record = SearchHistory(
+                user_session=user_session,
+                destination=request.destination,
+                activities_count=total_activities,
+                interests=request.profile.interests,
+                transport_mode=request.profile.transport_mode,
+                search_date=datetime.now(timezone.utc)
+            )
+            
+            search_dict = search_record.dict()
+            search_dict['search_date'] = search_dict['search_date'].isoformat()
+            await db.search_history.insert_one(search_dict)
+            
+            # Push analytics
+            await analytics_service.push_event(
+                event_type="activity_search",
+                user_session=user_session,
+                data={
+                    "destination": request.destination,
+                    "search_type": search_type,
+                    "is_premium": is_premium,
+                    "activities_count": total_activities,
+                    "interests": request.profile.interests
+                }
+            )
+            
+            # Send completion signal
+            yield json.dumps({
+                "type": "complete",
+                "message": "Génération terminée !",
+                "progress": 100,
+                "total_activities": total_activities
+            }) + "\n"
+            
+            logging.info(f"✅ STREAMING COMPLETE: {total_activities} activities sent")
+            
+        except HTTPException as he:
+            yield json.dumps({
+                "type": "error",
+                "error": "http_exception",
+                "status_code": he.status_code,
+                "detail": he.detail
+            }) + "\n"
+        except Exception as e:
+            logging.error(f"❌ STREAMING ERROR: {str(e)}")
+            yield json.dumps({
+                "type": "error",
+                "error": "server_error",
+                "message": f"Erreur: {str(e)}"
+            }) + "\n"
+    
+    return StreamingResponse(
+        activity_stream_generator(),
+        media_type="application/x-ndjson",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no"  # Disable nginx buffering for streaming
+        }
+    )
+
 @api_router.get("/loading-intelligence")
 async def get_loading_intelligence(city: str, language: str = "fr"):
     """
