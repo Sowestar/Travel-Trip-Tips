@@ -5665,14 +5665,83 @@ JSON format:
                     city_name = destination_parts[0].strip() if len(destination_parts) > 0 else request.destination
                     country_name = destination_parts[1].strip() if len(destination_parts) > 1 else ""
                     
-                    # Get image (simplified logic for streaming)
+                    # 🚀 USE FULL IMAGE SYSTEM (Cache → Cloudinary → Multi-Engine → Pexels)
+                    # Same logic as original endpoint for consistent quality
+                    
+                    # 1️⃣ Try MongoDB cache first
                     cached_image = await image_cache.get(title, request.destination)
                     
                     if cached_image:
                         image_url = cached_image
+                        logging.info(f"   ✅ FROM CACHE: {title[:40]}")
                     else:
-                        # Use generic Unsplash for speed
-                        image_url = f"https://source.unsplash.com/800x600/?{city_name}&sig={i}"
+                        # 2️⃣ Try Cloudinary
+                        cloudinary_image = cloudinary_service.get_url(title, request.destination)
+                        
+                        if cloudinary_image:
+                            image_url = cloudinary_image
+                            await image_cache.set(title, request.destination, cloudinary_image)
+                            logging.info(f"   ☁️ FROM CLOUDINARY: {title[:40]}")
+                        else:
+                            # 3️⃣ Try Multi-Image Engine (Unsplash+Pexels+Wikimedia)
+                            if multi_image_engine:
+                                logging.info(f"   🚀 Using MULTI-IMAGE ENGINE for: {title[:40]}")
+                                
+                                image_result = await multi_image_engine.search_best_image(
+                                    city=city_name,
+                                    country=country_name,
+                                    activity_title=title,
+                                    activity_category=activity_data.get('category', 'general'),
+                                    diversity_index=i
+                                )
+                                
+                                if image_result and image_result.get('image_url'):
+                                    image_url = image_result['image_url']
+                                    logging.info(f"   ✅ FROM {image_result['api_used'].upper()}: {title[:40]}")
+                                    # Cache for future use
+                                    await image_cache.set(title, request.destination, image_url)
+                                else:
+                                    # 4️⃣ Fallback to Pexels
+                                    if pexels_service:
+                                        pexels_image = await pexels_service.search_activity_image(title, request.destination)
+                                        if pexels_image:
+                                            image_url = pexels_image
+                                            logging.info(f"   🎨 FROM PEXELS: {title[:40]}")
+                                        else:
+                                            # 5️⃣ Final fallback with diversity
+                                            fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
+                                            category_index = i % len(fallback_categories)
+                                            fallback_category = fallback_categories[category_index]
+                                            image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
+                                            logging.warning(f"   ⚠️ FALLBACK: {title[:40]}")
+                                    else:
+                                        # No Pexels, use diversified fallback
+                                        fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
+                                        category_index = i % len(fallback_categories)
+                                        fallback_category = fallback_categories[category_index]
+                                        image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
+                                        logging.warning(f"   ⚠️ FALLBACK: {title[:40]}")
+                            else:
+                                # No multi-engine, try Pexels directly
+                                if pexels_service:
+                                    pexels_image = await pexels_service.search_activity_image(title, request.destination)
+                                    if pexels_image:
+                                        image_url = pexels_image
+                                        logging.info(f"   🎨 FROM PEXELS: {title[:40]}")
+                                    else:
+                                        # Diversified fallback
+                                        fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
+                                        category_index = i % len(fallback_categories)
+                                        fallback_category = fallback_categories[category_index]
+                                        image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
+                                        logging.warning(f"   ⚠️ FALLBACK: {title[:40]}")
+                                else:
+                                    # No services available, diversified fallback
+                                    fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
+                                    category_index = i % len(fallback_categories)
+                                    fallback_category = fallback_categories[category_index]
+                                    image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
+                                    logging.warning(f"   ⚠️ FINAL FALLBACK: {title[:40]}")
                     
                     # Create activity object
                     activity = Activity(
