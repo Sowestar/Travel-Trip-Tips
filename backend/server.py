@@ -5660,6 +5660,11 @@ JSON format:
                     
                     title = activity_data.get('title', '')
                     
+                    # Extract city and country from destination
+                    destination_parts = request.destination.split(',')
+                    city_name = destination_parts[0].strip() if len(destination_parts) > 0 else request.destination
+                    country_name = destination_parts[1].strip() if len(destination_parts) > 1 else ""
+                    
                     # Get image (simplified logic for streaming)
                     cached_image = await image_cache.get(title, request.destination)
                     
@@ -5667,13 +5672,15 @@ JSON format:
                         image_url = cached_image
                     else:
                         # Use generic Unsplash for speed
-                        image_url = f"https://source.unsplash.com/800x600/?{request.destination.split(',')[0]}&sig={i}"
+                        image_url = f"https://source.unsplash.com/800x600/?{city_name}&sig={i}"
                     
                     # Create activity object
                     activity = Activity(
                         title=title,
                         description=activity_data.get('description', ''),
                         category=activity_data.get('category', 'culture'),
+                        city=city_name,
+                        country=country_name,
                         image_url=image_url,
                         coordinates=activity_data.get('coordinates', [48.8566, 2.3522]),
                         distance_from_center=distance,
