@@ -3424,11 +3424,13 @@ const ResultsPage = () => {
   const loadActivities = async (forceRefresh = false) => {
     const destination = localStorage.getItem('triptease_destination');
     const profileStr = localStorage.getItem('triptease_profile');
+    const forceLoadingIntelligence = localStorage.getItem('force_loading_intelligence') === 'true';
     
     console.log('🔍 ResultsPage - Loading activities...');
     console.log('📍 Destination from localStorage:', destination);
     console.log('👤 Profile from localStorage:', profileStr);
     console.log('🔄 Force refresh:', forceRefresh);
+    console.log('🎬 Force Loading Intelligence:', forceLoadingIntelligence);
     
     if (!destination || !profileStr) {
       console.warn('⚠️ Missing destination or profile, redirecting to home');
@@ -3436,6 +3438,13 @@ const ResultsPage = () => {
       console.warn('❌ Profile:', profileStr);
       navigate('/');
       return;
+    }
+
+    // Si Loading Intelligence est demandé, ignorer le cache pour montrer la vidéo
+    if (forceLoadingIntelligence) {
+      console.log('🎬 Loading Intelligence requested - skipping cache');
+      localStorage.removeItem('force_loading_intelligence');
+      forceRefresh = true; // Force refresh to skip cache
     }
 
     // 💾 CHECK CACHE: Si des activités sont en cache et qu'on ne force pas le refresh
