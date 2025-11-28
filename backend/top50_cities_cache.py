@@ -32,7 +32,8 @@ CITY_TO_CONTINENT = {
     # Océanie
     "Sydney": "Oceania",
     
-    # Afrique (aucune dans Top 50)
+    # Afrique
+    "Cairo": "Africa", "Le Caire": "Africa",
     "Florence": "Europe",
     "Vienna": "Europe",
     "Milan": "Europe",
