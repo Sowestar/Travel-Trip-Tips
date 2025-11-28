@@ -420,5 +420,6 @@ def get_top50_photos(city_name: str):
 
 def get_continent_for_city(city_name: str) -> str:
     """Retourne le continent d'une ville pour la vidéo du globe"""
-    city_normalized = city_name.strip().title()
-    return CITY_TO_CONTINENT.get(city_normalized, "Europe")  # Default Europe
+    # Nettoyer le nom (enlever pays après virgule)
+    city_clean = city_name.split(',')[0].strip().title()
+    return CITY_TO_CONTINENT.get(city_clean, "Europe")  # Default Europe
