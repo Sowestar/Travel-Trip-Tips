@@ -24,7 +24,7 @@ CITY_TO_CONTINENT = {
     # Amérique du Nord
     "New York": "North America", "Cancun": "North America", "Los Angeles": "North America",
     "Miami": "North America", "Toronto": "North America", "Las Vegas": "North America",
-    "Montreal": "North America",
+    "Montreal": "North America", "Cancún": "North America",
     
     # Amérique du Sud
     "Rio de Janeiro": "South America", "Buenos Aires": "South America",
