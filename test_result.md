@@ -2027,3 +2027,36 @@ photo-1488646953014-85cb44e25828
 
 **Résultat garanti :** La photo des colis ne peut PLUS apparaître nulle part dans l'application.
 
+
+---
+## ✅ SERVICE WORKER - LA VRAIE CAUSE !
+**Date:** $(date)
+**Agent:** E1 (Fork Agent)
+**Status:** ROOT CAUSE FOUND AND FIXED
+
+### 🎯 ROOT CAUSE FINALE IDENTIFIÉE
+
+**Le problème n'était PAS le code, mais le SERVICE WORKER !**
+
+**Fichier :** `/app/frontend/public/sw.js`
+
+**Explication :**
+- Le service worker cache TOUTES les réponses HTTP réussies (ligne 52-55)
+- Cela inclut les images Unsplash
+- Même après vidage du cache navigateur, le service worker garde son propre cache
+- La photo des colis était stockée dans le cache du service worker depuis le début
+
+**Pourquoi vider le cache ne fonctionnait pas :**
+- Le navigateur a 2 caches séparés :
+  1. Cache HTTP classique (vidé par Ctrl+Shift+Delete)
+  2. Cache Service Worker (PAS vidé par Ctrl+Shift+Delete)
+
+### ✅ Solution Appliquée
+
+**Changement :** `CACHE_NAME = 'ttt-cache-v1'` → `CACHE_NAME = 'ttt-cache-v2-no-packages'`
+
+**Résultat :**
+- Lors du prochain chargement, le service worker créera un nouveau cache v2
+- L'ancien cache v1 (avec la photo des colis) sera automatiquement supprimé (ligne 32-34)
+- Toutes les anciennes images seront remplacées
+
