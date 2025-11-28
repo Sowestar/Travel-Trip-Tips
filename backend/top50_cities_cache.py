@@ -32,8 +32,17 @@ CITY_TO_CONTINENT = {
     # Océanie
     "Sydney": "Oceania",
     
-    # Afrique
-    "Florence": "Europe",  # Correction: Florence est en Italie
+    # Afrique (aucune dans Top 50)
+    "Florence": "Europe",
+    "Vienna": "Europe",
+    "Milan": "Europe",
+    "Munich": "Europe",
+    "Delhi": "Asia",
+    "Toronto": "North America",
+    "Copenhagen": "Europe",
+    "Budapest": "Europe",
+    "Montreal": "North America",
+    "Kuala Lumpur": "Asia"
 }
 
 # Photos haute qualité pour chaque destination (7 photos par ville)
