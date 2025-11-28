@@ -321,7 +321,7 @@ const CreditsStatusBanner = ({ userSession }) => {
       }
       
       // Create Stripe checkout session
-      const checkoutResponse = await axios.post(`${API}/api/stripe/checkout`, {
+      const checkoutResponse = await axios.post(`${API}/stripe/checkout`, {
         user_session: userSession,
         package_type: packageType,
         origin_url: window.location.origin
@@ -2360,7 +2360,7 @@ const HomePage = () => {
       }
       
       // Create Stripe checkout session
-      const checkoutResponse = await axios.post(`${API}/api/stripe/checkout`, {
+      const checkoutResponse = await axios.post(`${API}/stripe/checkout`, {
         user_session: userSession,
         package_type: packageType,
         origin_url: window.location.origin
@@ -3038,7 +3038,7 @@ const ProfilePage = () => {
       }
       
       // Create Stripe checkout session
-      const checkoutResponse = await axios.post(`${API}/api/stripe/checkout`, {
+      const checkoutResponse = await axios.post(`${API}/stripe/checkout`, {
         user_session: userSession,
         package_type: packageType,
         origin_url: window.location.origin
@@ -3693,7 +3693,7 @@ const ResultsPage = () => {
       }
       
       // Create Stripe checkout session
-      const checkoutResponse = await axios.post(`${API}/api/stripe/checkout`, {
+      const checkoutResponse = await axios.post(`${API}/stripe/checkout`, {
         user_session: userSession,
         package_type: packageType,
         origin_url: window.location.origin
@@ -4743,7 +4743,7 @@ const ConseilsExclusifsPage = () => {
       }
       
       // Create Stripe checkout session
-      const checkoutResponse = await axios.post(`${API}/api/stripe/checkout`, {
+      const checkoutResponse = await axios.post(`${API}/stripe/checkout`, {
         user_session: userSession,
         package_type: packageType,
         origin_url: window.location.origin
