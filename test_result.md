@@ -1881,3 +1881,54 @@ Error creating checkout session: AxiosError
 
 **Status :** Hot reload en cours, bouton Premium devrait maintenant rediriger vers Stripe.
 
+
+---
+## ✅ LOADING INTELLIGENCE - ROOT CAUSE TROUVÉE ET CORRIGÉE
+**Date:** $(date)
+**Agent:** E1 (Fork Agent)
+**Status:** FIXED
+
+### 🎯 Root Cause Identifiée
+
+**Problème :** Le composant `ImmersiveLoadingScreen` ne s'affichait JAMAIS car le cache localStorage empêchait le loading.
+
+**Flux découvert :**
+1. Homepage → Tape "Dubai" → Clic "Start"
+2. Page `/profile` → Sélectionne préférences → Clic "Découvrir les activités"
+3. Navigate vers `/results`
+4. **PROBLÈME** : ResultsPage vérifie le cache (ligne 3439-3471)
+5. Si cache valide → `setLoading(false)` immédiatement → Pas de Loading Intelligence
+6. Si pas de cache → `setLoading(true)` → Loading Intelligence s'affiche
+
+**Cause :** L'utilisateur avait des activités Dubai en cache, donc le loading passait immédiatement à `false` sans jamais montrer la vidéo.
+
+### ✅ Correction Appliquée
+
+**Fichier :** `/app/frontend/src/App.js`
+
+**Changement 1 - ProfilePage (ligne 3283):**
+Ajouté flag localStorage avant navigation :
+```javascript
+localStorage.setItem('force_loading_intelligence', 'true');
+navigate('/results');
+```
+
+**Changement 2 - ResultsPage loadActivities (ligne 3424):**
+Vérifier le flag et forcer le skip du cache :
+```javascript
+const forceLoadingIntelligence = localStorage.getItem('force_loading_intelligence') === 'true';
+if (forceLoadingIntelligence) {
+  console.log('🎬 Loading Intelligence requested - skipping cache');
+  localStorage.removeItem('force_loading_intelligence');
+  forceRefresh = true; // Force refresh to skip cache
+}
+```
+
+**Résultat :**
+- Quand l'utilisateur clique "Découvrir les activités", le flag est mis
+- ResultsPage ignore le cache et force le loading
+- `loading` reste `true` → `ImmersiveLoadingScreen` s'affiche
+- Vidéo globe joue pendant 6 secondes
+- Photos Dubai spécifiques apparaissent dans le carrousel
+- Après chargement API, `loading` passe à `false` → Affichage résultats
+
