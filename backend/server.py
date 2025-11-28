@@ -3969,7 +3969,7 @@ async def get_ai_recommendations(user_session: str, destination: str, language: 
 
  
 
-@api_router.post("/generate-activities", response_model=GenerateActivitiesResponse)
+@api_router.post("/generate-activities")
 async def generate_activities(request: GenerateActivitiesRequest):
     try:
         user_session = request.profile.user_session
