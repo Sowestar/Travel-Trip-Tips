@@ -147,6 +147,156 @@ TOP50_PHOTOS_CACHE = {
         {"url": "https://images.unsplash.com/photo-1529260830199-42c24126f198?w=1200&q=80", "description": "Forum Romain ruines antiques"},
         {"url": "https://images.unsplash.com/photo-1548585744-4afb7374d632?w=1200&q=80", "description": "Vue panoramique depuis Janicule"}
     ],
+
+    "Los Angeles": [
+        {"url": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1200&q=80", "description": "Hollywood Sign collines iconiques"},
+        {"url": "https://images.unsplash.com/photo-1534190239940-9ba8944ea261?w=1200&q=80", "description": "Santa Monica Pier et plage"},
+        {"url": "https://images.unsplash.com/photo-1518416177092-ec985d04e51c?w=1200&q=80", "description": "Griffith Observatory vue panoramique"},
+        {"url": "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=1200&q=80", "description": "Venice Beach promenade colorée"},
+        {"url": "https://images.unsplash.com/photo-1542259009477-d625272157b7?w=1200&q=80", "description": "Downtown LA skyline moderne"},
+        {"url": "https://images.unsplash.com/photo-1580655653885-65763b2597d0?w=1200&q=80", "description": "Beverly Hills palmeraies luxueuses"},
+        {"url": "https://images.unsplash.com/photo-1543716091-a840c05249ec?w=1200&q=80", "description": "Coucher de soleil Malibu Beach"}
+    ],
+
+    "Moscow": [
+        {"url": "https://images.unsplash.com/photo-1513326738677-b964603b136d?w=1200&q=80", "description": "Place Rouge et Kremlin illuminés"},
+        {"url": "https://images.unsplash.com/photo-1523509433743-6f42a58221df?w=1200&q=80", "description": "Cathédrale Saint-Basile couleurs"},
+        {"url": "https://images.unsplash.com/photo-1547448415-e9f5b28e570d?w=1200&q=80", "description": "Métro de Moscou architecture"},
+        {"url": "https://images.unsplash.com/photo-1520106212299-d99c443e4568?w=1200&q=80", "description": "Rivière Moskova et gratte-ciels"},
+        {"url": "https://images.unsplash.com/photo-1512495039889-523f3c2e9c75?w=1200&q=80", "description": "Théâtre Bolchoï façade classique"},
+        {"url": "https://images.unsplash.com/photo-1548445072-4db87af4bd64?w=1200&q=80", "description": "Jardin Alexandre et tours Kremlin"},
+        {"url": "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=1200&q=80", "description": "Moscow City gratte-ciels modernes"}
+    ],
+
+    "Madrid": [
+        {"url": "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=1200&q=80", "description": "Plaza Mayor architecture baroque"},
+        {"url": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=1200&q=80", "description": "Palais Royal de Madrid"},
+        {"url": "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=1200&q=80", "description": "Parc du Retiro lac et monuments"},
+        {"url": "https://images.unsplash.com/photo-1512207736890-6ffed8a84e8d?w=1200&q=80", "description": "Gran Vía avenue animée"},
+        {"url": "https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=1200&q=80", "description": "Puerta del Sol emblématique"},
+        {"url": "https://images.unsplash.com/photo-1570213489059-0aac6626cade?w=1200&q=80", "description": "Temple de Debod coucher de soleil"},
+        {"url": "https://images.unsplash.com/photo-1562887189-0c20e8a829a0?w=1200&q=80", "description": "Musée du Prado art classique"}
+    ],
+
+    "Seoul": [
+        {"url": "https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=1200&q=80", "description": "Gyeongbokgung Palace traditionnel"},
+        {"url": "https://images.unsplash.com/photo-1558862107-d49ef8a8d6e3?w=1200&q=80", "description": "Quartier Gangnam skyline moderne"},
+        {"url": "https://images.unsplash.com/photo-1528738726570-bfab13ba5b69?w=1200&q=80", "description": "Bukchon Hanok Village maisons"},
+        {"url": "https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=1200&q=80", "description": "N Seoul Tower illuminée nuit"},
+        {"url": "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1200&q=80", "description": "Myeongdong shopping animé"},
+        {"url": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1200&q=80", "description": "Rivière Han et ponts illuminés"},
+        {"url": "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=1200&q=80", "description": "Hongdae quartier jeune et coloré"}
+    ],
+
+    "Shanghai": [
+        {"url": "https://images.unsplash.com/photo-1512753360435-329c4535a9a7?w=1200&q=80", "description": "Bund promenade et gratte-ciels"},
+        {"url": "https://images.unsplash.com/photo-1548411715-e68f5b3d2c32?w=1200&q=80", "description": "Oriental Pearl Tower emblématique"},
+        {"url": "https://images.unsplash.com/photo-1545893835-abaa50cbe628?w=1200&q=80", "description": "Pudong skyline futuriste nuit"},
+        {"url": "https://images.unsplash.com/photo-1537881557538-1d9a77c4b58b?w=1200&q=80", "description": "Yu Garden jardin traditionnel"},
+        {"url": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=1200&q=80", "description": "Nanjing Road shopping néons"},
+        {"url": "https://images.unsplash.com/photo-1551976669-37e4e71e8a35?w=1200&q=80", "description": "French Concession architecture"},
+        {"url": "https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=1200&q=80", "description": "Temple du Bouddha de Jade"}
+    ],
+
+    "Sydney": [
+        {"url": "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=1200&q=80", "description": "Sydney Opera House iconique"},
+        {"url": "https://images.unsplash.com/photo-1524293368346-5d4b4cd0f7b5?w=1200&q=80", "description": "Harbour Bridge coucher de soleil"},
+        {"url": "https://images.unsplash.com/photo-1528072164453-f4e8ef0d475a?w=1200&q=80", "description": "Bondi Beach plage célèbre"},
+        {"url": "https://images.unsplash.com/photo-1549180030-48bf079fb38a?w=1200&q=80", "description": "Circular Quay port animé"},
+        {"url": "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=1200&q=80", "description": "Darling Harbour waterfront moderne"},
+        {"url": "https://images.unsplash.com/photo-1533709752211-118fcaf03312?w=1200&q=80", "description": "Royal Botanic Gardens verdoyants"},
+        {"url": "https://images.unsplash.com/photo-1514395462725-fb4566210144?w=1200&q=80", "description": "The Rocks quartier historique"}
+    ],
+
+    "Vienna": [
+        {"url": "https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=1200&q=80", "description": "Palais de Schönbrunn baroque"},
+        {"url": "https://images.unsplash.com/photo-1551552424-6b6e9d8fcdf1?w=1200&q=80", "description": "Cathédrale Saint-Étienne gothique"},
+        {"url": "https://images.unsplash.com/photo-1609856878074-cf31e21ccb6b?w=1200&q=80", "description": "Hofburg palais impérial"},
+        {"url": "https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=1200&q=80", "description": "Opéra d'État de Vienne"},
+        {"url": "https://images.unsplash.com/photo-1498503182468-3b51cbb6cb24?w=1200&q=80", "description": "Ringstrasse boulevards élégants"},
+        {"url": "https://images.unsplash.com/photo-1555340629-dddf6b52f50a?w=1200&q=80", "description": "Café viennois traditionnel"},
+        {"url": "https://images.unsplash.com/photo-1564088782544-c683e91e5b1a?w=1200&q=80", "description": "Prater grande roue historique"}
+    ],
+
+    "Amsterdam": [
+        {"url": "https://images.unsplash.com/photo-1534351590666-13e3e96b5017?w=1200&q=80", "description": "Canaux d'Amsterdam maisons typiques"},
+        {"url": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&q=80", "description": "Vélos le long des canaux"},
+        {"url": "https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?w=1200&q=80", "description": "Quartier Jordaan pittoresque"},
+        {"url": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=1200&q=80", "description": "Rijksmuseum et I Amsterdam"},
+        {"url": "https://images.unsplash.com/photo-1584003420788-d3a0c27e8399?w=1200&q=80", "description": "Tulipes au Keukenhof printemps"},
+        {"url": "https://images.unsplash.com/photo-1559564484-e48fc6e0cf64?w=1200&q=80", "description": "Maison Anne Frank historique"},
+        {"url": "https://images.unsplash.com/photo-1500533421028-35da4c852af7?w=1200&q=80", "description": "Marché aux fleurs coloré"}
+    ],
+
+    "Lisbon": [
+        {"url": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=1200&q=80", "description": "Tramway jaune 28 collines"},
+        {"url": "https://images.unsplash.com/photo-1526893381316-ad804e0cd37e?w=1200&q=80", "description": "Tour de Belém bord du Tage"},
+        {"url": "https://images.unsplash.com/photo-1548707309-dcebeab9ea9b?w=1200&q=80", "description": "Alfama quartier ancien azulejos"},
+        {"url": "https://images.unsplash.com/photo-1562840673-45af1316f586?w=1200&q=80", "description": "Pont 25 Avril suspendu rouge"},
+        {"url": "https://images.unsplash.com/photo-1543737177-4b2d495d6f2d?w=1200&q=80", "description": "Praça do Comércio place majestueuse"},
+        {"url": "https://images.unsplash.com/photo-1588688283106-d22dccb51f84?w=1200&q=80", "description": "Monastère des Hiéronymites"},
+        {"url": "https://images.unsplash.com/photo-1585208798174-6cedd86e019a?w=1200&q=80", "description": "Miradouro panorama ville orange"}
+    ],
+
+    "Prague": [
+        {"url": "https://images.unsplash.com/photo-1541849546-216549ae216b?w=1200&q=80", "description": "Pont Charles et tours médiévales"},
+        {"url": "https://images.unsplash.com/photo-1519677100203-a0e668c92439?w=1200&q=80", "description": "Vieille ville horloge astronomique"},
+        {"url": "https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?w=1200&q=80", "description": "Château de Prague vue panoramique"},
+        {"url": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&q=80", "description": "Cathédrale Saint-Guy gothique"},
+        {"url": "https://images.unsplash.com/photo-1596414086775-3e321ab08f36?w=1200&q=80", "description": "Petřín tour observation colline"},
+        {"url": "https://images.unsplash.com/photo-1555895998-f6bf8e987fa8?w=1200&q=80", "description": "Ruelle Dorée maisons colorées"},
+        {"url": "https://images.unsplash.com/photo-1581885835861-e7e2e6133f3e?w=1200&q=80", "description": "Vltava rivière coucher de soleil"}
+    ],
+
+    "Miami": [
+        {"url": "https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?w=1200&q=80", "description": "South Beach art déco coloré"},
+        {"url": "https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?w=1200&q=80", "description": "Ocean Drive palmiers néons"},
+        {"url": "https://images.unsplash.com/photo-1501509497947-782640655d5f?w=1200&q=80", "description": "Wynwood Walls street art"},
+        {"url": "https://images.unsplash.com/photo-1545154803-cd0a6c14e01f?w=1200&q=80", "description": "Bayside Marketplace port plaisance"},
+        {"url": "https://images.unsplash.com/photo-1506059612708-99d6c258160e?w=1200&q=80", "description": "Downtown Miami skyline nocturne"},
+        {"url": "https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?w=1200&q=80", "description": "Key Biscayne plages turquoise"},
+        {"url": "https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=1200&q=80", "description": "Little Havana culture cubaine"}
+    ],
+
+    "Athens": [
+        {"url": "https://images.unsplash.com/photo-1555993539-1732b0258235?w=1200&q=80", "description": "Acropole Parthénon antique"},
+        {"url": "https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?w=1200&q=80", "description": "Temple de Zeus Olympien colonnes"},
+        {"url": "https://images.unsplash.com/photo-1601581987809-a874a81309c9?w=1200&q=80", "description": "Plaka quartier ancien ruelles"},
+        {"url": "https://images.unsplash.com/photo-1585783132926-4f1d2a1d7710?w=1200&q=80", "description": "Stade panathénaïque marbre blanc"},
+        {"url": "https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=1200&q=80", "description": "Monastiraki marché aux puces"},
+        {"url": "https://images.unsplash.com/photo-1612357564666-3fdc9e3ebd33?w=1200&q=80", "description": "Mont Lycabette vue panoramique"},
+        {"url": "https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?w=1200&q=80", "description": "Place Syntagma parlement"}
+    ],
+
+    "Las Vegas": [
+        {"url": "https://images.unsplash.com/photo-1465408390460-aedd36d1e3c4?w=1200&q=80", "description": "Las Vegas Strip néons nocturnes"},
+        {"url": "https://images.unsplash.com/photo-1515012978554-ed94c306b24d?w=1200&q=80", "description": "Bellagio fontaines spectaculaires"},
+        {"url": "https://images.unsplash.com/photo-1582719188393-bb71ca45dbb9?w=1200&q=80", "description": "Fremont Street lumières LED"},
+        {"url": "https://images.unsplash.com/photo-1550019058-b53e8e32c251?w=1200&q=80", "description": "Luxor pyramide faisceau lumière"},
+        {"url": "https://images.unsplash.com/photo-1470214203101-78e0b41da9cf?w=1200&q=80", "description": "High Roller grande roue géante"},
+        {"url": "https://images.unsplash.com/photo-1538151625511-341be457e3ca?w=1200&q=80", "description": "Red Rock Canyon désert nature"},
+        {"url": "https://images.unsplash.com/photo-1488188840666-e2308741a62f?w=1200&q=80", "description": "Caesars Palace architecture romaine"}
+    ],
+
+    "Buenos Aires": [
+        {"url": "https://images.unsplash.com/photo-1589909202802-8f4aadce1849?w=1200&q=80", "description": "La Boca Caminito maisons colorées"},
+        {"url": "https://images.unsplash.com/photo-1612543691827-85beb3c5f02b?w=1200&q=80", "description": "Plaza de Mayo Casa Rosada"},
+        {"url": "https://images.unsplash.com/photo-1558381229-c4f4cd9f79b3?w=1200&q=80", "description": "Recoleta cimetière artistique"},
+        {"url": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80", "description": "Puerto Madero docks modernes"},
+        {"url": "https://images.unsplash.com/photo-1606840825031-fa47d32148d8?w=1200&q=80", "description": "San Telmo marché antiquités tango"},
+        {"url": "https://images.unsplash.com/photo-1611690267198-c88cf6e18e2a?w=1200&q=80", "description": "Obelisco avenue 9 de Julio"},
+        {"url": "https://images.unsplash.com/photo-1562904403-a5106bef8120?w=1200&q=80", "description": "Teatro Colón opéra magnifique"}
+    ],
+
+    "Rio De Janeiro": [
+        {"url": "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=1200&q=80", "description": "Christ Rédempteur Corcovado"},
+        {"url": "https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?w=1200&q=80", "description": "Pain de Sucre téléphérique vue"},
+        {"url": "https://images.unsplash.com/photo-1518639192441-8fce0a366e2e?w=1200&q=80", "description": "Copacabana Beach plage iconique"},
+        {"url": "https://images.unsplash.com/photo-1544989164-fb8e974a2fa4?w=1200&q=80", "description": "Ipanema coucher de soleil mer"},
+        {"url": "https://images.unsplash.com/photo-1546995807-8c50f0e5e1a1?w=1200&q=80", "description": "Escalier Selarón mosaïques colorées"},
+        {"url": "https://images.unsplash.com/photo-1609783658283-bd8a7ab30ccb?w=1200&q=80", "description": "Lapa arches aqueduc historique"},
+        {"url": "https://images.unsplash.com/photo-1531969179221-3946e6b5a5e7?w=1200&q=80", "description": "Baie de Guanabara panorama"}
+    ],
 }
 
 
