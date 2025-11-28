@@ -391,12 +391,17 @@ TOP50_PHOTOS_CACHE = {
 
 def get_top50_photos(city_name: str):
     """Retourne les photos pré-cachées pour les Top 50 destinations"""
-    # Normaliser le nom
-    city_normalized = city_name.strip().title()
+    # Nettoyer le nom (enlever pays après virgule)
+    city_clean = city_name.split(',')[0].strip().title()
     
-    # Essayer d'abord avec le nom exact
-    if city_normalized in TOP50_PHOTOS_CACHE:
-        return TOP50_PHOTOS_CACHE[city_normalized]
+    # Essayer d'abord avec le nom nettoyé
+    if city_clean in TOP50_PHOTOS_CACHE:
+        return TOP50_PHOTOS_CACHE[city_clean]
+    
+    # Essayer avec le nom complet aussi
+    city_full = city_name.strip().title()
+    if city_full in TOP50_PHOTOS_CACHE:
+        return TOP50_PHOTOS_CACHE[city_full]
     
     # Essayer variations communes
     variations = {
@@ -404,10 +409,11 @@ def get_top50_photos(city_name: str):
         "Bali": "Denpasar",
         "London": "Londres",
         "Roma": "Rome",
+        "Rio": "Rio De Janeiro",
     }
     
-    if city_normalized in variations:
-        return TOP50_PHOTOS_CACHE.get(variations[city_normalized])
+    if city_clean in variations:
+        return TOP50_PHOTOS_CACHE.get(variations[city_clean])
     
     return None
 
