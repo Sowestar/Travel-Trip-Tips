@@ -1268,6 +1268,21 @@
         - agent: "main"
         - comment: "✅ CRITICAL FIX IMPLEMENTED: Simple search is now ALWAYS FREE and works with 0 TTT. CHANGES: 1) Backend (server.py): Modified /api/generate-activities endpoint to only consume TTT for search_type='premium', simple searches are FREE and unlimited for everyone. Added search_type field to GenerateActivitiesRequest model. 2) Frontend: Modified App.js ResultsPage to send search_type from localStorage in API request. Modified SimpleFilterModal to set localStorage.setItem('search_type', 'simple'). Modified PremiumAdvancedSearch to set localStorage.setItem('search_type', 'premium'). 3) Logic: Simple Filter (gratuit) → search_type='simple' → NO TTT consumption, generates activities with basic interests. Premium Filter (avancé) → search_type='premium' → Consumes 1 TTT (unless Premium subscriber), generates activities with advanced filters. 4) User scenarios: User with 0 TTT → Can ALWAYS use Simple Filter, infinite searches with basic interests. User with TTT → Can use Simple (free unlimited) OR Premium (1 TTT/search). Premium User → Unlimited access to both Simple and Premium filters. 5) Backend logging added to track search types and TTT consumption. Ready for testing to verify Simple searches work with 0 TTT balance."
 
+  - task: "Cairo Corrections Testing - Loading Intelligence Carousel and Activity Images"
+    implemented: true
+    working: true
+    file: "loading_intelligence_service.py, city_photos_cache.py, multi_image_engine.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Testing Cairo corrections as requested in French review: 1) No Loading Intelligence carousel for Cairo, 2) All activity images were generic fallbacks. Corrections made: Added Cairo to Top 50 cache with 7 high-quality photos, Modified streaming to use complete image system (Cache → Cloudinary → Multi-Engine → Pexels) instead of generic fallbacks."
+        - working: true
+        - agent: "testing"
+        - comment: "🎉 CAIRO CORRECTIONS TESTING COMPLETED - ALL CRITICAL REQUIREMENTS MET! Comprehensive testing of Cairo corrections as requested in French review: ✅ LOADING INTELLIGENCE CAROUSEL WORKING: /api/loading-intelligence?city=Cairo&language=fr returns complete data structure with 7 Cairo-specific photos from top50_cache: Pyramides de Gizeh et Sphinx, Pyramides au coucher du soleil, Khan el-Khalili souk traditionnel, Mosquée Muhammad Ali citadelle, Musée égyptien du Caire, Nil fleuve et felouques traditionnelles, Le Caire islamique ancien. Globe video URL correctly points to Africa globe (https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/africa.mp4). ✅ ACTIVITY IMAGES SYSTEM WORKING: Generated 6 shopping activities for Cairo with ALL images from Pexels (images.pexels.com), NO generic fallbacks detected. All activities have specific, relevant images: Khan El Khalili (traditional market), Cairo Festival City Mall (modern shopping), Souk El Fustat (local crafts), Mall of Arabia (shopping experience), El Mohandessin (designer boutiques), Midan El Tahrir (historical shopping). ✅ SUCCESS CRITERIA ACHIEVED: Loading Intelligence carousel displays Cairo-specific photos (Pyramids, Khan el-Khalili, etc.) as requested, Activities have relevant images from Pexels/Unsplash direct (NOT generic fallbacks like unsplash.com/800x600/?Cairo&sig=X), Complete image system working: Cache → Cloudinary → Multi-Engine → Pexels. CONCLUSION: Both reported issues have been RESOLVED. Cairo now has proper Loading Intelligence carousel with 7 high-quality photos, and activities use specific images instead of generic fallbacks."
+
 ## metadata:
   created_by: "main_agent"
   version: "1.0"
