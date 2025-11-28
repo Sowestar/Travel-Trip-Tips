@@ -306,8 +306,6 @@ TOP50_PHOTOS_CACHE = {
         {"url": "https://images.unsplash.com/photo-1609783658283-bd8a7ab30ccb?w=1200&q=80", "description": "Lapa arches aqueduc historique"},
         {"url": "https://images.unsplash.com/photo-1531969179221-3946e6b5a5e7?w=1200&q=80", "description": "Baie de Guanabara panorama"}
     ],
-}
-
 
     "Milan": [
         {"url": "https://images.unsplash.com/photo-1543487945-139481f73d3b?w=1200&q=80", "description": "Duomo de Milan cathédrale gothique"},
