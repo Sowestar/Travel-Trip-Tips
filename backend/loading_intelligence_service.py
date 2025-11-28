@@ -492,6 +492,10 @@ class LoadingIntelligenceService:
         top50_photos = get_top50_photos(city_name)
         if top50_photos:
             logger.info(f"🎉 Using {len(top50_photos)} TOP-50 cached photos for {city_name} (INSTANT)")
+            # Ajouter source si manquant
+            for photo in top50_photos:
+                if 'source' not in photo:
+                    photo['source'] = 'top50_cache'
             photos = top50_photos
         else:
             # PRIORITÉ 2: Ancien cache (6 villes)
