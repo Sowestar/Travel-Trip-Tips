@@ -392,7 +392,7 @@ class FallbackImageProvider:
             'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=800&q=80',  # Art gallery neutral 3
         ],
         'nature': [
-            'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',  # Park path 1
+            'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',  # Park path 1
             'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=800&q=80',  # Forest path 2
             'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800&q=80',  # Nature greenery 3
         ],
@@ -418,7 +418,7 @@ class FallbackImageProvider:
         ],
         'default': [
             'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',  # Travel map 1
-            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',  # Travel compass 2
+            'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',  # Travel compass 2
             'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80',  # Travel camera 3
         ]
     }

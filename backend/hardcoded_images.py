@@ -63,12 +63,12 @@ class HardcodedImageProvider:
         
         # PARCS & JARDINS
         'parc': [
-            'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',  # Park path
+            'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',  # Park path
             'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=800&q=80',  # Garden
             'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800&q=80',  # Nature
         ],
         'park': [
-            'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',
+            'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',
         ],
         'jardin': [
             'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=800&q=80',  # Garden
@@ -161,7 +161,7 @@ class HardcodedImageProvider:
         # DEFAULT
         'default': [
             'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',  # Travel
-            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',  # Compass
+            'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',  # Compass
             'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80',  # Camera
         ]
     }

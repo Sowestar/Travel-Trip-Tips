@@ -419,43 +419,43 @@ class LoadingIntelligenceService:
         """
         fallback_photos = [
             {
-                "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",
-                "thumb": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80",
+                "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80",
                 "description": "Beautiful mountain landscape",
                 "source": "fallback_static",
                 "score": 80
             },
             {
-                "url": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80",
-                "thumb": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&q=80",
+                "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80",
                 "description": "City skyline at sunset",
                 "source": "fallback_static",
                 "score": 80
             },
             {
-                "url": "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=1200&q=80",
-                "thumb": "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=400&q=80",
+                "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80",
                 "description": "Ocean waves and beach",
                 "source": "fallback_static",
                 "score": 80
             },
             {
-                "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80",
-                "thumb": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&q=80",
+                "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80",
                 "description": "Forest path in nature",
                 "source": "fallback_static",
                 "score": 80
             },
             {
-                "url": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=80",
-                "thumb": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400&q=80",
+                "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80",
                 "description": "City architecture",
                 "source": "fallback_static",
                 "score": 80
             },
             {
-                "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",
-                "thumb": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80",
+                "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80",
+                "thumb": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80",
                 "description": "Travel destination",
                 "source": "fallback_static",
                 "score": 80
