@@ -386,6 +386,116 @@ TOP50_PHOTOS_CACHE = {
         {"url": "https://images.unsplash.com/photo-1550850839-8dc894ed385a?w=1200&q=80", "description": "Quartier Plateau murales colorées"},
         {"url": "https://images.unsplash.com/photo-1519659528534-7fd733a832a0?w=1200&q=80", "description": "Port de Montréal fleuve Saint-Laurent"}
     ],
+
+    "Cancun": [
+        {"url": "https://images.unsplash.com/photo-1568402102990-bc541580b59f?w=1200&q=80", "description": "Plages de sable blanc Cancún"},
+        {"url": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80", "description": "Mer turquoise des Caraïbes"},
+        {"url": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=80", "description": "Chichen Itza pyramide maya"},
+        {"url": "https://images.unsplash.com/photo-1558963675-94dc9c4a66a9?w=1200&q=80", "description": "Tulum ruines face à la mer"},
+        {"url": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&q=80", "description": "Cenote piscine naturelle"},
+        {"url": "https://images.unsplash.com/photo-1583037189850-1921ae7c6c22?w=1200&q=80", "description": "Isla Mujeres eaux cristallines"},
+        {"url": "https://images.unsplash.com/photo-1565712913161-1bc4b72ad84a?w=1200&q=80", "description": "Zone hôtelière coucher de soleil"}
+    ],
+
+    "Osaka": [
+        {"url": "https://images.unsplash.com/photo-1590559899731-a382839e5549?w=1200&q=80", "description": "Château d'Osaka majestueux"},
+        {"url": "https://images.unsplash.com/photo-1555400082-ac45ebbce8f8?w=1200&q=80", "description": "Dotonbori néons et canaux"},
+        {"url": "https://images.unsplash.com/photo-1589452271712-64b8a66c7b71?w=1200&q=80", "description": "Shinsekai tour Tsutenkaku"},
+        {"url": "https://images.unsplash.com/photo-1564750497011-ead0ce4b9448?w=1200&q=80", "description": "Umeda Sky Building futuriste"},
+        {"url": "https://images.unsplash.com/photo-1589451520117-28ff5b7fa2a3?w=1200&q=80", "description": "Kuromon marché cuisine de rue"},
+        {"url": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80", "description": "Sanctuaire Sumiyoshi-taisha traditionnel"},
+        {"url": "https://images.unsplash.com/photo-1618053055191-25a3e4f2f13e?w=1200&q=80", "description": "Quartier d'affaires moderne nuit"}
+    ],
+
+    "Ho Chi Minh City": [
+        {"url": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=1200&q=80", "description": "Notre-Dame cathédrale française"},
+        {"url": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=1200&q=80", "description": "Palais de la Réunification historique"},
+        {"url": "https://images.unsplash.com/photo-1587793810167-a84920ea0781?w=1200&q=80", "description": "Poste centrale architecture coloniale"},
+        {"url": "https://images.unsplash.com/photo-1565069190761-c918acddfa19?w=1200&q=80", "description": "Ben Thanh marché animé"},
+        {"url": "https://images.unsplash.com/photo-1557592664-6474d6b50357?w=1200&q=80", "description": "Rue piétonne Nguyen Hue"},
+        {"url": "https://images.unsplash.com/photo-1555994876-17709f43c8a5?w=1200&q=80", "description": "Tunnels Cu Chi historiques"},
+        {"url": "https://images.unsplash.com/photo-1544986581-efac024faf62?w=1200&q=80", "description": "Skyline moderne Bitexco Tower"}
+    ],
+
+    "Denpasar": [
+        {"url": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80", "description": "Temple Tanah Lot océan"},
+        {"url": "https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=1200&q=80", "description": "Rizières en terrasses Tegallalang"},
+        {"url": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=1200&q=80", "description": "Ubud forêt des singes"},
+        {"url": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80", "description": "Plages de sable blanc Bali"},
+        {"url": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80", "description": "Pura Besakih temple sacré"},
+        {"url": "https://images.unsplash.com/photo-1580133318324-f2f76d987dd8?w=1200&q=80", "description": "Coucher de soleil Seminyak"},
+        {"url": "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=1200&q=80", "description": "Mont Batur lever de soleil"}
+    ],
+
+    "Florence": [
+        {"url": "https://images.unsplash.com/photo-1541960071727-c531398e7494?w=1200&q=80", "description": "Duomo Florence coupole Brunelleschi"},
+        {"url": "https://images.unsplash.com/photo-1546438959-6d60fdba3eb1?w=1200&q=80", "description": "Ponte Vecchio pont médiéval"},
+        {"url": "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=1200&q=80", "description": "Piazzale Michelangelo panorama"},
+        {"url": "https://images.unsplash.com/photo-1551632809-3143b8e27f73?w=1200&q=80", "description": "Galerie des Offices musée art"},
+        {"url": "https://images.unsplash.com/photo-1560707303-4e980ce876ad?w=1200&q=80", "description": "Palazzo Pitti jardins Boboli"},
+        {"url": "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=1200&q=80", "description": "David Michel-Ange Accademia"},
+        {"url": "https://images.unsplash.com/photo-1529260830199-42c24126f198?w=1200&q=80", "description": "Basilique Santa Croce fresques"}
+    ],
+
+    "Saint Petersburg": [
+        {"url": "https://images.unsplash.com/photo-1556610961-2fecc5927173?w=1200&q=80", "description": "Cathédrale Saint-Sauveur sang versé"},
+        {"url": "https://images.unsplash.com/photo-1547448415-e9f5b28e570d?w=1200&q=80", "description": "Ermitage musée palais d'Hiver"},
+        {"url": "https://images.unsplash.com/photo-1621802575102-df4452c0b77e?w=1200&q=80", "description": "Forteresse Pierre et Paul"},
+        {"url": "https://images.unsplash.com/photo-1566469969535-31c97f1c0a8b?w=1200&q=80", "description": "Perspective Nevski avenue principale"},
+        {"url": "https://images.unsplash.com/photo-1581695658168-9dba4a6e066f?w=1200&q=80", "description": "Palais de Peterhof fontaines dorées"},
+        {"url": "https://images.unsplash.com/photo-1557456170-0cf4f4d0d362?w=1200&q=80", "description": "Nuits blanches ponts levés"},
+        {"url": "https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=1200&q=80", "description": "Cathédrale Saint-Isaac colonnes"}
+    ],
+
+    "Dublin": [
+        {"url": "https://images.unsplash.com/photo-1549918864-48ac978761a4?w=1200&q=80", "description": "Trinity College bibliothèque Long Room"},
+        {"url": "https://images.unsplash.com/photo-1551447083-5e7e7305d2e0?w=1200&q=80", "description": "Temple Bar quartier animé pubs"},
+        {"url": "https://images.unsplash.com/photo-1561453805-b5d1c1e86f49?w=1200&q=80", "description": "Ha'penny Bridge pont métal"},
+        {"url": "https://images.unsplash.com/photo-1590682680588-5c2f8e8e0e7f?w=1200&q=80", "description": "Guinness Storehouse bière irlandaise"},
+        {"url": "https://images.unsplash.com/photo-1548707309-dcebeab9ea9b?w=1200&q=80", "description": "Château de Dublin cour royale"},
+        {"url": "https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=1200&q=80", "description": "St Stephen's Green parc central"},
+        {"url": "https://images.unsplash.com/photo-1548585032-10b9f8fb8e70?w=1200&q=80", "description": "Portes géorgiennes colorées"}
+    ],
+
+    "Warsaw": [
+        {"url": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80", "description": "Vieille ville reconstruite colorée"},
+        {"url": "https://images.unsplash.com/photo-1590848162998-3c5c571e8f82?w=1200&q=80", "description": "Château royal place du château"},
+        {"url": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80", "description": "Palais de la culture stalinien"},
+        {"url": "https://images.unsplash.com/photo-1562594096-b309a82e5c65?w=1200&q=80", "description": "Parc Lazienki palais sur l'eau"},
+        {"url": "https://images.unsplash.com/photo-1576089578253-44eb2e02e9c9?w=1200&q=80", "description": "Monument insurrection"},
+        {"url": "https://images.unsplash.com/photo-1583416750470-965b2707b355?w=1200&q=80", "description": "Quartier Praga alternatif street art"},
+        {"url": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80", "description": "Vistule fleuve promenade"}
+    ],
+
+    "Phuket": [
+        {"url": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=1200&q=80", "description": "Patong Beach plage animée"},
+        {"url": "https://images.unsplash.com/photo-1558862107-d49ef8a8d6e3?w=1200&q=80", "description": "Big Buddha statue blanche"},
+        {"url": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=1200&q=80", "description": "Phi Phi Islands eaux turquoise"},
+        {"url": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80", "description": "Temple Wat Chalong bouddhiste"},
+        {"url": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80", "description": "Phang Nga Bay rochers calcaires"},
+        {"url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80", "description": "Kata Beach coucher de soleil"},
+        {"url": "https://images.unsplash.com/photo-1528127269322-539801943592?w=1200&q=80", "description": "Vieux Phuket ville sino-portugaise"}
+    ],
+
+    "Beijing": [
+        {"url": "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1200&q=80", "description": "Grande Muraille de Chine"},
+        {"url": "https://images.unsplash.com/photo-1570521827992-6c4fa2863dcc?w=1200&q=80", "description": "Cité Interdite palais impérial"},
+        {"url": "https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=1200&q=80", "description": "Temple du Ciel architecture sacrée"},
+        {"url": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=1200&q=80", "description": "Place Tian'anmen historique"},
+        {"url": "https://images.unsplash.com/photo-1598941884824-97a5c2d0c6d9?w=1200&q=80", "description": "Palais d'Été lac Kunming"},
+        {"url": "https://images.unsplash.com/photo-1546868871-0a399ce95f0d?w=1200&q=80", "description": "Hutong ruelles traditionnelles"},
+        {"url": "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=1200&q=80", "description": "Bird's Nest stade olympique"}
+    ],
+
+    "Taipei": [
+        {"url": "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?w=1200&q=80", "description": "Taipei 101 gratte-ciel iconique"},
+        {"url": "https://images.unsplash.com/photo-1526666923127-b2970f64b422?w=1200&q=80", "description": "Temple Longshan bouddhiste coloré"},
+        {"url": "https://images.unsplash.com/photo-1566062836457-ad5551dd4adf?w=1200&q=80", "description": "Mémorial Chiang Kai-shek"},
+        {"url": "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=1200&q=80", "description": "Marché nocturne Shilin street food"},
+        {"url": "https://images.unsplash.com/photo-1543717396-96da1e19ae79?w=1200&q=80", "description": "Jiufen village montagne lanternes"},
+        {"url": "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=1200&q=80", "description": "Sources chaudes Beitou nature"},
+        {"url": "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=1200&q=80", "description": "Ximending quartier jeune pop culture"}
+    ],
 }
 
 
