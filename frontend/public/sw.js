@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ttt-cache-v1';
+const CACHE_NAME = 'ttt-cache-v2-no-packages';
 const urlsToCache = [
   '/',
   '/static/css/main.css',
