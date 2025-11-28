@@ -4,9 +4,9 @@ import './CityPhotoCarousel.css';
 const CityPhotoCarousel = ({ city, isVisible }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   
-  // 10 photos génériques de voyage (Unsplash)
+  // 9 photos de voyage appropriées (Unsplash) - Photo des colis SUPPRIMÉE
   const photos = [
-    'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',
+    'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80', // Nature/Travel
     'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
     'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80',
     'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80',
@@ -14,8 +14,7 @@ const CityPhotoCarousel = ({ city, isVisible }) => {
     'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80',
     'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=800&q=80',
     'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=80',
-    'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80',
-    'https://images.unsplash.com/photo-1504150558240-0b4fd8946624?w=800&q=80'
+    'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80'
   ];
 
   useEffect(() => {
