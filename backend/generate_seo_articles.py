@@ -391,7 +391,7 @@ async def generate_single_article(idea, author, index, total):
     # Fallback if no images found
     if not images_urls:
         print(f"   ⚠️ No images found, using fallback")
-        images_urls = ["https://images.unsplash.com/photo-1488646953014-85cb44e25828"]
+        images_urls = ["https://images.unsplash.com/photo-1469474968028-56623f02e42e"]
         images_data = [{'url': images_urls[0], 'alt': idea['title']}]
     
     # Primary image is the first one

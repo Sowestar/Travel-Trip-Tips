@@ -160,7 +160,7 @@ class HardcodedImageProvider:
         
         # DEFAULT
         'default': [
-            'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',  # Travel
+            'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',  # Travel
             'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',  # Compass
             'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80',  # Camera
         ]

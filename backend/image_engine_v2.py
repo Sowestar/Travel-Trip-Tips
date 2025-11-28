@@ -417,7 +417,7 @@ class FallbackImageProvider:
             'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80',  # Historical generic 3
         ],
         'default': [
-            'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',  # Travel map 1
+            'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',  # Travel map 1
             'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',  # Travel compass 2
             'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80',  # Travel camera 3
         ]

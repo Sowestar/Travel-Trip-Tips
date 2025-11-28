@@ -1585,7 +1585,7 @@ class UnsplashService:
         # Ultimate fallback - generic but high-quality travel image
         fallback_images = [
             'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
-            'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',
+            'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',
             'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80'
         ]
         
@@ -1654,7 +1654,7 @@ class UnsplashService:
         
         # Default high-quality travel image
         logging.info(f"Using default travel fallback for activity '{activity_title}'")
-        return 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800'
+        return 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800'
 
 unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
 
@@ -5150,7 +5150,7 @@ async def generate_activities(request: GenerateActivitiesRequest):
             logging.info(f"🖼️ All {len(image_results)} images processed in {time.time() - image_start_time:.2f}s")
         except Exception as e:
             logging.error(f"❌ Error in parallel image processing: {e}")
-            image_results = [f"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&v={int(time.time())}" 
+            image_results = [f"https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&v={int(time.time())}" 
                            for _ in image_tasks]
         
         # 🚀 Phase 3: Construire les activités finales rapidement

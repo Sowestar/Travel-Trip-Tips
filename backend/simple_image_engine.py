@@ -184,7 +184,7 @@ class SimpleFallbackProvider:
         'market': 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=80',  # Market
         'boat': 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80',  # Boat
         'church': 'https://images.unsplash.com/photo-1519677100203-a0e668c92439?w=800&q=80',  # Church
-        'default': 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80'  # Travel
+        'default': 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80'  # Travel
     }
     
     @classmethod
