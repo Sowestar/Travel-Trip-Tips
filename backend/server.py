@@ -4262,27 +4262,7 @@ Language: Write ALL content in {request.profile.language}
 Titles: Use EXACT landmark names + visual keywords (ex: "Louvre Museum - glass pyramid")
 
 JSON format:
-        {{
-            "activities": [
-                {{
-                    "title": "VERY specific activity name with exact landmark/venue name + visual descriptive keywords in {request.profile.language}",
-                    "description": "Detailed description in {request.profile.language} (max 120 characters)",
-                    "category": "culture|gastronomie|sport|nature|détente|vie nocturne|shopping",
-                    "coordinates": [latitude, longitude],
-                    "distance_from_center": 2.5,
-                    "duration_minutes": 120
-                }}
-            ]
-        }}
-        
-        Constraints:
-        - Real coordinates for {request.destination}
-        - EXACT landmark/venue names in titles (not "un musée" but "Musée du Louvre")
-        - Add visual descriptive keywords to titles (architecture, colors, atmosphere)
-        - Activities within {max_distance}km (transport: {transport_mode})
-        - Categories matching interests: {interests_text}
-        - Duration 60-300 minutes
-        - All text in {request.profile.language}
+{{"activities": [{{"title": "specific landmark name", "description": "max 120 chars", "category": "culture|gastronomie|sport|nature|détente|vie nocturne|shopping", "coordinates": [lat, lng], "distance_from_center": 2.5, "duration_minutes": 120}}]}}
         """
         
         message = UserMessage(text=prompt)
