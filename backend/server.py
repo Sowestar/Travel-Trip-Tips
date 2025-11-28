@@ -4253,30 +4253,11 @@ async def generate_activities(request: GenerateActivitiesRequest):
         prompt = f"""Respond ONLY with valid JSON.
 
         Generate 6 specific activities for {request.destination}.
-        
-        🚨 CRITICAL: You MUST generate EXACTLY 6 activities. Do not generate less than 6.
-        If the destination is small or specific subcategories limit options, expand your search:
-        - Include nearby towns/suburbs within {effective_max_distance}km radius
-        - Be creative with activity types while staying within the selected categories
-        - NEVER return less than 6 activities unless physically impossible
-        Profile: {request.profile.travelers_count} traveler(s), {children_text}
-        Transport: {transport_mode} (max {effective_max_distance}km from center)
-        {f"NOTE: Search radius expanded to {effective_max_distance}km to ensure sufficient matches for selected subcategories" if effective_max_distance > max_distance else ""}
-        
-        {strict_interest_text}
-        
-        🌍 CRITICAL LANGUAGE REQUIREMENT:
-        ALL content (title and description) MUST be in {request.profile.language} language ONLY.
-        User language: {request.profile.language}
-        - If language is "es", write EVERYTHING in Spanish
-        - If language is "en", write EVERYTHING in English  
-        - If language is "de", write EVERYTHING in German
-        - If language is "fr", write EVERYTHING in French
-        DO NOT mix languages. Respect the user's language choice strictly.
-        
-        {personalization_hint}
-        {premium_filter_text}
-        {fallback_prompt_addition}
+Profile: {request.profile.travelers_count} traveler(s), {children_text}, {transport_mode}, max {effective_max_distance}km
+Categories: {interests_text}
+Language: Write ALL content in {request.profile.language}
+{personalization_hint if personalization_hint else ""}
+{premium_filter_text if is_premium_search and request.profile.premium_categories else ""}
         
         CRITICAL RULE FOR ACTIVITY TITLES - MAXIMUM SPECIFICITY REQUIRED:
         Each activity title MUST include:
