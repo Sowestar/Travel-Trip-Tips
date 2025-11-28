@@ -226,6 +226,26 @@ TOP50_PHOTOS_CACHE = {
         {"url": "https://images.unsplash.com/photo-1514395462725-fb4566210144?w=1200&q=80", "description": "The Rocks quartier historique"}
     ],
 
+    "Cairo": [
+        {"url": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=1200&q=80", "description": "Pyramides de Gizeh et Sphinx"},
+        {"url": "https://images.unsplash.com/photo-1539768942893-daf53e448371?w=1200&q=80", "description": "Pyramides au coucher du soleil"},
+        {"url": "https://images.unsplash.com/photo-1553913861-c0fddf2619ff?w=1200&q=80", "description": "Khan el-Khalili souk traditionnel"},
+        {"url": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?w=1200&q=80", "description": "Mosquée Muhammad Ali citadelle"},
+        {"url": "https://images.unsplash.com/photo-1569157848137-dcd830070c49?w=1200&q=80", "description": "Musée égyptien du Caire"},
+        {"url": "https://images.unsplash.com/photo-1553913861-c0fddf2619ff?w=1200&q=80", "description": "Nil fleuve et felouques traditionnelles"},
+        {"url": "https://images.unsplash.com/photo-1571130477005-ce45e8f57e26?w=1200&q=80", "description": "Le Caire islamique ancien"}
+    ],
+
+    "Le Caire": [
+        {"url": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=1200&q=80", "description": "Pyramides de Gizeh et Sphinx"},
+        {"url": "https://images.unsplash.com/photo-1539768942893-daf53e448371?w=1200&q=80", "description": "Pyramides au coucher du soleil"},
+        {"url": "https://images.unsplash.com/photo-1553913861-c0fddf2619ff?w=1200&q=80", "description": "Khan el-Khalili souk traditionnel"},
+        {"url": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?w=1200&q=80", "description": "Mosquée Muhammad Ali citadelle"},
+        {"url": "https://images.unsplash.com/photo-1569157848137-dcd830070c49?w=1200&q=80", "description": "Musée égyptien du Caire"},
+        {"url": "https://images.unsplash.com/photo-1553913861-c0fddf2619ff?w=1200&q=80", "description": "Nil fleuve et felouques traditionnelles"},
+        {"url": "https://images.unsplash.com/photo-1571130477005-ce45e8f57e26?w=1200&q=80", "description": "Le Caire islamique ancien"}
+    ],
+
     "Vienna": [
         {"url": "https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=1200&q=80", "description": "Palais de Schönbrunn baroque"},
         {"url": "https://images.unsplash.com/photo-1551552424-6b6e9d8fcdf1?w=1200&q=80", "description": "Cathédrale Saint-Étienne gothique"},
