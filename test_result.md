@@ -316,7 +316,7 @@
         - comment: "Ensured all blog endpoints use /api prefix and backend continues to bind on 0.0.0.0:8001"
         - working: true
         - agent: "testing"
-        - comment: "✅ PASSED - API prefix and backend binding verified. All blog endpoints accessible with /api prefix. Backend accessible at configured URL (https://travel-load-enhance.preview.emergentagent.com). Proper routing through Kubernetes ingress confirmed."
+        - comment: "✅ PASSED - API prefix and backend binding verified. All blog endpoints accessible with /api prefix. Backend accessible at configured URL (https://fixdigest.preview.emergentagent.com). Proper routing through Kubernetes ingress confirmed."
 
 
   - task: "TTT Community Blog - Weekly Auto-Generation System"
@@ -1862,7 +1862,7 @@ Besoin de comprendre le flux complet:
 
 **Logs utilisateur montrent :**
 ```
-POST https://travel-load-enhance.preview.emergentagent.com/api/api/stripe/checkout 404 (Not Found)
+POST https://fixdigest.preview.emergentagent.com/api/api/stripe/checkout 404 (Not Found)
 Error creating checkout session: AxiosError
 ```
 
@@ -1881,7 +1881,7 @@ Error creating checkout session: AxiosError
 - ✅ Après : `${API}/stripe/checkout` (toutes les 6 occurrences maintenant correctes)
 
 **Résultat :**
-- URL correcte : `https://travel-load-enhance.preview.emergentagent.com/api/stripe/checkout`
+- URL correcte : `https://fixdigest.preview.emergentagent.com/api/stripe/checkout`
 - Plus de 404
 - Redirection Stripe devrait fonctionner
 
