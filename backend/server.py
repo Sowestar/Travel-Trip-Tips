@@ -5480,6 +5480,8 @@ JSON format:
             }
         )
         
+        # Check if client wants streaming (via Accept header or query param)
+        # For backward compatibility, default to non-streaming response
         return GenerateActivitiesResponse(activities=activities, fallback_used=fallback_used)
     
     except HTTPException:
