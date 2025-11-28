@@ -386,6 +386,8 @@ TOP50_PHOTOS_CACHE = {
         {"url": "https://images.unsplash.com/photo-1550850839-8dc894ed385a?w=1200&q=80", "description": "Quartier Plateau murales colorées"},
         {"url": "https://images.unsplash.com/photo-1519659528534-7fd733a832a0?w=1200&q=80", "description": "Port de Montréal fleuve Saint-Laurent"}
     ],
+}
+
 
 def get_top50_photos(city_name: str):
     """Retourne les photos pré-cachées pour les Top 50 destinations"""
