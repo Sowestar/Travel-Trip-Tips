@@ -3282,6 +3282,9 @@ const ProfilePage = () => {
           // Show success message
           toast.success(t('launching_search'));
           
+          // Force cache refresh to trigger Loading Intelligence
+          localStorage.setItem('force_loading_intelligence', 'true');
+          
           // Navigate to results
           navigate('/results');
         }}
