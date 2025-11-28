@@ -488,15 +488,21 @@ class LoadingIntelligenceService:
         continent = self.detect_continent(city_name)
         video_url = self.get_globe_video_url(continent)
         
-        # PRIORITÉ 1: Vérifier si des photos pré-cachées existent pour cette ville
-        precached_photos = get_cached_photos(city_name)
-        if precached_photos:
-            logger.info(f"🎉 Using {len(precached_photos)} pre-cached photos for {city_name} (INSTANT)")
-            photos = precached_photos
+        # PRIORITÉ 1: Vérifier Top 50 cache d'abord (44 nouvelles villes)
+        top50_photos = get_top50_photos(city_name)
+        if top50_photos:
+            logger.info(f"🎉 Using {len(top50_photos)} TOP-50 cached photos for {city_name} (INSTANT)")
+            photos = top50_photos
         else:
-            # Fallback: utiliser des photos génériques si ville pas en cache
-            logger.info(f"📸 No pre-cached photos for {city_name}, using generic fallback")
-            photos = self._get_fallback_photos()
+            # PRIORITÉ 2: Ancien cache (6 villes)
+            precached_photos = get_cached_photos(city_name)
+            if precached_photos:
+                logger.info(f"🎉 Using {len(precached_photos)} pre-cached photos for {city_name} (INSTANT)")
+                photos = precached_photos
+            else:
+                # Fallback: utiliser des photos génériques
+                logger.info(f"📸 No cached photos for {city_name}, using generic fallback")
+                photos = self._get_fallback_photos()
         
         # Coordonnées par défaut (Paris) - pas de requête API pour la vitesse
         coordinates = {"lat": 48.8566, "lng": 2.3522, "display_name": city_name}
