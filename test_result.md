@@ -705,7 +705,7 @@
 
 ## test_plan:
   current_focus:
-    - "HTTP Streaming for Activity Generation - Real-time UX"
+    - "Enhanced Image Search System with Semantic Validation"
   stuck_tasks:
     - "Autocomplete - Traductions enrichies multilingues"
     - "TTT Community Blog - Published Posts API"
