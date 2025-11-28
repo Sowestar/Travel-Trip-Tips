@@ -4258,36 +4258,10 @@ Categories: {interests_text}
 Language: Write ALL content in {request.profile.language}
 {personalization_hint if personalization_hint else ""}
 {premium_filter_text if is_premium_search and request.profile.premium_categories else ""}
-        
-        CRITICAL RULE FOR ACTIVITY TITLES - MAXIMUM SPECIFICITY REQUIRED:
-        Each activity title MUST include:
-        1. The EXACT NAME of the specific landmark, museum, restaurant, or venue (not generic terms)
-        2. DESCRIPTIVE VISUAL KEYWORDS that describe what you see there
-        3. The TYPE of activity (visite, dégustation, balade, etc.)
-        
-        ❌ BAD EXAMPLES (too generic):
-        - "Visite d'un musée d'art" (no specific name)
-        - "Balade dans un parc" (no park name)
-        - "Dîner dans un restaurant" (no restaurant name)
-        
-        ✅ EXCELLENT EXAMPLES (specific + visual keywords):
-        - "Visite guidée du Musée du Louvre - pyramide de verre et chef-d'œuvres" 
-          → Contains: "Louvre", "museum", "pyramide", "glass", "art"
-        - "Tour Eiffel illuminée et croisière sur la Seine au coucher du soleil"
-          → Contains: "Eiffel Tower", "illuminated", "cruise", "Seine", "sunset"
-        - "Dégustation de fromages au Marché des Enfants Rouges - étals colorés"
-          → Contains: "market", "Enfants Rouges", "cheese", "tasting", "colorful stalls"
-        - "Balade à vélo le long du Canal Saint-Martin - écluses et ponts"
-          → Contains: "bike", "Canal Saint-Martin", "locks", "bridges", "canal"
-        - "Coucher de soleil à Montmartre - Sacré-Cœur et artistes de rue"
-          → Contains: "Montmartre", "Sacré-Cœur", "sunset", "street artists"
-        
-        WHY THIS MATTERS: Each visual keyword helps find the perfect photo!
-        "Louvre + pyramide + verre" = photo of glass pyramid
-        "marché + étals + colorés" = photo of colorful market stalls
-        "canal + écluses + ponts" = photo of canal with locks and bridges
-        
-        Required JSON format:
+
+Titles: Use EXACT landmark names + visual keywords (ex: "Louvre Museum - glass pyramid")
+
+JSON format:
         {{
             "activities": [
                 {{
