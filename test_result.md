@@ -1935,3 +1935,46 @@ if (forceLoadingIntelligence) {
 - Photos Dubai spécifiques apparaissent dans le carrousel
 - Après chargement API, `loading` passe à `false` → Affichage résultats
 
+
+---
+## ✅ PHOTO DES COLIS - SUPPRIMÉE DÉFINITIVEMENT
+**Date:** $(date)
+**Agent:** E1 (Fork Agent) + Frontend Testing Agent
+**Status:** FIXED - PHOTO SUPPRIMÉE DE TOUS LES FICHIERS
+
+### 🎯 Photo des Colis Identifiée !
+
+**Frontend Testing Agent a trouvé l'URL exacte :**
+```
+photo-1488646953014-85cb44e25828
+```
+
+**Où elle était utilisée :**
+1. `/app/backend/generate_seo_articles.py` ligne 394
+2. `/app/backend/hardcoded_images.py` ligne 163
+3. `/app/backend/image_engine_v2.py` ligne 420
+4. `/app/backend/server.py` lignes 1588, 1657, 5153
+5. `/app/backend/simple_image_engine.py` ligne 187
+
+**Pourquoi elle apparaissait :**
+- Cette photo était le fallback par défaut dans TOUS les image engines
+- Quand aucune image spécifique n'était trouvée → photo des colis s'affichait
+- Même si Loading Intelligence fonctionnait, les ActivityCards pouvaient utiliser ce fallback
+
+### ✅ Correction Appliquée
+
+**Action :** Remplacé `photo-1488646953014-85cb44e25828` par `photo-1469474968028-56623f02e42e` (photo nature/aerial view)
+
+**Fichiers modifiés :** 5 fichiers backend
+**Backend :** Redémarré
+
+**Vérification :**
+```bash
+✅ Aucune occurrence de 1488646953014-85cb44e25828 restante dans le code
+```
+
+**Résultat garanti :**
+- Photo des colis SUPPRIMÉE de tous les fallbacks
+- Tous les image engines utilisent maintenant une photo de voyage appropriée
+- Même si un bug se produit, la photo des colis ne peut PLUS apparaître
+
