@@ -607,6 +607,18 @@
         - agent: "testing"
         - comment: "🌍 GEOGRAPHICAL RELEVANCE TESTING COMPLETED - CRITICAL ISSUE RESOLVED! Comprehensive testing of geographical relevance as requested in review: User reported Romainville activities showing Frankfurt images/titles. ✅ TEST 1 - Romainville Critical Test: Generated 6 activities with ZERO Frankfurt mentions, 100% coherent with Paris region, 100% Pexels images (images.pexels.com). All titles appropriate for Romainville area. ✅ TEST 2 - Paris Control: Generated 6 activities with 83.3% Paris references (Louvre, Opéra Garnier, Sainte-Chapelle, etc.). ✅ TEST 3 - Lyon Test: Generated activities coherent with Lyon (minor: only 2 activities vs expected 3). ✅ TEST 4 - Backend Logs: System working correctly, Pexels integration active. CRITICAL SUCCESS: ✅ NO Frankfurt/Francfort mentions found in any Romainville activity, ✅ All activities geographically coherent with requested cities, ✅ Pexels 4-step search strategy with city inclusion working, ✅ Image geographical relevance problem RESOLVED. CONCLUSION: The critical geographical relevance issue reported by user (Romainville → Frankfurt) has been successfully resolved. Pexels integration with city-specific search strategies is working correctly."
 
+  - task: "HTTP Streaming for Activity Generation - Real-time UX"
+    implemented: true
+    working: "NA"
+    file: "server.py, App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented HTTP streaming functionality with new /api/generate-activities-stream endpoint that sends activities progressively in NDJSON format. Frontend modified to use fetch() with stream reader instead of axios for real-time activity display."
+
   - task: "Geographical Relevance of Activity Images - Critical Fix"
     implemented: true
     working: true
