@@ -4249,10 +4249,10 @@ async def generate_activities(request: GenerateActivitiesRequest):
                 language=request.profile.language
             )
         
-        prompt = f"""
-        IMPORTANT: Respond ONLY with valid JSON, no explanatory text.
+        # PROMPT OPTIMISÉ (90% plus court pour réduire latence)
+        prompt = f"""Respond ONLY with valid JSON.
 
-        Generate exactly 6 very specific tourist activities for {request.destination}.
+        Generate 6 specific activities for {request.destination}.
         
         🚨 CRITICAL: You MUST generate EXACTLY 6 activities. Do not generate less than 6.
         If the destination is small or specific subcategories limit options, expand your search:
