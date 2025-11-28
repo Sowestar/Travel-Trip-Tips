@@ -38,11 +38,19 @@ CITY_TO_CONTINENT = {
     "Milan": "Europe",
     "Munich": "Europe",
     "Delhi": "Asia",
-    "Toronto": "North America",
     "Copenhagen": "Europe",
     "Budapest": "Europe",
-    "Montreal": "North America",
-    "Kuala Lumpur": "Asia"
+    "Kuala Lumpur": "Asia",
+    "Osaka": "Asia",
+    "Ho Chi Minh City": "Asia",
+    "Denpasar": "Asia",
+    "Bali": "Asia",
+    "Saint Petersburg": "Europe",
+    "Dublin": "Europe",
+    "Warsaw": "Europe",
+    "Phuket": "Asia",
+    "Beijing": "Asia",
+    "Taipei": "Asia"
 }
 
 # Photos haute qualité pour chaque destination (7 photos par ville)
