@@ -224,18 +224,19 @@ class PexelsService:
         elif any(word in title_lower for word in ["croisière", "bateau", "cruise", "rivière"]):
             activity_type = "river cruise boat panoramic view"
         
-        # STRATÉGIE DE REQUÊTES AMÉLIORÉE
-        # Priorité 1 : Lieu spécifique + Ville
-        # Priorité 2 : Type d'activité + Ville
-        # Priorité 3 : Ville + tourisme (fallback)
+        # STRATÉGIE DE REQUÊTES AMÉLIORÉE avec contexte géographique
+        # Priorité 1 : Lieu spécifique + Ville + Pays
+        # Priorité 2 : Type d'activité + Contexte géographique complet
+        # Priorité 3 : Ville + Type + Pays
+        # Priorité 4 : Ville + Pays + tourisme (fallback)
         queries = [
-            f"{clean_title} {city_name}",          # Ex: "Parc des Beaumonts Romainville"
-            f"{activity_type} {city_name}",        # Ex: "park nature Romainville"
-            f"{city_name} {activity_type}",        # Ex: "Romainville park"
-            f"{city_name} landmark tourism"        # Ex: "Romainville landmark" (fallback général)
+            f"{clean_title} {location_context}",          # Ex: "Khan el-Khalili Cairo Egypt"
+            f"{activity_type} {location_context}",        # Ex: "souq bazaar traditional Cairo Egypt"
+            f"{location_context} {activity_type}",        # Ex: "Cairo Egypt shopping mall modern"
+            f"{city_name} {country_name} landmark"        # Ex: "Cairo Egypt landmark" (fallback)
         ]
         
-        logger.info(f"🎨 Pexels search strategies for '{activity_title[:40]}' in {city_name}")
+        logger.info(f"🎨 Pexels search strategies for '{activity_title[:40]}' in {location_context}")
         
         for i, query in enumerate(queries, 1):
             logger.info(f"   Try {i}/4: '{query}'")
