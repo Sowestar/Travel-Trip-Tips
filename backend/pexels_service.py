@@ -224,19 +224,24 @@ class PexelsService:
         elif any(word in title_lower for word in ["croisière", "bateau", "cruise", "rivière"]):
             activity_type = "river cruise boat panoramic view"
         
-        # STRATÉGIE DE REQUÊTES AMÉLIORÉE avec contexte géographique
-        # Priorité 1 : Lieu spécifique + Ville + Pays
-        # Priorité 2 : Type d'activité + Contexte géographique complet
-        # Priorité 3 : Ville + Type + Pays
-        # Priorité 4 : Ville + Pays + tourisme (fallback)
+        # STRATÉGIE DE REQUÊTES ULTRA-SPÉCIFIQUES avec contexte géographique
+        # RÈGLE D'OR : Toujours essayer le titre EXACT + lieu en premier !
+        # Priorité 1 : TITRE EXACT complet + Ville + Pays (le plus spécifique)
+        # Priorité 2 : Titre nettoyé + Contexte géographique complet
+        # Priorité 3 : Type d'activité + Contexte géographique
+        # Priorité 4 : Ville + Pays + landmark (dernier recours)
+        
+        # Extraire le nom exact du lieu de l'activité (avant le tiret)
+        exact_place_name = activity_title.split("-")[0].strip()
+        
         queries = [
-            f"{clean_title} {location_context}",          # Ex: "Khan el-Khalili Cairo Egypt"
+            f"{exact_place_name} {location_context}",     # Ex: "Khan el-Khalili Cairo Egypt" (EXACT!)
+            f"{clean_title} {location_context}",          # Ex: "Khan el-Khalili Cairo Egypt" (nettoyé)
             f"{activity_type} {location_context}",        # Ex: "souq bazaar traditional Cairo Egypt"
-            f"{location_context} {activity_type}",        # Ex: "Cairo Egypt shopping mall modern"
             f"{city_name} {country_name} landmark"        # Ex: "Cairo Egypt landmark" (fallback)
         ]
         
-        logger.info(f"🎨 Pexels search strategies for '{activity_title[:40]}' in {location_context}")
+        logger.info(f"🎨 Pexels search strategies for '{activity_title[:50]}' in {location_context}")
         
         for i, query in enumerate(queries, 1):
             logger.info(f"   Try {i}/4: '{query}'")
