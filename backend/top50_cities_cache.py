@@ -227,23 +227,23 @@ TOP50_PHOTOS_CACHE = {
     ],
 
     "Cairo": [
-        {"url": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=1200&q=80", "description": "Pyramides de Gizeh et Sphinx"},
-        {"url": "https://images.unsplash.com/photo-1539768942893-daf53e448371?w=1200&q=80", "description": "Pyramides au coucher du soleil"},
-        {"url": "https://images.unsplash.com/photo-1553913861-c0fddf2619ff?w=1200&q=80", "description": "Khan el-Khalili souk traditionnel"},
-        {"url": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?w=1200&q=80", "description": "Mosquée Muhammad Ali citadelle"},
-        {"url": "https://images.unsplash.com/photo-1569157848137-dcd830070c49?w=1200&q=80", "description": "Musée égyptien du Caire"},
-        {"url": "https://images.unsplash.com/photo-1553913861-c0fddf2619ff?w=1200&q=80", "description": "Nil fleuve et felouques traditionnelles"},
-        {"url": "https://images.unsplash.com/photo-1571130477005-ce45e8f57e26?w=1200&q=80", "description": "Le Caire islamique ancien"}
+        {"url": "https://images.unsplash.com/photo-1576904758219-499e790abe6c?w=1200&q=80", "description": "Sphinx et pyramides vue panoramique"},
+        {"url": "https://images.unsplash.com/photo-1692986172150-ec32dccfa5f0?w=1200&q=80", "description": "Grande pyramide ciel bleu"},
+        {"url": "https://images.unsplash.com/photo-1757240758722-52aa9986f5da?w=1200&q=80", "description": "Sphinx gros plan ciel bleu"},
+        {"url": "https://images.unsplash.com/photo-1647534721348-beebf6a2fa52?w=1200&q=80", "description": "Sphinx et pyramides avec touristes"},
+        {"url": "https://images.unsplash.com/photo-1668647027251-2ad6c4166e13?w=1200&q=80", "description": "Sphinx éclairage dramatique"},
+        {"url": "https://images.unsplash.com/photo-1667852976103-54718f19d453?w=1200&q=80", "description": "Pyramides noir et blanc artistique"},
+        {"url": "https://images.unsplash.com/photo-1597534397241-ab0ede0878df?w=1200&q=80", "description": "Pyramides avec échelle humaine"}
     ],
 
     "Le Caire": [
-        {"url": "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=1200&q=80", "description": "Pyramides de Gizeh et Sphinx"},
-        {"url": "https://images.unsplash.com/photo-1539768942893-daf53e448371?w=1200&q=80", "description": "Pyramides au coucher du soleil"},
-        {"url": "https://images.unsplash.com/photo-1553913861-c0fddf2619ff?w=1200&q=80", "description": "Khan el-Khalili souk traditionnel"},
-        {"url": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?w=1200&q=80", "description": "Mosquée Muhammad Ali citadelle"},
-        {"url": "https://images.unsplash.com/photo-1569157848137-dcd830070c49?w=1200&q=80", "description": "Musée égyptien du Caire"},
-        {"url": "https://images.unsplash.com/photo-1553913861-c0fddf2619ff?w=1200&q=80", "description": "Nil fleuve et felouques traditionnelles"},
-        {"url": "https://images.unsplash.com/photo-1571130477005-ce45e8f57e26?w=1200&q=80", "description": "Le Caire islamique ancien"}
+        {"url": "https://images.unsplash.com/photo-1576904758219-499e790abe6c?w=1200&q=80", "description": "Sphinx et pyramides vue panoramique"},
+        {"url": "https://images.unsplash.com/photo-1692986172150-ec32dccfa5f0?w=1200&q=80", "description": "Grande pyramide ciel bleu"},
+        {"url": "https://images.unsplash.com/photo-1757240758722-52aa9986f5da?w=1200&q=80", "description": "Sphinx gros plan ciel bleu"},
+        {"url": "https://images.unsplash.com/photo-1647534721348-beebf6a2fa52?w=1200&q=80", "description": "Sphinx et pyramides avec touristes"},
+        {"url": "https://images.unsplash.com/photo-1668647027251-2ad6c4166e13?w=1200&q=80", "description": "Sphinx éclairage dramatique"},
+        {"url": "https://images.unsplash.com/photo-1667852976103-54718f19d453?w=1200&q=80", "description": "Pyramides noir et blanc artistique"},
+        {"url": "https://images.unsplash.com/photo-1597534397241-ab0ede0878df?w=1200&q=80", "description": "Pyramides avec échelle humaine"}
     ],
 
     "Vienna": [
