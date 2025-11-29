@@ -141,8 +141,14 @@ class PexelsService:
         # Extraire le premier segment (avant le tiret)
         clean_title = clean_title.split("-")[0].strip()
         
-        # Extraire le nom de la ville seul (sans pays)
-        city_name = city.split(",")[0].strip()
+        # Extraire ville ET pays pour contexte géographique
+        location_parts = city.split(",")
+        city_name = location_parts[0].strip()
+        country_name = location_parts[1].strip() if len(location_parts) > 1 else ""
+        
+        # Construire le contexte géographique complet
+        # Format: "Cairo Egypt" au lieu de juste "Cairo"
+        location_context = f"{city_name} {country_name}".strip() if country_name else city_name
         
         # Détecter le type d'activité pour des mots-clés ULTRA-SPÉCIFIQUES
         activity_type = "landmark tourism"
