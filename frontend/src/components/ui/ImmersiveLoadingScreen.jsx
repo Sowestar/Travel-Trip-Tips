@@ -140,6 +140,22 @@ const ImmersiveLoadingScreen = ({
     }
   }, [videoLoaded, showVideo]);
 
+  // FALLBACK TIMER: Si la vidéo ne se charge pas après 3 secondes, passer aux photos
+  useEffect(() => {
+    if (showVideo && globeVideoUrl && !videoLoaded) {
+      console.log('⏳ Starting video fallback timer (3s max wait)...');
+      const fallbackTimer = setTimeout(() => {
+        if (!videoLoaded && showVideo) {
+          console.warn('⚠️ Video failed to load after 3s, switching to photos');
+          setShowVideo(false);
+          setVideoLoaded(false);
+        }
+      }, 3000);
+      
+      return () => clearTimeout(fallbackTimer);
+    }
+  }, [showVideo, globeVideoUrl, videoLoaded]);
+
   // Auto-scroll images (only when not showing video)
   useEffect(() => {
     if (images.length === 0 || showVideo) return;
