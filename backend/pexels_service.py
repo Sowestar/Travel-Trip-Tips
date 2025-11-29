@@ -201,11 +201,24 @@ class PexelsService:
         elif any(word in title_lower for word in ["vieille ville", "old town", "centre historique"]):
             activity_type = "old town historic street half-timbered"
         
-        # SHOPPING & MARCHÉS
+        # SHOPPING & MARCHÉS (avec contexte culturel)
         elif any(word in title_lower for word in ["marché", "market"]):
-            activity_type = "market food stalls vendors"
-        elif any(word in title_lower for word in ["boutique", "shopping"]):
-            activity_type = "shopping street boutique"
+            # Utiliser des termes culturels spécifiques selon le pays
+            if "egypt" in location_context.lower() or "cairo" in city_name.lower():
+                activity_type = "market souq bazaar Egypt traditional"
+            else:
+                activity_type = "market food stalls vendors"
+        elif any(word in title_lower for word in ["boutique", "shopping", "centre commercial", "mall"]):
+            # Identifier si c'est un mall moderne ou shopping traditionnel
+            if any(word in title_lower for word in ["mall", "centre commercial", "city mall", "citystars"]):
+                # Centres commerciaux modernes
+                activity_type = "shopping mall modern retail"
+            elif any(word in title_lower for word in ["souk", "souq", "khan", "bazar", "bazaar"]):
+                # Marchés traditionnels orientaux
+                activity_type = "souq bazaar traditional market oriental"
+            else:
+                # Shopping général avec contexte pays
+                activity_type = "shopping street boutique"
         
         # ACTIVITÉS FLUVIALES
         elif any(word in title_lower for word in ["croisière", "bateau", "cruise", "rivière"]):
