@@ -211,8 +211,23 @@ const ImmersiveLoadingScreen = ({
             className="globe-video"
             onLoadedData={() => {
               if (!videoLoaded) {
-                console.log('✅ Globe video loaded and playing');
-                setVideoLoaded(true); // Démarrer le timer de 6s (UNE SEULE FOIS)
+                console.log('✅ Globe video loaded');
+                // Forcer le démarrage de la vidéo si elle ne démarre pas automatiquement
+                if (videoRef.current) {
+                  videoRef.current.play()
+                    .then(() => {
+                      console.log('🎬 Video playing successfully');
+                      setVideoLoaded(true); // Démarrer le timer de 6s (UNE SEULE FOIS)
+                    })
+                    .catch(error => {
+                      console.error('❌ Failed to play video:', error);
+                      // Si la lecture échoue, passer aux photos
+                      setShowVideo(false);
+                      setVideoLoaded(false);
+                    });
+                } else {
+                  setVideoLoaded(true);
+                }
               }
             }}
             onEnded={() => {
