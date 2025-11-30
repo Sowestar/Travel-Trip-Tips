@@ -140,22 +140,8 @@ const ImmersiveLoadingScreen = ({
     }
   }, [videoLoaded, showVideo]);
 
-  // FALLBACK TIMER: Si la vidéo ne se charge pas après 10 secondes, passer aux photos
-  // (Augmenté de 3s à 10s pour permettre le chargement sur connexions lentes)
-  useEffect(() => {
-    if (showVideo && globeVideoUrl && !videoLoaded) {
-      console.log('⏳ Starting video fallback timer (10s max wait)...');
-      const fallbackTimer = setTimeout(() => {
-        if (!videoLoaded && showVideo) {
-          console.warn('⚠️ Video failed to load after 10s, switching to photos');
-          setShowVideo(false);
-          setVideoLoaded(false);
-        }
-      }, 10000); // Augmenté à 10 secondes
-      
-      return () => clearTimeout(fallbackTimer);
-    }
-  }, [showVideo, globeVideoUrl, videoLoaded]);
+  // FALLBACK TIMER REMOVED: Les handlers onError et onEnded gèrent déjà les échecs
+  // Le fallback timer causait plus de problèmes qu'il n'en résolvait
 
   // Auto-scroll images (only when not showing video)
   useEffect(() => {
