@@ -4402,8 +4402,10 @@ JSON format:
                     del activity_data["image_url"]
                 
                 # Filter by transport compatibility
+                # Use effective_max_distance for premium searches with geographic expansion
                 distance = activity_data.get("distance_from_center", 2.0)
-                if distance > max_distance:
+                distance_limit = effective_max_distance if 'effective_max_distance' in locals() else max_distance
+                if distance > distance_limit:
                     return None
                 
                 title = activity_data.get('title', '')
