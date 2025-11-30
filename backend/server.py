@@ -5223,8 +5223,19 @@ JSON format:
                     else:
                         logging.error(f"❌ COMPLETE FAILURE - Using absolute last resort")
                         # Vraiment dernier recours : recherche 'travel' sur Unsplash
-                        image_url = f"https://source.unsplash.com/800x600/?travel,destination&sig={i}"
-                        images = [image_url]
+                        fallback_url = f"https://source.unsplash.com/800x600/?travel,destination&sig={i}"
+                        # Check for duplicates even for fallback
+                        if fallback_url not in used_image_urls:
+                            image_url = fallback_url
+                            images = [image_url]
+                            used_image_urls.add(fallback_url)
+                        else:
+                            # Generate unique fallback with timestamp
+                            unique_fallback = f"https://source.unsplash.com/800x600/?travel,destination&sig={i}&t={int(time.time())}"
+                            image_url = unique_fallback
+                            images = [image_url]
+                            used_image_urls.add(unique_fallback)
+                            logging.warning(f"⚠️ Generated unique fallback for '{activity_data['title'][:40]}'")
                 
                 # 🚀 Optimized link generation (no external calls)
                 activity_title_encoded = activity_data["title"].replace(" ", "%20")
