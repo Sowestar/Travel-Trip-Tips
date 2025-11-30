@@ -3257,7 +3257,48 @@ const ProfilePage = () => {
         userStatus={userStatus}
       />
 
-      {/* Simple Filter Modal - REMOVED: Now uses same /profile flow as premium */}
+      {/* Simple Filter Modal */}
+      <SimpleFilterModal
+        isVisible={showSimpleFilterModal}
+        onClose={() => setShowSimpleFilterModal(false)}
+        onSubmit={() => {
+          // Launch simple search with selected interests
+          if (profile.interests.length === 0) {
+            toast.error(t('error_interests'));
+            return;
+          }
+          
+          // Get destination from localStorage
+          const destination = localStorage.getItem('triptease_destination');
+          if (!destination) {
+            toast.error(t('please_select_destination'));
+            return;
+          }
+          
+          // Save profile with simple search parameters
+          const finalProfile = {
+            ...profile,
+            transport_mode: profile.transport_mode || 'walking',
+            travelers_count: profile.travelers_count || 2,
+            has_children: profile.has_children || false,
+            // Clear premium filters for simple search
+            premium_categories: [],
+            premium_subcategories: [],
+            show_only_off_beaten_path: false
+          };
+          
+          localStorage.setItem('triptease_profile', JSON.stringify(finalProfile));
+          
+          // Force cache refresh to trigger Loading Intelligence (same as premium)
+          localStorage.setItem('force_loading_intelligence', 'true');
+          
+          // Navigate to results
+          navigate('/results');
+        }}
+        interests={profile.interests}
+        onInterestsChange={(newInterests) => setProfile({ ...profile, interests: newInterests })}
+        detailedInterestOptions={detailedInterestOptions}
+      />
 
       {/* Premium Advanced Search Modal */}
       <PremiumAdvancedSearch
