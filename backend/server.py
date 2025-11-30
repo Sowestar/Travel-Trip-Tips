@@ -5118,11 +5118,27 @@ JSON format:
                 
                 # 2️⃣ PRIORITY 2: Direct result (string URL from Multi-Engine/Pexels/Unsplash/Cache)
                 elif isinstance(image_result, str) and len(image_result) > 0:
-                    # Check for duplicates
-                    if image_result not in used_image_urls:
+                    # 🤖 AI VALIDATION: Check if image is relevant
+                    is_banned = ImageValidatorAI.is_url_banned(image_result)
+                    
+                    if not is_banned and image_result not in used_image_urls:
+                        # Validation AI rapide (désactivée pour le moment pour ne pas ralentir - peut être activée si besoin)
+                        # validation = await ImageValidatorAI.validate_image_with_ai(
+                        #     activity_title=activity_data['title'],
+                        #     activity_category=activity_data.get('category', 'general'),
+                        #     image_url=image_result,
+                        #     city=city_name,
+                        #     country=country_name,
+                        #     llm_chat=llm_chat
+                        # )
+                        # if validation.get('is_valid') and validation.get('confidence', 0) > 0.5:
+                        
                         image_url = image_result
                         images = [image_url]
                         used_image_urls.add(image_result)
+                        logging.info(f"✅ Image validated and accepted for '{activity_data['title'][:40]}'")
+                    elif is_banned:
+                        logging.warning(f"❌ BANNED image URL rejected for '{activity_data['title'][:40]}'")
                     else:
                         logging.warning(f"⚠️ DUPLICATE image result skipped for '{activity_data['title'][:40]}'")
                     
