@@ -7157,6 +7157,62 @@ async def get_activity_detail(activity_id: str, language: str = "fr"):
 
         # Price
         price = doc.get("price") or {}
+
+@api_router.get("/blog/sitemap.xml")
+async def generate_blog_sitemap():
+    """
+    Génère un sitemap XML dynamique pour tous les articles de blog
+    """
+    try:
+        # Récupérer tous les articles publiés
+        articles = await db.blog_posts.find(
+            {"status": "published"},
+            {"_id": 0, "slug": 1, "updated_at": 1, "created_at": 1, "language": 1}
+        ).to_list(1000)
+        
+        # Construire le XML
+        xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>']
+        xml_lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+        
+        for article in articles:
+            slug = article.get('slug', '')
+            language = article.get('language', 'fr')
+            updated = article.get('updated_at', article.get('created_at', ''))
+            
+            # Format de la date pour sitemap
+            if isinstance(updated, str):
+                # Déjà au format ISO
+                lastmod = updated.split('T')[0] if 'T' in updated else updated[:10]
+            else:
+                lastmod = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+            
+            # URL de l'article
+            article_url = f"https://www.traveltripntips.com/blog/{slug}"
+            
+            xml_lines.append('  <url>')
+            xml_lines.append(f'    <loc>{article_url}</loc>')
+            xml_lines.append(f'    <lastmod>{lastmod}</lastmod>')
+            xml_lines.append('    <changefreq>monthly</changefreq>')
+            xml_lines.append('    <priority>0.7</priority>')
+            xml_lines.append('  </url>')
+        
+        xml_lines.append('</urlset>')
+        
+        xml_content = '\n'.join(xml_lines)
+        
+        logging.info(f"✅ Generated blog sitemap with {len(articles)} articles")
+        
+        return Response(
+            content=xml_content,
+            media_type="application/xml",
+            headers={"Cache-Control": "public, max-age=3600"}  # Cache 1h
+        )
+        
+    except Exception as e:
+        logging.error(f"❌ Error generating blog sitemap: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
         if not price:
             # Attempt to build from simple fields
             val = doc.get("min_price") or doc.get("price_value")
