@@ -201,24 +201,33 @@ class PexelsService:
         elif any(word in title_lower for word in ["vieille ville", "old town", "centre historique"]):
             activity_type = "old town historic street half-timbered"
         
-        # SHOPPING & MARCHÉS (avec contexte culturel)
+        # SHOPPING & MARCHÉS (avec contexte culturel ULTRA-STRICT)
         elif any(word in title_lower for word in ["marché", "market"]):
             # Utiliser des termes culturels spécifiques selon le pays
             if "egypt" in location_context.lower() or "cairo" in city_name.lower():
-                activity_type = "market souq bazaar Egypt traditional"
+                activity_type = "traditional souk bazaar Egypt spices carpet stalls"
             else:
-                activity_type = "market food stalls vendors"
+                activity_type = "outdoor market food stalls vendors farmers"
         elif any(word in title_lower for word in ["boutique", "shopping", "centre commercial", "mall"]):
-            # Identifier si c'est un mall moderne ou shopping traditionnel
-            if any(word in title_lower for word in ["mall", "centre commercial", "city mall", "citystars"]):
-                # Centres commerciaux modernes
-                activity_type = "shopping mall modern retail"
-            elif any(word in title_lower for word in ["souk", "souq", "khan", "bazar", "bazaar"]):
-                # Marchés traditionnels orientaux
-                activity_type = "souq bazaar traditional market oriental"
+            # Identifier si c'est un mall moderne ou shopping traditionnel avec PRÉCISION MAXIMALE
+            if any(word in title_lower for word in ["souk", "souq", "khan", "bazar", "bazaar"]):
+                # MARCHÉS TRADITIONNELS ORIENTAUX - Mots-clés ultra-spécifiques
+                # NE PAS CONFONDRE avec mall moderne !
+                if "egypt" in location_context.lower() or "cairo" in city_name.lower():
+                    activity_type = "traditional Egyptian souk bazaar spices textiles handmade crafts"
+                elif "morocco" in location_context.lower() or "marrakech" in city_name.lower():
+                    activity_type = "traditional Moroccan souk medina handicrafts leather"
+                else:
+                    activity_type = "traditional oriental bazaar souq market handmade"
+            elif any(word in title_lower for word in ["mall", "centre commercial", "city mall", "citystars", "festival city"]):
+                # CENTRES COMMERCIAUX MODERNES - Exclusion claire des souks
+                activity_type = "modern shopping mall interior stores escalators"
+            elif any(word in title_lower for word in ["artisan", "craft", "handmade", "traditionnel"]):
+                # BOUTIQUES ARTISANALES - Produits faits main
+                activity_type = "artisan craft workshop handmade traditional products"
             else:
-                # Shopping général avec contexte pays
-                activity_type = "shopping street boutique"
+                # Shopping général - Rue commerçante avec boutiques
+                activity_type = "shopping street storefront boutiques pedestrian"
         
         # ACTIVITÉS FLUVIALES
         elif any(word in title_lower for word in ["croisière", "bateau", "cruise", "rivière"]):
