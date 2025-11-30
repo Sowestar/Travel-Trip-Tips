@@ -3205,15 +3205,8 @@ const ProfilePage = () => {
                       <FilterSelectionComponent 
                         userSession={userSession}
                         onSimpleFilterSelect={() => {
-                          // Clear premium filters to ensure simple search (already on /profile)
-                          setPremiumFilters({
-                            premium_categories: [],
-                            premium_subcategories: [],
-                            show_only_off_beaten_path: false
-                          });
-                          // Close advanced search if open
-                          setShowAdvancedSearch(false);
-                          console.log('✅ Simple filter selected - premium filters cleared');
+                          // Open simple filter modal
+                          setShowSimpleFilterModal(true);
                         }}
                         onPremiumFilterSelect={() => {
                           // Check if user can use premium
