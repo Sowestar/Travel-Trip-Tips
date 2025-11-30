@@ -3277,15 +3277,8 @@ const ProfilePage = () => {
           };
           
           localStorage.setItem('triptease_profile', JSON.stringify(finalProfile));
-          localStorage.setItem('search_type', 'simple');
           
-          // Dispatch custom event to notify other components about TTT change
-          window.dispatchEvent(new CustomEvent('tttBalanceUpdated'));
-          
-          // Show success message
-          toast.success(t('launching_search'));
-          
-          // Force cache refresh to trigger Loading Intelligence
+          // Force cache refresh to trigger Loading Intelligence (aligned with premium search)
           localStorage.setItem('force_loading_intelligence', 'true');
           
           // Navigate to results
