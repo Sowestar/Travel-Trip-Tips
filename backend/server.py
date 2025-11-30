@@ -5469,6 +5469,101 @@ JSON format:
         
         logging.info(f"✅ Saved {len(activities)} activities to database")
         
+        # 🎯 GUARANTEE MINIMUM 6 ACTIVITIES
+        # Si moins de 6 activités, on relance avec critères élargis
+        if len(activities) < 6 and is_premium_search:
+            logging.warning(f"⚠️ Only {len(activities)}/6 activities found - Applying fallback to guarantee 6")
+            
+            # Doubler le rayon de recherche et accepter toutes sous-catégories de la catégorie parente
+            expanded_radius = effective_max_distance * 2
+            logging.info(f"🔄 Retry with expanded radius: {expanded_radius:.1f} km")
+            
+            # Construire un message de fallback explicite
+            fallback_message = UserMessage(text=f"""
+The previous search returned only {len(activities)} activities but we need 6.
+Generate {6 - len(activities)} additional activities for {request.destination}:
+- Expand search radius to {expanded_radius:.1f} km
+- Include nearby neighborhoods and districts
+- Same category ({', '.join(request.profile.interests)}) but accept ALL subcategories
+- Ensure variety in distance and activity types
+- Format: same JSON structure as before
+""")
+            
+            fallback_response = await llm_chat.send_message(fallback_message)
+            fallback_text = fallback_response.strip()
+            if fallback_text.startswith("```json"):
+                fallback_text = fallback_text[7:-3]
+            elif fallback_text.startswith("```"):
+                fallback_text = fallback_text[3:-3]
+            
+            try:
+                fallback_data = json.loads(fallback_text)
+                additional_activities = fallback_data.get("activities", [])
+                
+                # Traiter les activités supplémentaires
+                for activity_data in additional_activities:
+                    if len(activities) >= 6:
+                        break  # Arrêter si on a déjà 6
+                    
+                    # Même traitement que les activités originales
+                    title = activity_data.get('title', '')
+                    cached_image = await image_cache.get(title, request.destination)
+                    
+                    if cached_image:
+                        image_url = cached_image
+                    else:
+                        # Utiliser le système d'images complet
+                        if multi_image_engine:
+                            image_result = await multi_image_engine.search_best_image(
+                                city=city_name,
+                                country=country_name,
+                                activity_title=title,
+                                activity_category=activity_data.get('category', 'general'),
+                                diversity_index=len(activities)
+                            )
+                            if image_result and image_result.get('image_url'):
+                                image_url = image_result['image_url']
+                            else:
+                                image_url = f"https://source.unsplash.com/800x600/?{city_name},{title}&sig={len(activities)}"
+                        else:
+                            image_url = f"https://source.unsplash.com/800x600/?{city_name},{title}&sig={len(activities)}"
+                    
+                    activity = Activity(
+                        title=title,
+                        description=activity_data.get('description', ''),
+                        category=activity_data.get('category', 'culture'),
+                        city=city_name,
+                        country=country_name,
+                        image_url=image_url,
+                        coordinates=activity_data.get('coordinates', [48.8566, 2.3522]),
+                        distance_from_center=activity_data.get('distance_from_center', 2.0),
+                        duration_minutes=activity_data.get('duration_minutes', 120),
+                        tripadvisor_rating=random.randint(35, 50) / 10,
+                        tripadvisor_reviews=random.randint(50, 2000),
+                        google_rating=random.randint(35, 50) / 10,
+                        google_reviews=random.randint(100, 5000)
+                    )
+                    
+                    activities.append(activity)
+                    
+                    # Sauvegarder en base
+                    activity_dict = activity.dict()
+                    activity_dict['user_session'] = user_session
+                    activity_dict['destination'] = request.destination
+                    activity_dict['created_at'] = datetime.now(timezone.utc).isoformat()
+                    await db.activities.update_one(
+                        {"id": activity_dict["id"]},
+                        {"$set": activity_dict},
+                        upsert=True
+                    )
+                
+                logging.info(f"✅ Fallback complete: Now have {len(activities)} activities")
+                fallback_used = True
+                
+            except Exception as e:
+                logging.error(f"❌ Fallback failed: {e}")
+                # Continuer avec ce qu'on a
+        
         # 📊 Push analytics event
         await analytics_service.push_event(
             event_type="activity_search",
