@@ -3001,6 +3001,9 @@ const ProfilePage = () => {
     
     localStorage.setItem('triptease_profile', JSON.stringify(finalProfile));
     
+    // Force cache refresh to trigger Loading Intelligence (same as simple search)
+    localStorage.setItem('force_loading_intelligence', 'true');
+    
     // Navigate to results page
     navigate('/results');
   };
