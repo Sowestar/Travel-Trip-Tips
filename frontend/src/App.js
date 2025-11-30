@@ -3744,11 +3744,13 @@ const ResultsPage = () => {
     } finally {
       // Don't set loading to false immediately - let ImmersiveLoadingScreen handle its own timing
       // The video needs 6 seconds to play, so we wait 7 seconds before dismissing
-      if (forceLoadingIntelligence) {
+      if (shouldShowVideo) {
+        console.log('🎬 Video requested - waiting 7 seconds for playback');
         setTimeout(() => {
           setLoading(false);
         }, 7000); // 6s video + 1s buffer
       } else {
+        console.log('⚡ No video - dismissing loading after 1 second');
         // For non-video loading (cache), dismiss after 1s
         setTimeout(() => {
           setLoading(false);
