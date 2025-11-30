@@ -3284,6 +3284,8 @@ const ProfilePage = () => {
           
           // Force cache refresh to trigger Loading Intelligence (same as premium)
           localStorage.setItem('force_loading_intelligence', 'true');
+          console.log('🎬 SIMPLE FILTER: Set force_loading_intelligence to TRUE');
+          console.log('🎬 SIMPLE FILTER: Profile saved:', finalProfile);
           
           // Navigate to results
           navigate('/results');
