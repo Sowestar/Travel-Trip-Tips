@@ -5118,8 +5118,13 @@ JSON format:
                 
                 # 2️⃣ PRIORITY 2: Direct result (string URL from Multi-Engine/Pexels/Unsplash/Cache)
                 elif isinstance(image_result, str) and len(image_result) > 0:
-                    image_url = image_result
-                    images = [image_url]
+                    # Check for duplicates
+                    if image_result not in used_image_urls:
+                        image_url = image_result
+                        images = [image_url]
+                        used_image_urls.add(image_result)
+                    else:
+                        logging.warning(f"⚠️ DUPLICATE image result skipped for '{activity_data['title'][:40]}'")
                     
                     # 💾 NOUVELLE LOGIQUE : Uploader vers Cloudinary + Mettre en cache
                     if activity_info.get('needs_cloudinary_upload'):
