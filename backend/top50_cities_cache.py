@@ -247,6 +247,26 @@ TOP50_PHOTOS_CACHE = {
         {"url": "https://images.unsplash.com/photo-1597534397241-ab0ede0878df?w=1200&q=80", "description": "Pyramides avec échelle humaine"}
     ],
 
+    "Marrakech": [
+        {"url": "https://images.unsplash.com/photo-1653323792487-6ecc6217040b?w=1200&q=80", "description": "Mosquée Koutoubia avec calèche"},
+        {"url": "https://images.unsplash.com/photo-1697028654192-7fc892ab2a09?w=1200&q=80", "description": "Riad traditionnel avec piscine"},
+        {"url": "https://images.unsplash.com/photo-1628790891462-12fbbe47d08a?w=1200&q=80", "description": "Architecture marocaine traditionnelle"},
+        {"url": "https://images.unsplash.com/photo-1716146743408-474521ee8039?w=1200&q=80", "description": "Mosquée Koutoubia vue panoramique"},
+        {"url": "https://images.unsplash.com/photo-1661987284979-23568e5f0023?w=1200&q=80", "description": "Mosquée Koutoubia coucher du soleil"},
+        {"url": "https://images.unsplash.com/photo-1647440869389-eeff9881e258?w=1200&q=80", "description": "Mosquée Koutoubia détaillée"},
+        {"url": "https://images.pexels.com/photos/13794444/pexels-photo-13794444.jpeg?w=1200&q=80", "description": "Jardin Majorelle bleu"}
+    ],
+
+    "Marrakesh": [
+        {"url": "https://images.unsplash.com/photo-1653323792487-6ecc6217040b?w=1200&q=80", "description": "Mosquée Koutoubia avec calèche"},
+        {"url": "https://images.unsplash.com/photo-1697028654192-7fc892ab2a09?w=1200&q=80", "description": "Riad traditionnel avec piscine"},
+        {"url": "https://images.unsplash.com/photo-1628790891462-12fbbe47d08a?w=1200&q=80", "description": "Architecture marocaine traditionnelle"},
+        {"url": "https://images.unsplash.com/photo-1716146743408-474521ee8039?w=1200&q=80", "description": "Mosquée Koutoubia vue panoramique"},
+        {"url": "https://images.unsplash.com/photo-1661987284979-23568e5f0023?w=1200&q=80", "description": "Mosquée Koutoubia coucher du soleil"},
+        {"url": "https://images.unsplash.com/photo-1647440869389-eeff9881e258?w=1200&q=80", "description": "Mosquée Koutoubia détaillée"},
+        {"url": "https://images.pexels.com/photos/13794444/pexels-photo-13794444.jpeg?w=1200&q=80", "description": "Jardin Majorelle bleu"}
+    ],
+
     "Vienna": [
         {"url": "https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=1200&q=80", "description": "Palais de Schönbrunn baroque"},
         {"url": "https://images.unsplash.com/photo-1551552424-6b6e9d8fcdf1?w=1200&q=80", "description": "Cathédrale Saint-Étienne gothique"},
