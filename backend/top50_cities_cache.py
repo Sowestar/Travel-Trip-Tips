@@ -34,6 +34,7 @@ CITY_TO_CONTINENT = {
     
     # Afrique
     "Cairo": "Africa", "Le Caire": "Africa",
+    "Marrakech": "Africa", "Marrakesh": "Africa",
     "Florence": "Europe",
     "Vienna": "Europe",
     "Milan": "Europe",
