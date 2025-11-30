@@ -3529,7 +3529,7 @@ const ResultsPage = () => {
       const searchType = localStorage.getItem('search_type') || 'simple';
       
       // 🚀 USE STREAMING API for better UX
-      const USE_STREAMING = true;
+      const USE_STREAMING = false; // TEMPORARILY DISABLED FOR DEBUGGING
       
       if (USE_STREAMING) {
         // STREAMING VERSION - Activities arrive progressively
