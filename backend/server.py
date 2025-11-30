@@ -5093,6 +5093,8 @@ JSON format:
         
         # 🚀 Phase 3: Construire les activités finales rapidement
         activities = []
+        used_image_urls = set()  # Track used URLs to avoid duplicates
+        
         for i, (activity_info, image_result) in enumerate(zip(activity_data_list, image_results)):
             try:
                 activity_data = activity_info['data']
@@ -5105,9 +5107,14 @@ JSON format:
                 # 1️⃣ PRIORITY 1: Check if activity has partner image
                 partner_image = activity_data.get('partner_image')
                 if partner_image and isinstance(partner_image, str) and partner_image.startswith('http'):
-                    image_url = partner_image
-                    images = [partner_image]
-                    logging.info(f"✅ Using PARTNER image for '{activity_data['title'][:40]}'")
+                    # Check for duplicates
+                    if partner_image not in used_image_urls:
+                        image_url = partner_image
+                        images = [partner_image]
+                        used_image_urls.add(partner_image)
+                        logging.info(f"✅ Using PARTNER image for '{activity_data['title'][:40]}'")
+                    else:
+                        logging.warning(f"⚠️ DUPLICATE partner image skipped for '{activity_data['title'][:40]}'")
                 
                 # 2️⃣ PRIORITY 2: Direct result (string URL from Multi-Engine/Pexels/Unsplash/Cache)
                 elif isinstance(image_result, str) and len(image_result) > 0:
