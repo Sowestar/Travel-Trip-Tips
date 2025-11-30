@@ -3205,8 +3205,14 @@ const ProfilePage = () => {
                       <FilterSelectionComponent 
                         userSession={userSession}
                         onSimpleFilterSelect={() => {
-                          // Open simple filter modal
-                          setShowSimpleFilterModal(true);
+                          // Navigate to profile page (uses same engine as premium)
+                          // Clear premium filters to ensure simple search
+                          setPremiumFilters({
+                            premium_categories: [],
+                            premium_subcategories: [],
+                            show_only_off_beaten_path: false
+                          });
+                          navigate('/profile');
                         }}
                         onPremiumFilterSelect={() => {
                           // Check if user can use premium
