@@ -31,6 +31,7 @@ from pexels_service import PexelsService
 from multi_image_engine import MultiImageEngine
 from loading_intelligence_service import LoadingIntelligenceService
 from services.premium_fallback_service import PremiumFallbackService
+from image_validator_ai import ImageValidatorAI
 
 # Google Sheets Analytics imports
 import gspread
