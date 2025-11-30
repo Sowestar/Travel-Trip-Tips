@@ -3426,6 +3426,9 @@ const ResultsPage = () => {
     const profileStr = localStorage.getItem('triptease_profile');
     const forceLoadingIntelligence = localStorage.getItem('force_loading_intelligence') === 'true';
     
+    // Keep a reference for the finally block (before removing from localStorage)
+    const shouldShowVideo = forceLoadingIntelligence;
+    
     console.log('🔍 ResultsPage - Loading activities...');
     console.log('📍 Destination from localStorage:', destination);
     console.log('👤 Profile from localStorage:', profileStr);
