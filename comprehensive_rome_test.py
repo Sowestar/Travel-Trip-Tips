@@ -11,7 +11,7 @@ from datetime import datetime
 from collections import Counter
 
 class ComprehensiveRomeImageTest:
-    def __init__(self, base_url="https://fixdigest.preview.emergentagent.com"):
+    def __init__(self, base_url="https://triptips-revival.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.test_session = f"comprehensive_rome_test_{int(time.time())}"
