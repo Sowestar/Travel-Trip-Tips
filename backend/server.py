@@ -7157,6 +7157,55 @@ api_router.include_router(blog_analytics_router, prefix="/blog-analytics", tags=
 # Include the router in the main app
 app.include_router(api_router)
 
+
+@api_router.post("/blog/auto-generate-weekly")
+async def auto_generate_weekly_articles(token: str = ""):
+    """
+    Endpoint pour génération automatique hebdomadaire des articles de blog
+    Appelé par GitHub Actions chaque dimanche à 10:00 UTC
+    """
+    # Vérifier le token de sécurité
+    WEEKLY_GENERATION_TOKEN = os.environ.get('WEEKLY_GENERATION_TOKEN', 'default-secret-token')
+    
+    if token != WEEKLY_GENERATION_TOKEN:
+        raise HTTPException(status_code=401, detail="Invalid token")
+    
+    try:
+        logging.info("🤖 AUTO-GENERATE: Starting weekly blog generation...")
+        
+        # Lancer le script de génération
+        import subprocess
+        result = subprocess.run(
+            ['python3', '/app/backend/generate_weekly_articles.py'],
+            capture_output=True,
+            text=True,
+            timeout=300  # 5 minutes max
+        )
+        
+        if result.returncode == 0:
+            logging.info("✅ AUTO-GENERATE: Weekly articles generated successfully")
+            return {
+                "success": True,
+                "message": "Weekly articles generated successfully",
+                "stdout": result.stdout,
+                "timestamp": datetime.now(timezone.utc).isoformat()
+            }
+        else:
+            logging.error(f"❌ AUTO-GENERATE: Generation failed with code {result.returncode}")
+            logging.error(f"STDERR: {result.stderr}")
+            raise HTTPException(
+                status_code=500,
+                detail=f"Generation failed: {result.stderr}"
+            )
+            
+    except subprocess.TimeoutExpired:
+        logging.error("❌ AUTO-GENERATE: Generation timeout (>5 minutes)")
+        raise HTTPException(status_code=500, detail="Generation timeout")
+    except Exception as e:
+        logging.error(f"❌ AUTO-GENERATE: Error: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
