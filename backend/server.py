@@ -5213,8 +5213,13 @@ JSON format:
                             continue
                     
                     if forced_result:
-                        image_url = forced_result
-                        images = [image_url]
+                        # Check for duplicates
+                        if forced_result not in used_image_urls:
+                            image_url = forced_result
+                            images = [image_url]
+                            used_image_urls.add(forced_result)
+                        else:
+                            logging.warning(f"⚠️ DUPLICATE forced result skipped for '{activity_data['title'][:40]}'")
                     else:
                         logging.error(f"❌ COMPLETE FAILURE - Using absolute last resort")
                         # Vraiment dernier recours : recherche 'travel' sur Unsplash
