@@ -3739,9 +3739,18 @@ const ResultsPage = () => {
         toast.error(t('error_loading'));
       }
     } finally {
-      setTimeout(() => {
-        setLoading(false);
-      }, 1000);
+      // Don't set loading to false immediately - let ImmersiveLoadingScreen handle its own timing
+      // The video needs 6 seconds to play, so we wait 7 seconds before dismissing
+      if (forceLoadingIntelligence) {
+        setTimeout(() => {
+          setLoading(false);
+        }, 7000); // 6s video + 1s buffer
+      } else {
+        // For non-video loading (cache), dismiss after 1s
+        setTimeout(() => {
+          setLoading(false);
+        }, 1000);
+      }
     }
   };
 
