@@ -110,8 +110,15 @@ const ActivityDetailPage = () => {
     if (activity.image_url) {
       return [activity.image_url];
     }
+    // Fallback: try to get images from activity card data structure
+    if (activity.image) {
+      return [activity.image];
+    }
     return [];
   }, [activity]);
+  
+  // Normalize activity name (could be 'name' or 'title' depending on source)
+  const activityName = activity?.name || activity?.title || '';
 
   // Navigation handlers
   const openGoogleMaps = () => {
