@@ -32,6 +32,9 @@ const ImmersiveLoadingScreen = ({
   const videoRef = useRef(null);
   const hasLoadedPhotos = useRef(false); // Track if photos have been loaded
   const hasInitialized = useRef(false); // Track if component has initialized
+  
+  // Détection iOS - iOS bloque l'autoplay, on passe directement au carrousel
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
   // Default loading messages (fallback)
   const defaultLoadingMessages = [
