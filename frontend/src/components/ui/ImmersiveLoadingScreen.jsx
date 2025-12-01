@@ -99,23 +99,75 @@ const ImmersiveLoadingScreen = ({
           
           // Note : Plus besoin de fetchRealPhotos() car le backend retourne déjà les bonnes photos via le cache
         } else {
-          // Si pas de photos du backend, utiliser un tableau vide
-          console.warn('⚠️ No photos returned from backend');
-          setImages([]);
-          setLoadingMessages(defaultLoadingMessages);
-          setIsImagesLoaded(true);
+          // Si pas de photos du backend, charger en arrière-plan pendant la vidéo
+          console.warn('⚠️ No photos in cache, preparing carousel during video...');
+          
+          // Afficher un message "Préparation en cours..."
+          setLoadingMessages([
+            t('loading.preparing_destination', { defaultValue: 'Préparation en cours...' }),
+            t('loading.loading_photos', { defaultValue: 'Chargement des photos...' }),
+            t('loading.almost_ready', { defaultValue: 'Presque prêt...' })
+          ]);
+          
+          // Charger les photos pendant la vidéo (si vidéo présente)
+          if (response.data && response.data.globe_video_url) {
+            setGlobeVideoUrl(response.data.globe_video_url);
+            setShowVideo(true);
+            
+            // Charger les photos en parallèle
+            fetchPhotosInBackground(destination, language, BACKEND_URL);
+          } else {
+            // Pas de vidéo et pas de cache : charger immédiatement
+            fetchPhotosInBackground(destination, language, BACKEND_URL);
+          }
         }
       } catch (error) {
         console.error('Error fetching loading intelligence:', error);
-        // En cas d'erreur, ne rien afficher (évite photos incorrectes)
-        setImages([]);
+        // En cas d'erreur, essayer de charger des photos quand même
+        const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
+        const language = localStorage.getItem('language') || 'fr';
+        fetchPhotosInBackground(destination, language, BACKEND_URL);
         setLoadingMessages(defaultLoadingMessages);
-        setIsImagesLoaded(true);
       }
     };
 
     fetchLoadingIntelligence();
-  }, [destination]);
+  }, [destination, t]);
+  
+  // Fonction pour charger les photos en arrière-plan
+  const fetchPhotosInBackground = async (city, language, backendUrl) => {
+    try {
+      console.log(`📸 Fetching photos in background for: ${city}`);
+      const response = await axios.get(
+        `${backendUrl}/api/pexels/photos`,
+        {
+          params: {
+            query: city,
+            count: 8,
+            language: language
+          },
+          timeout: 15000
+        }
+      );
+      
+      if (response.data && response.data.photos && response.data.photos.length > 0) {
+        const photos = response.data.photos.map(photo => ({
+          url: photo.url,
+          alt: photo.alt || city,
+          source: 'pexels',
+          color: '#1a1a2e'
+        }));
+        
+        console.log(`✅ Background photos loaded: ${photos.length} images`);
+        setImages(photos);
+        setIsImagesLoaded(true);
+      }
+    } catch (error) {
+      console.error('Error fetching background photos:', error);
+      setImages([]);
+      setIsImagesLoaded(true);
+    }
+  };
   
   // Initialize with default messages if not loaded yet
   useEffect(() => {
