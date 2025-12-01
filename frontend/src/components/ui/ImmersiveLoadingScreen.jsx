@@ -171,42 +171,7 @@ const ImmersiveLoadingScreen = ({
     };
 
     fetchLoadingIntelligence();
-  }, [destination, t]);
-  
-  // Fonction pour charger les photos en arrière-plan
-  const fetchPhotosInBackground = async (city, language, backendUrl) => {
-    try {
-      console.log(`📸 Fetching photos in background for: ${city}`);
-      const response = await axios.get(
-        `${backendUrl}/api/pexels/photos`,
-        {
-          params: {
-            query: city,
-            count: 8,
-            language: language
-          },
-          timeout: 15000
-        }
-      );
-      
-      if (response.data && response.data.photos && response.data.photos.length > 0) {
-        const photos = response.data.photos.map(photo => ({
-          url: photo.url,
-          alt: photo.alt || city,
-          source: 'pexels',
-          color: '#1a1a2e'
-        }));
-        
-        console.log(`✅ Background photos loaded: ${photos.length} images`);
-        setImages(photos);
-        setIsImagesLoaded(true);
-      }
-    } catch (error) {
-      console.error('Error fetching background photos:', error);
-      setImages([]);
-      setIsImagesLoaded(true);
-    }
-  };
+  }, [destination, t, fetchPhotosInBackground]);
   
   // Initialize with default messages if not loaded yet
   useEffect(() => {
