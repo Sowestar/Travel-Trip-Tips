@@ -143,7 +143,7 @@ const ActivityDetailPage = () => {
   // Share handlers
   const shareToWhatsApp = () => {
     const url = encodeURIComponent(window.location.href);
-    const text = encodeURIComponent(activity?.name || 'Check out this activity');
+    const text = encodeURIComponent(activityName || 'Check out this activity');
     window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
   };
 
@@ -154,13 +154,13 @@ const ActivityDetailPage = () => {
 
   const shareToTwitter = () => {
     const url = encodeURIComponent(window.location.href);
-    const text = encodeURIComponent(activity?.name || 'Check out this activity');
+    const text = encodeURIComponent(activityName || 'Check out this activity');
     window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank');
   };
 
   const shareViaEmail = () => {
-    const subject = encodeURIComponent(activity?.name || 'Check out this activity');
-    const body = encodeURIComponent(`${activity?.name}\n\n${window.location.href}`);
+    const subject = encodeURIComponent(activityName || 'Check out this activity');
+    const body = encodeURIComponent(`${activityName}\n\n${window.location.href}`);
     window.location.href = `mailto:?subject=${subject}&body=${body}`;
   };
 
