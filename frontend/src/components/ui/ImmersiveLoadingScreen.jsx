@@ -160,7 +160,11 @@ const ImmersiveLoadingScreen = ({
           // Charger les photos pendant la vidéo (si vidéo présente)
           if (response.data && response.data.globe_video_url) {
             setGlobeVideoUrl(response.data.globe_video_url);
-            setShowVideo(true);
+            
+            // iOS bloque l'autoplay - pas de vidéo
+            if (!isIOS) {
+              setShowVideo(true);
+            }
             
             // Charger les photos en parallèle
             fetchPhotosInBackground(destination, language, BACKEND_URL);
