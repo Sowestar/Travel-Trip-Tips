@@ -6058,6 +6058,57 @@ async def get_loading_intelligence(city: str, language: str = "fr"):
         logger.error(f"Error in loading intelligence endpoint: {e}")
         return {"status": "error", "message": str(e)}
 
+async def load_and_cache_city_photos(city_name: str, country: str, city_to_load: str = None):
+    """
+    Fonction en arrière-plan pour charger et cacher les photos d'une ville
+    Auto-alimentation du système
+    """
+    try:
+        target_city = city_to_load or city_name
+        logging.info(f"🔄 Background loading photos for {target_city}, {country}")
+        
+        # Charger photos via Pexels + Unsplash
+        photos = []
+        
+        # Pexels
+        if pexels_service:
+            try:
+                pexels_photos = await pexels_service.search_multiple_photos(target_city, count=5)
+                if pexels_photos:
+                    photos.extend([{
+                        "url": p.get("url"),
+                        "alt": target_city,
+                        "source": "pexels"
+                    } for p in pexels_photos])
+            except Exception as e:
+                logging.warning(f"Pexels failed: {e}")
+        
+        # Unsplash fallback
+        if len(photos) < 8 and direct_unsplash:
+            try:
+                remaining = 8 - len(photos)
+                for i in range(remaining):
+                    unsplash_url = await direct_unsplash.search(target_city, f"{target_city}, {country}", diversity_index=i)
+                    if unsplash_url:
+                        photos.append({
+                            "url": unsplash_url,
+                            "alt": target_city,
+                            "source": "unsplash"
+                        })
+            except Exception as e:
+                logging.warning(f"Unsplash failed: {e}")
+        
+        # Sauvegarder dans le cache
+        if photos:
+            await country_photo_cache.save_city_photos(target_city, country, photos)
+            logging.info(f"✅ Cached {len(photos)} photos for {target_city}, {country}")
+        else:
+            logging.warning(f"⚠️ No photos loaded for {target_city}, {country}")
+    
+    except Exception as e:
+        logging.error(f"❌ Background photo loading failed: {e}")
+
+
 @api_router.get("/loading-intelligence/photos")
 async def get_loading_photos(city: str):
     """
