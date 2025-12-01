@@ -65,8 +65,10 @@ const ActivityDetailPage = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const [activity, setActivity] = useState(null);
-  const [loading, setLoading] = useState(true);
+  
+  // Use activity from navigation state as initial value to show images immediately
+  const [activity, setActivity] = useState(location.state?.activity || null);
+  const [loading, setLoading] = useState(!location.state?.activity);
   const [error, setError] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
   const [shareMenuOpen, setShareMenuOpen] = useState(false);
@@ -79,7 +81,10 @@ const ActivityDetailPage = () => {
   // Fetch activity data
   useEffect(() => {
     const fetchActivity = async () => {
-      setLoading(true);
+      // If we already have activity data from navigation state, show it but still fetch fresh data
+      if (!location.state?.activity) {
+        setLoading(true);
+      }
       setError(null);
       try {
         const lang = i18n.language.slice(0, 2);
@@ -94,7 +99,7 @@ const ActivityDetailPage = () => {
     };
 
     fetchActivity();
-  }, [id, i18n.language]);
+  }, [id, i18n.language, location.state?.activity]);
 
   const images = useMemo(() => {
     if (!activity) return [];
