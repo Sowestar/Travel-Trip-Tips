@@ -30,6 +30,7 @@ from cloudinary_service import CloudinaryService
 from pexels_service import PexelsService
 from multi_image_engine import MultiImageEngine
 from loading_intelligence_service import LoadingIntelligenceService
+from country_photo_cache import CountryPhotoCache
 from services.premium_fallback_service import PremiumFallbackService
 from image_validator_ai import ImageValidatorAI
 
