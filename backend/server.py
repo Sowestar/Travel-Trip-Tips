@@ -5128,42 +5128,33 @@ JSON format:
                     is_banned = ImageValidatorAI.is_url_banned(image_result)
                     
                     if not is_banned and image_result not in used_image_urls:
-                        # Validation AI activée pour les images provenant de sources externes (non-cache)
-                        # Seulement si l'activité ne vient pas du cache partenaire (faible confiance)
-                        should_validate_with_ai = activity_info.get('needs_cloudinary_upload', False)
-                        
-                        if should_validate_with_ai:
-                            logging.info(f"🤖 AI validation for low-confidence image: '{activity_data['title'][:40]}'")
-                            try:
-                                validation = await ImageValidatorAI.validate_image_with_ai(
-                                    activity_title=activity_data['title'],
-                                    activity_category=activity_data.get('category', 'general'),
-                                    image_url=image_result,
-                                    city=city_name,
-                                    country=country_name,
-                                    llm_chat=llm_chat
-                                )
-                                
-                                if validation.get('is_valid') and validation.get('confidence', 0) > 0.6:
-                                    image_url = image_result
-                                    images = [image_url]
-                                    used_image_urls.add(image_result)
-                                    logging.info(f"✅ AI validated image (confidence: {validation.get('confidence', 0):.2f}) for '{activity_data['title'][:40]}'")
-                                else:
-                                    logging.warning(f"❌ AI rejected image (confidence: {validation.get('confidence', 0):.2f}): {validation.get('reason', 'unknown')}")
-                                    # Ne pas utiliser cette image
-                                    continue
-                            except Exception as e:
-                                logging.error(f"⚠️ AI validation error: {e}, accepting image anyway")
+                        # 🚨 VALIDATION IA OBLIGATOIRE POUR TOUTES LES PHOTOS - SANS COMPROMIS
+                        logging.info(f"🤖 AI validation (MANDATORY) for: '{activity_data['title'][:40]}'")
+                        try:
+                            validation = await ImageValidatorAI.validate_image_with_ai(
+                                activity_title=activity_data['title'],
+                                activity_category=activity_data.get('category', 'general'),
+                                image_url=image_result,
+                                city=city_name,
+                                country=country_name,
+                                llm_chat=llm_chat
+                            )
+                            
+                            # Seuil de confiance élevé : 0.7 (70%)
+                            if validation.get('is_valid') and validation.get('confidence', 0) >= 0.7:
                                 image_url = image_result
                                 images = [image_url]
                                 used_image_urls.add(image_result)
-                        else:
-                            # Image de haute confiance (cache/partenaire), pas besoin de validation AI
-                            image_url = image_result
-                            images = [image_url]
-                            used_image_urls.add(image_result)
-                            logging.info(f"✅ High-confidence image accepted for '{activity_data['title'][:40]}'")
+                                logging.info(f"✅ AI APPROVED image (confidence: {validation.get('confidence', 0):.2f}) for '{activity_data['title'][:40]}'")
+                            else:
+                                logging.warning(f"❌ AI REJECTED image (confidence: {validation.get('confidence', 0):.2f}): {validation.get('reason', 'unknown')}")
+                                # REJETER l'image - continuer à chercher
+                                continue
+                        except Exception as e:
+                            logging.error(f"⚠️ AI validation error: {e}")
+                            # En cas d'erreur IA, REJETER l'image par sécurité
+                            logging.warning(f"⚠️ Rejecting image due to AI error for '{activity_data['title'][:40]}'")
+                            continue
                     elif is_banned:
                         logging.warning(f"❌ BANNED image URL rejected for '{activity_data['title'][:40]}'")
                     else:
