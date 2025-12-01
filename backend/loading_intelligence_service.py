@@ -20,6 +20,7 @@ from typing import Optional
 from photo_validator import LoadingPhotoValidator
 from city_photos_cache import get_cached_photos
 from top50_cities_cache import get_top50_photos, get_continent_for_city
+from country_photo_cache import CountryPhotoCache
 
 logger = logging.getLogger(__name__)
 
