@@ -84,6 +84,30 @@
   margin: 0;
 }
 
+.ios-install-safari-warning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #006EE6 0%, #0055CC 100%);
+  border-radius: 10px;
+  margin: 16px 0;
+  box-shadow: 0 2px 8px rgba(0, 110, 230, 0.3);
+}
+
+.ios-install-safari-warning svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.ios-install-safari-warning span {
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
 .ios-install-modal-body {
   margin: 24px 0;
 }
