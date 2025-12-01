@@ -63,7 +63,7 @@ class ImageDisplayFlowTests:
                 data = response.json()
                 
                 # Vérification 1: Vidéo de loading présente
-                video_url = data.get('video_url', '')
+                video_url = data.get('globe_video_url', '') or data.get('video_url', '')
                 has_video = bool(video_url and 'cloudinary.com' in video_url)
                 result["details"].append(f"✅ Video URL: {'✓' if has_video else '✗'} - {video_url[:50]}...")
                 
