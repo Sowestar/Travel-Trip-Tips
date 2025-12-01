@@ -57,7 +57,9 @@ const ImmersiveLoadingScreen = ({
   // Fonction pour charger les photos en arrière-plan
   const fetchPhotosInBackground = useCallback(async (city, language, backendUrl) => {
     try {
-      console.log(`📸 Fetching photos in background for: ${city}`);
+      console.log(`📸 fetchPhotosInBackground called for: ${city}`);
+      console.log(`🔗 Backend URL: ${backendUrl}/api/pexels/photos`);
+      
       const response = await axios.get(
         `${backendUrl}/api/pexels/photos`,
         {
@@ -70,24 +72,27 @@ const ImmersiveLoadingScreen = ({
         }
       );
       
+      console.log(`📊 Response received:`, response.data);
+      
       if (response.data && response.data.photos && response.data.photos.length > 0) {
         const photos = response.data.photos.map(photo => ({
           url: photo.url,
           alt: photo.alt || city,
-          source: 'pexels',
+          source: photo.source || 'pexels',
           color: '#1a1a2e'
         }));
         
-        console.log(`✅ Background photos loaded: ${photos.length} images`);
+        console.log(`✅ Background photos loaded: ${photos.length} images`, photos);
         setImages(photos);
         setIsImagesLoaded(true);
       } else {
-        console.warn('⚠️ No photos returned from Pexels');
+        console.error('❌ No photos returned from API:', response.data);
         setImages([]);
         setIsImagesLoaded(true);
       }
     } catch (error) {
-      console.error('Error fetching background photos:', error);
+      console.error('❌ Error fetching background photos:', error);
+      console.error('Error details:', error.response?.data || error.message);
       setImages([]);
       setIsImagesLoaded(true);
     }
