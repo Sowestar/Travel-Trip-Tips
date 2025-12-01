@@ -62,6 +62,16 @@ const IOSInstallModal = ({ isOpen, onClose, language = 'fr' }) => {
           <p>{texts.subtitle}</p>
         </div>
 
+        {/* Safari uniquement */}
+        <div className="ios-install-safari-warning">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="15" fill="#006EE6"/>
+            <path d="M16 8L18.5 13L24 13.5L19.5 17.5L21 23L16 20L11 23L12.5 17.5L8 13.5L13.5 13L16 8Z" 
+                  fill="white" stroke="white" strokeWidth="1.5" strokeLinejoin="round"/>
+          </svg>
+          <span>{texts.safariOnly}</span>
+        </div>
+
         <div className="ios-install-modal-body">
           <div className="ios-install-step">
             <div className="ios-install-step-icon">{texts.step1Icon}</div>
