@@ -287,7 +287,7 @@ const ActivityDetailPage = () => {
         {images.length > 0 ? (
           <>
             <div className="main-image" onClick={() => setLightboxIndex(0)}>
-              <img src={images[0]} alt={activity.name} loading="lazy" />
+              <img src={images[0]} alt={activityName} loading="lazy" />
               {images.length > 1 && (
                 <div className="gallery-badge">
                   <ImageIcon className="icon" />
@@ -299,7 +299,7 @@ const ActivityDetailPage = () => {
               <div className="thumbnails">
                 {images.slice(1, 4).map((img, idx) => (
                   <div key={idx} className="thumbnail" onClick={() => setLightboxIndex(idx + 1)}>
-                    <img src={img} alt={`${activity.name} ${idx + 2}`} loading="lazy" />
+                    <img src={img} alt={`${activityName} ${idx + 2}`} loading="lazy" />
                   </div>
                 ))}
               </div>
