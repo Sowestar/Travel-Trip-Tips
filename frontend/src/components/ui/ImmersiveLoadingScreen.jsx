@@ -263,36 +263,58 @@ const ImmersiveLoadingScreen = ({
             muted
             playsInline
             webkit-playsinline="true"
+            x5-playsinline="true"
             preload="auto"
             className="globe-video"
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            onLoadedData={() => {
-              if (!videoLoaded) {
-                console.log('✅ Globe video loaded');
-                // Forcer le démarrage de la vidéo si elle ne démarre pas automatiquement
-                if (videoRef.current) {
-                  // Force muted for mobile autoplay compatibility
-                  videoRef.current.muted = true;
-                  videoRef.current.play()
+            onLoadedMetadata={() => {
+              // Metadata loaded, try to play immediately
+              if (videoRef.current && !videoLoaded) {
+                console.log('📹 Video metadata loaded, attempting to play...');
+                videoRef.current.muted = true;
+                videoRef.current.volume = 0;
+                
+                const playPromise = videoRef.current.play();
+                if (playPromise !== undefined) {
+                  playPromise
                     .then(() => {
                       console.log('🎬 Video playing successfully');
-                      setVideoLoaded(true); // Démarrer le timer de 6s (UNE SEULE FOIS)
+                      setVideoLoaded(true);
                     })
                     .catch(error => {
-                      console.error('❌ Failed to play video:', error);
-                      // Si la lecture échoue, passer aux photos
+                      console.warn('⚠️ Autoplay prevented:', error.name);
+                      // Skip video on autoplay failure (common on iOS)
                       setShowVideo(false);
                       setVideoLoaded(false);
                     });
-                } else {
-                  setVideoLoaded(true);
                 }
               }
             }}
+            onLoadedData={() => {
+              // Data loaded, additional play attempt
+              if (videoRef.current && !videoLoaded) {
+                console.log('✅ Video data fully loaded');
+                videoRef.current.muted = true;
+                videoRef.current.volume = 0;
+                videoRef.current.play().catch(() => {
+                  console.warn('⚠️ Video play failed, switching to carousel');
+                  setShowVideo(false);
+                  setVideoLoaded(false);
+                });
+              }
+            }}
+            onPlaying={() => {
+              // Video is actually playing
+              if (!videoLoaded) {
+                console.log('▶️ Video is now playing');
+                setVideoLoaded(true);
+              }
+            }}
             onCanPlay={() => {
-              // Additional handler for mobile devices
+              // Can play handler for additional browser support
               if (videoRef.current && !videoLoaded) {
                 videoRef.current.muted = true;
+                videoRef.current.volume = 0;
                 videoRef.current.play().catch(() => {
                   setShowVideo(false);
                   setVideoLoaded(false);
