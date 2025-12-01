@@ -526,7 +526,7 @@ const ActivityDetailPage = () => {
           <button className="lightbox-prev" onClick={(e) => { e.stopPropagation(); prevImage(); }} disabled={lightboxIndex === 0}>
             <ChevronLeft className="icon" />
           </button>
-          <img src={images[lightboxIndex]} alt={`${activity.name} ${lightboxIndex + 1}`} onClick={(e) => e.stopPropagation()} />
+          <img src={images[lightboxIndex]} alt={`${activityName} ${lightboxIndex + 1}`} onClick={(e) => e.stopPropagation()} />
           <button className="lightbox-next" onClick={(e) => { e.stopPropagation(); nextImage(); }} disabled={lightboxIndex === images.length - 1}>
             <ChevronRight className="icon" />
           </button>
