@@ -126,8 +126,14 @@ const ImmersiveLoadingScreen = ({
           // Vidéo du globe spécifique au continent
           if (response.data.globe_video_url) {
             setGlobeVideoUrl(response.data.globe_video_url);
-            setShowVideo(true);
-            console.log(`🎬 Globe video loaded: ${response.data.continent} → ${response.data.globe_video_url}`);
+            // iOS bloque l'autoplay - passer directement au carrousel
+            if (!isIOS) {
+              setShowVideo(true);
+              console.log(`🎬 Globe video loaded: ${response.data.continent} → ${response.data.globe_video_url}`);
+            } else {
+              console.log(`📱 iOS detected, skipping video and showing carousel directly`);
+              setShowVideo(false);
+            }
           }
           
           // Messages split-flap type aéroport
