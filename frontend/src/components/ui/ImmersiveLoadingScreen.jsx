@@ -196,17 +196,17 @@ const ImmersiveLoadingScreen = ({
     }
   }, [videoLoaded, showVideo]);
 
-  // FALLBACK TIMER: Si la vidéo ne démarre pas après 3 secondes, passer au carrousel
+  // FALLBACK TIMER: Si la vidéo ne démarre pas après 2 secondes, passer au carrousel
   useEffect(() => {
     if (showVideo && !videoLoaded) {
-      console.log('⏱️ Starting fallback timer for video loading (3s)...');
+      console.log('⏱️ Starting fallback timer for video loading (2s)...');
       const fallbackTimer = setTimeout(() => {
         if (!videoLoaded && showVideo) {
-          console.warn('⚠️ Video failed to load after 3s, switching to photos');
+          console.warn('⚠️ Video failed to start after 2s, switching to carousel');
           setShowVideo(false);
           setVideoLoaded(false);
         }
-      }, 3000);
+      }, 2000);
       
       return () => clearTimeout(fallbackTimer);
     }
