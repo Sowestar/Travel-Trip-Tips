@@ -428,6 +428,11 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ.get('DB_NAME', 'travel_app')]
 
 # ======================================
+# Country Photo Cache - Système auto-alimenté
+# ======================================
+country_photo_cache = CountryPhotoCache(db)
+
+# ======================================
 # Google Sheets Analytics Service
 # ======================================
 class GoogleSheetsAnalytics:
