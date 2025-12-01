@@ -7189,6 +7189,20 @@ async def get_activity_detail(activity_id: str, language: str = "fr"):
             images = [u for u in doc.get("images") if isinstance(u, str)]
         elif doc.get("image_url"):
             images = [doc.get("image_url")]
+        
+        # If no images found, try to fetch from Pexels based on activity title
+        if not images and pexels_service:
+            try:
+                activity_title = doc.get("name") or doc.get("title") or ""
+                city = doc.get("city") or doc.get("destination_city") or ""
+                if activity_title:
+                    logging.info(f"🖼️ No images for activity '{activity_title}', fetching from Pexels...")
+                    pexels_result = await pexels_service.search_activity_image(activity_title, city)
+                    if pexels_result:
+                        images = [pexels_result]
+                        logging.info(f"✅ Fetched image from Pexels for '{activity_title}'")
+            except Exception as e:
+                logging.error(f"❌ Failed to fetch Pexels image: {e}")
 
         # Coordinates
         lat = doc.get("lat")
