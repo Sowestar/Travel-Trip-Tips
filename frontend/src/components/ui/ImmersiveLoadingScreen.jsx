@@ -46,7 +46,7 @@ const ImmersiveLoadingScreen = ({
   // Plus besoin de charger des photos supplémentaires en arrière-plan
   
   // Fonction pour charger les photos en arrière-plan
-  const fetchPhotosInBackground = async (city, language, backendUrl) => {
+  const fetchPhotosInBackground = useCallback(async (city, language, backendUrl) => {
     try {
       console.log(`📸 Fetching photos in background for: ${city}`);
       const response = await axios.get(
@@ -82,7 +82,7 @@ const ImmersiveLoadingScreen = ({
       setImages([]);
       setIsImagesLoaded(true);
     }
-  };
+  }, []);
 
   // Fetch destination images with validation from Loading Intelligence API
   useEffect(() => {
