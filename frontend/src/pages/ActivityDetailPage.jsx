@@ -175,8 +175,8 @@ const ActivityDetailPage = () => {
     const url = window.location.href;
     if (navigator.share) {
       navigator.share({
-        title: activity?.name,
-        text: activity?.name,
+        title: activityName,
+        text: activityName,
         url: url
       }).catch(() => {});
     } else {
