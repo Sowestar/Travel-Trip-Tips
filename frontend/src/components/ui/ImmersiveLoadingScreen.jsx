@@ -140,8 +140,21 @@ const ImmersiveLoadingScreen = ({
     }
   }, [videoLoaded, showVideo]);
 
-  // FALLBACK TIMER REMOVED: Les handlers onError et onEnded gèrent déjà les échecs
-  // Le fallback timer causait plus de problèmes qu'il n'en résolvait
+  // FALLBACK TIMER: Si la vidéo ne démarre pas après 3 secondes, passer au carrousel
+  useEffect(() => {
+    if (showVideo && !videoLoaded) {
+      console.log('⏱️ Starting fallback timer for video loading (3s)...');
+      const fallbackTimer = setTimeout(() => {
+        if (!videoLoaded && showVideo) {
+          console.warn('⚠️ Video failed to load after 3s, switching to photos');
+          setShowVideo(false);
+          setVideoLoaded(false);
+        }
+      }, 3000);
+      
+      return () => clearTimeout(fallbackTimer);
+    }
+  }, [showVideo, videoLoaded]);
 
   // Auto-scroll images (only when not showing video)
   useEffect(() => {
