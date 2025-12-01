@@ -8,6 +8,7 @@ const IOSInstallModal = ({ isOpen, onClose, language = 'fr' }) => {
     fr: {
       title: "Installer TTT",
       subtitle: "Ajoutez TTT à votre écran d'accueil",
+      safariOnly: "⚠️ Fonctionne uniquement avec Safari",
       step1: "1. Appuyez sur le bouton Partager",
       step1Icon: "⬆️",
       step2: "2. Choisissez : Ajouter à l'écran d'accueil",
@@ -17,6 +18,7 @@ const IOSInstallModal = ({ isOpen, onClose, language = 'fr' }) => {
     en: {
       title: "Install TTT",
       subtitle: "Add TTT to your home screen",
+      safariOnly: "⚠️ Works only with Safari",
       step1: "1. Tap the Share button",
       step1Icon: "⬆️",
       step2: "2. Choose Add to Home Screen",
@@ -26,6 +28,7 @@ const IOSInstallModal = ({ isOpen, onClose, language = 'fr' }) => {
     es: {
       title: "Instalar TTT",
       subtitle: "Añade TTT a tu pantalla de inicio",
+      safariOnly: "⚠️ Funciona solo con Safari",
       step1: "1. Toca el botón Compartir",
       step1Icon: "⬆️",
       step2: "2. Selecciona Añadir a la pantalla de inicio",
@@ -35,6 +38,7 @@ const IOSInstallModal = ({ isOpen, onClose, language = 'fr' }) => {
     de: {
       title: "TTT installieren",
       subtitle: "TTT zum Home-Bildschirm hinzufügen",
+      safariOnly: "⚠️ Funktioniert nur mit Safari",
       step1: "1. Tippen Sie auf die Teilen-Schaltfläche",
       step1Icon: "⬆️",
       step2: "2. Wählen Sie Zum Home-Bildschirm hinzufügen",
