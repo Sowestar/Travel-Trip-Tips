@@ -193,13 +193,17 @@ const ImmersiveLoadingScreen = ({
             autoPlay
             muted
             playsInline
+            webkit-playsinline="true"
             preload="auto"
             className="globe-video"
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             onLoadedData={() => {
               if (!videoLoaded) {
                 console.log('✅ Globe video loaded');
                 // Forcer le démarrage de la vidéo si elle ne démarre pas automatiquement
                 if (videoRef.current) {
+                  // Force muted for mobile autoplay compatibility
+                  videoRef.current.muted = true;
                   videoRef.current.play()
                     .then(() => {
                       console.log('🎬 Video playing successfully');
@@ -214,6 +218,16 @@ const ImmersiveLoadingScreen = ({
                 } else {
                   setVideoLoaded(true);
                 }
+              }
+            }}
+            onCanPlay={() => {
+              // Additional handler for mobile devices
+              if (videoRef.current && !videoLoaded) {
+                videoRef.current.muted = true;
+                videoRef.current.play().catch(() => {
+                  setShowVideo(false);
+                  setVideoLoaded(false);
+                });
               }
             }}
             onEnded={() => {
