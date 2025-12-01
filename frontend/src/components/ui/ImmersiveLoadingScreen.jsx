@@ -35,6 +35,12 @@ const ImmersiveLoadingScreen = ({
   
   // Détection iOS - iOS bloque l'autoplay, on passe directement au carrousel
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  
+  // Log pour débogage
+  useEffect(() => {
+    console.log('🍎 iOS Detection:', isIOS ? 'YES - Skipping video' : 'NO - Video allowed');
+    console.log('📱 User Agent:', navigator.userAgent);
+  }, [isIOS]);
 
   // Default loading messages (fallback)
   const defaultLoadingMessages = [
