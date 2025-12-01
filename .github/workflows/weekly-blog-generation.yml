@@ -16,13 +16,29 @@ jobs:
       - name: 📝 Generate Weekly Blog Articles
         run: |
           echo "🤖 Starting weekly article generation..."
+          echo "🔍 Backend URL: ${{ secrets.BACKEND_URL }}"
+          echo "🔍 Token configured: $(if [ -n "${{ secrets.WEEKLY_GENERATION_TOKEN }}" ]; then echo "Yes"; else echo "No"; fi)"
+          
+          # Test de connectivité d'abord
+          echo "🌐 Testing backend connectivity..."
+          if ! curl -f -s -o /dev/null --max-time 10 "${{ secrets.BACKEND_URL }}/api/health"; then
+            echo "❌ Backend is not accessible at ${{ secrets.BACKEND_URL }}"
+            echo "Please verify:"
+            echo "  1. Backend URL is correct"
+            echo "  2. Backend is deployed and running"
+            echo "  3. No firewall blocking GitHub Actions IPs"
+            exit 1
+          fi
+          echo "✅ Backend is accessible"
           
           # Appel à l'endpoint de génération
+          echo "📝 Generating weekly articles..."
           response=$(curl -X POST \
             "${{ secrets.BACKEND_URL }}/api/blog/auto-generate-weekly?token=${{ secrets.WEEKLY_GENERATION_TOKEN }}" \
             -H "Content-Type: application/json" \
             -w "\n%{http_code}" \
-            -s)
+            -s \
+            --max-time 300)
           
           http_code=$(echo "$response" | tail -n1)
           body=$(echo "$response" | sed '$d')
@@ -32,7 +48,7 @@ jobs:
           
           if [ "$http_code" -eq 200 ]; then
             echo "✅ Weekly articles generated successfully!"
-            echo "$body" | python3 -m json.tool
+            echo "$body" | python3 -m json.tool || echo "$body"
           else
             echo "❌ Generation failed with status $http_code"
             echo "$body"
