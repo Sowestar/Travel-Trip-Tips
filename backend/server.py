@@ -6050,6 +6050,42 @@ async def add_favorite(activity_id: str, user_session: str, activity_title: str 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@api_router.get("/pexels/photos")
+async def get_pexels_photos(query: str, count: int = 8, language: str = "fr"):
+    """
+    Endpoint pour charger des photos Pexels à la volée pour les villes non cachées
+    Utilisé pendant la vidéo de chargement pour préparer le carrousel
+    """
+    try:
+        if not pexels_service:
+            raise HTTPException(status_code=503, detail="Pexels service not available")
+        
+        logging.info(f"📸 Fetching {count} photos for: {query} (language: {language})")
+        
+        # Utiliser le service Pexels existant
+        photos_data = await pexels_service.search_multiple_photos(query, count=count)
+        
+        if not photos_data:
+            logging.warning(f"⚠️ No photos found for: {query}")
+            return {"photos": []}
+        
+        # Formatter les photos pour le frontend
+        photos = []
+        for photo in photos_data:
+            photos.append({
+                "url": photo.get("url"),
+                "alt": photo.get("alt", query),
+                "source": "pexels"
+            })
+        
+        logging.info(f"✅ Returning {len(photos)} photos for: {query}")
+        return {"photos": photos}
+    
+    except Exception as e:
+        logging.error(f"❌ Error fetching Pexels photos: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @api_router.delete("/favorites/{activity_id}")
 async def remove_favorite(activity_id: str, user_session: str):
     try:
