@@ -317,7 +317,7 @@ const ActivityDetailPage = () => {
       <div className="content-wrapper">
         {/* Title & category */}
         <section className="title-section">
-          <h1 className="activity-title">{activity.name}</h1>
+          <h1 className="activity-title">{activityName}</h1>
           <div className="category-tags">
             {activity.category && <span className="tag category">{activity.category}</span>}
             {activity.subcategory && <span className="tag subcategory">{activity.subcategory}</span>}
