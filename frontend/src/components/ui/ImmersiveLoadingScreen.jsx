@@ -54,11 +54,10 @@ const ImmersiveLoadingScreen = ({
   // Note: Le backend fournit maintenant toutes les photos via le cache pré-configuré
   // Plus besoin de charger des photos supplémentaires en arrière-plan
   
-  // Fonction pour charger les photos en arrière-plan
+  // Fonction pour charger les photos en arrière-plan (villes rares)
   const fetchPhotosInBackground = useCallback(async (city, language, backendUrl) => {
     try {
-      console.log(`📸 fetchPhotosInBackground called for: ${city}`);
-      console.log(`🔗 Backend URL: ${backendUrl}/api/pexels/photos`);
+      console.log(`📸 Loading photos for rare city: ${city}`);
       
       const response = await axios.get(
         `${backendUrl}/api/pexels/photos`,
@@ -72,8 +71,6 @@ const ImmersiveLoadingScreen = ({
         }
       );
       
-      console.log(`📊 Response received:`, response.data);
-      
       if (response.data && response.data.photos && response.data.photos.length > 0) {
         const photos = response.data.photos.map(photo => ({
           url: photo.url,
@@ -82,17 +79,16 @@ const ImmersiveLoadingScreen = ({
           color: '#1a1a2e'
         }));
         
-        console.log(`✅ Background photos loaded: ${photos.length} images`, photos);
+        console.log(`✅ Loaded ${photos.length} photos for ${city}`);
         setImages(photos);
         setIsImagesLoaded(true);
       } else {
-        console.error('❌ No photos returned from API:', response.data);
+        console.warn(`⚠️ No photos found for ${city}`);
         setImages([]);
         setIsImagesLoaded(true);
       }
     } catch (error) {
-      console.error('❌ Error fetching background photos:', error);
-      console.error('Error details:', error.response?.data || error.message);
+      console.error(`❌ Error loading photos for ${city}:`, error.message);
       setImages([]);
       setIsImagesLoaded(true);
     }
