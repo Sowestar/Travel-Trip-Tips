@@ -161,19 +161,18 @@ const ImmersiveLoadingScreen = ({
             t('loading.almost_ready', { defaultValue: 'Presque prêt...' })
           ]);
           
-          // Charger les photos pendant la vidéo (si vidéo présente)
-          if (response.data && response.data.globe_video_url) {
+          // Charger les photos pendant la vidéo (si vidéo présente ET pas iOS)
+          if (response.data && response.data.globe_video_url && !isIOS) {
             setGlobeVideoUrl(response.data.globe_video_url);
-            
-            // iOS bloque l'autoplay - pas de vidéo
-            if (!isIOS) {
-              setShowVideo(true);
-            }
+            setShowVideo(true);
             
             // Charger les photos en parallèle
             fetchPhotosInBackground(destination, language, BACKEND_URL);
           } else {
-            // Pas de vidéo et pas de cache : charger immédiatement
+            // Pas de vidéo OU iOS : charger immédiatement le carrousel
+            if (isIOS) {
+              console.log('🍎 iOS: Loading carousel immediately');
+            }
             fetchPhotosInBackground(destination, language, BACKEND_URL);
           }
         }
