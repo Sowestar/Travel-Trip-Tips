@@ -6022,11 +6022,37 @@ JSON format:
 async def get_loading_intelligence(city: str, language: str = "fr"):
     """
     Endpoint pour récupérer les données de l'écran de chargement immersif
+    Utilise le cache intelligent par pays pour les villes rares
     Retourne INSTANTANÉMENT avec photos de fallback
     """
     try:
         service = LoadingIntelligenceService()
         data = await service.get_city_data(city, language)
+        
+        # Si pas de photos dans le cache Top 50, utiliser le cache par pays
+        if not data.get("photos") or len(data.get("photos", [])) == 0:
+            logging.info(f"📸 No photos in Top 50 cache for {city}, trying country cache...")
+            
+            # Extraire pays et ville
+            country = country_photo_cache.get_country_from_destination(city)
+            city_name = country_photo_cache.get_city_from_destination(city)
+            
+            if country:
+                # Récupérer photos du cache pays
+                cache_result = await country_photo_cache.get_photos(city_name, country, count=8)
+                
+                if cache_result.get("photos"):
+                    data["photos"] = cache_result["photos"]
+                    data["photo_source"] = cache_result["source"]
+                    
+                    # Si besoin de rafraîchir, déclencher chargement en arrière-plan
+                    if cache_result.get("needs_refresh"):
+                        logging.info(f"🔄 Triggering background photo loading for {city_name}, {country}")
+                        # Lancer en arrière-plan sans attendre
+                        asyncio.create_task(
+                            load_and_cache_city_photos(city_name, country, cache_result.get("city_to_load"))
+                        )
+        
         return {"status": "ok", **data}
     except Exception as e:
         logger.error(f"Error in loading intelligence endpoint: {e}")
