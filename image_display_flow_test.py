@@ -353,7 +353,7 @@ class ImageDisplayFlowTests:
                 result["details"].append(f"✅ Photos count: {photo_count} {'✓' if photo_count > 0 else '✗'}")
                 
                 # Vérification 3: Vidéo présente
-                video_url = data.get('video_url', '')
+                video_url = data.get('globe_video_url', '') or data.get('video_url', '')
                 has_video = bool(video_url)
                 result["details"].append(f"✅ Video URL: {'✓' if has_video else '✗'}")
                 
