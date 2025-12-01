@@ -123,7 +123,7 @@ const ActivityDetailPage = () => {
   // Navigation handlers
   const openGoogleMaps = () => {
     if (!activity || !activity.lat || !activity.lng) return;
-    const q = encodeURIComponent(activity.name || 'Activity');
+    const q = encodeURIComponent(activityName || 'Activity');
     window.open(`https://www.google.com/maps/search/?api=1&query=${activity.lat},${activity.lng}(${q})`, '_blank');
   };
 
