@@ -6074,36 +6074,58 @@ async def add_favorite(activity_id: str, user_session: str, activity_title: str 
 @api_router.get("/pexels/photos")
 async def get_pexels_photos(query: str, count: int = 8, language: str = "fr"):
     """
-    Endpoint pour charger des photos Pexels à la volée pour les villes non cachées
+    Endpoint pour charger des photos à la volée pour les villes non cachées
+    Utilise Pexels en priorité, puis Unsplash en fallback pour la diversité
     Utilisé pendant la vidéo de chargement pour préparer le carrousel
     """
     try:
-        if not pexels_service:
-            raise HTTPException(status_code=503, detail="Pexels service not available")
-        
         logging.info(f"📸 Fetching {count} photos for: {query} (language: {language})")
         
-        # Utiliser le service Pexels existant
-        photos_data = await pexels_service.search_multiple_photos(query, count=count)
+        photos = []
         
-        if not photos_data:
-            logging.warning(f"⚠️ No photos found for: {query}")
+        # 1️⃣ PEXELS en priorité (plus pertinent et haute qualité)
+        if pexels_service:
+            try:
+                pexels_photos = await pexels_service.search_multiple_photos(query, count=count)
+                if pexels_photos:
+                    for photo in pexels_photos:
+                        photos.append({
+                            "url": photo.get("url"),
+                            "alt": photo.get("alt", query),
+                            "source": "pexels"
+                        })
+                    logging.info(f"✅ Got {len(photos)} photos from Pexels")
+            except Exception as e:
+                logging.warning(f"⚠️ Pexels failed: {e}")
+        
+        # 2️⃣ UNSPLASH en fallback si pas assez de photos de Pexels
+        if len(photos) < count and direct_unsplash:
+            try:
+                remaining = count - len(photos)
+                logging.info(f"🔄 Fetching {remaining} additional photos from Unsplash...")
+                
+                for i in range(remaining):
+                    unsplash_url = await direct_unsplash.search(query, query, diversity_index=i)
+                    if unsplash_url:
+                        photos.append({
+                            "url": unsplash_url,
+                            "alt": query,
+                            "source": "unsplash"
+                        })
+                
+                logging.info(f"✅ Added {remaining} photos from Unsplash (total: {len(photos)})")
+            except Exception as e:
+                logging.warning(f"⚠️ Unsplash fallback failed: {e}")
+        
+        if not photos:
+            logging.warning(f"⚠️ No photos found from any source for: {query}")
             return {"photos": []}
         
-        # Formatter les photos pour le frontend
-        photos = []
-        for photo in photos_data:
-            photos.append({
-                "url": photo.get("url"),
-                "alt": photo.get("alt", query),
-                "source": "pexels"
-            })
-        
-        logging.info(f"✅ Returning {len(photos)} photos for: {query}")
+        logging.info(f"✅ Returning {len(photos)} total photos for: {query}")
         return {"photos": photos}
     
     except Exception as e:
-        logging.error(f"❌ Error fetching Pexels photos: {e}")
+        logging.error(f"❌ Error fetching photos: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 
