@@ -3420,6 +3420,14 @@ const ResultsPage = () => {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   useEffect(() => {
+    // Guard against React.StrictMode double-mounting in development
+    if (hasProcessedInitialLoad.current) {
+      console.log('⏭️ Skipping duplicate mount (React.StrictMode)');
+      return;
+    }
+    
+    hasProcessedInitialLoad.current = true;
+    
     // Check if we need to auto-start generation (coming from Simple Filter)
     const forceLoading = localStorage.getItem('force_loading_intelligence');
     const forceRefresh = location.state?.forceRefresh || false;
