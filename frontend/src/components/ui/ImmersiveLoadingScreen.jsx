@@ -248,21 +248,27 @@ const ImmersiveLoadingScreen = ({
     }
   }, [videoLoaded, showVideo]);
 
-  // FALLBACK TIMER: Si la vidéo ne démarre pas après 2 secondes, passer au carrousel
+  // FALLBACK TIMER: Si la vidéo ne démarre pas, passer au carrousel
   useEffect(() => {
     if (showVideo && !videoLoaded) {
-      console.log('⏱️ Starting fallback timer for video loading (2s)...');
+      // Sur mobile, timeout plus court car autoplay souvent bloqué
+      const timeout = isMobile ? 1500 : 2000;
+      console.log(`⏱️ Starting fallback timer (${timeout}ms)...`);
+      
       const fallbackTimer = setTimeout(() => {
         if (!videoLoaded && showVideo) {
-          console.warn('⚠️ Video failed to start after 2s, switching to carousel');
+          console.warn(`⚠️ Video failed to start after ${timeout}ms, switching to carousel`);
+          if (isMobile) {
+            console.log('📱 Mobile detected: Autoplay likely blocked, showing carousel');
+          }
           setShowVideo(false);
           setVideoLoaded(false);
         }
-      }, 2000);
+      }, timeout);
       
       return () => clearTimeout(fallbackTimer);
     }
-  }, [showVideo, videoLoaded]);
+  }, [showVideo, videoLoaded, isMobile]);
 
   // Auto-scroll images (only when not showing video)
   useEffect(() => {
