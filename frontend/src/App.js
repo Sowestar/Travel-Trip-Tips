@@ -3406,6 +3406,7 @@ const ResultsPage = () => {
   
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [loadingMessage, setLoadingMessage] = useState('');
+  const [loadingKey, setLoadingKey] = useState(0); // Counter to force remount of ImmersiveLoadingScreen
   const activities = useRef([]);
   const [displayedActivities, setDisplayedActivities] = useState([]);
   const [favorites, setFavorites] = useState([]);
