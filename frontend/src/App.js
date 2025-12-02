@@ -3791,6 +3791,9 @@ const ResultsPage = () => {
     
     if (forceLoading === 'true' && profile) {
       console.log('🚀 ResultsPage: Auto-starting generation with force_loading_intelligence');
+      // Important: Remove flag BEFORE calling loadActivities to avoid reading it again
+      localStorage.removeItem('force_loading_intelligence');
+      console.log('🗑️ Removed force_loading_intelligence flag before generation');
       loadActivities(true); // Force refresh to trigger generation
     }
   }, []);
