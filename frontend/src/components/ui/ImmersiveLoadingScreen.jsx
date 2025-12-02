@@ -169,16 +169,11 @@ const ImmersiveLoadingScreen = ({
           
           // Vidéo du globe spécifique au continent
           if (response.data.globe_video_url) {
-            if (!isIOS) {
-              // Desktop/Android : afficher la vidéo
-              setGlobeVideoUrl(response.data.globe_video_url);
-              setShowVideo(true);
-              console.log(`🎬 Globe video loaded: ${response.data.continent} → ${response.data.globe_video_url}`);
-            } else {
-              // iOS : PAS de vidéo, carrousel directement
-              console.log(`🍎 iOS detected: Skipping video entirely, showing carousel`);
-              setShowVideo(false);
-              // Ne PAS définir globeVideoUrl pour éviter le rendu du <video>
+            setGlobeVideoUrl(response.data.globe_video_url);
+            setShowVideo(true);
+            console.log(`🎬 Globe video loaded: ${response.data.continent} → ${response.data.globe_video_url}`);
+            if (isMobile) {
+              console.log('📱 Mobile detected: Video will play for 5-6 seconds');
             }
           }
           
