@@ -3783,13 +3783,15 @@ const ResultsPage = () => {
     }
   };
 
-  // Auto-start generation when coming from Simple Filter
+  // Auto-start generation when ResultsPage mounts (coming from Simple Filter)
   useEffect(() => {
-    const autoStart = localStorage.getItem('auto_start_generation');
-    if (autoStart === 'true') {
-      console.log('🚀 Auto-start generation detected, launching activities...');
-      localStorage.removeItem('auto_start_generation');
-      loadActivities(true); // Force refresh
+    // Check if we need to auto-start generation
+    const forceLoading = localStorage.getItem('force_loading_intelligence');
+    const profile = localStorage.getItem('triptease_profile');
+    
+    if (forceLoading === 'true' && profile) {
+      console.log('🚀 ResultsPage: Auto-starting generation with force_loading_intelligence');
+      loadActivities(true); // Force refresh to trigger generation
     }
   }, []);
 
