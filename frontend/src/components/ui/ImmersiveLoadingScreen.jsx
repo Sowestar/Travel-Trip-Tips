@@ -198,17 +198,14 @@ const ImmersiveLoadingScreen = ({
             t('loading.almost_ready', { defaultValue: 'Presque prêt...' })
           ]);
           
-          // Charger les photos pendant la vidéo (si vidéo présente ET pas iOS)
+          // Charger les photos pendant la vidéo (si vidéo présente)
           if (response.data && response.data.globe_video_url) {
-            if (!isIOS) {
-              // Desktop/Android : vidéo + photos en parallèle
-              setGlobeVideoUrl(response.data.globe_video_url);
-              setShowVideo(true);
-              fetchPhotosInBackground(destination, language, BACKEND_URL);
-            } else {
-              // iOS : PAS de vidéo, charger carrousel immédiatement
-              console.log('🍎 iOS: Skipping video, loading carousel immediately');
-              fetchPhotosInBackground(destination, language, BACKEND_URL);
+            // Vidéo + photos en parallèle
+            setGlobeVideoUrl(response.data.globe_video_url);
+            setShowVideo(true);
+            fetchPhotosInBackground(destination, language, BACKEND_URL);
+            if (isMobile) {
+              console.log('📱 Mobile detected: Video will play for 5-6 seconds');
             }
           } else {
             // Pas de vidéo : charger carrousel immédiatement
