@@ -3913,7 +3913,9 @@ const ResultsPage = () => {
     return (
       <>
         {/* ImmersiveLoadingScreen avec vidéo globe + photos */}
+        {/* Key based on timestamp to force new instance on each load */}
         <ImmersiveLoadingScreen 
+          key={`loading-${Date.now()}`}
           destination={localStorage.getItem('triptease_destination') || destination}
           progress={loadingProgress}
           onComplete={() => {
