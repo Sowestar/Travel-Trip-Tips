@@ -3470,7 +3470,7 @@ const ResultsPage = () => {
     // Si Loading Intelligence est demandé, ignorer le cache pour montrer la vidéo
     if (forceLoadingIntelligence) {
       console.log('🎬 Loading Intelligence requested - skipping cache');
-      localStorage.removeItem('force_loading_intelligence');
+      // Flag already removed in useEffect before calling this function
       forceRefresh = true; // Force refresh to skip cache
     }
 
