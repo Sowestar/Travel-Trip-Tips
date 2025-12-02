@@ -3561,6 +3561,7 @@ const ResultsPage = () => {
       
       // 🚀 OPTIMISATION UX : Loading progressif avec messages
       setLoading(true);
+      setLoadingKey(prev => prev + 1); // Force remount of ImmersiveLoadingScreen
       setLoadingProgress(10);
       setLoadingMessage(`🧠 ${t('generating_personalized_activities')}`);
       
