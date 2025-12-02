@@ -2245,6 +2245,17 @@ const HomePage = () => {
     }
   }, []);
 
+  // Auto-start generation when coming from Simple Filter
+  useEffect(() => {
+    const autoStart = localStorage.getItem('auto_start_generation');
+    if (autoStart === 'true') {
+      console.log('🚀 HomePage: Auto-start generation detected, navigating to /results');
+      localStorage.removeItem('auto_start_generation');
+      // Navigate to results page which will trigger loadActivities
+      navigate('/results');
+    }
+  }, [navigate]);
+
   const handleLogin = async () => {
     try {
       const response = await axios.get(`${API}/auth/redirect-url`);
