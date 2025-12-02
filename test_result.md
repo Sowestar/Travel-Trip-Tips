@@ -2306,3 +2306,59 @@ photo-1488646953014-85cb44e25828
 - Descriptions en français
 - Chargement < 100ms
 
+## 🎬 FILTRE SIMPLE - TEST VIDÉO COMPLET EFFECTUÉ
+*Date:* 2025-01-02 22:18
+*Agent:* Testing Agent
+*Status:* RACE CONDITION PARTIELLEMENT RÉSOLUE - NOUVEAU PROBLÈME IDENTIFIÉ
+
+### 🎯 RÉSULTATS DU TEST VIDÉO - PREMIER LANCEMENT vs REFRESH
+
+**CONTEXTE TESTÉ :**
+- Test du filtre simple avec destination Paris
+- Vérification vidéo au premier lancement vs refresh
+- Analyse des logs console détaillée
+
+#### ✅ PREMIER LANCEMENT (Simulation localStorage)
+**Comportement observé :**
+- 🎬 force_loading_intelligence flag: true - Flag correctement détecté
+- 🚀 ResultsPage: Auto-starting generation WITH video - Vidéo demandée
+- 🎬 Globe video loaded: Europe → cloudinary.com/.../europe.mp4 - URL vidéo chargée
+- ❌ REQUEST FAILED: europe.mp4 - net::ERR_ABORTED - **VIDÉO ÉCHOUE À CHARGER**
+- ❌ Error loading video: SyntheticBaseEvent - Erreur de chargement vidéo
+
+#### ✅ REFRESH BUTTON
+**Comportement observé :**
+- 🔄 Force refresh: true - Refresh détecté correctement
+- 🎬 Force Loading Intelligence: true - **VIDÉO CORRECTEMENT DEMANDÉE**
+- 🎬 Loading screen visible avec progress bar (60% → 15%)
+- ❌ Même erreur de chargement vidéo Cloudinary
+
+### 🏆 DIAGNOSTIC FINAL
+
+#### ✅ RACE CONDITION RÉSOLUE
+- Le fix des useEffect fonctionne correctement
+- Le refresh déclenche bien la vidéo (flag force_loading_intelligence: true)
+- Plus de double montage du composant
+
+#### ❌ NOUVEAU PROBLÈME IDENTIFIÉ
+**Problème principal :** Vidéo Cloudinary ne charge pas
+- URL: https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/europe.mp4
+- Erreur: net::ERR_ABORTED 
+- Impact: Loading screen fonctionne mais sans vidéo
+
+#### 🔧 RECOMMANDATIONS
+1. **Vérifier configuration Cloudinary** - URL vidéo ou permissions
+2. **Tester fallback vidéo** - Si Cloudinary indisponible
+3. **Considérer vidéo locale** - Pour éviter dépendance externe
+
+### 🧪 TESTS EFFECTUÉS
+- [x] Navigation directe /results avec localStorage
+- [x] Test premier lancement avec force_loading_intelligence
+- [x] Test bouton refresh
+- [x] Analyse logs console détaillée
+- [x] Vérification éléments DOM vidéo
+- [x] Screenshots loading screen
+- [x] Vérification backend API (fonctionne)
+
+**VERDICT :** Race condition résolue ✅ | Problème vidéo Cloudinary à résoudre ❌
+
