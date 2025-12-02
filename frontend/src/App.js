@@ -3291,8 +3291,12 @@ const ProfilePage = () => {
           console.log('🎬 SIMPLE FILTER: Set force_loading_intelligence to TRUE');
           console.log('🎬 SIMPLE FILTER: Profile saved:', finalProfile);
           
-          // Navigate to results
-          navigate('/results');
+          // Close modal first
+          setShowSimpleFilterModal(false);
+          
+          // Launch activity generation immediately (don't just navigate)
+          console.log('🚀 SIMPLE FILTER: Launching activity generation...');
+          loadActivities();
         }}
         interests={profile.interests}
         onInterestsChange={(newInterests) => setProfile({ ...profile, interests: newInterests })}
