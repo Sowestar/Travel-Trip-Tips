@@ -3288,15 +3288,18 @@ const ProfilePage = () => {
           
           // Force cache refresh to trigger Loading Intelligence (same as premium)
           localStorage.setItem('force_loading_intelligence', 'true');
-          console.log('🎬 SIMPLE FILTER: Set force_loading_intelligence to TRUE');
+          
+          // Signal that we need to auto-start generation
+          localStorage.setItem('auto_start_generation', 'true');
+          console.log('🎬 SIMPLE FILTER: Set auto_start_generation to TRUE');
           console.log('🎬 SIMPLE FILTER: Profile saved:', finalProfile);
           
-          // Close modal first
+          // Close modal and navigate
           setShowSimpleFilterModal(false);
           
-          // Launch activity generation immediately (don't just navigate)
-          console.log('🚀 SIMPLE FILTER: Launching activity generation...');
-          loadActivities();
+          // Navigate to home which will trigger generation
+          console.log('🚀 SIMPLE FILTER: Navigating to trigger generation...');
+          navigate('/');
         }}
         interests={profile.interests}
         onInterestsChange={(newInterests) => setProfile({ ...profile, interests: newInterests })}
