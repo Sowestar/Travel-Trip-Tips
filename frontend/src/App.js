@@ -3772,6 +3772,16 @@ const ResultsPage = () => {
     }
   };
 
+  // Auto-start generation when coming from Simple Filter
+  useEffect(() => {
+    const autoStart = localStorage.getItem('auto_start_generation');
+    if (autoStart === 'true') {
+      console.log('🚀 Auto-start generation detected, launching activities...');
+      localStorage.removeItem('auto_start_generation');
+      loadActivities(true); // Force refresh
+    }
+  }, []);
+
   const loadFavorites = async () => {
     try {
       const response = await axios.get(`${API}/favorites/${userSession}`);
