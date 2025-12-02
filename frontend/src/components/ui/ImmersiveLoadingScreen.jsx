@@ -252,27 +252,22 @@ const ImmersiveLoadingScreen = ({
   // IMPORTANT: Give React time to mount the video element before starting the timer
   useEffect(() => {
     if (showVideo && !videoLoaded) {
-      // Wait 100ms for React to mount the video element
-      const mountDelay = setTimeout(() => {
-        // Now start the actual fallback timer
-        const timeout = isMobile ? 3000 : 4000; // Increased from 1500/2000
-        console.log(`⏱️ Starting fallback timer (${timeout}ms)...`);
-        
-        const fallbackTimer = setTimeout(() => {
-          if (!videoLoaded && showVideo) {
-            console.warn(`⚠️ Video failed to start after ${timeout}ms, switching to carousel`);
-            if (isMobile) {
-              console.log('📱 Mobile detected: Autoplay likely blocked, showing carousel');
-            }
-            setShowVideo(false);
-            setVideoLoaded(false);
-          }
-        }, timeout);
-        
-        return () => clearTimeout(fallbackTimer);
-      }, 100); // Give React 100ms to mount the element
+      // Combined timeout: 100ms mount delay + actual fallback time
+      const timeout = isMobile ? 4000 : 5000; // Increased to give more time
+      console.log(`⏱️ Starting fallback timer (${timeout}ms)...`);
       
-      return () => clearTimeout(mountDelay);
+      const fallbackTimer = setTimeout(() => {
+        if (!videoLoaded && showVideo) {
+          console.warn(`⚠️ Video failed to start after ${timeout}ms, switching to carousel`);
+          if (isMobile) {
+            console.log('📱 Mobile detected: Autoplay likely blocked, showing carousel');
+          }
+          setShowVideo(false);
+          setVideoLoaded(false);
+        }
+      }, timeout);
+      
+      return () => clearTimeout(fallbackTimer);
     }
   }, [showVideo, videoLoaded, isMobile]);
 
