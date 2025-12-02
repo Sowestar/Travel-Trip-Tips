@@ -251,8 +251,9 @@ const ImmersiveLoadingScreen = ({
   // FALLBACK TIMER: Si la vidéo ne démarre pas, passer au carrousel
   useEffect(() => {
     if (showVideo && !videoLoaded) {
-      // Sur mobile, timeout plus court car autoplay souvent bloqué
-      const timeout = isMobile ? 1500 : 2000;
+      // Timeout plus long pour laisser le temps à la vidéo de se charger
+      // Especially important for slower connections or large video files
+      const timeout = isMobile ? 3000 : 4000; // Increased from 1500/2000
       console.log(`⏱️ Starting fallback timer (${timeout}ms)...`);
       
       const fallbackTimer = setTimeout(() => {
