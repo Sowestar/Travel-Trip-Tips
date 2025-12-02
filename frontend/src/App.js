@@ -3418,11 +3418,25 @@ const ResultsPage = () => {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   useEffect(() => {
-    // Check if navigation state requests a force refresh (e.g., from premium filters)
+    // Check if we need to auto-start generation (coming from Simple Filter)
+    const forceLoading = localStorage.getItem('force_loading_intelligence');
     const forceRefresh = location.state?.forceRefresh || false;
-    console.log('🔄 ResultsPage mounted with forceRefresh:', forceRefresh);
     
-    loadActivities(forceRefresh);
+    console.log('🔄 ResultsPage mounted');
+    console.log('🎬 force_loading_intelligence flag:', forceLoading);
+    console.log('🔄 forceRefresh from navigation:', forceRefresh);
+    
+    // Si le flag force_loading_intelligence existe, utiliser la vidéo
+    if (forceLoading === 'true') {
+      console.log('🚀 ResultsPage: Auto-starting generation WITH video');
+      localStorage.removeItem('force_loading_intelligence');
+      loadActivities(true, true); // forceRefresh=true, forceLoadingIntelligence=true
+    } else {
+      // Sinon, génération normale
+      console.log('🔄 ResultsPage: Normal loading (no video)');
+      loadActivities(forceRefresh);
+    }
+    
     loadFavorites();
     loadAiRecommendations();
     checkPremiumStatus();
