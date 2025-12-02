@@ -120,7 +120,45 @@ const ImmersiveLoadingScreen = ({
         );
 
         if (response.data && response.data.photos && response.data.photos.length > 0) {
-          // Images de fallback initiales (affichage immédiat)
+          // Précharger les images pour éviter les "?" sur mobile
+          const preloadImage = (url) => {
+            return new Promise((resolve) => {
+              const img = new Image();
+              img.onload = () => resolve({ url, valid: true });
+              img.onerror = () => {
+                console.warn('❌ Failed to load image:', url);
+                resolve({ url, valid: false });
+              };
+              img.src = url;
+              // Timeout après 3 secondes
+              setTimeout(() => resolve({ url, valid: false }), 3000);
+            });
+          };
+          
+          // Précharger toutes les images en parallèle
+          const imagePromises = response.data.photos.map(img => preloadImage(img.url));
+          Promise.all(imagePromises).then(results => {
+            // Garder seulement les images valides
+            const validImages = results
+              .filter(result => result.valid)
+              .map((result, index) => ({
+                url: result.url,
+                alt: response.data.photos[index].description || destination,
+                source: response.data.photos[index].source,
+                color: '#1a1a2e'
+              }));
+            
+            if (validImages.length > 0) {
+              console.log(`✅ Preloaded ${validImages.length}/${response.data.photos.length} valid images`);
+              setImages(validImages);
+            } else {
+              console.warn('⚠️ No valid images after preload, using fallback color');
+              setImages([{ url: '', alt: destination, color: '#1a1a2e' }]);
+            }
+            setIsImagesLoaded(true);
+          });
+          
+          // Afficher immédiatement avec toutes les images (validation en cours)
           const fallbackImages = response.data.photos.map(img => ({
             url: img.url,
             alt: img.description || destination,
@@ -128,7 +166,6 @@ const ImmersiveLoadingScreen = ({
             color: '#1a1a2e'
           }));
           setImages(fallbackImages);
-          setIsImagesLoaded(true);
           
           // Vidéo du globe spécifique au continent
           if (response.data.globe_video_url) {
