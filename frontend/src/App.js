@@ -3394,7 +3394,16 @@ const ResultsPage = () => {
   const userSession = getUserSession();
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   
-  const [loading, setLoading] = useState(true);
+  // Initialize loading state from localStorage to persist across navigation
+  const shouldShowLoadingFromStorage = localStorage.getItem('should_show_loading') === 'true';
+  const [loading, setLoading] = useState(shouldShowLoadingFromStorage || true);
+  
+  // Remove the flag after reading
+  if (shouldShowLoadingFromStorage) {
+    localStorage.removeItem('should_show_loading');
+    console.log('🎬 ResultsPage: Initialized with loading=true from localStorage');
+  }
+  
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [loadingMessage, setLoadingMessage] = useState('');
   const activities = useRef([]);
