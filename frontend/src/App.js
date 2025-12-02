@@ -3445,12 +3445,12 @@ const ResultsPage = () => {
     }
   };
 
-  const loadActivities = async (forceRefresh = false) => {
+  const loadActivities = async (forceRefresh = false, forceLoadingIntelligence = false) => {
     const destination = localStorage.getItem('triptease_destination');
     const profileStr = localStorage.getItem('triptease_profile');
-    const forceLoadingIntelligence = localStorage.getItem('force_loading_intelligence') === 'true';
     
-    // Keep a reference for the finally block (before removing from localStorage)
+    // forceLoadingIntelligence is now passed as parameter to avoid race condition
+    // Keep a reference for the finally block
     const shouldShowVideo = forceLoadingIntelligence;
     
     console.log('🔍 ResultsPage - Loading activities...');
