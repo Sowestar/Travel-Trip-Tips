@@ -367,7 +367,12 @@ const ImmersiveLoadingScreen = ({
           className="immersive-loading-background"
           style={{
             backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
-            backgroundColor: currentImage.color
+            backgroundColor: currentImage.color || '#1a1a2e'
+          }}
+          onError={(e) => {
+            console.warn('⚠️ Image failed to load:', currentImage.url);
+            // Fallback to solid color on error
+            e.target.style.backgroundImage = 'none';
           }}
         >
           <div className="immersive-loading-overlay"></div>
