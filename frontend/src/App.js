@@ -3282,6 +3282,10 @@ const ProfilePage = () => {
           
           localStorage.setItem('triptease_profile', JSON.stringify(finalProfile));
           
+          // CRITICAL: Set search_type to "simple" for FREE search
+          localStorage.setItem('search_type', 'simple');
+          console.log('🆓 SIMPLE FILTER: Set search_type to SIMPLE (FREE)');
+          
           // Force cache refresh to trigger Loading Intelligence (same as premium)
           localStorage.setItem('force_loading_intelligence', 'true');
           console.log('🎬 SIMPLE FILTER: Set force_loading_intelligence to TRUE');
