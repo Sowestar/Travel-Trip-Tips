@@ -310,13 +310,6 @@ const ImmersiveLoadingScreen = ({
 
   const currentImage = images[currentImageIndex] || { url: '', alt: '', color: '#1a1a2e' };
 
-  // Debug logs to understand why video doesn't show
-  if (globeVideoUrl) {
-    console.log('🎬 RENDER CHECK: globeVideoUrl =', globeVideoUrl);
-    console.log('🎬 RENDER CHECK: showVideo =', showVideo);
-    console.log('🎬 RENDER CHECK: Will render video?', globeVideoUrl && showVideo);
-  }
-
   return (
     <div className="immersive-loading-container">
       {/* Globe Video Background (shown for 6 seconds only, plays ONCE) */}
