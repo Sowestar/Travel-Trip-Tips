@@ -9,7 +9,7 @@ from unittest.mock import patch, MagicMock
 import re
 
 class BlogReviewTester:
-    def __init__(self, base_url="https://triptips-revival.preview.emergentagent.com"):
+    def __init__(self, base_url="https://filterfixer.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0

@@ -19,7 +19,7 @@ Remplacer les Google Docs externes par des pages légales hébergées directemen
 ### 1. Pages Légales Créées (Multilingues FR/EN/ES/DE)
 
 #### 📍 **/legal - Mentions Légales**
-- **URL** : `https://triptips-revival.preview.emergentagent.com/legal`
+- **URL** : `https://filterfixer.preview.emergentagent.com/legal`
 - **Contenu** : 
   - Éditeur du site (TTT – Travel Trip & Tips)
   - Contact : support@traveltripntips.com
@@ -29,7 +29,7 @@ Remplacer les Google Docs externes par des pages légales hébergées directemen
   - Contact légal : legal@traveltripntips.com
 
 #### 📍 **/terms - Conditions d'Utilisation**
-- **URL** : `https://triptips-revival.preview.emergentagent.com/terms`
+- **URL** : `https://filterfixer.preview.emergentagent.com/terms`
 - **Contenu** :
   - Services proposés (suggestions d'activités, conseils culturels, système personnalisé)
   - Comptes et abonnements (crédits TTT, Premium, paiements Stripe)
@@ -37,7 +37,7 @@ Remplacer les Google Docs externes par des pages légales hébergées directemen
   - Responsabilité
 
 #### 📍 **/privacy - Politique de Confidentialité**
-- **URL** : `https://triptips-revival.preview.emergentagent.com/privacy`
+- **URL** : `https://filterfixer.preview.emergentagent.com/privacy`
 - **Contenu** :
   - Collecte des données (session utilisateur, préférences, historique, paiements)
   - Utilisation des données (personnalisation, amélioration services, abonnements)
@@ -162,9 +162,9 @@ Mentions légales | Conditions d'utilisation | Politique de confidentialité
 
 ### URLs Testées et Validées
 
-- ✅ https://triptips-revival.preview.emergentagent.com/legal
-- ✅ https://triptips-revival.preview.emergentagent.com/terms
-- ✅ https://triptips-revival.preview.emergentagent.com/privacy
+- ✅ https://filterfixer.preview.emergentagent.com/legal
+- ✅ https://filterfixer.preview.emergentagent.com/terms
+- ✅ https://filterfixer.preview.emergentagent.com/privacy
 
 ### Screenshots Fournis
 
