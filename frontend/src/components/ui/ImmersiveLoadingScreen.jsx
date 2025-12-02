@@ -33,14 +33,14 @@ const ImmersiveLoadingScreen = ({
   const hasLoadedPhotos = useRef(false); // Track if photos have been loaded
   const hasInitialized = useRef(false); // Track if component has initialized
   
-  // Détection iOS - iOS bloque l'autoplay, on passe directement au carrousel
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  // Détection mobile pour ajustements spécifiques
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   
   // Log pour débogage
   useEffect(() => {
-    console.log('🍎 iOS Detection:', isIOS ? 'YES - Skipping video' : 'NO - Video allowed');
+    console.log('📱 Mobile Detection:', isMobile ? 'YES' : 'NO');
     console.log('📱 User Agent:', navigator.userAgent);
-  }, [isIOS]);
+  }, [isMobile]);
 
   // Default loading messages (fallback)
   const defaultLoadingMessages = [
