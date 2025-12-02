@@ -3937,8 +3937,8 @@ const ResultsPage = () => {
             </Button>
             <Button
               onClick={() => {
-                // Forcer le rafraîchissement des activités
-                loadActivities(true);
+                // Forcer le rafraîchissement des activités avec vidéo
+                loadActivities(true, true); // forceRefresh=true, forceLoadingIntelligence=true
               }}
               className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center gap-2"
               title={t('refresh_activities')}
