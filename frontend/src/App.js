@@ -3297,18 +3297,19 @@ const ProfilePage = () => {
           localStorage.setItem('search_type', 'simple');
           console.log('🆓 SIMPLE FILTER: Set search_type to SIMPLE (FREE)');
           
-          // Force cache refresh to trigger Loading Intelligence (same as premium)
+          // Signal pour déclencher auto-génération
+          localStorage.setItem('auto_start_generation', 'true');
           localStorage.setItem('force_loading_intelligence', 'true');
           
-          // Signal that we need to auto-start generation
-          localStorage.setItem('auto_start_generation', 'true');
-          console.log('🎬 SIMPLE FILTER: Set auto_start_generation to TRUE');
+          // CRITICAL: Set loading state to persist across navigation
+          localStorage.setItem('should_show_loading', 'true');
+          console.log('🎬 SIMPLE FILTER: Set flags for auto-generation with video');
           console.log('🎬 SIMPLE FILTER: Profile saved:', finalProfile);
           
-          // Close modal and navigate
+          // Fermer modal et naviguer vers home
           setShowSimpleFilterModal(false);
           
-          // Navigate to home which will trigger generation
+          // Navigate vers home qui va trigger la génération
           console.log('🚀 SIMPLE FILTER: Navigating to trigger generation...');
           navigate('/');
         }}
