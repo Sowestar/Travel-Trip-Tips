@@ -97,10 +97,9 @@ const ImmersiveLoadingScreen = ({
   // Fetch destination images with validation from Loading Intelligence API
   useEffect(() => {
     const fetchLoadingIntelligence = async () => {
-      // Guard: ne charger qu'une seule fois
-      if (hasInitialized.current || !destination) return;
-      
-      hasInitialized.current = true;
+      // Guard removed: component now remounts with new key on each load
+      // hasInitialized.current guard is no longer needed
+      if (!destination) return;
 
       try {
         const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
