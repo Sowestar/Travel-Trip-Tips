@@ -296,10 +296,11 @@ const LoadingScreen = ({
           style={{
             border: 'none',
             outline: 'none',
-            boxShadow: 'none',
+            boxShadow: 'none !important',
             backgroundColor: 'transparent',
             borderColor: 'transparent',
-            outlineColor: 'transparent'
+            outlineColor: 'transparent',
+            textShadow: 'none'
           }}
         >✨</span>
         
