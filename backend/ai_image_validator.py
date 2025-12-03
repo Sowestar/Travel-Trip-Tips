@@ -378,13 +378,13 @@ async def validate_activity_images_batch(
     }
 
 
-async def auto_fix_low_quality_images(
+async def auto_fix_low_quality_and_duplicates(
     activities: List[Dict],
     validation_result: Dict,
     search_best_image_func
 ) -> List[Dict]:
     """
-    Remplace automatiquement les images de faible qualité
+    Remplace automatiquement les images de faible qualité ET les doublons
     
     Args:
         activities: Liste des activités
@@ -394,21 +394,29 @@ async def auto_fix_low_quality_images(
     Returns:
         List[Dict]: Activités avec images corrigées
     """
-    print(f"\n🔧 Auto-correction de {len(validation_result['low_quality'])} images...")
+    print(f"\n🔧 Auto-correction images...")
+    print(f"  - {len(validation_result['low_quality'])} images de faible qualité")
+    print(f"  - {len(validation_result['duplicates'])} doublons détectés")
     
     fixed_activities = activities.copy()
+    used_urls = [act['image_url'] for act in fixed_activities]
     
+    # 1. Corriger les images de faible qualité
     for idx in validation_result['low_quality']:
         activity = fixed_activities[idx]
         
-        print(f"  🔄 Remplacement image pour: {activity['title']}")
+        print(f"\n  🔄 Remplacement image faible qualité: {activity['title']}")
+        
+        # Exclure toutes les URLs déjà utilisées
+        exclude = [url for i, url in enumerate(used_urls) if i != idx]
         
         # Rechercher nouvelle image
         new_image_result = await search_best_image_func(
             title=activity['title'],
             city=activity.get('city', ''),
             country=activity.get('country', ''),
-            tags=activity.get('tags', [])
+            tags=activity.get('tags', []),
+            exclude_urls=exclude
         )
         
         if new_image_result.get('bestImage'):
@@ -417,11 +425,43 @@ async def auto_fix_low_quality_images(
             
             fixed_activities[idx]['image_url'] = new_url
             fixed_activities[idx]['image_metadata'] = new_image_result.get('metadata', {})
+            used_urls[idx] = new_url
             
             print(f"    ✅ Nouvelle image: {new_url[:60]}...")
-            print(f"    📊 Nouveau score potentiel: {new_image_result['metadata'].get('score', 'N/A')}")
+            print(f"    📊 Score: {new_image_result['metadata'].get('score', 'N/A')}")
         else:
-            print(f"    ⚠️ Aucune alternative trouvée, image conservée")
+            print(f"    ⚠️ Aucune alternative trouvée")
+    
+    # 2. Corriger les doublons (garder le premier, remplacer les suivants)
+    for dup in validation_result['duplicates']:
+        idx1, idx2, similarity = dup
+        
+        # Remplacer l'image du 2ème (idx2)
+        activity = fixed_activities[idx2]
+        
+        print(f"\n  🔄 Remplacement doublon: {activity['title']} (similarité: {similarity}/100)")
+        
+        # Exclure toutes les URLs utilisées
+        exclude = [url for i, url in enumerate(used_urls) if i != idx2]
+        
+        new_image_result = await search_best_image_func(
+            title=activity['title'],
+            city=activity.get('city', ''),
+            country=activity.get('country', ''),
+            tags=activity.get('tags', []),
+            exclude_urls=exclude
+        )
+        
+        if new_image_result.get('bestImage'):
+            new_url = new_image_result['bestImage']
+            
+            fixed_activities[idx2]['image_url'] = new_url
+            fixed_activities[idx2]['image_metadata'] = new_image_result.get('metadata', {})
+            used_urls[idx2] = new_url
+            
+            print(f"    ✅ Nouvelle image: {new_url[:60]}...")
+        else:
+            print(f"    ⚠️ Aucune alternative trouvée")
     
     return fixed_activities
 
