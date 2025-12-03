@@ -24,8 +24,9 @@ const ImmersiveLoadingScreen = ({
   const [loadingMessage, setLoadingMessage] = useState(0);
   const [isImagesLoaded, setIsImagesLoaded] = useState(false);
   const [loadingMessages, setLoadingMessages] = useState([]);
-  const [globeVideoUrl, setGlobeVideoUrl] = useState(null);
-  const [showVideo, setShowVideo] = useState(false);
+  // Start with default Europe video immediately - will be updated by API if needed
+  const [globeVideoUrl, setGlobeVideoUrl] = useState('https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/europe.mp4');
+  const [showVideo, setShowVideo] = useState(true); // Show video immediately!
   const [videoLoaded, setVideoLoaded] = useState(false); // Timer ne démarre que quand vidéo est chargée
   const carouselInterval = useRef(null);
   const messageInterval = useRef(null);
