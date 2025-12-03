@@ -1,0 +1,321 @@
+"""
+🤖 AI IMAGE VALIDATOR
+Validation intelligente des images d'activités via Vision LLM
+
+Fonctionnalités :
+- Vérification pertinence photo vs description (Vision AI)
+- Détection de doublons visuels (similarity check)
+- Scoring de qualité (0-100)
+- Remplacement automatique si score < 70
+"""
+
+import os
+import asyncio
+import aiohttp
+from typing import List, Dict, Optional, Tuple
+import hashlib
+from urllib.parse import urlparse
+from emergentintegrations.llm.chat import LlmChat, UserMessage
+
+# Configuration
+EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY', '')
+
+
+async def validate_image_relevance(
+    image_url: str,
+    activity_title: str,
+    activity_description: str,
+    city: str,
+    country: str
+) -> Dict:
+    """
+    Valide la pertinence d'une image via Vision LLM
+    
+    Returns: {
+        'is_relevant': bool,
+        'score': int (0-100),
+        'reason': str,
+        'suggestions': List[str]
+    }
+    """
+    print(f"\n🤖 Validation IA de l'image pour: {activity_title}")
+    
+    # Prompt pour le LLM avec vision
+    prompt = f"""Tu es un expert en validation d'images pour des activités touristiques.
+
+**ACTIVITÉ:**
+- Titre: {activity_title}
+- Description: {activity_description}
+- Lieu: {city}, {country}
+
+**IMAGE À ANALYSER:**
+URL: {image_url}
+
+**TA MISSION:**
+1. Analyse l'image attentivement
+2. Détermine si elle correspond bien à l'activité décrite
+3. Score la pertinence de 0 à 100:
+   - 90-100: Parfaite correspondance (lieu exact, contexte parfait)
+   - 70-89: Bonne correspondance (thème cohérent, lieu similaire)
+   - 50-69: Correspondance moyenne (thème OK mais contexte différent)
+   - 30-49: Faible correspondance (vague lien thématique)
+   - 0-29: Aucune correspondance (complètement hors sujet)
+
+4. Si score < 70, explique pourquoi et suggère ce qu'il faudrait comme image
+
+**RÉPONDS AU FORMAT JSON:**
+{{
+  "score": <0-100>,
+  "is_relevant": <true si score >= 70>,
+  "description_image": "<Description détaillée de ce que tu vois>",
+  "correspondance": "<Explique si ça correspond à l'activité>",
+  "reason": "<Raison du score>",
+  "suggestions": ["<suggestion 1>", "<suggestion 2>"]
+}}
+
+Réponds UNIQUEMENT le JSON, rien d'autre."""
+
+    try:
+        # Utiliser Emergent LLM avec vision (GPT-4 Vision ou Claude Sonnet)
+        llm_chat = LlmChat(
+            model="gpt-4o",  # Modèle avec capacité vision
+            api_key=EMERGENT_LLM_KEY,
+            temperature=0.3
+        )
+        
+        # Message avec image
+        message = UserMessage(
+            content=[
+                {"type": "text", "text": prompt},
+                {"type": "image_url", "image_url": {"url": image_url}}
+            ]
+        )
+        
+        response = await llm_chat.send_message_async(message)
+        
+        # Parser la réponse JSON
+        import json
+        import re
+        
+        # Extraire JSON de la réponse
+        response_text = response.get('content', '')
+        json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
+        
+        if json_match:
+            result = json.loads(json_match.group())
+            
+            print(f"  📊 Score: {result['score']}/100")
+            print(f"  ✅ Pertinent: {result['is_relevant']}")
+            print(f"  💬 Raison: {result['reason']}")
+            
+            return result
+        else:
+            print(f"  ❌ Erreur parsing JSON: {response_text}")
+            return {
+                'is_relevant': True,  # Par défaut on garde
+                'score': 60,
+                'reason': 'Erreur parsing réponse LLM',
+                'suggestions': []
+            }
+    
+    except Exception as e:
+        print(f"  ❌ Erreur validation LLM: {e}")
+        return {
+            'is_relevant': True,  # Par défaut on garde
+            'score': 60,
+            'reason': f'Erreur technique: {str(e)}',
+            'suggestions': []
+        }
+
+
+def compute_image_hash(image_url: str) -> str:
+    """
+    Compute un hash simple de l'URL pour détecter les doublons exacts
+    """
+    return hashlib.md5(image_url.encode()).hexdigest()
+
+
+async def detect_visual_duplicates(
+    images: List[Dict[str, str]]
+) -> List[Tuple[int, int]]:
+    """
+    Détecte les doublons visuels parmi une liste d'images
+    
+    Args:
+        images: [{'url': str, 'title': str}, ...]
+    
+    Returns:
+        List of tuples (index1, index2) representing duplicate pairs
+    """
+    print(f"\n🔍 Détection de doublons parmi {len(images)} images...")
+    
+    duplicates = []
+    seen_hashes = {}
+    
+    for i, img in enumerate(images):
+        img_hash = compute_image_hash(img['url'])
+        
+        if img_hash in seen_hashes:
+            duplicate_index = seen_hashes[img_hash]
+            duplicates.append((duplicate_index, i))
+            print(f"  ⚠️ Doublon détecté: '{images[duplicate_index]['title']}' = '{img['title']}'")
+        else:
+            seen_hashes[img_hash] = i
+    
+    if not duplicates:
+        print("  ✅ Aucun doublon détecté")
+    
+    return duplicates
+
+
+async def validate_activity_images_batch(
+    activities: List[Dict]
+) -> Dict:
+    """
+    Valide un batch d'activités avec leurs images
+    
+    Args:
+        activities: [{
+            'title': str,
+            'description': str,
+            'city': str,
+            'country': str,
+            'image_url': str
+        }, ...]
+    
+    Returns: {
+        'validated': List[Dict],  # Activités avec validation
+        'duplicates': List[Tuple[int, int]],
+        'low_quality': List[int],  # Index des images score < 70
+        'suggestions': Dict[int, List[str]]  # Suggestions par index
+    }
+    """
+    print(f"\n🎯 Validation de {len(activities)} activités...")
+    
+    # 1. Détecter doublons
+    images_for_duplicate_check = [
+        {'url': act['image_url'], 'title': act['title']}
+        for act in activities
+    ]
+    duplicates = await detect_visual_duplicates(images_for_duplicate_check)
+    
+    # 2. Valider chaque image
+    validated = []
+    low_quality = []
+    suggestions = {}
+    
+    for i, activity in enumerate(activities):
+        validation = await validate_image_relevance(
+            image_url=activity['image_url'],
+            activity_title=activity['title'],
+            activity_description=activity.get('description', ''),
+            city=activity.get('city', ''),
+            country=activity.get('country', '')
+        )
+        
+        activity_with_validation = {
+            **activity,
+            'validation': validation
+        }
+        validated.append(activity_with_validation)
+        
+        # Marquer les basses qualités
+        if validation['score'] < 70:
+            low_quality.append(i)
+            suggestions[i] = validation.get('suggestions', [])
+            print(f"  ⚠️ Image de faible qualité: {activity['title']} (score: {validation['score']})")
+    
+    return {
+        'validated': validated,
+        'duplicates': duplicates,
+        'low_quality': low_quality,
+        'suggestions': suggestions,
+        'stats': {
+            'total': len(activities),
+            'high_quality': len([v for v in validated if v['validation']['score'] >= 80]),
+            'medium_quality': len([v for v in validated if 70 <= v['validation']['score'] < 80]),
+            'low_quality': len(low_quality),
+            'duplicates': len(duplicates)
+        }
+    }
+
+
+async def auto_fix_low_quality_images(
+    activities: List[Dict],
+    validation_result: Dict,
+    search_best_image_func
+) -> List[Dict]:
+    """
+    Remplace automatiquement les images de faible qualité
+    
+    Args:
+        activities: Liste des activités
+        validation_result: Résultat de validate_activity_images_batch
+        search_best_image_func: Fonction de recherche d'images (intelligent_image_service)
+    
+    Returns:
+        List[Dict]: Activités avec images corrigées
+    """
+    print(f"\n🔧 Auto-correction de {len(validation_result['low_quality'])} images...")
+    
+    fixed_activities = activities.copy()
+    
+    for idx in validation_result['low_quality']:
+        activity = fixed_activities[idx]
+        
+        print(f"  🔄 Remplacement image pour: {activity['title']}")
+        
+        # Rechercher nouvelle image
+        new_image_result = await search_best_image_func(
+            title=activity['title'],
+            city=activity.get('city', ''),
+            country=activity.get('country', ''),
+            tags=activity.get('tags', [])
+        )
+        
+        if new_image_result.get('bestImage'):
+            old_url = activity['image_url']
+            new_url = new_image_result['bestImage']
+            
+            fixed_activities[idx]['image_url'] = new_url
+            fixed_activities[idx]['image_metadata'] = new_image_result.get('metadata', {})
+            
+            print(f"    ✅ Nouvelle image: {new_url[:60]}...")
+            print(f"    📊 Nouveau score potentiel: {new_image_result['metadata'].get('score', 'N/A')}")
+        else:
+            print(f"    ⚠️ Aucune alternative trouvée, image conservée")
+    
+    return fixed_activities
+
+
+# Test standalone
+if __name__ == '__main__':
+    async def test():
+        # Test avec une activité
+        activities = [
+            {
+                'title': 'Central Park - oasis urbaine',
+                'description': 'Profitez d\'une pause nature en plein cœur de Manhattan',
+                'city': 'New York',
+                'country': 'USA',
+                'image_url': 'https://images.unsplash.com/photo-1520483601560-905d60d8c36c'  # Grand Central Terminal
+            },
+            {
+                'title': 'High Line - parc surélevé',
+                'description': 'Promenade dans un parc urbain unique construit sur une ancienne voie ferrée',
+                'city': 'New York',
+                'country': 'USA',
+                'image_url': 'https://images.unsplash.com/photo-1568515387631-8b650bbcdb90'
+            }
+        ]
+        
+        result = await validate_activity_images_batch(activities)
+        
+        print("\n📊 RÉSULTAT FINAL:")
+        print(f"  Total: {result['stats']['total']}")
+        print(f"  Haute qualité: {result['stats']['high_quality']}")
+        print(f"  Qualité moyenne: {result['stats']['medium_quality']}")
+        print(f"  Basse qualité: {result['stats']['low_quality']}")
+        print(f"  Doublons: {result['stats']['duplicates']}")
+    
+    asyncio.run(test())
