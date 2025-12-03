@@ -343,6 +343,14 @@ const LoadingScreen = ({
         .animate-shimmer {
           animation: shimmer 2s infinite;
         }
+        
+        /* Force remove all borders and shadows from sparkles icon */
+        span[role="img"][aria-label="sparkles"] {
+          box-shadow: none !important;
+          text-shadow: none !important;
+          border: none !important;
+          outline: none !important;
+        }
       `}</style>
     </div>
   );
