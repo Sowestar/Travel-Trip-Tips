@@ -285,10 +285,15 @@ async def search_best_image(
     title: str,
     city: str,
     country: str,
-    tags: List[str]
+    tags: List[str],
+    exclude_urls: List[str] = []
 ) -> Dict:
     """
     Fonction principale : recherche la meilleure image
+    
+    Args:
+        exclude_urls: Liste d'URLs à exclure (pour éviter doublons)
+    
     Returns: {
         'bestImage': str,
         'alternatives': List[str],
@@ -297,6 +302,8 @@ async def search_best_image(
     """
     print(f"\n🔍 Recherche image pour: {title} ({city}, {country})")
     print(f"📌 Tags: {tags}")
+    if exclude_urls:
+        print(f"🚫 {len(exclude_urls)} URL(s) à exclure")
     
     # Générer requêtes
     queries = generate_search_queries(title, city, country, tags)
@@ -325,6 +332,11 @@ async def search_best_image(
             
             # Combiner et scorer
             for img in unsplash_results + pexels_results:
+                # Exclure les URLs déjà utilisées
+                if img['url'] in exclude_urls:
+                    print(f"    🚫 Image exclue (doublon): {img['url'][:60]}...")
+                    continue
+                
                 img_score = score_image(img, query, priority, city, country)
                 img['score'] = img_score
                 all_images.append(img)
@@ -364,6 +376,56 @@ async def search_best_image(
             'searched_queries': [q[0] for q in queries[:5]]
         }
     }
+
+
+async def search_diverse_images_batch(
+    activities: List[Dict]
+) -> List[Dict]:
+    """
+    Recherche des images diverses pour un batch d'activités
+    Garantit qu'il n'y a pas de doublons visuels
+    
+    Args:
+        activities: [{
+            'title': str,
+            'city': str,
+            'country': str,
+            'tags': List[str]
+        }, ...]
+    
+    Returns:
+        List of activities with 'image_url' added
+    """
+    print(f"\n🎨 Recherche d'images diversifiées pour {len(activities)} activités...")
+    
+    used_urls = []
+    results = []
+    
+    for i, activity in enumerate(activities):
+        print(f"\n📍 Activité {i+1}/{len(activities)}: {activity['title']}")
+        
+        # Rechercher image en excluant celles déjà utilisées
+        image_result = await search_best_image(
+            title=activity['title'],
+            city=activity.get('city', ''),
+            country=activity.get('country', ''),
+            tags=activity.get('tags', []),
+            exclude_urls=used_urls
+        )
+        
+        if image_result.get('bestImage'):
+            activity['image_url'] = image_result['bestImage']
+            activity['image_metadata'] = image_result.get('metadata', {})
+            used_urls.append(image_result['bestImage'])
+            
+            print(f"  ✅ Image assignée: {image_result['bestImage'][:60]}...")
+        else:
+            print(f"  ⚠️ Aucune image trouvée")
+            activity['image_url'] = None
+        
+        results.append(activity)
+    
+    return results
 
 
 # Test standalone
