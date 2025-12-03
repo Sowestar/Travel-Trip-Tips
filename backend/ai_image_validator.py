@@ -77,7 +77,12 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
 
     try:
         # Utiliser Emergent LLM avec vision
-        llm_chat = LlmChat(api_key=EMERGENT_LLM_KEY)
+        import uuid
+        llm_chat = LlmChat(
+            session_id=str(uuid.uuid4()),
+            system_message="Tu es un expert en validation d'images pour activités touristiques.",
+            api_key=EMERGENT_LLM_KEY
+        )
         
         # Message avec image (format multimodal)
         message = UserMessage(
