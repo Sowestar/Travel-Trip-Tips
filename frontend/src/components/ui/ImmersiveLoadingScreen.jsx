@@ -311,7 +311,13 @@ const ImmersiveLoadingScreen = ({
   const currentImage = images[currentImageIndex] || { url: '', alt: '', color: '#1a1a2e' };
 
   return (
-    <div className="immersive-loading-container">
+    <div 
+      className="immersive-loading-container"
+      style={{ 
+        backgroundColor: currentImage.color || '#1a1a2e',
+        transition: 'background-color 0.5s ease'
+      }}
+    >
       {/* Globe Video Background (shown for 6 seconds only, plays ONCE) */}
       {globeVideoUrl && showVideo && (
         <div className="globe-video-container">
