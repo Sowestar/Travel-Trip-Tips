@@ -47,7 +47,7 @@ import OptimizedTTTShopModal from './components/ui/OptimizedTTTShopModal';
 import ConsentBanner from './components/ui/ConsentBanner';
 import AdSenseScript from './components/ui/AdSenseScript';
 import AdSenseRouteHandler from './components/ui/AdSenseRouteHandler';
-import ImmersiveLoadingScreen from './components/ui/ImmersiveLoadingScreen';
+import LoadingScreen from './components/ui/LoadingScreen';
 import AdSenseBlock from './components/ui/AdSenseBlock';
 import NavigationBar from './components/NavigationBar';
 import TTTLogo from './components/TTTLogo';
