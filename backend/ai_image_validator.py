@@ -141,35 +141,167 @@ def compute_image_hash(image_url: str) -> str:
     return hashlib.md5(image_url.encode()).hexdigest()
 
 
+async def compare_images_similarity(
+    image1_url: str,
+    image2_url: str,
+    title1: str,
+    title2: str
+) -> Dict:
+    """
+    Compare deux images visuellement via Vision LLM
+    
+    Returns: {
+        'are_similar': bool,
+        'similarity_score': int (0-100),
+        'reason': str
+    }
+    """
+    prompt = f"""Tu compares deux images d'activités touristiques.
+
+**IMAGE 1:** {title1}
+URL: {image1_url}
+
+**IMAGE 2:** {title2}
+URL: {image2_url}
+
+**TA MISSION:**
+Détermine si ces deux images sont visuellement similaires ou identiques.
+
+**CRITÈRES:**
+- 90-100: Identiques ou quasi-identiques (même photo, même angle, même lieu, même composition)
+- 70-89: Très similaires (même lieu, angle proche, compositions similaires)
+- 50-69: Moyennement similaires (même type de sujet, mais lieux/angles différents)
+- 30-49: Peu similaires (thèmes proches mais visuels différents)
+- 0-29: Complètement différentes
+
+**RÉPONDS AU FORMAT JSON:**
+{{
+  "similarity_score": <0-100>,
+  "are_similar": <true si score >= 70>,
+  "description_image1": "<Ce que tu vois dans image 1>",
+  "description_image2": "<Ce que tu vois dans image 2>",
+  "reason": "<Pourquoi elles sont similaires ou différentes>"
+}}
+
+Réponds UNIQUEMENT le JSON."""
+
+    try:
+        import uuid
+        llm_chat = LlmChat(
+            session_id=str(uuid.uuid4()),
+            system_message="Tu es un expert en analyse d'images.",
+            api_key=EMERGENT_LLM_KEY
+        )
+        
+        # Message avec les deux images
+        message = UserMessage(
+            content=[
+                {"type": "text", "text": prompt},
+                {"type": "image_url", "image_url": {"url": image1_url}},
+                {"type": "image_url", "image_url": {"url": image2_url}}
+            ]
+        )
+        
+        response = await llm_chat.send_message_async(
+            message,
+            model="gpt-4o",
+            temperature=0.3
+        )
+        
+        # Parser JSON
+        import json
+        import re
+        
+        response_text = response.get('content', '')
+        json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
+        
+        if json_match:
+            result = json.loads(json_match.group())
+            return result
+        else:
+            return {
+                'are_similar': False,
+                'similarity_score': 0,
+                'reason': 'Erreur parsing réponse LLM'
+            }
+    
+    except Exception as e:
+        print(f"    ❌ Erreur comparaison: {e}")
+        return {
+            'are_similar': False,
+            'similarity_score': 0,
+            'reason': f'Erreur: {str(e)}'
+        }
+
+
 async def detect_visual_duplicates(
     images: List[Dict[str, str]]
-) -> List[Tuple[int, int]]:
+) -> List[Tuple[int, int, int]]:
     """
     Détecte les doublons visuels parmi une liste d'images
+    Utilise URL hash + Vision LLM pour comparaison intelligente
     
     Args:
         images: [{'url': str, 'title': str}, ...]
     
     Returns:
-        List of tuples (index1, index2) representing duplicate pairs
+        List of tuples (index1, index2, similarity_score) representing duplicate pairs
     """
     print(f"\n🔍 Détection de doublons parmi {len(images)} images...")
     
     duplicates = []
-    seen_hashes = {}
     
+    # 1. Détection doublons exacts (même URL)
+    seen_hashes = {}
     for i, img in enumerate(images):
         img_hash = compute_image_hash(img['url'])
         
         if img_hash in seen_hashes:
             duplicate_index = seen_hashes[img_hash]
-            duplicates.append((duplicate_index, i))
-            print(f"  ⚠️ Doublon détecté: '{images[duplicate_index]['title']}' = '{img['title']}'")
+            duplicates.append((duplicate_index, i, 100))
+            print(f"  ⚠️ Doublon EXACT: '{images[duplicate_index]['title']}' = '{img['title']}'")
         else:
             seen_hashes[img_hash] = i
     
+    # 2. Comparaison visuelle via LLM (pour détecter photos similaires)
+    print(f"  🤖 Comparaison visuelle IA entre {len(images)} images...")
+    
+    # Comparer chaque paire d'images (optimisé : ne comparer que si pas déjà identifiées comme doublons exacts)
+    compared_pairs = set()
+    
+    for i in range(len(images)):
+        for j in range(i + 1, len(images)):
+            # Skip si déjà identifié comme doublon exact
+            if any((i == d[0] and j == d[1]) or (j == d[0] and i == d[1]) for d in duplicates):
+                continue
+            
+            # Limiter le nombre de comparaisons (max 15 paires pour 6 images)
+            if len(compared_pairs) >= 15:
+                break
+            
+            compared_pairs.add((i, j))
+            
+            print(f"    🔬 Comparaison: '{images[i]['title']}' vs '{images[j]['title']}'")
+            
+            comparison = await compare_images_similarity(
+                images[i]['url'],
+                images[j]['url'],
+                images[i]['title'],
+                images[j]['title']
+            )
+            
+            similarity = comparison.get('similarity_score', 0)
+            
+            if similarity >= 70:  # Seuil de similarité
+                duplicates.append((i, j, similarity))
+                print(f"      ⚠️ SIMILAIRE (score: {similarity}/100): {comparison.get('reason', '')}")
+            else:
+                print(f"      ✅ Différentes (score: {similarity}/100)")
+    
     if not duplicates:
         print("  ✅ Aucun doublon détecté")
+    else:
+        print(f"  ⚠️ {len(duplicates)} doublon(s) trouvé(s)")
     
     return duplicates
 
