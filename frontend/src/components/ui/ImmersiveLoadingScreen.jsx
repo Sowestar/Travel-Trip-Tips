@@ -20,7 +20,10 @@ const ImmersiveLoadingScreen = ({
 }) => {
   const { t } = useTranslation();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [images, setImages] = useState([]);
+  // Start with default fallback image immediately - API will update with real photos
+  const [images, setImages] = useState([
+    { url: '', alt: 'Loading...', color: '#1a1a2e', source: 'default' }
+  ]);
   const [loadingMessage, setLoadingMessage] = useState(0);
   const [isImagesLoaded, setIsImagesLoaded] = useState(false);
   const [loadingMessages, setLoadingMessages] = useState([]);
