@@ -3922,18 +3922,14 @@ const ResultsPage = () => {
 
   if (loading) {
     return (
-      <>
-        {/* ImmersiveLoadingScreen avec vidéo globe + photos */}
-        {/* Key forces remount on each new loading to reset hasInitialized guard */}
-        <ImmersiveLoadingScreen 
-          key={`loading-${loadingKey}`}
-          destination={localStorage.getItem('triptease_destination') || destination}
-          progress={loadingProgress}
-          onComplete={() => {
-            // Loading complete, transition handled by state
-          }}
-        />
-      </>
+      <LoadingScreen 
+        key={`loading-${loadingKey}`}
+        destination={localStorage.getItem('triptease_destination') || destination}
+        progress={loadingProgress}
+        onTransitionToActivities={() => {
+          setLoading(false);
+        }}
+      />
     );
   }
 
