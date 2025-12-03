@@ -33,6 +33,7 @@ from loading_intelligence_service import LoadingIntelligenceService
 from country_photo_cache import CountryPhotoCache
 from services.premium_fallback_service import PremiumFallbackService
 from image_validator_ai import ImageValidatorAI
+from intelligent_image_service import search_best_image
 
 # Google Sheets Analytics imports
 import gspread
