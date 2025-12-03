@@ -76,14 +76,10 @@ URL: {image_url}
 Réponds UNIQUEMENT le JSON, rien d'autre."""
 
     try:
-        # Utiliser Emergent LLM avec vision (GPT-4 Vision ou Claude Sonnet)
-        llm_chat = LlmChat(
-            model="gpt-4o",  # Modèle avec capacité vision
-            api_key=EMERGENT_LLM_KEY,
-            temperature=0.3
-        )
+        # Utiliser Emergent LLM avec vision
+        llm_chat = LlmChat(api_key=EMERGENT_LLM_KEY)
         
-        # Message avec image
+        # Message avec image (format multimodal)
         message = UserMessage(
             content=[
                 {"type": "text", "text": prompt},
@@ -91,7 +87,12 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
             ]
         )
         
-        response = await llm_chat.send_message_async(message)
+        # Envoyer avec modèle vision
+        response = await llm_chat.send_message_async(
+            message,
+            model="gpt-4o",
+            temperature=0.3
+        )
         
         # Parser la réponse JSON
         import json
