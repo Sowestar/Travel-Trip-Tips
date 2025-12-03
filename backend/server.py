@@ -7489,20 +7489,27 @@ async def get_static_map(lat: float, lng: float, zoom: int = 14, size: str = "60
         logging.error(f"Error fetching static map: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+# 🖼️ Intelligent Image Search Request Model
+class IntelligentImageSearchRequest(BaseModel):
+    title: str
+    city: str
+    country: str
+    tags: List[str] = []
+
 # 🖼️ Intelligent Image Search Endpoint
 @api_router.post("/intelligent-image-search")
-async def intelligent_image_search_endpoint(
-    title: str,
-    city: str,
-    country: str,
-    tags: List[str] = []
-):
+async def intelligent_image_search_endpoint(request: IntelligentImageSearchRequest):
     """
     Recherche intelligente d'images pour activités
     Analyse le contexte et trouve la meilleure image via Unsplash + Pexels
     """
     try:
-        result = await search_best_image(title, city, country, tags)
+        result = await search_best_image(
+            request.title,
+            request.city,
+            request.country,
+            request.tags
+        )
         return result
     except Exception as e:
         print(f"❌ Error in intelligent image search: {e}")
