@@ -289,12 +289,10 @@ const LoadingScreen = ({
       {/* Overlay contenu */}
       <div className="relative z-10 text-center px-6 max-w-2xl">
         {/* Icône */}
-        <div className="text-6xl mb-6">
-          <span role="img" aria-label="sparkles" className="animate-pulse">✨</span>
-        </div>
+        <span role="img" aria-label="sparkles" className="text-6xl mb-6 inline-block animate-pulse">✨</span>
         
         {/* Titre */}
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 mt-6">
           {t('loading.exploring')} {destination}...
         </h1>
         
