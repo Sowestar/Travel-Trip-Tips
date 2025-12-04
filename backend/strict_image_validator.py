@@ -96,8 +96,24 @@ c. Qualité visuelle et cohérence (0–100)
 Étape 3 — Calcul :
 NOTE_FINALE = 0.6 * Activité + 0.25 * Géographie + 0.15 * Qualité
 
-Étape 4 — Sélection finale :
-- Tu ne choisis QU'UNE SEULE image.
+Étape 4 — RÈGLE ANTI-DOUBLONS (OBLIGATOIRE) :
+Avant la sélection finale, tu dois détecter toute image dupliquée ou quasi-dupliquée.
+Deux images sont considérées comme doublons si l'une des conditions suivantes est remplie :
+
+1. La description est identique ou quasi-identique (≥ 90% de similarité).
+2. La scène décrite est quasiment la même (même lieu, même sujet, même angle ou même composition).
+3. Les images semblent visuellement interchangeables pour un utilisateur final.
+
+PROCÉDURE :
+- Pour chaque groupe de doublons détectés, tu conserves UNIQUEMENT l'image ayant la NOTE_FINALE la plus élevée.
+- Toutes les images dupliquées restantes sont automatiquement éliminées avant la sélection finale.
+
+Après élimination des doublons :
+- Recalcule uniquement le classement final sur les images restantes.
+- Sélectionne l'image conforme aux règles initiales (seuil ≥ 75 ou fallback).
+
+Étape 5 — Sélection finale :
+- Tu ne choisis QU'UNE SEULE image parmi celles non-éliminées et non-dupliquées.
 - Elle doit obtenir NOTE_FINALE ≥ 75 pour être validée.
 - Si aucune image n'atteint 75 → sélectionne la meilleure mais indique "fallback": true.
 
