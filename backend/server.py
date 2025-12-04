@@ -4880,7 +4880,8 @@ JSON format:
             logging.info(f"🎯 After PREMIUM subcategory filtering: {len(valid_activities)} activities")
             
             # INTELLIGENT FALLBACK: If not enough results, accept activities matching parent categories
-            if len(valid_activities) < PremiumFallbackService.MIN_RESULTS_THRESHOLD:
+            # Use threshold of 8 to ensure we have buffer for next filters
+            if len(valid_activities) < 8:
                 logging.warning(f"⚠️ PREMIUM SUBCATEGORY FILTER: Only {len(valid_activities)} activities found. Triggering CATEGORY FALLBACK...")
                 
                 # Get parent categories for the selected subcategories
