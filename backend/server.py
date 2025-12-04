@@ -5946,14 +5946,6 @@ JSON format:
                                     fallback_category = fallback_categories[category_index]
                                     image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
                                     logging.warning(f"   ⚠️ FALLBACK: {title[:40]}")
-                                
-                                if False:  # Disabled: old Pexels fallback
-                                    # No services available, diversified fallback
-                                    fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
-                                    category_index = i % len(fallback_categories)
-                                    fallback_category = fallback_categories[category_index]
-                                    image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
-                                    logging.warning(f"   ⚠️ FINAL FALLBACK: {title[:40]}")
                     
                     # Create activity object
                     activity = Activity(
