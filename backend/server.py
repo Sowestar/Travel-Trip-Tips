@@ -6025,6 +6025,111 @@ JSON format:
         }
     )
 
+@api_router.post("/validate-activities-images")
+async def validate_activities_images(request: Dict):
+    """
+    🎯 Endpoint dédié pour la validation stricte des images d'activités
+    
+    Utilise le pipeline complet :
+    - Recherche de plusieurs images candidates
+    - Validation stricte via Vision LLM (règles expert humain)
+    - Détection anti-doublons
+    - Remplacement automatique
+    
+    ⚠️ Attention : Peut prendre 1-2 minutes pour 6 activités
+    
+    Body: {
+        "activities": [
+            {
+                "id": "...",
+                "title": "...",
+                "description": "...",
+                "city": "...",
+                "country": "...",
+                "category": "...",
+                "image_url": "current_image_url"
+            },
+            ...
+        ]
+    }
+    
+    Returns: {
+        "activities": [...],  # Activités avec nouvelles images validées
+        "stats": {
+            "total": 6,
+            "replaced": 2,
+            "avg_score": 82.5,
+            "duplicates_fixed": 1
+        }
+    }
+    """
+    try:
+        activities_data = request.get('activities', [])
+        
+        if not activities_data:
+            raise HTTPException(status_code=400, detail="activities list is required")
+        
+        logging.info(f"\n🎯 VALIDATION STRICTE MANUELLE: {len(activities_data)} activités")
+        
+        # Préparer pour le pipeline
+        activities_for_validation = []
+        for activity in activities_data:
+            activities_for_validation.append({
+                'title': activity.get('title', ''),
+                'description': activity.get('description', ''),
+                'city': activity.get('city', ''),
+                'country': activity.get('country', ''),
+                'category': activity.get('category', 'general'),
+                'candidate_images': [{
+                    'url': activity.get('image_url', ''),
+                    'description': f"{activity.get('title', '')} in {activity.get('city', '')}, {activity.get('country', '')}"
+                }]
+            })
+        
+        # Appeler le pipeline complet
+        validated_activities = await get_validated_activity_images(activities_for_validation, max_retries=2)
+        
+        # Préparer la réponse
+        result_activities = []
+        replaced_count = 0
+        scores = []
+        
+        for i, validated in enumerate(validated_activities):
+            original = activities_data[i]
+            old_url = original.get('image_url', '')
+            new_url = validated['image_url']
+            
+            if old_url != new_url:
+                replaced_count += 1
+                
+            scores.append(validated['image_score'])
+            
+            result_activities.append({
+                **original,
+                'image_url': new_url,
+                'validation_score': validated['image_score'],
+                'was_replaced': old_url != new_url,
+                'validation_reason': validated['strict_validation']['reason']
+            })
+        
+        avg_score = sum(scores) / len(scores) if scores else 0
+        
+        return {
+            "activities": result_activities,
+            "stats": {
+                "total": len(result_activities),
+                "replaced": replaced_count,
+                "avg_score": round(avg_score, 1),
+                "high_quality": len([s for s in scores if s >= 85]),
+                "medium_quality": len([s for s in scores if 75 <= s < 85]),
+                "low_quality": len([s for s in scores if s < 75])
+            }
+        }
+        
+    except Exception as e:
+        logging.error(f"Erreur validation: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @api_router.get("/loading-intelligence")
 async def get_loading_intelligence(city: str, language: str = "fr"):
     """
