@@ -5609,6 +5609,47 @@ Generate {6 - len(activities)} additional activities for {request.destination}:
                 logging.error(f"❌ Fallback failed: {e}")
                 # Continuer avec ce qu'on a
         
+        # 🎯 VALIDATION STRICTE DES IMAGES (nouveau pipeline)
+        # Valider toutes les images selon les règles de l'expert humain
+        logging.info(f"\n🎯 VALIDATION STRICTE DES IMAGES: {len(activities)} activités")
+        
+        try:
+            # Préparer les données pour la validation
+            activities_for_validation = []
+            for activity in activities:
+                activities_for_validation.append({
+                    'title': activity.title,
+                    'description': activity.description,
+                    'city': activity.city,
+                    'country': activity.country,
+                    'category': activity.category,
+                    'candidate_images': [{
+                        'url': activity.image_url,
+                        'description': f"{activity.title} in {activity.city}, {activity.country}"
+                    }]
+                })
+            
+            # Appeler le pipeline de validation avec règles strictes
+            validated_activities = await get_validated_activity_images(activities_for_validation, max_retries=1)
+            
+            # Mettre à jour les URLs d'images des activités originales
+            for i, validated in enumerate(validated_activities):
+                if i < len(activities):
+                    old_url = activities[i].image_url
+                    new_url = validated['image_url']
+                    
+                    if old_url != new_url:
+                        logging.info(f"  🔄 Image remplacée pour: {activities[i].title[:40]}")
+                        logging.info(f"    Ancien score: {validated.get('image_score', 'N/A')}")
+                    
+                    activities[i].image_url = new_url
+            
+            logging.info(f"✅ Validation stricte terminée")
+            
+        except Exception as e:
+            logging.warning(f"⚠️ Erreur validation images: {e}")
+            # Continuer avec les images non validées en cas d'erreur
+        
         # 📊 Push analytics event
         await analytics_service.push_event(
             event_type="activity_search",
