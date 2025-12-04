@@ -16,7 +16,7 @@ from datetime import datetime
 import time
 
 class TTT3TranslationSmokeTest:
-    def __init__(self, base_url="https://smartload-system.preview.emergentagent.com"):
+    def __init__(self, base_url="https://smartimage-sys.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
