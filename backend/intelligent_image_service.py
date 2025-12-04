@@ -286,13 +286,15 @@ async def search_best_image(
     city: str,
     country: str,
     tags: List[str],
-    exclude_urls: List[str] = []
+    exclude_urls: List[str] = [],
+    use_cache: bool = True
 ) -> Dict:
     """
     Fonction principale : recherche la meilleure image
     
     Args:
         exclude_urls: Liste d'URLs à exclure (pour éviter doublons)
+        use_cache: Si True, utilise le cache (défaut: True)
     
     Returns: {
         'bestImage': str,
@@ -304,6 +306,22 @@ async def search_best_image(
     print(f"📌 Tags: {tags}")
     if exclude_urls:
         print(f"🚫 {len(exclude_urls)} URL(s) à exclure")
+    
+    # 💾 VÉRIFIER CACHE D'ABORD
+    if use_cache:
+        try:
+            from image_cache_service import get_cached_image, set_cached_image
+            
+            cached = await get_cached_image(title, city, country, tags)
+            if cached and cached['image_url'] not in exclude_urls:
+                print(f"  ✅ Image depuis cache ({cached['source']})")
+                return {
+                    'bestImage': cached['image_url'],
+                    'alternatives': [],
+                    'metadata': {**cached['metadata'], 'from_cache': True}
+                }
+        except Exception as e:
+            print(f"  ⚠️ Erreur cache (ignorée): {e}")
     
     # Générer requêtes
     queries = generate_search_queries(title, city, country, tags)
