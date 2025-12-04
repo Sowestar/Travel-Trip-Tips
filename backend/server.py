@@ -5161,7 +5161,7 @@ JSON format:
                     else:
                         logging.warning(f"⚠️ DUPLICATE image result skipped for '{activity_data['title'][:40]}'")
                     
-                    # 💾 NOUVELLE LOGIQUE : Uploader vers Cloudinary + Mettre en cache
+                    # 💾 CLOUDINARY SYNCHRONE : Upload IMMÉDIAT et remplacement URL
                     if activity_info.get('needs_cloudinary_upload'):
                         # Upload vers Cloudinary en arrière-plan
                         try:
