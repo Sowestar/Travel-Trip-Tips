@@ -42,8 +42,40 @@ class ImageCandidate:
     
     @property
     def total_confidence(self) -> float:
-        """Score de confiance total (moyenne pondérée)"""
-        return (self.confidence_geographic * 0.6) + (self.confidence_thematic * 0.4)
+        """Score de confiance total (moyenne pondérée) + règles métier"""
+        base_score = (self.confidence_geographic * 0.6) + (self.confidence_thematic * 0.4)
+        
+        # 🎯 RÈGLES MÉTIER pour améliorer la qualité sans LLM
+        quality_penalty = 0
+        desc_lower = (self.description or "").lower()
+        
+        # Pénalités
+        if any(word in desc_lower for word in ["robot", "ai generated", "artificial", "digital art", "illustration", "cgi", "3d render"]):
+            quality_penalty += 30  # -30% pour images IA/robots
+        
+        if any(word in desc_lower for word in ["portrait", "selfie", "face", "person", "people", "crowd"]) and len(desc_lower.split()) < 15:
+            quality_penalty += 20  # -20% pour portraits/gens en gros plan
+        
+        if any(word in desc_lower for word in ["text", "sign", "poster", "banner", "advertisement"]):
+            quality_penalty += 15  # -15% pour images avec texte
+        
+        if any(word in desc_lower for word in ["illustration", "drawing", "sketch", "cartoon", "painting"]) and "museum" not in desc_lower:
+            quality_penalty += 25  # -25% pour dessins/illustrations (sauf musées)
+        
+        # Bonus
+        quality_bonus = 0
+        if any(word in desc_lower for word in ["landscape", "architecture", "building", "monument", "panorama", "aerial", "view"]):
+            quality_bonus += 10  # +10% pour paysages/architecture
+        
+        if any(word in desc_lower for word in ["market", "bazaar", "souk", "street", "traditional", "authentic"]):
+            quality_bonus += 10  # +10% pour marchés/authenticité
+        
+        if any(word in desc_lower for word in ["unesco", "heritage", "historic", "ancient"]):
+            quality_bonus += 15  # +15% pour patrimoine UNESCO/historique
+        
+        # Application des ajustements
+        final_score = base_score - quality_penalty + quality_bonus
+        return max(0, min(100, final_score))  # Clamp entre 0-100
 
 
 class GeographicValidator:
