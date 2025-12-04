@@ -474,6 +474,7 @@ class MultiImageEngine:
                                 diversity_index: int = 0) -> Dict:
         """
         Recherche la meilleure image selon l'algorithme multi-API
+        AVEC SÉLECTION GUIDÉE PAR LLM (prompt strict)
         
         Args:
             city: Ville de l'activité
@@ -487,15 +488,17 @@ class MultiImageEngine:
         """
         logger.info(f"🎯 Multi-API Image Search #{diversity_index}: {activity_title[:50]} in {city}")
         
+        # Collecter TOUTES les candidates de toutes les APIs
+        all_candidates = []
+        
         # Étape 1 : Essayer Unsplash avec diversité
         logger.info("   🔷 Step 1: Trying UNSPLASH (esthétique)")
         unsplash_result = await self._search_unsplash(
             city, country, activity_title, activity_category, diversity_index
         )
         
-        if unsplash_result and unsplash_result.total_confidence >= 70:
-            logger.info(f"   ✅ UNSPLASH selected (confidence: {unsplash_result.total_confidence:.1f})")
-            return self._format_result(unsplash_result, city)
+        if unsplash_result:
+            all_candidates.append(unsplash_result)
         
         # Étape 2 : Essayer Pexels avec diversité
         logger.info("   🔷 Step 2: Trying PEXELS (fallback beauté)")
@@ -503,21 +506,63 @@ class MultiImageEngine:
             city, country, activity_title, activity_category, diversity_index
         )
         
-        if pexels_result and pexels_result.total_confidence >= 60:
-            logger.info(f"   ✅ PEXELS selected (confidence: {pexels_result.total_confidence:.1f})")
-            return self._format_result(pexels_result, city)
+        if pexels_result:
+            all_candidates.append(pexels_result)
         
         # Étape 3 : Fallback Wikimedia (AMÉLIORÉ avec géolocalisation exacte)
         logger.info("   🔷 Step 3: Trying WIKIMEDIA (précision géographique maximale)")
         wikimedia_result = await self._search_wikimedia(city, activity_title)
         
         if wikimedia_result:
-            logger.info(f"   ✅ WIKIMEDIA selected (confidence: {wikimedia_result.total_confidence:.1f})")
-            return self._format_result(wikimedia_result, city)
+            all_candidates.append(wikimedia_result)
         
-        # Aucune image valide trouvée
-        logger.error(f"   ❌ NO VALID IMAGE found for {activity_title}")
-        return self._format_error(city, activity_title)
+        # Si aucune candidate, retourner erreur
+        if not all_candidates:
+            logger.error(f"   ❌ NO IMAGES found for {activity_title}")
+            return self._format_error(city, activity_title)
+        
+        # 🎯 ÉTAPE CRITIQUE : Sélection guidée par LLM avec prompt strict
+        logger.info(f"   🤖 LLM selection among {len(all_candidates)} candidates...")
+        
+        # Préparer les candidates pour le LLM
+        candidates_for_llm = []
+        for candidate in all_candidates:
+            candidates_for_llm.append({
+                'url': candidate.url,
+                'description': candidate.description,
+                'photographer': candidate.photographer,
+                'source': candidate.api_source
+            })
+        
+        # Appeler la sélection guidée par LLM
+        llm_selection = await llm_guided_selection(
+            activity_title=activity_title,
+            city=city,
+            country=country,
+            category=activity_category,
+            candidate_images=candidates_for_llm
+        )
+        
+        # Si le LLM a choisi une image, l'utiliser
+        if llm_selection and llm_selection.get('selected_url'):
+            selected_url = llm_selection['selected_url']
+            
+            # Retrouver la candidate correspondante
+            selected_candidate = next(
+                (c for c in all_candidates if c.url == selected_url),
+                all_candidates[0]  # Fallback sur la première
+            )
+            
+            logger.info(f"   ✅ LLM SELECTED from {selected_candidate.api_source.upper()}")
+            logger.info(f"   📝 Justification: {llm_selection.get('justification', 'N/A')}")
+            
+            return self._format_result(selected_candidate, city, llm_justification=llm_selection.get('justification'))
+        
+        # Fallback : utiliser la meilleure selon le scoring basique
+        logger.warning(f"   ⚠️ LLM did not select any image, using best confidence score")
+        best_candidate = max(all_candidates, key=lambda c: c.total_confidence)
+        logger.info(f"   ✅ FALLBACK to {best_candidate.api_source.upper()} (confidence: {best_candidate.total_confidence:.1f})")
+        return self._format_result(best_candidate, city)
     
     async def _search_unsplash(self, city: str, country: str, 
                               activity_title: str, category: str, 
