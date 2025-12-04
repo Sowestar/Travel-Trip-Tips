@@ -267,7 +267,8 @@ const LoadingScreen = ({
           className="absolute inset-0"
           style={{
             opacity: 1, // Toujours visible, même pendant le chargement
-            transition: 'opacity 0.3s ease'
+            transition: 'opacity 0.3s ease',
+            backgroundColor: '#1a1a2e' // Fond sombre pour éviter flash blanc
           }}
         >
           <video
