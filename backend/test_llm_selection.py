@@ -85,22 +85,30 @@ Tu dois te comporter comme un expert humain qui connaît parfaitement la destina
 Réponds UNIQUEMENT le JSON, rien d'autre."""
 
     try:
-        print("📝 Création du chat LLM...")
-        import uuid
-        llm_chat = LlmChat(
-            session_id=str(uuid.uuid4()),
-            system_message="Tu es un expert en sélection d'images touristiques.",
-            api_key=EMERGENT_LLM_KEY
-        )
-        print("✅ Chat créé")
+        print("📝 Initialisation client Groq...")
+        client = Groq(api_key=GROQ_API_KEY)
+        print("✅ Client créé")
         
-        print("\n📤 Envoi du message...")
-        message = UserMessage(text=prompt)
+        print("\n📤 Envoi du message à Groq (llama-3.3-70b-versatile)...")
         
-        # Test 1 : Méthode avec_model
-        print("Méthode 1 : with_model + with_params + send_message")
         try:
-            response = await llm_chat.with_model("openai", "gpt-4o").with_params(temperature=0.1).send_message(message)
+            completion = client.chat.completions.create(
+                model="llama-3.3-70b-versatile",
+                messages=[
+                    {
+                        "role": "system",
+                        "content": "Tu es un expert en sélection d'images touristiques."
+                    },
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ],
+                temperature=0.1,
+                max_tokens=500
+            )
+            
+            response = completion.choices[0].message.content
             print(f"✅ Réponse reçue: {response[:200]}...")
             
             # Parser la réponse
@@ -113,43 +121,19 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
                 print(f"  - Image sélectionnée: {result.get('selected_image_index')}")
                 print(f"  - Justification: {result.get('justification')}")
                 print(f"  - Confiance: {result.get('confidence')}%")
+                
+                if result.get('selected_image_index'):
+                    idx = result['selected_image_index'] - 1
+                    if 0 <= idx < len(candidate_images):
+                        print(f"\n🎯 Image choisie:")
+                        print(f"  - URL: {candidate_images[idx]['url']}")
+                        print(f"  - Description: {candidate_images[idx]['description']}")
             else:
                 print(f"⚠️ Pas de JSON trouvé dans la réponse")
+                print(f"Réponse complète: {response}")
         
         except Exception as e:
-            print(f"❌ Erreur méthode 1: {e}")
-            import traceback
-            print(traceback.format_exc())
-        
-        # Test 2 : Méthode alternative (si disponible)
-        print("\n\nMéthode 2 : Appel direct OpenAI SDK")
-        try:
-            from openai import OpenAI
-            client = OpenAI(api_key=EMERGENT_LLM_KEY)
-            
-            completion = client.chat.completions.create(
-                model="gpt-4o",
-                messages=[
-                    {"role": "system", "content": "Tu es un expert en sélection d'images touristiques."},
-                    {"role": "user", "content": prompt}
-                ],
-                temperature=0.1
-            )
-            
-            response = completion.choices[0].message.content
-            print(f"✅ Réponse OpenAI directe: {response[:200]}...")
-            
-            # Parser
-            json_match = re.search(r'\{.*\}', response, re.DOTALL)
-            if json_match:
-                result = json.loads(json_match.group())
-                print(f"\n📊 Résultat parsé:")
-                print(f"  - Image sélectionnée: {result.get('selected_image_index')}")
-                print(f"  - Justification: {result.get('justification')}")
-                print(f"  - Confiance: {result.get('confidence')}%")
-        
-        except Exception as e:
-            print(f"❌ Erreur méthode 2: {e}")
+            print(f"❌ Erreur Groq: {e}")
             import traceback
             print(traceback.format_exc())
     
