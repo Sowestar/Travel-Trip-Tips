@@ -5206,19 +5206,8 @@ JSON format:
                                 image_result
                             )
                         
-                        # Log immédiat
-                        if activity_info.get('from_multi_engine'):
-                            source = f"MULTI-ENGINE ({activity_info.get('api_used', 'unknown').upper()})"
-                            confidence = activity_info.get('confidence', 0)
-                            logging.info(f"✅ {source} (confidence: {confidence}%, uploading to Cloudinary...) "
-                                       f"for '{activity_data['title'][:40]}'")
-                        elif activity_info.get('from_pexels'):
-                            logging.info(f"✅ PEXELS (uploading to Cloudinary...) for '{activity_data['title'][:40]}'")
-                        else:
-                            logging.info(f"✅ UNSPLASH (uploading to Cloudinary...) for '{activity_data['title'][:40]}'")
-                    
                     elif activity_info.get('from_cloudinary'):
-                        logging.info(f"✅ FROM CLOUDINARY for '{activity_data['title'][:40]}'")
+                        logging.info(f"✅ FROM CLOUDINARY CACHE for '{activity_data['title'][:40]}'")
                     elif activity_info.get('from_cache'):
                         logging.info(f"✅ FROM CACHE for '{activity_data['title'][:40]}'")
                 
