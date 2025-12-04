@@ -363,23 +363,31 @@ Tu dois te comporter comme un expert humain qui connaît parfaitement la destina
 Réponds UNIQUEMENT le JSON, rien d'autre."""
 
     try:
-        import uuid
-        llm_chat = LlmChat(
-            session_id=str(uuid.uuid4()),
-            system_message="Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain.",
-            api_key=EMERGENT_LLM_KEY
+        from groq import Groq
+        
+        # Utiliser Groq pour la sélection LLM
+        client = Groq(api_key=GROQ_API_KEY)
+        
+        # Appel Groq avec llama-3.3-70b-versatile (rapide et gratuit)
+        completion = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[
+                {
+                    "role": "system",
+                    "content": "Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain."
+                },
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ],
+            temperature=0.1,
+            max_tokens=500
         )
         
-        # Créer le message texte uniquement
-        # Note : Utiliser les descriptions textuelles plutôt que les images visuelles
-        # pour des raisons de performance et de simplicité
-        message = UserMessage(text=prompt)
-        
-        # send_message retourne une coroutine, on doit l'await
-        response = await llm_chat.with_model("openai", "gpt-4o").with_params(temperature=0.1).send_message(message)
+        response_text = completion.choices[0].message.content
         
         # Parser JSON
-        response_text = response.get('content', '')
         json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
         
         if json_match:
