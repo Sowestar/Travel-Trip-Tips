@@ -3423,7 +3423,7 @@ const ResultsPage = () => {
     // 🔍 SOLUTION ROBUSTE: Vérifier localStorage AVANT tout
     // Car le composant se démonte complètement lors de la navigation
     const cachedActivitiesStr = localStorage.getItem('cached_activities');
-    const cacheTimestamp = localStorage.getItem('activities_cache_timestamp');
+    const cacheTimestamp = localStorage.getItem('cache_timestamp'); // ← FIX: Utiliser le bon nom
     const forceRefresh = location.state?.forceRefresh || false;
     const forceLoading = localStorage.getItem('force_loading_intelligence');
     
