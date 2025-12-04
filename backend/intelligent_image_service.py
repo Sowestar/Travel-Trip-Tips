@@ -501,7 +501,7 @@ async def search_best_image(
                 print(f"  ✅ Bonne image trouvée (score >= 80)")
                 break
     
-    # Trier par score
+    # Trier par score basique
     all_images.sort(key=lambda x: x['score'], reverse=True)
     
     if not all_images:
@@ -512,22 +512,65 @@ async def search_best_image(
             'metadata': {'searched_queries': [q[0] for q in queries[:5]]}
         }
     
-    # Top résultats
-    best = all_images[0]
+    # 🎯 ÉTAPE CRITIQUE : Sélection guidée par LLM avec prompt strict
+    # Prendre les 8 meilleures images selon le scoring basique
+    top_candidates = all_images[:8]
+    
+    print(f"\n🤖 Appel LLM pour sélection stricte parmi {len(top_candidates)} candidates...")
+    
+    # Déterminer la catégorie à partir des tags
+    category = tags[0] if tags else 'general'
+    
+    llm_selection = await llm_guided_selection(
+        activity_title=title,
+        city=city,
+        country=country,
+        category=category,
+        candidate_images=top_candidates
+    )
+    
+    # Si le LLM a choisi une image, l'utiliser
+    if llm_selection and llm_selection.get('selected_url'):
+        best_url = llm_selection['selected_url']
+        
+        # Retrouver l'image complète dans all_images
+        best = next((img for img in all_images if img['url'] == best_url), all_images[0])
+        
+        print(f"  ✅ Image sélectionnée par LLM: {best['url'][:60]}...")
+        print(f"  📝 {llm_selection.get('justification', '')}")
+        
+        result_metadata = {
+            'score': best.get('score', 0),
+            'llm_confidence': llm_selection.get('confidence', 0),
+            'llm_justification': llm_selection.get('justification', ''),
+            'source': best['source'],
+            'photographer': best['photographer'],
+            'color': best.get('color'),
+            'description': best.get('description'),
+            'searched_queries': [q[0] for q in queries[:5]],
+            'from_cache': False,
+            'selected_by_llm': True
+        }
+    else:
+        # Fallback : utiliser le meilleur selon le scoring basique
+        print(f"  ⚠️ LLM n'a pas trouvé d'image appropriée, fallback sur scoring basique")
+        best = all_images[0]
+        
+        result_metadata = {
+            'score': best['score'],
+            'source': best['source'],
+            'photographer': best['photographer'],
+            'color': best.get('color'),
+            'description': best.get('description'),
+            'searched_queries': [q[0] for q in queries[:5]],
+            'from_cache': False,
+            'selected_by_llm': False
+        }
+    
     alternatives = [img['url'] for img in all_images[1:4]]
     
-    print(f"  ✅ Meilleure image: {best['url']} (score: {best['score']})")
+    print(f"  ✅ Meilleure image finale: {best['url'][:60]}...")
     print(f"  📸 Source: {best['source']}, par {best['photographer']}")
-    
-    result_metadata = {
-        'score': best['score'],
-        'source': best['source'],
-        'photographer': best['photographer'],
-        'color': best.get('color'),
-        'description': best.get('description'),
-        'searched_queries': [q[0] for q in queries[:5]],
-        'from_cache': False
-    }
     
     # 💾 SAUVEGARDER EN CACHE
     if use_cache:
