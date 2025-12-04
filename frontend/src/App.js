@@ -3435,6 +3435,37 @@ const ResultsPage = () => {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   useEffect(() => {
+    // 🔙 CHECK BACK NAVIGATION: Si on revient via bouton retour, ne PAS recharger
+    const isReturningFromDetail = localStorage.getItem('returning_from_detail') === 'true';
+    
+    if (isReturningFromDetail) {
+      console.log('🔙 Retour depuis page détail → Restauration cache immédiate');
+      localStorage.removeItem('returning_from_detail');
+      
+      // Restaurer les activités depuis le cache
+      const cachedActivities = localStorage.getItem('cached_activities');
+      if (cachedActivities) {
+        try {
+          const parsed = JSON.parse(cachedActivities);
+          activities.current = parsed;
+          setDisplayedActivities(parsed);
+          setLoading(false);
+          console.log('✅ Cache restauré:', parsed.length, 'activités');
+        } catch (e) {
+          console.error('❌ Erreur parsing cache:', e);
+        }
+      }
+      
+      // Charger quand même les données utilisateur
+      loadFavorites();
+      loadAiRecommendations();
+      checkPremiumStatus();
+      if (userSession) {
+        loadUserStatus();
+      }
+      return; // Ne PAS appeler loadActivities()
+    }
+    
     // Check if we need to auto-start generation (coming from Simple Filter)
     const forceLoading = localStorage.getItem('force_loading_intelligence');
     const forceRefresh = location.state?.forceRefresh || false;
