@@ -323,7 +323,11 @@ const ActivityDetailPagePremium = () => {
         <div className="error-box-premium">
           <h2>{tKey(t, i18n, 'error', { fr: 'Erreur', en: 'Error', es: 'Error', de: 'Fehler' })}</h2>
           <p>{error || 'Activity not found'}</p>
-          <button className="btn-back-premium" onClick={() => navigate(-1)}>
+          <button className="btn-back-premium" onClick={() => {
+            // Marquer qu'on revient de la page de détail via sessionStorage
+            sessionStorage.setItem('returning_from_detail', 'true');
+            navigate(-1);
+          }}>
             <ArrowLeft className="icon" />
             {tKey(t, i18n, 'back', { fr: 'Retour', en: 'Back', es: 'Volver', de: 'Zurück' })}
           </button>
