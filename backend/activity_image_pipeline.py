@@ -225,8 +225,7 @@ async def get_single_validated_image(
             title=activity_title,
             city=city,
             country=country,
-            tags=[category],
-            diversity_index=attempt
+            tags=[category]
         )
         
         if result.get('bestImage'):
