@@ -113,6 +113,7 @@
 ### Fichiers modifiés:
 - `/app/frontend/src/App.js`
 - `/app/frontend/src/pages/ActivityDetailPage.jsx`
+- `/app/frontend/src/pages/ActivityDetailPagePremium.jsx` ⚠️ **Bug critique découvert et corrigé**
 - `/app/frontend/src/components/ui/LoadingScreen.jsx`
 - `/app/backend/server.py`
 
