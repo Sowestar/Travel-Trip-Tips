@@ -372,7 +372,7 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
         from groq import Groq
         
         # Utiliser Groq pour la sélection LLM
-        client = Groq(api_key=GROQ_API_KEY)
+        client = Groq(api_key=groq_key)
         
         # Appel Groq avec llama-3.3-70b-versatile (rapide et gratuit)
         completion = client.chat.completions.create(
