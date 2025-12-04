@@ -284,6 +284,140 @@ def score_image(
     return min(score, 100)
 
 
+async def llm_guided_selection(
+    activity_title: str,
+    city: str,
+    country: str,
+    category: str,
+    candidate_images: List[Dict]
+) -> Optional[Dict]:
+    """
+    🎯 Sélection guidée par LLM avec prompt strict
+    
+    Un expert LLM choisit LA meilleure image parmi les candidates,
+    en se comportant comme un humain qui connaît parfaitement la destination.
+    
+    Args:
+        candidate_images: [{'url': str, 'description': str, 'photographer': str, 'source': str}, ...]
+    
+    Returns: {
+        'selected_url': str,
+        'justification': str,
+        'confidence': int (0-100)
+    } ou None si aucune image appropriée
+    """
+    if not candidate_images:
+        return None
+    
+    print(f"\n🤖 Sélection guidée par LLM pour: {activity_title}")
+    
+    # Construire la liste des images candidates
+    images_list = []
+    for i, img in enumerate(candidate_images[:10]):  # Max 10 candidates
+        images_list.append(f"""
+Image {i+1}:
+- URL: {img['url']}
+- Description: {img.get('description', 'Aucune description')}
+- Photographe: {img.get('photographer', 'Inconnu')}
+- Source: {img.get('source', 'Unknown')}
+""")
+    
+    prompt = f"""Tu dois choisir la meilleure photo possible pour cette activité touristique.
+Tu dois te comporter comme un expert humain qui connaît parfaitement la destination.
+
+**ACTIVITÉ :**
+- Titre : {activity_title}
+- Lieu : {city}, {country}
+- Catégorie : {category}
+
+**IMAGES CANDIDATES :**
+{''.join(images_list)}
+
+**CRITÈRES OBLIGATOIRES :**
+1. L'image doit représenter précisément le lieu ou l'activité.
+2. Elle doit être reconnaissable immédiatement par un voyageur humain.
+3. Elle doit provenir d'Unsplash ou Pexels (déjà le cas).
+4. Aucune photo générique ou hors sujet n'est acceptable.
+5. Aucune photo d'intérieur si l'activité est extérieure, et inversement.
+6. Pas de portraits, pas de personnes en gros plan.
+7. L'image doit être exactement celle qu'un humain choisirait pour illustrer l'activité.
+
+**INSTRUCTIONS :**
+- Analyse chaque image attentivement
+- Élimine celles qui ne correspondent pas aux critères
+- Choisis LA MEILLEURE image restante
+- Si AUCUNE image n'est appropriée, retourne null pour selected_image_index
+
+**RÉPONDS AU FORMAT JSON STRICT :**
+{{
+  "selected_image_index": <1-{len(images_list)} ou null si aucune appropriée>,
+  "justification": "Pourquoi cette image correspond exactement à l'activité (max 2 phrases)",
+  "confidence": <0-100, score de confiance>
+}}
+
+Réponds UNIQUEMENT le JSON, rien d'autre."""
+
+    try:
+        import uuid
+        llm_chat = LlmChat(
+            session_id=str(uuid.uuid4()),
+            system_message="Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain.",
+            api_key=EMERGENT_LLM_KEY
+        )
+        
+        # Créer le message avec toutes les images
+        content_parts = [{"type": "text", "text": prompt}]
+        
+        # Ajouter les images pour que le LLM puisse les voir
+        for img in candidate_images[:10]:
+            content_parts.append({
+                "type": "image_url",
+                "image_url": {"url": img['url']}
+            })
+        
+        message = UserMessage(content=content_parts)
+        
+        response = await llm_chat.send_message_async(
+            message,
+            model="gpt-4o",
+            temperature=0.1  # Très bas pour cohérence
+        )
+        
+        # Parser JSON
+        response_text = response.get('content', '')
+        json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
+        
+        if json_match:
+            result = json.loads(json_match.group())
+            
+            selected_idx = result.get('selected_image_index')
+            
+            if selected_idx is None or selected_idx < 1 or selected_idx > len(candidate_images):
+                print(f"  ❌ LLM: Aucune image appropriée trouvée")
+                return None
+            
+            # Index 1-based dans le prompt, convertir en 0-based
+            selected_img = candidate_images[selected_idx - 1]
+            
+            print(f"  ✅ LLM a choisi l'image {selected_idx}/{len(candidate_images)}")
+            print(f"  📝 Justification: {result.get('justification', 'N/A')}")
+            print(f"  🎯 Confiance: {result.get('confidence', 0)}%")
+            
+            return {
+                'selected_url': selected_img['url'],
+                'justification': result.get('justification', ''),
+                'confidence': result.get('confidence', 0),
+                'metadata': selected_img
+            }
+        else:
+            print(f"  ⚠️ Erreur parsing réponse LLM: {response_text[:200]}")
+            return None
+    
+    except Exception as e:
+        print(f"  ❌ Erreur LLM: {e}")
+        return None
+
+
 async def search_best_image(
     title: str,
     city: str,
