@@ -140,17 +140,18 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
             api_key=EMERGENT_LLM_KEY
         )
         
-        # Message avec toutes les images
-        content = [{"type": "text", "text": prompt}]
+        # Message avec toutes les images (format multimodal)
+        content_parts = [{"type": "text", "text": prompt}]
         
         # Ajouter chaque image candidate
         for img in candidate_images:
-            content.append({
+            content_parts.append({
                 "type": "image_url",
                 "image_url": {"url": img['url']}
             })
         
-        message = UserMessage(content=content)
+        # Créer UserMessage avec content comme liste
+        message = UserMessage(content=content_parts)
         
         response = await llm_chat.send_message_async(
             message,
