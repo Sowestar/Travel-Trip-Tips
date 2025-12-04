@@ -398,7 +398,7 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
             selected_idx = result.get('selected_image_index')
             
             if selected_idx is None or selected_idx < 1 or selected_idx > len(candidate_images):
-                print(f"  ❌ LLM: Aucune image appropriée trouvée")
+                print("  ❌ LLM: Aucune image appropriée trouvée")
                 return None
             
             # Index 1-based dans le prompt, convertir en 0-based
@@ -503,7 +503,7 @@ async def search_best_image(
             
             # Si on a déjà de bons résultats (score > 80), stop
             if any(img['score'] >= 80 for img in all_images):
-                print(f"  ✅ Bonne image trouvée (score >= 80)")
+                print("  ✅ Bonne image trouvée (score >= 80)")
                 break
     
     # Trier par score basique
@@ -558,7 +558,7 @@ async def search_best_image(
         }
     else:
         # Fallback : utiliser le meilleur selon le scoring basique
-        print(f"  ⚠️ LLM n'a pas trouvé d'image appropriée, fallback sur scoring basique")
+        print("  ⚠️ LLM n'a pas trouvé d'image appropriée, fallback sur scoring basique")
         best = all_images[0]
         
         result_metadata = {
@@ -634,7 +634,7 @@ async def search_diverse_images_batch(
             
             print(f"  ✅ Image assignée: {image_result['bestImage'][:60]}...")
         else:
-            print(f"  ⚠️ Aucune image trouvée")
+            print("  ⚠️ Aucune image trouvée")
             activity['image_url'] = None
         
         results.append(activity)
