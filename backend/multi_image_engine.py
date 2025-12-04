@@ -590,9 +590,45 @@ class MultiImageEngine:
             
             return self._format_result(selected_candidate, city, llm_justification=llm_selection.get('justification'))
         
-        # Fallback : utiliser la meilleure selon le scoring basique
+        # Fallback : utiliser la meilleure selon le scoring basique + vision validation
         logger.warning("   ⚠️ LLM did not select any image, using best confidence score")
         best_candidate = max(all_candidates, key=lambda c: c.total_confidence)
+        
+        # 🔍 VALIDATION VISION ULTRA-STRICTE (si activé)
+        try:
+            from vision_validator_strict import validate_image_with_vision
+            
+            logger.info(f"   🔍 Vision validation: {activity_title}")
+            vision_result = await validate_image_with_vision(
+                image_url=best_candidate.url,
+                activity_name=activity_title,
+                city=city,
+                country=country,
+                aliases=[]
+            )
+            
+            if vision_result['accept']:
+                logger.info(f"   ✅ VISION VALIDATED (score: {vision_result['final_score']})")
+                logger.info(f"   📦 Objects detected: {vision_result.get('detected_objects', [])}")
+            else:
+                logger.warning(f"   ❌ VISION REJECTED: {vision_result['reason']}")
+                logger.warning(f"   📦 Objects: {vision_result.get('detected_objects', [])} (expected objects not found)")
+                # Chercher une autre candidate
+                for candidate in sorted(all_candidates, key=lambda c: c.total_confidence, reverse=True)[1:]:
+                    vision_result = await validate_image_with_vision(
+                        image_url=candidate.url,
+                        activity_name=activity_title,
+                        city=city,
+                        country=country,
+                        aliases=[]
+                    )
+                    if vision_result['accept']:
+                        best_candidate = candidate
+                        logger.info(f"   ✅ Alternative image VALIDATED (score: {vision_result['final_score']})")
+                        break
+        except Exception as e:
+            logger.warning(f"   ⚠️ Vision validation error: {e}")
+        
         logger.info(f"   ✅ FALLBACK to {best_candidate.api_source.upper()} (confidence: {best_candidate.total_confidence:.1f})")
         return self._format_result(best_candidate, city)
     
