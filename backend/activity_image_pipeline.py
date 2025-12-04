@@ -144,8 +144,7 @@ async def get_validated_activity_images(
                     city=activity.get('city', ''),
                     country=activity.get('country', ''),
                     tags=[activity.get('category', 'general')],
-                    exclude_urls=list(used_urls),
-                    diversity_index=retry + 10  # Offset pour éviter les mêmes résultats
+                    exclude_urls=list(used_urls)
                 )
                 
                 if result.get('bestImage') and result['bestImage'] not in used_urls:
