@@ -278,8 +278,8 @@ const ActivityDetailPage = () => {
       {/* Top action bar (back + share) */}
       <div className="top-bar">
         <button className="icon-btn" onClick={() => {
-          // Marquer qu'on revient de la page de détail via localStorage
-          localStorage.setItem('returning_from_detail', 'true');
+          // Marquer qu'on revient de la page de détail via sessionStorage
+          sessionStorage.setItem('returning_from_detail', 'true');
           navigate(-1);
         }} aria-label="Back">
           <ArrowLeft className="icon" />
