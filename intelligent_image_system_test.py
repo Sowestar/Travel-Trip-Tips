@@ -68,11 +68,14 @@ class IntelligentImageSystemTests:
             generate_payload = {
                 "destination": "Paris, France",
                 "search_type": "simple",
-                "interests": ["culture", "gastronomie"],
-                "user_session": test_session,
-                "travelers_count": 2,
-                "has_children": False,
-                "transport_mode": "transit"
+                "profile": {
+                    "user_session": test_session,
+                    "travelers_count": 2,
+                    "has_children": False,
+                    "interests": ["culture", "gastronomie"],
+                    "language": "fr",
+                    "transport_mode": "transit"
+                }
             }
             
             response = await self.client.post(
