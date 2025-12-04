@@ -5916,13 +5916,6 @@ JSON format:
                                         category_index = i % len(fallback_categories)
                                         fallback_category = fallback_categories[category_index]
                                         image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
-                                            logging.warning(f"   ⚠️ FALLBACK: {title[:40]}")
-                                    else:
-                                        # No Pexels, use diversified fallback
-                                        fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
-                                        category_index = i % len(fallback_categories)
-                                        fallback_category = fallback_categories[category_index]
-                                        image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
                                         logging.warning(f"   ⚠️ FALLBACK: {title[:40]}")
                             else:
                                 # No multi-engine, use intelligent pipeline
