@@ -316,6 +316,12 @@ async def llm_guided_selection(
     import logging
     logging.info(f"\n🤖 Sélection guidée par LLM pour: {activity_title}")
     
+    # Charger la clé API à chaque appel (au cas où elle change)
+    groq_key = os.getenv('GROQ_API_KEY', '')
+    if not groq_key:
+        logging.error("  ❌ GROQ_API_KEY not set")
+        return None
+    
     # Construire la liste des images candidates
     images_list = []
     for i, img in enumerate(candidate_images[:10]):  # Max 10 candidates
