@@ -553,33 +553,30 @@ class MultiImageEngine:
             logger.error(f"   ❌ NO IMAGES found for {activity_title}")
             return self._format_error(city, activity_title)
         
-        # 🎯 ÉTAPE LLM : TEMPORAIREMENT DÉSACTIVÉE (problème authentification)
-        # logger.info(f"   🤖 LLM selection among {len(all_candidates)} candidates...")
+        # 🎯 ÉTAPE CRITIQUE : Sélection guidée par LLM avec Groq
+        logger.info(f"   🤖 LLM selection among {len(all_candidates)} candidates...")
         
-        # TODO: Réactiver après résolution du problème d'authentification emergentintegrations
-        llm_selection = None  # Désactivé temporairement
+        # Préparer les candidates pour le LLM
+        candidates_for_llm = []
+        for candidate in all_candidates:
+            candidates_for_llm.append({
+                'url': candidate.url,
+                'description': candidate.description,
+                'photographer': candidate.photographer,
+                'source': candidate.api_source
+            })
         
-        # Préparer les candidates pour le LLM (code conservé pour réactivation future)
-        # candidates_for_llm = []
-        # for candidate in all_candidates:
-        #     candidates_for_llm.append({
-        #         'url': candidate.url,
-        #         'description': candidate.description,
-        #         'photographer': candidate.photographer,
-        #         'source': candidate.api_source
-        #     })
-        
-        # # Appeler la sélection guidée par LLM
-        # llm_selection = await llm_guided_selection(
-        #     activity_title=activity_title,
-        #     city=city,
-        #     country=country,
-        #     category=activity_category,
-        #     candidate_images=candidates_for_llm
-        # )
+        # Appeler la sélection guidée par LLM (Groq)
+        llm_selection = await llm_guided_selection(
+            activity_title=activity_title,
+            city=city,
+            country=country,
+            category=activity_category,
+            candidate_images=candidates_for_llm
+        )
         
         # Si le LLM a choisi une image, l'utiliser
-        if False and llm_selection and llm_selection.get('selected_url'):  # Désactivé
+        if llm_selection and llm_selection.get('selected_url'):
             selected_url = llm_selection['selected_url']
             
             # Retrouver la candidate correspondante
