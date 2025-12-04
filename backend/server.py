@@ -5545,6 +5545,11 @@ Generate {6 - len(activities)} additional activities for {request.destination}:
                 fallback_data = json.loads(fallback_text)
                 additional_activities = fallback_data.get("activities", [])
                 
+                # Extraire ville et pays pour les activités additionnelles
+                city_parts = request.destination.split(",")
+                city_name = city_parts[0].strip()
+                country_name = city_parts[1].strip() if len(city_parts) > 1 else ""
+                
                 # Traiter les activités supplémentaires
                 for activity_data in additional_activities:
                     if len(activities) >= 6:
