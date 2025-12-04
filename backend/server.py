@@ -4929,8 +4929,8 @@ JSON format:
                     
                     if matches_parent:
                         valid_activities.append(act_info)
-                        # Stop if we have enough activities
-                        if len(valid_activities) >= 6:
+                        # Stop if we have enough activities (aim for 8 to have buffer)
+                        if len(valid_activities) >= 8:
                             break
                 
                 logging.info(f"🎯 After CATEGORY FALLBACK: {len(valid_activities)} activities (added {len(valid_activities) - len(filtered_activities)} from parent categories)")
