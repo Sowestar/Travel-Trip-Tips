@@ -245,7 +245,7 @@ const LoadingScreen = ({
     <div 
       className="fixed inset-0 z-50 flex items-center justify-center"
       style={{
-        backgroundColor: loadingState === 'video' ? '#1a1a2e' : currentImage.color || '#1a1a2e',
+        backgroundColor: currentImage.color || '#1a1a2e',
         transition: 'background-color 0.5s ease'
       }}
     >
@@ -254,7 +254,7 @@ const LoadingScreen = ({
         <div 
           className="absolute inset-0"
           style={{
-            opacity: videoReady ? 1 : 0,
+            opacity: 1, // Toujours visible, même pendant le chargement
             transition: 'opacity 0.3s ease'
           }}
         >
@@ -263,9 +263,12 @@ const LoadingScreen = ({
             className="w-full h-full object-cover"
             muted
             playsInline
-            preload="metadata"
+            autoPlay
+            preload="auto"
             webkit-playsinline="true"
             x5-playsinline="true"
+            x5-video-player-type="h5"
+            x5-video-player-fullscreen="false"
           >
             <source src={videoUrl} type="video/mp4" />
           </video>
