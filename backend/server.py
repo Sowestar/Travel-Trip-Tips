@@ -5951,8 +5951,21 @@ JSON format:
                                 )
                                 
                                 if intelligent_result and intelligent_result.get('bestImage'):
-                                    image_url = intelligent_result['bestImage']
+                                    original_url = intelligent_result['bestImage']
                                     logging.info(f"   ✅ FROM INTELLIGENT PIPELINE: {title[:40]}")
+                                    
+                                    # ☁️ Upload vers Cloudinary
+                                    try:
+                                        cloudinary_url = cloudinary_service.upload_from_url(
+                                            original_url,
+                                            title,
+                                            request.destination
+                                        )
+                                        image_url = cloudinary_url
+                                    except Exception as e:
+                                        logging.error(f"   ⚠️ Cloudinary failed: {e}")
+                                        image_url = original_url
+                                    
                                     await image_cache.set(title, request.destination, image_url)
                                 else:
                                     # Diversified fallback
