@@ -4261,9 +4261,10 @@ async def generate_activities(request: GenerateActivitiesRequest):
             )
         
         # PROMPT OPTIMISÉ (90% plus court pour réduire latence)
+        # Generate MORE activities (10) to ensure we have 6 after filtering
         prompt = f"""Respond ONLY with valid JSON.
 
-        Generate 6 specific activities for {request.destination}.
+        Generate 10 specific activities for {request.destination}.
 Profile: {request.profile.travelers_count} traveler(s), {children_text}, {transport_mode}, max {effective_max_distance}km
 Categories: {interests_text}
 Language: Write ALL content in {request.profile.language}
