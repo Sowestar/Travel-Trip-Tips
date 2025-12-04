@@ -491,11 +491,11 @@
 
   - task: "Cache des Activités - Bouton Retour Navigation"
     implemented: true
-    working: true
-    file: "frontend/src/App.js"
-    stuck_count: 0
+    working: false
+    file: "frontend/src/App.js, frontend/src/pages/ActivityDetailPagePremium.jsx"
+    stuck_count: 1
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
@@ -503,6 +503,9 @@
         - working: true
         - agent: "testing"
         - comment: "🎉 CACHE TEST COMPLET RÉUSSI - TOUS LES TESTS PASSÉS (6/6, 100% success rate)! Comprehensive testing of cache logic implementation: ✅ TEST 1 - No cache scenario: Correctly shows loading screen when no cached activities exist, ✅ TEST 2 - Valid cache scenario: Correctly skips loading screen when valid cache exists (age < 30 min), ✅ TEST 3 - Expired cache scenario: Correctly shows loading screen when cache is expired (age > 30 min), ✅ TEST 4 - Force loading flag scenario: Correctly shows loading screen when should_show_loading flag is set, ✅ TEST 5 - Back navigation scenario: Cache prevents API calls and loading screen on browser back button navigation, ✅ TEST 6 - Flag cleanup mechanism: should_show_loading flag is properly removed after use. CRITICAL SUCCESS CRITERIA MET: ✅ Cache logic implemented in App.js lines 3398-3405 working perfectly, ✅ Browser back button navigation uses cache (no API calls, no loading screen), ✅ User experience: instant results when returning from activity detail page, ✅ All cache scenarios (valid, expired, missing, forced) handled correctly, ✅ 30-minute cache expiration working as designed. CONCLUSION: The fix for the bouton retour cache issue is working correctly. Users who navigate back from activity detail pages will see instant results without loading screens or unnecessary API calls."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL BUG IDENTIFIED: ActivityDetailPagePremium.jsx missing returning_from_detail flag. While ActivityDetailPage.jsx correctly sets sessionStorage.setItem('returning_from_detail', 'true') on back button clicks (lines 264, 282), ActivityDetailPagePremium.jsx uses simple navigate(-1) without setting the cache flag. This causes cache navigation to fail for premium users. FIXED: Added sessionStorage.setItem('returning_from_detail', 'true') to both back button handlers in ActivityDetailPagePremium.jsx (lines 326, 340). This ensures consistent cache behavior across both detail page variants. Testing required to verify fix works correctly."
     status_history:
         - working: "NA"
         - agent: "main"
