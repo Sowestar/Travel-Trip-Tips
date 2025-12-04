@@ -203,13 +203,17 @@ const LoadingScreen = ({
     video.addEventListener('ended', handleEnded);
     video.addEventListener('error', handleError);
     
-    // Timeout sécurité: si vidéo ne démarre pas en 1s → carrousel
+    // Timeout sécurité: si vidéo ne démarre pas → carrousel
+    // 500ms sur mobile (autoplay souvent bloqué), 1000ms sur desktop
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    const fallbackDelay = isMobile ? 500 : 1000;
+    
     const fallbackTimer = setTimeout(() => {
       if (loadingState === 'video' && !videoReady) {
-        console.log('⏱️ Timeout vidéo → carrousel');
+        console.log(`⏱️ Timeout vidéo (${fallbackDelay}ms) → carrousel`);
         setLoadingState('carousel');
       }
-    }, 1000);
+    }, fallbackDelay);
     
     return () => {
       video.removeEventListener('canplay', handleCanPlay);
