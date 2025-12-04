@@ -314,7 +314,8 @@ async def llm_guided_selection(
     if not candidate_images:
         return None
     
-    print(f"\n🤖 Sélection guidée par LLM pour: {activity_title}")
+    import logging
+    logging.info(f"\n🤖 Sélection guidée par LLM pour: {activity_title}")
     
     # Construire la liste des images candidates
     images_list = []
