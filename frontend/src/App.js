@@ -3395,23 +3395,27 @@ const ResultsPage = () => {
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   
   // 💾 SMART LOADING STATE: Check cache BEFORE deciding initial loading state
+  // 🔙 DÉTECTION BOUTON RETOUR : Ne pas montrer loading si navigation via back button
+  const isBackNavigation = window.history.state?.fromDetail === true;
   const shouldShowLoadingFromStorage = localStorage.getItem('should_show_loading') === 'true';
   const cachedActivitiesExist = localStorage.getItem('cached_activities');
   const cacheTimestamp = localStorage.getItem('cache_timestamp');
   const cacheAge = cacheTimestamp ? Date.now() - parseInt(cacheTimestamp) : Infinity;
   const cacheValid = cacheAge < 30 * 60 * 1000; // 30 minutes
   
-  // Si cache valide → PAS de loading screen
-  const initialLoadingState = shouldShowLoadingFromStorage || (!cachedActivitiesExist || !cacheValid);
+  // Si retour arrière OU cache valide → PAS de loading screen
+  const initialLoadingState = !isBackNavigation && (shouldShowLoadingFromStorage || (!cachedActivitiesExist || !cacheValid));
   const [loading, setLoading] = useState(initialLoadingState);
   
   // Remove the flag after reading
-  if (shouldShowLoadingFromStorage) {
+  if (shouldShowLoadingFromStorage && !isBackNavigation) {
     localStorage.removeItem('should_show_loading');
     console.log('🎬 ResultsPage: Initialized with loading=true from localStorage');
   }
   
-  if (cachedActivitiesExist && cacheValid) {
+  if (isBackNavigation) {
+    console.log('🔙 Navigation retour détectée → Utilisation du cache immédiate');
+  } else if (cachedActivitiesExist && cacheValid) {
     console.log('💾 Cache valide détecté → Pas de loading screen initial');
   }
   
