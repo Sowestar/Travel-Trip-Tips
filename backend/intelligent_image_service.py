@@ -376,11 +376,8 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
         # pour des raisons de performance et de simplicité
         message = UserMessage(text=prompt)
         
-        response = await llm_chat.send_message_async(
-            message,
-            model="gpt-4o",
-            temperature=0.1  # Très bas pour cohérence
-        )
+        # send_message est synchrone dans emergentintegrations
+        response = llm_chat.with_model("gpt-4o").with_params(temperature=0.1).send_message(message)
         
         # Parser JSON
         response_text = response.get('content', '')
