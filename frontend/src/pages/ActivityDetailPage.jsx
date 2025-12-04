@@ -260,8 +260,8 @@ const ActivityDetailPage = () => {
           <h2>{tKey(t, i18n, 'error', { fr: 'Erreur', en: 'Error', es: 'Error', de: 'Fehler' })}</h2>
           <p>{error || 'Activity not found'}</p>
           <button className="btn-back" onClick={() => {
-            // Marquer qu'on revient de la page de détail via localStorage
-            localStorage.setItem('returning_from_detail', 'true');
+            // Marquer qu'on revient de la page de détail via sessionStorage
+            sessionStorage.setItem('returning_from_detail', 'true');
             navigate(-1);
           }}>
             <ArrowLeft className="icon" />
