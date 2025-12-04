@@ -1145,8 +1145,15 @@ class MultiImageEngine:
         keywords = [w for w in words if w not in stop_words and len(w) > 3]
         return " ".join(keywords[:3])
     
-    def _format_result(self, candidate: ImageCandidate, city: str) -> Dict:
-        """Formate le résultat final"""
+    def _format_result(self, candidate: ImageCandidate, city: str, llm_justification: str = None) -> Dict:
+        """Formate le résultat final avec justification LLM optionnelle"""
+        reason = f"Selected from {candidate.api_source.upper()} - "
+        
+        if llm_justification:
+            reason = f"LLM VALIDATED: {llm_justification} | Source: {candidate.api_source.upper()}"
+        else:
+            reason += f"Geo: {candidate.confidence_geographic}%, Theme: {candidate.confidence_thematic}%"
+        
         return {
             "city": city,
             "api_used": candidate.api_source,
@@ -1156,9 +1163,8 @@ class MultiImageEngine:
             "confidence_thematic": candidate.confidence_thematic,
             "confidence_total": round(candidate.total_confidence, 1),
             "photographer": candidate.photographer,
-            "reason": f"Selected from {candidate.api_source.upper()} - "
-                     f"Geo: {candidate.confidence_geographic}%, "
-                     f"Theme: {candidate.confidence_thematic}%"
+            "reason": reason,
+            "llm_validated": bool(llm_justification)
         }
     
     def _format_error(self, city: str, activity_title: str) -> Dict:
