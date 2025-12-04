@@ -5529,7 +5529,7 @@ JSON format:
         
         # 🎯 GUARANTEE MINIMUM 6 ACTIVITIES
         # Si moins de 6 activités, on relance avec critères élargis
-        if len(activities) < 6 and is_premium_search:
+        if len(activities) < 6:
             logging.warning(f"⚠️ Only {len(activities)}/6 activities found - Applying fallback to guarantee 6")
             
             # Doubler le rayon de recherche et accepter toutes sous-catégories de la catégorie parente
