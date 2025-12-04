@@ -121,9 +121,9 @@ class GeographicValidator:
         city_lower = city.lower().strip()
         if city_lower in desc_lower or city_normalized in desc_lower:
             confidence += 30
-            reason = f"✅ Ville mentionnée dans la description"
+            reason = "✅ Ville mentionnée dans la description"
         else:
-            reason = f"⚠️ Ville non mentionnée mais pas de conflit détecté"
+            reason = "⚠️ Ville non mentionnée mais pas de conflit détecté"
         
         # Bonus si cohérent avec les monuments locaux
         local_landmarks = cls.FAMOUS_LANDMARKS.get(city_normalized, [])
@@ -559,7 +559,7 @@ class MultiImageEngine:
             return self._format_result(selected_candidate, city, llm_justification=llm_selection.get('justification'))
         
         # Fallback : utiliser la meilleure selon le scoring basique
-        logger.warning(f"   ⚠️ LLM did not select any image, using best confidence score")
+        logger.warning("   ⚠️ LLM did not select any image, using best confidence score")
         best_candidate = max(all_candidates, key=lambda c: c.total_confidence)
         logger.info(f"   ✅ FALLBACK to {best_candidate.api_source.upper()} (confidence: {best_candidate.total_confidence:.1f})")
         return self._format_result(best_candidate, city)
@@ -915,28 +915,28 @@ class MultiImageEngine:
         
         # ACCROBRANCHE / TREE CLIMBING / ADVENTURE PARKS (priorité haute)
         if any(word in title_lower for word in ["accrobranche", "acrobranche", "tree climbing", "parcours aventure", "parcours dans les arbres"]):
-            logger.warning(f"   ✅ DETECTED: Accrobranche/Tree climbing → query='treetop adventure park ropes course forest'")
+            logger.warning("   ✅ DETECTED: Accrobranche/Tree climbing → query='treetop adventure park ropes course forest'")
             return "treetop adventure park ropes course forest zip line"
         
         # VIA FERRATA (priorité haute - avant escalade générique)
         if "via ferrata" in title_lower or "via-ferrata" in title_lower:
-            logger.warning(f"   ✅ DETECTED: Via ferrata → query='via ferrata mountain climbing steel cable'")
+            logger.warning("   ✅ DETECTED: Via ferrata → query='via ferrata mountain climbing steel cable'")
             return "via ferrata mountain climbing steel cable ladder"
         
         # ESCALADE / CLIMBING
         if any(word in title_lower for word in ["escalade", "climbing", "climb", "bloc", "boulder", "grimpe"]):
             if "bloc" in title_lower or "bouldering" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Bouldering/Bloc → query='bouldering gym colorful holds indoor climbing'")
+                logger.warning("   ✅ DETECTED: Bouldering/Bloc → query='bouldering gym colorful holds indoor climbing'")
                 return "bouldering gym colorful holds indoor climbing"
             elif any(word in title_lower for word in ["salle", "indoor", "gym", "mur d'", "mur ", "wall"]):
-                logger.warning(f"   ✅ DETECTED: Indoor climbing gym → query='indoor climbing wall gym colorful routes'")
+                logger.warning("   ✅ DETECTED: Indoor climbing gym → query='indoor climbing wall gym colorful routes'")
                 return "indoor climbing wall gym colorful routes"
             elif "extérieur" in title_lower or "outdoor" in title_lower or "falaise" in title_lower or "rocher" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Outdoor climbing → query='outdoor rock climbing cliff nature'")
+                logger.warning("   ✅ DETECTED: Outdoor climbing → query='outdoor rock climbing cliff nature'")
                 return "outdoor rock climbing cliff nature mountain"
             else:
                 # Générique escalade - par défaut indoor
-                logger.warning(f"   ✅ DETECTED: Generic climbing (indoor) → query='climbing wall gym indoor'")
+                logger.warning("   ✅ DETECTED: Generic climbing (indoor) → query='climbing wall gym indoor'")
                 return "climbing wall gym indoor colorful holds"
         
         # SHOPPING
@@ -957,57 +957,57 @@ class MultiImageEngine:
         # VÉLO / CYCLING
         if any(word in title_lower for word in ["vélo", "bike", "bicycle", "cycling", "vtt", "cyclisme"]):
             if "vtt" in title_lower or "mountain bike" in title_lower or "mountain-bike" in title_lower:
-                logger.warning(f"   ✅ DETECTED: VTT/Mountain biking → query='mountain biking trail forest'")
+                logger.warning("   ✅ DETECTED: VTT/Mountain biking → query='mountain biking trail forest'")
                 return "mountain biking trail forest dirt path"
             elif "route" in title_lower or "cyclisme" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Road cycling → query='road cycling cyclist'")
+                logger.warning("   ✅ DETECTED: Road cycling → query='road cycling cyclist'")
                 return "road cycling cyclist scenic route"
             else:
-                logger.warning(f"   ✅ DETECTED: Urban cycling → query='cycling city bicycle'")
+                logger.warning("   ✅ DETECTED: Urban cycling → query='cycling city bicycle'")
                 return "cycling city street bicycle urban path"
         
         # PARAPENTE / PARAGLIDING
         if any(word in title_lower for word in ["parapente", "paragliding", "vol", "flying"]):
-            logger.warning(f"   ✅ DETECTED: Paragliding → query='paragliding sky mountain view'")
+            logger.warning("   ✅ DETECTED: Paragliding → query='paragliding sky mountain view'")
             return "paragliding sky mountain aerial view flight"
         
         # RANDONNÉE / HIKING
         if any(word in title_lower for word in ["randonnée", "hiking", "trek", "trekking", "sentier", "trail"]):
             if "montagne" in title_lower or "mountain" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Mountain hiking → query='mountain hiking trail'")
+                logger.warning("   ✅ DETECTED: Mountain hiking → query='mountain hiking trail'")
                 return "mountain hiking trail nature scenic vista"
             else:
-                logger.warning(f"   ✅ DETECTED: Hiking/Randonnée → query='hiking trail forest'")
+                logger.warning("   ✅ DETECTED: Hiking/Randonnée → query='hiking trail forest'")
                 return "hiking trail forest path nature walkers"
         
         # SPORTS NAUTIQUES
         if any(word in title_lower for word in ["surf", "kayak", "plongée", "dive", "snorkel", "paddle", "rafting"]):
             if "surf" in title_lower and "wind" not in title_lower and "kite" not in title_lower:
-                logger.warning(f"   ✅ DETECTED: Surfing → query='surfing waves ocean surfer'")
+                logger.warning("   ✅ DETECTED: Surfing → query='surfing waves ocean surfer'")
                 return "surfing waves ocean beach surfer board"
             elif "windsurf" in title_lower or "wind surf" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Windsurfing → query='windsurfing sail ocean'")
+                logger.warning("   ✅ DETECTED: Windsurfing → query='windsurfing sail ocean'")
                 return "windsurfing sail ocean wind water sport"
             elif "kitesurf" in title_lower or "kite surf" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Kitesurfing → query='kitesurfing kite ocean'")
+                logger.warning("   ✅ DETECTED: Kitesurfing → query='kitesurfing kite ocean'")
                 return "kitesurfing kite ocean beach aerial"
             elif "kayak" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Kayaking → query='kayaking river paddle'")
+                logger.warning("   ✅ DETECTED: Kayaking → query='kayaking river paddle'")
                 return "kayaking river lake paddle water calm"
             elif "canoë" in title_lower or "canoe" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Canoeing → query='canoeing river paddle'")
+                logger.warning("   ✅ DETECTED: Canoeing → query='canoeing river paddle'")
                 return "canoeing canoe river paddle nature"
             elif "rafting" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Rafting → query='rafting white water river'")
+                logger.warning("   ✅ DETECTED: Rafting → query='rafting white water river'")
                 return "rafting white water river rapids adventure"
             elif "paddle" in title_lower or "sup" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Stand-up paddle → query='stand up paddle board lake'")
+                logger.warning("   ✅ DETECTED: Stand-up paddle → query='stand up paddle board lake'")
                 return "stand up paddle board lake calm water"
             elif "plongée" in title_lower or "dive" in title_lower or "diving" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Scuba diving → query='scuba diving underwater coral'")
+                logger.warning("   ✅ DETECTED: Scuba diving → query='scuba diving underwater coral'")
                 return "scuba diving underwater coral reef fish"
             elif "snorkel" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Snorkeling → query='snorkeling underwater mask'")
+                logger.warning("   ✅ DETECTED: Snorkeling → query='snorkeling underwater mask'")
                 return "snorkeling underwater mask fish coral shallow"
         
         # GASTRONOMIE
@@ -1044,73 +1044,73 @@ class MultiImageEngine:
         # SPA & DÉTENTE
         if any(word in title_lower for word in ["spa", "thermes", "massage", "wellness", "hammam", "sauna"]):
             if "hammam" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Hammam → query='hammam steam bath relaxation'")
+                logger.warning("   ✅ DETECTED: Hammam → query='hammam steam bath relaxation'")
                 return "hammam steam bath traditional relaxation"
             elif "sauna" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Sauna → query='sauna wellness wood'")
+                logger.warning("   ✅ DETECTED: Sauna → query='sauna wellness wood'")
                 return "sauna wellness wood steam relaxation"
             else:
-                logger.warning(f"   ✅ DETECTED: Spa/Wellness → query='spa wellness massage'")
+                logger.warning("   ✅ DETECTED: Spa/Wellness → query='spa wellness massage'")
                 return "spa wellness relaxation massage therapy"
         
         # YOGA & MÉDITATION
         if any(word in title_lower for word in ["yoga", "méditation", "meditation", "zen"]):
-            logger.warning(f"   ✅ DETECTED: Yoga/Méditation → query='yoga meditation zen'")
+            logger.warning("   ✅ DETECTED: Yoga/Méditation → query='yoga meditation zen'")
             return "yoga meditation zen peaceful nature practice"
         
         # SKI & SNOWBOARD
         if any(word in title_lower for word in ["ski", "skiing", "snowboard", "neige", "snow", "piste"]):
             if "snowboard" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Snowboarding → query='snowboarding mountain snow'")
+                logger.warning("   ✅ DETECTED: Snowboarding → query='snowboarding mountain snow'")
                 return "snowboarding mountain snow slope winter"
             else:
-                logger.warning(f"   ✅ DETECTED: Skiing → query='skiing mountain snow'")
+                logger.warning("   ✅ DETECTED: Skiing → query='skiing mountain snow'")
                 return "skiing mountain snow slope winter alpine"
         
         # VIN & VIGNOBLES
         if any(word in title_lower for word in ["vin", "wine", "vignoble", "vineyard", "cave", "dégustation"]):
             if "cave" in title_lower and "vin" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Wine cellar → query='wine cellar barrels'")
+                logger.warning("   ✅ DETECTED: Wine cellar → query='wine cellar barrels'")
                 return "wine cellar barrels aging traditional"
             elif "vignoble" in title_lower or "vineyard" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Vineyard → query='vineyard grapes rows'")
+                logger.warning("   ✅ DETECTED: Vineyard → query='vineyard grapes rows'")
                 return "vineyard grapes rows landscape wine estate"
             else:
-                logger.warning(f"   ✅ DETECTED: Wine tasting → query='wine tasting glass'")
+                logger.warning("   ✅ DETECTED: Wine tasting → query='wine tasting glass'")
                 return "wine tasting glass bottles elegant sommelier"
         
         # BIÈRE & BRASSERIE
         if any(word in title_lower for word in ["bière", "beer", "brasserie", "brewery", "craft beer"]):
-            logger.warning(f"   ✅ DETECTED: Brewery/Beer → query='brewery beer craft'")
+            logger.warning("   ✅ DETECTED: Brewery/Beer → query='brewery beer craft'")
             return "brewery beer craft tap barrels pub"
         
         # CASINOS & JEUX
         if any(word in title_lower for word in ["casino", "gambling", "poker", "roulette"]):
-            logger.warning(f"   ✅ DETECTED: Casino → query='casino gaming roulette'")
+            logger.warning("   ✅ DETECTED: Casino → query='casino gaming roulette'")
             return "casino gaming roulette cards chips luxury"
         
         # THÉÂTRE & SPECTACLES
         if any(word in title_lower for word in ["théâtre", "theater", "spectacle", "show", "comédie"]):
-            logger.warning(f"   ✅ DETECTED: Theater/Show → query='theater stage performance'")
+            logger.warning("   ✅ DETECTED: Theater/Show → query='theater stage performance'")
             return "theater stage performance audience curtain"
         
         # CONCERTS & FESTIVALS
         if any(word in title_lower for word in ["concert", "festival", "musique", "music", "live"]):
-            logger.warning(f"   ✅ DETECTED: Concert/Festival → query='concert stage crowd music'")
+            logger.warning("   ✅ DETECTED: Concert/Festival → query='concert stage crowd music'")
             return "concert stage crowd music festival live"
         
         # ZOO & AQUARIUM
         if any(word in title_lower for word in ["zoo", "aquarium", "animalier"]):
             if "aquarium" in title_lower:
-                logger.warning(f"   ✅ DETECTED: Aquarium → query='aquarium fish underwater'")
+                logger.warning("   ✅ DETECTED: Aquarium → query='aquarium fish underwater'")
                 return "aquarium fish underwater tank marine life"
             else:
-                logger.warning(f"   ✅ DETECTED: Zoo → query='zoo animals wildlife'")
+                logger.warning("   ✅ DETECTED: Zoo → query='zoo animals wildlife'")
                 return "zoo animals wildlife park nature"
         
         # PARCS D'ATTRACTIONS
         if any(word in title_lower for word in ["parc d'attractions", "amusement park", "manège", "roller coaster"]):
-            logger.warning(f"   ✅ DETECTED: Amusement park → query='amusement park rides'")
+            logger.warning("   ✅ DETECTED: Amusement park → query='amusement park rides'")
             return "amusement park rides roller coaster colorful"
         
         # Mapping général pour autres catégories
