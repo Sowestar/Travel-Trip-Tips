@@ -329,10 +329,14 @@ class IntelligentImageSystemTests:
             timeout_payload = {
                 "destination": "Paris, France",
                 "search_type": "simple",
-                "user_session": f"test-timeout-{int(time.time())}",
-                "travelers_count": 2,
-                "has_children": False,
-                "transport_mode": "transit"
+                "profile": {
+                    "user_session": f"test-timeout-{int(time.time())}",
+                    "travelers_count": 2,
+                    "has_children": False,
+                    "interests": ["culture", "gastronomie"],
+                    "language": "fr",
+                    "transport_mode": "transit"
+                }
             }
             
             try:
