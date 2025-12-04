@@ -55,7 +55,7 @@ Image {i+1}:
 - Description: {img.get('description', 'Aucune description')}
 """)
     
-    prompt = f"""Tu es un expert humain en sélection iconographique pour une application de voyage.
+    prompt = f"""Tu es un expert humain en sélection iconographique pour une application de voyage. 
 Ta mission : choisir strictement l'image la plus pertinente et la plus réaliste pour représenter une activité donnée dans une ville précise.
 
 RÈGLES DE SÉCURITÉ (OBLIGATOIRES) :
@@ -100,7 +100,7 @@ NOTE_FINALE = 0.6 * Activité + 0.25 * Géographie + 0.15 * Qualité
 Avant la sélection finale, tu dois détecter toute image dupliquée ou quasi-dupliquée.
 Deux images sont considérées comme doublons si l'une des conditions suivantes est remplie :
 
-1. La description est identique ou quasi-identique (≥ 90% de similarité).
+1. La description est identique ou quasi-identique (≥ 90 % de similarité).
 2. La scène décrite est quasiment la même (même lieu, même sujet, même angle ou même composition).
 3. Les images semblent visuellement interchangeables pour un utilisateur final.
 
