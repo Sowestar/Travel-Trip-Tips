@@ -7,10 +7,10 @@ Objectif : Valider l'authentification et le format de requête.
 
 import os
 import asyncio
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+from groq import Groq
 
 # Configuration
-EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY', '')
+GROQ_API_KEY = os.getenv('GROQ_API_KEY', '')
 
 async def test_llm_selection():
     """Test simple de sélection LLM"""
