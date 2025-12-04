@@ -488,6 +488,14 @@
     stuck_count: 1
     priority: "high"
     needs_retesting: false
+
+  - task: "Cache des Activités - Bouton Retour Navigation"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
