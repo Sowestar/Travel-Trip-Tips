@@ -17,12 +17,11 @@ from typing import List, Dict, Optional, Tuple
 import re
 from urllib.parse import quote
 import json
-from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 # Configuration APIs
 UNSPLASH_ACCESS_KEY = os.getenv('UNSPLASH_ACCESS_KEY', '')
 PEXELS_API_KEY = os.getenv('PEXELS_API_KEY', '')
-EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY', '')
+GROQ_API_KEY = os.getenv('GROQ_API_KEY', '')
 
 # Mapping thématiques
 ACTIVITY_THEMES = {
