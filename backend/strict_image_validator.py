@@ -129,9 +129,18 @@ SORTIE OBLIGATOIRE (JSON STRICT) :
       "qualite_visuelle": 0-100,
       "note_finale": 0-100,
       "elimine": true/false,
-      "raison_elimination": "si éliminée"
+      "raison_elimination": "si éliminée",
+      "is_duplicate": true/false,
+      "duplicate_of": image_index (si doublon)
     }},
     ...
+  ],
+  "duplicates_detected": [
+    {{
+      "group": [image_index1, image_index2, ...],
+      "kept": image_index,
+      "eliminated": [image_index, ...]
+    }}
   ],
   "selected_image_url": "<url de la meilleure>",
   "score": NOTE_FINALE,
