@@ -7429,7 +7429,7 @@ async def get_activity_detail(activity_id: str, language: str = "fr"):
             images = [doc.get("image_url")]
         
         # 🎯 FALLBACK INTELLIGENT : Pipeline complet avec prompt strict LLM
-        if not images:
+        if not images or len(images) == 0:
             try:
                 activity_title = doc.get("name") or doc.get("title") or ""
                 city = doc.get("city") or ""
