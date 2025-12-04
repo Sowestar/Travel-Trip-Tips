@@ -416,13 +416,13 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
                 'metadata': selected_img
             }
         else:
-            print(f"  ⚠️ Erreur parsing réponse LLM: {response_text[:200]}")
+            logging.error(f"  ⚠️ Erreur parsing réponse LLM: {response_text[:200]}")
             return None
     
     except Exception as e:
         import traceback
-        print(f"  ❌ Erreur LLM: {e}")
-        print(f"  📋 Traceback: {traceback.format_exc()}")
+        logging.error(f"  ❌ Erreur LLM: {e}")
+        logging.error(f"  📋 Traceback: {traceback.format_exc()}")
         return None
 
 
