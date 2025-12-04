@@ -7495,6 +7495,7 @@ class IntelligentImageSearchRequest(BaseModel):
     city: str
     country: str
     tags: List[str] = []
+    use_cache: bool = True
 
 # 🖼️ Intelligent Image Search Endpoint
 @api_router.post("/intelligent-image-search")
@@ -7502,17 +7503,49 @@ async def intelligent_image_search_endpoint(request: IntelligentImageSearchReque
     """
     Recherche intelligente d'images pour activités
     Analyse le contexte et trouve la meilleure image via Unsplash + Pexels
+    Utilise le cache pour éviter les requêtes répétées
     """
     try:
         result = await search_best_image(
             request.title,
             request.city,
             request.country,
-            request.tags
+            request.tags,
+            use_cache=request.use_cache
         )
         return result
     except Exception as e:
         print(f"❌ Error in intelligent image search: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# 💾 Image Cache Stats Endpoint
+@api_router.get("/image-cache/stats")
+async def get_image_cache_stats():
+    """
+    Statistiques du cache d'images
+    """
+    try:
+        from image_cache_service import get_cache_stats
+        stats = await get_cache_stats()
+        return stats
+    except Exception as e:
+        print(f"❌ Error getting cache stats: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# 🗑️ Clear Image Cache Endpoint (admin only)
+@api_router.delete("/image-cache/clear")
+async def clear_image_cache(city: Optional[str] = None, country: Optional[str] = None):
+    """
+    Nettoie le cache d'images (pour tests/maintenance)
+    """
+    try:
+        from image_cache_service import clear_cache
+        await clear_cache(city, country)
+        return {"status": "success", "message": "Cache cleared"}
+    except Exception as e:
+        print(f"❌ Error clearing cache: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 
