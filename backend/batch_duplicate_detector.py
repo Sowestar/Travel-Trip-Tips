@@ -1,0 +1,278 @@
+"""
+🔍 BATCH DUPLICATE DETECTOR
+Détecte et élimine les doublons d'images dans un batch d'activités
+
+Applique la règle anti-doublons :
+- Détection via Vision LLM (comparaison 2 à 2)
+- Garde l'image avec le meilleur score
+- Élimine toutes les autres du groupe
+"""
+
+import asyncio
+from typing import List, Dict, Tuple
+from emergentintegrations.llm.chat import LlmChat, UserMessage
+import os
+import json
+import re
+
+EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY', '')
+
+
+async def detect_duplicates_in_batch(
+    activities: List[Dict]
+) -> Dict:
+    """
+    Détecte les doublons d'images dans un batch d'activités
+    
+    Args:
+        activities: [{
+            'title': str,
+            'image_url': str,
+            'image_score': float (optionnel)
+        }, ...]
+    
+    Returns: {
+        'duplicate_groups': [
+            {
+                'indices': [0, 2, 5],  # Indices des doublons
+                'kept_index': 0,        # Celui avec le meilleur score
+                'eliminated': [2, 5],   # À remplacer
+                'similarity': 95        # Score de similarité
+            }
+        ],
+        'activities_to_replace': [2, 5, ...],
+        'stats': {...}
+    }
+    """
+    print(f"\n🔍 DÉTECTION DOUBLONS BATCH: {len(activities)} activités")
+    print("="*70)
+    
+    duplicate_groups = []
+    checked_pairs = set()
+    
+    # Comparer toutes les paires d'images
+    for i in range(len(activities)):
+        for j in range(i + 1, len(activities)):
+            pair_key = (i, j)
+            
+            if pair_key in checked_pairs:
+                continue
+            
+            checked_pairs.add(pair_key)
+            
+            activity1 = activities[i]
+            activity2 = activities[j]
+            
+            print(f"\n🔬 Comparaison {i+1} vs {j+1}:")
+            print(f"  - {activity1['title'][:50]}...")
+            print(f"  - {activity2['title'][:50]}...")
+            
+            # Comparer via Vision LLM
+            similarity = await compare_images_for_duplicates(
+                activity1['image_url'],
+                activity2['image_url'],
+                activity1['title'],
+                activity2['title']
+            )
+            
+            if similarity >= 90:  # Seuil strict pour doublons
+                print(f"  ⚠️ DOUBLON DÉTECTÉ (similarité: {similarity}%)")
+                
+                # Trouver si déjà dans un groupe
+                found_group = None
+                for group in duplicate_groups:
+                    if i in group['indices'] or j in group['indices']:
+                        found_group = group
+                        break
+                
+                if found_group:
+                    # Ajouter au groupe existant
+                    if i not in found_group['indices']:
+                        found_group['indices'].append(i)
+                    if j not in found_group['indices']:
+                        found_group['indices'].append(j)
+                else:
+                    # Créer nouveau groupe
+                    duplicate_groups.append({
+                        'indices': [i, j],
+                        'similarity': similarity
+                    })
+            else:
+                print(f"  ✅ Images différentes (similarité: {similarity}%)")
+    
+    # Pour chaque groupe, déterminer laquelle garder
+    activities_to_replace = []
+    
+    for group in duplicate_groups:
+        indices = group['indices']
+        
+        # Trier par score (si disponible)
+        indices_with_scores = [
+            (idx, activities[idx].get('image_score', 50))
+            for idx in indices
+        ]
+        indices_with_scores.sort(key=lambda x: x[1], reverse=True)
+        
+        kept_index = indices_with_scores[0][0]
+        eliminated = [idx for idx, _ in indices_with_scores[1:]]
+        
+        group['kept_index'] = kept_index
+        group['eliminated'] = eliminated
+        
+        activities_to_replace.extend(eliminated)
+        
+        print(f"\n📋 Groupe de doublons:")
+        for idx in indices:
+            status = "✅ CONSERVÉE" if idx == kept_index else "❌ À REMPLACER"
+            score = activities[idx].get('image_score', 'N/A')
+            print(f"  [{idx+1}] {activities[idx]['title'][:40]}... (score: {score}) {status}")
+    
+    stats = {
+        'total_activities': len(activities),
+        'duplicate_groups': len(duplicate_groups),
+        'total_duplicates': sum(len(g['eliminated']) for g in duplicate_groups),
+        'unique_images': len(activities) - len(activities_to_replace)
+    }
+    
+    print(f"\n" + "="*70)
+    print(f"📊 STATISTIQUES:")
+    print(f"  Total activités: {stats['total_activities']}")
+    print(f"  Groupes de doublons: {stats['duplicate_groups']}")
+    print(f"  Images dupliquées: {stats['total_duplicates']}")
+    print(f"  Images uniques: {stats['unique_images']}")
+    
+    return {
+        'duplicate_groups': duplicate_groups,
+        'activities_to_replace': sorted(set(activities_to_replace)),
+        'stats': stats
+    }
+
+
+async def compare_images_for_duplicates(
+    image1_url: str,
+    image2_url: str,
+    title1: str,
+    title2: str
+) -> int:
+    """
+    Compare deux images pour détecter les doublons
+    
+    Returns: int (0-100) - Score de similarité
+    """
+    prompt = f"""Tu es un expert en détection de doublons d'images.
+
+CONTEXTE :
+- Image 1 : "{title1}"
+- Image 2 : "{title2}"
+
+RÈGLE ANTI-DOUBLONS :
+Deux images sont considérées comme doublons si :
+1. La description est identique ou quasi-identique (≥ 90% de similarité)
+2. La scène est quasiment la même (même lieu, même sujet, même angle, même composition)
+3. Les images semblent visuellement interchangeables pour un utilisateur final
+
+TA MISSION :
+Analyse les deux images et détermine si elles sont des doublons.
+
+CRITÈRES DE NOTATION (0-100) :
+- 90-100 : Doublons évidents (même scène, même composition, interchangeables)
+- 70-89 : Très similaires (même lieu mais angles/moments différents)
+- 50-69 : Similaires (même thème mais compositions distinctes)
+- 30-49 : Peu similaires (thèmes proches mais visuels différents)
+- 0-29 : Complètement différentes
+
+RÉPONDS AU FORMAT JSON :
+{{
+  "similarity_score": 0-100,
+  "are_duplicates": true/false (true si ≥ 90),
+  "reason": "Explication brève et factuelle (max 2 phrases)"
+}}
+
+Réponds UNIQUEMENT le JSON."""
+
+    try:
+        import uuid
+        llm_chat = LlmChat(
+            session_id=str(uuid.uuid4()),
+            system_message="Tu es un expert en détection de doublons.",
+            api_key=EMERGENT_LLM_KEY
+        )
+        
+        # Message avec les deux images
+        content_parts = [
+            {"type": "text", "text": prompt},
+            {"type": "image_url", "image_url": {"url": image1_url}},
+            {"type": "image_url", "image_url": {"url": image2_url}}
+        ]
+        
+        message = UserMessage(content=content_parts)
+        
+        response = await llm_chat.send_message_async(
+            message,
+            model="gpt-4o",
+            temperature=0.2
+        )
+        
+        # Parser JSON
+        response_text = response.get('content', '')
+        json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
+        
+        if json_match:
+            result = json.loads(json_match.group())
+            return result.get('similarity_score', 0)
+        else:
+            return 0
+    
+    except Exception as e:
+        print(f"    ❌ Erreur comparaison: {e}")
+        return 0
+
+
+# Test standalone
+if __name__ == '__main__':
+    async def test():
+        # Simuler les 6 activités du Caire avec doublons
+        activities = [
+            {
+                'title': 'Souk Khan el-Khalili - Marché Animé',
+                'image_url': 'https://images.unsplash.com/photo-1539768942893-daf53e448371',
+                'image_score': 85
+            },
+            {
+                'title': 'Quartier Copte - Églises Historiques',
+                'image_url': 'https://images.unsplash.com/photo-1568322445389-f64ac2515020',  # Pyramides
+                'image_score': 60
+            },
+            {
+                'title': 'Maison de la Culture - Espaces d\'Art',
+                'image_url': 'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368',
+                'image_score': 75
+            },
+            {
+                'title': 'Parc Al-Azhar - Évasion Verte',
+                'image_url': 'https://images.unsplash.com/photo-1551801841-ecad875a5142',
+                'image_score': 80
+            },
+            {
+                'title': 'Balade au bord du Nil - Vues Panoramiques',
+                'image_url': 'https://images.unsplash.com/photo-1568322445389-f64ac2515020',  # Même pyramides
+                'image_score': 65
+            },
+            {
+                'title': 'Musée d\'Art Égyptien - Culture et Histoire',
+                'image_url': 'https://images.unsplash.com/photo-1568322445389-f64ac2515020',  # Même pyramides
+                'image_score': 55
+            }
+        ]
+        
+        result = await detect_duplicates_in_batch(activities)
+        
+        print("\n\n📄 RÉSUMÉ:")
+        print(f"  Activités à remplacer: {result['activities_to_replace']}")
+        for group in result['duplicate_groups']:
+            print(f"\n  Groupe doublon:")
+            print(f"    - Indices: {group['indices']}")
+            print(f"    - Conservé: {group['kept_index']}")
+            print(f"    - Éliminés: {group['eliminated']}")
+    
+    asyncio.run(test())
