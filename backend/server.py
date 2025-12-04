@@ -34,6 +34,8 @@ from country_photo_cache import CountryPhotoCache
 from services.premium_fallback_service import PremiumFallbackService
 from image_validator_ai import ImageValidatorAI
 from intelligent_image_service import search_best_image
+from activity_image_pipeline import get_validated_activity_images, get_single_validated_image
+from strict_image_validator import strict_validate_image
 
 # Google Sheets Analytics imports
 import gspread
