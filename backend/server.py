@@ -36,6 +36,7 @@ from image_validator_ai import ImageValidatorAI
 from intelligent_image_service import search_best_image
 from activity_image_pipeline import get_validated_activity_images, get_single_validated_image
 from strict_image_validator import strict_validate_image
+from vision_validator_strict import validate_image_with_vision
 
 # Google Sheets Analytics imports
 import gspread
