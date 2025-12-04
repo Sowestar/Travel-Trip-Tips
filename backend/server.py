@@ -7503,6 +7503,19 @@ async def get_activity_detail(activity_id: str, language: str = "fr"):
                         logging.warning(f"⚠️ Intelligent fallback returned no image")
             except Exception as e:
                 logging.error(f"❌ Intelligent fallback error: {e}")
+        
+        # 🚨 FALLBACK ABSOLU : S'assurer qu'il y a TOUJOURS au moins une image
+        if not images or len(images) == 0:
+            # Dernier recours : utiliser image_url si disponible
+            if doc.get("image_url"):
+                images = [doc.get("image_url")]
+                logging.info(f"⚠️ Using image_url as last resort fallback")
+            else:
+                # Si vraiment rien, image générique
+                city_name = (doc.get("city") or "travel").replace(" ", "+")
+                fallback_image = f"https://source.unsplash.com/800x600/?{city_name},tourism"
+                images = [fallback_image]
+                logging.warning(f"⚠️ Using generic fallback image")
 
         # Coordinates
         lat = doc.get("lat")
