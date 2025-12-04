@@ -5163,7 +5163,6 @@ JSON format:
                     
                     # 💾 CLOUDINARY SYNCHRONE : Upload IMMÉDIAT et remplacement URL
                     if activity_info.get('needs_cloudinary_upload'):
-                        # Upload vers Cloudinary en arrière-plan
                         try:
                             logging.info(f"☁️ Uploading to Cloudinary: '{activity_data['title'][:40]}'...")
                             
