@@ -3420,52 +3420,13 @@ const ResultsPage = () => {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   useEffect(() => {
-    // 🔍 SOLUTION ROBUSTE: Vérifier localStorage AVANT tout
-    // Car le composant se démonte complètement lors de la navigation
-    const cachedActivitiesStr = localStorage.getItem('cached_activities');
-    const cacheTimestamp = localStorage.getItem('cache_timestamp'); // ← FIX: Utiliser le bon nom
-    const forceRefresh = location.state?.forceRefresh || false;
+    // Check if we need to auto-start generation (coming from Simple Filter)
     const forceLoading = localStorage.getItem('force_loading_intelligence');
-    
-    // Vérifier si le cache est encore valide (30 minutes)
-    const now = Date.now();
-    const cacheAge = cacheTimestamp ? now - parseInt(cacheTimestamp) : Infinity;
-    const cacheValid = cacheAge < 30 * 60 * 1000; // 30 minutes
+    const forceRefresh = location.state?.forceRefresh || false;
     
     console.log('🔄 ResultsPage mounted');
-    console.log(`💾 Cache status: ${cacheValid ? 'VALID' : 'EXPIRED'} (age: ${Math.round(cacheAge/1000)}s)`);
-    
-    // Si cache valide ET pas de forceRefresh → utiliser le cache
-    if (cachedActivitiesStr && cacheValid && !forceRefresh && !forceLoading) {
-      try {
-        const cachedActivities = JSON.parse(cachedActivitiesStr);
-        
-        if (cachedActivities && cachedActivities.length > 0) {
-          console.log(`✅ CACHE HIT: ${cachedActivities.length} activités restaurées depuis localStorage`);
-          console.log('⚡ Pas de rechargement nécessaire');
-          
-          // Restaurer les activités
-          activities.current = cachedActivities;
-          setDisplayedActivities(cachedActivities);
-          setLoading(false);
-          
-          // Charger seulement les données annexes
-          loadFavorites();
-          loadAiRecommendations();
-          checkPremiumStatus();
-          if (userSession) {
-            loadUserStatus();
-          }
-          
-          return; // ← IMPORTANT: Ne pas continuer
-        }
-      } catch (e) {
-        console.error('❌ Erreur parsing cache:', e);
-        localStorage.removeItem('cached_activities');
-      }
-    }
-    
-    console.log('🔄 Cache MISS ou expiré → Chargement des activités');
+    console.log('🎬 force_loading_intelligence flag:', forceLoading);
+    console.log('🔄 forceRefresh from navigation:', forceRefresh);
     
     // Si le flag force_loading_intelligence existe, utiliser la vidéo
     if (forceLoading === 'true') {
@@ -3473,9 +3434,9 @@ const ResultsPage = () => {
       localStorage.removeItem('force_loading_intelligence');
       loadActivities(true, true); // forceRefresh=true, forceLoadingIntelligence=true
     } else {
-      // Sinon, génération normale
-      console.log('🔄 ResultsPage: Normal loading');
-      loadActivities(forceRefresh);
+      // Génération normale AVEC vérification du cache intégrée dans loadActivities
+      console.log('🔄 ResultsPage: Normal loading (cache checked inside loadActivities)');
+      loadActivities(forceRefresh); // ← Le cache est vérifié DANS cette fonction
     }
     
     loadFavorites();
