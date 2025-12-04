@@ -259,7 +259,11 @@ const ActivityDetailPage = () => {
         <div className="error-box">
           <h2>{tKey(t, i18n, 'error', { fr: 'Erreur', en: 'Error', es: 'Error', de: 'Fehler' })}</h2>
           <p>{error || 'Activity not found'}</p>
-          <button className="btn-back" onClick={() => navigate(-1)}>
+          <button className="btn-back" onClick={() => {
+            // Marquer qu'on revient de la page de détail
+            window.history.replaceState({ ...window.history.state, fromDetail: true }, '');
+            navigate(-1);
+          }}>
             <ArrowLeft className="icon" />
             {tKey(t, i18n, 'back', { fr: 'Retour', en: 'Back', es: 'Volver', de: 'Zurück' })}
           </button>
