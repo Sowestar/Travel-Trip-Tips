@@ -499,6 +499,10 @@
     status_history:
         - working: "NA"
         - agent: "main"
+        - comment: "Fix implémenté dans App.js lignes 3398-3405 et 3542-3561 pour vérifier l'existence d'activités en cache AVANT de définir le state loading initial. Le bug était que ResultsPage était démonté lors de la navigation, et son state loading était réinitialisé à true à chaque montage, forçant un reload."
+    status_history:
+        - working: "NA"
+        - agent: "main"
         - comment: "CRITICAL BUG FIX: User reported Loading Intelligence video loops 6 times and shows incorrect photos (New York photos for Dubai search). Applied fixes: 1) Added useRef guards (hasInitialized, hasLoadedPhotos) to prevent multiple API calls, 2) Fixed video playbook logic to ensure video plays ONLY ONCE, 3) Fixed photo fetching to load city-specific photos after video plays. TESTING REQUIRED: Dubai search (video should play 1 time, photos should be Dubai-specific), Paris search verification, console logs analysis for specific patterns."
         - working: true
         - agent: "testing"
