@@ -63,8 +63,7 @@ async def get_validated_activity_images(
                 title=activity['title'],
                 city=activity.get('city', ''),
                 country=activity.get('country', ''),
-                tags=[activity.get('category', 'general')],
-                diversity_index=attempt
+                tags=[activity.get('category', 'general')]
             )
             
             if result.get('bestImage'):
