@@ -3394,14 +3394,25 @@ const ResultsPage = () => {
   const userSession = getUserSession();
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   
-  // Initialize loading state from localStorage to persist across navigation
+  // 💾 SMART LOADING STATE: Check cache BEFORE deciding initial loading state
   const shouldShowLoadingFromStorage = localStorage.getItem('should_show_loading') === 'true';
-  const [loading, setLoading] = useState(shouldShowLoadingFromStorage || true);
+  const cachedActivitiesExist = localStorage.getItem('cached_activities');
+  const cacheTimestamp = localStorage.getItem('cache_timestamp');
+  const cacheAge = cacheTimestamp ? Date.now() - parseInt(cacheTimestamp) : Infinity;
+  const cacheValid = cacheAge < 30 * 60 * 1000; // 30 minutes
+  
+  // Si cache valide → PAS de loading screen
+  const initialLoadingState = shouldShowLoadingFromStorage || (!cachedActivitiesExist || !cacheValid);
+  const [loading, setLoading] = useState(initialLoadingState);
   
   // Remove the flag after reading
   if (shouldShowLoadingFromStorage) {
     localStorage.removeItem('should_show_loading');
     console.log('🎬 ResultsPage: Initialized with loading=true from localStorage');
+  }
+  
+  if (cachedActivitiesExist && cacheValid) {
+    console.log('💾 Cache valide détecté → Pas de loading screen initial');
   }
   
   const [loadingProgress, setLoadingProgress] = useState(0);
