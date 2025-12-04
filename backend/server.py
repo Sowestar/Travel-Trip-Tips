@@ -5885,9 +5885,24 @@ JSON format:
                                 )
                                 
                                 if image_result and image_result.get('image_url'):
-                                    image_url = image_result['image_url']
+                                    original_url = image_result['image_url']
                                     logging.info(f"   ✅ FROM {image_result['api_used'].upper()}: {title[:40]}")
-                                    # Cache for future use
+                                    
+                                    # ☁️ Upload SYNCHRONE vers Cloudinary
+                                    try:
+                                        logging.info(f"   ☁️ Uploading to Cloudinary...")
+                                        cloudinary_url = cloudinary_service.upload_from_url(
+                                            original_url,
+                                            title,
+                                            request.destination
+                                        )
+                                        image_url = cloudinary_url
+                                        logging.info(f"   ✅ CLOUDINARY upload success")
+                                    except Exception as e:
+                                        logging.error(f"   ⚠️ Cloudinary failed: {e}, using original URL")
+                                        image_url = original_url
+                                    
+                                    # Cache the final URL (Cloudinary or original)
                                     await image_cache.set(title, request.destination, image_url)
                                 else:
                                     # 4️⃣ Fallback intelligent avec prompt strict
