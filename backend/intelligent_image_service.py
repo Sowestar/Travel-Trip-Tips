@@ -419,7 +419,9 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
             return None
     
     except Exception as e:
+        import traceback
         print(f"  ❌ Erreur LLM: {e}")
+        print(f"  📋 Traceback: {traceback.format_exc()}")
         return None
 
 
