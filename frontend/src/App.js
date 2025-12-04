@@ -3420,8 +3420,32 @@ const ResultsPage = () => {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   useEffect(() => {
+    // 🔍 AMÉLIORATION: Vérifier d'abord si on a déjà des activités en cache
+    const cachedActivities = localStorage.getItem('cached_activities');
+    const hasActivitiesInMemory = activities.current && activities.current.length > 0;
+    
+    // Si on revient en arrière et qu'on a des activités en mémoire, ne rien recharger
+    if (hasActivitiesInMemory && !location.state?.forceRefresh) {
+      console.log('✅ RETOUR EN ARRIÈRE: Activités déjà en mémoire, pas de rechargement');
+      console.log(`📦 ${activities.current.length} activités conservées`);
+      
+      // S'assurer que displayedActivities est à jour
+      if (displayedActivities.length === 0) {
+        setDisplayedActivities(activities.current);
+      }
+      
+      // Charger seulement les infos supplémentaires
+      loadFavorites();
+      loadAiRecommendations();
+      checkPremiumStatus();
+      if (userSession) {
+        loadUserStatus();
+      }
+      return;
+    }
+    
     // Guard against React.StrictMode double-mounting in development
-    if (hasProcessedInitialLoad.current) {
+    if (hasProcessedInitialLoad.current && !location.state?.forceRefresh) {
       console.log('⏭️ Skipping duplicate mount (React.StrictMode)');
       return;
     }
