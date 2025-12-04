@@ -277,7 +277,11 @@ const ActivityDetailPage = () => {
     <div className="activity-detail-page">
       {/* Top action bar (back + share) */}
       <div className="top-bar">
-        <button className="icon-btn" onClick={() => navigate(-1)} aria-label="Back">
+        <button className="icon-btn" onClick={() => {
+          // Marquer qu'on revient de la page de détail
+          window.history.replaceState({ ...window.history.state, fromDetail: true }, '');
+          navigate(-1);
+        }} aria-label="Back">
           <ArrowLeft className="icon" />
         </button>
         <div className="spacer" />
