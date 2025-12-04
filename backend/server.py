@@ -5539,14 +5539,16 @@ JSON format:
             expanded_radius = effective_max_distance * 2
             logging.info(f"🔄 Retry with expanded radius: {expanded_radius:.1f} km")
             
-            # Construire un message de fallback explicite
+            # Construire un message de fallback explicite - demander PLUS pour avoir marge
+            activities_needed = max(8 - len(activities), 4)  # Au moins 4 de plus
             fallback_message = UserMessage(text=f"""
-The previous search returned only {len(activities)} activities but we need 6.
-Generate {6 - len(activities)} additional activities for {request.destination}:
+The previous search returned only {len(activities)} activities but we need at least 6.
+Generate {activities_needed} additional DIVERSE activities for {request.destination}:
 - Expand search radius to {expanded_radius:.1f} km
 - Include nearby neighborhoods and districts
-- Same category ({', '.join(request.profile.interests)}) but accept ALL subcategories
+- Broaden category scope: {', '.join(request.profile.interests)} AND related activities
 - Ensure variety in distance and activity types
+- Mix popular AND hidden gems
 - Format: same JSON structure as before
 """)
             
