@@ -105,23 +105,28 @@ def generate_search_queries(
     # Nettoyer le titre (retirer tirets, descriptions)
     clean_title = re.sub(r'\s*[-–—]\s*.*$', '', title).strip()
     
-    # Niveau 1 : Titre + Ville (priorité max)
+    # 🎯 NIVEAU 1 : ULTRA PRÉCIS - Titre + Ville + Pays (priorité max)
+    if clean_title and city and country:
+        queries.append((f"{clean_title} {city} {country}", 100))
+        queries.append((f"{clean_title} in {city} {country}", 98))
+    
+    # Niveau 2 : Titre + Ville
     if clean_title and city:
-        queries.append((f"{clean_title} {city}", 100))
-        queries.append((f"{clean_title} {city} interior", 95))
+        queries.append((f"{clean_title} {city}", 95))
+        queries.append((f"{clean_title} at {city}", 93))
     
-    # Niveau 2 : Thème + Ville
+    # Niveau 3 : Thème + Ville + Pays (NOUVEAU - plus précis)
     for theme in themes[:3]:
-        queries.append((f"{theme} {city}", 90))
-        queries.append((f"{theme} {city} {country}", 85))
+        queries.append((f"{theme} {city} {country}", 90))
+        queries.append((f"{theme} in {city}", 88))
     
-    # Niveau 3 : Titre + Pays
+    # Niveau 4 : Titre + Pays
     if clean_title:
-        queries.append((f"{clean_title} {country}", 80))
+        queries.append((f"{clean_title} {country}", 85))
     
-    # Niveau 4 : Thème + Pays
+    # Niveau 5 : Thème + Pays
     for theme in themes[:2]:
-        queries.append((f"{theme} {country}", 75))
+        queries.append((f"{theme} {country}", 80))
     
     # Niveau 5 : Ville seule (photography)
     queries.append((f"{city} travel photography", 70))
