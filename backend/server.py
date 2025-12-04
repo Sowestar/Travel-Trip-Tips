@@ -4486,35 +4486,54 @@ JSON format:
                             'confidence': image_result['confidence_total']
                         }
                 
-                # 4️⃣ FALLBACK : Pexels simple (si multi-engine désactivé)
-                if pexels_service and not multi_image_engine:
-                    logging.info(f"   🎨 Fallback: Pexels simple...")
-                    pexels_image = await pexels_service.search_activity_image(title, request.destination)
+                # 4️⃣ FALLBACK INTELLIGENT : Pipeline avec prompt strict (si multi-engine désactivé)
+                if not multi_image_engine:
+                    logging.info(f"   🎯 Fallback: Intelligent pipeline with LLM...")
                     
-                    if pexels_image:
+                    city_parts = request.destination.split(",")
+                    city_name = city_parts[0].strip()
+                    country_name = city_parts[1].strip() if len(city_parts) > 1 else ""
+                    
+                    intelligent_result = await search_best_image(
+                        title=title,
+                        city=city_name,
+                        country=country_name,
+                        tags=[activity_data.get('category', 'general')]
+                    )
+                    
+                    if intelligent_result and intelligent_result.get('bestImage'):
                         return {
                             'index': i,
                             'activity_data': activity_data,
-                            'image_task': pexels_image,
+                            'image_task': intelligent_result['bestImage'],
                             'distance': distance,
                             'needs_cloudinary_upload': True,
-                            'from_pexels': True
+                            'from_intelligent_fallback': True
                         }
                 
-                # 5️⃣ DERNIER RECOURS : Pexels simple (ancien système validé)
-                logging.info(f"   ⚠️ Last resort: Pexels simple (ancien système)...")
-                if pexels_service:
-                    pexels_image = await pexels_service.search_activity_image(title, request.destination)
-                    
-                    if pexels_image:
-                        return {
-                            'index': i,
-                            'activity_data': activity_data,
-                            'image_task': pexels_image,
-                            'distance': distance,
-                            'needs_cloudinary_upload': True,
-                            'from_pexels_fallback': True
-                        }
+                # 5️⃣ DERNIER RECOURS : Pipeline intelligent (même système partout)
+                logging.info(f"   ⚠️ Last resort: Intelligent pipeline...")
+                
+                city_parts = request.destination.split(",")
+                city_name = city_parts[0].strip()
+                country_name = city_parts[1].strip() if len(city_parts) > 1 else ""
+                
+                intelligent_result = await search_best_image(
+                    title=title,
+                    city=city_name,
+                    country=country_name,
+                    tags=[activity_data.get('category', 'general')]
+                )
+                
+                if intelligent_result and intelligent_result.get('bestImage'):
+                    return {
+                        'index': i,
+                        'activity_data': activity_data,
+                        'image_task': intelligent_result['bestImage'],
+                        'distance': distance,
+                        'needs_cloudinary_upload': True,
+                        'from_intelligent_last_resort': True
+                    }
                 
                 # 6️⃣ ULTIME FALLBACK : Image générique mais diversifiée
                 logging.warning(f"   ⚠️ Using diversified generic fallback...")
