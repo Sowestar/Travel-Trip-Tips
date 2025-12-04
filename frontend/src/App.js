@@ -3395,26 +3395,26 @@ const ResultsPage = () => {
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   
   // 💾 SMART LOADING STATE: Check cache BEFORE deciding initial loading state
-  // 🔙 DÉTECTION BOUTON RETOUR : Ne pas montrer loading si navigation via back button
-  const isBackNavigation = window.history.state?.fromDetail === true;
+  // 🔙 DÉTECTION BOUTON RETOUR : Via localStorage (géré dans useEffect)
   const shouldShowLoadingFromStorage = localStorage.getItem('should_show_loading') === 'true';
   const cachedActivitiesExist = localStorage.getItem('cached_activities');
   const cacheTimestamp = localStorage.getItem('cache_timestamp');
   const cacheAge = cacheTimestamp ? Date.now() - parseInt(cacheTimestamp) : Infinity;
   const cacheValid = cacheAge < 30 * 60 * 1000; // 30 minutes
+  const isReturningFromDetail = localStorage.getItem('returning_from_detail') === 'true';
   
-  // Si retour arrière OU cache valide → PAS de loading screen
-  const initialLoadingState = !isBackNavigation && (shouldShowLoadingFromStorage || (!cachedActivitiesExist || !cacheValid));
+  // Si retour arrière → Pas de loading, sinon vérifier cache
+  const initialLoadingState = isReturningFromDetail ? false : (shouldShowLoadingFromStorage || (!cachedActivitiesExist || !cacheValid));
   const [loading, setLoading] = useState(initialLoadingState);
   
   // Remove the flag after reading
-  if (shouldShowLoadingFromStorage && !isBackNavigation) {
+  if (shouldShowLoadingFromStorage && !isReturningFromDetail) {
     localStorage.removeItem('should_show_loading');
     console.log('🎬 ResultsPage: Initialized with loading=true from localStorage');
   }
   
-  if (isBackNavigation) {
-    console.log('🔙 Navigation retour détectée → Utilisation du cache immédiate');
+  if (isReturningFromDetail) {
+    console.log('🔙 Navigation retour détectée → Pas de loading');
   } else if (cachedActivitiesExist && cacheValid) {
     console.log('💾 Cache valide détecté → Pas de loading screen initial');
   }
