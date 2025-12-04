@@ -21,6 +21,10 @@
    
    - `/app/frontend/src/pages/ActivityDetailPage.jsx` (lignes 264, 282)
      - Changé `localStorage.setItem('returning_from_detail', 'true')` → `sessionStorage.setItem('returning_from_detail', 'true')`
+   
+   - `/app/frontend/src/pages/ActivityDetailPagePremium.jsx` (lignes 326, 344) **[BUG CRITIQUE DÉCOUVERT]**
+     - Ajouté `sessionStorage.setItem('returning_from_detail', 'true')` aux deux boutons retour
+     - Ce fichier utilisait `navigate(-1)` sans flag, cassant le cache pour les utilisateurs premium
 
 **Comportement attendu**:
 - Clic sur une activité → Navigation vers détail
