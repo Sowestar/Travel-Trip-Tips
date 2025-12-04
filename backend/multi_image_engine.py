@@ -23,6 +23,9 @@ from typing import Dict, List, Optional, Tuple
 from dataclasses import dataclass
 import re
 
+# Import de la sélection guidée par LLM
+from intelligent_image_service import llm_guided_selection
+
 logger = logging.getLogger(__name__)
 
 
