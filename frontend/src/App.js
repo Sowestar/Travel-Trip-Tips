@@ -3420,45 +3420,52 @@ const ResultsPage = () => {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   useEffect(() => {
-    // 🔍 AMÉLIORATION: Vérifier d'abord si on a déjà des activités en cache
-    const cachedActivities = localStorage.getItem('cached_activities');
-    const hasActivitiesInMemory = activities.current && activities.current.length > 0;
-    
-    // Si on revient en arrière et qu'on a des activités en mémoire, ne rien recharger
-    if (hasActivitiesInMemory && !location.state?.forceRefresh) {
-      console.log('✅ RETOUR EN ARRIÈRE: Activités déjà en mémoire, pas de rechargement');
-      console.log(`📦 ${activities.current.length} activités conservées`);
-      
-      // S'assurer que displayedActivities est à jour
-      if (displayedActivities.length === 0) {
-        setDisplayedActivities(activities.current);
-      }
-      
-      // Charger seulement les infos supplémentaires
-      loadFavorites();
-      loadAiRecommendations();
-      checkPremiumStatus();
-      if (userSession) {
-        loadUserStatus();
-      }
-      return;
-    }
-    
-    // Guard against React.StrictMode double-mounting in development
-    if (hasProcessedInitialLoad.current && !location.state?.forceRefresh) {
-      console.log('⏭️ Skipping duplicate mount (React.StrictMode)');
-      return;
-    }
-    
-    hasProcessedInitialLoad.current = true;
-    
-    // Check if we need to auto-start generation (coming from Simple Filter)
-    const forceLoading = localStorage.getItem('force_loading_intelligence');
+    // 🔍 SOLUTION ROBUSTE: Vérifier localStorage AVANT tout
+    // Car le composant se démonte complètement lors de la navigation
+    const cachedActivitiesStr = localStorage.getItem('cached_activities');
+    const cacheTimestamp = localStorage.getItem('activities_cache_timestamp');
     const forceRefresh = location.state?.forceRefresh || false;
+    const forceLoading = localStorage.getItem('force_loading_intelligence');
+    
+    // Vérifier si le cache est encore valide (30 minutes)
+    const now = Date.now();
+    const cacheAge = cacheTimestamp ? now - parseInt(cacheTimestamp) : Infinity;
+    const cacheValid = cacheAge < 30 * 60 * 1000; // 30 minutes
     
     console.log('🔄 ResultsPage mounted');
-    console.log('🎬 force_loading_intelligence flag:', forceLoading);
-    console.log('🔄 forceRefresh from navigation:', forceRefresh);
+    console.log(`💾 Cache status: ${cacheValid ? 'VALID' : 'EXPIRED'} (age: ${Math.round(cacheAge/1000)}s)`);
+    
+    // Si cache valide ET pas de forceRefresh → utiliser le cache
+    if (cachedActivitiesStr && cacheValid && !forceRefresh && !forceLoading) {
+      try {
+        const cachedActivities = JSON.parse(cachedActivitiesStr);
+        
+        if (cachedActivities && cachedActivities.length > 0) {
+          console.log(`✅ CACHE HIT: ${cachedActivities.length} activités restaurées depuis localStorage`);
+          console.log('⚡ Pas de rechargement nécessaire');
+          
+          // Restaurer les activités
+          activities.current = cachedActivities;
+          setDisplayedActivities(cachedActivities);
+          setLoading(false);
+          
+          // Charger seulement les données annexes
+          loadFavorites();
+          loadAiRecommendations();
+          checkPremiumStatus();
+          if (userSession) {
+            loadUserStatus();
+          }
+          
+          return; // ← IMPORTANT: Ne pas continuer
+        }
+      } catch (e) {
+        console.error('❌ Erreur parsing cache:', e);
+        localStorage.removeItem('cached_activities');
+      }
+    }
+    
+    console.log('🔄 Cache MISS ou expiré → Chargement des activités');
     
     // Si le flag force_loading_intelligence existe, utiliser la vidéo
     if (forceLoading === 'true') {
@@ -3467,7 +3474,7 @@ const ResultsPage = () => {
       loadActivities(true, true); // forceRefresh=true, forceLoadingIntelligence=true
     } else {
       // Sinon, génération normale
-      console.log('🔄 ResultsPage: Normal loading (no video)');
+      console.log('🔄 ResultsPage: Normal loading');
       loadActivities(forceRefresh);
     }
     
@@ -3477,7 +3484,7 @@ const ResultsPage = () => {
     if (userSession) {
       loadUserStatus();
     }
-  }, [userSession, location.state]);
+  }, []);
 
   const checkPremiumStatus = async () => {
     try {
