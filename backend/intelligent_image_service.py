@@ -371,17 +371,10 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
             api_key=EMERGENT_LLM_KEY
         )
         
-        # Créer le message avec le texte et les images
-        from emergentintegrations.llm.chat import FileContent
-        
-        file_contents = []
-        # Ajouter les images pour que le LLM puisse les voir
-        for img in candidate_images[:10]:
-            file_contents.append(
-                FileContent(url=img['url'], content_type="image")
-            )
-        
-        message = UserMessage(text=prompt, file_contents=file_contents if file_contents else None)
+        # Créer le message texte uniquement
+        # Note : Utiliser les descriptions textuelles plutôt que les images visuelles
+        # pour des raisons de performance et de simplicité
+        message = UserMessage(text=prompt)
         
         response = await llm_chat.send_message_async(
             message,
