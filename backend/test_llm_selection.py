@@ -15,9 +15,9 @@ GROQ_API_KEY = os.getenv('GROQ_API_KEY', '')
 async def test_llm_selection():
     """Test simple de sélection LLM"""
     
-    print("🧪 Test LLM Selection")
-    print(f"API Key présente: {'✅' if EMERGENT_LLM_KEY else '❌'}")
-    print(f"API Key: {EMERGENT_LLM_KEY[:20]}..." if EMERGENT_LLM_KEY else "")
+    print("🧪 Test LLM Selection avec Groq")
+    print(f"API Key présente: {'✅' if GROQ_API_KEY else '❌'}")
+    print(f"API Key: {GROQ_API_KEY[:20]}..." if GROQ_API_KEY else "")
     print()
     
     # Données de test
