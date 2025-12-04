@@ -179,22 +179,29 @@ class IntelligentImageSystemTests:
                 "payload": {
                     "destination": "Paris, France",
                     "search_type": "simple",
-                    "user_session": f"test-paris-{int(time.time())}",
-                    "travelers_count": 2,
-                    "has_children": False,
-                    "transport_mode": "transit"
+                    "profile": {
+                        "user_session": f"test-paris-{int(time.time())}",
+                        "travelers_count": 2,
+                        "has_children": False,
+                        "interests": ["culture", "gastronomie"],
+                        "language": "fr",
+                        "transport_mode": "transit"
+                    }
                 }
             },
             {
                 "name": "Filtered Search (Rome + culture)",
                 "payload": {
                     "destination": "Rome, Italy",
-                    "interests": ["culture", "shopping"],
                     "search_type": "simple",
-                    "user_session": f"test-rome-{int(time.time())}",
-                    "travelers_count": 2,
-                    "has_children": False,
-                    "transport_mode": "transit"
+                    "profile": {
+                        "user_session": f"test-rome-{int(time.time())}",
+                        "travelers_count": 2,
+                        "has_children": False,
+                        "interests": ["culture", "shopping"],
+                        "language": "fr",
+                        "transport_mode": "transit"
+                    }
                 }
             },
             {
@@ -202,10 +209,14 @@ class IntelligentImageSystemTests:
                 "payload": {
                     "destination": "Lyon, France",
                     "search_type": "simple",
-                    "user_session": f"test-lyon-{int(time.time())}",
-                    "travelers_count": 2,
-                    "has_children": False,
-                    "transport_mode": "transit"
+                    "profile": {
+                        "user_session": f"test-lyon-{int(time.time())}",
+                        "travelers_count": 2,
+                        "has_children": False,
+                        "interests": ["culture", "gastronomie"],
+                        "language": "fr",
+                        "transport_mode": "transit"
+                    }
                 }
             }
         ]
