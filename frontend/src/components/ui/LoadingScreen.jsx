@@ -295,6 +295,7 @@ const LoadingScreen = ({
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage: `url(${currentImage.url})`,
+            backgroundColor: currentImage.color || '#1a1a2e', // Fond sombre pendant chargement image
             animation: 'fadeIn 0.3s ease'
           }}
         >
