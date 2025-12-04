@@ -5896,18 +5896,26 @@ JSON format:
                                     # Cache for future use
                                     await image_cache.set(title, request.destination, image_url)
                                 else:
-                                    # 4️⃣ Fallback to Pexels
-                                    if pexels_service:
-                                        pexels_image = await pexels_service.search_activity_image(title, request.destination)
-                                        if pexels_image:
-                                            image_url = pexels_image
-                                            logging.info(f"   🎨 FROM PEXELS: {title[:40]}")
-                                        else:
-                                            # 5️⃣ Final fallback with diversity
-                                            fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
-                                            category_index = i % len(fallback_categories)
-                                            fallback_category = fallback_categories[category_index]
-                                            image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
+                                    # 4️⃣ Fallback intelligent avec prompt strict
+                                    logging.info(f"   🎯 Fallback to intelligent pipeline: {title[:40]}")
+                                    
+                                    intelligent_result = await search_best_image(
+                                        title=title,
+                                        city=city_name,
+                                        country=country_name,
+                                        tags=[activity_data.get('category', 'general')]
+                                    )
+                                    
+                                    if intelligent_result and intelligent_result.get('bestImage'):
+                                        image_url = intelligent_result['bestImage']
+                                        logging.info(f"   ✅ FROM INTELLIGENT PIPELINE: {title[:40]}")
+                                        await image_cache.set(title, request.destination, image_url)
+                                    else:
+                                        # 5️⃣ Final fallback with diversity
+                                        fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
+                                        category_index = i % len(fallback_categories)
+                                        fallback_category = fallback_categories[category_index]
+                                        image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
                                             logging.warning(f"   ⚠️ FALLBACK: {title[:40]}")
                                     else:
                                         # No Pexels, use diversified fallback
