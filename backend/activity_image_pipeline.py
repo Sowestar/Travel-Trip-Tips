@@ -90,12 +90,12 @@ async def get_validated_activity_images(
         logging.info(f"  ✅ {len(candidates)} image(s) candidate(s) trouvée(s)")
     
     # Phase 2: Validation stricte de chaque activité
-    logging.info(f"\n🎯 PHASE 2: Validation stricte avec règles expert...")
+    logging.info("\n🎯 PHASE 2: Validation stricte avec règles expert...")
     
     validated_activities = await batch_strict_validate(enriched_activities)
     
     # Phase 3: Détection de doublons entre toutes les activités
-    logging.info(f"\n🔍 PHASE 3: Détection de doublons inter-activités...")
+    logging.info("\n🔍 PHASE 3: Détection de doublons inter-activités...")
     
     activities_for_duplicate_check = [
         {
@@ -109,7 +109,7 @@ async def get_validated_activity_images(
     duplicate_result = await detect_duplicates_in_batch(activities_for_duplicate_check)
     
     # Phase 4: Remplacer les images avec score < 75 ou doublons
-    logging.info(f"\n🔧 PHASE 4: Remplacement des images problématiques...")
+    logging.info("\n🔧 PHASE 4: Remplacement des images problématiques...")
     
     activities_to_fix = set()
     
@@ -175,10 +175,10 @@ async def get_validated_activity_images(
                     else:
                         logging.info(f"    ⚠️ Image trouvée mais score insuffisant: {new_validation['score']}")
                 else:
-                    logging.info(f"    ⚠️ Image déjà utilisée ou introuvable")
+                    logging.info("    ⚠️ Image déjà utilisée ou introuvable")
             else:
                 # Après max_retries, on garde la meilleure qu'on a même si < 75
-                logging.warning(f"    ⚠️ Impossible de trouver une meilleure image, conservation de l'actuelle")
+                logging.warning("    ⚠️ Impossible de trouver une meilleure image, conservation de l'actuelle")
     
     # Statistiques finales
     final_scores = [act['image_score'] for act in validated_activities]
@@ -187,8 +187,8 @@ async def get_validated_activity_images(
     medium_quality = len([s for s in final_scores if 75 <= s < 85])
     low_quality = len([s for s in final_scores if s < 75])
     
-    logging.info(f"\n" + "="*70)
-    logging.info(f"📊 STATISTIQUES FINALES DU PIPELINE:")
+    logging.info("\n" + "="*70)
+    logging.info("📊 STATISTIQUES FINALES DU PIPELINE:")
     logging.info(f"  Total activités: {len(validated_activities)}")
     logging.info(f"  Score moyen: {avg_score:.1f}/100")
     logging.info(f"  ✅ Haute qualité (≥85): {high_quality}")
@@ -238,7 +238,7 @@ async def get_single_validated_image(
             })
     
     if not candidates:
-        logging.warning(f"  ⚠️ Aucune image candidate trouvée")
+        logging.warning("  ⚠️ Aucune image candidate trouvée")
         return {
             'image_url': f"https://source.unsplash.com/800x600/?{category},{city}",
             'score': 0,
