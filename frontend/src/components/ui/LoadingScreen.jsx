@@ -367,6 +367,12 @@ const LoadingScreen = ({
           text-shadow: none !important;
           border: none !important;
           outline: none !important;
+          background: transparent !important;
+        }
+        
+        /* Ensure no white flashes during state transitions */
+        .absolute.inset-0 {
+          background-color: #1a1a2e;
         }
       `}</style>
     </div>
