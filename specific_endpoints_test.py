@@ -16,7 +16,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 # Configuration de l'environnement de test
-BACKEND_URL = "https://filterfixer.preview.emergentagent.com/api"
+BACKEND_URL = "https://smartload-system.preview.emergentagent.com/api"
 TIMEOUT = 30.0
 
 class SpecificEndpointsTests:

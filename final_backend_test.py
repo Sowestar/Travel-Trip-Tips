@@ -11,7 +11,7 @@ from datetime import datetime
 import time
 
 class FinalBackendTester:
-    def __init__(self, base_url="https://filterfixer.preview.emergentagent.com"):
+    def __init__(self, base_url="https://smartload-system.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.test_user_session = f"final_test_user_{datetime.now().strftime('%H%M%S')}"

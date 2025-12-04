@@ -22,7 +22,7 @@ def test_blog_submission():
     print("="*60)
     
     # API endpoint
-    api_url = "https://filterfixer.preview.emergentagent.com/api/blog/submit"
+    api_url = "https://smartload-system.preview.emergentagent.com/api/blog/submit"
     
     # Create test image
     print("\n📸 Creating test image...")
@@ -102,7 +102,7 @@ if __name__ == "__main__":
     if success:
         print("🎉 Test completed successfully!")
         print("\nNext steps:")
-        print("1. Check https://filterfixer.preview.emergentagent.com/blog")
+        print("1. Check https://smartload-system.preview.emergentagent.com/blog")
         print("2. Verify images are displayed")
         print("3. Check email at feedback@traveltripntips.com if moderation")
     else:
