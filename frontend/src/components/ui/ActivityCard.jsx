@@ -46,6 +46,9 @@ const ActivityCard = ({
 
   const openDetail = (e) => {
     e.preventDefault();
+    // Marquer dans l'historique qu'on va vers la page de détail
+    // Cela permettra de détecter le bouton retour
+    window.history.replaceState({ ...window.history.state, fromResults: true }, '');
     navigate(`/activity/${activity.id}`, { state: { activity } });
   };
 
