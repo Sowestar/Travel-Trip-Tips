@@ -7407,19 +7407,34 @@ async def get_activity_detail(activity_id: str, language: str = "fr"):
         elif doc.get("image_url"):
             images = [doc.get("image_url")]
         
-        # Fallback Pexels si aucune image
-        if not images and pexels_service:
+        # 🎯 FALLBACK INTELLIGENT : Pipeline complet avec prompt strict LLM
+        if not images:
             try:
                 activity_title = doc.get("name") or doc.get("title") or ""
                 city = doc.get("city") or ""
-                if activity_title:
-                    logging.info(f"🖼️ No images for '{activity_title}', fetching from Pexels...")
-                    pexels_result = await pexels_service.search_activity_image(activity_title, city)
-                    if pexels_result:
-                        images = [pexels_result]
-                        logging.info(f"✅ Pexels fallback: found image for '{activity_title}'")
+                country = doc.get("country") or ""
+                category = doc.get("category") or "general"
+                
+                if activity_title and city:
+                    logging.info(f"🖼️ No images for '{activity_title}', using INTELLIGENT pipeline...")
+                    
+                    # Utiliser le pipeline intelligent avec prompt strict LLM
+                    # (même système que lors de la génération initiale)
+                    result = await search_best_image(
+                        title=activity_title,
+                        city=city,
+                        country=country,
+                        tags=[category]
+                    )
+                    
+                    if result and result.get('bestImage'):
+                        images = [result['bestImage']]
+                        logging.info(f"✅ Intelligent fallback: selected image via LLM")
+                        logging.info(f"   📝 Metadata: {result.get('metadata', {})}")
+                    else:
+                        logging.warning(f"⚠️ Intelligent fallback returned no image")
             except Exception as e:
-                logging.error(f"❌ Pexels fallback error: {e}")
+                logging.error(f"❌ Intelligent fallback error: {e}")
 
         # Coordinates
         lat = doc.get("lat")
