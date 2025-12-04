@@ -399,15 +399,15 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
             selected_idx = result.get('selected_image_index')
             
             if selected_idx is None or selected_idx < 1 or selected_idx > len(candidate_images):
-                print("  ❌ LLM: Aucune image appropriée trouvée")
+                logging.warning("  ❌ LLM: Aucune image appropriée trouvée")
                 return None
             
             # Index 1-based dans le prompt, convertir en 0-based
             selected_img = candidate_images[selected_idx - 1]
             
-            print(f"  ✅ LLM a choisi l'image {selected_idx}/{len(candidate_images)}")
-            print(f"  📝 Justification: {result.get('justification', 'N/A')}")
-            print(f"  🎯 Confiance: {result.get('confidence', 0)}%")
+            logging.info(f"  ✅ LLM a choisi l'image {selected_idx}/{len(candidate_images)}")
+            logging.info(f"  📝 Justification: {result.get('justification', 'N/A')}")
+            logging.info(f"  🎯 Confiance: {result.get('confidence', 0)}%")
             
             return {
                 'selected_url': selected_img['url'],
