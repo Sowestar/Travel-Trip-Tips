@@ -121,8 +121,17 @@ const LoadingScreen = ({
     setVideoUrl(url);
   }, [destination]);
   
-  // Préchargement carrousel en arrière-plan
+  // Préchargement carrousel en arrière-plan + image de fond immédiate
   useEffect(() => {
+    // Image de fond générique IMMÉDIATE pour éviter écran bleu
+    const continent = detectContinent(destination);
+    const defaultImage = {
+      url: `https://source.unsplash.com/1920x1080/?travel,${continent}`,
+      color: '#1a1a2e',
+      description: destination
+    };
+    setCarouselImages([defaultImage]);
+    
     const loadCarousel = async () => {
       try {
         const API = process.env.REACT_APP_BACKEND_URL || '';
@@ -142,8 +151,7 @@ const LoadingScreen = ({
         }
       } catch (error) {
         console.warn('⚠️ Erreur préchargement carrousel:', error);
-        // Fallback: images par défaut
-        setCarouselImages([{ url: '', color: '#1a1a2e', description: destination }]);
+        // Garder l'image par défaut
       }
     };
     
