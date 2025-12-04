@@ -7484,9 +7484,21 @@ async def get_activity_detail(activity_id: str, language: str = "fr"):
                     )
                     
                     if result and result.get('bestImage'):
-                        images = [result['bestImage']]
-                        logging.info(f"✅ Intelligent fallback: selected image via LLM")
-                        logging.info(f"   📝 Metadata: {result.get('metadata', {})}")
+                        original_url = result['bestImage']
+                        logging.info(f"✅ Intelligent fallback: selected image")
+                        
+                        # ☁️ Upload vers Cloudinary
+                        try:
+                            cloudinary_url = cloudinary_service.upload_from_url(
+                                original_url,
+                                activity_title,
+                                f"{city}, {country}"
+                            )
+                            images = [cloudinary_url]
+                            logging.info(f"   ✅ Uploaded to Cloudinary")
+                        except Exception as e:
+                            logging.error(f"   ⚠️ Cloudinary failed: {e}, using original")
+                            images = [original_url]
                     else:
                         logging.warning(f"⚠️ Intelligent fallback returned no image")
             except Exception as e:
