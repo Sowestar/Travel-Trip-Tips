@@ -1352,11 +1352,11 @@
   run_ui: false
 
 ## test_plan:
-  current_focus: 
-    - "Cache des Activités - Bouton Retour Navigation"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
+  cache_bouton_retour_tested: true
   review_request_completed: true
   adsense_integration_completed: true
   unsplash_image_matching_tested: true
