@@ -382,17 +382,28 @@ async def search_best_image(
     print(f"  ✅ Meilleure image: {best['url']} (score: {best['score']})")
     print(f"  📸 Source: {best['source']}, par {best['photographer']}")
     
+    result_metadata = {
+        'score': best['score'],
+        'source': best['source'],
+        'photographer': best['photographer'],
+        'color': best.get('color'),
+        'description': best.get('description'),
+        'searched_queries': [q[0] for q in queries[:5]],
+        'from_cache': False
+    }
+    
+    # 💾 SAUVEGARDER EN CACHE
+    if use_cache:
+        try:
+            from image_cache_service import set_cached_image
+            await set_cached_image(title, city, country, tags, best['url'], result_metadata)
+        except Exception as e:
+            print(f"  ⚠️ Erreur sauvegarde cache (ignorée): {e}")
+    
     return {
         'bestImage': best['url'],
         'alternatives': alternatives,
-        'metadata': {
-            'score': best['score'],
-            'source': best['source'],
-            'photographer': best['photographer'],
-            'color': best.get('color'),
-            'description': best.get('description'),
-            'searched_queries': [q[0] for q in queries[:5]]
-        }
+        'metadata': result_metadata
     }
 
 
