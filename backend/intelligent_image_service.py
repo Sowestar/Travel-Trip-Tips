@@ -137,10 +137,23 @@ def generate_search_queries(
         print("  ⚠️ landmark_keywords module not available")
         landmark_data = None
     
-    # 🎯 NIVEAU 1 : ULTRA PRÉCIS - Titre + Ville + Pays (priorité max)
+    # 🎯 NIVEAU 2 : ULTRA PRÉCIS - Titre + Ville + Pays avec format professionnel
+    # (Priorité haute si pas de landmark officiel, sinon fallback)
+    priority_title_base = 95 if not landmark_data else 85
+    
     if clean_title and city and country:
-        queries.append((f"{clean_title} {city} {country}", 100))
-        queries.append((f"{clean_title} in {city} {country}", 98))
+        # Format ultra-calibré avec exclusions
+        calibrated = (
+            f"{clean_title}, {city}, {country}. "
+            f"Professional landscape photo, realistic, high quality. "
+            f"No people visible, no selfies, no cars, no random streets. "
+            f"Focus on architecture, monument, or authentic scene"
+        )
+        queries.append((calibrated, priority_title_base))
+        
+        # Variante standard (fallback)
+        queries.append((f"{clean_title} {city} {country}", priority_title_base - 2))
+        queries.append((f"{clean_title} in {city} {country}", priority_title_base - 4))
     
     # Niveau 2 : Titre + Ville
     if clean_title and city:
