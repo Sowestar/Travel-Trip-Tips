@@ -4455,14 +4455,56 @@ JSON format:
                         'from_cloudinary': True
                     }
                 
-                # 3️⃣ PAS DANS CLOUDINARY NI CACHE : Utiliser le MULTI-IMAGE ENGINE avec DIVERSITÉ
+                # 🏛️ NOUVEAUTÉ: MONUMENT MATCHING (Priorité absolue avant recherche images)
+                # Si l'activité matche un monument de la base interne (>70%), utiliser ses données
+                city_parts = request.destination.split(",")
+                city_name = city_parts[0].strip()
+                country_name = city_parts[1].strip() if len(city_parts) > 1 else ""
+                
+                try:
+                    from monument_matcher import MonumentMatcher
+                    matcher = MonumentMatcher()
+                    
+                    if matcher.available:
+                        # Tenter appariement
+                        monument, match_score, match_method = matcher.match_activity_to_monument(
+                            activity_title=title,
+                            city=city_name,
+                            country=country_name,
+                            activity_keywords=activity_data.get('keywords', []),
+                            activity_lat=activity_data.get('lat'),
+                            activity_lng=activity_data.get('lng')
+                        )
+                        
+                        # Si match > 70% → Utiliser données monument (images haute qualité)
+                        if monument and match_score >= 0.70:
+                            logging.info(f"   🏛️ MONUMENT MATCH: {title} → {monument.name_en} ({match_score:.0%})")
+                            
+                            # Utiliser première image du monument (déjà optimisée)
+                            if monument.images:
+                                monument_image_url = monument.images[0]
+                                
+                                logging.info(f"   ✅ Using monument DB image (high quality, pre-validated)")
+                                
+                                return {
+                                    'index': i,
+                                    'activity_data': activity_data,
+                                    'image_task': monument_image_url,
+                                    'distance': distance,
+                                    'needs_cloudinary_upload': False,  # Déjà optimisée
+                                    'from_monument_db': True,
+                                    'monument_id': monument.id,
+                                    'match_score': match_score,
+                                    'match_method': match_method
+                                }
+                except ImportError:
+                    logging.warning("   ⚠️ MonumentMatcher not available, continuing with standard pipeline")
+                except Exception as e:
+                    logging.error(f"   ❌ Monument matching error: {e}")
+                
+                # 3️⃣ PAS DANS CLOUDINARY NI CACHE NI MONUMENT DB : Utiliser le MULTI-IMAGE ENGINE
                 if multi_image_engine:
                     logging.info(f"   🚀 Using MULTI-IMAGE ENGINE (Unsplash+Pexels+Wikimedia) - diversity_index={i}...")
-                    
-                    # Extraire ville et pays
-                    city_parts = request.destination.split(",")
-                    city_name = city_parts[0].strip()
-                    country_name = city_parts[1].strip() if len(city_parts) > 1 else ""
                     
                     # Recherche intelligente multi-API avec index de diversité
                     image_result = await multi_image_engine.search_best_image(
