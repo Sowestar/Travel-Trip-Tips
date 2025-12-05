@@ -493,9 +493,9 @@
     implemented: true
     working: false
     file: "frontend/src/App.js, frontend/src/pages/ActivityDetailPagePremium.jsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
@@ -506,6 +506,9 @@
         - working: false
         - agent: "testing"
         - comment: "❌ CRITICAL BUG IDENTIFIED: ActivityDetailPagePremium.jsx missing returning_from_detail flag. While ActivityDetailPage.jsx correctly sets sessionStorage.setItem('returning_from_detail', 'true') on back button clicks (lines 264, 282), ActivityDetailPagePremium.jsx uses simple navigate(-1) without setting the cache flag. This causes cache navigation to fail for premium users. FIXED: Added sessionStorage.setItem('returning_from_detail', 'true') to both back button handlers in ActivityDetailPagePremium.jsx (lines 326, 340). This ensures consistent cache behavior across both detail page variants. Testing required to verify fix works correctly."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ COMPREHENSIVE CACHE TEST FAILED - USER REPORT CONFIRMED! Executed complete user flow test as requested in French review: homepage → Paris search → activity detail → back button navigation. CRITICAL FINDINGS: ❌ Cache NOT working - Missing all expected console logs: 'EARLY RETURN - No API call will be made', 'Back button clicked - flags set', 'Cached activities exists', 'Cache restauré'. ❌ API requests detected after back navigation (adsense/consent calls). ❌ Console shows 'ResultsPage: Normal loading' indicating cache bypass. ROOT CAUSE ANALYSIS: 1) Back button click logs missing - flag setting not working, 2) No cache restoration logs - cache not being detected/used, 3) Early return mechanism not triggered - new API calls made instead of using cache. CONSOLE LOG EVIDENCE: Found 2 init logs, 2 check flags logs, 0 back button logs, 0 cache logs, 0 early return logs, 2 warning logs. CONCLUSION: Le cache ne fonctionne PAS - bug actuel confirmé. The user's report of loading screen + white square + new API requests is accurate. The cache system is not functioning as designed."
     status_history:
         - working: "NA"
         - agent: "main"
