@@ -253,6 +253,16 @@ const LoadingScreen = ({
   
   const currentImage = carouselImages[currentImageIndex] || { url: '', color: '#1a1a2e' };
   
+  // 🔍 DEBUG: Log état pour troubleshooting
+  console.log('🔍 LoadingScreen state:', {
+    loadingState,
+    videoUrl: videoUrl ? 'SET' : 'NULL',
+    videoReady,
+    carouselImagesCount: carouselImages.length,
+    currentImageUrl: currentImage.url ? 'SET' : 'EMPTY',
+    progress
+  });
+  
   return (
     <div 
       className="fixed inset-0 z-50 flex items-center justify-center"
