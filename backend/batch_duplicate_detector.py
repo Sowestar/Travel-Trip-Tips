@@ -105,6 +105,9 @@ async def detect_duplicates_in_batch(
             'image_url': str,
             'image_score': float (optionnel)
         }, ...]
+        use_phash: bool - Utiliser perceptual hashing (rapide)
+        phash_threshold: int - Seuil de distance Hamming (0-64, défaut: 10)
+        llm_fallback: bool - Utiliser LLM si pHash échoue
     
     Returns: {
         'duplicate_groups': [
@@ -112,68 +115,147 @@ async def detect_duplicates_in_batch(
                 'indices': [0, 2, 5],  # Indices des doublons
                 'kept_index': 0,        # Celui avec le meilleur score
                 'eliminated': [2, 5],   # À remplacer
-                'similarity': 95        # Score de similarité
+                'method': 'phash'       # Méthode utilisée
             }
         ],
         'activities_to_replace': [2, 5, ...],
         'stats': {...}
     }
     """
-    print(f"\n🔍 DÉTECTION DOUBLONS BATCH: {len(activities)} activités")
-    print("="*70)
+    logger.info(f"\n🔍 DÉTECTION DOUBLONS BATCH: {len(activities)} activités")
+    logger.info("="*70)
     
     duplicate_groups = []
     checked_pairs = set()
     
-    # Comparer toutes les paires d'images
-    for i in range(len(activities)):
-        for j in range(i + 1, len(activities)):
-            pair_key = (i, j)
-            
-            if pair_key in checked_pairs:
-                continue
-            
-            checked_pairs.add(pair_key)
-            
-            activity1 = activities[i]
-            activity2 = activities[j]
-            
-            print(f"\n🔬 Comparaison {i+1} vs {j+1}:")
-            print(f"  - {activity1['title'][:50]}...")
-            print(f"  - {activity2['title'][:50]}...")
-            
-            # Comparer via Vision LLM
-            similarity = await compare_images_for_duplicates(
-                activity1['image_url'],
-                activity2['image_url'],
-                activity1['title'],
-                activity2['title']
-            )
-            
-            if similarity >= 90:  # Seuil strict pour doublons
-                print(f"  ⚠️ DOUBLON DÉTECTÉ (similarité: {similarity}%)")
-                
-                # Trouver si déjà dans un groupe
-                found_group = None
-                for group in duplicate_groups:
-                    if i in group['indices'] or j in group['indices']:
-                        found_group = group
-                        break
-                
-                if found_group:
-                    # Ajouter au groupe existant
-                    if i not in found_group['indices']:
-                        found_group['indices'].append(i)
-                    if j not in found_group['indices']:
-                        found_group['indices'].append(j)
-                else:
-                    # Créer nouveau groupe
-                    duplicate_groups.append({
-                        'indices': [i, j],
-                        'similarity': similarity
-                    })
+    # 1️⃣ MÉTHODE PERCEPTUAL HASHING (Rapide et fiable)
+    if use_phash and PHASH_AVAILABLE:
+        logger.info("🚀 Utilisation de Perceptual Hashing (pHash)")
+        
+        # Calculer les hashes pour toutes les images en parallèle
+        hash_tasks = []
+        for i, activity in enumerate(activities):
+            hash_tasks.append(compute_phash(activity['image_url']))
+        
+        image_hashes = await asyncio.gather(*hash_tasks)
+        
+        # Stocker les hashes
+        for i, hash_value in enumerate(image_hashes):
+            activities[i]['phash'] = hash_value
+            if hash_value:
+                logger.info(f"  [{i+1}] {activities[i]['title'][:40]}... → {hash_value[:12]}...")
             else:
-                print(f"  ✅ Images différentes (similarité: {similarity}%)")
+                logger.warning(f"  [{i+1}] {activities[i]['title'][:40]}... → ❌ Hash failed")
+        
+        # Comparer toutes les paires via Hamming distance
+        for i in range(len(activities)):
+            for j in range(i + 1, len(activities)):
+                pair_key = (i, j)
+                
+                if pair_key in checked_pairs:
+                    continue
+                
+                checked_pairs.add(pair_key)
+                
+                hash1 = activities[i].get('phash')
+                hash2 = activities[j].get('phash')
+                
+                if not hash1 or not hash2:
+                    logger.info(f"\n🔬 Paire {i+1} vs {j+1}: ⚠️ Hash manquant, skip")
+                    continue
+                
+                # Calculer distance de Hamming
+                distance = hamming_distance(hash1, hash2)
+                
+                # Distance faible = images similaires
+                # Seuil typique: 0-5 = identiques, 6-10 = très similaires, 11-15 = similaires
+                if distance <= phash_threshold:
+                    similarity_percent = max(0, 100 - (distance * 10))  # Approximation
+                    
+                    logger.info(f"\n🔬 Paire {i+1} vs {j+1}:")
+                    logger.info(f"  - {activities[i]['title'][:40]}...")
+                    logger.info(f"  - {activities[j]['title'][:40]}...")
+                    logger.info(f"  ⚠️ DOUBLON DÉTECTÉ (Hamming distance: {distance}, ~{similarity_percent}%)")
+                    
+                    # Trouver si déjà dans un groupe
+                    found_group = None
+                    for group in duplicate_groups:
+                        if i in group['indices'] or j in group['indices']:
+                            found_group = group
+                            break
+                    
+                    if found_group:
+                        # Ajouter au groupe existant
+                        if i not in found_group['indices']:
+                            found_group['indices'].append(i)
+                        if j not in found_group['indices']:
+                            found_group['indices'].append(j)
+                    else:
+                        # Créer nouveau groupe
+                        duplicate_groups.append({
+                            'indices': [i, j],
+                            'hamming_distance': distance,
+                            'similarity': similarity_percent,
+                            'method': 'phash'
+                        })
+                else:
+                    logger.debug(f"  Paire {i+1} vs {j+1}: Distance={distance} (différentes)")
+    
+    # 2️⃣ FALLBACK LLM (Si pHash désactivé ou échoué)
+    elif llm_fallback:
+        logger.info("🤖 Utilisation de Vision LLM (fallback)")
+        
+        for i in range(len(activities)):
+            for j in range(i + 1, len(activities)):
+                pair_key = (i, j)
+                
+                if pair_key in checked_pairs:
+                    continue
+                
+                checked_pairs.add(pair_key)
+                
+                activity1 = activities[i]
+                activity2 = activities[j]
+                
+                logger.info(f"\n🔬 Comparaison {i+1} vs {j+1}:")
+                logger.info(f"  - {activity1['title'][:50]}...")
+                logger.info(f"  - {activity2['title'][:50]}...")
+                
+                # Comparer via Vision LLM
+                similarity = await compare_images_for_duplicates(
+                    activity1['image_url'],
+                    activity2['image_url'],
+                    activity1['title'],
+                    activity2['title']
+                )
+                
+                if similarity >= 90:  # Seuil strict pour doublons
+                    logger.info(f"  ⚠️ DOUBLON DÉTECTÉ (similarité: {similarity}%)")
+                    
+                    # Trouver si déjà dans un groupe
+                    found_group = None
+                    for group in duplicate_groups:
+                        if i in group['indices'] or j in group['indices']:
+                            found_group = group
+                            break
+                    
+                    if found_group:
+                        # Ajouter au groupe existant
+                        if i not in found_group['indices']:
+                            found_group['indices'].append(i)
+                        if j not in found_group['indices']:
+                            found_group['indices'].append(j)
+                    else:
+                        # Créer nouveau groupe
+                        duplicate_groups.append({
+                            'indices': [i, j],
+                            'similarity': similarity,
+                            'method': 'llm'
+                        })
+                else:
+                    logger.info(f"  ✅ Images différentes (similarité: {similarity}%)")
+    else:
+        logger.warning("⚠️ Aucune méthode de détection disponible")
     
     # Pour chaque groupe, déterminer laquelle garder
     activities_to_replace = []
