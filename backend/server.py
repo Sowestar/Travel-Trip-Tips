@@ -1667,11 +1667,13 @@ class UnsplashService:
         logging.info(f"Using default travel fallback for activity '{activity_title}'")
         return 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800'
 
-unsplash_service = UnsplashService(os.environ.get('UNSPLASH_ACCESS_KEY'))
+# 🎯 Charger les clés API depuis environment variables (PAS hardcodées)
+UNSPLASH_API_KEY = os.environ.get('UNSPLASH_API_KEY', '')
+PEXELS_API_KEY = os.environ.get('PEXELS_API_KEY', '')
 
-# 🎯 SOLUTION FINALE : Unsplash DIRECT avec clé API utilisateur + CACHE
-UNSPLASH_API_KEY = "vXUgRK_aBwljn2WHSbll0MM2K8ya2rOo97FYhE6xbOg"
-direct_unsplash = DirectUnsplash(UNSPLASH_API_KEY)
+# Services legacy (à migrer progressivement)
+unsplash_service = UnsplashService(UNSPLASH_API_KEY)
+direct_unsplash = DirectUnsplash(UNSPLASH_API_KEY) if UNSPLASH_API_KEY else None
 
 # 🗄️ Cache d'images pour économiser les appels API
 image_cache = ImageCache(db)
@@ -1681,11 +1683,16 @@ enhanced_image_search = EnhancedImageSearch(unsplash_service)
 cloudinary_service = CloudinaryService()
 
 # 🎨 Pexels service - Alternative à Unsplash avec limite plus généreuse
-PEXELS_API_KEY = os.environ.get('PEXELS_API_KEY', '')
 pexels_service = PexelsService(PEXELS_API_KEY) if PEXELS_API_KEY else None
 
 # 🚀 MULTI-IMAGE ENGINE - Moteur intelligent multi-API avec validation stricte
 multi_image_engine = MultiImageEngine(UNSPLASH_API_KEY, PEXELS_API_KEY) if (UNSPLASH_API_KEY and PEXELS_API_KEY) else None
+
+# Log status
+if multi_image_engine:
+    logging.info("✅ MultiImageEngine initialized with Unsplash + Pexels")
+else:
+    logging.warning("⚠️ MultiImageEngine DISABLED - API keys missing")
 
 # Authentication utilities
 security = HTTPBearer(auto_error=False)
