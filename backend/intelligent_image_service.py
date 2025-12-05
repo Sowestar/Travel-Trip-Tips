@@ -111,6 +111,8 @@ def generate_search_queries(
     clean_title = re.sub(r'\s*[-–—]\s*.*$', '', title).strip()
     
     # 🎯 NOUVEAUTÉ : Vérifier si c'est un landmark célèbre avec keywords officiels
+    # Approche SIMPLE : juste remplacer le titre par les keywords officiels (pas de prompt long)
+    landmark_data = None
     try:
         from landmark_keywords import get_landmark_keywords
         landmark_data = get_landmark_keywords(clean_title, city, country)
@@ -118,42 +120,24 @@ def generate_search_queries(
         if landmark_data:
             print(f"  🏛️ Landmark célèbre détecté: {landmark_data['official_keywords'][0]}")
             
-            # NIVEAU 1 : Keywords officiels + prompt ultra-calibré (priorité MAX)
+            # NIVEAU 1 : Keywords officiels COURTS (Pexels/Unsplash préfèrent 2-4 mots max)
             for keyword in landmark_data['official_keywords'][:3]:
-                # Format professionnel avec exclusions explicites
-                calibrated_query = (
-                    f"{keyword}, {city}, {country}. "
-                    f"Professional landscape photo, high quality, iconic view. "
-                    f"No people, no cars, no streets, no selfies, full monument view"
-                )
-                queries.append((calibrated_query, 100))
-                
-                # Variante courte pour fallback
+                queries.append((f"{keyword} {city} {country}", 100))
                 queries.append((f"{keyword} {city}", 98))
+                queries.append((keyword, 96))  # Keyword seul en dernier recours
             
-            # Note: On garde les keywords officiels en priorité
-            # Les autres queries seront des fallbacks
+            # Note: On remplace le titre par les keywords officiels
+            # Cela évite des requêtes comme "Pyramides de Gizeh" qui donnent des résultats génériques
+            clean_title = landmark_data['official_keywords'][0]  # Utiliser le keyword officiel pour la suite
     except ImportError:
         print("  ⚠️ landmark_keywords module not available")
-        landmark_data = None
+    except Exception as e:
+        print(f"  ⚠️ Erreur landmark detection: {e}")
     
-    # 🎯 NIVEAU 2 : ULTRA PRÉCIS - Titre + Ville + Pays avec format professionnel
-    # (Priorité haute si pas de landmark officiel, sinon fallback)
-    priority_title_base = 95 if not landmark_data else 85
-    
+    # 🎯 NIVEAU 2 : ULTRA PRÉCIS - Titre + Ville + Pays (standard)
     if clean_title and city and country:
-        # Format ultra-calibré avec exclusions
-        calibrated = (
-            f"{clean_title}, {city}, {country}. "
-            f"Professional landscape photo, realistic, high quality. "
-            f"No people visible, no selfies, no cars, no random streets. "
-            f"Focus on architecture, monument, or authentic scene"
-        )
-        queries.append((calibrated, priority_title_base))
-        
-        # Variante standard (fallback)
-        queries.append((f"{clean_title} {city} {country}", priority_title_base - 2))
-        queries.append((f"{clean_title} in {city} {country}", priority_title_base - 4))
+        queries.append((f"{clean_title} {city} {country}", 95))
+        queries.append((f"{clean_title} in {city} {country}", 93))
     
     # Niveau 2 : Titre + Ville
     if clean_title and city:
