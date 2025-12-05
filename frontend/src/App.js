@@ -3988,7 +3988,7 @@ const ResultsPage = () => {
     return (
       <LoadingScreen 
         key={`loading-${loadingKey}`}
-        destination={localStorage.getItem('triptease_destination') || destination}
+        destination={localStorage.getItem('triptease_destination') || 'Destination'}
         progress={loadingProgress}
         onTransitionToActivities={() => {
           setLoading(false);
