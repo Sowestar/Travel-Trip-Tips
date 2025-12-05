@@ -3406,7 +3406,11 @@ const ResultsPage = () => {
   
   // Si retour arrière avec skipLoading → Pas de loading, sinon vérifier cache
   const initialLoadingState = (isReturningFromDetail && skipLoading) ? false : (shouldShowLoadingFromStorage || (!cachedActivitiesExist || !cacheValid));
-  const [loading, setLoading] = useState(initialLoadingState);
+  
+  // 🔧 DEBUG: Force loading pour tester LoadingScreen
+  const [loading, setLoading] = useState(true); // TEMPORAIRE: Toujours true pour debug
+  
+  console.log('⚠️ DEBUG MODE: loading forced to TRUE');
   
   console.log('🎬 [ResultsPage Init] Loading state:', {
     fromDetail: isReturningFromDetail,
