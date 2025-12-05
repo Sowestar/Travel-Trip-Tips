@@ -278,11 +278,9 @@ const ActivityDetailPage = () => {
       {/* Top action bar (back + share) */}
       <div className="top-bar">
         <button className="icon-btn" onClick={() => {
-          // Marquer qu'on revient de la page de détail via MULTIPLE méthodes
-          sessionStorage.setItem('returning_from_detail', 'true');
-          localStorage.setItem('returning_from_detail', 'true');
-          console.log('🔙 [DetailPage] Back button clicked - flags set');
-          navigate(-1);
+          // Utiliser React Router state au lieu de storage (évite problèmes avec StrictMode)
+          console.log('🔙 [DetailPage] Back button clicked - using Router state');
+          navigate('/results', { state: { fromDetail: true, skipLoading: true } });
         }} aria-label="Back">
           <ArrowLeft className="icon" />
         </button>
