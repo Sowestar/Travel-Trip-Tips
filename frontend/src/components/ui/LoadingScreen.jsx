@@ -271,30 +271,32 @@ const LoadingScreen = ({
         transition: 'background-color 0.5s ease'
       }}
     >
-      {/* Vidéo */}
-      {loadingState === 'video' && videoUrl && (
+      {/* Vidéo ou fond de chargement */}
+      {loadingState === 'video' && (
         <div 
           className="absolute inset-0"
           style={{
-            opacity: 1, // Toujours visible, même pendant le chargement
+            opacity: 1,
             transition: 'opacity 0.3s ease',
-            backgroundColor: '#1a1a2e' // Fond sombre pour éviter flash blanc
+            backgroundColor: '#1a1a2e' // Fond sombre TOUJOURS affiché même si vidéo pas prête
           }}
         >
-          <video
-            ref={videoRef}
-            className="w-full h-full object-cover"
-            muted
-            playsInline
-            autoPlay
-            preload="auto"
-            webkit-playsinline="true"
-            x5-playsinline="true"
-            x5-video-player-type="h5"
-            x5-video-player-fullscreen="false"
-          >
-            <source src={videoUrl} type="video/mp4" />
-          </video>
+          {videoUrl && (
+            <video
+              ref={videoRef}
+              className="w-full h-full object-cover"
+              muted
+              playsInline
+              autoPlay
+              preload="auto"
+              webkit-playsinline="true"
+              x5-playsinline="true"
+              x5-video-player-type="h5"
+              x5-video-player-fullscreen="false"
+            >
+              <source src={videoUrl} type="video/mp4" />
+            </video>
+          )}
           <div className="absolute inset-0 bg-black bg-opacity-20"></div>
         </div>
       )}
