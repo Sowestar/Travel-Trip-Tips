@@ -553,41 +553,9 @@ async def search_best_image(
             'metadata': {'searched_queries': [q[0] for q in queries[:5]]}
         }
     
-    # 🎯 NOUVEAU : Filtrage par Quality Score (rejet automatique des mauvaises images)
-    print(f"\n🎯 Filtrage qualité sur {len(all_images)} images...")
-    
-    try:
-        from image_quality_scorer import filter_images_by_score, explain_score
-        from landmark_keywords import get_landmark_keywords
-        
-        # Récupérer keywords officiels si landmark
-        landmark_data = get_landmark_keywords(title, city, country)
-        landmark_keywords_list = landmark_data['official_keywords'] if landmark_data else []
-        
-        # Filtrer les images par quality score
-        quality_filtered = filter_images_by_score(
-            all_images,
-            activity_title=title,
-            landmark_keywords=landmark_keywords_list,
-            min_score=40  # Seuil d'acceptation
-        )
-        
-        print(f"  ✅ {len(quality_filtered)}/{len(all_images)} images passent le quality filter")
-        
-        # Afficher détails des 3 meilleures
-        for i, img in enumerate(quality_filtered[:3]):
-            print(f"  [{i+1}] Score: {img['quality_score']}/100 - {img.get('description', 'No desc')[:50]}")
-        
-        # Si plus d'images après filtrage, utiliser celles-là
-        if quality_filtered:
-            all_images = quality_filtered
-        else:
-            print("  ⚠️ Aucune image ne passe le quality filter, on garde les originales")
-    
-    except ImportError as e:
-        print(f"  ⚠️ Quality scorer non disponible: {e}")
-    except Exception as e:
-        print(f"  ⚠️ Erreur quality scoring (ignorée): {e}")
+    # 🎯 Quality Scoring désactivé pour l'instant (trop restrictif)
+    # TODO: Affiner les règles de scoring avant réactivation
+    # Le LLM validation est suffisant pour sélectionner les bonnes images
     
     # 🎯 ÉTAPE CRITIQUE : Sélection guidée par LLM avec prompt strict
     # Prendre les 8 meilleures images selon le scoring (basique + quality)
