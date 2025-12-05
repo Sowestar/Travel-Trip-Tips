@@ -344,8 +344,10 @@ const ActivityDetailPagePremium = () => {
     <div className="activity-premium">
       {/* Top floating back button */}
       <button className="floating-back-btn" onClick={() => {
-        // Marquer qu'on revient de la page de détail via sessionStorage
+        // Marquer qu'on revient de la page de détail via MULTIPLE méthodes
         sessionStorage.setItem('returning_from_detail', 'true');
+        localStorage.setItem('returning_from_detail', 'true');
+        console.log('🔙 [DetailPagePremium] Back button clicked - flags set');
         navigate(-1);
       }}>
         <ArrowLeft className="icon" />
