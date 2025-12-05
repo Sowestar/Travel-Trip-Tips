@@ -94,7 +94,13 @@ def generate_search_queries(
     tags: List[str]
 ) -> List[Tuple[str, int]]:
     """
-    Génère 10-15 requêtes optimisées avec score de priorité
+    Génère 10-15 requêtes ULTRA-CALIBRÉES avec score de priorité
+    
+    Nouveau système (inspiré TripAdvisor/Airbnb):
+    - Keywords officiels pour monuments célèbres (pyramides, tour Eiffel, etc.)
+    - Prompts avec exclusions explicites
+    - Format professionnel pour qualité maximale
+    
     Returns: [(query, priority_score), ...]
     """
     queries = []
@@ -103,6 +109,33 @@ def generate_search_queries(
     
     # Nettoyer le titre (retirer tirets, descriptions)
     clean_title = re.sub(r'\s*[-–—]\s*.*$', '', title).strip()
+    
+    # 🎯 NOUVEAUTÉ : Vérifier si c'est un landmark célèbre avec keywords officiels
+    try:
+        from landmark_keywords import get_landmark_keywords
+        landmark_data = get_landmark_keywords(clean_title, city, country)
+        
+        if landmark_data:
+            print(f"  🏛️ Landmark célèbre détecté: {landmark_data['official_keywords'][0]}")
+            
+            # NIVEAU 1 : Keywords officiels + prompt ultra-calibré (priorité MAX)
+            for keyword in landmark_data['official_keywords'][:3]:
+                # Format professionnel avec exclusions explicites
+                calibrated_query = (
+                    f"{keyword}, {city}, {country}. "
+                    f"Professional landscape photo, high quality, iconic view. "
+                    f"No people, no cars, no streets, no selfies, full monument view"
+                )
+                queries.append((calibrated_query, 100))
+                
+                # Variante courte pour fallback
+                queries.append((f"{keyword} {city}", 98))
+            
+            # Note: On garde les keywords officiels en priorité
+            # Les autres queries seront des fallbacks
+    except ImportError:
+        print("  ⚠️ landmark_keywords module not available")
+        landmark_data = None
     
     # 🎯 NIVEAU 1 : ULTRA PRÉCIS - Titre + Ville + Pays (priorité max)
     if clean_title and city and country:
