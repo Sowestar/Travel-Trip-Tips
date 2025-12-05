@@ -3436,14 +3436,25 @@ const ResultsPage = () => {
 
   useEffect(() => {
     // 🔙 CHECK BACK NAVIGATION: Si on revient via bouton retour, ne PAS recharger
-    const isReturningFromDetail = sessionStorage.getItem('returning_from_detail') === 'true';
+    const isReturningFromSession = sessionStorage.getItem('returning_from_detail') === 'true';
+    const isReturningFromLocal = localStorage.getItem('returning_from_detail') === 'true';
+    const isReturningFromDetail = isReturningFromSession || isReturningFromLocal;
+    
+    console.log('🔍 [ResultsPage useEffect] Check flags:', {
+      sessionStorage: isReturningFromSession,
+      localStorage: isReturningFromLocal,
+      isReturning: isReturningFromDetail
+    });
     
     if (isReturningFromDetail) {
       console.log('🔙 Retour depuis page détail → Restauration cache immédiate');
       sessionStorage.removeItem('returning_from_detail');
+      localStorage.removeItem('returning_from_detail');
       
       // Restaurer les activités depuis le cache
       const cachedActivities = localStorage.getItem('cached_activities');
+      console.log('📦 Cached activities exists:', !!cachedActivities);
+      
       if (cachedActivities) {
         try {
           const parsed = JSON.parse(cachedActivities);
@@ -3460,11 +3471,14 @@ const ResultsPage = () => {
             loadUserStatus();
           }
           
+          console.log('🛑 EARLY RETURN - No API call will be made');
           return; // STOP ICI - Ne PAS appeler loadActivities()
         } catch (e) {
           console.error('❌ Erreur parsing cache:', e);
           // Si le cache est corrompu, continuer normalement
         }
+      } else {
+        console.log('⚠️ Flag set but no cached activities found');
       }
     }
     
