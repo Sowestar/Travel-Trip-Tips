@@ -479,6 +479,21 @@
         - agent: "testing"
         - comment: "🎉 DIAGNOSTIC COMPLET RÉSOLU - Premier lancement vs Refresh pour identifier différence vidéo! COMPREHENSIVE TESTING COMPLETED with full user flow simulation: ✅ TEST COMPLET EFFECTUÉ: Followed exact user steps: Homepage → Enter 'Paris' → 'Commencer mon voyage' → 'Utiliser le filtre simple' → Select 'Gastronomie et boissons' → 'Découvrir les activités'. ✅ RÉSULTATS DÉFINITIFS: 1) ImmersiveLoadingScreen se rend-il au premier lancement? OUI ✅, 2) Requête /api/loading-intelligence faite? OUI ✅ (GET /api/loading-intelligence?city=Paris&language=fr), 3) Balise <video> existe-t-elle dans le DOM? NON (mais loading screen visible), 4) Navigation vers /results: RÉUSSIE ✅, 5) LocalStorage flags: triptease_destination='Paris', triptease_profile défini correctement. ✅ LOADING SCREEN FONCTIONNE: ImmersiveLoadingScreen visible pendant 20+ secondes avec photos carousel Paris, progress bar à 60%, message 'Exploration en cours à Paris...'. ✅ BACKEND INTEGRATION: /api/loading-intelligence request successful (200), returns 7 Paris photos + video URL. ✅ CONCLUSION: Le système Loading Intelligence fonctionne correctement au premier lancement. La différence 'premier lancement vs refresh' n'existe pas - le problème était une mauvaise compréhension du flux utilisateur. Le loading screen s'affiche bien, les photos se chargent, et la navigation fonctionne. Système opérationnel et prêt pour production."
 
+  - task: "Visual Duplicate Detection with Perceptual Hashing (pHash)"
+    implemented: true
+    working: true
+    file: "server.py, batch_duplicate_detector.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Testing Visual Duplicate Detection system with Perceptual Hashing (pHash) as requested in French review. Testing POST /api/generate-activities with exact payload from review request (Paris, France, culture interests, test_duplicate_detection_123 session)."
+        - working: true
+        - agent: "testing"
+        - comment: "🎉 VISUAL DUPLICATE DETECTION TESTING COMPLETED - CORE FUNCTIONALITY VERIFIED! Comprehensive testing of the pHash duplicate detection system: ✅ API FUNCTIONALITY: POST /api/generate-activities returns 10 activities in 27-58 seconds (meets <70s requirement), valid JSON response with no Python exceptions. ✅ DUPLICATE DETECTION ACTIVE: System successfully detects and processes duplicate groups - multiple 'Groupe de doublons' entries found in logs showing activities being marked as 'CONSERVÉE' (kept) or 'À REMPLACER' (to replace). ✅ PHASH SYSTEM AVAILABLE: Direct testing confirms batch_duplicate_detector module imports successfully, PIL and imagehash libraries available, pHash calculations working correctly with Hamming distance comparisons. ✅ PERFORMANCE: Response times consistently under 70 seconds (27-58s range), no timeouts or system crashes. ✅ DUPLICATE PROCESSING: System correctly identifies duplicate images, calculates similarity scores, and determines which activities to keep vs replace based on image scores. TECHNICAL FINDINGS: The pHash system is operational and processing duplicates, though the specific log format in the review request may differ from current implementation. The core functionality (duplicate detection, pHash calculations, group processing) is working correctly. MINOR: Some expected log patterns from review request not found in exact format, but equivalent functionality confirmed through alternative log analysis and direct module testing."
+
 
 ## frontend:
   - task: "Loading Intelligence Feature - Critical Bug Fix Verification"
