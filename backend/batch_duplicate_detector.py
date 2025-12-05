@@ -34,8 +34,67 @@ except ImportError:
     logger.warning("⚠️ Perceptual hashing not available - using LLM fallback only")
 
 
+async def compute_phash(image_url: str, size: int = 8) -> Optional[str]:
+    """
+    Calcule le perceptual hash d'une image depuis une URL
+    
+    Args:
+        image_url: URL de l'image
+        size: Taille du hash (8 = 64 bits, 16 = 256 bits)
+    
+    Returns:
+        str: Hash hexadécimal ou None si erreur
+    """
+    if not PHASH_AVAILABLE:
+        return None
+    
+    try:
+        # Télécharger l'image
+        response = requests.get(image_url, timeout=10)
+        response.raise_for_status()
+        
+        # Ouvrir avec PIL
+        img = Image.open(BytesIO(response.content))
+        
+        # Calculer le phash
+        hash_value = imagehash.phash(img, hash_size=size)
+        
+        return str(hash_value)
+    
+    except Exception as e:
+        logger.warning(f"⚠️ Erreur calcul phash pour {image_url[:50]}: {e}")
+        return None
+
+
+def hamming_distance(hash1: str, hash2: str) -> int:
+    """
+    Calcule la distance de Hamming entre deux hashes
+    
+    Args:
+        hash1, hash2: Hashes hexadécimaux
+    
+    Returns:
+        int: Nombre de bits différents
+    """
+    if not hash1 or not hash2 or len(hash1) != len(hash2):
+        return 999  # Distance maximum si incomparable
+    
+    # Convertir hex en binaire et comparer
+    distance = 0
+    for char1, char2 in zip(hash1, hash2):
+        # XOR des caractères hex
+        xor = int(char1, 16) ^ int(char2, 16)
+        # Compter les bits à 1
+        distance += bin(xor).count('1')
+    
+    return distance
+
+
 async def detect_duplicates_in_batch(
-    activities: List[Dict]
+    activities: List[Dict],
+    use_phash: bool = True,
+    phash_threshold: int = 10,
+    llm_fallback: bool = False
 ) -> Dict:
     """
     Détecte les doublons d'images dans un batch d'activités
