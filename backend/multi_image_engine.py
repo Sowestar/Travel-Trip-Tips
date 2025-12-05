@@ -988,7 +988,22 @@ class MultiImageEngine:
         title_lower = activity_title.lower()
         logger.warning(f"🔍 Building query for: '{activity_title[:50]}' (category: {category})")
         
-        # 🎯 DÉTECTION ULTRA-SPÉCIFIQUE PAR ACTIVITÉ
+        # 🏛️ PRIORITÉ ABSOLUE : DÉTECTION DE LANDMARKS CÉLÈBRES (NOUVEAU)
+        # Cette détection doit être AVANT toute autre pour garantir les keywords officiels
+        if LANDMARK_DB_AVAILABLE:
+            try:
+                landmark_data = get_landmark_keywords(activity_title, city, country)
+                
+                if landmark_data:
+                    # Utiliser le PREMIER keyword officiel (le plus précis)
+                    official_keyword = landmark_data['official_keywords'][0]
+                    query = f"{official_keyword} {city} {country}"
+                    logger.warning(f"   🏛️ LANDMARK DETECTED: '{official_keyword}' → query='{query}'")
+                    return query
+            except Exception as e:
+                logger.warning(f"   ⚠️ Landmark detection error (continuing): {e}")
+        
+        # 🎯 DÉTECTION ULTRA-SPÉCIFIQUE PAR ACTIVITÉ (si pas un landmark)
         
         # ACCROBRANCHE / TREE CLIMBING / ADVENTURE PARKS (priorité haute)
         if any(word in title_lower for word in ["accrobranche", "acrobranche", "tree climbing", "parcours aventure", "parcours dans les arbres"]):
