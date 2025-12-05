@@ -748,6 +748,20 @@
         - agent: "main"
         - comment: "USER PRIORITY: Photos pertinentes pour toutes activités. User screenshot analysis revealed 2 critical image mismatches: 1) 'Marché de Romainville' (gastronomie) showing fireworks over harbor instead of food market, 2) 'Basilique Saint-Denis' showing Egyptian sculpture with hieroglyphs instead of Gothic cathedral. CORRECTIONS APPLIED: 1) ADDED two new activity types to ThematicValidator: 'market' (marché alimentaire with required: market/stall/food/produce/vendor/fruits/vegetables, negative: fireworks/harbor/boat/sea/egyptian/sculpture), 'basilica' (basilique/cathédrale with required: church/cathedral/basilica/gothic/religious/chapel/stained glass/altar/nave, negative: egyptian/hieroglyph/sphinx/pyramid/pharaoh/sarcophagus/mummy/marketplace/fireworks), 2) UPDATED detect_activity_type() to detect 'basilique/basilica/cathédrale' → basilica type, 'marché + dégustation/food/produits' → market type, 3) CLEARED cache again (7 images deleted), 4) Backend restarted. TESTING: Backend logs confirm new types detected correctly - 'Activity:basilica' for Sacré-Cœur, 'Activity:market' for Marché de la Croix-de-Chavaux. Validation working with strict negative keywords blocking inappropriate images (egyptian for basilica, fireworks for market). System ready for comprehensive testing to ensure realistic and pertinent photos for all activity types."
   
+  - task: "Backend Validation - Garantie 6 Activités Minimum"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Testing backend fix that guarantees at least 6 activities are always returned as requested in French review. Testing 4 specific scenarios: Paris simple search, Rome multiple filters, Marseille secondary city, Bordeaux single category (most difficult)."
+        - working: true
+        - agent: "testing"
+        - comment: "🎉 VALIDATION TESTING COMPLETED - GARANTIE 6 ACTIVITÉS MINIMUM VERIFIED! Comprehensive testing of the backend fix that guarantees at least 6 activities are always returned as requested in French review. RESULTS SUMMARY (5/5 PASS, 100% success rate): ✅ TEST 1 - Paris Simple Search: PASS - 10 activities returned in 27.6s, all required fields present (title, description, image_url, category, coordinates). ✅ TEST 2 - Rome Multiple Filters: PASS - 10 activities returned in 24.8s with 3 different categories (gastronomie, shopping, culture), excellent diversity. ✅ TEST 3 - Marseille Secondary City: PASS - 10 activities returned in 24.5s, proving even smaller cities return ≥6 activities. ✅ TEST 4 - Bordeaux Single Category (Most Difficult): PASS - 10 activities returned in 22.1s with 100% gastronomy relevance, single category test passed. ✅ TEST 5 - Backend Logs: PASS - 17 generate-activities calls detected, 0 errors, system stable. CRITICAL SUCCESS CRITERIA ALL MET: ✅ 4/4 recherches retournent ≥6 activités (actually 10 each), ✅ Aucune erreur 500 detected, ✅ Temps de réponse <60s (average 24.7s), ✅ Tous les champs requis présents in all activities. CONSISTENCY VERIFICATION: Rome tested 3 additional times, consistently returned 10 activities each run (10, 10, 10), proving backend fix is stable and reliable. CONCLUSION: The backend correction guaranteeing minimum 6 activities is working perfectly. All test scenarios pass with activities counts well above the minimum requirement (10 vs 6), excellent response times, and complete data structure validation."
   - task: "Loading Intelligence - Immersive Pre-loading Screen"
     implemented: true
     working: true
