@@ -26,6 +26,15 @@ import re
 # Import de la sélection guidée par LLM
 from intelligent_image_service import llm_guided_selection
 
+# 🏛️ NOUVEAU : Import de la base de données de landmarks
+try:
+    from landmark_keywords import get_landmark_keywords, LANDMARK_KEYWORDS
+    LANDMARK_DB_AVAILABLE = True
+    logger.info("✅ Landmark keywords database loaded")
+except ImportError:
+    LANDMARK_DB_AVAILABLE = False
+    logger.warning("⚠️ Landmark keywords database not available")
+
 logger = logging.getLogger(__name__)
 
 
