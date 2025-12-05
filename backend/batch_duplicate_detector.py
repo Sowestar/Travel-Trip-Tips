@@ -288,15 +288,18 @@ async def detect_duplicates_in_batch(
         'total_activities': len(activities),
         'duplicate_groups': len(duplicate_groups),
         'total_duplicates': sum(len(g['eliminated']) for g in duplicate_groups),
-        'unique_images': len(activities) - len(activities_to_replace)
+        'unique_images': len(activities) - len(activities_to_replace),
+        'method': 'phash' if (use_phash and PHASH_AVAILABLE) else ('llm' if llm_fallback else 'none'),
+        'phash_available': PHASH_AVAILABLE
     }
     
-    print(f"\n" + "="*70)
-    print(f"📊 STATISTIQUES:")
-    print(f"  Total activités: {stats['total_activities']}")
-    print(f"  Groupes de doublons: {stats['duplicate_groups']}")
-    print(f"  Images dupliquées: {stats['total_duplicates']}")
-    print(f"  Images uniques: {stats['unique_images']}")
+    logger.info(f"\n" + "="*70)
+    logger.info(f"📊 STATISTIQUES:")
+    logger.info(f"  Total activités: {stats['total_activities']}")
+    logger.info(f"  Groupes de doublons: {stats['duplicate_groups']}")
+    logger.info(f"  Images dupliquées: {stats['total_duplicates']}")
+    logger.info(f"  Images uniques: {stats['unique_images']}")
+    logger.info(f"  Méthode: {stats['method']}")
     
     return {
         'duplicate_groups': duplicate_groups,
