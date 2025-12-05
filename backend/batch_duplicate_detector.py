@@ -3,19 +3,35 @@
 Détecte et élimine les doublons d'images dans un batch d'activités
 
 Applique la règle anti-doublons :
-- Détection via Vision LLM (comparaison 2 à 2)
+- Détection via Perceptual Hashing (pHash) - Rapide et fiable
+- Fallback : Vision LLM (comparaison 2 à 2) pour cas ambigus
 - Garde l'image avec le meilleur score
 - Élimine toutes les autres du groupe
 """
 
 import asyncio
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Optional
 from emergentintegrations.llm.chat import LlmChat, UserMessage
 import os
 import json
 import re
+import logging
+from io import BytesIO
+
+logger = logging.getLogger(__name__)
 
 EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY', '')
+
+# Essayer d'importer les librairies de hashing
+try:
+    from PIL import Image
+    import imagehash
+    import requests
+    PHASH_AVAILABLE = True
+    logger.info("✅ Perceptual hashing available (PIL + imagehash)")
+except ImportError:
+    PHASH_AVAILABLE = False
+    logger.warning("⚠️ Perceptual hashing not available - using LLM fallback only")
 
 
 async def detect_duplicates_in_batch(
