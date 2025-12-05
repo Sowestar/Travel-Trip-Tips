@@ -5632,34 +5632,55 @@ Generate {activities_needed} additional DIVERSE activities for {request.destinat
                 logging.error(f"❌ Fallback failed: {e}")
                 # Continuer avec ce qu'on a
         
-        # 🎯 VALIDATION ANTI-DOUBLONS SIMPLE (rapide)
-        # Détecter et remplacer les doublons d'images simples (même URL)
-        logging.info(f"\n🔍 Vérification doublons simples: {len(activities)} activités")
+        # 🎯 VALIDATION ANTI-DOUBLONS AVANCÉE (Perceptual Hashing)
+        # Détecter et gérer les doublons visuels (images similaires, pas seulement URLs identiques)
+        logging.info(f"\n🔍 Vérification doublons visuels: {len(activities)} activités")
         
-        seen_urls = {}
-        duplicate_count = 0
-        
-        for i, activity in enumerate(activities):
-            url = activity.image_url
+        try:
+            from batch_duplicate_detector import detect_duplicates_in_batch
             
-            if url in seen_urls:
-                # Doublon détecté !
-                duplicate_count += 1
-                logging.warning(f"  ⚠️ Doublon détecté: {activity.title[:40]}")
-                logging.warning(f"    Même image que: {activities[seen_urls[url]].title[:40]}")
-                
-                # Pour l'instant, on log juste. Dans une future version, on pourrait remplacer automatiquement
-                # activity.image_url = await get_alternative_image(activity)
+            # Préparer les données pour le détecteur
+            activities_for_detection = [
+                {
+                    'title': act.title,
+                    'image_url': act.image_url,
+                    'image_score': getattr(act, 'image_score', 50)  # Score par défaut si absent
+                }
+                for act in activities
+            ]
+            
+            # Détecter les doublons avec pHash (rapide et fiable)
+            duplicate_result = await detect_duplicates_in_batch(
+                activities_for_detection,
+                use_phash=True,
+                phash_threshold=10,  # Distance Hamming max pour considérer comme doublon
+                llm_fallback=False   # Pas de fallback LLM pour garder rapidité
+            )
+            
+            # Afficher les stats
+            stats = duplicate_result['stats']
+            logging.info(f"📊 Résultat détection:")
+            logging.info(f"  - Méthode: {stats['method']}")
+            logging.info(f"  - Groupes de doublons: {stats['duplicate_groups']}")
+            logging.info(f"  - Images dupliquées: {stats['total_duplicates']}")
+            logging.info(f"  - Images uniques: {stats['unique_images']}")
+            
+            # Si des doublons détectés, on les signale mais on garde quand même toutes les activités
+            # (le remplacement automatique pourrait être implémenté dans une future version)
+            if stats['duplicate_groups'] > 0:
+                logging.warning(f"⚠️ {stats['total_duplicates']} doublon(s) visuel(s) détecté(s)")
+                for group in duplicate_result['duplicate_groups']:
+                    kept_idx = group['kept_index']
+                    eliminated_idx = group['eliminated']
+                    logging.warning(f"  Groupe: Conservé #{kept_idx+1}, Éliminés: {[idx+1 for idx in eliminated_idx]}")
             else:
-                seen_urls[url] = i
+                logging.info(f"✅ Aucun doublon visuel détecté")
         
-        if duplicate_count > 0:
-            logging.warning(f"⚠️ {duplicate_count} doublon(s) d'image détecté(s)")
-        else:
-            logging.info(f"✅ Aucun doublon détecté")
-        
-        # NOTE: La validation stricte complète via Vision LLM est désactivée par défaut
-        # car elle prend 1-2 minutes. Elle peut être activée via l'endpoint /api/validate-activities-images
+        except ImportError:
+            logging.warning("⚠️ batch_duplicate_detector non disponible, skip détection doublons")
+        except Exception as e:
+            logging.error(f"❌ Erreur détection doublons: {e}")
+            # Continuer sans bloquer la génération
         
         # 📊 Push analytics event
         await analytics_service.push_event(
