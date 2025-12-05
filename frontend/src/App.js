@@ -3444,21 +3444,18 @@ const ResultsPage = () => {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   useEffect(() => {
-    // 🔙 CHECK BACK NAVIGATION: Si on revient via bouton retour, ne PAS recharger
-    const isReturningFromSession = sessionStorage.getItem('returning_from_detail') === 'true';
-    const isReturningFromLocal = localStorage.getItem('returning_from_detail') === 'true';
-    const isReturningFromDetail = isReturningFromSession || isReturningFromLocal;
+    // 🔙 CHECK BACK NAVIGATION: Si on revient via bouton retour, utiliser React Router state
+    const isReturningFromDetail = location.state?.fromDetail === true;
+    const skipLoading = location.state?.skipLoading === true;
     
-    console.log('🔍 [ResultsPage useEffect] Check flags:', {
-      sessionStorage: isReturningFromSession,
-      localStorage: isReturningFromLocal,
-      isReturning: isReturningFromDetail
+    console.log('🔍 [ResultsPage useEffect] Navigation state:', {
+      fromDetail: isReturningFromDetail,
+      skipLoading: skipLoading,
+      locationState: location.state
     });
     
-    if (isReturningFromDetail) {
-      console.log('🔙 Retour depuis page détail → Restauration cache immédiate');
-      sessionStorage.removeItem('returning_from_detail');
-      localStorage.removeItem('returning_from_detail');
+    if (isReturningFromDetail && skipLoading) {
+      console.log('🔙 Retour depuis page détail → Restauration cache immédiate (via Router state)');
       
       // Restaurer les activités depuis le cache
       const cachedActivities = localStorage.getItem('cached_activities');
@@ -3487,7 +3484,7 @@ const ResultsPage = () => {
           // Si le cache est corrompu, continuer normalement
         }
       } else {
-        console.log('⚠️ Flag set but no cached activities found');
+        console.log('⚠️ Skip loading flag set but no cached activities found');
       }
     }
     
