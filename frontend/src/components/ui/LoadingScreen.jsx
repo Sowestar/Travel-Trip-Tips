@@ -270,7 +270,12 @@ const LoadingScreen = ({
         backgroundColor: currentImage.color || '#1a1a2e',
         transition: 'background-color 0.5s ease'
       }}
+      data-testid="loading-screen-visible"
     >
+      {/* 🔧 DEBUG: Banner rouge pour confirmer que LoadingScreen s'affiche */}
+      <div className="absolute top-0 left-0 right-0 bg-red-600 text-white text-center p-2 z-50">
+        DEBUG: LoadingScreen mounted - State: {loadingState} - VideoURL: {videoUrl ? 'SET' : 'NULL'}
+      </div>
       {/* Vidéo ou fond de chargement */}
       {loadingState === 'video' && (
         <div 
