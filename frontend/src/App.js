@@ -3395,22 +3395,22 @@ const ResultsPage = () => {
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   
   // 💾 SMART LOADING STATE: Check cache BEFORE deciding initial loading state
-  // 🔙 DÉTECTION BOUTON RETOUR : Via sessionStorage ET localStorage (géré dans useEffect)
+  // 🔙 DÉTECTION BOUTON RETOUR : Via React Router state (évite problèmes avec StrictMode)
   const shouldShowLoadingFromStorage = localStorage.getItem('should_show_loading') === 'true';
   const cachedActivitiesExist = localStorage.getItem('cached_activities');
   const cacheTimestamp = localStorage.getItem('cache_timestamp');
   const cacheAge = cacheTimestamp ? Date.now() - parseInt(cacheTimestamp) : Infinity;
   const cacheValid = cacheAge < 30 * 60 * 1000; // 30 minutes
-  const isReturningFromSession = sessionStorage.getItem('returning_from_detail') === 'true';
-  const isReturningFromLocal = localStorage.getItem('returning_from_detail') === 'true';
-  const isReturningFromDetail = isReturningFromSession || isReturningFromLocal;
+  const isReturningFromDetail = location.state?.fromDetail === true;
+  const skipLoading = location.state?.skipLoading === true;
   
-  // Si retour arrière → Pas de loading, sinon vérifier cache
-  const initialLoadingState = isReturningFromDetail ? false : (shouldShowLoadingFromStorage || (!cachedActivitiesExist || !cacheValid));
+  // Si retour arrière avec skipLoading → Pas de loading, sinon vérifier cache
+  const initialLoadingState = (isReturningFromDetail && skipLoading) ? false : (shouldShowLoadingFromStorage || (!cachedActivitiesExist || !cacheValid));
   const [loading, setLoading] = useState(initialLoadingState);
   
   console.log('🎬 [ResultsPage Init] Loading state:', {
-    isReturning: isReturningFromDetail,
+    fromDetail: isReturningFromDetail,
+    skipLoading: skipLoading,
     cachedExists: !!cachedActivitiesExist,
     cacheValid,
     initialLoading: initialLoadingState
