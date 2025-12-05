@@ -300,12 +300,12 @@ const LoadingScreen = ({
       )}
       
       {/* Carrousel */}
-      {loadingState === 'carousel' && currentImage.url && (
+      {loadingState === 'carousel' && (
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url(${currentImage.url})`,
-            backgroundColor: currentImage.color || '#1a1a2e', // Fond sombre pendant chargement image
+            backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
+            backgroundColor: currentImage.color || '#1a1a2e', // Fond sombre TOUJOURS affiché
             animation: 'fadeIn 0.3s ease'
           }}
         >
