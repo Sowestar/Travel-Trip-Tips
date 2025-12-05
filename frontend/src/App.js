@@ -3651,7 +3651,7 @@ const ResultsPage = () => {
       const searchType = localStorage.getItem('search_type') || 'simple';
       
       // 🚀 USE STREAMING API for better UX
-      const USE_STREAMING = true; // Réactivé après corrections
+      const USE_STREAMING = false; // Désactivé temporairement pour debugger loading screen
       
       if (USE_STREAMING) {
         // STREAMING VERSION - Activities arrive progressively
