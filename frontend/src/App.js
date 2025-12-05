@@ -3395,17 +3395,26 @@ const ResultsPage = () => {
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   
   // 💾 SMART LOADING STATE: Check cache BEFORE deciding initial loading state
-  // 🔙 DÉTECTION BOUTON RETOUR : Via sessionStorage (géré dans useEffect)
+  // 🔙 DÉTECTION BOUTON RETOUR : Via sessionStorage ET localStorage (géré dans useEffect)
   const shouldShowLoadingFromStorage = localStorage.getItem('should_show_loading') === 'true';
   const cachedActivitiesExist = localStorage.getItem('cached_activities');
   const cacheTimestamp = localStorage.getItem('cache_timestamp');
   const cacheAge = cacheTimestamp ? Date.now() - parseInt(cacheTimestamp) : Infinity;
   const cacheValid = cacheAge < 30 * 60 * 1000; // 30 minutes
-  const isReturningFromDetail = sessionStorage.getItem('returning_from_detail') === 'true';
+  const isReturningFromSession = sessionStorage.getItem('returning_from_detail') === 'true';
+  const isReturningFromLocal = localStorage.getItem('returning_from_detail') === 'true';
+  const isReturningFromDetail = isReturningFromSession || isReturningFromLocal;
   
   // Si retour arrière → Pas de loading, sinon vérifier cache
   const initialLoadingState = isReturningFromDetail ? false : (shouldShowLoadingFromStorage || (!cachedActivitiesExist || !cacheValid));
   const [loading, setLoading] = useState(initialLoadingState);
+  
+  console.log('🎬 [ResultsPage Init] Loading state:', {
+    isReturning: isReturningFromDetail,
+    cachedExists: !!cachedActivitiesExist,
+    cacheValid,
+    initialLoading: initialLoadingState
+  });
   
   // Remove the flag after reading
   if (shouldShowLoadingFromStorage && !isReturningFromDetail) {
