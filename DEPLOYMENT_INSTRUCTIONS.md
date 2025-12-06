@@ -105,7 +105,7 @@ Si vous utilisez la plateforme Emergent pour héberger votre production :
 
 Les articles fonctionnent déjà parfaitement en local :
 ```bash
-curl "https://smartimage-sys.preview.emergentagent.com/api/blog/published?language=fr&limit=3"
+curl "https://intelligent-images.preview.emergentagent.com/api/blog/published?language=fr&limit=3"
 ```
 
 **Résultat actuel :** ✅ 52 articles français disponibles

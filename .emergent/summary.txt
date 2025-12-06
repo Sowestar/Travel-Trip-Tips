@@ -1,181 +1,139 @@
 <analysis>**original_problem_statement:**
-The user's primary goal is to build a sophisticated Intelligent Image System to ensure all activities have relevant, high-quality, non-duplicate images. This involves integrating an LLM for smart selection, using Cloudinary as a persistent cache, and implementing a robust, unified pipeline across the entire application. Alongside this core feature development, the user has been reporting several critical regressions that need to be fixed, including a broken back-button navigation cache, visual artifacts on the loading screen, and incorrect data being displayed.
+The user's primary goal is to build a sophisticated Intelligent Image System to ensure all activities have relevant, high-quality, non-duplicate images. This involves integrating an LLM for smart selection, a curated internal database of landmarks, and using Cloudinary as a persistent cache. Alongside this core feature development, the user has been reporting several critical, recurring regressions that severely impact the user experience.
 
 **PRODUCT REQUIREMENTS:**
 1.  **Robust and Unified Intelligent Image System (P0 - In Progress):**
-    *   The image selection pipeline must be the single source of truth for all images, used during initial generation, in the activity detail endpoint, and for all fallbacks.
-    *   It must use an LLM (currently Groq, with user-provided API key) guided by a strict prompt to select the most relevant image from candidates.
-    *   It must incorporate a new, user-defined  to analyze image content and reject irrelevant photos.
+    *   The system must use a multi-layered approach to find the best images: first checking an internal , then falling back to intelligent search on Pexels/Unsplash, and finally using Cloudinary.
+    *   Image search prompts must be hyper-specific, using official landmark keywords to avoid generic or out-of-context results.
     *   A mandatory visual anti-duplicate rule must be implemented to prevent similar images from appearing in the same batch of results.
-    *   Every validated image must be immediately uploaded to Cloudinary, and the permanent Cloudinary URL must be used everywhere (in the database and API responses). Cloudinary is the final source of truth.
-    *   The backend must always populate both  and  fields to ensure consistency.
+    *   A post-filter or scoring system is required to automatically reject low-quality images (e.g., those with visible cars, people, or modern streets for historical landmarks).
 2.  **Fix Critical Regressions (P0 - In Progress):**
-    *   **Back-Button Cache:** The browser's back button must NOT re-trigger a new API call and loading screen. It should instantly display the previously fetched activities from a cache. This is a recurring high-priority bug.
-    *   **Activity Count:** The API must reliably return the expected number of activities (e.g., 6) and not just one. The fallback logic for expanding the search must be effective.
-    *   **Data Consistency:** The map on the activity detail page must show the correct location for the activity (e.g., Rome, not Paris).
-    *   **Loading Screen UX:** The loading screen must not show a white square artifact and should provide a smooth experience on all devices.
+    *   **Loading Screen:** The immersive loading screen, featuring a background video and an image carousel, is completely broken. It only shows a static blue background with text. This is the highest priority bug.
+    *   **Back-Button Cache:** The browser's back button must NOT re-trigger a new API call and loading screen. It should instantly display the previously fetched activities from a cache. This is a recurring, high-priority bug.
+    *   **Image Relevance:** Image quality is inconsistent. While some searches yield good results (Istanbul), others are catastrophic (Cairo), indicating the new image selection architecture is not fully or correctly implemented.
+    *   **Activity Count:** The API must reliably return the expected number of activities (e.g., 6). This was fixed but should be monitored.
 
 **User's preferred language**: French
 
 **what currently exists?**
-The application is a React/FastAPI/MongoDB stack. The agent has made significant progress on the Intelligent Image System. The image selection logic has been centralized into  and . The system was migrated from the Emergent LLM to Groq, using a user-provided API key, which is now functional. An ultra-strict  has been created based on user specs. The agent also attempted multiple fixes for recurring regressions like the back-button cache and loading screen artifacts, but these issues persist according to the user. The Cloudinary integration is partially in place but needs to be made fully synchronous and the single source of truth.
+The application is a React/FastAPI/MongoDB stack. The agent has implemented several key architectural pieces for the image system, including:
+- A visual duplicate detector using perceptual hashing ().
+- An internal landmark database () and a matching service ().
+- A fix for a critical bug where Pexels/Unsplash API keys were not being loaded, which made the  non-operational.
+However, the application is plagued by severe, recurring frontend regressions. The agent has made numerous attempts to fix the loading screen and back-button navigation cache, cycling through , , and  state, but the issues persist, often with new bugs appearing after a fix is attempted.
 
 **Last working item**:
-The agent was addressing a user report about three critical recurring issues: the back-button reload bug, a white square appearing during the loading screen, and the need to implement visual duplicate detection. The agent had just analyzed the user's feedback and was looking at the relevant code files to begin formulating a new fix.
+The agent was actively debugging the broken loading screen. The user confirmed that the  component itself is being rendered, but the internal divs for the background video and image carousel are not visible. The agent's last test involved adding bright background colors to these divs for visibility, but the user reported seeing no color (Pas de vert), confirming the elements are not being displayed.
 
-- **Last item agent was working**: Analyzing three recurring regressions: back-button cache failure, white square on loading screen, and the need for visual duplicate detection.
+- **Last item agent was working**: Debugging why the video and carousel elements within  are not visible, despite the parent component being rendered.
 - **Status**: IN PROGRESS
 - **Agent Testing Done**: N
-- **Which testing method agent to use?**: Frontend testing agent for the back-button and loading screen issues. Backend testing agent to test the duplicate detection logic and the activity generation count.
-- **User Testing Done**: N
+- **Which testing method agent to use?**: Frontend testing agent to inspect the live DOM, check the computed CSS properties (like , , , , ) of the video and carousel divs, and capture console logs during a new search.
+- **User Testing Done**: Y
 
 **All Pending/In progress Issue list**:
--   Issue 1: Back button from activity detail page re-fetches all activities instead of using cache (P0)
--   Issue 2: A white square artifact appears during the loading screen (P0)
--   Issue 3: Activity generation sometimes returns only 1 activity instead of the expected 6 (P0)
--   Issue 4: Map on activity detail page shows the wrong location (e.g., Paris for a Rome activity) (P1)
+-   Issue 1: Loading screen is broken: no video or image carousel is visible (P0)
+-   Issue 2: Back button from activity detail page re-fetches all activities instead of using cache (P0)
+-   Issue 3: Image relevance is inconsistent and poor for some key destinations like Cairo (P0)
+-   Issue 4: Map on activity detail page shows the wrong location (P1)
 -   Issue 5: GitHub Actions cron job for weekly blog posts is failing (P2)
 
 **Issues Detail**:
--   **Issue 1: Back button from activity detail page re-fetches all activities**
-    -   **Attempted fixes**: The agent has tried multiple approaches, including  event listeners and setting flags in . The latest attempt involved setting  on back-button clicks and checking this flag in the  hook in . This approach has failed.
+-   **Issue 1: Loading screen is broken: no video or image carousel is visible**
+    -   **Attempted fixes**: Fixed a  JS error in . Corrected a  issue. Added multiple debug logs and visual banners. The root cause was thought to be that  was initialized to  due to a valid cache. The agent forced it to  for new searches. Despite logs confirming the component state transitions correctly to  and , the elements remain invisible.
     -   **Next debug checklist**:
-        1.  Thoroughly review the  hook in  (around line 3437) that triggers . The dependency array and the conditional logic are the likely culprits.
-        2.  The state management is fragile. The root cause is the  component unmounting. A more robust solution might involve a global state manager (like React Context) to hold the activities, so the state survives component unmounting.
-        3.  Use the frontend testing agent to create a consistent test case that navigates to a detail page, clicks the browser's native back button, and asserts that no new  call is made.
-    -   **Why fix this issue and what will be achieved with the fix?**: This is a critical UX failure that makes the app feel slow and broken. Fixing it will provide a smooth, modern navigation experience.
+        1.  The issue is purely with the rendering of the video/carousel divs within . Since debug colors are not showing, the problem is likely that the divs have , , , or  due to a conflicting CSS class.
+        2.  Thoroughly inspect the Tailwind CSS classes being applied to the video  (line ~276) and carousel  (line ~308) in .
+        3.  Check the parent containers. Is it possible a parent has  and the children have zero height?
+    -   **Why fix this issue and what will be achieved with the fix?**: This is a critical UX regression that breaks the application's aesthetic and professional feel.
     -   **Status**: IN PROGRESS
     -   **Is recurring issue?**: Y
     -   **Should Test frontend/backend/both after fix?**: Frontend
-    -   **Blocked on other issue**: None
 
--   **Issue 2: A white square artifact appears during the loading screen**
-    -   **Attempted fixes**: An earlier agent fixed a similar issue. The current agent has not yet attempted a fix for this recurrence.
+-   **Issue 2: Back button from activity detail page re-fetches all activities**
+    -   **Attempted fixes**: Multiple failed attempts with /. The latest approach using 's  was confirmed working by the testing agent but later contested by the user, especially on mobile. The white square artifact the user reported is likely the broken loading screen appearing on back navigation.
     -   **Next debug checklist**:
-        1.  Review .
-        2.  Inspect the component's various states (, , ) and the associated CSS transitions and opacities. The white square could be a background element or an unloaded component becoming visible briefly between state changes.
-        3.  The agent mistook the favorite icon for this bug before. The focus should be *only* on the loading sequence itself.
-    -   **Why fix this issue and what will be achieved with the fix?**: It's a jarring visual glitch that cheapens the app's presentation.
-    -   **Status**: NOT STARTED
+        1.  Once the loading screen is fixed, this issue must be re-evaluated immediately. The two are likely linked.
+        2.  Verify the logic in  that determines  (~line 3427). The logic for  must be foolproof.
+        3.  Use the frontend testing agent to create a specific mobile viewport test to reproduce the user's report.
+    -   **Why fix this issue and what will be achieved with the fix?**: This is a fundamental navigation and UX failure, making the app feel slow and unprofessional.
+    -   **Status**: IN PROGRESS
     -   **Is recurring issue?**: Y
     -   **Should Test frontend/backend/both after fix?**: Frontend
-    -   **Blocked on other issue**: None
+    -   **Blocked on other issue**: Issue 1: Loading screen is broken
 
--   **Issue 3: Activity generation sometimes returns only 1 activity instead of the expected 6**
-    -   **Attempted fixes**: The agent broadened the search fallback logic in  to apply to all searches, not just premium ones. This fix has not been effective.
+-   **Issue 3: Image relevance is inconsistent and poor for some key destinations**
+    -   **Attempted fixes**: Fixed a critical bug where image provider API keys weren't loaded. Implemented an internal landmark database (). A complex prompt engineering attempt was made but caused a severe regression and was rolled back.
     -   **Next debug checklist**:
-        1.  Review the entire  loop responsible for collecting activities in the  function in .
-        2.  Check the conditions that cause the loop to exit prematurely.
-        3.  Add extensive logging to track how many activities are found at each stage (initial search, fallback 1, fallback 2) to identify the bottleneck.
-    -   **Why fix this issue and what will be achieved with the fix?**: This is a core feature regression. The user expects a full set of options.
+        1.  The  is now getting API keys, but the landmark integration isn't working for all cities. Add logging to  within  to trace exactly what search terms are generated for a city like Cairo.
+        2.  Implement the user's suggestion for a simple, rule-based post-filtering system ( but simpler) to reject bad images based on keywords found in their descriptions/tags.
+        3.  Expand the  with more landmarks and keywords, as it is the most effective mechanism so far.
+    -   **Why fix this issue and what will be achieved with the fix?**: This is the core feature of the application. High-quality, relevant images are non-negotiable.
     -   **Status**: IN PROGRESS
     -   **Is recurring issue?**: Y
     -   **Should Test frontend/backend/both after fix?**: Backend
-    -   **Blocked on other issue**: None
-
--   **Issue 4: Map on activity detail page shows the wrong location**
-    -   **Attempted fixes**: None.
-    -   **Next debug checklist**:
-        1.  Find an activity that exhibits this bug.
-        2.  Fetch its data directly from the MongoDB  collection and inspect the  and  fields.
-        3.  If the DB data is wrong, the error is in the data generation/seeding process.
-        4.  If the DB data is correct, the error is in  where the map component is initialized with props.
-    -   **Why fix this issue and what will be achieved with the fix?**: A map showing the wrong city is confusing and makes the feature useless.
-    -   **Status**: NOT STARTED
-    -   **Is recurring issue?**: Y
-    -   **Should Test frontend/backend/both after fix?**: Both
-    -   **Blocked on other issue**: None
-
--   **Issue 5: GitHub Actions cron job for weekly blog posts is failing**
-    -   **Attempted fixes**: A previous agent instructed the user to add GitHub secrets.
-    -   **Next debug checklist**:
-        1.  Ask the user to confirm they have created the  and  secrets in their repository's settings.
-        2.  Ask the user to manually trigger the workflow to see if the error persists.
-    -   **Why fix this issue and what will be achieved with the fix?**: Automates content generation, a key business requirement.
-    -   **Status**: USER VERIFICATION PENDING
-    -   **Is recurring issue?**: N
-    -   **Should Test frontend/backend/both after fix?**: Backend (via GitHub Actions)
-    -   **Blocked on other issue**: None
 
 **In progress Task List**:
--   Task 1: Implement Visual Duplicate Detection (P0)
-
-**Task Detail**:
--   **Task 1: Implement Visual Duplicate Detection**
-    -   **Where to resume**: The user has provided a clear, mandatory requirement for this. The next step is to implement this logic, likely within  or a new service. The implementation should compare candidate images (perhaps using a vision model or perceptual hashing like ) and discard all but the highest-scoring unique image from each group of duplicates.
-    -   **What will be achieved with this?**: This will significantly improve the quality and variety of the activity suggestions by eliminating visually repetitive images.
-    -   **Status**: NOT STARTED
-    -   **Should Test frontend/backend/both after fix?**: Backend
-    -   **Blocked on something**: No
+There are no distinct tasks in progress, only the critical issues listed above.
 
 **Upcoming and Future Tasks**
 -   **Upcoming Tasks**:
-    -   (P0) Finalize Synchronous Cloudinary Integration: Ensure every image selected by the pipeline is uploaded to Cloudinary, and the Cloudinary URL is the only one saved to the DB and returned to the frontend. This needs to happen for initial generation and in the detail endpoint fallback.
-    -   (P1) Re-enable and Stabilize Streaming: The  flag in  is disabled. This needs to be re-enabled and tested.
+    -   (P1) Re-enable and Stabilize Streaming: The  flag in  is currently . This needs to be re-enabled and tested once the loading screen is stable.
+    -   (P1) Finalize Synchronous Cloudinary Integration: Ensure every selected image is synchronously uploaded to Cloudinary and that its URL is the single source of truth in the DB.
 -   **Future Tasks**:
-    -   (P2) Implement Dynamic MongoDB Photo Cache for new cities.
-    -   (P2) Verify SEO Fixes in Google Search Console.
-    -   (P2) Refactor  and  monoliths.
-    -   (P2) Delete obsolete  file.
+    -   (P2) Fix map on activity detail page showing wrong location.
+    -   (P2) Fix failing GitHub Actions cron job for weekly blog posts.
+    -   (P2) Refactor the  and  monoliths.
+    -   (P2) Delete the obsolete  file.
 
 **Completed work in this session**
--   **LLM Integration with Groq (DONE)**: Successfully integrated the user's Groq API key after failing with the Emergent key. The agent created an isolated test script, installed the SDK, and integrated it into the image selection pipeline.
--   **Image Pipeline Unification (IN PROGRESS)**: Replaced all hardcoded, direct calls to  with the new centralized , ensuring more consistent image selection logic across the backend.
--   **Strict Vision Validator (DONE)**: Created  based on the user's detailed specifications for object-based image validation.
--   **Various Bug Fixes (PARTIAL)**: Addressed Python syntax/runtime errors, and attempted fixes for the activity count and loading screen UX issues, though these have regressed.
+-   **Visual Duplicate Detection (DONE)**: Implemented a performant duplicate detector using perceptual hashing () in .
+-   **Image Engine Core Fix (DONE)**: Found and fixed a critical bug where Pexels/Unsplash API keys were not loaded from  correctly in , making the entire  non-functional.
+-   **Landmark Database (DONE)**: Created and integrated a  and  to improve image search relevance for known landmarks.
+-   **Activity Count Guarantee (DONE)**: Fixed backend logic to ensure API calls return the required number of activities.
+-   **Back-Button Cache (IN PROGRESS)**: Implemented a more robust fix using  , which passed agent tests but still faces user-reported issues.
 
 **Earlier issues found/mentioned but not fixed**
--   See **All Pending/In progress Issue list**. The main ones are the activity count and the GitHub Actions job.
+-   Map on activity detail page shows wrong location.
+-   GitHub Actions cron job is failing.
 
 **Known issue recurrence from previous fork**
--   **Back button re-triggers API call**: This is the most persistent and critical recurring bug. Multiple fix attempts have failed.
--   **Visual artifacts on the loading screen**: A white rectangle was fixed previously, and now a white square is being reported, indicating a fragile component.
--   **Activity count guarantee**: The issue of not reliably getting 6 activities has also recurred.
+-   Back button re-triggers API call (most persistent bug).
+-   Visual artifacts/broken behavior on the loading screen.
+-   Inconsistent image relevance.
 
 **Code Architecture**
 
 
 **Key Technical Concepts**
--   **LLM Integration (Groq)**: Using the  Python SDK with a user-provided API key for AI-driven image selection.
--   **Frontend State & Navigation**: A key pain point is managing state persistence across component lifecycles in React Router. The current  flag approach for the back button is not working reliably.
--   **Synchronous Cloudinary Uploads**: The design requires -ing Cloudinary uploads to get a permanent URL before proceeding, ensuring data consistency.
--   **Environment Variable Management**: The agent learned that code-server: stopped
-mongodb: stopped
-backend: stopped
-backend: started
-code-server: started
-frontend: started
-mongodb: started is necessary to make new  variables available to running backend processes.
--   **Vision-Based Validation**: The user requires a sophisticated validation step that uses a vision model to identify objects within an image to confirm its relevance.
-
-**key DB schema**
--   : The  (string) and  (list of strings) fields must always be populated with a permanent Cloudinary URL after successful validation.
+-   **Frontend State Hell**: The primary blocker is a fragile and overly complex state management system in  for handling loading, caching, and navigation. This leads to unpredictable race conditions and regressions.
+-   **CSS Debugging**: The current loading screen issue is likely a CSS problem (e.g., , , ) that is preventing rendered elements from being visible.
+-   **Backend Configuration**: A critical lesson was the importance of correctly loading environment variables () into the application logic in .
+-   **Multi-Layered Search**: The backend architecture is evolving towards a sophisticated pipeline:  ->  -> .
 
 **changes in tech stack**
--   **Added**:  Python SDK.
+-   **Added**: , ,  to  for perceptual hashing.
 
 **All files of reference**
--   **/app/frontend/src/App.js**: Location of the broken back-button caching logic.
--   **/app/frontend/src/components/ui/LoadingScreen.jsx**: Location of the loading screen artifact issue.
--   **/app/backend/server.py**: Contains the activity count logic and needs to be checked for fallbacks.
--   **/app/backend/batch_duplicate_detector.py**: The file to implement the visual duplicate detection.
--   **/app/backend/multi_image_engine.py**: The orchestrator where the duplicate detection should be called.
--   **/app/backend/.env**: Contains the .
+-   **/app/frontend/src/components/ui/LoadingScreen.jsx**: The file for the current highest-priority bug.
+-   **/app/frontend/src/App.js**: The source of the complex loading, caching, and navigation logic that needs to be fixed/refactored.
+-   **/app/backend/server.py**: Key file for service initialization and integration.
+-   **/app/backend/multi_image_engine.py**: Core image search logic.
+-   **/app/backend/data/monuments_db.py**: The landmark database.
 
 **Areas that need refactoring**:
--   ****: This monolith is the source of the recurring and hard-to-fix navigation bug. The state related to activities and loading should be lifted into a global React Context or a dedicated state management library (e.g., Zustand) to decouple it from the component's lifecycle.
--   ****: This file is excessively long and complex. The activity generation logic should be broken down into a dedicated, more modular service to improve maintainability and reduce the risk of regressions.
+-   ****: This component is the root of most major bugs. Its state logic for loading and caching is extremely brittle. It needs to be simplified, possibly by extracting the logic into a dedicated state hook or a state management library to make it predictable and prevent race conditions.
+-   ****: Has become overly complex with many states and  hooks. It should be simplified once the root cause of the visibility issue is found.
 
 **key api endpoints**
--   : Main endpoint for generating activities.
--   : Detail page endpoint.
+-   
 
 **Critical Info for New Agent**
 -   **You MUST respond in French.**
--   **Priority Order:** Your absolute first priority is to fix the **three critical regressions** the user just reported: **1. Back-button reload**, **2. Only 1 activity returned**, **3. White square on loading screen**. Do not work on new features until these are demonstrably fixed and stable.
--   After fixing the regressions, your next P0 task is to implement the **visual duplicate detection** as per the user's explicit rules.
--   **The user is highly technical and provides excellent, detailed specifications.** Follow them meticulously. The user has driven the entire architecture of the image pipeline.
--   **The back-button bug is notoriously difficult.** The previous  attempts have failed. Consider a more robust state management solution (like React Context) as the next step if a simpler fix doesn't work.
+-   **Priority 1: Fix the Loading Screen.** Your immediate task is to solve why the video and carousel are not visible in . The component *is* rendering, but its content is not. This is likely a CSS issue (e.g., , , ). Do not trust previous agent reports; the user's latest screenshot is the only truth.
+-   **Priority 2: Re-verify the Back-Button Cache.** Once the loading screen is fixed, immediately test the back-button navigation. The two issues are likely intertwined.
+-   **User is the Source of Truth:** The user is highly technical and their manual test results have consistently been more accurate than the testing agent's. Prioritize user feedback over automated test reports.
+-   **Prefer Simple, Robust Fixes:** The user has provided complex architectural ideas. However, the most successful fixes have been simple and direct (e.g., fixing API keys). Avoid over-engineering solutions that might introduce more regressions.
 
 **documents created in this job**
 -   
@@ -183,43 +141,41 @@ mongodb: started is necessary to make new  variables available to running backen
 -   
 
 **Last 10 User Messages and any pending user messages**
-1.  **User**: Asks to unify the image pipeline to fix inconsistencies between list and detail pages.
-2.  **User**: Reports image quality regression and missing images on the detail page.
-3.  **User**: Provides a complete, definitive plan for the image pipeline (fix LLM, unify, use Cloudinary, add anti-duplicate).
-4.  **User**: Prioritizes stabilizing the Cloudinary integration first, then unifying the pipeline, and debugging the LLM last.
-5.  **User**: Confirms Cloudinary is working but image relevance is low (LLM is off) and the detail page photo is still missing.
-6.  **User**: Provides a Groq API key and instructs the agent to switch LLM providers.
-7.  **User**: Repeats the full, detailed plan for the robust image pipeline after the agent claims success with Groq.
-8.  **User**: Reports **three critical regressions**: only 1 activity returned, wrong map location (Paris for Rome), and the back-button reload bug is back.
-9.  **User**: Confirms problem 1 & 2 from the previous message are OK, but the **back-button reload is NOT fixed**.
-10. **User**: Reports the **back-button reload is still broken**, a **white square appears during loading**, and re-submits the requirements for **visual duplicate detection**.
+1.  **User**: Reports catastrophic image relevance (0/6) after agent implemented a complex prompting system.
+2.  **User**: Reports good image relevance for Istanbul (5/6) but states the loading screen is now broken (no video/carousel).
+3.  **User**: Asks agent to continue debugging the broken loading screen.
+4.  **User**: Provides console logs showing a fatal  JS error in .
+5.  **User**: Reports Still no video and no carousel after the JS error was fixed.
+6.  **User**: Reports the white square is back and provides console logs showing  due to a valid cache, preventing the loading screen from appearing at all.
+7.  **User**: Acknowledges the agent's debug plan to force the loading screen to show.
+8.  **User**: After the fix, confirms a red debug banner is visible. This proves  is mounted, but the issue is isolated to the video/carousel.
+9.  **User**: Confirms Pas de vert (No green), proving the agent's next debug step (coloring the video/carousel divs) failed and the elements are not visible.
+10. **User**: Reports that there is still no video and no carousel.
 
 **Project Health Check:**
 -   **Broken**:
-    -   Back-button navigation caching.
-    -   Activity count guarantee (often returns only 1).
-    -   Map location on the detail page for some activities.
-    -   Loading screen UX (contains visual artifacts).
+    -   **Loading Screen UX**: The main visual element of the loading experience is completely non-functional.
+    -   **Back-button navigation caching**: Highly unreliable, causing page reloads instead of showing cached results.
+    -   **Image Relevance Consistency**: The system works for some destinations but fails for others.
 -   **Mocked**: None.
 
 **3rd Party Integrations**:
--   Pexels (Image Search)
--   Unsplash (Image Search)
--   **Groq**: LLM for image selection — requires User API Key ().
+-   Pexels (Image Search) - Requires 
+-   Unsplash (Image Search) - Requires 
+-   Groq (LLM for image selection) — requires User API Key ().
 -   Cloudinary (Image storage and CDN)
 
 **Testing status**
--   **Testing agent used after significant changes**: YES, but the validated fix later regressed.
--   **Troubleshoot agent used after agent stuck in loop**: NO
--   **Test files created**: [, ]
--   **Known regressions**: Back-button caching, activity count guarantee, loading screen visual quality.
+-   **Testing agent used after significant changes**: YES, but results have been misleading. Fixes confirmed by the agent have later regressed or been refuted by the user.
+-   **Troubleshoot agent used after agent stuck in loop**: YES, helped identify several root causes.
+-   **Test files created**: None in this session.
+-   **Known regressions**: Back-button caching, loading screen visuals, and image relevance are all in a state of regression.
 
 **Credentials to test flow:**
--   The user-provided  is in .
--   Pexels and Unsplash keys are also in .
+-   API keys for Pexels, Unsplash, and Groq are expected to be in . The agent recently fixed issues with their loading.
 
 **What agent forgot to execute**
--   The agent has repeatedly failed to create a permanent fix for the back-button caching issue.
--   The agent has not yet implemented the user's mandatory requirement for visual duplicate detection, despite the user requesting it multiple times.
--   The agent has not addressed the root cause of the activity count regression.
--   The obsolete file  has still not been removed.</analysis>
+-   The agent has not addressed the bug where the map shows the wrong location.
+-   The failing GitHub Actions cron job has not been revisited.
+-   The obsolete file  has still not been deleted.
+-   The streaming feature () was disabled for debugging and has not been re-enabled.</analysis>
