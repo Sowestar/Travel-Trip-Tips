@@ -250,13 +250,13 @@ const LoadingScreen = ({
       attemptPlay();
     }
     
-    // Timeout sécurité étendu: 3s pour laisser le temps à la vidéo
+    // Timeout sécurité: 2s pour laisser le temps à la vidéo de démarrer
     const fallbackTimer = setTimeout(() => {
       if (loadingState === 'video' && !videoReady) {
-        console.log(`⏱️ Timeout vidéo (3000ms) → carrousel`);
+        console.log(`⏱️ Timeout vidéo (2000ms) → carrousel (autoplay probablement bloqué)`);
         setLoadingState('carousel');
       }
-    }, 3000);
+    }, 2000);
     
     return () => {
       video.removeEventListener('loadedmetadata', handleLoadedMetadata);
