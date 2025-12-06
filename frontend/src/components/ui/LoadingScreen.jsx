@@ -121,6 +121,15 @@ const LoadingScreen = ({
     console.log(`🎬 URL vidéo: ${url}`);
     
     setVideoUrl(url);
+    
+    // Forcer le chargement immédiat de la vidéo
+    setTimeout(() => {
+      const video = videoRef.current;
+      if (video) {
+        video.load(); // Force le chargement
+        console.log('🔄 Force load() de la vidéo');
+      }
+    }, 50);
   }, [destination]);
   
   // Préchargement carrousel en arrière-plan + image de fond immédiate
