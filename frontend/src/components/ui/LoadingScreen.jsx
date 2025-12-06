@@ -305,7 +305,7 @@ const LoadingScreen = ({
       {/* Carrousel */}
       {loadingState === 'carousel' && (
         <div 
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 z-0 bg-cover bg-center"
           style={{
             backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
             backgroundColor: currentImage.color || '#1a1a2e', // Fond sombre TOUJOURS affiché
