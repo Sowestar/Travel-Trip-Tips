@@ -345,36 +345,6 @@ const LoadingScreen = ({
           <p className="text-white text-sm mt-2">{Math.round(progress)}%</p>
         </div>
       </div>
-      
-      <style jsx>{`
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        
-        @keyframes shimmer {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(100%); }
-        }
-        
-        .animate-shimmer {
-          animation: shimmer 2s infinite;
-        }
-        
-        /* Force remove all borders and shadows from sparkles icon */
-        span[role="img"][aria-label="sparkles"] {
-          box-shadow: none !important;
-          text-shadow: none !important;
-          border: none !important;
-          outline: none !important;
-          background: transparent !important;
-        }
-        
-        /* Ensure no white flashes during state transitions */
-        .absolute.inset-0 {
-          background-color: #1a1a2e;
-        }
-      `}</style>
     </div>
   );
 };
