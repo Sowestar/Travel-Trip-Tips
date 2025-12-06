@@ -248,6 +248,7 @@ const LoadingScreen = ({
     video.addEventListener('ended', handleEnded);
     video.addEventListener('error', handleError);
     video.addEventListener('play', handlePlay);
+    video.addEventListener('playing', handlePlaying);
     
     // Tentative immédiate si readyState >= 2
     if (video.readyState >= 2) {
