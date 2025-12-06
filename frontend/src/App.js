@@ -3404,8 +3404,17 @@ const ResultsPage = () => {
   const isReturningFromDetail = location.state?.fromDetail === true;
   const skipLoading = location.state?.skipLoading === true;
   
-  // Si retour arrière avec skipLoading → Pas de loading, sinon vérifier cache
-  const initialLoadingState = (isReturningFromDetail && skipLoading) ? false : (shouldShowLoadingFromStorage || (!cachedActivitiesExist || !cacheValid));
+  // 🔧 FIX: Si should_show_loading est true, TOUJOURS afficher loading (ignore cache)
+  // Cela force l'affichage du LoadingScreen pour les nouvelles recherches
+  const forceLoadingForNewSearch = shouldShowLoadingFromStorage;
+  
+  // Si retour arrière avec skipLoading → Pas de loading
+  // Si force loading pour nouvelle recherche → Loading même si cache valide
+  // Sinon → Vérifier cache normalement
+  const initialLoadingState = (isReturningFromDetail && skipLoading) 
+    ? false 
+    : (forceLoadingForNewSearch || !cachedActivitiesExist || !cacheValid);
+  
   const [loading, setLoading] = useState(initialLoadingState);
   
   console.log('🎬 [ResultsPage Init] Loading state:', {
