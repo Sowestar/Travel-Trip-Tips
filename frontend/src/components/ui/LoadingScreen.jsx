@@ -234,7 +234,12 @@ const LoadingScreen = ({
     };
     
     const handlePlay = () => {
-      console.log('▶️ Événement play déclenché');
+      console.log('▶️ Événement play déclenché - Vidéo en cours de lecture');
+      setVideoReady(true);
+    };
+    
+    const handlePlaying = () => {
+      console.log('🎬 Vidéo est maintenant en lecture active');
       setVideoReady(true);
     };
     
