@@ -3422,16 +3422,11 @@ const ResultsPage = () => {
     decision: initialLoadingState ? 'SHOW LOADING' : 'USE CACHE'
   });
   
-  // Remove the flag after reading
-  if (shouldShowLoadingFromStorage && !isReturningFromDetail) {
-    localStorage.removeItem('should_show_loading');
-    console.log('🎬 ResultsPage: Initialized with loading=true from localStorage');
-  }
-  
-  if (isReturningFromDetail) {
-    console.log('🔙 Navigation retour détectée → Pas de loading');
-  } else if (cachedActivitiesExist && cacheValid) {
-    console.log('💾 Cache valide détecté → Pas de loading screen initial');
+  // Log décision finale
+  if (isExplicitBackNavigation) {
+    console.log('🔙 Navigation retour détectée → Utilise cache, pas de loading');
+  } else {
+    console.log('✨ Nouvelle recherche → Affiche LoadingScreen, génère nouvelles activités');
   }
   
   const [loadingProgress, setLoadingProgress] = useState(0);
