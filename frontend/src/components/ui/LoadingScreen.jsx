@@ -115,6 +115,10 @@ const LoadingScreen = ({
   
   // Détection continent + chargement vidéo IMMÉDIAT
   useEffect(() => {
+    // Réinitialiser les refs pour nouvelle vidéo
+    playAttemptedRef.current = false;
+    autoplayFailedRef.current = false;
+    
     const continent = detectContinent(destination);
     const url = CONTINENT_VIDEOS[continent] || CONTINENT_VIDEOS['Europe'];
     
