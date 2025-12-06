@@ -356,21 +356,24 @@ const LoadingScreen = ({
 
       {/* Overlay contenu */}
       <div className="relative z-10 text-center px-6 max-w-2xl">
-        {/* Icône */}
-        <span 
-          role="img" 
-          aria-label="sparkles" 
-          className="text-6xl mb-6 inline-block animate-pulse"
-          style={{
-            border: 'none',
-            outline: 'none',
-            boxShadow: 'none !important',
-            backgroundColor: 'transparent',
-            borderColor: 'transparent',
-            outlineColor: 'transparent',
-            textShadow: 'none'
-          }}
-        >✨</span>
+        {/* Icône - Suppression de l'animation pulse qui cause le halo blanc */}
+        <div className="inline-block mb-6" style={{ filter: 'none' }}>
+          <span 
+            role="img" 
+            aria-label="sparkles" 
+            className="text-6xl"
+            style={{
+              display: 'inline-block',
+              border: 'none',
+              outline: 'none',
+              boxShadow: 'none',
+              backgroundColor: 'transparent',
+              textShadow: 'none',
+              filter: 'none',
+              WebkitFilter: 'none'
+            }}
+          >✨</span>
+        </div>
         
         {/* Titre */}
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 mt-6">
