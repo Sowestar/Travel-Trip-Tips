@@ -338,12 +338,32 @@ const LoadingScreen = ({
       }}
       data-testid="loading-screen-visible"
     >
-      {/* Video background layer - always rendered, controlled by opacity */}
+      {/* Carousel background layer - TOUJOURS VISIBLE en dessous (z-0) */}
       <div 
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 overflow-hidden"
+        style={{
+          opacity: 1, // Toujours visible pour éviter écran bleu
+          pointerEvents: 'none'
+        }}
+      >
+        <div 
+          className={`absolute inset-0 bg-cover bg-center ${carouselEffect}`}
+          style={{
+            backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
+            transform: 'scale(1.1)',
+            opacity: loadingState === 'carousel' ? 1 : 0.3, // Semi-visible sous la vidéo
+            transition: 'opacity 0.8s ease',
+          }}
+        />
+        <div className="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
+      </div>
+      
+      {/* Video background layer - PAR-DESSUS le carrousel (z-10) */}
+      <div 
+        className="absolute inset-0 z-10"
         style={{
           opacity: loadingState === 'video' ? 1 : 0,
-          transition: 'opacity 0.5s ease',
+          transition: 'opacity 0.8s ease',
           pointerEvents: 'none'
         }}
       >
@@ -365,16 +385,6 @@ const LoadingScreen = ({
         )}
         <div className="absolute inset-0 bg-black bg-opacity-20"></div>
       </div>
-      
-      {/* Carousel background layer - always rendered, controlled by opacity */}
-      <div 
-        className="absolute inset-0 z-0 overflow-hidden"
-        style={{
-          opacity: loadingState === 'carousel' ? 1 : 0,
-          transition: 'opacity 0.5s ease',
-          pointerEvents: 'none'
-        }}
-      >
         <div 
           className={`absolute inset-0 bg-cover bg-center ${carouselEffect}`}
           style={{
