@@ -270,6 +270,7 @@ const LoadingScreen = ({
       video.removeEventListener('ended', handleEnded);
       video.removeEventListener('error', handleError);
       video.removeEventListener('play', handlePlay);
+      video.removeEventListener('playing', handlePlaying);
       clearTimeout(fallbackTimer);
     };
   }, [videoUrl, loadingState, videoReady]);
