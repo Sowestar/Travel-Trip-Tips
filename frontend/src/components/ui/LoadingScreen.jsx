@@ -14,13 +14,14 @@ import { useTranslation } from 'react-i18next';
  * - Transitions fluides entre états
  */
 
-// Mapping continent → vidéo Cloudinary
+// Mapping continent → vidéo Cloudinary optimisée
+// Paramètres d'optimisation : q_auto (qualité auto), w_1920 (max width), f_auto (format auto), vc_auto (codec auto)
 const CONTINENT_VIDEOS = {
-  'Europe': 'https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/europe.mp4',
-  'America': 'https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/america.mp4',
-  'Asia': 'https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/asia.mp4',
-  'Oceania': 'https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/oceania.mp4',
-  'Africa': 'https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/africa.mp4'
+  'Europe': 'https://res.cloudinary.com/dtzdckq9h/video/upload/q_auto:low,w_1280,f_auto,vc_h265/loading_globes/europe.mp4',
+  'America': 'https://res.cloudinary.com/dtzdckq9h/video/upload/q_auto:low,w_1280,f_auto,vc_h265/loading_globes/america.mp4',
+  'Asia': 'https://res.cloudinary.com/dtzdckq9h/video/upload/q_auto:low,w_1280,f_auto,vc_h265/loading_globes/asia.mp4',
+  'Oceania': 'https://res.cloudinary.com/dtzdckq9h/video/upload/q_auto:low,w_1280,f_auto,vc_h265/loading_globes/oceania.mp4',
+  'Africa': 'https://res.cloudinary.com/dtzdckq9h/video/upload/q_auto:low,w_1280,f_auto,vc_h265/loading_globes/africa.mp4'
 };
 
 // Détection continent ultra-rapide (< 50ms)
