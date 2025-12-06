@@ -324,11 +324,16 @@ const LoadingScreen = ({
           className="absolute inset-0 z-0 bg-cover bg-center"
           style={{
             backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
-            backgroundColor: currentImage.color || '#1a1a2e', // Fond sombre TOUJOURS affiché
+            backgroundColor: '#FF00FF', // 🔧 DEBUG: Magenta ultra visible pour tester
             animation: 'fadeIn 0.3s ease'
           }}
         >
           <div className="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
+          
+          {/* 🔧 DEBUG: Texte pour confirmer que carousel est rendu */}
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-4xl font-bold bg-black bg-opacity-50 p-4">
+            CAROUSEL ACTIF
+          </div>
         </div>
       )}
       
