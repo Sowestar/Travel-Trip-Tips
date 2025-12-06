@@ -3287,6 +3287,10 @@ const ProfilePage = () => {
           }
           
           // Save profile with simple search parameters
+          console.log('🔍 SIMPLE FILTER: Current profile state:', profile);
+          console.log('🔍 SIMPLE FILTER: profile.interests:', profile.interests);
+          console.log('🔍 SIMPLE FILTER: profile.travelers_count:', profile.travelers_count);
+          
           const finalProfile = {
             ...profile,
             transport_mode: profile.transport_mode || 'walking',
@@ -3298,7 +3302,14 @@ const ProfilePage = () => {
             show_only_off_beaten_path: false
           };
           
+          console.log('🔍 SIMPLE FILTER: Final profile to save:', finalProfile);
+          console.log('🔍 SIMPLE FILTER: JSON stringified:', JSON.stringify(finalProfile));
+          
           localStorage.setItem('triptease_profile', JSON.stringify(finalProfile));
+          
+          // Verify it was saved
+          const savedProfile = localStorage.getItem('triptease_profile');
+          console.log('✅ SIMPLE FILTER: Profile saved to localStorage:', savedProfile);
           
           // CRITICAL: Set search_type to "simple" for FREE search
           localStorage.setItem('search_type', 'simple');
