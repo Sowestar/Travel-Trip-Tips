@@ -208,13 +208,13 @@ const LoadingScreen = ({
     video.addEventListener('ended', handleEnded);
     video.addEventListener('error', handleError);
     
-    // Timeout sécurité réduit: si vidéo ne démarre pas en 800ms → carrousel
+    // Timeout sécurité: si vidéo ne démarre pas en 2s → carrousel
     const fallbackTimer = setTimeout(() => {
       if (loadingState === 'video' && !videoReady) {
-        console.log(`⏱️ Timeout vidéo (800ms) → carrousel`);
+        console.log(`⏱️ Timeout vidéo (2000ms) → carrousel`);
         setLoadingState('carousel');
       }
-    }, 800);
+    }, 2000);
     
     return () => {
       video.removeEventListener('canplay', handleCanPlay);
