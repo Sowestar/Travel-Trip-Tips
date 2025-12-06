@@ -385,7 +385,7 @@ const LoadingScreen = ({
         
         {/* Barre de progression */}
         <div className="w-full max-w-md mx-auto">
-          <div className="h-2 bg-white bg-opacity-20 rounded-full overflow-hidden">
+          <div className="h-2 bg-black bg-opacity-30 rounded-full overflow-hidden backdrop-blur-sm">
             <div 
               className="h-full bg-gradient-to-r from-blue-400 to-purple-500 transition-all duration-300 ease-out"
               style={{ width: `${progress}%` }}
