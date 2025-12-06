@@ -105,6 +105,7 @@ const LoadingScreen = ({
   const [videoReady, setVideoReady] = useState(false);
   const [carouselImages, setCarouselImages] = useState([]);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [carouselEffect, setCarouselEffect] = useState('zoom-in'); // Animation effect for carousel
   
   const videoRef = useRef(null);
   const autoplayFailedRef = useRef(false);
