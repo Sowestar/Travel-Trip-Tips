@@ -101,8 +101,7 @@ const LoadingScreen = ({
   const { t } = useTranslation();
   
   // États
-  // Démarrer directement avec le carrousel car autoplay vidéo est souvent bloqué
-  const [loadingState, setLoadingState] = useState('carousel'); // "video" | "carousel" | "ready"
+  const [loadingState, setLoadingState] = useState('video'); // "video" | "carousel" | "ready"
   const [videoUrl, setVideoUrl] = useState(null);
   const [videoReady, setVideoReady] = useState(false);
   const [carouselImages, setCarouselImages] = useState([]);
