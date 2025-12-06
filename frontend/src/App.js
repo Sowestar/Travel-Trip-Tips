@@ -3396,7 +3396,6 @@ const ResultsPage = () => {
   
   // 💾 SMART LOADING STATE: Check cache BEFORE deciding initial loading state
   // 🔙 DÉTECTION BOUTON RETOUR : Via React Router state (évite problèmes avec StrictMode)
-  const shouldShowLoadingFromStorage = localStorage.getItem('should_show_loading') === 'true';
   const cachedActivitiesExist = localStorage.getItem('cached_activities');
   const cacheTimestamp = localStorage.getItem('cache_timestamp');
   const cacheAge = cacheTimestamp ? Date.now() - parseInt(cacheTimestamp) : Infinity;
@@ -3404,12 +3403,11 @@ const ResultsPage = () => {
   const isReturningFromDetail = location.state?.fromDetail === true;
   const skipLoading = location.state?.skipLoading === true;
   
-  // 🔧 FIX RADICAL: TOUJOURS afficher loading SAUF si retour arrière explicite
-  // Le cache NE DOIT être utilisé QUE pour le retour arrière, jamais pour nouvelle génération
-  const isExplicitBackNavigation = (isReturningFromDetail && skipLoading);
+  // 🔧 FIX: Ne PAS afficher loading si retour arrière avec cache valide
+  const isExplicitBackNavigation = (isReturningFromDetail && skipLoading && cachedActivitiesExist && cacheValid);
   
-  // Si retour arrière explicite → Utiliser cache, pas de loading
-  // Sinon → TOUJOURS afficher loading (force nouvelle génération)
+  // Si retour arrière explicite avec cache valide → PAS de loading
+  // Sinon → Afficher loading screen
   const initialLoadingState = !isExplicitBackNavigation;
   
   const [loading, setLoading] = useState(initialLoadingState);
