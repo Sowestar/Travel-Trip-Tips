@@ -312,7 +312,22 @@ const LoadingScreen = ({
     }
   }, [progress, loadingState, onTransitionToActivities]);
   
-  const currentImage = carouselImages[currentImageIndex] || { url: '', color: '#1a1a2e' };
+  const currentImage = carouselImages[currentImageIndex] || { 
+    url: `https://source.unsplash.com/1920x1080/?${destination},travel,landmark`, 
+    color: '#1a1a2e',
+    description: destination
+  };
+  
+  // Debug: Log current state
+  if (loadingState === 'carousel') {
+    console.log('🎨 Carrousel actif:', {
+      state: loadingState,
+      imagesCount: carouselImages.length,
+      currentIndex: currentImageIndex,
+      currentImageUrl: currentImage.url ? 'OUI' : 'NON',
+      effect: carouselEffect
+    });
+  }
   
   return (
     <div 
