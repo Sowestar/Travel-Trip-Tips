@@ -233,16 +233,26 @@ const LoadingScreen = ({
       }
     };
     
-    const handleLoadedMetadata = () => {
-      console.log('📊 Métadonnées vidéo chargées');
-      attemptPlay();
+    const handleLoadedData = () => {
+      console.log('📊 Vidéo loadeddata - Données chargées et prêtes');
+      // Attendre un petit délai pour que le DOM soit stable
+      setTimeout(() => {
+        if (!playAttemptedRef.current) {
+          console.log('🚀 Appel attemptPlay() après loadeddata');
+          attemptPlay();
+        }
+      }, 100);
     };
     
     const handleCanPlay = () => {
       console.log('✅ Vidéo canplay');
-      if (!videoReady) {
-        attemptPlay();
-      }
+      // Double sécurité : si loadeddata n'a pas déclenché play()
+      setTimeout(() => {
+        if (!playAttemptedRef.current) {
+          console.log('🚀 Appel attemptPlay() après canplay (fallback)');
+          attemptPlay();
+        }
+      }, 50);
     };
     
     const handleEnded = () => {
