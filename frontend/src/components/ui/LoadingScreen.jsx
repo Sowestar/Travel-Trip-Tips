@@ -110,6 +110,8 @@ const LoadingScreen = ({
   const videoRef = useRef(null);
   const autoplayFailedRef = useRef(false);
   const carouselIntervalRef = useRef(null);
+  const playAttemptedRef = useRef(false); // Pour éviter multiples tentatives play()
+  const videoTransitionTimerRef = useRef(null); // Timer pour transition vidéo→carrousel
   
   // Détection continent + chargement vidéo IMMÉDIAT
   useEffect(() => {
