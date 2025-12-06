@@ -263,6 +263,9 @@ const LoadingScreen = ({
     progress
   });
   
+  // 🔧 FORCE DISPLAY: Log to see if component renders at all
+  console.log('🎬 LoadingScreen RENDERING - Component mounted and executing return statement');
+  
   return (
     <div 
       className="fixed inset-0 z-50 flex items-center justify-center"
@@ -272,24 +275,72 @@ const LoadingScreen = ({
       }}
       data-testid="loading-screen-visible"
     >
-      {/* 🔧 DEBUG: Rectangle rouge pour tester visibilité */}
+      {/* 🔧 DEBUG: Show current state in top corner */}
       <div 
-        className="absolute top-10 left-10 w-64 h-64 bg-red-600 z-50"
+        className="absolute top-10 left-10 z-50 bg-black bg-opacity-80 text-white p-4 text-xl font-mono"
         style={{ 
-          border: '5px solid yellow',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: 'white',
-          fontSize: '24px',
-          fontWeight: 'bold'
+          border: '3px solid yellow',
+          minWidth: '300px'
         }}
       >
-        TEST VISIBLE
+        <div>STATE: {loadingState}</div>
+        <div>VIDEO URL: {videoUrl ? 'YES' : 'NO'}</div>
+        <div>VIDEO READY: {videoReady ? 'YES' : 'NO'}</div>
+        <div>PROGRESS: {progress}%</div>
       </div>
 
-      {/* Vidéo ou fond de chargement */}
-      {loadingState === 'video' && (
+      {/* 🔧 FORCE DISPLAY: Show both video and carousel divs ALWAYS */}
+      <div 
+        className="absolute inset-0 z-0"
+        style={{
+          opacity: loadingState === 'video' ? 1 : 0,
+          transition: 'opacity 0.3s ease',
+          backgroundColor: '#00FF00', // GREEN
+          pointerEvents: 'none'
+        }}
+      >
+        <div className="absolute top-1/4 left-1/2 transform -translate-x-1/2 text-white text-4xl font-bold bg-black bg-opacity-50 p-4 z-10">
+          VIDEO DIV - State: {loadingState}
+        </div>
+        
+        {videoUrl && (
+          <video
+            ref={videoRef}
+            className="w-full h-full object-cover"
+            muted
+            playsInline
+            autoPlay
+            preload="auto"
+            webkit-playsinline="true"
+            x5-playsinline="true"
+            x5-video-player-type="h5"
+            x5-video-player-fullscreen="false"
+          >
+            <source src={videoUrl} type="video/mp4" />
+          </video>
+        )}
+        <div className="absolute inset-0 bg-black bg-opacity-20"></div>
+      </div>
+      
+      <div 
+        className="absolute inset-0 z-0 bg-cover bg-center"
+        style={{
+          opacity: loadingState === 'carousel' ? 1 : 0,
+          backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
+          backgroundColor: '#FF00FF', // MAGENTA
+          animation: loadingState === 'carousel' ? 'fadeIn 0.3s ease' : 'none',
+          pointerEvents: 'none'
+        }}
+      >
+        <div className="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
+        
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-4xl font-bold bg-black bg-opacity-50 p-4">
+          CAROUSEL DIV - State: {loadingState}
+        </div>
+      </div>
+
+      {/* OLD CONDITIONAL CODE - REMOVED */}
+      {/* {loadingState === 'video' && (
         <div 
           className="absolute inset-0 z-0"
           style={{
