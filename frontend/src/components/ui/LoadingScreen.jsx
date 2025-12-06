@@ -190,11 +190,11 @@ const LoadingScreen = ({
           .then(() => {
             console.log('✅ Vidéo en lecture réussie');
             setVideoReady(true);
-            // Passer au carrousel après 4 secondes de vidéo
+            // Passer au carrousel après 6 secondes de vidéo
             setTimeout(() => {
-              console.log('🎬 Transition vidéo → carrousel (après 4s)');
+              console.log('🎬 Transition vidéo → carrousel (après 6s)');
               setLoadingState('carousel');
-            }, 4000);
+            }, 6000);
           })
           .catch((error) => {
             console.warn('⚠️ Autoplay bloqué:', error.message);
