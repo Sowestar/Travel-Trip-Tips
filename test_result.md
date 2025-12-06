@@ -500,7 +500,7 @@
     implemented: true
     working: false
     file: "frontend/src/components/ui/ImmersiveLoadingScreen.jsx"
-    stuck_count: 2
+    stuck_count: 3
     priority: "high"
     needs_retesting: false
     status_history:
@@ -516,6 +516,9 @@
         - working: false
         - agent: "testing"
         - comment: "❌ CRITICAL BUG CONFIRMED - LOADING SCREEN NOT APPEARING ON INITIAL LOAD: Comprehensive testing of the complete user flow (homepage → Paris destination → personalization form → 'Découvrir les activités' button) confirms the user's report. DETAILED FINDINGS: ✅ User flow navigation works correctly: Successfully completed all form steps (destination: Paris, travel type: couple, children: no, transport: walking, filter: simple), ✅ Interests modal appears correctly with 'Sport et aventure' pre-selected, ✅ 'Découvrir les activités' button click executes successfully via JavaScript, ❌ CRITICAL ISSUE: Loading screen NEVER appears - monitored for 30 seconds with no detection of loading screen elements ([data-testid='loading-screen-visible'], .immersive-loading-container, .loading-screen), ❌ No video element ever detected in DOM during entire test period, ❌ Page remains on /profile URL instead of navigating to loading screen or /results. ROOT CAUSE: The ImmersiveLoadingScreen component is not being triggered/mounted when the user clicks 'Découvrir les activités'. This explains the user's report that 'la vidéo reste statique au chargement initial' - there is no video at all because the loading screen component never renders. The issue is NOT with video event listeners (handleLoadedMetadata vs handleLoadedData) but with the loading screen component not being displayed. IMMEDIATE ACTION REQUIRED: Debug the navigation/routing logic that should trigger the loading screen display after clicking 'Découvrir les activités'."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ NAVIGATION FLOW ANALYSIS COMPLETED - ROOT CAUSE IDENTIFIED: Comprehensive testing with detailed console log monitoring reveals the exact issue in the navigation flow. CRITICAL FINDINGS FROM CONSOLE LOGS: ✅ SimpleFilterModal navigation works: Console shows 'SIMPLE FILTER: navigate(\"/\") called successfully' and 'HomePage: Auto-start generation detected', ✅ HomePage auto-start detection works: Console shows 'HomePage: About to navigate to /results...' and 'navigate(\"/results\") called', ✅ ResultsPage loads correctly: Console shows 'ResultsPage Init' and 'SHOW LOADING' decision, ❌ CRITICAL ISSUE: Profile data missing - Console shows 'Profile from localStorage: null' causing 'Missing destination or profile, redirecting to home', ❌ Navigation loop detected: User gets redirected back to homepage instead of staying on results page. ROOT CAUSE ANALYSIS: The SimpleFilterModal correctly sets localStorage flags (auto_start_generation, force_loading_intelligence) and navigates to homepage, which then navigates to /results. However, the profile data is not being saved to localStorage properly, causing the ResultsPage to redirect back to homepage due to missing profile. The LoadingScreen component (not ImmersiveLoadingScreen) is being used and would display correctly if the profile data was present. SOLUTION REQUIRED: Fix the profile data persistence in SimpleFilterModal before navigation to ensure ResultsPage has the required profile data to proceed with loading screen display."
 
   - task: "Cache des Activités - Bouton Retour Navigation"
     implemented: true
