@@ -272,6 +272,22 @@ const LoadingScreen = ({
       }}
       data-testid="loading-screen-visible"
     >
+      {/* 🔧 DEBUG: Rectangle rouge pour tester visibilité */}
+      <div 
+        className="absolute top-10 left-10 w-64 h-64 bg-red-600 z-50"
+        style={{ 
+          border: '5px solid yellow',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: 'white',
+          fontSize: '24px',
+          fontWeight: 'bold'
+        }}
+      >
+        TEST VISIBLE
+      </div>
+
       {/* Vidéo ou fond de chargement */}
       {loadingState === 'video' && (
         <div 
