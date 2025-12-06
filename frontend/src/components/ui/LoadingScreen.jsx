@@ -261,8 +261,16 @@ const LoadingScreen = ({
     };
     
     const handlePlaying = () => {
-      console.log('🎬 Vidéo est maintenant en lecture active');
+      console.log('🎬✅ Vidéo est maintenant en LECTURE ACTIVE (playing event)');
       setVideoReady(true);
+    };
+    
+    const handleTimeUpdate = () => {
+      // Confirme que la vidéo joue réellement (currentTime avance)
+      if (!videoReady && video.currentTime > 0) {
+        console.log(`🎬✅ Vidéo JOUE - currentTime: ${video.currentTime.toFixed(2)}s`);
+        setVideoReady(true);
+      }
     };
     
     video.addEventListener('loadedmetadata', handleLoadedMetadata);
