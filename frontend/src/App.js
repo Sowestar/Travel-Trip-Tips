@@ -3311,7 +3311,15 @@ const ProfilePage = () => {
           
           // Navigate vers home qui va trigger la génération
           console.log('🚀 SIMPLE FILTER: Navigating to trigger generation...');
-          navigate('/');
+          console.log('🚀 SIMPLE FILTER: navigate function available:', typeof navigate);
+          console.log('🚀 SIMPLE FILTER: About to call navigate("/")...');
+          
+          try {
+            navigate('/');
+            console.log('✅ SIMPLE FILTER: navigate("/") called successfully');
+          } catch (error) {
+            console.error('❌ SIMPLE FILTER: navigate("/") failed with error:', error);
+          }
         }}
         interests={profile.interests}
         onInterestsChange={(newInterests) => setProfile({ ...profile, interests: newInterests })}
