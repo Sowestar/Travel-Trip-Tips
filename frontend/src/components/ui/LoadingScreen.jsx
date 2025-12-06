@@ -295,9 +295,14 @@ const LoadingScreen = ({
           style={{
             opacity: 1,
             transition: 'opacity 0.3s ease',
-            backgroundColor: '#1a1a2e' // Fond sombre TOUJOURS affiché même si vidéo pas prête
+            backgroundColor: '#00FF00' // 🔧 DEBUG: Vert ultra visible pour tester
           }}
         >
+          {/* 🔧 DEBUG: Texte pour confirmer que vidéo div est rendue */}
+          <div className="absolute top-1/4 left-1/2 transform -translate-x-1/2 text-white text-4xl font-bold bg-black bg-opacity-50 p-4 z-10">
+            VIDEO DIV ACTIF
+          </div>
+          
           {videoUrl && (
             <video
               ref={videoRef}
