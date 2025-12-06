@@ -160,66 +160,102 @@ const LoadingScreen = ({
     loadCarousel();
   }, [destination]);
   
-  // Gestion événements vidéo - forcer transition rapide vers carrousel
+  // Gestion événements vidéo - forcer le démarrage immédiat
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !videoUrl) return;
     
-    const handleCanPlay = () => {
-      console.log('✅ Vidéo prête à jouer');
-      setVideoReady(true);
+    console.log('🎥 Tentative de démarrage vidéo:', videoUrl);
+    
+    // Forcer play() dès que possible sans attendre canplay
+    const attemptPlay = () => {
+      if (!video) return;
       
-      // Tenter lecture avec volume = 0 pour contourner restrictions autoplay
+      video.muted = true; // Force muted
       video.volume = 0;
+      video.playsInline = true;
+      
       const playPromise = video.play();
       
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
-            console.log('▶️ Vidéo en lecture');
-            // Passer au carrousel après 3 secondes de vidéo
+            console.log('✅ Vidéo en lecture réussie');
+            setVideoReady(true);
+            // Passer au carrousel après 4 secondes de vidéo
             setTimeout(() => {
-              console.log('🎬 Transition vidéo → carrousel');
+              console.log('🎬 Transition vidéo → carrousel (après 4s)');
               setLoadingState('carousel');
-            }, 3000);
+            }, 4000);
           })
           .catch((error) => {
-            console.warn('⚠️ Autoplay bloqué:', error.name);
+            console.warn('⚠️ Autoplay bloqué:', error.message);
             autoplayFailedRef.current = true;
-            // Fallback immédiat vers carrousel si autoplay échoue
-            console.log('📸 Bascule immédiate vers carrousel (autoplay bloqué)');
-            setLoadingState('carousel');
+            // Réessayer après un court délai
+            setTimeout(() => {
+              console.log('🔄 Nouvelle tentative play()...');
+              video.play().catch(() => {
+                console.log('📸 Échec définitif → carrousel');
+                setLoadingState('carousel');
+              });
+            }, 100);
           });
       }
     };
     
+    const handleLoadedMetadata = () => {
+      console.log('📊 Métadonnées vidéo chargées');
+      attemptPlay();
+    };
+    
+    const handleCanPlay = () => {
+      console.log('✅ Vidéo canplay');
+      if (!videoReady) {
+        attemptPlay();
+      }
+    };
+    
     const handleEnded = () => {
-      console.log('🎬 Vidéo terminée → transition carrousel');
+      console.log('🎬 Vidéo terminée → carrousel');
       setLoadingState('carousel');
     };
     
     const handleError = (e) => {
-      console.error('❌ Erreur vidéo:', e);
-      autoplayFailedRef.current = true;
+      console.error('❌ Erreur vidéo:', e.target.error);
       setLoadingState('carousel');
     };
     
+    const handlePlay = () => {
+      console.log('▶️ Événement play déclenché');
+      setVideoReady(true);
+    };
+    
+    video.addEventListener('loadedmetadata', handleLoadedMetadata);
     video.addEventListener('canplay', handleCanPlay);
     video.addEventListener('ended', handleEnded);
     video.addEventListener('error', handleError);
+    video.addEventListener('play', handlePlay);
     
-    // Timeout sécurité: si vidéo ne démarre pas en 2s → carrousel
+    // Tentative immédiate si readyState >= 2
+    if (video.readyState >= 2) {
+      console.log('🚀 Vidéo déjà prête, tentative immédiate');
+      attemptPlay();
+    }
+    
+    // Timeout sécurité étendu: 3s pour laisser le temps à la vidéo
     const fallbackTimer = setTimeout(() => {
       if (loadingState === 'video' && !videoReady) {
-        console.log(`⏱️ Timeout vidéo (2000ms) → carrousel`);
+        console.log(`⏱️ Timeout vidéo (3000ms) → carrousel`);
         setLoadingState('carousel');
       }
-    }, 2000);
+    }, 3000);
     
     return () => {
+      video.removeEventListener('loadedmetadata', handleLoadedMetadata);
       video.removeEventListener('canplay', handleCanPlay);
       video.removeEventListener('ended', handleEnded);
       video.removeEventListener('error', handleError);
+      video.removeEventListener('play', handlePlay);
       clearTimeout(fallbackTimer);
     };
   }, [videoUrl, loadingState, videoReady]);
