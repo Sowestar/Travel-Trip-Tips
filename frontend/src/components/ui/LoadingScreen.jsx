@@ -296,8 +296,11 @@ const LoadingScreen = ({
       video.removeEventListener('play', handlePlay);
       video.removeEventListener('playing', handlePlaying);
       clearTimeout(fallbackTimer);
+      if (videoTransitionTimerRef.current) {
+        clearTimeout(videoTransitionTimerRef.current);
+      }
     };
-  }, [videoUrl, loadingState, videoReady]);
+  }, [videoUrl]);
   
   // Rotation carrousel avec effet aléatoire
   useEffect(() => {
