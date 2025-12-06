@@ -159,7 +159,7 @@ const LoadingScreen = ({
     loadCarousel();
   }, [destination]);
   
-  // Gestion événements vidéo
+  // Gestion événements vidéo - forcer transition rapide vers carrousel
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !videoUrl) return;
@@ -168,23 +168,26 @@ const LoadingScreen = ({
       console.log('✅ Vidéo prête à jouer');
       setVideoReady(true);
       
-      // Tenter lecture
+      // Tenter lecture avec volume = 0 pour contourner restrictions autoplay
+      video.volume = 0;
       const playPromise = video.play();
+      
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
             console.log('▶️ Vidéo en lecture');
+            // Passer au carrousel après 3 secondes de vidéo
+            setTimeout(() => {
+              console.log('🎬 Transition vidéo → carrousel');
+              setLoadingState('carousel');
+            }, 3000);
           })
           .catch((error) => {
             console.warn('⚠️ Autoplay bloqué:', error.name);
             autoplayFailedRef.current = true;
-            // Fallback immédiat vers carrousel
-            setTimeout(() => {
-              if (loadingState === 'video') {
-                console.log('📸 Bascule vers carrousel (autoplay bloqué)');
-                setLoadingState('carousel');
-              }
-            }, 100);
+            // Fallback immédiat vers carrousel si autoplay échoue
+            console.log('📸 Bascule immédiate vers carrousel (autoplay bloqué)');
+            setLoadingState('carousel');
           });
       }
     };
@@ -204,17 +207,13 @@ const LoadingScreen = ({
     video.addEventListener('ended', handleEnded);
     video.addEventListener('error', handleError);
     
-    // Timeout sécurité: si vidéo ne démarre pas → carrousel
-    // 500ms sur mobile (autoplay souvent bloqué), 1000ms sur desktop
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    const fallbackDelay = isMobile ? 500 : 1000;
-    
+    // Timeout sécurité réduit: si vidéo ne démarre pas en 800ms → carrousel
     const fallbackTimer = setTimeout(() => {
       if (loadingState === 'video' && !videoReady) {
-        console.log(`⏱️ Timeout vidéo (${fallbackDelay}ms) → carrousel`);
+        console.log(`⏱️ Timeout vidéo (800ms) → carrousel`);
         setLoadingState('carousel');
       }
-    }, fallbackDelay);
+    }, 800);
     
     return () => {
       video.removeEventListener('canplay', handleCanPlay);
