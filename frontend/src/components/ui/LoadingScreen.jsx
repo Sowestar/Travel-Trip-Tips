@@ -224,12 +224,18 @@ const LoadingScreen = ({
     };
   }, [videoUrl, loadingState, videoReady]);
   
-  // Rotation carrousel
+  // Rotation carrousel avec effet aléatoire
   useEffect(() => {
     if (loadingState === 'carousel' && carouselImages.length > 1) {
+      // Randomize effect on first load
+      const effects = ['zoom-in', 'zoom-out', 'pan-left', 'pan-right'];
+      setCarouselEffect(effects[Math.floor(Math.random() * effects.length)]);
+      
       carouselIntervalRef.current = setInterval(() => {
         setCurrentImageIndex((prev) => (prev + 1) % carouselImages.length);
-      }, 3000);
+        // Change effect for each image
+        setCarouselEffect(effects[Math.floor(Math.random() * effects.length)]);
+      }, 4000); // 4 secondes pour laisser le temps à l'animation
       
       return () => {
         if (carouselIntervalRef.current) {
