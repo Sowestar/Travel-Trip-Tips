@@ -42,7 +42,7 @@ Toutes les fonctionnalités demandées ont été implémentées avec succès :
 ### Tests Validés
 
 ```bash
-curl -X POST "https://intelligent-images.preview.emergentagent.com/api/blog/auto-generate-weekly?token=TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh"
+curl -X POST "https://picgenius-7.preview.emergentagent.com/api/blog/auto-generate-weekly?token=TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh"
 ```
 
 **Résultats** :
@@ -56,7 +56,7 @@ curl -X POST "https://intelligent-images.preview.emergentagent.com/api/blog/auto
 ### Configuration GitHub Actions
 
 **Secrets à ajouter** :
-1. `BACKEND_URL` = `https://intelligent-images.preview.emergentagent.com`
+1. `BACKEND_URL` = `https://picgenius-7.preview.emergentagent.com`
 2. `WEEKLY_GENERATION_TOKEN` = `TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh`
 
 **Planification** : Tous les dimanches à 10:00 UTC
@@ -149,7 +149,7 @@ cd /app/backend && python3 migrate_add_meta_descriptions.py verify
 
 ```bash
 # Test flux français
-curl "https://intelligent-images.preview.emergentagent.com/api/blog/rss.xml?language=fr"
+curl "https://picgenius-7.preview.emergentagent.com/api/blog/rss.xml?language=fr"
 ```
 
 **Résultats** :
@@ -197,7 +197,7 @@ Testez sur : https://validator.w3.org/feed/
 
 **URL** :
 ```
-https://intelligent-images.preview.emergentagent.com/api/blog-analytics/dashboard?token=TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh
+https://picgenius-7.preview.emergentagent.com/api/blog-analytics/dashboard?token=TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh
 ```
 
 **Contenu** :
@@ -211,7 +211,7 @@ https://intelligent-images.preview.emergentagent.com/api/blog-analytics/dashboar
 
 **Test API** :
 ```bash
-curl "https://intelligent-images.preview.emergentagent.com/api/blog-analytics/overview?token=..."
+curl "https://picgenius-7.preview.emergentagent.com/api/blog-analytics/overview?token=..."
 ```
 
 **Résultat** :

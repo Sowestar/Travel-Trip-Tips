@@ -307,7 +307,7 @@ def generate_schema_org(article_data):
             "name": "Travel Trip & Tips",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://intelligent-images.preview.emergentagent.com/logo.png"
+                "url": "https://picgenius-7.preview.emergentagent.com/logo.png"
             }
         },
         "datePublished": article_data['created_at'].isoformat(),
