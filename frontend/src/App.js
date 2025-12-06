@@ -3618,7 +3618,7 @@ const ResultsPage = () => {
 
     try {
       const profile = JSON.parse(profileStr);
-      profile.user_session = userSession;
+      profile.user_session = userSession || 'anonymous';
       
       console.log('🎯 Final profile for API call:', profile);
       console.log('🔥 Premium filters in profile:', {
