@@ -256,13 +256,16 @@ const LoadingScreen = ({
       attemptPlay();
     }
     
-    // Timeout sécurité: 8s pour laisser la vidéo jouer ses 6s complètes
+    // Timeout sécurité: 3s pour détecter si la vidéo démarre
+    // Si après 3s la vidéo n'a pas démarré (videoReady=false), passer au carrousel
     const fallbackTimer = setTimeout(() => {
-      if (loadingState === 'video') {
-        console.log(`⏱️ Timeout de sécurité (8000ms) → carrousel`);
+      if (loadingState === 'video' && !videoReady) {
+        console.log(`⏱️ Timeout de sécurité (3000ms) - Vidéo n'a pas démarré → carrousel`);
         setLoadingState('carousel');
+      } else if (videoReady) {
+        console.log(`✅ Vidéo joue correctement, pas de fallback nécessaire`);
       }
-    }, 8000);
+    }, 3000);
     
     return () => {
       video.removeEventListener('loadedmetadata', handleLoadedMetadata);
