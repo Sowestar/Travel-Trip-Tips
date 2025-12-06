@@ -385,15 +385,6 @@ const LoadingScreen = ({
         )}
         <div className="absolute inset-0 bg-black bg-opacity-20"></div>
       </div>
-        <div 
-          className={`absolute inset-0 bg-cover bg-center ${carouselEffect}`}
-          style={{
-            backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
-            transform: 'scale(1.1)', // Start slightly zoomed for Ken Burns effect
-          }}
-        />
-        <div className="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
-      </div>
       
       <style>{`
         @keyframes zoom-in {
