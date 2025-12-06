@@ -253,19 +253,6 @@ const LoadingScreen = ({
   
   const currentImage = carouselImages[currentImageIndex] || { url: '', color: '#1a1a2e' };
   
-  // 🔍 DEBUG: Log état pour troubleshooting
-  console.log('🔍 LoadingScreen state:', {
-    loadingState,
-    videoUrl: videoUrl ? 'SET' : 'NULL',
-    videoReady,
-    carouselImagesCount: carouselImages.length,
-    currentImageUrl: currentImage.url ? 'SET' : 'EMPTY',
-    progress
-  });
-  
-  // 🔧 FORCE DISPLAY: Log to see if component renders at all
-  console.log('🎬 LoadingScreen RENDERING - Component mounted and executing return statement');
-  
   return (
     <div 
       className="fixed inset-0 z-50 flex items-center justify-center"
@@ -275,34 +262,15 @@ const LoadingScreen = ({
       }}
       data-testid="loading-screen-visible"
     >
-      {/* 🔧 DEBUG: Show current state in top corner */}
-      <div 
-        className="absolute top-10 left-10 z-50 bg-black bg-opacity-80 text-white p-4 text-xl font-mono"
-        style={{ 
-          border: '3px solid yellow',
-          minWidth: '300px'
-        }}
-      >
-        <div>STATE: {loadingState}</div>
-        <div>VIDEO URL: {videoUrl ? 'YES' : 'NO'}</div>
-        <div>VIDEO READY: {videoReady ? 'YES' : 'NO'}</div>
-        <div>PROGRESS: {progress}%</div>
-      </div>
-
-      {/* 🔧 FORCE DISPLAY: Show both video and carousel divs ALWAYS */}
+      {/* Video background layer - always rendered, controlled by opacity */}
       <div 
         className="absolute inset-0 z-0"
         style={{
           opacity: loadingState === 'video' ? 1 : 0,
-          transition: 'opacity 0.3s ease',
-          backgroundColor: '#00FF00', // GREEN
+          transition: 'opacity 0.5s ease',
           pointerEvents: 'none'
         }}
       >
-        <div className="absolute top-1/4 left-1/2 transform -translate-x-1/2 text-white text-4xl font-bold bg-black bg-opacity-50 p-4 z-10">
-          VIDEO DIV - State: {loadingState}
-        </div>
-        
         {videoUrl && (
           <video
             ref={videoRef}
@@ -322,21 +290,17 @@ const LoadingScreen = ({
         <div className="absolute inset-0 bg-black bg-opacity-20"></div>
       </div>
       
+      {/* Carousel background layer - always rendered, controlled by opacity */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center"
         style={{
           opacity: loadingState === 'carousel' ? 1 : 0,
+          transition: 'opacity 0.5s ease',
           backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
-          backgroundColor: '#FF00FF', // MAGENTA
-          animation: loadingState === 'carousel' ? 'fadeIn 0.3s ease' : 'none',
           pointerEvents: 'none'
         }}
       >
         <div className="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
-        
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-4xl font-bold bg-black bg-opacity-50 p-4">
-          CAROUSEL DIV - State: {loadingState}
-        </div>
       </div>
 
       {/* Overlay contenu */}
