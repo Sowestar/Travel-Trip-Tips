@@ -179,36 +179,52 @@ const LoadingScreen = ({
     
     // Forcer play() dès que possible sans attendre canplay
     const attemptPlay = () => {
-      if (!video) return;
+      if (!video || playAttemptedRef.current) return;
+      
+      playAttemptedRef.current = true; // Marquer qu'on a tenté play()
       
       video.muted = true; // Force muted
       video.volume = 0;
       video.playsInline = true;
       
+      console.log('🎥 Tentative play() de la vidéo...');
       const playPromise = video.play();
       
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
-            console.log('✅ Vidéo en lecture réussie');
+            console.log('✅✅✅ VIDÉO EN LECTURE RÉUSSIE ✅✅✅');
             setVideoReady(true);
+            
             // Passer au carrousel après 6 secondes de vidéo
-            setTimeout(() => {
-              console.log('🎬 Transition vidéo → carrousel (après 6s)');
+            videoTransitionTimerRef.current = setTimeout(() => {
+              console.log('🎬 Transition vidéo → carrousel (après 6s de lecture)');
               setLoadingState('carousel');
             }, 6000);
           })
           .catch((error) => {
             console.warn('⚠️ Autoplay bloqué:', error.message);
             autoplayFailedRef.current = true;
-            // Réessayer après un court délai
+            playAttemptedRef.current = false; // Permettre une nouvelle tentative
+            
+            // Réessayer une seule fois après un court délai
             setTimeout(() => {
-              console.log('🔄 Nouvelle tentative play()...');
-              video.play().catch(() => {
-                console.log('📸 Échec définitif → carrousel');
-                setLoadingState('carousel');
-              });
-            }, 100);
+              if (!playAttemptedRef.current) {
+                console.log('🔄 Nouvelle tentative play()...');
+                playAttemptedRef.current = true;
+                video.play()
+                  .then(() => {
+                    console.log('✅ 2ème tentative réussie');
+                    setVideoReady(true);
+                    videoTransitionTimerRef.current = setTimeout(() => {
+                      setLoadingState('carousel');
+                    }, 6000);
+                  })
+                  .catch(() => {
+                    console.log('📸 Échec définitif → carrousel');
+                  });
+              }
+            }, 200);
           });
       }
     };
