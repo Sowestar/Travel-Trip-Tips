@@ -3794,7 +3794,11 @@ const ResultsPage = () => {
             ...profile,
             language: i18n.language,
             force_fresh: true,
-            timestamp: Date.now()
+            timestamp: Date.now(),
+            // Valeurs par défaut pour champs obligatoires
+            travelers_count: profile.travelers_count || 2,
+            has_children: profile.has_children || false,
+            interests: profile.interests || profile.activities || ['culture']
           }
         });
         
