@@ -3420,6 +3420,8 @@ const ResultsPage = () => {
   console.log('🎬 [ResultsPage Init] Loading state:', {
     fromDetail: isReturningFromDetail,
     skipLoading: skipLoading,
+    shouldShowLoading: shouldShowLoadingFromStorage,
+    forceLoading: forceLoadingForNewSearch,
     cachedExists: !!cachedActivitiesExist,
     cacheValid,
     initialLoading: initialLoadingState
