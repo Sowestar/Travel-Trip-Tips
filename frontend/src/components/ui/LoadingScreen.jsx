@@ -312,12 +312,13 @@ const LoadingScreen = ({
     }, 7000);
     
     return () => {
-      video.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      video.removeEventListener('loadeddata', handleLoadedData);
       video.removeEventListener('canplay', handleCanPlay);
       video.removeEventListener('ended', handleEnded);
       video.removeEventListener('error', handleError);
       video.removeEventListener('play', handlePlay);
       video.removeEventListener('playing', handlePlaying);
+      video.removeEventListener('timeupdate', handleTimeUpdate);
       clearTimeout(fallbackTimer);
       if (videoTransitionTimerRef.current) {
         clearTimeout(videoTransitionTimerRef.current);
