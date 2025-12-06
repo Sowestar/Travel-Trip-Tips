@@ -275,7 +275,7 @@ const LoadingScreen = ({
       {/* Vidéo ou fond de chargement */}
       {loadingState === 'video' && (
         <div 
-          className="absolute inset-0"
+          className="absolute inset-0 z-0"
           style={{
             opacity: 1,
             transition: 'opacity 0.3s ease',
