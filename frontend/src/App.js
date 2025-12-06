@@ -3417,11 +3417,9 @@ const ResultsPage = () => {
   console.log('🎬 [ResultsPage Init] Loading state:', {
     fromDetail: isReturningFromDetail,
     skipLoading: skipLoading,
-    shouldShowLoading: shouldShowLoadingFromStorage,
-    forceLoading: forceLoadingForNewSearch,
-    cachedExists: !!cachedActivitiesExist,
-    cacheValid,
-    initialLoading: initialLoadingState
+    isExplicitBackNav: isExplicitBackNavigation,
+    initialLoading: initialLoadingState,
+    decision: initialLoadingState ? 'SHOW LOADING' : 'USE CACHE'
   });
   
   // Remove the flag after reading
