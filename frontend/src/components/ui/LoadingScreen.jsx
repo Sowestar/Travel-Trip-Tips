@@ -298,16 +298,60 @@ const LoadingScreen = ({
       
       {/* Carousel background layer - always rendered, controlled by opacity */}
       <div 
-        className="absolute inset-0 z-0 bg-cover bg-center"
+        className="absolute inset-0 z-0 overflow-hidden"
         style={{
           opacity: loadingState === 'carousel' ? 1 : 0,
           transition: 'opacity 0.5s ease',
-          backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
           pointerEvents: 'none'
         }}
       >
+        <div 
+          className={`absolute inset-0 bg-cover bg-center ${carouselEffect}`}
+          style={{
+            backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
+            transform: 'scale(1.1)', // Start slightly zoomed for Ken Burns effect
+          }}
+        />
         <div className="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
       </div>
+      
+      <style>{`
+        @keyframes zoom-in {
+          from { transform: scale(1); }
+          to { transform: scale(1.15); }
+        }
+        
+        @keyframes zoom-out {
+          from { transform: scale(1.15); }
+          to { transform: scale(1); }
+        }
+        
+        @keyframes pan-left {
+          from { transform: scale(1.15) translateX(0); }
+          to { transform: scale(1.15) translateX(-5%); }
+        }
+        
+        @keyframes pan-right {
+          from { transform: scale(1.15) translateX(0); }
+          to { transform: scale(1.15) translateX(5%); }
+        }
+        
+        .zoom-in {
+          animation: zoom-in 8s ease-out forwards;
+        }
+        
+        .zoom-out {
+          animation: zoom-out 8s ease-out forwards;
+        }
+        
+        .pan-left {
+          animation: pan-left 8s ease-out forwards;
+        }
+        
+        .pan-right {
+          animation: pan-right 8s ease-out forwards;
+        }
+      `}</style>
 
       {/* Overlay contenu */}
       <div className="relative z-10 text-center px-6 max-w-2xl">
