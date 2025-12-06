@@ -339,60 +339,6 @@ const LoadingScreen = ({
         </div>
       </div>
 
-      {/* OLD CONDITIONAL CODE - REMOVED */}
-      {/* {loadingState === 'video' && (
-        <div 
-          className="absolute inset-0 z-0"
-          style={{
-            opacity: 1,
-            transition: 'opacity 0.3s ease',
-            backgroundColor: '#00FF00' // 🔧 DEBUG: Vert ultra visible pour tester
-          }}
-        >
-          {/* 🔧 DEBUG: Texte pour confirmer que vidéo div est rendue */}
-          <div className="absolute top-1/4 left-1/2 transform -translate-x-1/2 text-white text-4xl font-bold bg-black bg-opacity-50 p-4 z-10">
-            VIDEO DIV ACTIF
-          </div>
-          
-          {videoUrl && (
-            <video
-              ref={videoRef}
-              className="w-full h-full object-cover"
-              muted
-              playsInline
-              autoPlay
-              preload="auto"
-              webkit-playsinline="true"
-              x5-playsinline="true"
-              x5-video-player-type="h5"
-              x5-video-player-fullscreen="false"
-            >
-              <source src={videoUrl} type="video/mp4" />
-            </video>
-          )}
-          <div className="absolute inset-0 bg-black bg-opacity-20"></div>
-        </div>
-      )}
-      
-      {/* Carrousel */}
-      {loadingState === 'carousel' && (
-        <div 
-          className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{
-            backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
-            backgroundColor: '#FF00FF', // 🔧 DEBUG: Magenta ultra visible pour tester
-            animation: 'fadeIn 0.3s ease'
-          }}
-        >
-          <div className="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
-          
-          {/* 🔧 DEBUG: Texte pour confirmer que carousel est rendu */}
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-4xl font-bold bg-black bg-opacity-50 p-4">
-            CAROUSEL ACTIF
-          </div>
-        </div>
-      )}
-      
       {/* Overlay contenu */}
       <div className="relative z-10 text-center px-6 max-w-2xl">
         {/* Icône */}
