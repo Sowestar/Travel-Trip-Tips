@@ -157,18 +157,22 @@ def generate_article_with_llm(prompt, language='fr'):
         # Use emergentintegrations which properly handles Emergent LLM keys
         from emergentintegrations.llm.chat import LlmChat, UserMessage
         
-        # Create LLM chat instance
-        llm_chat = LlmChat(api_key=LLM_API_KEY)
+        # Create system message
+        system_message = f'Tu es un rédacteur de blog de voyage expert. Réponds uniquement en HTML propre sans balises ```html. Langue: {language}'
         
-        # Create messages
-        system_prompt = f'Tu es un rédacteur de blog de voyage expert. Réponds uniquement en HTML propre sans balises ```html. Langue: {language}'
+        # Create LLM chat instance with required parameters
+        llm_chat = LlmChat(
+            api_key=LLM_API_KEY,
+            session_id=f"blog-generation-{language}",
+            system_message=system_message
+        ).with_model("openai", "gpt-4o-mini")
+        
+        # Create user message
         user_message = UserMessage(content=prompt)
         
         # Generate response
         response = llm_chat.generate_response(
             messages=[user_message],
-            system_prompt=system_prompt,
-            model='gpt-4o-mini',  # Use gpt-4o-mini for cost efficiency
             temperature=0.8,
             max_tokens=800
         )
