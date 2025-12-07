@@ -7769,6 +7769,104 @@ async def generate_blog_sitemap():
         raise HTTPException(status_code=500, detail=str(e))
 
 
+
+@api_router.get("/sitemap-main.xml")
+async def generate_main_sitemap():
+    """
+    Génère le sitemap principal avec toutes les pages statiques
+    """
+    try:
+        production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://www.traveltripntips.com')
+        current_date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+        
+        # Construction du XML
+        xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>']
+        xml_lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')
+        xml_lines.append('        xmlns:xhtml="http://www.w3.org/1999/xhtml"')
+        xml_lines.append('        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">')
+        
+        # Pages principales avec leurs priorités
+        pages = [
+            {'url': '/', 'priority': '1.0', 'changefreq': 'daily'},
+            {'url': '/profile', 'priority': '0.8', 'changefreq': 'weekly'},
+            {'url': '/results', 'priority': '0.9', 'changefreq': 'daily'},
+            {'url': '/conseils-exclusifs', 'priority': '0.7', 'changefreq': 'weekly'},
+            {'url': '/blog', 'priority': '0.8', 'changefreq': 'daily'},
+            {'url': '/legal', 'priority': '0.3', 'changefreq': 'monthly'},
+            {'url': '/terms', 'priority': '0.3', 'changefreq': 'monthly'},
+            {'url': '/privacy', 'priority': '0.3', 'changefreq': 'monthly'},
+        ]
+        
+        for page in pages:
+            xml_lines.append('  <url>')
+            xml_lines.append(f'    <loc>{production_domain}{page["url"]}</loc>')
+            xml_lines.append(f'    <lastmod>{current_date}</lastmod>')
+            xml_lines.append(f'    <changefreq>{page["changefreq"]}</changefreq>')
+            xml_lines.append(f'    <priority>{page["priority"]}</priority>')
+            
+            # Ajouter hreflang pour les pages principales
+            if page['url'] in ['/', '/conseils-exclusifs']:
+                for lang in ['fr', 'en', 'es', 'de']:
+                    xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{production_domain}{page["url"]}?lang={lang}"/>')
+            
+            xml_lines.append('  </url>')
+        
+        xml_lines.append('</urlset>')
+        
+        xml_content = '\n'.join(xml_lines)
+        
+        logging.info(f"✅ Generated main sitemap with {len(pages)} pages")
+        
+        return Response(
+            content=xml_content,
+            media_type="application/xml",
+            headers={"Cache-Control": "public, max-age=3600"}
+        )
+        
+    except Exception as e:
+        logging.error(f"❌ Error generating main sitemap: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@api_router.get("/sitemap-index.xml")
+async def generate_sitemap_index():
+    """
+    Génère le sitemap index qui pointe vers les sitemaps principaux et blog
+    """
+    try:
+        production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://www.traveltripntips.com')
+        current_date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+        
+        xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>']
+        xml_lines.append('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+        xml_lines.append('  <!-- Main Site Pages Sitemap -->')
+        xml_lines.append('  <sitemap>')
+        xml_lines.append(f'    <loc>{production_domain}/api/sitemap-main.xml</loc>')
+        xml_lines.append(f'    <lastmod>{current_date}</lastmod>')
+        xml_lines.append('  </sitemap>')
+        xml_lines.append('  ')
+        xml_lines.append('  <!-- Blog Articles Sitemap (Dynamic) -->')
+        xml_lines.append('  <sitemap>')
+        xml_lines.append(f'    <loc>{production_domain}/api/blog/sitemap.xml</loc>')
+        xml_lines.append(f'    <lastmod>{current_date}</lastmod>')
+        xml_lines.append('  </sitemap>')
+        xml_lines.append('</sitemapindex>')
+        
+        xml_content = '\n'.join(xml_lines)
+        
+        logging.info("✅ Generated sitemap index")
+        
+        return Response(
+            content=xml_content,
+            media_type="application/xml",
+            headers={"Cache-Control": "public, max-age=3600"}
+        )
+        
+    except Exception as e:
+        logging.error(f"❌ Error generating sitemap index: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 # Proxy endpoint for Google Maps Static API to avoid CORS/ORB issues
 @api_router.get("/maps/static")
 async def get_static_map(lat: float, lng: float, zoom: int = 14, size: str = "600x300"):
