@@ -7741,8 +7741,9 @@ async def generate_blog_sitemap():
             else:
                 lastmod = datetime.now(timezone.utc).strftime('%Y-%m-%d')
             
-            # URL de l'article
-            article_url = f"https://www.traveltripntips.com/blog/{slug}"
+            # URL de l'article - utilise le domaine de production
+            production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://www.traveltripntips.com')
+            article_url = f"{production_domain}/blog/{slug}"
             
             xml_lines.append('  <url>')
             xml_lines.append(f'    <loc>{article_url}</loc>')
