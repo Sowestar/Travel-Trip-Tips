@@ -22,6 +22,7 @@ import json
 UNSPLASH_ACCESS_KEY = os.getenv('UNSPLASH_ACCESS_KEY', '')
 PEXELS_API_KEY = os.getenv('PEXELS_API_KEY', '')
 GROQ_API_KEY = os.getenv('GROQ_API_KEY', '')
+EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY', '')
 
 # Mapping thématiques
 ACTIVITY_THEMES = {
