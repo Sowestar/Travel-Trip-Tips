@@ -496,6 +496,21 @@
 
 
 ## frontend:
+  - task: "Browser Back Button Cache Behavior"
+    implemented: true
+    working: false
+    file: "frontend/src/App.js"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented cache behavior fix with location.state.fromDetail to prevent new API calls when using browser back button from activity detail page. The fix uses React Router state to detect back navigation and skip loading screen while using cached activities."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL BUG CONFIRMED - BROWSER BACK BUTTON CACHE NOT WORKING: Comprehensive testing reveals that the browser back button cache functionality is NOT working as intended. DETAILED FINDINGS: ✅ Initial search flow works: Milan, Italie search generates activities successfully with 1 API call to /api/generate-activities, ✅ Activities display correctly on results page, ✅ Navigation to activity detail page works, ❌ CRITICAL ISSUE: Browser back button triggers NEW API call to /api/generate-activities instead of using cache, ❌ Loading screen appears during back navigation (indicating cache is not being used), ❌ New API call detected: POST /api/generate-activities during back navigation. ROOT CAUSE ANALYSIS: The location.state.fromDetail mechanism is not preventing the new API call. When using page.go_back(), the system makes a fresh API call instead of using cached activities. This contradicts the expected behavior where back navigation should use cached data and skip the loading screen. TECHNICAL FINDINGS: ✅ API monitoring confirmed: 1 initial API call + 1 additional API call during back navigation = 2 total calls, ❌ Cache mechanism bypassed during browser back navigation, ❌ Loading screen appears with 'Exploration en cours à Milan' message during back navigation. IMMEDIATE ACTION REQUIRED: Debug and fix the cache mechanism in App.js ResultsPage component to properly detect browser back navigation and use cached activities without making new API calls."
+
   - task: "Loading Intelligence Feature - Critical Bug Fix Verification"
     implemented: true
     working: false
