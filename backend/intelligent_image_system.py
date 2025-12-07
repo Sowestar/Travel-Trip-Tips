@@ -25,11 +25,7 @@ from datetime import datetime, timezone
 
 # Import des services existants
 from cloudinary_image_cache import cache_service, get_or_cache_image
-from multi_image_engine import (
-    fetch_images_multi_api,
-    GeographicValidator,
-    ThematicValidator
-)
+from multi_image_engine import MultiImageEngine
 
 logger = logging.getLogger(__name__)
 
