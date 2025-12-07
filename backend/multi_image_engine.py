@@ -1239,7 +1239,11 @@ class MultiImageEngine:
             logger.warning("   ✅ DETECTED: Amusement park → query='amusement park rides'")
             return "amusement park rides roller coaster colorful"
         
-        # Mapping général pour autres catégories
+        # 🎯 AMÉLIORATION : Extraire des mots-clés du titre au lieu d'utiliser seulement la catégorie
+        # Cela rend les requêtes beaucoup plus spécifiques et pertinentes
+        title_keywords = self._extract_keywords(activity_title)
+        
+        # Mapping général pour autres catégories (fallback)
         category_map = {
             "culture": "museum architecture art heritage",
             "nature": "park garden landscape natural",
@@ -1256,11 +1260,22 @@ class MultiImageEngine:
         # Si ville générique, ne pas l'inclure dans la query
         generic_cities = ["romainville", "small town", "petite ville"]
         if any(generic in city.lower() for generic in generic_cities):
-            logger.info(f"   → Final query (no city): '{category_keywords}'")
-            return category_keywords
+            # Priorité aux mots-clés du titre si disponibles
+            if title_keywords.strip():
+                logger.warning(f"   → Fallback query (title keywords): '{title_keywords}'")
+                return title_keywords
+            else:
+                logger.info(f"   → Fallback query (category only): '{category_keywords}'")
+                return category_keywords
         
-        final_query = f"{city} {country} {category_keywords}"
-        logger.info(f"   → Final query: '{final_query}'")
+        # Construire la query avec mots-clés du titre + ville + catégorie (pour contexte)
+        if title_keywords.strip():
+            final_query = f"{title_keywords} {city} {country}"
+            logger.warning(f"   → Final query (with title keywords): '{final_query}'")
+        else:
+            final_query = f"{city} {country} {category_keywords}"
+            logger.warning(f"   → Final query (category fallback): '{final_query}'")
+        
         return final_query
     
     def _extract_keywords(self, activity_title: str) -> str:
