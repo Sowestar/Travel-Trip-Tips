@@ -7736,6 +7736,56 @@ async def get_activity_detail(activity_id: str, language: str = "fr"):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@api_router.get("/country-carousel/{country}")
+async def get_country_carousel(country: str):
+    """
+    🌍 Retourne un carrousel d'images représentatives pour un pays.
+    
+    Utilisé pour les villes hors top 50 où on n'a pas de carrousel spécifique.
+    Les images sont pré-sélectionnées et représentent les monuments/paysages emblématiques du pays.
+    
+    Args:
+        country: Nom du pays (français ou anglais, ex: "france", "italie", "spain")
+    
+    Returns:
+        {
+            "country": "France",
+            "images": [
+                {"title": "Tour Eiffel", "url": "...", "category": "monument"},
+                ...
+            ]
+        }
+    """
+    try:
+        from country_carousel_data import get_carousel_for_country
+        
+        logging.info(f"🌍 Fetching country carousel for: {country}")
+        
+        carousel = get_carousel_for_country(country)
+        
+        if not carousel:
+            # Fallback générique si pays non trouvé
+            logging.warning(f"⚠️ No carousel found for country: {country}")
+            raise HTTPException(
+                status_code=404,
+                detail=f"No carousel available for country: {country}"
+            )
+        
+        logging.info(f"✅ Found carousel for {carousel['name']} with {len(carousel['images'])} images")
+        
+        return {
+            "country": carousel["name"],
+            "images": carousel["images"],
+            "count": len(carousel["images"])
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logging.error(f"Error in get_country_carousel: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @api_router.get("/sitemap-main.xml")
 async def generate_main_sitemap():
     """
