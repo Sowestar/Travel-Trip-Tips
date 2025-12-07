@@ -7841,7 +7841,7 @@ async def get_static_map(lat: float, lng: float, zoom: int = 14, size: str = "60
         import aiohttp
         
         # Your Google Maps API key
-        api_key = "AIzaSyAJYvrdqtT7ymoPlb0PejrWaq3hXEKCt3g"
+        api_key = os.environ.get('GOOGLE_MAPS_API_KEY', '')
         
         # Build Google Maps Static API URL
         maps_url = f"https://maps.googleapis.com/maps/api/staticmap?center={lat},{lng}&zoom={zoom}&size={size}&markers=color:red%7C{lat},{lng}&key={api_key}"
