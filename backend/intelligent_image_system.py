@@ -161,10 +161,12 @@ class IntelligentImageSystem:
         
         try:
             # Utiliser le multi_image_engine existant
-            result = await fetch_images_multi_api(
+            result = await self.image_engine.search_best_image(
                 city=city,
+                country="",  # Optionnel
                 activity_title=activity_title,
-                activity_type=activity_type
+                activity_category=activity_type,
+                diversity_index=0
             )
             
             if result and result.get("url"):
@@ -176,15 +178,15 @@ class IntelligentImageSystem:
                     fallback_url=result["url"],
                     photographer=result.get("photographer", "Unknown"),
                     description=result.get("description", ""),
-                    source_api=result.get("source", "unknown")
+                    source_api=result.get("api_used", "unknown")
                 )
                 
                 return {
                     "url": cloudinary_url if cloudinary_url else result["url"],
-                    "source": f"fresh_api_{result.get('source', 'unknown')}",
+                    "source": f"fresh_api_{result.get('api_used', 'unknown')}",
                     "photographer": result.get("photographer", "Unknown"),
                     "description": result.get("description", ""),
-                    "confidence": result.get("confidence", 70),
+                    "confidence": result.get("confidence_geographic", 70),
                     "cached_for_future": bool(cloudinary_url)
                 }
             
