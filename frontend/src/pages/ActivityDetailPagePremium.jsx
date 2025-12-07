@@ -79,6 +79,9 @@ const ActivityDetailPagePremium = () => {
 
   // Fetch activity and similar activities
   useEffect(() => {
+    // 🆕 MARQUER qu'on est sur la page de détail (pour détecter le retour arrière natif)
+    sessionStorage.setItem('was_on_detail_page', 'true');
+    
     const fetchActivity = async () => {
       setLoading(true);
       try {
