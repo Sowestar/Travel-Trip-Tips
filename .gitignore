@@ -78,12 +78,7 @@ agenthub/agents/youtube/db
 
 # Mobile development
 android-sdk/ -e 
-# Environment files
 frontend/node_modules/.cache/default-development/0.pack
--e 
-# Environment files
--e 
-# Environment files
 frontend/node_modules/.cache/default-development/1.pack
 frontend/node_modules/.cache/default-development/2.pack
 frontend/node_modules/.cache/default-development/4.pack
@@ -93,27 +88,19 @@ frontend/node_modules/.cache/default-development/5.pack
 frontend/node_modules/.cache/default-development/8.pack
 frontend/node_modules/.cache/default-development/9.pack
 frontend/node_modules/.cache/default-development/5.pack_
--e 
-# Environment files
 frontend/node_modules/.cache/default-development/11.pack
 frontend/node_modules/.cache/default-development/6.pack
 frontend/node_modules/.cache/default-development/12.pack
 frontend/node_modules/.cache/default-development/13.pack
 frontend/node_modules/.cache/default-development/14.pack
 frontend/node_modules/.cache/default-development/15.pack
--e 
-# Environment files
 frontend/node_modules/.cache/default-development/2.pack_
 frontend/node_modules/.cache/default-development/10.pack
 frontend/node_modules/.cache/default-development/9.pack_
 frontend/node_modules/.cache/default-development/11.pack_
 frontend/node_modules/.cache/default-development/8.pack_
 frontend/node_modules/.cache/default-development/10.pack_
--e 
-# Environment files
 frontend/node_modules/.cache/default-development/3.pack_
--e 
-# Environment files
 frontend/node_modules/.cache/default-development/17.pack
 frontend/node_modules/.cache/default-development/18.pack
 frontend/node_modules/.cache/default-development/19.pack
@@ -129,92 +116,8 @@ frontend/node_modules/.cache/default-development/32.pack
 frontend/node_modules/.cache/default-development/33.pack
 frontend/node_modules/.cache/default-development/34.pack
 frontend/node_modules/.cache/default-development/35.pack
--e 
-# Environment files
 frontend/node_modules/.cache/default-development/16.pack
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
 frontend/node_modules/.cache/default-development/24.pack
 frontend/node_modules/.cache/default-development/26.pack
 frontend/node_modules/.cache/default-development/28.pack
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
 frontend/node_modules/.cache/default-development/1.pack_
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
--e 
-# Environment files
