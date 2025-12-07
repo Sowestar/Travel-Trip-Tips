@@ -415,23 +415,29 @@ class ThematicValidator:
             - confidence_score: 0-100
             - reason: Explication du score
         """
-        activity_type = cls.detect_activity_type(activity_title)
-        
-        if activity_type == "general":
-            # Pas de validation stricte pour les activités génériques
-            return (True, 70, "General activity - no strict validation")
-        
-        keywords = cls.ACTIVITY_KEYWORDS.get(activity_type, {})
-        if not keywords:
-            return (True, 70, f"No keywords defined for {activity_type}")
-        
-        required_keywords = keywords.get("required", [])
-        negative_keywords = keywords.get("negative", [])
-        
         # Combiner description et tags pour l'analyse
         search_text = (image_description or "").lower()
         if image_tags:
             search_text += " " + " ".join(image_tags).lower()
+        
+        # 🚫 ÉTAPE 1 : Vérifier la BLACKLIST GLOBALE (rejet immédiat)
+        global_negatives_found = [kw for kw in cls.GLOBAL_NEGATIVE_KEYWORDS if kw.lower() in search_text]
+        if global_negatives_found:
+            logger.warning(f"      ❌ GLOBAL BLACKLIST HIT: {', '.join(global_negatives_found[:3])}")
+            return (False, 0, f"Blacklisted keywords: {', '.join(global_negatives_found[:2])}")
+        
+        activity_type = cls.detect_activity_type(activity_title)
+        
+        if activity_type == "general":
+            # Même pour les activités génériques, appliquer la blacklist globale
+            return (True, 70, "General activity - passed global blacklist")
+        
+        keywords = cls.ACTIVITY_KEYWORDS.get(activity_type, {})
+        if not keywords:
+            return (True, 70, f"No specific keywords for {activity_type}")
+        
+        required_keywords = keywords.get("required", [])
+        negative_keywords = keywords.get("negative", [])
         
         # Vérifier présence de mots-clés requis
         required_found = sum(1 for kw in required_keywords if kw.lower() in search_text)
