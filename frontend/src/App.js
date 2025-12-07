@@ -1543,32 +1543,26 @@ const PaymentCancelledPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 to-orange-100 flex items-center justify-center p-4">
-      <Card className="w-full max-w-2xl text-center">
-        <CardContent className="p-8">
-          <div className="text-6xl mb-4">❌</div>
-          <h1 className="text-3xl font-bold text-red-600 mb-4">
-            Paiement annulé
-          </h1>
-          <p className="text-lg text-gray-600 mb-8">
-            Votre paiement a été annulé. Aucun montant n'a été débité.
-          </p>
+  // Redirection automatique vers le profil sans message d'erreur
+  // L'utilisateur a simplement cliqué sur "Retour" - pas besoin de l'alarmer
+  React.useEffect(() => {
+    // Petit délai pour éviter une redirection trop brutale
+    const timer = setTimeout(() => {
+      navigate('/profile');
+    }, 100);
+    
+    return () => clearTimeout(timer);
+  }, [navigate]);
 
-          <div className="flex gap-4 justify-center">
-            <Button 
-              onClick={() => navigate('/')}
-              className="bg-blue-600 text-white hover:bg-blue-700"
-            >
-              Accueil
-            </Button>
-            <Button 
-              onClick={() => window.history.back()}
-              variant="outline"
-            >
-              Retour
-            </Button>
-          </div>
+  // Afficher un écran de transition minimal pendant la redirection
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+      <Card className="w-full max-w-md text-center">
+        <CardContent className="p-8">
+          <div className="text-4xl mb-4">↩️</div>
+          <p className="text-lg text-gray-600">
+            Retour à l'application...
+          </p>
         </CardContent>
       </Card>
     </div>
