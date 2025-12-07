@@ -4081,30 +4081,23 @@ const ResultsPage = () => {
           </div>
         </div>
 
-        {/* 🌍 Country Carousel for ALL cities */}
+        {/* 🌍 Country Carousel - Affiche les lieux emblématiques du pays */}
         {displayedActivities.length > 0 && (() => {
           const destination = localStorage.getItem('triptease_destination') || '';
           const parts = destination.split(',');
           const cityName = parts[0]?.trim();
           const countryName = parts[1]?.trim();
           
-          console.log('🌍 CountryCarousel check:', { destination, cityName, countryName, hasActivities: displayedActivities.length });
+          console.log('🌍 CountryCarousel check:', { 
+            destination, 
+            cityName, 
+            countryName, 
+            hasActivities: displayedActivities.length 
+          });
           
-          // TEMPORAIREMENT : Afficher pour TOUTES les villes (pour test)
+          // Afficher le carrousel pour TOUS les pays (système étendu avec 60+ pays)
           if (countryName) {
-            // Import statique pour éviter les problèmes
-            return (
-              <div className="mb-8">
-                {/* Placeholder pour le carrousel - sera remplacé par le vrai composant */}
-                <div className="bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl p-6 text-white shadow-lg">
-                  <h3 className="text-2xl font-bold mb-2">🌍 Découvrez {countryName}</h3>
-                  <p className="text-white/90">Carrousel disponible pour {cityName}</p>
-                  <p className="text-sm text-white/75 mt-2">
-                    API: /api/country-carousel/{countryName}
-                  </p>
-                </div>
-              </div>
-            );
+            return <CountryCarousel country={countryName} cityName={cityName} />;
           }
           return null;
         })()}
