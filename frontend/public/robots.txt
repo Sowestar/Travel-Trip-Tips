@@ -14,10 +14,8 @@ Disallow: /static/css/
 # Crawl delay (optional, adjust if needed)
 Crawl-delay: 1
 
-# Sitemaps
+# Sitemaps - Index principal qui pointe vers tous les sitemaps
 Sitemap: https://www.traveltripntips.com/sitemap.xml
-Sitemap: https://www.traveltripntips.com/sitemap_main.xml
-Sitemap: https://www.traveltripntips.com/api/blog/sitemap.xml
 
 # Cache policy hint
 User-agent: *
