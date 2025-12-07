@@ -152,31 +152,28 @@ def get_random_authors(count=2):
 
 
 def generate_article_with_llm(prompt, language='fr'):
-    """Generate article content using LLM via LiteLLM (supports Emergent key)"""
+    """Generate article content using LLM via emergentintegrations"""
     try:
-        # Import LiteLLM for proper Emergent key support
-        from litellm import completion
+        # Use emergentintegrations which properly handles Emergent LLM keys
+        from emergentintegrations.llm.chat import LlmChat, UserMessage
         
-        # Use LiteLLM which properly handles Emergent LLM keys
-        response = completion(
+        # Create LLM chat instance
+        llm_chat = LlmChat(api_key=LLM_API_KEY)
+        
+        # Create messages
+        system_prompt = f'Tu es un rédacteur de blog de voyage expert. Réponds uniquement en HTML propre sans balises ```html. Langue: {language}'
+        user_message = UserMessage(content=prompt)
+        
+        # Generate response
+        response = llm_chat.generate_response(
+            messages=[user_message],
+            system_prompt=system_prompt,
             model='gpt-4o-mini',  # Use gpt-4o-mini for cost efficiency
-            messages=[
-                {
-                    'role': 'system',
-                    'content': f'Tu es un rédacteur de blog de voyage expert. Réponds uniquement en HTML propre sans balises ```html. Langue: {language}'
-                },
-                {
-                    'role': 'user',
-                    'content': prompt
-                }
-            ],
             temperature=0.8,
-            max_tokens=800,
-            api_key=LLM_API_KEY,
-            timeout=60
+            max_tokens=800
         )
         
-        content = response.choices[0].message.content
+        content = response.content if hasattr(response, 'content') else str(response)
         # Clean up any markdown artifacts
         content = content.replace('```html', '').replace('```', '').strip()
         return content
