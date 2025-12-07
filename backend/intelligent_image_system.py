@@ -43,6 +43,11 @@ class IntelligentImageSystem:
         self.monuments_collection = self.db['monuments_db']
         self.cache_service = cache_service
         
+        # Initialiser le multi_image_engine
+        unsplash_key = os.getenv('UNSPLASH_API_KEY', '')
+        pexels_key = os.getenv('PEXELS_API_KEY', '')
+        self.image_engine = MultiImageEngine(unsplash_key, pexels_key)
+        
         logger.info("✅ IntelligentImageSystem initialized")
     
     def _extract_monument_from_title(self, city: str, activity_title: str) -> Optional[Dict]:
