@@ -180,6 +180,21 @@ class GeographicValidator:
 class ThematicValidator:
     """Validateur de cohérence thématique ULTRA-COMPLET"""
     
+    # 🚫 BLACKLIST GLOBALE : Mots-clés qui invalident AUTOMATIQUEMENT une image
+    GLOBAL_NEGATIVE_KEYWORDS = [
+        # Véhicules (sauf si l'activité concerne les transports)
+        "car", "voiture", "vehicle", "automobile", "truck", "camion", "bus", "van",
+        "kia", "toyota", "ford", "bmw", "mercedes", "audi", "volkswagen",
+        "license plate", "plaque d'immatriculation", "parking", "garage", "traffic",
+        
+        # Éléments totalement hors contexte
+        "robot", "ai generated", "artificial", "digital art", "cgi", "3d render",
+        "advertisement", "publicité", "commercial", "logo", "brand",
+        
+        # Contextes culturels inappropriés (ex: lanternes chinoises pour une abbaye)
+        # (gérés au cas par cas selon le contexte géographique)
+    ]
+    
     # Mots-clés ULTRA-SPÉCIFIQUES par type d'activité (50+ catégories)
     ACTIVITY_KEYWORDS = {
         # ARTISANAT & ATELIERS
