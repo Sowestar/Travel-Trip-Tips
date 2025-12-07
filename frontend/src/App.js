@@ -4080,39 +4080,29 @@ const ResultsPage = () => {
           </div>
         </div>
 
-        {/* 🌍 Country Carousel for non-top-50 cities */}
+        {/* 🌍 Country Carousel for ALL cities */}
         {displayedActivities.length > 0 && (() => {
           const destination = localStorage.getItem('triptease_destination') || '';
           const parts = destination.split(',');
           const cityName = parts[0]?.trim();
           const countryName = parts[1]?.trim();
           
-          // Liste des top 50 villes (à adapter selon votre logique)
-          const TOP_50_CITIES = [
-            'paris', 'london', 'new york', 'tokyo', 'barcelona', 'rome', 
-            'amsterdam', 'berlin', 'madrid', 'lisbon', 'prague', 'vienna',
-            'budapest', 'dublin', 'edinburgh', 'milan', 'venice', 'florence',
-            'athens', 'istanbul', 'dubai', 'singapore', 'hong kong', 'sydney',
-            'melbourne', 'bangkok', 'kuala lumpur', 'bali', 'phuket', 'hanoi',
-            'ho chi minh', 'seoul', 'beijing', 'shanghai', 'taipei', 'osaka',
-            'kyoto', 'mumbai', 'delhi', 'bangalore', 'cairo', 'marrakech',
-            'casablanca', 'cape town', 'johannesburg', 'nairobi', 'lagos',
-            'rio de janeiro', 'sao paulo', 'buenos aires'
-          ];
+          console.log('🌍 CountryCarousel check:', { destination, cityName, countryName, hasActivities: displayedActivities.length });
           
-          const isTopCity = TOP_50_CITIES.some(top => 
-            cityName?.toLowerCase().includes(top) || top.includes(cityName?.toLowerCase())
-          );
-          
-          // Afficher le carrousel seulement pour les villes hors top 50
-          if (!isTopCity && countryName) {
-            // Import dynamique du composant
-            const CountryCarousel = React.lazy(() => import('./components/CountryCarousel'));
-            
+          // TEMPORAIREMENT : Afficher pour TOUTES les villes (pour test)
+          if (countryName) {
+            // Import statique pour éviter les problèmes
             return (
-              <React.Suspense fallback={<div className="h-64 bg-gray-100 rounded-2xl animate-pulse mb-8" />}>
-                <CountryCarousel country={countryName} cityName={cityName} />
-              </React.Suspense>
+              <div className="mb-8">
+                {/* Placeholder pour le carrousel - sera remplacé par le vrai composant */}
+                <div className="bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl p-6 text-white shadow-lg">
+                  <h3 className="text-2xl font-bold mb-2">🌍 Découvrez {countryName}</h3>
+                  <p className="text-white/90">Carrousel disponible pour {cityName}</p>
+                  <p className="text-sm text-white/75 mt-2">
+                    API: /api/country-carousel/{countryName}
+                  </p>
+                </div>
+              </div>
             );
           }
           return null;
