@@ -1,0 +1,205 @@
+name: Weekly Blog Article Generation (Improved)
+
+# Déclenche tous les dimanches à 10:00 UTC
+on:
+  schedule:
+    - cron: '0 10 * * 0'  # Tous les dimanches à 10:00 UTC
+  
+  # Permet également le déclenchement manuel depuis l'onglet Actions
+  workflow_dispatch:
+    inputs:
+      force_regenerate:
+        description: 'Force regeneration even if articles exist'
+        required: false
+        default: 'false'
+
+jobs:
+  generate-weekly-articles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15  # Timeout global de 15 minutes
+    
+    steps:
+      - name: 🔍 Validate Configuration
+        run: |
+          echo "🔧 Validating GitHub secrets configuration..."
+          
+          if [ -z "${{ secrets.BACKEND_URL }}" ]; then
+            echo "❌ ERROR: BACKEND_URL secret is not configured!"
+            echo "Please configure it in GitHub Settings > Secrets and variables > Actions"
+            echo "Example value: https://www.traveltripntips.com"
+            exit 1
+          fi
+          
+          if [ -z "${{ secrets.WEEKLY_GENERATION_TOKEN }}" ]; then
+            echo "❌ ERROR: WEEKLY_GENERATION_TOKEN secret is not configured!"
+            echo "Please generate a secure token with: openssl rand -hex 32"
+            exit 1
+          fi
+          
+          echo "✅ Configuration validated"
+          echo "🌐 Backend URL: ${{ secrets.BACKEND_URL }}"
+      
+      - name: 🏥 Health Check (with retry)
+        id: health_check
+        run: |
+          echo "🌐 Testing backend connectivity..."
+          
+          max_attempts=3
+          attempt=1
+          success=false
+          
+          while [ $attempt -le $max_attempts ]; do
+            echo "Attempt $attempt/$max_attempts..."
+            
+            if curl -f -s -o /dev/null --max-time 10 "${{ secrets.BACKEND_URL }}/api/health"; then
+              echo "✅ Backend is accessible"
+              success=true
+              break
+            else
+              echo "⚠️ Attempt $attempt failed"
+              if [ $attempt -lt $max_attempts ]; then
+                echo "Waiting 10 seconds before retry..."
+                sleep 10
+              fi
+            fi
+            
+            attempt=$((attempt + 1))
+          done
+          
+          if [ "$success" = false ]; then
+            echo "❌ Backend is not accessible after $max_attempts attempts"
+            echo "Backend URL: ${{ secrets.BACKEND_URL }}"
+            echo ""
+            echo "Please verify:"
+            echo "  1. Backend URL is correct (check GitHub Secrets)"
+            echo "  2. Backend is deployed and running"
+            echo "  3. Endpoint /api/health exists and is accessible"
+            echo "  4. No firewall blocking GitHub Actions IPs"
+            echo ""
+            echo "Test manually with:"
+            echo "  curl -v ${{ secrets.BACKEND_URL }}/api/health"
+            exit 1
+          fi
+      
+      - name: 📝 Generate Weekly Articles
+        id: generate
+        run: |
+          echo "📝 Starting weekly article generation..."
+          echo "⏰ Timestamp: $(date -u +"%Y-%m-%d %H:%M:%S UTC")"
+          
+          # Paramètres optionnels
+          force_param=""
+          if [ "${{ github.event.inputs.force_regenerate }}" = "true" ]; then
+            force_param="&force=true"
+            echo "🔄 Force regeneration enabled"
+          fi
+          
+          # Appel à l'endpoint de génération
+          response=$(curl -X POST \
+            "${{ secrets.BACKEND_URL }}/api/blog/auto-generate-weekly?token=${{ secrets.WEEKLY_GENERATION_TOKEN }}${force_param}" \
+            -H "Content-Type: application/json" \
+            -H "User-Agent: GitHub-Actions-Weekly-Blog-Generation" \
+            -w "\n%{http_code}" \
+            -s \
+            --max-time 300)
+          
+          http_code=$(echo "$response" | tail -n1)
+          body=$(echo "$response" | sed '$d')
+          
+          echo "📊 HTTP Status: $http_code"
+          echo ""
+          
+          # Traiter la réponse selon le code HTTP
+          if [ "$http_code" -eq 200 ]; then
+            echo "✅ Weekly articles generated successfully!"
+            echo ""
+            echo "📄 Response:"
+            echo "$body" | python3 -m json.tool 2>/dev/null || echo "$body"
+            
+            # Extraire les statistiques si possible
+            articles_count=$(echo "$body" | python3 -c "import sys, json; print(json.load(sys.stdin).get('articles_created', 0))" 2>/dev/null || echo "N/A")
+            echo ""
+            echo "📈 Summary:"
+            echo "  - Articles created: $articles_count"
+            echo "  - Status: Success"
+            echo "  - Timestamp: $(date -u +"%Y-%m-%d %H:%M:%S UTC")"
+            
+          elif [ "$http_code" -eq 401 ]; then
+            echo "❌ Authentication failed (401 Unauthorized)"
+            echo ""
+            echo "Please verify:"
+            echo "  1. WEEKLY_GENERATION_TOKEN secret is configured correctly"
+            echo "  2. Token matches the one in backend/.env"
+            echo "  3. Backend has been restarted after token change"
+            echo ""
+            echo "Response: $body"
+            exit 1
+            
+          elif [ "$http_code" -eq 429 ]; then
+            echo "⚠️ Rate limit exceeded (429 Too Many Requests)"
+            echo "This is normal if articles were already generated recently"
+            echo ""
+            echo "Response: $body"
+            exit 0  # Ne pas échouer, c'est normal
+            
+          elif [ "$http_code" -eq 500 ]; then
+            echo "❌ Server error (500 Internal Server Error)"
+            echo ""
+            echo "Please check backend logs for details"
+            echo "Response: $body"
+            exit 1
+            
+          else
+            echo "❌ Generation failed with status $http_code"
+            echo ""
+            echo "Response: $body"
+            exit 1
+          fi
+      
+      - name: 🔔 Notify Success
+        if: success()
+        run: |
+          echo "🎉 Weekly blog generation completed successfully!"
+          echo ""
+          echo "Next steps:"
+          echo "  - Articles are now published"
+          echo "  - Sitemap is automatically updated"
+          echo "  - Google will index them in 24-48h"
+      
+      - name: 📧 Notify on Failure
+        if: failure()
+        run: |
+          echo "⚠️ Weekly article generation has failed!"
+          echo ""
+          echo "Debugging checklist:"
+          echo "  ✓ Check GitHub Actions logs above for details"
+          echo "  ✓ Verify backend is accessible: ${{ secrets.BACKEND_URL }}/api/health"
+          echo "  ✓ Check backend logs: tail -f /var/log/supervisor/backend.*.log"
+          echo "  ✓ Verify MongoDB connection"
+          echo "  ✓ Check API keys (Groq, OpenAI, etc.)"
+          echo ""
+          echo "Quick test command:"
+          echo '  curl -X POST "${{ secrets.BACKEND_URL }}/api/blog/auto-generate-weekly?token=YOUR_TOKEN"'
+      
+      # Optionnel: Notification Slack
+      - name: 💬 Send Slack Notification (Optional)
+        if: failure() && secrets.SLACK_WEBHOOK_URL != ''
+        run: |
+          curl -X POST ${{ secrets.SLACK_WEBHOOK_URL }} \
+            -H 'Content-Type: application/json' \
+            -d '{
+              "text": "❌ Weekly Blog Generation Failed",
+              "attachments": [{
+                "color": "danger",
+                "fields": [
+                  {"title": "Workflow", "value": "${{ github.workflow }}", "short": true},
+                  {"title": "Status", "value": "Failed", "short": true},
+                  {"title": "Timestamp", "value": "'"$(date -u +"%Y-%m-%d %H:%M:%S UTC")"'", "short": false}
+                ],
+                "actions": [{
+                  "type": "button",
+                  "text": "View Logs",
+                  "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+                }]
+              }]
+            }'
