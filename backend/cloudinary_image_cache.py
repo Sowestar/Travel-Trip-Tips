@@ -55,11 +55,14 @@ class CloudinaryImageCache:
         self.cache_collection = self.db['image_cache']
         self.upload_folder = 'activity_images'
         
-        # Créer les index pour recherche rapide
-        self.cache_collection.create_index([("query_hash", 1)])
-        self.cache_collection.create_index([("city", 1), ("activity_type", 1)])
-        self.cache_collection.create_index([("expires_at", 1)])
-        self.cache_collection.create_index([("usage_count", -1)])
+        # Créer les index pour recherche rapide (skip si existent déjà)
+        try:
+            self.cache_collection.create_index([("query_hash", 1)], background=True)
+            self.cache_collection.create_index([("city", 1), ("activity_type", 1)], background=True)
+            self.cache_collection.create_index([("expires_at", 1)], background=True)
+            self.cache_collection.create_index([("usage_count", -1)], background=True)
+        except Exception as e:
+            logger.warning(f"⚠️ Index creation skipped (may already exist): {e}")
         
         logger.info("✅ CloudinaryImageCache initialized")
     
