@@ -156,6 +156,7 @@ def generate_article_with_llm(prompt, language='fr'):
     try:
         # Use emergentintegrations which properly handles Emergent LLM keys
         from emergentintegrations.llm.chat import LlmChat, UserMessage
+        import asyncio
         
         # Create system message
         system_message = f'Tu es un rédacteur de blog de voyage expert. Réponds uniquement en HTML propre sans balises ```html. Langue: {language}'
@@ -168,16 +169,15 @@ def generate_article_with_llm(prompt, language='fr'):
         ).with_model("openai", "gpt-4o-mini")
         
         # Create user message
-        user_message = UserMessage(content=prompt)
+        user_message = UserMessage(text=prompt)
         
-        # Generate response
-        response = llm_chat.generate_response(
-            messages=[user_message],
-            temperature=0.8,
-            max_tokens=800
-        )
+        # Generate response using async
+        async def get_response():
+            return await llm_chat.send_message(user_message)
         
-        content = response.content if hasattr(response, 'content') else str(response)
+        # Run async function
+        content = asyncio.run(get_response())
+        
         # Clean up any markdown artifacts
         content = content.replace('```html', '').replace('```', '').strip()
         return content
