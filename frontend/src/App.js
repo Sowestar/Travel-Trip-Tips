@@ -1546,13 +1546,24 @@ const PaymentCancelledPage = () => {
   // Redirection automatique vers le profil sans message d'erreur
   // L'utilisateur a simplement cliqué sur "Retour" - pas besoin de l'alarmer
   React.useEffect(() => {
+    // Message discret et rassurant via toast au lieu d'une page d'erreur
+    const showToast = () => {
+      if (typeof toast !== 'undefined') {
+        toast.info(t('payment_not_processed') || 'Aucun paiement n\'a été effectué', {
+          duration: 3000,
+          position: 'top-center'
+        });
+      }
+    };
+    
     // Petit délai pour éviter une redirection trop brutale
     const timer = setTimeout(() => {
+      showToast();
       navigate('/profile');
-    }, 100);
+    }, 300);
     
     return () => clearTimeout(timer);
-  }, [navigate]);
+  }, [navigate, t]);
 
   // Afficher un écran de transition minimal pendant la redirection
   return (
