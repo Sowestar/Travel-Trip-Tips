@@ -1102,12 +1102,46 @@ class MultiImageEngine:
                 logger.warning("   ✅ DETECTED: Snorkeling → query='snorkeling underwater mask'")
                 return "snorkeling underwater mask fish coral shallow"
         
-        # GASTRONOMIE
-        if any(word in title_lower for word in ["restaurant", "dégustation", "food", "cuisine"]):
+        # GASTRONOMIE - COURS ET ATELIERS (priorité haute)
+        if any(word in title_lower for word in ["cours", "class", "atelier", "workshop", "apprendre", "learn", "cooking"]):
+            # Pasta / Pâtes
+            if any(word in title_lower for word in ["pasta", "pâte", "pates", "tagliatelle", "ravioli", "gnocchi", "lasagne", "spaghetti"]):
+                logger.warning("   ✅ DETECTED: Pasta making class → query='pasta making hands dough kitchen'")
+                return "pasta making hands fresh dough rolling pin kitchen homemade"
+            # Pizza
+            elif any(word in title_lower for word in ["pizza", "pizzaiolo"]):
+                logger.warning("   ✅ DETECTED: Pizza making class → query='pizza making dough hands kitchen'")
+                return "pizza making dough hands kitchen oven pizzaiolo chef"
+            # Pâtisserie / Baking
+            elif any(word in title_lower for word in ["pâtisserie", "pâtissier", "baking", "boulangerie", "bread", "pain", "croissant", "gâteau", "cake"]):
+                logger.warning("   ✅ DETECTED: Baking/Pastry class → query='baking pastry kitchen'")
+                return "baking pastry kitchen chef dough oven workshop"
+            # Cuisine générale / Cooking
+            elif any(word in title_lower for word in ["cuisine", "cooking", "cook", "culinaire", "culinary", "chef", "recette", "recipe"]):
+                logger.warning("   ✅ DETECTED: Cooking class → query='cooking class kitchen chef'")
+                return "cooking class kitchen chef hands food preparation workshop"
+            # Chocolat
+            elif any(word in title_lower for word in ["chocolat", "chocolate", "cacao"]):
+                logger.warning("   ✅ DETECTED: Chocolate workshop → query='chocolate making workshop'")
+                return "chocolate making workshop artisan hands cocoa"
+            # Fromage / Cheese
+            elif any(word in title_lower for word in ["fromage", "cheese", "fromagerie"]):
+                logger.warning("   ✅ DETECTED: Cheese making → query='cheese making dairy workshop'")
+                return "cheese making dairy workshop artisan traditional"
+        
+        # GASTRONOMIE - EXPÉRIENCES CULINAIRES
+        if any(word in title_lower for word in ["restaurant", "dégustation", "food", "cuisine", "gastronomie", "gastronomy"]):
             if "dégustation" in title_lower or "tasting" in title_lower:
-                return "food tasting culinary gourmet platter"
+                if "vin" in title_lower or "wine" in title_lower:
+                    logger.warning("   ✅ DETECTED: Wine tasting → query='wine tasting cellar glasses'")
+                    return "wine tasting cellar vineyard glasses sommelier"
+                elif "bière" in title_lower or "beer" in title_lower:
+                    logger.warning("   ✅ DETECTED: Beer tasting → query='beer tasting brewery glasses'")
+                    return "beer tasting brewery craft glasses tap"
+                else:
+                    return "food tasting culinary gourmet platter chef"
             elif "marché" in title_lower or "market" in title_lower:
-                return "food market stalls colorful fresh produce"
+                return "food market stalls colorful fresh produce local"
             else:
                 return "restaurant dining food platter elegant"
         
