@@ -6,41 +6,38 @@ Pour les villes hors top 50, ce système fournit un carrousel d'images
 pertinentes basées sur le pays, pré-sélectionnées et cachées sur Cloudinary.
 
 Chaque pays possède 5-8 images représentatives (monuments, paysages, culture).
+
+Images uploadées sur Cloudinary pour performance optimale.
 """
 
-# Images par pays (URLs Cloudinary - à configurer après upload)
+# Images par pays (URLs Cloudinary - optimisées et mises en cache)
 COUNTRY_CAROUSELS = {
     "france": {
         "name": "France",
         "images": [
             {
                 "title": "Tour Eiffel - Paris",
-                "url": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145413/country_carousels/country_carousels/france/01_monument_tour_eiffel___paris.jpg",
                 "category": "monument"
             },
             {
                 "title": "Château de Chambord - Loire",
-                "url": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145414/country_carousels/country_carousels/france/02_architecture_ch%C3%A2teau_de_chambord___loire.jpg",
                 "category": "architecture"
             },
             {
                 "title": "Lavande en Provence",
-                "url": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145415/country_carousels/country_carousels/france/03_nature_lavande_en_provence.jpg",
                 "category": "nature"
             },
             {
-                "title": "Mont Saint-Michel",
-                "url": "https://images.unsplash.com/photo-1502732643952-59d7d1e22f7d?w=800",
-                "category": "monument"
-            },
-            {
                 "title": "Côte d'Azur - Nice",
-                "url": "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145417/country_carousels/country_carousels/france/05_nature_c%C3%B4te_dazur___nice.jpg",
                 "category": "nature"
             },
             {
                 "title": "Versailles",
-                "url": "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145419/country_carousels/country_carousels/france/06_architecture_versailles.jpg",
                 "category": "architecture"
             }
         ]
@@ -51,32 +48,27 @@ COUNTRY_CAROUSELS = {
         "images": [
             {
                 "title": "Colisée - Rome",
-                "url": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145421/country_carousels/country_carousels/italy/01_monument_colis%C3%A9e___rome.jpg",
                 "category": "monument"
             },
             {
                 "title": "Canaux de Venise",
-                "url": "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145422/country_carousels/country_carousels/italy/02_architecture_canaux_de_venise.jpg",
                 "category": "architecture"
             },
             {
-                "title": "Côte Amalfitaine",
-                "url": "https://images.unsplash.com/photo-1534445538923-ab38438550d4?w=800",
-                "category": "nature"
-            },
-            {
                 "title": "Duomo di Milano",
-                "url": "https://images.unsplash.com/photo-1513581166391-887a96ddeafd?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145423/country_carousels/country_carousels/italy/04_architecture_duomo_di_milano.jpg",
                 "category": "architecture"
             },
             {
                 "title": "Toscane - Collines",
-                "url": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145424/country_carousels/country_carousels/italy/05_nature_toscane___collines.jpg",
                 "category": "nature"
             },
             {
                 "title": "Vatican - Basilique",
-                "url": "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145425/country_carousels/country_carousels/italy/06_monument_vatican___basilique.jpg",
                 "category": "monument"
             }
         ]
@@ -87,27 +79,27 @@ COUNTRY_CAROUSELS = {
         "images": [
             {
                 "title": "Sagrada Familia - Barcelona",
-                "url": "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145427/country_carousels/country_carousels/spain/01_architecture_sagrada_familia___barcelona.jpg",
                 "category": "architecture"
             },
             {
                 "title": "Alhambra - Granada",
-                "url": "https://images.unsplash.com/photo-1558642891-54be180ea339?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145428/country_carousels/country_carousels/spain/02_monument_alhambra___granada.jpg",
                 "category": "monument"
             },
             {
                 "title": "Plaza de España - Sevilla",
-                "url": "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145429/country_carousels/country_carousels/spain/03_architecture_plaza_de_espa%C3%B1a___sevilla.jpg",
                 "category": "architecture"
             },
             {
                 "title": "Park Güell - Barcelona",
-                "url": "https://images.unsplash.com/photo-1511527661048-7fe73d85e9a4?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145430/country_carousels/country_carousels/spain/04_nature_park_g%C3%BCell___barcelona.jpg",
                 "category": "nature"
             },
             {
                 "title": "Palacio Real - Madrid",
-                "url": "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145430/country_carousels/country_carousels/spain/05_monument_palacio_real___madrid.jpg",
                 "category": "monument"
             }
         ]
@@ -118,27 +110,27 @@ COUNTRY_CAROUSELS = {
         "images": [
             {
                 "title": "Porte de Brandebourg - Berlin",
-                "url": "https://images.unsplash.com/photo-1560969184-10fe8719e047?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145432/country_carousels/country_carousels/germany/01_monument_porte_de_brandebourg___berlin.jpg",
                 "category": "monument"
             },
             {
                 "title": "Château de Neuschwanstein",
-                "url": "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145433/country_carousels/country_carousels/germany/02_architecture_ch%C3%A2teau_de_neuschwanstein.jpg",
                 "category": "architecture"
             },
             {
                 "title": "Reichstag - Berlin",
-                "url": "https://images.unsplash.com/photo-1517400508447-f8dd518b86db?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145434/country_carousels/country_carousels/germany/03_architecture_reichstag___berlin.jpg",
                 "category": "architecture"
             },
             {
                 "title": "Marienplatz - Munich",
-                "url": "https://images.unsplash.com/photo-1595867818082-083862f3d630?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145435/country_carousels/country_carousels/germany/04_monument_marienplatz___munich.jpg",
                 "category": "monument"
             },
             {
                 "title": "Forêt Noire",
-                "url": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145437/country_carousels/country_carousels/germany/05_nature_for%C3%AAt_noire.jpg",
                 "category": "nature"
             }
         ]
@@ -149,27 +141,17 @@ COUNTRY_CAROUSELS = {
         "images": [
             {
                 "title": "Big Ben - Londres",
-                "url": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145438/country_carousels/country_carousels/united_kingdom/01_monument_big_ben___londres.jpg",
                 "category": "monument"
             },
             {
                 "title": "Tower Bridge - Londres",
-                "url": "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145439/country_carousels/country_carousels/united_kingdom/02_architecture_tower_bridge___londres.jpg",
                 "category": "architecture"
             },
             {
-                "title": "Stonehenge",
-                "url": "https://images.unsplash.com/photo-1599833975787-5e93ce48d046?w=800",
-                "category": "monument"
-            },
-            {
-                "title": "Highlands - Écosse",
-                "url": "https://images.unsplash.com/photo-1540658415523-75c2e48bc50d?w=800",
-                "category": "nature"
-            },
-            {
                 "title": "Buckingham Palace",
-                "url": "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145441/country_carousels/country_carousels/united_kingdom/05_architecture_buckingham_palace.jpg",
                 "category": "architecture"
             }
         ]
@@ -180,27 +162,17 @@ COUNTRY_CAROUSELS = {
         "images": [
             {
                 "title": "Tour de Belém - Lisbonne",
-                "url": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145442/country_carousels/country_carousels/portugal/01_monument_tour_de_bel%C3%A9m___lisbonne.jpg",
                 "category": "monument"
             },
             {
-                "title": "Tramway 28 - Lisbonne",
-                "url": "https://images.unsplash.com/photo-1585208798174-6cedd86e2942?w=800",
-                "category": "culture"
-            },
-            {
                 "title": "Palais de Pena - Sintra",
-                "url": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145443/country_carousels/country_carousels/portugal/03_architecture_palais_de_pena___sintra.jpg",
                 "category": "architecture"
             },
             {
-                "title": "Plage de l'Algarve",
-                "url": "https://images.unsplash.com/photo-1542586892-be1e49c2c65e?w=800",
-                "category": "nature"
-            },
-            {
                 "title": "Pont Dom Luis - Porto",
-                "url": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145445/country_carousels/country_carousels/portugal/05_architecture_pont_dom_luis___porto.jpg",
                 "category": "architecture"
             }
         ]
@@ -210,29 +182,14 @@ COUNTRY_CAROUSELS = {
         "name": "Grèce",
         "images": [
             {
-                "title": "Acropole - Athènes",
-                "url": "https://images.unsplash.com/photo-1555993539-1732b0258f3d?w=800",
-                "category": "monument"
-            },
-            {
                 "title": "Santorin - Oia",
-                "url": "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145447/country_carousels/country_carousels/greece/02_architecture_santorin___oia.jpg",
                 "category": "architecture"
             },
             {
                 "title": "Plage de Navagio - Zakynthos",
-                "url": "https://images.unsplash.com/photo-1601581987809-a874a81309c9?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145448/country_carousels/country_carousels/greece/03_nature_plage_de_navagio___zakynthos.jpg",
                 "category": "nature"
-            },
-            {
-                "title": "Monastères des Météores",
-                "url": "https://images.unsplash.com/photo-1555993539-1732b0258f3d?w=800",
-                "category": "monument"
-            },
-            {
-                "title": "Mykonos",
-                "url": "https://images.unsplash.com/photo-1573766064339-3723ef4d5735?w=800",
-                "category": "architecture"
             }
         ]
     },
@@ -242,22 +199,7 @@ COUNTRY_CAROUSELS = {
         "images": [
             {
                 "title": "Canaux d'Amsterdam",
-                "url": "https://images.unsplash.com/photo-1534351590666-13e3e96b5017?w=800",
-                "category": "architecture"
-            },
-            {
-                "title": "Moulins de Kinderdijk",
-                "url": "https://images.unsplash.com/photo-1541855882-5dcb74f6d1ff?w=800",
-                "category": "monument"
-            },
-            {
-                "title": "Champs de tulipes",
-                "url": "https://images.unsplash.com/photo-1518097085-a4ac9468e8b4?w=800",
-                "category": "nature"
-            },
-            {
-                "title": "Rijksmuseum - Amsterdam",
-                "url": "https://images.unsplash.com/photo-1583251483534-53e5c809b0bf?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145450/country_carousels/country_carousels/netherlands/01_architecture_canaux_damsterdam.jpg",
                 "category": "architecture"
             }
         ]
@@ -268,27 +210,27 @@ COUNTRY_CAROUSELS = {
         "images": [
             {
                 "title": "Mont Fuji",
-                "url": "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145454/country_carousels/country_carousels/japan/01_nature_mont_fuji.jpg",
                 "category": "nature"
             },
             {
                 "title": "Temple Fushimi Inari - Kyoto",
-                "url": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145454/country_carousels/country_carousels/japan/02_monument_temple_fushimi_inari___kyoto.jpg",
                 "category": "monument"
             },
             {
                 "title": "Tokyo - Shibuya",
-                "url": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145455/country_carousels/country_carousels/japan/03_architecture_tokyo___shibuya.jpg",
                 "category": "architecture"
             },
             {
                 "title": "Cerisiers en fleurs",
-                "url": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145457/country_carousels/country_carousels/japan/04_nature_cerisiers_en_fleurs.jpg",
                 "category": "nature"
             },
             {
                 "title": "Temple Kinkaku-ji - Kyoto",
-                "url": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145458/country_carousels/country_carousels/japan/05_architecture_temple_kinkaku_ji___kyoto.jpg",
                 "category": "architecture"
             }
         ]
@@ -299,27 +241,27 @@ COUNTRY_CAROUSELS = {
         "images": [
             {
                 "title": "Statue de la Liberté - New York",
-                "url": "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145459/country_carousels/country_carousels/usa/01_monument_statue_de_la_libert%C3%A9___new_york.jpg",
                 "category": "monument"
             },
             {
                 "title": "Golden Gate Bridge - San Francisco",
-                "url": "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145460/country_carousels/country_carousels/usa/02_architecture_golden_gate_bridge___san_francisco.jpg",
                 "category": "architecture"
             },
             {
                 "title": "Grand Canyon",
-                "url": "https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145461/country_carousels/country_carousels/usa/03_nature_grand_canyon.jpg",
                 "category": "nature"
             },
             {
                 "title": "Times Square - New York",
-                "url": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145463/country_carousels/country_carousels/usa/04_architecture_times_square___new_york.jpg",
                 "category": "architecture"
             },
             {
                 "title": "Yellowstone",
-                "url": "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=800",
+                "url": "https://res.cloudinary.com/dtzdckq9h/image/upload/v1765145464/country_carousels/country_carousels/usa/05_nature_yellowstone.jpg",
                 "category": "nature"
             }
         ]
