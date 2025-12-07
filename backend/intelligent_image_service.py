@@ -440,8 +440,6 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
             
             response_text = completion.choices[0].message.content
         
-        response_text = completion.choices[0].message.content
-        
         # Parser JSON
         json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
         
