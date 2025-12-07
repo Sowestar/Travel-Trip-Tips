@@ -3474,24 +3474,41 @@ const ResultsPage = () => {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
   useEffect(() => {
-    // 🔙 CHECK BACK NAVIGATION: Si on revient via bouton retour, utiliser React Router state
+    // 🔙 CHECK BACK NAVIGATION: Utiliser React Router state ET sessionStorage
     const isReturningFromDetail = location.state?.fromDetail === true;
     const skipLoading = location.state?.skipLoading === true;
+    
+    // 🆕 AMÉLIORATION : Marquer qu'on vient de la page de détail avec sessionStorage
+    // (pour détecter le bouton retour NATIF du navigateur)
+    const wasOnDetailPage = sessionStorage.getItem('was_on_detail_page') === 'true';
+    sessionStorage.removeItem('was_on_detail_page'); // Nettoyer après lecture
     
     console.log('🔍 [ResultsPage useEffect] Navigation state:', {
       fromDetail: isReturningFromDetail,
       skipLoading: skipLoading,
+      wasOnDetailPage: wasOnDetailPage,
       locationState: location.state
     });
     
-    if (isReturningFromDetail && skipLoading) {
-      console.log('🔙 Retour depuis page détail → Restauration cache immédiate (via Router state)');
+    // Détecter le retour arrière : soit via Router state, soit via sessionStorage
+    const isBackNavigation = (isReturningFromDetail && skipLoading) || wasOnDetailPage;
+    
+    if (isBackNavigation) {
+      console.log('🔙 Retour depuis page détail détecté → Restauration cache immédiate');
       
       // Restaurer les activités depuis le cache
       const cachedActivities = localStorage.getItem('cached_activities');
-      console.log('📦 Cached activities exists:', !!cachedActivities);
+      const cacheTimestamp = localStorage.getItem('cache_timestamp');
+      const cacheAge = cacheTimestamp ? Date.now() - parseInt(cacheTimestamp) : Infinity;
+      const cacheValid = cacheAge < 30 * 60 * 1000; // 30 minutes
       
-      if (cachedActivities) {
+      console.log('📦 Cache validation:', {
+        exists: !!cachedActivities,
+        age: Math.round(cacheAge / 60000) + ' minutes',
+        valid: cacheValid
+      });
+      
+      if (cachedActivities && cacheValid) {
         try {
           const parsed = JSON.parse(cachedActivities);
           activities.current = parsed;
@@ -3514,7 +3531,7 @@ const ResultsPage = () => {
           // Si le cache est corrompu, continuer normalement
         }
       } else {
-        console.log('⚠️ Skip loading flag set but no cached activities found');
+        console.log('⚠️ Cache invalide ou expiré, génération normale');
       }
     }
     
