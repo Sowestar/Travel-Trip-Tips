@@ -7741,23 +7741,24 @@ async def get_country_carousel(country: str):
     """
     🌍 Retourne un carrousel d'images représentatives pour un pays.
     
-    Utilisé pour les villes hors top 50 où on n'a pas de carrousel spécifique.
-    Les images sont pré-sélectionnées et représentent les monuments/paysages emblématiques du pays.
+    Système étendu avec 60+ pays organisés par priorité :
+    - Priorité 1 : Pays des langues de l'app (FR/EN/ES/DE)
+    - Priorité 2 : Pays les plus visités du monde
+    - Priorité 3 : Autres destinations populaires
     
     Args:
-        country: Nom du pays (français ou anglais, ex: "france", "italie", "spain")
+        country: Nom du pays (français, anglais ou code)
     
     Returns:
         {
             "country": "France",
-            "images": [
-                {"title": "Tour Eiffel", "url": "...", "category": "monument"},
-                ...
-            ]
+            "priority": 1,
+            "images": [{"title": "Tour Eiffel", "url": "...", "category": "monument"}, ...],
+            "count": 6
         }
     """
     try:
-        from country_carousel_data import get_carousel_for_country
+        from extended_country_carousels import get_carousel_for_country
         
         logging.info(f"🌍 Fetching country carousel for: {country}")
         
@@ -7768,13 +7769,14 @@ async def get_country_carousel(country: str):
             logging.warning(f"⚠️ No carousel found for country: {country}")
             raise HTTPException(
                 status_code=404,
-                detail=f"No carousel available for country: {country}"
+                detail=f"No carousel available for country: {country}. Try one of our 60+ supported countries."
             )
         
-        logging.info(f"✅ Found carousel for {carousel['name']} with {len(carousel['images'])} images")
+        logging.info(f"✅ Found carousel for {carousel['name']} (priority: {carousel.get('priority', 'N/A')}) with {len(carousel['images'])} images")
         
         return {
             "country": carousel["name"],
+            "priority": carousel.get("priority", 3),
             "images": carousel["images"],
             "count": len(carousel["images"])
         }
