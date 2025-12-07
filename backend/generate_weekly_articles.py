@@ -152,34 +152,31 @@ def get_random_authors(count=2):
 
 
 def generate_article_with_llm(prompt, language='fr'):
-    """Generate article content using LLM"""
+    """Generate article content using LLM via LiteLLM (supports Emergent key)"""
     try:
-        # Use OpenAI API (works with both OpenAI keys and Emergent LLM keys)
-        response = requests.post(
-            'https://api.openai.com/v1/chat/completions',
-            headers={
-                'Authorization': f'Bearer {LLM_API_KEY}',
-                'Content-Type': 'application/json'
-            },
-            json={
-                'model': 'gpt-4o-mini',  # Use gpt-4o-mini for cost efficiency
-                'messages': [
-                    {
-                        'role': 'system',
-                        'content': f'Tu es un rédacteur de blog de voyage expert. Réponds uniquement en HTML propre sans balises ```html. Langue: {language}'
-                    },
-                    {
-                        'role': 'user',
-                        'content': prompt
-                    }
-                ],
-                'temperature': 0.8,
-                'max_tokens': 800
-            },
+        # Import LiteLLM for proper Emergent key support
+        from litellm import completion
+        
+        # Use LiteLLM which properly handles Emergent LLM keys
+        response = completion(
+            model='gpt-4o-mini',  # Use gpt-4o-mini for cost efficiency
+            messages=[
+                {
+                    'role': 'system',
+                    'content': f'Tu es un rédacteur de blog de voyage expert. Réponds uniquement en HTML propre sans balises ```html. Langue: {language}'
+                },
+                {
+                    'role': 'user',
+                    'content': prompt
+                }
+            ],
+            temperature=0.8,
+            max_tokens=800,
+            api_key=LLM_API_KEY,
             timeout=60
         )
-        response.raise_for_status()
-        content = response.json()['choices'][0]['message']['content']
+        
+        content = response.choices[0].message.content
         # Clean up any markdown artifacts
         content = content.replace('```html', '').replace('```', '').strip()
         return content
