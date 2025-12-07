@@ -28,22 +28,40 @@ translations_cache = db['blog_translations']  # Cache for translations
 # -----------------------------
 @router.get('/sitemap.xml')
 async def blog_sitemap(public_base: Optional[str] = Query(None)):
-    """Dynamic sitemap for blog posts. Returns absolute URLs if PUBLIC_SITE_URL env or public_base provided."""
+    """Dynamic sitemap for blog posts. Returns absolute URLs using PRODUCTION_DOMAIN env."""
     try:
-        PUBLIC_SITE_URL = public_base or os.getenv('PUBLIC_SITE_URL')
-        posts = list(blog_posts.find({'status': 'published'}).sort('updated_at', -1).limit(1000))
+        # Utiliser PRODUCTION_DOMAIN défini dans .env
+        PRODUCTION_DOMAIN = public_base or os.getenv('PRODUCTION_DOMAIN', 'https://www.traveltripntips.com')
+        
+        # Récupérer tous les articles publiés
+        posts = list(blog_posts.find(
+            {'status': 'published'},
+            {'_id': 0, 'slug': 1, 'id': 1, 'updated_at': 1, 'created_at': 1, 'language': 1}
+        ).sort('updated_at', -1).limit(1000))
+        
         urlset = [
             "<?xml version='1.0' encoding='UTF-8'?>",
             "<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>"
         ]
+        
         for p in posts:
-            p_id = p.get('id')
+            # Préférer slug sinon id
+            slug = p.get('slug') or p.get('id')
+            if not slug:
+                continue
+                
             lastmod_dt = p.get('updated_at') or p.get('created_at') or datetime.now(timezone.utc)
             if isinstance(lastmod_dt, datetime):
-                lastmod = lastmod_dt.isoformat().replace('+00:00', 'Z')
+                lastmod = lastmod_dt.strftime('%Y-%m-%d')
+            elif isinstance(lastmod_dt, str):
+                # Extraire juste la date si c'est un ISO string
+                lastmod = lastmod_dt.split('T')[0] if 'T' in lastmod_dt else lastmod_dt[:10]
             else:
-                lastmod = str(lastmod_dt)
-            loc = f"{PUBLIC_SITE_URL}/blog/{p_id}" if PUBLIC_SITE_URL else f"/blog/{p_id}"
+                lastmod = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+            
+            # Construire l'URL avec slug
+            loc = f"{PRODUCTION_DOMAIN}/blog/{slug}"
+            
             urlset.extend([
                 "  <url>",
                 f"    <loc>{loc}</loc>",
@@ -52,10 +70,14 @@ async def blog_sitemap(public_base: Optional[str] = Query(None)):
                 "    <priority>0.7</priority>",
                 "  </url>"
             ])
+            
         urlset.append("</urlset>")
         xml_content = "\n".join(urlset)
+        
         return Response(content=xml_content, media_type='application/xml')
     except Exception as e:
+        import logging
+        logging.error(f"❌ Error generating blog sitemap: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 
