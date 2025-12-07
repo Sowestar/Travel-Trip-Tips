@@ -12,7 +12,7 @@ import re
 
 def test_image_diversity_and_validation():
     """Test image diversity and geographical validation"""
-    base_url = "https://picgenius-7.preview.emergentagent.com"
+    base_url = "https://smart-img-curator.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     print("🔍 DETAILED IMAGE ANALYSIS - ULTRA-STRICT SYSTEM")

@@ -41,7 +41,7 @@ https://api.votre-domaine.com
 
 #### Option C : URL Preview (temporaire, pour test uniquement)
 ```
-https://picgenius-7.preview.emergentagent.com
+https://smart-img-curator.preview.emergentagent.com
 ```
 ⚠️ **Attention** : Les URLs preview peuvent changer après redéploiement !
 

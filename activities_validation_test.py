@@ -16,7 +16,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 # Configuration de l'environnement de test
-BACKEND_URL = "https://picgenius-7.preview.emergentagent.com/api"
+BACKEND_URL = "https://smart-img-curator.preview.emergentagent.com/api"
 TIMEOUT = 60.0  # 60 secondes comme requis
 
 class ActivitiesValidationTests:

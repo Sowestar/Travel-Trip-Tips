@@ -46,7 +46,7 @@ git push -u origin main
 
 ```
 Name: BACKEND_URL
-Value: https://picgenius-7.preview.emergentagent.com
+Value: https://smart-img-curator.preview.emergentagent.com
 ```
 
 **⚠️ Important** : Pas de slash `/` à la fin de l'URL !
@@ -232,10 +232,10 @@ Après chaque exécution réussie, vérifiez que les articles sont bien créés 
 
 ```bash
 # Via curl
-curl "https://picgenius-7.preview.emergentagent.com/api/blog/published?language=fr&limit=10"
+curl "https://smart-img-curator.preview.emergentagent.com/api/blog/published?language=fr&limit=10"
 
 # Ou via navigateur
-https://picgenius-7.preview.emergentagent.com/blog
+https://smart-img-curator.preview.emergentagent.com/blog
 ```
 
 Vous devriez voir les 2 nouveaux articles (destination + activité) en tête de liste.

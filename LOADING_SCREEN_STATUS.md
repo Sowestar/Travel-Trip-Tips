@@ -115,7 +115,7 @@ https://res.cloudinary.com/dtzdckq9h/video/upload/loading_globes/[continent].mp4
 ### Test 1 : Vidéo par Continent
 ```bash
 # Europe (Paris)
-curl "https://picgenius-7.preview.emergentagent.com/api/loading-intelligence?city=Paris&language=fr"
+curl "https://smart-img-curator.preview.emergentagent.com/api/loading-intelligence?city=Paris&language=fr"
 # ✅ Continent: Europe, Photos: 7, Video: ✅
 
 # Asia (Tokyo)
@@ -136,7 +136,7 @@ curl ".../api/loading-intelligence?city=Sydney&language=en"
 ```
 
 ### Test 2 : Vérification Frontend
-**URL de test** : `https://picgenius-7.preview.emergentagent.com/`
+**URL de test** : `https://smart-img-curator.preview.emergentagent.com/`
 
 **Scénario** :
 1. Entrer une destination (ex: "Tokyo")
@@ -259,7 +259,7 @@ curl ".../api/loading-intelligence?city=Sydney&language=en"
 
 **Tester une ville spécifique** :
 ```bash
-curl -s "https://picgenius-7.preview.emergentagent.com/api/loading-intelligence?city=VILLE&language=fr" | jq
+curl -s "https://smart-img-curator.preview.emergentagent.com/api/loading-intelligence?city=VILLE&language=fr" | jq
 ```
 
 **Vérifier vidéos Cloudinary** :
