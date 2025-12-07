@@ -5714,14 +5714,37 @@ Generate {activities_needed} additional DIVERSE activities for {request.destinat
             logging.info(f"  - Images dupliquées: {stats['total_duplicates']}")
             logging.info(f"  - Images uniques: {stats['unique_images']}")
             
-            # Si des doublons détectés, on les signale mais on garde quand même toutes les activités
-            # (le remplacement automatique pourrait être implémenté dans une future version)
+            # 🔥 ÉLIMINER LES DOUBLONS AUTOMATIQUEMENT
             if stats['duplicate_groups'] > 0:
                 logging.warning(f"⚠️ {stats['total_duplicates']} doublon(s) visuel(s) détecté(s)")
-                for group in duplicate_result['duplicate_groups']:
-                    kept_idx = group['kept_index']
-                    eliminated_idx = group['eliminated']
-                    logging.warning(f"  Groupe: Conservé #{kept_idx+1}, Éliminés: {[idx+1 for idx in eliminated_idx]}")
+                
+                # Créer un set des indices à éliminer
+                indices_to_remove = set(duplicate_result.get('activities_to_replace', []))
+                
+                if indices_to_remove:
+                    logging.info(f"🗑️ Élimination de {len(indices_to_remove)} activités en doublon...")
+                    
+                    # Filtrer les activités pour enlever les doublons
+                    activities_filtered = []
+                    for idx, activity in enumerate(activities):
+                        if idx not in indices_to_remove:
+                            activities_filtered.append(activity)
+                        else:
+                            logging.info(f"  ❌ Éliminé #{idx+1}: {activity.title[:50]}...")
+                    
+                    # Remplacer la liste d'activités
+                    original_count = len(activities)
+                    activities = activities_filtered
+                    removed_count = original_count - len(activities)
+                    
+                    logging.info(f"✅ Anti-doublon appliqué: {original_count} → {len(activities)} activités ({removed_count} éliminées)")
+                    
+                    # Logger les détails des groupes
+                    for group in duplicate_result['duplicate_groups']:
+                        kept_idx = group['kept_index']
+                        eliminated_idx = group['eliminated']
+                        if kept_idx < len(activities_for_detection):
+                            logging.info(f"  Groupe: Conservé '{activities_for_detection[kept_idx]['title'][:40]}...', Éliminés: {len(eliminated_idx)} images similaires")
             else:
                 logging.info(f"✅ Aucun doublon visuel détecté")
         
