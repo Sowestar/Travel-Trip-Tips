@@ -1026,6 +1026,108 @@ class MultiImageEngine:
         
         # 🎯 DÉTECTION ULTRA-SPÉCIFIQUE PAR ACTIVITÉ (si pas un landmark)
         
+        # 🕌 MARRAKECH & MAROC - LANDMARKS SPÉCIFIQUES (priorité ultra-haute)
+        if "marrakech" in city.lower() or "morocco" in country.lower() or "maroc" in country.lower():
+            # Koutoubia - Minaret iconique
+            if any(word in title_lower for word in ["koutoubia", "koutubia", "kutubiyya"]):
+                logger.warning("   ✅ DETECTED: Koutoubia Marrakech → query='koutoubia mosque minaret marrakech morocco'")
+                return "koutoubia mosque minaret marrakech morocco tower islamic architecture"
+            
+            # Souks de Marrakech
+            if any(word in title_lower for word in ["souk", "marché", "medina", "bazaar"]) and "marrakech" in title_lower:
+                logger.warning("   ✅ DETECTED: Souks Marrakech → query='souk bazaar marrakech medina traditional market'")
+                return "souk bazaar marrakech medina traditional market spices crafts morocco"
+            
+            # Place Jemaa el-Fna
+            if any(word in title_lower for word in ["jemaa", "djemaa", "jamaa", "el-fna", "elfna", "jama"]):
+                logger.warning("   ✅ DETECTED: Jemaa el-Fna → query='jemaa el-fna square marrakech morocco crowd performers'")
+                return "jemaa el-fna square marrakech morocco crowd street performers market evening"
+            
+            # Palais de la Bahia
+            if any(word in title_lower for word in ["bahia", "palais de la bahia"]):
+                logger.warning("   ✅ DETECTED: Palais Bahia → query='bahia palace marrakech architecture courtyard tiles'")
+                return "bahia palace marrakech morocco architecture courtyard islamic tiles zellige"
+            
+            # Palais El Badi
+            if any(word in title_lower for word in ["badi", "el badi", "el-badi"]):
+                logger.warning("   ✅ DETECTED: Palais El Badi → query='el badi palace ruins marrakech morocco'")
+                return "el badi palace ruins marrakech morocco ancient architecture courtyard"
+            
+            # Jardin Majorelle
+            if any(word in title_lower for word in ["majorelle"]):
+                logger.warning("   ✅ DETECTED: Jardin Majorelle → query='majorelle garden marrakech blue yves saint laurent'")
+                return "majorelle garden marrakech morocco blue colorful plants botanical yves saint laurent"
+            
+            # Musée Yves Saint Laurent
+            if any(word in title_lower for word in ["yves saint laurent", "ysl"]):
+                logger.warning("   ✅ DETECTED: Musée YSL → query='yves saint laurent museum marrakech fashion'")
+                return "yves saint laurent museum marrakech morocco fashion art modern architecture"
+            
+            # Jardin Secret
+            if "jardin secret" in title_lower:
+                logger.warning("   ✅ DETECTED: Jardin Secret → query='jardin secret marrakech garden islamic'")
+                return "jardin secret marrakech morocco garden islamic architecture peaceful plants"
+            
+            # Hammam / Bains traditionnels
+            if any(word in title_lower for word in ["hammam", "bain", "spa"]) and "traditionnel" in title_lower:
+                logger.warning("   ✅ DETECTED: Hammam traditionnel → query='hammam traditional moroccan bath tiles steam'")
+                return "hammam traditional moroccan bath tiles steam marble spa authentic"
+            
+            # Souks génériques (pas Marrakech spécifiquement)
+            if any(word in title_lower for word in ["souk", "marché"]) and "marrakech" not in title_lower:
+                logger.warning("   ✅ DETECTED: Souk générique → query='souk moroccan market traditional spices'")
+                return "souk moroccan market traditional spices crafts medina bazaar"
+        
+        # 🗼 PARIS - LANDMARKS SPÉCIFIQUES
+        if "paris" in city.lower():
+            if any(word in title_lower for word in ["tour eiffel", "eiffel tower", "eiffel"]):
+                logger.warning("   ✅ DETECTED: Tour Eiffel → query='eiffel tower paris france iconic'")
+                return "eiffel tower paris france iconic monument iron structure"
+            
+            if any(word in title_lower for word in ["louvre", "musée du louvre"]):
+                logger.warning("   ✅ DETECTED: Louvre → query='louvre museum paris pyramid'")
+                return "louvre museum paris france pyramid glass courtyard art"
+            
+            if any(word in title_lower for word in ["notre-dame", "notre dame"]):
+                logger.warning("   ✅ DETECTED: Notre-Dame → query='notre dame cathedral paris gothic'")
+                return "notre dame cathedral paris france gothic architecture seine"
+            
+            if any(word in title_lower for word in ["sacré-cœur", "sacre coeur", "sacré coeur"]):
+                logger.warning("   ✅ DETECTED: Sacré-Cœur → query='sacre coeur basilica paris montmartre'")
+                return "sacre coeur basilica paris france montmartre white dome"
+            
+            if any(word in title_lower for word in ["arc de triomphe", "arc triomphe"]):
+                logger.warning("   ✅ DETECTED: Arc de Triomphe → query='arc de triomphe paris champs elysees'")
+                return "arc de triomphe paris france champs elysees monument"
+        
+        # 🏛️ ROME - LANDMARKS SPÉCIFIQUES
+        if "rome" in city.lower() or "roma" in city.lower():
+            if any(word in title_lower for word in ["colisée", "colosseum", "coliseo"]):
+                logger.warning("   ✅ DETECTED: Colisée → query='colosseum rome italy ancient amphitheater'")
+                return "colosseum rome italy ancient roman amphitheater arena historic"
+            
+            if any(word in title_lower for word in ["vatican", "saint-pierre", "st peter"]):
+                logger.warning("   ✅ DETECTED: Vatican → query='vatican rome basilica saint peter'")
+                return "vatican rome italy basilica saint peter dome square"
+            
+            if any(word in title_lower for word in ["fontaine de trevi", "trevi fountain"]):
+                logger.warning("   ✅ DETECTED: Fontaine de Trevi → query='trevi fountain rome baroque'")
+                return "trevi fountain rome italy baroque water sculpture"
+        
+        # 🌉 LONDRES - LANDMARKS SPÉCIFIQUES
+        if "london" in city.lower() or "londres" in city.lower():
+            if any(word in title_lower for word in ["big ben", "elizabeth tower"]):
+                logger.warning("   ✅ DETECTED: Big Ben → query='big ben london tower clock'")
+                return "big ben london england clock tower parliament thames"
+            
+            if any(word in title_lower for word in ["tower bridge"]):
+                logger.warning("   ✅ DETECTED: Tower Bridge → query='tower bridge london thames'")
+                return "tower bridge london england thames river iconic blue"
+            
+            if any(word in title_lower for word in ["buckingham palace", "buckingham"]):
+                logger.warning("   ✅ DETECTED: Buckingham → query='buckingham palace london guards'")
+                return "buckingham palace london england royal guards ceremony"
+        
         # ACCROBRANCHE / TREE CLIMBING / ADVENTURE PARKS (priorité haute)
         if any(word in title_lower for word in ["accrobranche", "acrobranche", "tree climbing", "parcours aventure", "parcours dans les arbres"]):
             logger.warning("   ✅ DETECTED: Accrobranche/Tree climbing → query='treetop adventure park ropes course forest'")
