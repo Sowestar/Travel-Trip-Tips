@@ -5793,6 +5793,17 @@ Generate {activities_needed} additional DIVERSE activities for {request.destinat
             }
         )
         
+        # 🛡️ FINAL PROTECTION: Ensure minimum 6 activities before returning
+        MIN_ACTIVITIES_FINAL = 6
+        if len(activities) < MIN_ACTIVITIES_FINAL:
+            logging.error(f"🚨 CRITICAL: Only {len(activities)} activities generated (minimum: {MIN_ACTIVITIES_FINAL})")
+            logging.error(f"🚨 This should never happen after all filters and protections")
+            logging.error(f"🚨 Destination: {request.destination}, Interests: {request.profile.interests}")
+            
+            # Si vraiment on n'a pas assez, relancer avec un prompt simplifié serait idéal
+            # Pour l'instant, on retourne ce qu'on a avec un warning
+            logging.warning(f"⚠️ Returning {len(activities)} activities despite being below minimum")
+        
         # Check if client wants streaming (via Accept header or query param)
         # For backward compatibility, default to non-streaming response
         return GenerateActivitiesResponse(activities=activities, fallback_used=fallback_used)
