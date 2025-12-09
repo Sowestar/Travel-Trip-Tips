@@ -5461,7 +5461,11 @@ JSON format:
         if not activities:
             logging.warning("No activities generated, creating fallback")
             city_name = request.destination.split(",")[0].strip()
-            fallback_coordinates = [48.8566, 2.3522]  # Default coordinates
+            # 🗺️ Use destination coordinates instead of Paris as fallback
+            fallback_coordinates = [48.8566, 2.3522]  # Paris fallback (only if destination coordinates unknown)
+            if coordinates:
+                fallback_coordinates = [coordinates['lat'], coordinates['lng']]
+                logging.info(f"🗺️ Using destination coordinates as fallback: {fallback_coordinates}")
             fallback_google_maps_url = generate_google_maps_url(
                 fallback_coordinates,
                 f"Découverte de {city_name}"
