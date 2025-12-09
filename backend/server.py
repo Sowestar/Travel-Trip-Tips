@@ -5047,6 +5047,21 @@ JSON format:
             
             valid_activities = filtered_activities
             logging.info(f"🎯 After interest filtering: {len(valid_activities)} activities match user interests")
+            
+            # 🛡️ PROTECTION: Ensure minimum 6 activities after interest filtering
+            MIN_ACTIVITIES = 6
+            if len(valid_activities) < MIN_ACTIVITIES and len(all_valid_activities_before_filter) >= MIN_ACTIVITIES:
+                logging.warning(f"⚠️ Only {len(valid_activities)} activities after filtering, but {len(all_valid_activities_before_filter)} before filter")
+                logging.warning(f"🔧 Adding {MIN_ACTIVITIES - len(valid_activities)} activities from the pre-filter list to reach minimum {MIN_ACTIVITIES}")
+                
+                # Ajouter des activités depuis la liste avant filtrage jusqu'à atteindre MIN_ACTIVITIES
+                for activity in all_valid_activities_before_filter:
+                    if activity not in valid_activities:
+                        valid_activities.append(activity)
+                        if len(valid_activities) >= MIN_ACTIVITIES:
+                            break
+                
+                logging.info(f"✅ After adding activities: {len(valid_activities)} activities")
         
         # 🔄 FALLBACK: Si filtrage premium trop strict et pas assez de résultats
         fallback_used = False
