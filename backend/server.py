@@ -3815,6 +3815,13 @@ async def get_weather_info(city: str, lang: str = "fr"):
                     }
                     break
         
+        # 🗺️ CRITICAL: Store destination coordinates for use throughout the function
+        # This prevents the map from defaulting to Paris for non-Paris destinations
+        destination_coords = [48.8566, 2.3522]  # Paris default fallback
+        if coordinates:
+            destination_coords = [coordinates['lat'], coordinates['lng']]
+            logging.info(f"🗺️ Destination coordinates: {destination_coords} for {city_key}")
+        
         # Try to get enhanced weather data using coordinates
         if coordinates:
             # TEMPORAIREMENT DÉSACTIVÉ pour forcer l'utilisation des données mockées distinctives
