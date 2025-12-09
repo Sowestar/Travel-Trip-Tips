@@ -4398,7 +4398,7 @@ JSON format:
                             "title": f"Visite guidée du centre historique de {city_name}",
                             "description": "Découverte des principales attractions et monuments historiques",
                             "category": "culture",
-                            "coordinates": [48.8566, 2.3522],
+                            "coordinates": destination_coords,
                             "distance_from_center": 1.5,
                             "duration_minutes": 120
                         },
@@ -4406,7 +4406,7 @@ JSON format:
                             "title": f"Exploration des quartiers authentiques de {city_name}",
                             "description": "Immersion dans la culture locale et les traditions",
                             "category": "culture",
-                            "coordinates": [48.8566, 2.3522],
+                            "coordinates": destination_coords,
                             "distance_from_center": 2.0,
                             "duration_minutes": 90
                         }
