@@ -5351,7 +5351,7 @@ JSON format:
                 
                 # Quick Google Maps URL
                 google_maps_url = generate_google_maps_url(
-                    activity_data.get("coordinates", [48.8566, 2.3522]),
+                    activity_data.get("coordinates", destination_coords),
                     activity_data["title"]
                 )
                 
