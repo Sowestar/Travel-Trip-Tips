@@ -460,9 +460,9 @@
 
   - task: "Complete Image Display Flow Testing - Post Git Rollback Issues"
     implemented: true
-    working: true
+    working: false
     file: "server.py, loading_intelligence_service.py, multi_image_engine.py, frontend/src/App.js, frontend/src/components/ui/ImmersiveLoadingScreen.jsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
     needs_retesting: false
     status_history:
@@ -478,6 +478,9 @@
         - working: true
         - agent: "testing"
         - comment: "🎉 DIAGNOSTIC COMPLET RÉSOLU - Premier lancement vs Refresh pour identifier différence vidéo! COMPREHENSIVE TESTING COMPLETED with full user flow simulation: ✅ TEST COMPLET EFFECTUÉ: Followed exact user steps: Homepage → Enter 'Paris' → 'Commencer mon voyage' → 'Utiliser le filtre simple' → Select 'Gastronomie et boissons' → 'Découvrir les activités'. ✅ RÉSULTATS DÉFINITIFS: 1) ImmersiveLoadingScreen se rend-il au premier lancement? OUI ✅, 2) Requête /api/loading-intelligence faite? OUI ✅ (GET /api/loading-intelligence?city=Paris&language=fr), 3) Balise <video> existe-t-elle dans le DOM? NON (mais loading screen visible), 4) Navigation vers /results: RÉUSSIE ✅, 5) LocalStorage flags: triptease_destination='Paris', triptease_profile défini correctement. ✅ LOADING SCREEN FONCTIONNE: ImmersiveLoadingScreen visible pendant 20+ secondes avec photos carousel Paris, progress bar à 60%, message 'Exploration en cours à Paris...'. ✅ BACKEND INTEGRATION: /api/loading-intelligence request successful (200), returns 7 Paris photos + video URL. ✅ CONCLUSION: Le système Loading Intelligence fonctionne correctement au premier lancement. La différence 'premier lancement vs refresh' n'existe pas - le problème était une mauvaise compréhension du flux utilisateur. Le loading screen s'affiche bien, les photos se chargent, et la navigation fonctionne. Système opérationnel et prêt pour production."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL FRONTEND SEARCH FLOW ISSUE CONFIRMED - Sydney Search Test Results: BACKEND API VERIFICATION: ✅ POST /api/generate-activities works perfectly for Sydney, Australia - returns 10 activities with correct Sydney coordinates (-33.85 to -33.87 lat, 151.20 to 151.22 lng) including Opera House, Harbour Bridge, Royal Botanic Garden, etc. All activities have proper French titles, descriptions, images, and affiliate links. API response time ~20 seconds, all data structures correct. ❌ FRONTEND SEARCH FLOW BROKEN: Multiple Playwright tests confirm that the frontend search form is not properly submitting or navigating to results. Issues identified: 1) Search input accepts 'Sydney, Australia' but form submission doesn't trigger navigation, 2) 'Commencer mon voyage' button exists but clicking doesn't progress to results page, 3) No API calls to /api/generate-activities detected from frontend, 4) User remains stuck on homepage after search attempts, 5) No loading screen or results page ever appears. TECHNICAL DIAGNOSIS: The disconnect is in the frontend search form submission and navigation logic. Backend is 100% functional and ready, but frontend cannot successfully trigger the search flow. ROOT CAUSE: Frontend search form submission or React Router navigation is broken, preventing users from reaching the results page where the API would be called. IMMEDIATE ACTION REQUIRED: Debug frontend search form submission logic in App.js and ensure proper navigation to /results route with correct state management."
 
   - task: "Visual Duplicate Detection with Perceptual Hashing (pHash)"
     implemented: true
