@@ -355,7 +355,7 @@ const LoadingScreen = ({
     };
   }, [videoUrl]);
   
-  // Rotation carrousel avec effet aléatoire
+  // Rotation carrousel avec effet aléatoire et transition en fondu croisé
   useEffect(() => {
     if (loadingState === 'carousel' && carouselImages.length > 1) {
       // Randomize effect on first load
@@ -363,9 +363,18 @@ const LoadingScreen = ({
       setCarouselEffect(effects[Math.floor(Math.random() * effects.length)]);
       
       carouselIntervalRef.current = setInterval(() => {
-        setCurrentImageIndex((prev) => (prev + 1) % carouselImages.length);
-        // Change effect for each image
-        setCarouselEffect(effects[Math.floor(Math.random() * effects.length)]);
+        setIsTransitioning(true); // Commencer la transition
+        
+        // Préparer la prochaine image
+        setNextImageIndex((prev) => (prev + 1) % carouselImages.length);
+        
+        // Après un court délai pour le fondu, changer l'image actuelle
+        setTimeout(() => {
+          setCurrentImageIndex((prev) => (prev + 1) % carouselImages.length);
+          setIsTransitioning(false);
+          // Change effect for each image
+          setCarouselEffect(effects[Math.floor(Math.random() * effects.length)]);
+        }, 800); // Durée de la transition en fondu
       }, 4000); // 4 secondes pour laisser le temps à l'animation
       
       return () => {
@@ -374,7 +383,7 @@ const LoadingScreen = ({
         }
       };
     }
-  }, [loadingState, carouselImages]);
+  }, [loadingState, carouselImages.length]);
   
   // Détection activités prêtes (via progress)
   useEffect(() => {
