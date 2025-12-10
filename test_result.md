@@ -523,7 +523,7 @@
   - task: "Loading Intelligence Feature - Critical Bug Fix Verification"
     implemented: true
     working: true
-    file: "frontend/src/components/ui/ImmersiveLoadingScreen.jsx"
+    file: "frontend/src/components/ui/LoadingScreen.jsx"
     stuck_count: 3
     priority: "high"
     needs_retesting: false
