@@ -349,6 +349,19 @@ const LoadingScreen = ({
       attemptPlay();
     }
     
+    // Forcer le play() sur interaction utilisateur (fallback pour les navigateurs stricts)
+    const handleUserInteraction = () => {
+      if (!playAttemptedRef.current && video && video.paused) {
+        console.log('👆 Interaction utilisateur détectée, tentative play()');
+        attemptPlay();
+      }
+    };
+    
+    // Écouter toutes les formes d'interaction
+    document.addEventListener('click', handleUserInteraction, { once: true });
+    document.addEventListener('touchstart', handleUserInteraction, { once: true });
+    document.addEventListener('keydown', handleUserInteraction, { once: true });
+    
     // Timeout sécurité: 7s pour vraiment laisser le temps à la vidéo de jouer
     // Si la vidéo joue, le timer de 6s dans attemptPlay() prendra le relais
     // Sinon après 7s, fallback vers carrousel
@@ -371,12 +384,15 @@ const LoadingScreen = ({
       video.removeEventListener('play', handlePlay);
       video.removeEventListener('playing', handlePlaying);
       video.removeEventListener('timeupdate', handleTimeUpdate);
+      document.removeEventListener('click', handleUserInteraction);
+      document.removeEventListener('touchstart', handleUserInteraction);
+      document.removeEventListener('keydown', handleUserInteraction);
       clearTimeout(fallbackTimer);
       if (videoTransitionTimerRef.current) {
         clearTimeout(videoTransitionTimerRef.current);
       }
     };
-  }, [videoUrl]);
+  }, [videoUrl, loadingState]);
   
   // Rotation carrousel avec effet aléatoire et transition en fondu croisé
   useEffect(() => {
