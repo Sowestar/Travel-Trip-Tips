@@ -216,11 +216,22 @@ const LoadingScreen = ({
       
       playAttemptedRef.current = true; // Marquer qu'on a tenté play()
       
-      video.muted = true; // Force muted
+      // Configuration vidéo aggressive pour forcer le play
+      video.muted = true;
       video.volume = 0;
       video.playsInline = true;
+      video.setAttribute('playsinline', 'true');
+      video.setAttribute('webkit-playsinline', 'true');
+      video.autoplay = true;
       
       console.log('🎥 Tentative play() de la vidéo...');
+      console.log('🎥 État vidéo:', {
+        readyState: video.readyState,
+        paused: video.paused,
+        muted: video.muted,
+        autoplay: video.autoplay
+      });
+      
       const playPromise = video.play();
       
       if (playPromise !== undefined) {
@@ -240,24 +251,36 @@ const LoadingScreen = ({
             autoplayFailedRef.current = true;
             playAttemptedRef.current = false; // Permettre une nouvelle tentative
             
-            // Réessayer une seule fois après un court délai
-            setTimeout(() => {
-              if (!playAttemptedRef.current) {
-                console.log('🔄 Nouvelle tentative play()...');
-                playAttemptedRef.current = true;
-                video.play()
-                  .then(() => {
-                    console.log('✅ 2ème tentative réussie');
-                    setVideoReady(true);
-                    videoTransitionTimerRef.current = setTimeout(() => {
-                      setLoadingState('carousel');
-                    }, 6000);
-                  })
-                  .catch(() => {
-                    console.log('📸 Échec définitif → carrousel');
-                  });
+            // Réessayer plusieurs fois avec délais croissants
+            const retryPlay = (attemptNum = 1, maxAttempts = 3) => {
+              if (attemptNum > maxAttempts) {
+                console.log('📸 Échec définitif après', maxAttempts, 'tentatives → carrousel');
+                setLoadingState('carousel');
+                return;
               }
-            }, 200);
+              
+              setTimeout(() => {
+                if (!playAttemptedRef.current) {
+                  console.log(`🔄 Tentative ${attemptNum + 1}/${maxAttempts + 1} de play()...`);
+                  playAttemptedRef.current = true;
+                  
+                  video.play()
+                    .then(() => {
+                      console.log(`✅ Tentative ${attemptNum + 1} réussie`);
+                      setVideoReady(true);
+                      videoTransitionTimerRef.current = setTimeout(() => {
+                        setLoadingState('carousel');
+                      }, 6000);
+                    })
+                    .catch(() => {
+                      playAttemptedRef.current = false;
+                      retryPlay(attemptNum + 1, maxAttempts);
+                    });
+                }
+              }, attemptNum * 300); // Délais croissants: 300ms, 600ms, 900ms
+            };
+            
+            retryPlay(1, 3);
           });
       }
     };
