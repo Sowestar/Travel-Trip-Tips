@@ -404,12 +404,15 @@ const LoadingScreen = ({
     description: destination
   };
   
+  const nextImage = carouselImages[nextImageIndex] || currentImage;
+  
   // Debug: Log current state
   if (loadingState === 'carousel') {
     console.log('🎨 Carrousel actif:', {
       state: loadingState,
       imagesCount: carouselImages.length,
       currentIndex: currentImageIndex,
+      nextIndex: nextImageIndex,
       currentImageUrl: currentImage.url ? 'OUI' : 'NON',
       effect: carouselEffect
     });
@@ -419,28 +422,42 @@ const LoadingScreen = ({
     <div 
       className="fixed inset-0 z-50 flex items-center justify-center"
       style={{
-        backgroundColor: currentImage.color || '#1a1a2e',
-        transition: 'background-color 0.5s ease'
+        backgroundColor: '#1a1a2e' // Fond sombre fixe, les images couvrent tout
       }}
       data-testid="loading-screen-visible"
     >
-      {/* Carousel background layer - TOUJOURS VISIBLE en dessous (z-0) */}
+      {/* Carousel background layer - Double couche pour transition en fondu croisé */}
       <div 
         className="absolute inset-0 z-0 overflow-hidden"
         style={{
-          opacity: 1, // Toujours visible pour éviter écran bleu
+          opacity: 1,
           pointerEvents: 'none'
         }}
       >
+        {/* Image actuelle */}
         <div 
           className={`absolute inset-0 bg-cover bg-center ${carouselEffect}`}
           style={{
             backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
             transform: 'scale(1.1)',
-            opacity: loadingState === 'carousel' ? 1 : 0.3, // Semi-visible sous la vidéo
-            transition: 'opacity 0.8s ease',
+            opacity: loadingState === 'carousel' ? (isTransitioning ? 0 : 1) : 0.3,
+            transition: 'opacity 0.8s ease-in-out',
           }}
         />
+        
+        {/* Image suivante pour transition fluide */}
+        {isTransitioning && (
+          <div 
+            className={`absolute inset-0 bg-cover bg-center ${carouselEffect}`}
+            style={{
+              backgroundImage: nextImage.url ? `url(${nextImage.url})` : 'none',
+              transform: 'scale(1.1)',
+              opacity: 1,
+              transition: 'opacity 0.8s ease-in-out',
+            }}
+          />
+        )}
+        
         <div className="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
       </div>
       
