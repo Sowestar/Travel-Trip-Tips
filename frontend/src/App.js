@@ -2186,6 +2186,7 @@ const HomePage = () => {
   const [showDestinationGuidePopup, setShowDestinationGuidePopup] = useState(false);
   const [userStatus, setUserStatus] = useState({ is_premium: false, ttt_balance: 0, loading: true });
   const navigate = useNavigate();
+  const location = useLocation();
   const userSession = getUserSession();
 
   const loadUserStatus = async () => {
