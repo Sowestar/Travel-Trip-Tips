@@ -15,7 +15,7 @@
 
 **Test** :
 ```bash
-curl "https://smart-img-curator.preview.emergentagent.com/api/places/autocomplete?query=paris&language=es"
+curl "https://travelfix-images.preview.emergentagent.com/api/places/autocomplete?query=paris&language=es"
 # Résultat attendu : "París, Francia" (pas "Paris, France")
 ```
 
