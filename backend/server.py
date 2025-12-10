@@ -4079,6 +4079,28 @@ async def generate_activities(request: GenerateActivitiesRequest):
             # Simple search or Premium user: FREE, no TTT consumption
             logging.info(f"✅ FREE search (search_type={search_type}, is_premium={is_premium}). No TTT consumed.")
         
+        # 🗺️ CRITICAL: Initialize destination coordinates early to prevent NameError
+        # This is used throughout the function, especially in fallback activity generation
+        destination_coords = [48.8566, 2.3522]  # Paris default fallback
+        city_key = request.destination.split(",")[0].strip()
+        
+        # Try to get real coordinates from world cities database
+        coordinates = None
+        if WORLD_CITIES:
+            for city_data in WORLD_CITIES:
+                if city_data.get('name', '').lower() == city_key.lower():
+                    coordinates = {
+                        'lat': float(city_data.get('lat', 0)),
+                        'lng': float(city_data.get('lng', 0))
+                    }
+                    break
+        
+        if coordinates:
+            destination_coords = [coordinates['lat'], coordinates['lng']]
+            logging.info(f"🗺️ Destination coordinates set: {destination_coords} for {city_key}")
+        else:
+            logging.warning(f"⚠️ No coordinates found for {city_key}, using Paris default: {destination_coords}")
+        
         # Analyze user preferences for personalization
         preferences = await analyze_user_preferences(request.profile.user_session)
         
