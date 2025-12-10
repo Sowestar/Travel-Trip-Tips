@@ -105,7 +105,9 @@ const LoadingScreen = ({
   const [videoReady, setVideoReady] = useState(false);
   const [carouselImages, setCarouselImages] = useState([]);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [nextImageIndex, setNextImageIndex] = useState(1); // Pour la transition en fondu croisé
   const [carouselEffect, setCarouselEffect] = useState('zoom-in'); // Animation effect for carousel
+  const [isTransitioning, setIsTransitioning] = useState(false); // Pour animer la transition d'image
   
   const videoRef = useRef(null);
   const autoplayFailedRef = useRef(false);
