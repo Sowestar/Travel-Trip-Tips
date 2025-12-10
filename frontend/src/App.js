@@ -2255,10 +2255,12 @@ const HomePage = () => {
   // Auto-start generation when coming from Simple Filter
   useEffect(() => {
     console.log('🔍 HomePage useEffect: Checking for auto_start_generation flag...');
+    console.log('🔍 HomePage useEffect: Current location.pathname =', location.pathname);
     const autoStart = localStorage.getItem('auto_start_generation');
     console.log('🔍 HomePage useEffect: auto_start_generation =', autoStart);
     
-    if (autoStart === 'true') {
+    // Only trigger if we're actually on the homepage route
+    if (location.pathname === '/' && autoStart === 'true') {
       console.log('🚀 HomePage: Auto-start generation detected, navigating to /results');
       localStorage.removeItem('auto_start_generation');
       // Navigate to results page which will trigger loadActivities
@@ -2266,9 +2268,9 @@ const HomePage = () => {
       navigate('/results');
       console.log('✅ HomePage: navigate("/results") called');
     } else {
-      console.log('ℹ️ HomePage: No auto-start flag detected, staying on homepage');
+      console.log('ℹ️ HomePage: No auto-start flag detected or not on homepage, staying put');
     }
-  }, [navigate]);
+  }, [navigate, location.pathname]);
 
   const handleLogin = async () => {
     try {
