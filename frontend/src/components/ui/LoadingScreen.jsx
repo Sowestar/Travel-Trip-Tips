@@ -475,25 +475,26 @@ const LoadingScreen = ({
     <div 
       className="fixed inset-0 z-50 flex items-center justify-center"
       style={{
-        backgroundColor: '#1a1a2e' // Fond sombre fixe, les images couvrent tout
+        backgroundColor: 'transparent' // Pas de fond, uniquement images/vidéo
       }}
       data-testid="loading-screen-visible"
     >
-      {/* Carousel background layer - Double couche pour transition en fondu croisé */}
+      {/* Carousel background layer - TOUJOURS visible (z-0) - Couverture complète sans fond visible */}
       <div 
         className="absolute inset-0 z-0 overflow-hidden"
         style={{
-          opacity: 1,
-          pointerEvents: 'none'
+          opacity: 1, // Toujours à 100% d'opacité
+          pointerEvents: 'none',
+          backgroundColor: '#000' // Fond de secours si image ne charge pas (très rare avec Unsplash)
         }}
       >
-        {/* Image actuelle */}
+        {/* Image actuelle - TOUJOURS visible, même sous la vidéo */}
         <div 
           className={`absolute inset-0 bg-cover bg-center ${carouselEffect}`}
           style={{
             backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
             transform: 'scale(1.1)',
-            opacity: loadingState === 'carousel' ? (isTransitioning ? 0 : 1) : 0.3,
+            opacity: isTransitioning ? 0 : 1, // Visible sauf pendant transition
             transition: 'opacity 0.8s ease-in-out',
           }}
         />
@@ -511,14 +512,15 @@ const LoadingScreen = ({
           />
         )}
         
+        {/* Overlay sombre pour lisibilité du texte */}
         <div className="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
       </div>
       
-      {/* Video background layer - PAR-DESSUS le carrousel (z-10) */}
+      {/* Video layer - PAR-DESSUS le carrousel (z-10) - Apparaît en fondu puis disparaît */}
       <div 
         className="absolute inset-0 z-10"
         style={{
-          opacity: loadingState === 'video' ? 1 : 0,
+          opacity: loadingState === 'video' && videoReady ? 1 : 0,
           transition: 'opacity 0.8s ease',
           pointerEvents: 'none'
         }}
