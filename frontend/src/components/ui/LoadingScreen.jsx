@@ -139,17 +139,31 @@ const LoadingScreen = ({
     }, 50);
   }, [destination]);
   
-  // Préchargement carrousel PAR PAYS en arrière-plan + image de fond immédiate
+  // Préchargement carrousel PAR PAYS en arrière-plan + images de fond IMMÉDIATES
   useEffect(() => {
-    // Image de fond générique IMMÉDIATE pour éviter écran bleu
+    // Plusieurs images de secours IMMÉDIATES pour éviter écran noir/bleu
     const continent = detectContinent(destination);
-    const defaultImage = {
-      url: `https://source.unsplash.com/1920x1080/?travel,${continent}`,
-      color: '#1a1a2e',
-      description: destination,
-      title: destination
-    };
-    setCarouselImages([defaultImage]);
+    const destinationName = destination.split(',')[0].trim().toLowerCase();
+    
+    // Images de secours multiples pour avoir toujours quelque chose à afficher
+    const fallbackImages = [
+      {
+        url: `https://source.unsplash.com/1920x1080/?${destinationName},landmark`,
+        description: destination,
+        title: destination
+      },
+      {
+        url: `https://source.unsplash.com/1920x1080/?${continent},travel`,
+        description: destination,
+        title: destination
+      },
+      {
+        url: `https://source.unsplash.com/1920x1080/?${destinationName},city`,
+        description: destination,
+        title: destination
+      }
+    ];
+    setCarouselImages(fallbackImages);
     
     const loadCarousel = async () => {
       try {
