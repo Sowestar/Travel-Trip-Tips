@@ -408,13 +408,15 @@ const LoadingScreen = ({
     };
   }, [videoUrl, loadingState]);
   
-  // Rotation carrousel avec effet aléatoire et transition en fondu croisé
+  // Rotation carrousel avec effet aléatoire - Démarre IMMÉDIATEMENT (même pendant vidéo)
   useEffect(() => {
-    if (loadingState === 'carousel' && carouselImages.length > 1) {
+    if (carouselImages.length > 1) {
       // Randomize effect on first load
       const effects = ['zoom-in', 'zoom-out', 'pan-left', 'pan-right'];
       setCarouselEffect(effects[Math.floor(Math.random() * effects.length)]);
       
+      // Démarrer le carrousel immédiatement, même si la vidéo joue
+      // Il sera visible en dessous de la vidéo puis en premier plan après
       carouselIntervalRef.current = setInterval(() => {
         setIsTransitioning(true); // Commencer la transition
         
@@ -436,7 +438,7 @@ const LoadingScreen = ({
         }
       };
     }
-  }, [loadingState, carouselImages.length]);
+  }, [carouselImages.length]); // Pas de dépendance sur loadingState pour démarrer immédiatement
   
   // Détection activités prêtes (via progress)
   useEffect(() => {
