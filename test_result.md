@@ -526,7 +526,7 @@
     file: "frontend/src/components/ui/LoadingScreen.jsx"
     stuck_count: 3
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "main"
