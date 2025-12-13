@@ -2678,6 +2678,12 @@ const HomePage = () => {
         </div>
       )}
 
+      {/* PWA Instructions Modal */}
+      <PWAInstructionsModal 
+        isOpen={showPWAInstructions}
+        onClose={() => setShowPWAInstructions(false)}
+      />
+
     </div>
   );
 };
