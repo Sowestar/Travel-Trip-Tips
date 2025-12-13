@@ -22,10 +22,10 @@ import asyncio
 
 # Importer les modules existants
 from intelligent_image_service import (
-    generate_smart_queries,
+    generate_search_queries,
     search_unsplash,
     search_pexels,
-    calculate_relevance_score,
+    score_image,
     llm_guided_selection
 )
 from vision_ai_validator import validate_activity_image_with_vision
