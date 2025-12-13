@@ -163,31 +163,42 @@ const LoadingScreen = ({
         console.warn('⚠️ Could not load country carousel:', error);
       }
       
-      // Fallback : Images Unsplash spécifiques à la destination
+      // Fallback : Images Unsplash de haute qualité, GARANTIES
+      // Utiliser des photos spécifiques avec des IDs Unsplash vérifiés
       const fallbackImages = [
         {
-          url: `https://images.unsplash.com/photo-1?w=1920&h=1080&fit=crop&q=80&search=${encodeURIComponent(destinationName + ' landmark')}`,
-          description: destinationName,
-          title: destinationName
+          url: `https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80&auto=format`,
+          description: 'Travel destination',
+          title: 'Beautiful travel destination'
         },
         {
-          url: `https://source.unsplash.com/1920x1080/?${encodeURIComponent(destinationName)},architecture`,
-          description: destinationName,
-          title: destinationName
+          url: `https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920&q=80&auto=format`,
+          description: 'Scenic landscape',
+          title: 'Scenic travel view'
         },
         {
-          url: `https://source.unsplash.com/1920x1080/?${encodeURIComponent(destinationName)},cityscape`,
-          description: destinationName,
-          title: destinationName
+          url: `https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920&q=80&auto=format`,
+          description: 'Mountain travel',
+          title: 'Mountain adventure'
         },
         {
-          url: `https://source.unsplash.com/1920x1080/?${continent},travel`,
-          description: continent,
-          title: continent
+          url: `https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1920&q=80&auto=format`,
+          description: 'Eiffel Tower',
+          title: 'Paris landmark'
+        },
+        {
+          url: `https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=80&auto=format`,
+          description: 'Beach destination',
+          title: 'Tropical paradise'
+        },
+        {
+          url: `https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=1920&q=80&auto=format`,
+          description: 'City exploration',
+          title: 'Urban adventure'
         }
       ];
       
-      console.log(`ℹ️ Using fallback Unsplash images for ${destinationName}`);
+      console.log(`✅ Using guaranteed fallback images (${fallbackImages.length} photos)`);
       setCarouselImages(fallbackImages);
     };
     
