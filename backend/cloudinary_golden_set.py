@@ -12,7 +12,13 @@ Auteur: Emergent AI
 Date: Décembre 2025
 """
 
-import os
+# 🔥 IMPORTANT: Importer config EN PREMIER
+from config import (
+    CLOUDINARY_CLOUD_NAME,
+    CLOUDINARY_API_KEY,
+    CLOUDINARY_API_SECRET
+)
+
 import logging
 from typing import Dict, List, Optional
 import cloudinary
@@ -22,11 +28,6 @@ import cloudinary.api
 logger = logging.getLogger(__name__)
 
 # Configuration Cloudinary
-CLOUDINARY_CLOUD_NAME = os.getenv('CLOUDINARY_CLOUD_NAME', '')
-CLOUDINARY_API_KEY = os.getenv('CLOUDINARY_API_KEY', '')
-CLOUDINARY_API_SECRET = os.getenv('CLOUDINARY_API_SECRET', '')
-
-# Configuration
 if CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET:
     cloudinary.config(
         cloud_name=CLOUDINARY_CLOUD_NAME,
