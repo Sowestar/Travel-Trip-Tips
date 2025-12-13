@@ -364,10 +364,10 @@ Image {i+1}:
 - Source: {img.get('source', 'Unknown')}
 """)
     
-    prompt = f"""Tu dois choisir la meilleure photo possible pour cette activité touristique.
-Tu dois te comporter comme un expert humain qui connaît parfaitement la destination.
+    # 🎯 PROMPT ULTRA-STRICT pour validation d'image
+    prompt = f"""Tu es un expert en validation d'images touristiques avec TOLÉRANCE ZÉRO pour les erreurs.
 
-**ACTIVITÉ :**
+**ACTIVITÉ À ILLUSTRER :**
 - Titre : {activity_title}
 - Lieu : {city}, {country}
 - Catégorie : {category}
@@ -375,26 +375,42 @@ Tu dois te comporter comme un expert humain qui connaît parfaitement la destina
 **IMAGES CANDIDATES :**
 {''.join(images_list)}
 
-**CRITÈRES OBLIGATOIRES :**
-1. L'image doit représenter précisément le lieu ou l'activité.
-2. Elle doit être reconnaissable immédiatement par un voyageur humain.
-3. Elle doit provenir d'Unsplash ou Pexels (déjà le cas).
-4. Aucune photo générique ou hors sujet n'est acceptable.
-5. Aucune photo d'intérieur si l'activité est extérieure, et inversement.
-6. Pas de portraits, pas de personnes en gros plan.
-7. L'image doit être exactement celle qu'un humain choisirait pour illustrer l'activité.
+**🚫 CRITÈRES DE REJET AUTOMATIQUE (si UNE seule condition = REJETER) :**
+1. Monument/lieu ne correspond PAS à la ville (ex: Tour Eiffel pour Sydney = REJET)
+2. Photo d'intérieur si activité extérieure (ex: intérieur pour "Sydney Opera House" = REJET)
+3. Personnes en premier plan / selfies / portraits (sauf si activité sociale)
+4. Nourriture visible (sauf si catégorie = gastronomie)
+5. Voitures/routes/parkings en premier plan
+6. Image floue, pixelisée, sombre ou surexposée
+7. Illustration/dessin/AI generated (sauf musée d'art)
+8. Image trop générique (ciel vide, pelouse générique, paysage lambda)
+9. Texte/logo/watermark visible
+10. Environnement géographique impossible (ex: plage pour Berlin, montagne pour Amsterdam)
 
-**INSTRUCTIONS :**
-- Analyse chaque image attentivement
-- Élimine celles qui ne correspondent pas aux critères
-- Choisis LA MEILLEURE image restante
-- Si AUCUNE image n'est appropriée, retourne null pour selected_image_index
+**✅ CRITÈRES DE SÉLECTION POSITIFS (l'image DOIT avoir) :**
+1. Monument/lieu IDENTIFIABLE et CORRESPONDANT à {city}
+2. Vue emblématique que tout touriste reconnaîtrait
+3. Qualité professionnelle (haute résolution, bien cadrée)
+4. Orientation paysage (16:9 idéal)
+5. Pas de personnes OU personnes en arrière-plan seulement
+6. Correspond EXACTEMENT au type d'activité (monument = vue extérieure, musée = façade, plage = vue océan)
+
+**🎯 RÈGLE D'OR :**
+Demande-toi : "Si je montre cette photo à un voyageur qui ne connaît pas {city}, va-t-il reconnaître immédiatement {activity_title} ?"
+- Si OUI → C'est la bonne image
+- Si NON ou DOUTE → REJETER
+
+**VALIDATION STRICTE :**
+- Si AUCUNE image ne passe tous les critères → retourne null
+- Ne choisis une image que si tu es SÛR à 90%+ qu'elle illustre parfaitement l'activité
+- En cas de doute → REJETER
 
 **RÉPONDS AU FORMAT JSON STRICT :**
 {{
   "selected_image_index": <1-{len(images_list)} ou null si aucune appropriée>,
-  "justification": "Pourquoi cette image correspond exactement à l'activité (max 2 phrases)",
-  "confidence": <0-100, score de confiance>
+  "justification": "Pourquoi cette image correspond EXACTEMENT (monument visible, ville correcte, qualité professionnelle)",
+  "confidence": <0-100, mets <70 si moindre doute>,
+  "rejected_reasons": ["Raison du rejet des autres images"]
 }}
 
 Réponds UNIQUEMENT le JSON, rien d'autre."""
