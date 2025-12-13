@@ -139,31 +139,59 @@ const LoadingScreen = ({
     }, 50);
   }, [destination]);
   
-  // Préchargement carrousel PAR PAYS en arrière-plan + images de fond IMMÉDIATES
+  // Préchargement carrousel avec images SPÉCIFIQUES de la destination
   useEffect(() => {
-    // Plusieurs images de secours IMMÉDIATES pour éviter écran noir/bleu
     const continent = detectContinent(destination);
-    const destinationName = destination.split(',')[0].trim().toLowerCase();
+    const destinationName = destination.split(',')[0].trim();
     
-    // Images de secours multiples pour avoir toujours quelque chose à afficher
-    const fallbackImages = [
-      {
-        url: `https://source.unsplash.com/1920x1080/?${destinationName},landmark`,
-        description: destination,
-        title: destination
-      },
-      {
-        url: `https://source.unsplash.com/1920x1080/?${continent},travel`,
-        description: destination,
-        title: destination
-      },
-      {
-        url: `https://source.unsplash.com/1920x1080/?${destinationName},city`,
-        description: destination,
-        title: destination
+    // Fonction pour charger les images de l'API backend
+    const loadDestinationImages = async () => {
+      try {
+        // Essayer de récupérer le carousel spécifique du pays
+        const countryCode = destination.split(',')[1]?.trim() || '';
+        const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/country-carousel/${countryCode}`);
+        
+        if (response.ok) {
+          const data = await response.json();
+          if (data.images && data.images.length > 0) {
+            console.log(`✅ Loaded ${data.images.length} carousel images for ${countryCode}`);
+            setCarouselImages(data.images);
+            return;
+          }
+        }
+      } catch (error) {
+        console.warn('⚠️ Could not load country carousel:', error);
       }
-    ];
-    setCarouselImages(fallbackImages);
+      
+      // Fallback : Images Unsplash spécifiques à la destination
+      const fallbackImages = [
+        {
+          url: `https://images.unsplash.com/photo-1?w=1920&h=1080&fit=crop&q=80&search=${encodeURIComponent(destinationName + ' landmark')}`,
+          description: destinationName,
+          title: destinationName
+        },
+        {
+          url: `https://source.unsplash.com/1920x1080/?${encodeURIComponent(destinationName)},architecture`,
+          description: destinationName,
+          title: destinationName
+        },
+        {
+          url: `https://source.unsplash.com/1920x1080/?${encodeURIComponent(destinationName)},cityscape`,
+          description: destinationName,
+          title: destinationName
+        },
+        {
+          url: `https://source.unsplash.com/1920x1080/?${continent},travel`,
+          description: continent,
+          title: continent
+        }
+      ];
+      
+      console.log(`ℹ️ Using fallback Unsplash images for ${destinationName}`);
+      setCarouselImages(fallbackImages);
+    };
+    
+    loadDestinationImages();
     
     const loadCarousel = async () => {
       try {
