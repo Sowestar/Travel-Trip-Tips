@@ -57,6 +57,7 @@ import GlobalFooter from './components/GlobalFooter';
 import CommunityBlock from './components/CommunityBlock';
 import PhotoCarousel from './components/PhotoCarousel';
 import PWAInstallButton from './components/PWAInstallButton';
+import PWAInstructionsModal from './components/PWAInstructionsModal';
 import LegalNoticePage from './pages/LegalNoticePage';
 import TermsOfUsePage from './pages/TermsOfUsePage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
