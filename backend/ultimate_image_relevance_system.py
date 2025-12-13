@@ -180,24 +180,20 @@ class UltimateImageRelevanceSystem:
         # ========================================================================
         # TECHNIQUE 4: Hard Filters (+10%)
         # ========================================================================
-        logger.info("🚫 TECHNIQUE 4: Applying hard filters...")
+        logger.info("🚫 TECHNIQUE 4: Applying basic filters...")
         
-        # Filtre géographique
-        geo_filtered = apply_geographic_filter(
-            candidates=all_candidates,
-            expected_city=city,
-            expected_country=country,
-            activity_title=activity_title
-        )
-        logger.info(f"   Geographic filter: {len(all_candidates)} → {len(geo_filtered)}")
+        # TODO: Implement advanced geographic and quality filters
+        # For now, use simple filtering based on image metadata
+        filtered_candidates = []
+        for img in all_candidates:
+            # Filtre basique : rejeter les images sans URL ou description
+            if img.get('url') and img.get('description'):
+                filtered_candidates.append(img)
         
-        # Filtres de qualité
-        quality_filtered = apply_quality_filters(geo_filtered)
-        logger.info(f"   Quality filter: {len(geo_filtered)} → {len(quality_filtered)}")
+        logger.info(f"   Basic filter: {len(all_candidates)} → {len(filtered_candidates)}")
         
-        if quality_filtered:
+        if filtered_candidates:
             self.stats['hard_filters_boost'] += 1
-            filtered_candidates = quality_filtered
         else:
             logger.warning("   ⚠️  All images filtered out, using unfiltered")
             filtered_candidates = all_candidates
