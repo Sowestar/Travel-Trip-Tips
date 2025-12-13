@@ -480,22 +480,23 @@ const LoadingScreen = ({
       }}
       data-testid="loading-screen-visible"
     >
-      {/* Carousel background layer - TOUJOURS visible (z-0) - Couverture complète sans fond visible */}
+      {/* Carousel background layer - Visible SEULEMENT après la vidéo (z-0) */}
       <div 
         className="absolute inset-0 z-0 overflow-hidden"
         style={{
-          opacity: 1, // Toujours à 100% d'opacité
+          opacity: loadingState === 'carousel' ? 1 : 0, // Visible seulement après la vidéo
           pointerEvents: 'none',
-          backgroundColor: '#000' // Fond de secours si image ne charge pas (très rare avec Unsplash)
+          backgroundColor: '#000',
+          transition: 'opacity 0.8s ease'
         }}
       >
-        {/* Image actuelle - TOUJOURS visible, même sous la vidéo */}
+        {/* Image actuelle */}
         <div 
           className={`absolute inset-0 bg-cover bg-center ${carouselEffect}`}
           style={{
             backgroundImage: currentImage.url ? `url(${currentImage.url})` : 'none',
             transform: 'scale(1.1)',
-            opacity: isTransitioning ? 0 : 1, // Visible sauf pendant transition
+            opacity: isTransitioning ? 0 : 1,
             transition: 'opacity 0.8s ease-in-out',
           }}
         />
