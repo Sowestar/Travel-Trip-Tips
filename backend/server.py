@@ -38,6 +38,7 @@ from activity_image_pipeline import get_validated_activity_images, get_single_va
 from strict_image_validator import strict_validate_image
 from vision_validator_strict import validate_image_with_vision
 from ultimate_image_orchestrator import get_ultimate_activity_image
+from image_relevance_engine import ImageRelevanceEngine
 
 # Google Sheets Analytics imports
 import gspread
