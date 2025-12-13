@@ -139,12 +139,56 @@ const LoadingScreen = ({
     }, 50);
   }, [destination]);
   
-  // Préchargement carrousel avec images SPÉCIFIQUES de la destination
+  // Préchargement carrousel avec images GARANTIES (toujours visibles)
   useEffect(() => {
     const continent = detectContinent(destination);
     const destinationName = destination.split(',')[0].trim();
     
-    // Fonction pour charger les images de l'API backend
+    // 🎯 ÉTAPE 1: Set IMMÉDIATEMENT des images de fallback (garanties de fonctionner)
+    const guaranteedFallbackImages = [
+      {
+        url: `https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80&auto=format`,
+        description: 'Travel destination',
+        title: 'Beautiful travel destination',
+        color: '#1a1a2e'
+      },
+      {
+        url: `https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920&q=80&auto=format`,
+        description: 'Scenic landscape',
+        title: 'Scenic travel view',
+        color: '#2c3e50'
+      },
+      {
+        url: `https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920&q=80&auto=format`,
+        description: 'Mountain travel',
+        title: 'Mountain adventure',
+        color: '#34495e'
+      },
+      {
+        url: `https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1920&q=80&auto=format`,
+        description: 'Eiffel Tower',
+        title: 'Paris landmark',
+        color: '#7f8c8d'
+      },
+      {
+        url: `https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=80&auto=format`,
+        description: 'Beach destination',
+        title: 'Tropical paradise',
+        color: '#16a085'
+      },
+      {
+        url: `https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=1920&q=80&auto=format`,
+        description: 'City exploration',
+        title: 'Urban adventure',
+        color: '#2980b9'
+      }
+    ];
+    
+    // Set IMMÉDIATEMENT les images de fallback pour éviter l'écran noir
+    console.log(`✅ Setting ${guaranteedFallbackImages.length} guaranteed fallback images IMMEDIATELY`);
+    setCarouselImages(guaranteedFallbackImages);
+    
+    // 🎯 ÉTAPE 2: Essayer de charger de meilleures images depuis l'API (en arrière-plan)
     const loadDestinationImages = async () => {
       try {
         // Essayer de récupérer le carousel spécifique du pays
@@ -160,7 +204,7 @@ const LoadingScreen = ({
           }
         }
       } catch (error) {
-        console.warn('⚠️ Could not load country carousel:', error);
+        console.warn(`⚠️ Error loading country carousel: ${error.message}`);
       }
       
       // Fallback : Images Unsplash de haute qualité, GARANTIES
