@@ -440,9 +440,8 @@ from enhanced_image_search import EnhancedImageSearch
 ROOT_DIR = Path(__file__).parent
 
 # MongoDB connection
-mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ.get('DB_NAME', 'travel_app')]
+client = AsyncIOMotorClient(MONGO_URL)
+db = client[DB_NAME]
 
 # ======================================
 # Country Photo Cache - Système auto-alimenté
