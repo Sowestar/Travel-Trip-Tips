@@ -19,7 +19,7 @@ from urllib.parse import quote
 import json
 
 # Configuration APIs
-UNSPLASH_ACCESS_KEY = os.getenv('UNSPLASH_ACCESS_KEY', '')
+UNSPLASH_ACCESS_KEY = os.getenv('UNSPLASH_API_KEY', '') or os.getenv('UNSPLASH_ACCESS_KEY', '')
 PEXELS_API_KEY = os.getenv('PEXELS_API_KEY', '')
 GROQ_API_KEY = os.getenv('GROQ_API_KEY', '')
 EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY', '')
