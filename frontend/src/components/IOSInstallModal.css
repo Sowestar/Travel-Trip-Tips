@@ -205,6 +205,19 @@
   }
 }
 
+/* Safari-specific fixes */
+@supports (-webkit-touch-callout: none) {
+  /* Ce bloc s'applique uniquement sur Safari */
+  .ios-install-step {
+    -webkit-transform: translateZ(0);  /* Force le rendu GPU */
+    transform: translateZ(0);
+  }
+  
+  .ios-install-step p {
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
 /* Mobile responsive */
 @media (max-width: 480px) {
   .ios-install-modal {
@@ -218,14 +231,17 @@
 
   .ios-install-step {
     padding: 12px;
+    min-height: 50px;
   }
 
   .ios-install-step-icon {
     font-size: 28px;
     margin-right: 12px;
+    width: 36px;
   }
 
   .ios-install-step p {
-    font-size: 14px;
+    font-size: 14px !important;
+    color: #333 !important;
   }
 }
