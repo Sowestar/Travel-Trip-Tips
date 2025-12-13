@@ -10,10 +10,14 @@ Fonctionnalités :
 - Fallback géographique (ville → pays → continent → thème)
 """
 
-from dotenv import load_dotenv
-load_dotenv()  # Charger .env en premier
+# 🔥 IMPORTANT: Importer config EN PREMIER pour charger les clés API
+from config import (
+    UNSPLASH_API_KEY,
+    PEXELS_API_KEY,
+    GROQ_API_KEY,
+    EMERGENT_LLM_KEY
+)
 
-import os
 import asyncio
 import aiohttp
 from typing import List, Dict, Optional, Tuple
@@ -25,11 +29,8 @@ import logging
 # Configure logger
 logger = logging.getLogger(__name__)
 
-# Configuration APIs
-UNSPLASH_ACCESS_KEY = os.getenv('UNSPLASH_API_KEY', '') or os.getenv('UNSPLASH_ACCESS_KEY', '')
-PEXELS_API_KEY = os.getenv('PEXELS_API_KEY', '')
-GROQ_API_KEY = os.getenv('GROQ_API_KEY', '')
-EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY', '')
+# Utiliser les clés depuis config
+UNSPLASH_ACCESS_KEY = UNSPLASH_API_KEY
 
 # Log des clés chargées (masquées)
 logger.info(f"🔑 API Keys loaded: UNSPLASH={'✅' if UNSPLASH_ACCESS_KEY else '❌'}, PEXELS={'✅' if PEXELS_API_KEY else '❌'}")
