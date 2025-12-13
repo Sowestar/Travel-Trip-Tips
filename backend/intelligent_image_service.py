@@ -10,6 +10,9 @@ Fonctionnalités :
 - Fallback géographique (ville → pays → continent → thème)
 """
 
+from dotenv import load_dotenv
+load_dotenv()  # Charger .env en premier
+
 import os
 import asyncio
 import aiohttp
