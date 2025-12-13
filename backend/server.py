@@ -51,6 +51,7 @@ from strict_image_validator import strict_validate_image
 from vision_validator_strict import validate_image_with_vision
 from ultimate_image_orchestrator import get_ultimate_activity_image
 from image_relevance_engine import ImageRelevanceEngine
+from ultimate_image_relevance_system import get_ultimate_activity_image, get_system_stats
 
 # Google Sheets Analytics imports
 import gspread
