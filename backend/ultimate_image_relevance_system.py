@@ -29,8 +29,8 @@ from intelligent_image_service import (
     llm_guided_selection
 )
 from vision_ai_validator import validate_activity_image_with_vision
-from cloudinary_golden_set import get_golden_image, add_to_golden_set
-from image_hard_filters import apply_geographic_filter, apply_quality_filters
+# from cloudinary_golden_set import get_golden_image, add_to_golden_set  # TODO: Implement
+# from image_hard_filters import apply_geographic_filter, apply_quality_filters  # TODO: Implement
 from landmark_aliases import find_landmark_match, get_all_keywords_for_landmark
 
 logger = logging.getLogger(__name__)
