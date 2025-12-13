@@ -476,7 +476,7 @@ const LoadingScreen = ({
         }
       };
     }
-  }, [loadingState, carouselImages.length]);
+  }, [carouselImages.length]); // Enlevé loadingState pour démarrer immédiatement
   
   // Détection activités prêtes (via progress)
   useEffect(() => {
