@@ -5657,7 +5657,17 @@ Generate {activities_needed} additional DIVERSE activities for {request.destinat
                             else:
                                 image_url = f"https://source.unsplash.com/800x600/?{city_name},{title}&sig={len(activities)}"
                         else:
-                            image_url = f"https://source.unsplash.com/800x600/?{city_name},{title}&sig={len(activities)}"
+                            # Utiliser le moteur de pertinence au lieu d'URL générique
+                            image_result = await ImageRelevanceEngine.select_best_image(
+                                title=title,
+                                description=activity_data.get('description', ''),
+                                city=city_name,
+                                country=country_name,
+                                category=activity_data.get('category', 'culture'),
+                                tags=[],
+                                diversity_index=len(activities)
+                            )
+                            image_url = image_result.get('url', f"https://source.unsplash.com/800x600/?{city_name},travel")
                     
                     activity = Activity(
                         title=title,
