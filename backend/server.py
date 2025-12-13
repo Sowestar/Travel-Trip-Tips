@@ -1,6 +1,15 @@
-# IMPORTANT: Charger .env EN PREMIER avant tous les autres imports
-from dotenv import load_dotenv
-load_dotenv()
+# 🔥 IMPORTANT: Importer config EN PREMIER pour charger les variables d'environnement
+# Ce module charge dotenv() et expose toutes les clés API
+from config import (
+    MONGO_URL,
+    DB_NAME,
+    GOOGLE_CLOUD_API_KEY,
+    EMERGENT_LLM_KEY,
+    STRIPE_API_KEY,
+    GOOGLE_SHEETS_ID,
+    GOOGLE_SERVICE_ACCOUNT_JSON,
+    ENVIRONMENT
+)
 
 from fastapi import FastAPI, APIRouter, HTTPException, BackgroundTasks, Depends, Response, Request
 from fastapi.responses import JSONResponse, StreamingResponse
