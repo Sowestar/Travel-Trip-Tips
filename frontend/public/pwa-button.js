@@ -272,34 +272,63 @@
       attributeFilter: ['lang']
     });
     
-    // Écouter aussi les changements dans localStorage
+    // ROBUSTE: Écouter les changements de langue de TOUTES les manières possibles
+    
+    // 1. Écouter les changements dans localStorage (même fenêtre)
+    const checkLanguage = function() {
+      const currentLang = localStorage.getItem('i18nextLng') || 'fr';
+      const currentLangCode = currentLang.split('-')[0].toLowerCase();
+      const currentButtonText = button.textContent.trim();
+      const expectedText = (translations[currentLangCode] || translations.fr).install;
+      
+      if (currentButtonText !== expectedText) {
+        console.log('🔄 Language mismatch detected:', currentLangCode, 'Expected:', expectedText, 'Got:', currentButtonText);
+        updateLanguage();
+        return true;
+      }
+      return false;
+    };
+    
+    // 2. MutationObserver sur localStorage via attribut HTML
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.type === 'attributes' && mutation.attributeName === 'lang') {
+          console.log('🔄 HTML lang attribute changed');
+          updateLanguage();
+        }
+      });
+    });
+    
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
+    
+    // 3. Écouter les événements storage (autres onglets)
     window.addEventListener('storage', function(e) {
       if (e.key === 'i18nextLng') {
-        console.log('🔄 localStorage i18nextLng changed');
+        console.log('🔄 localStorage i18nextLng changed (storage event)');
         updateLanguage();
       }
     });
     
-    // NOUVEAU: Écouter un événement custom depuis React
+    // 4. Écouter un événement custom depuis React
     window.addEventListener('languageChanged', function(e) {
       console.log('🔄 Custom languageChanged event received:', e.detail);
       updateLanguage();
     });
     
-    // Vérifier périodiquement les changements (fallback robuste)
-    let lastKnownLang = localStorage.getItem('i18nextLng') || 'fr';
-    setInterval(function() {
-      const currentLang = localStorage.getItem('i18nextLng') || 'fr';
-      const currentButtonText = button.innerHTML;
-      const expectedText = (translations[currentLang.split('-')[0]] || translations.fr).install;
-      
-      // Vérifier si la langue a changé OU si le bouton ne correspond pas
-      if (currentLang !== lastKnownLang || currentButtonText !== expectedText) {
-        console.log('🔄 Periodic check detected language change from', lastKnownLang, 'to', currentLang);
-        lastKnownLang = currentLang;
-        updateLanguage();
+    // 5. Polling agressif les 3 premières secondes, puis plus lent
+    let checkCount = 0;
+    const fastPolling = setInterval(function() {
+      checkLanguage();
+      checkCount++;
+      if (checkCount >= 30) { // 30 checks * 100ms = 3 secondes
+        clearInterval(fastPolling);
+        // Passer au polling lent
+        setInterval(checkLanguage, 2000); // Vérifier toutes les 2 secondes
       }
-    }, 1000); // Vérifier chaque seconde pour une réactivité rapide
+    }, 100); // Vérifier toutes les 100ms pendant 3 secondes
     
     // Fonction pour reconstruire le modal avec la nouvelle langue
     function rebuildModal(t) {
