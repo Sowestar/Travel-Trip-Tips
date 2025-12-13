@@ -242,62 +242,12 @@ const LoadingScreen = ({
         }
       ];
       
-      console.log(`✅ Using guaranteed fallback images (${fallbackImages.length} photos)`);
-      setCarouselImages(fallbackImages);
+      console.log(`✅ Using secondary fallback images if API fails`);
+      // Ne pas set ici car déjà set au début (guaranteedFallbackImages)
     };
     
+    // Lancer le chargement (en arrière-plan, non-bloquant)
     loadDestinationImages();
-    
-    const loadCarousel = async () => {
-      try {
-        const API = process.env.REACT_APP_BACKEND_URL || '';
-        
-        // 🆕 Extraire le pays depuis la destination (ex: "Nantes, France" → "France")
-        const parts = destination.split(',');
-        const countryName = parts[1]?.trim() || parts[0]?.trim();
-        
-        if (!countryName) {
-          console.warn('⚠️ Impossible d\'extraire le pays de:', destination);
-          return;
-        }
-        
-        console.log(`🌍 Chargement carrousel pour pays: ${countryName}`);
-        
-        // Appeler le nouveau endpoint de carrousel par pays
-        const response = await fetch(
-          `${API}/api/country-carousel/${encodeURIComponent(countryName)}`,
-          { timeout: 10000 }
-        );
-        
-        if (response.ok) {
-          const data = await response.json();
-          if (data.images && data.images.length > 0) {
-            console.log(`✅ Carrousel pays chargé: ${data.images.length} images pour ${data.country}`);
-            
-            // Convertir le format du carrousel pays vers le format attendu
-            const formattedImages = data.images.map(img => ({
-              url: img.url,
-              color: '#1a1a2e',
-              description: img.title,
-              title: img.title,
-              category: img.category
-            }));
-            
-            setCarouselImages(formattedImages);
-          } else {
-            console.warn('⚠️ Aucune image dans le carrousel pays');
-          }
-        } else {
-          console.warn(`⚠️ Carrousel pays non trouvé pour: ${countryName} (${response.status})`);
-          // Garder l'image par défaut
-        }
-      } catch (error) {
-        console.warn('⚠️ Erreur préchargement carrousel:', error);
-        // Garder l'image par défaut
-      }
-    };
-    
-    loadCarousel();
   }, [destination]);
   
   // Gestion événements vidéo - forcer le démarrage immédiat
