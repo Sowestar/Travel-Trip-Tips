@@ -1,0 +1,187 @@
+/**
+ * Bouton PWA en pur JavaScript (sans React)
+ * S'ajoute automatiquement au DOM au chargement de la page
+ */
+
+(function() {
+  'use strict';
+  
+  console.log('🔧 PWA Button Script loaded');
+  
+  // Attendre que le DOM soit chargé
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  
+  function init() {
+    console.log('🚀 PWA Button init');
+    
+    // Détecter iOS Safari
+    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+    
+    console.log('📱 Device detection:', { isIOS, isSafari });
+    
+    // Créer le bouton
+    const button = document.createElement('button');
+    button.id = 'pwa-install-btn-pure';
+    button.innerHTML = '📱 Installer TTT';
+    button.style.cssText = `
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999999;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    `;
+    
+    // Créer le modal
+    const modal = document.createElement('div');
+    modal.id = 'pwa-modal-pure';
+    modal.style.cssText = `
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 9999999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    `;
+    
+    modal.innerHTML = `
+      <div style="
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        max-width: 400px;
+        width: 100%;
+        position: relative;
+      ">
+        <button id="pwa-close-btn" style="
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          background: none;
+          border: none;
+          font-size: 24px;
+          cursor: pointer;
+          padding: 4px 8px;
+          color: #666;
+        ">✕</button>
+        
+        <div style="text-align: center; margin-bottom: 24px;">
+          <div style="font-size: 48px; margin-bottom: 12px;">📱</div>
+          <h2 style="font-size: 24px; font-weight: 600; color: #2C3E50; margin: 0 0 8px 0;">
+            Installer TTT
+          </h2>
+          <p style="font-size: 14px; color: #666; margin: 0;">
+            Ajoutez TTT à votre écran d'accueil
+          </p>
+        </div>
+        
+        <div style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          padding: 12px 16px;
+          background: linear-gradient(135deg, #006EE6 0%, #0055CC 100%);
+          border-radius: 10px;
+          margin-bottom: 24px;
+        ">
+          <span style="color: white; font-size: 15px; font-weight: 600;">
+            ⚠️ Fonctionne uniquement avec Safari
+          </span>
+        </div>
+        
+        <div style="margin-bottom: 24px;">
+          <div style="
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 12px;
+          ">
+            <div style="font-size: 32px; margin-right: 16px; flex-shrink: 0;">⬆️</div>
+            <p style="font-size: 16px; color: #333; margin: 0; line-height: 1.5; font-weight: 500;">
+              1. Appuyez sur le bouton <strong>Partager</strong>
+            </p>
+          </div>
+          
+          <div style="text-align: center; font-size: 24px; color: #3498db; margin: 8px 0;">↓</div>
+          
+          <div style="
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+          ">
+            <div style="font-size: 32px; margin-right: 16px; flex-shrink: 0;">➕</div>
+            <p style="font-size: 16px; color: #333; margin: 0; line-height: 1.5; font-weight: 500;">
+              2. Choisissez : <strong>Ajouter à l'écran d'accueil</strong>
+            </p>
+          </div>
+        </div>
+        
+        <div style="text-align: center;">
+          <button id="pwa-close-btn-2" style="
+            background: #2C3E50;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+          ">Fermer</button>
+        </div>
+      </div>
+    `;
+    
+    // Ajouter au DOM
+    document.body.appendChild(button);
+    document.body.appendChild(modal);
+    
+    console.log('✅ PWA Button added to DOM');
+    
+    // Event listeners
+    button.addEventListener('click', function() {
+      console.log('🔘 PWA Button clicked');
+      modal.style.display = 'flex';
+    });
+    
+    document.getElementById('pwa-close-btn').addEventListener('click', function() {
+      console.log('🔴 Modal closed');
+      modal.style.display = 'none';
+    });
+    
+    document.getElementById('pwa-close-btn-2').addEventListener('click', function() {
+      console.log('🔴 Modal closed (button 2)');
+      modal.style.display = 'none';
+    });
+    
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        console.log('🔴 Modal closed (click outside)');
+        modal.style.display = 'none';
+      }
+    });
+  }
+})();
