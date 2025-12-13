@@ -12,7 +12,7 @@ import logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-BACKEND_URL = "https://travelfix-images.preview.emergentagent.com/api"
+BACKEND_URL = "https://travelsnap-ai.preview.emergentagent.com/api"
 
 async def debug_rome_test():
     """Test de debug pour Rome"""

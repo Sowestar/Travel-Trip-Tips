@@ -18,7 +18,7 @@ def comprehensive_performance_test():
     print("5. Cache-busting and Unsplash image verification")
     print("=" * 80)
     
-    base_url = "https://travelfix-images.preview.emergentagent.com"
+    base_url = "https://travelsnap-ai.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     results = {

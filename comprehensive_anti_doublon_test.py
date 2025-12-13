@@ -14,7 +14,7 @@ from pymongo import MongoClient
 
 class ComprehensiveAntiDoublonTester:
     def __init__(self):
-        self.base_url = "https://travelfix-images.preview.emergentagent.com"
+        self.base_url = "https://travelsnap-ai.preview.emergentagent.com"
         self.api_url = f"{self.base_url}/api"
         self.token = "TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh"
         self.tests_run = 0

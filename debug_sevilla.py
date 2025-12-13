@@ -4,7 +4,7 @@ import json
 
 def debug_sevilla():
     """Debug Sevilla mapping"""
-    base_url = "https://travelfix-images.preview.emergentagent.com"
+    base_url = "https://travelsnap-ai.preview.emergentagent.com"
     api_url = f"{base_url}/api"
     
     # Test both Seville and Sevilla
