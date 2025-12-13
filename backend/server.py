@@ -4567,44 +4567,37 @@ JSON format:
                             'confidence': image_result['confidence_total']
                         }
                 
-                # 4️⃣ FALLBACK INTELLIGENT : Pipeline avec prompt strict (si multi-engine désactivé)
-                if not multi_image_engine:
-                    logging.info(f"   🎯 Fallback: Intelligent pipeline with LLM...")
-                    
-                    city_parts = request.destination.split(",")
-                    city_name = city_parts[0].strip()
-                    country_name = city_parts[1].strip() if len(city_parts) > 1 else ""
-                    
-                    intelligent_result = await search_best_image(
-                        title=title,
-                        city=city_name,
-                        country=country_name,
-                        tags=[activity_data.get('category', 'general')]
-                    )
-                    
-                    if intelligent_result and intelligent_result.get('bestImage'):
-                        return {
-                            'index': i,
-                            'activity_data': activity_data,
-                            'image_task': intelligent_result['bestImage'],
-                            'distance': distance,
-                            'needs_cloudinary_upload': True,
-                            'from_intelligent_fallback': True
-                        }
-                
-                # 5️⃣ DERNIER RECOURS : Pipeline intelligent (même système partout)
-                logging.info(f"   ⚠️ Last resort: Intelligent pipeline...")
+                # 4️⃣ ULTIMATE IMAGE ORCHESTRATOR : Tous les systèmes (Golden Set, Vision AI, etc.)
+                logging.info(f"   🎯 ULTIMATE IMAGE ORCHESTRATOR activated...")
                 
                 city_parts = request.destination.split(",")
                 city_name = city_parts[0].strip()
                 country_name = city_parts[1].strip() if len(city_parts) > 1 else ""
                 
-                intelligent_result = await search_best_image(
-                    title=title,
+                ultimate_result = await get_ultimate_activity_image(
+                    activity_title=title,
                     city=city_name,
                     country=country_name,
-                    tags=[activity_data.get('category', 'general')]
+                    activity_category=activity_data.get('category', 'general'),
+                    diversity_index=i  # Pour diversité des images
                 )
+                
+                if ultimate_result and ultimate_result.get('url'):
+                    logging.info(f"   ✅ ULTIMATE result: {ultimate_result.get('validation_method')} (score: {ultimate_result.get('quality_score')})")
+                    return {
+                        'index': i,
+                        'activity_data': activity_data,
+                        'image_task': ultimate_result['url'],
+                        'distance': distance,
+                        'needs_cloudinary_upload': ultimate_result.get('source') != 'golden_set',  # Pas besoin de cache si Golden Set
+                        'from_ultimate_orchestrator': True,
+                        'validation_method': ultimate_result.get('validation_method'),
+                        'quality_score': ultimate_result.get('quality_score')
+                    }
+                
+                # 5️⃣ DERNIER RECOURS ABSOLU : Fallback Unsplash générique
+                logging.info(f"   ⚠️ Absolute last resort: Generic Unsplash fallback...")
+                fallback_url = f"https://source.unsplash.com/1920x1080/?{city_name},travel,landmark"
                 
                 if intelligent_result and intelligent_result.get('bestImage'):
                     return {
