@@ -6035,18 +6035,8 @@ JSON format:
                                 else:
                                     # Ne devrait jamais arriver car le moteur retourne toujours une image
                                     logging.warning(f"   ⚠️ No image from engine (unexpected): {title[:40]}")
-                                        
-                                        # ☁️ Upload vers Cloudinary
-                                        try:
-                                            cloudinary_url = cloudinary_service.upload_from_url(
-                                                original_url,
-                                                title,
-                                                request.destination
-                                            )
-                                            image_url = cloudinary_url
-                                        except Exception as e:
-                                            logging.error(f"   ⚠️ Cloudinary failed: {e}")
-                                            image_url = original_url
+                                    # Utiliser image générique en dernier recours
+                                    image_url = f"https://source.unsplash.com/800x600/?{city_name},travel"
                                         
                                         await image_cache.set(title, request.destination, image_url)
                                     else:
