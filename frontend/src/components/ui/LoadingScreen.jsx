@@ -518,13 +518,14 @@ const LoadingScreen = ({
         <div className="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
       </div>
       
-      {/* Video layer - PAR-DESSUS le carrousel (z-10) - Apparaît en fondu puis disparaît */}
+      {/* Video layer - PAR-DESSUS le carrousel (z-10) - Visible immédiatement puis disparaît */}
       <div 
         className="absolute inset-0 z-10"
         style={{
-          opacity: loadingState === 'video' && videoReady ? 1 : 0,
+          opacity: loadingState === 'video' ? 1 : 0,
           transition: 'opacity 0.8s ease',
-          pointerEvents: 'none'
+          pointerEvents: 'none',
+          backgroundColor: '#000'  // Fond noir sous la vidéo pour éviter transparence
         }}
       >
         {videoUrl && (
