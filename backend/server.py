@@ -6009,48 +6009,45 @@ JSON format:
                             if multi_image_engine:
                                 logging.info(f"   🚀 Using MULTI-IMAGE ENGINE for: {title[:40]}")
                                 
-                                image_result = await multi_image_engine.search_best_image(
+                                # Utiliser le moteur de pertinence centralisé
+                                image_result = await ImageRelevanceEngine.select_best_image(
+                                    title=title,
+                                    description=activity_data.get('description', ''),
                                     city=city_name,
                                     country=country_name,
-                                    activity_title=title,
-                                    activity_category=activity_data.get('category', 'general'),
+                                    category=activity_data.get('category', 'general'),
+                                    tags=[],
                                     diversity_index=i
                                 )
                                 
-                                if image_result and image_result.get('image_url'):
-                                    original_url = image_result['image_url']
-                                    logging.info(f"   ✅ FROM {image_result['api_used'].upper()}: {title[:40]}")
+                                if image_result and image_result.get('url'):
+                                    original_url = image_result['url']
+                                    logging.info(f"   ✅ FROM IMAGE RELEVANCE ENGINE: {title[:40]} (score: {image_result.get('relevance_score')})")
                                     
-                                    # ☁️ Upload SYNCHRONE vers Cloudinary
-                                    try:
-                                        logging.info(f"   ☁️ Uploading to Cloudinary...")
-                                        cloudinary_url = cloudinary_service.upload_from_url(
-                                            original_url,
-                                            title,
-                                            request.destination
-                                        )
-                                        image_url = cloudinary_url
-                                        logging.info(f"   ✅ CLOUDINARY upload success")
-                                    except Exception as e:
-                                        logging.error(f"   ⚠️ Cloudinary failed: {e}, using original URL")
+                                    # ☁️ Upload SYNCHRONE vers Cloudinary (sauf si image par défaut)
+                                    if not image_result.get('is_default', False):
+                                        try:
+                                            logging.info(f"   ☁️ Uploading to Cloudinary...")
+                                            cloudinary_url = cloudinary_service.upload_from_url(
+                                                original_url,
+                                                title,
+                                                request.destination
+                                            )
+                                            image_url = cloudinary_url
+                                            logging.info(f"   ✅ CLOUDINARY upload success")
+                                        except Exception as e:
+                                            logging.error(f"   ⚠️ Cloudinary failed: {e}, using original URL")
+                                            image_url = original_url
+                                    else:
+                                        # Image par défaut, pas besoin de upload Cloudinary
                                         image_url = original_url
+                                        logging.info(f"   ℹ️ Using default image, skipping Cloudinary upload")
                                     
                                     # Cache the final URL (Cloudinary or original)
                                     await image_cache.set(title, request.destination, image_url)
                                 else:
-                                    # 4️⃣ Fallback intelligent avec prompt strict
-                                    logging.info(f"   🎯 Fallback to intelligent pipeline: {title[:40]}")
-                                    
-                                    intelligent_result = await search_best_image(
-                                        title=title,
-                                        city=city_name,
-                                        country=country_name,
-                                        tags=[activity_data.get('category', 'general')]
-                                    )
-                                    
-                                    if intelligent_result and intelligent_result.get('bestImage'):
-                                        original_url = intelligent_result['bestImage']
-                                        logging.info(f"   ✅ FROM INTELLIGENT PIPELINE: {title[:40]}")
+                                    # Ne devrait jamais arriver car le moteur retourne toujours une image
+                                    logging.warning(f"   ⚠️ No image from engine (unexpected): {title[:40]}")
                                         
                                         # ☁️ Upload vers Cloudinary
                                         try:
