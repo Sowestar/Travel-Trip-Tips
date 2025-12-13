@@ -1721,7 +1721,13 @@ const LanguageSelector = () => {
     <div className="language-selector">
       <select 
         value={i18n.language} 
-        onChange={(e) => i18n.changeLanguage(e.target.value)}
+        onChange={(e) => {
+          const newLang = e.target.value;
+          i18n.changeLanguage(newLang);
+          // Dispatch événement pour le script PWA vanilla JS
+          window.dispatchEvent(new CustomEvent('languageChanged', { detail: { language: newLang } }));
+          console.log('🌐 Language changed to:', newLang);
+        }}
         className="language-dropdown"
       >
         {languages.map(lang => (
