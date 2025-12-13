@@ -468,8 +468,8 @@ class GoogleSheetsAnalytics:
                 logging.warning("GOOGLE_SHEETS_ID not set, analytics disabled")
                 return
             
-            # Load service account credentials from environment variable
-            service_account_json = os.environ.get('GOOGLE_SERVICE_ACCOUNT_JSON')
+            # Load service account credentials from config
+            service_account_json = GOOGLE_SERVICE_ACCOUNT_JSON
             
             if not service_account_json:
                 logging.warning("GOOGLE_SERVICE_ACCOUNT_JSON not set, analytics disabled")
