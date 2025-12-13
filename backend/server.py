@@ -4540,34 +4540,9 @@ JSON format:
                 except Exception as e:
                     logging.error(f"   ❌ Monument matching error: {e}")
                 
-                # 3️⃣ PAS DANS CLOUDINARY NI CACHE NI MONUMENT DB : Utiliser le MULTI-IMAGE ENGINE
-                if multi_image_engine:
-                    logging.info(f"   🚀 Using MULTI-IMAGE ENGINE (Unsplash+Pexels+Wikimedia) - diversity_index={i}...")
-                    
-                    # Recherche intelligente multi-API avec index de diversité
-                    image_result = await multi_image_engine.search_best_image(
-                        city=city_name,
-                        country=country_name,
-                        activity_title=title,
-                        activity_category=activity_data.get('category', 'general'),
-                        diversity_index=i  # NOUVEAU: garantit la diversité
-                    )
-                    
-                    if image_result and image_result.get('image_url'):
-                        logging.info(f"   ✅ FROM {image_result['api_used'].upper()}: "
-                                   f"{title[:40]} (confidence: {image_result['confidence_total']}%)")
-                        
-                        return {
-                            'index': i,
-                            'activity_data': activity_data,
-                            'image_task': image_result['image_url'],
-                            'distance': distance,
-                            'needs_cloudinary_upload': True,
-                            'from_multi_engine': True,
-                            'api_used': image_result['api_used'],
-                            'confidence': image_result['confidence_total']
-                        }
-                
+                # 3️⃣ PAS DANS CLOUDINARY NI CACHE NI MONUMENT DB : Passage direct au moteur centralisé
+                # (Section multi-image-engine supprimée - tout passe par IMAGE RELEVANCE ENGINE)
+                logging.info(f"   → Passage direct au IMAGE RELEVANCE ENGINE...")
                 # 4️⃣ IMAGE RELEVANCE ENGINE : SEULE porte d'entrée centralisée
                 logging.info(f"   🎯 IMAGE RELEVANCE ENGINE activated (centralized)...")
                 
