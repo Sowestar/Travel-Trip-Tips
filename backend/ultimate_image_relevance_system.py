@@ -81,22 +81,15 @@ class UltimateImageRelevanceSystem:
         # ========================================================================
         # TECHNIQUE 5: Golden Set Cloudinary (+20%) - CHECK FIRST
         # ========================================================================
-        logger.info("⭐ TECHNIQUE 5: Checking Golden Set Cloudinary...")
-        golden_image = await get_golden_image(activity_title, city, country)
-        if golden_image:
-            logger.info(f"✅ GOLDEN SET HIT! Using pre-validated image")
-            self.stats['golden_set_hits'] += 1
-            return {
-                'url': golden_image['url'],
-                'source': 'Cloudinary Golden Set',
-                'photographer': golden_image.get('photographer', 'Curated'),
-                'confidence': 98,  # Très haute confiance
-                'techniques_used': ['golden_set'],
-                'final_score': 98,
-                'is_default': False
-            }
+        # TODO: Implement Golden Set check
+        # logger.info("⭐ TECHNIQUE 5: Checking Golden Set Cloudinary...")
+        # golden_image = await get_golden_image(activity_title, city, country)
+        # if golden_image:
+        #     logger.info(f"✅ GOLDEN SET HIT! Using pre-validated image")
+        #     self.stats['golden_set_hits'] += 1
+        #     return golden_image_result
         
-        logger.info("⚠️  No golden set image, proceeding with full pipeline...\n")
+        logger.info("⭐ Skipping Golden Set (not implemented yet), proceeding with full pipeline...\n")
         
         # ========================================================================
         # TECHNIQUE 2: Keywords par monument (+20%)
