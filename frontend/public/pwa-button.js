@@ -71,14 +71,14 @@
     const t = translations[langCode] || translations.fr;
     console.log('🌐 Language detected:', langCode);
     
-    // Créer le bouton
+    // Créer le bouton (position en bas à gauche pour éviter conflit avec sélecteur langue)
     const button = document.createElement('button');
     button.id = 'pwa-install-btn-pure';
     button.innerHTML = t.install;
     button.style.cssText = `
       position: fixed;
-      top: 20px;
-      right: 20px;
+      bottom: 80px;
+      left: 20px;
       z-index: 999999;
       padding: 12px 24px;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
