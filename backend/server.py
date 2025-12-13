@@ -5997,24 +5997,22 @@ JSON format:
                             await image_cache.set(title, request.destination, cloudinary_image)
                             logging.info(f"   ☁️ FROM CLOUDINARY: {title[:40]}")
                         else:
-                            # 3️⃣ Try Multi-Image Engine (Unsplash+Pexels+Wikimedia)
+                            # 3️⃣ Try ULTIMATE IMAGE SYSTEM (+100% pertinence)
                             if multi_image_engine:
-                                logging.info(f"   🚀 Using MULTI-IMAGE ENGINE for: {title[:40]}")
+                                logging.info(f"   🎯 Using ULTIMATE IMAGE SYSTEM for: {title[:40]}")
                                 
-                                # Utiliser le moteur de pertinence centralisé
-                                image_result = await ImageRelevanceEngine.select_best_image(
-                                    title=title,
-                                    description=activity_data.get('description', ''),
+                                # 🎯 Système ultime avec 6 techniques combinées
+                                image_result = await get_ultimate_activity_image(
+                                    activity_title=title,
                                     city=city_name,
                                     country=country_name,
-                                    category=activity_data.get('category', 'general'),
-                                    tags=[],
-                                    diversity_index=i
+                                    category=activity_data.get('category', 'tourism'),
+                                    tags=[]
                                 )
                                 
                                 if image_result and image_result.get('url'):
                                     original_url = image_result['url']
-                                    logging.info(f"   ✅ FROM IMAGE RELEVANCE ENGINE: {title[:40]} (score: {image_result.get('relevance_score')})")
+                                    logging.info(f"   🎯 ULTIMATE SYSTEM: {title[:40]} (score: {image_result.get('final_score')}) techniques={image_result.get('techniques_used')}")
                                     
                                     # ☁️ Upload SYNCHRONE vers Cloudinary (sauf si image par défaut)
                                     if not image_result.get('is_default', False):
