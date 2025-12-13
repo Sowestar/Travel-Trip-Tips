@@ -989,14 +989,13 @@ class AuthResponse(BaseModel):
 
 # Initialize services
 llm_chat = LlmChat(
-    api_key=os.environ.get('EMERGENT_LLM_KEY'),
+    api_key=EMERGENT_LLM_KEY,
     session_id="triptease-activities",
     system_message="Tu es un expert en voyage qui génère des activités touristiques personnalisées avec des noms d'activités très spécifiques et détaillés. Réponds UNIQUEMENT en JSON valide, sans texte explicatif."
 ).with_model("openai", "gpt-4o-mini")
 
 # Initialize Stripe
-stripe_api_key = os.environ.get('STRIPE_API_KEY')
-if not stripe_api_key:
+if not STRIPE_API_KEY:
     logging.warning("STRIPE_API_KEY not found in environment variables")
     stripe_checkout = None
 else:
