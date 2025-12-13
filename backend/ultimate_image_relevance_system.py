@@ -290,18 +290,10 @@ class UltimateImageRelevanceSystem:
                 'llm_justification': llm_result['justification']
             }
             
-            # Ajouter au Golden Set si score > 85
-            if final_score >= 85:
-                logger.info("⭐ High score! Adding to Golden Set...")
-                await add_to_golden_set(
-                    activity_title=activity_title,
-                    city=city,
-                    country=country,
-                    image_url=result['url'],
-                    source=result['source'],
-                    photographer=result['photographer'],
-                    quality_score=int(final_score)
-                )
+            # TODO: Ajouter au Golden Set si score > 85
+            # if final_score >= 85:
+            #     logger.info("⭐ High score! Adding to Golden Set...")
+            #     await add_to_golden_set(...)
             
             logger.info(f"\n{'='*80}")
             logger.info(f"🎉 FINAL RESULT: {int(final_score)}% confidence")
