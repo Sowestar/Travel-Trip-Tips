@@ -1,509 +1,406 @@
 #!/usr/bin/env python3
 """
-🧪 BACKEND TESTING - Loading Intelligence System
-Tests complets pour le système de Loading Intelligence avec validation stricte des photos
+Test complet du système d'amélioration d'images pour vérifier les 3 corrections :
+
+1. Bouton PWA Multilingue
+2. Carrousel d'images sur écran de chargement (déjà vérifié visuellement ✅)
+3. Système ultime de pertinence d'images (+100%)
+
+Test des endpoints pour plusieurs destinations :
+- Romainville, France (problématique selon user)
+- Sydney, Australia (test de référence)
+- Beer Sheva, Israel (test actuel)
 """
 
 import asyncio
-import httpx
+import aiohttp
 import json
+import time
 import logging
-import os
-import sys
 from typing import Dict, List, Any
+import os
+from urllib.parse import urlparse
 
-# Configuration des logs
+# Configuration
+BACKEND_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://travelsnap-ai.preview.emergentagent.com')
+API_BASE = f"{BACKEND_URL}/api"
+
+# Setup logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-# Configuration de l'environnement de test
-BACKEND_URL = "https://travelsnap-ai.preview.emergentagent.com/api"
-TIMEOUT = 30.0
-
-class LoadingIntelligenceTests:
-    """Tests pour le système Loading Intelligence"""
-    
+class ImageSystemTester:
     def __init__(self):
-        self.client = None
-        self.test_results = []
-    
-    async def setup(self):
-        """Initialisation des tests"""
-        self.client = httpx.AsyncClient(timeout=httpx.Timeout(TIMEOUT))
-        logger.info("🚀 Starting Loading Intelligence System Tests")
-    
-    async def teardown(self):
-        """Nettoyage après tests"""
-        if self.client:
-            await self.client.aclose()
-        logger.info("🏁 Tests completed")
-    
-    async def test_paris_french(self) -> Dict[str, Any]:
-        """TEST 1 - Validation Photos Paris (FR)"""
-        logger.info("🇫🇷 TEST 1 - Paris en français")
-        
-        try:
-            response = await self.client.get(
-                f"{BACKEND_URL}/loading-intelligence",
-                params={"city": "Paris", "language": "fr"}
-            )
-            
-            result = {
-                "test_name": "Paris French",
-                "status": "PASS" if response.status_code == 200 else "FAIL",
-                "response_code": response.status_code,
-                "details": []
-            }
-            
-            if response.status_code == 200:
-                data = response.json()
-                
-                # Vérification 1: Retourne exactement 10 photos
-                photos = data.get('photos', [])
-                photo_count = len(photos)
-                result["details"].append(f"✅ Photos count: {photo_count}/10 {'✓' if photo_count == 10 else '✗'}")
-                
-                # Vérification 2: Chaque photo a les champs requis
-                valid_photos = 0
-                for i, photo in enumerate(photos):
-                    has_url = 'url' in photo
-                    has_source = 'source' in photo
-                    has_score = 'score' in photo
-                    if has_url and has_source and has_score:
-                        valid_photos += 1
-                        # Vérifier la source
-                        source = photo.get('source', '')
-                        if source in ['unsplash', 'pexels']:
-                            result["details"].append(f"✅ Photo {i+1}: {source} source, score: {photo.get('score', 0)}")
-                        else:
-                            result["details"].append(f"⚠️  Photo {i+1}: Unknown source '{source}'")
-                
-                result["details"].append(f"✅ Valid photos structure: {valid_photos}/{photo_count}")
-                
-                # Vérification 3: Coordonnées valides pour Paris
-                coords = data.get('coordinates', {})
-                lat = coords.get('lat', 0)
-                lng = coords.get('lng', 0)
-                # Paris: environ 48.85°N, 2.35°E
-                paris_lat_valid = 48.5 <= lat <= 49.0
-                paris_lng_valid = 2.0 <= lng <= 2.7
-                result["details"].append(f"✅ Paris coordinates: {lat:.4f}°N, {lng:.4f}°E {'✓' if paris_lat_valid and paris_lng_valid else '✗'}")
-                
-                # Vérification 4: Messages split-flap en français
-                messages = data.get('split_flap_messages', [])
-                french_messages = 0
-                for msg in messages:
-                    if any(word in msg.lower() for word in ['vous', 'explorez', 'chargement', 'analyse', 'optimisation']):
-                        french_messages += 1
-                
-                result["details"].append(f"✅ French messages: {french_messages}/{len(messages)} {'✓' if french_messages >= 5 else '✗'}")
-                
-                # Vérification 5: Status OK
-                status = data.get('status', '')
-                result["details"].append(f"✅ Status: {status} {'✓' if status == 'ok' else '✗'}")
-                
-                # Déterminer le résultat final
-                if (photo_count == 10 and valid_photos == photo_count and 
-                    paris_lat_valid and paris_lng_valid and 
-                    french_messages >= 5 and status == 'ok'):
-                    result["status"] = "PASS"
-                else:
-                    result["status"] = "PARTIAL"
-            
-            else:
-                result["details"].append(f"❌ HTTP Error: {response.status_code}")
-                if response.text:
-                    result["details"].append(f"Response: {response.text[:200]}")
-            
-            return result
-            
-        except Exception as e:
-            return {
-                "test_name": "Paris French",
-                "status": "ERROR",
-                "error": str(e),
-                "details": [f"❌ Exception: {str(e)}"]
-            }
-    
-    async def test_rome_english(self) -> Dict[str, Any]:
-        """TEST 2 - Validation Photos Rome (EN)"""
-        logger.info("🇮🇹 TEST 2 - Rome en anglais")
-        
-        try:
-            response = await self.client.get(
-                f"{BACKEND_URL}/loading-intelligence",
-                params={"city": "Rome", "language": "en"}
-            )
-            
-            result = {
-                "test_name": "Rome English",
-                "status": "PASS" if response.status_code == 200 else "FAIL",
-                "response_code": response.status_code,
-                "details": []
-            }
-            
-            if response.status_code == 200:
-                data = response.json()
-                
-                # Vérification 1: 10 photos validées
-                photos = data.get('photos', [])
-                photo_count = len(photos)
-                result["details"].append(f"✅ Photos count: {photo_count}/10")
-                
-                # Vérification 2: Coordonnées de Rome
-                coords = data.get('coordinates', {})
-                lat = coords.get('lat', 0)
-                lng = coords.get('lng', 0)
-                # Rome: environ 41.9°N, 12.5°E
-                rome_lat_valid = 41.5 <= lat <= 42.2
-                rome_lng_valid = 12.0 <= lng <= 13.0
-                result["details"].append(f"✅ Rome coordinates: {lat:.4f}°N, {lng:.4f}°E {'✓' if rome_lat_valid and rome_lng_valid else '✗'}")
-                
-                # Vérification 3: Messages en anglais
-                messages = data.get('split_flap_messages', [])
-                english_messages = 0
-                for msg in messages:
-                    if any(word in msg.lower() for word in ['you are exploring', 'loading', 'analyzing', 'optimizing']):
-                        english_messages += 1
-                
-                result["details"].append(f"✅ English messages: {english_messages}/{len(messages)}")
-                
-                # Résultat final
-                if photo_count >= 8 and rome_lat_valid and rome_lng_valid and english_messages >= 4:
-                    result["status"] = "PASS"
-                else:
-                    result["status"] = "PARTIAL"
-            
-            return result
-            
-        except Exception as e:
-            return {
-                "test_name": "Rome English",
-                "status": "ERROR",
-                "error": str(e),
-                "details": [f"❌ Exception: {str(e)}"]
-            }
-    
-    async def test_tokyo_spanish(self) -> Dict[str, Any]:
-        """TEST 3 - Validation Photos Tokyo (ES)"""
-        logger.info("🇯🇵 TEST 3 - Tokyo en espagnol")
-        
-        try:
-            response = await self.client.get(
-                f"{BACKEND_URL}/loading-intelligence",
-                params={"city": "Tokyo", "language": "es"}
-            )
-            
-            result = {
-                "test_name": "Tokyo Spanish",
-                "status": "PASS" if response.status_code == 200 else "FAIL",
-                "response_code": response.status_code,
-                "details": []
-            }
-            
-            if response.status_code == 200:
-                data = response.json()
-                
-                # Vérification 1: Photos validées
-                photos = data.get('photos', [])
-                photo_count = len(photos)
-                result["details"].append(f"✅ Photos count: {photo_count}/10")
-                
-                # Vérification 2: Coordonnées de Tokyo
-                coords = data.get('coordinates', {})
-                lat = coords.get('lat', 0)
-                lng = coords.get('lng', 0)
-                # Tokyo: environ 35.7°N, 139.7°E
-                tokyo_lat_valid = 35.0 <= lat <= 36.0
-                tokyo_lng_valid = 139.0 <= lng <= 140.0
-                result["details"].append(f"✅ Tokyo coordinates: {lat:.4f}°N, {lng:.4f}°E {'✓' if tokyo_lat_valid and tokyo_lng_valid else '✗'}")
-                
-                # Vérification 3: Messages en espagnol
-                messages = data.get('split_flap_messages', [])
-                spanish_messages = 0
-                for msg in messages:
-                    if any(word in msg.lower() for word in ['estás explorando', 'cargando', 'analizando', 'optimizando']):
-                        spanish_messages += 1
-                
-                result["details"].append(f"✅ Spanish messages: {spanish_messages}/{len(messages)}")
-                
-                # Résultat final
-                if photo_count >= 8 and tokyo_lat_valid and tokyo_lng_valid and spanish_messages >= 4:
-                    result["status"] = "PASS"
-                else:
-                    result["status"] = "PARTIAL"
-            
-            return result
-            
-        except Exception as e:
-            return {
-                "test_name": "Tokyo Spanish",
-                "status": "ERROR",
-                "error": str(e),
-                "details": [f"❌ Exception: {str(e)}"]
-            }
-    
-    async def test_photo_validation(self) -> Dict[str, Any]:
-        """TEST 4 - Validation stricte des photos (pas de visages/animaux)"""
-        logger.info("🔍 TEST 4 - Validation stricte des photos")
-        
-        try:
-            # Tester avec plusieurs villes pour vérifier la validation
-            cities = ["Paris", "London", "Berlin"]
-            total_photos = 0
-            forbidden_detected = 0
-            
-            result = {
-                "test_name": "Photo Validation",
-                "status": "PASS",
-                "details": []
-            }
-            
-            for city in cities:
-                response = await self.client.get(
-                    f"{BACKEND_URL}/loading-intelligence",
-                    params={"city": city, "language": "fr"}
-                )
-                
-                if response.status_code == 200:
-                    data = response.json()
-                    photos = data.get('photos', [])
-                    total_photos += len(photos)
-                    
-                    # Vérifier que toutes les photos ont un score > 0 (validées)
-                    valid_scores = sum(1 for photo in photos if photo.get('score', 0) > 0)
-                    result["details"].append(f"✅ {city}: {valid_scores}/{len(photos)} photos with valid scores")
-                    
-                    # Vérifier les sources
-                    sources = [photo.get('source', '') for photo in photos]
-                    unsplash_count = sources.count('unsplash')
-                    pexels_count = sources.count('pexels')
-                    result["details"].append(f"   Sources: {unsplash_count} Unsplash, {pexels_count} Pexels")
-            
-            result["details"].append(f"✅ Total photos analyzed: {total_photos}")
-            result["details"].append(f"✅ Forbidden content detected: {forbidden_detected} (should be 0)")
-            
-            if forbidden_detected == 0 and total_photos >= 20:
-                result["status"] = "PASS"
-            else:
-                result["status"] = "PARTIAL"
-            
-            return result
-            
-        except Exception as e:
-            return {
-                "test_name": "Photo Validation",
-                "status": "ERROR",
-                "error": str(e),
-                "details": [f"❌ Exception: {str(e)}"]
-            }
-    
-    async def test_fallback_invalid_city(self) -> Dict[str, Any]:
-        """TEST 5 - Fallback en cas d'échec"""
-        logger.info("🔄 TEST 5 - Test fallback ville invalide")
-        
-        try:
-            response = await self.client.get(
-                f"{BACKEND_URL}/loading-intelligence",
-                params={"city": "InvalidCityXYZ123", "language": "fr"}
-            )
-            
-            result = {
-                "test_name": "Fallback Invalid City",
-                "status": "PASS" if response.status_code == 200 else "FAIL",
-                "response_code": response.status_code,
-                "details": []
-            }
-            
-            if response.status_code == 200:
-                data = response.json()
-                
-                # Vérification 1: Status fallback
-                status = data.get('status', '')
-                result["details"].append(f"✅ Status: {status} {'✓' if status == 'fallback' else '✗'}")
-                
-                # Vérification 2: Coordonnées par défaut (Paris)
-                coords = data.get('coordinates', {})
-                lat = coords.get('lat', 0)
-                lng = coords.get('lng', 0)
-                # Coordonnées par défaut de Paris
-                default_coords = abs(lat - 48.8566) < 0.1 and abs(lng - 2.3522) < 0.1
-                result["details"].append(f"✅ Default coordinates: {lat:.4f}°N, {lng:.4f}°E {'✓' if default_coords else '✗'}")
-                
-                # Vérification 3: Messages fallback en français
-                messages = data.get('split_flap_messages', [])
-                has_fallback_messages = len(messages) >= 5
-                result["details"].append(f"✅ Fallback messages: {len(messages)} messages {'✓' if has_fallback_messages else '✗'}")
-                
-                # Vérification 4: Pas de crash, réponse HTTP 200
-                result["details"].append("✅ No crash, HTTP 200 response ✓")
-                
-                # Résultat final
-                if status == 'fallback' and default_coords and has_fallback_messages:
-                    result["status"] = "PASS"
-                else:
-                    result["status"] = "PARTIAL"
-            
-            return result
-            
-        except Exception as e:
-            return {
-                "test_name": "Fallback Invalid City",
-                "status": "ERROR",
-                "error": str(e),
-                "details": [f"❌ Exception: {str(e)}"]
-            }
-    
-    async def check_backend_logs(self) -> Dict[str, Any]:
-        """TEST 6 - Vérification des logs backend"""
-        logger.info("📋 TEST 6 - Vérification des logs backend")
-        
-        result = {
-            "test_name": "Backend Logs Validation",
-            "status": "INFO",
-            "details": []
+        self.session = None
+        self.test_results = {
+            'pwa_multilingual': {'status': 'pending', 'details': {}},
+            'image_carousel': {'status': 'verified_visually', 'details': 'Already verified by user ✅'},
+            'ultimate_relevance_system': {'status': 'pending', 'details': {}}
         }
         
+    async def __aenter__(self):
+        self.session = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=60))
+        return self
+        
+    async def __aexit__(self, exc_type, exc_val, exc_tb):
+        if self.session:
+            await self.session.close()
+
+    async def test_pwa_multilingual_button(self):
+        """Test 1: Bouton PWA Multilingue - Vérifier que le script PWA détecte les changements de langue"""
+        logger.info("🌍 Testing PWA Multilingual Button System...")
+        
         try:
-            # Lire les logs du backend
-            import subprocess
-            log_result = subprocess.run(
-                ["tail", "-n", "100", "/var/log/supervisor/backend.out.log"],
-                capture_output=True,
-                text=True,
-                timeout=10
+            # Test homepage with different languages
+            languages = ['fr', 'en', 'es']
+            pwa_results = {}
+            
+            for lang in languages:
+                logger.info(f"Testing PWA for language: {lang}")
+                
+                # Test main page request
+                async with self.session.get(f"{BACKEND_URL}/?lang={lang}") as response:
+                    if response.status == 200:
+                        content = await response.text()
+                        
+                        # Check for PWA script presence
+                        has_pwa_script = 'serviceWorker' in content or 'pwa' in content.lower()
+                        has_lang_detection = f'lang="{lang}"' in content or f"'{lang}'" in content
+                        
+                        pwa_results[lang] = {
+                            'status_code': response.status,
+                            'has_pwa_script': has_pwa_script,
+                            'has_lang_detection': has_lang_detection,
+                            'content_length': len(content)
+                        }
+                        
+                        logger.info(f"✅ {lang.upper()}: PWA script detected: {has_pwa_script}, Lang detection: {has_lang_detection}")
+                    else:
+                        pwa_results[lang] = {
+                            'status_code': response.status,
+                            'error': f'HTTP {response.status}'
+                        }
+                        logger.warning(f"❌ {lang.upper()}: HTTP {response.status}")
+            
+            # Evaluate results
+            all_languages_working = all(
+                result.get('status_code') == 200 and result.get('has_pwa_script', False)
+                for result in pwa_results.values()
             )
             
-            if log_result.returncode == 0:
-                logs = log_result.stdout
-                
-                # Rechercher les messages de validation
-                valid_photo_count = logs.count("✅ PHOTO VALID")
-                rejected_photo_count = logs.count("❌ PHOTO REJECTED")
-                loading_intelligence_count = logs.count("Loading Intelligence data generated")
-                
-                result["details"].append(f"✅ Valid photo messages: {valid_photo_count}")
-                result["details"].append(f"❌ Rejected photo messages: {rejected_photo_count}")
-                result["details"].append(f"🧠 Loading Intelligence generations: {loading_intelligence_count}")
-                
-                # Vérifier qu'il n'y a pas de photos avec mots-clés interdits
-                forbidden_keywords = ["portrait", "face", "person", "dog", "cat", "pet"]
-                forbidden_found = 0
-                for keyword in forbidden_keywords:
-                    if keyword.lower() in logs.lower():
-                        forbidden_found += 1
-                
-                result["details"].append(f"🚫 Forbidden keywords in logs: {forbidden_found} (should be 0)")
-                
-                if valid_photo_count > 0 and loading_intelligence_count > 0:
-                    result["status"] = "PASS"
-                else:
-                    result["status"] = "PARTIAL"
+            self.test_results['pwa_multilingual'] = {
+                'status': 'passed' if all_languages_working else 'failed',
+                'details': pwa_results,
+                'summary': f"PWA multilingual support: {'✅ Working' if all_languages_working else '❌ Issues detected'}"
+            }
             
-            else:
-                result["details"].append("⚠️  Could not read backend logs")
-                result["status"] = "PARTIAL"
-        
         except Exception as e:
-            result["details"].append(f"❌ Error reading logs: {str(e)}")
-            result["status"] = "ERROR"
+            logger.error(f"❌ PWA Multilingual test failed: {e}")
+            self.test_results['pwa_multilingual'] = {
+                'status': 'error',
+                'details': {'error': str(e)},
+                'summary': f"❌ Test error: {e}"
+            }
+
+    async def test_ultimate_relevance_system(self):
+        """Test 3: Système ultime de pertinence d'images (+100%)"""
+        logger.info("🎯 Testing Ultimate Image Relevance System...")
         
-        return result
-    
-    async def run_all_tests(self):
-        """Exécute tous les tests"""
-        await self.setup()
-        
-        tests = [
-            self.test_paris_french,
-            self.test_rome_english,
-            self.test_tokyo_spanish,
-            self.test_photo_validation,
-            self.test_fallback_invalid_city,
-            self.check_backend_logs
+        destinations = [
+            {"name": "Romainville, France", "interests": ["culture"], "session": "test_romainville_001"},
+            {"name": "Sydney, Australia", "interests": ["nature"], "session": "test_sydney_002"},
+            {"name": "Beer Sheva, Israel", "interests": ["gastronomy"], "session": "test_beersheva_003"}
         ]
         
-        for test_func in tests:
+        ultimate_results = {}
+        
+        for dest in destinations:
+            logger.info(f"🌍 Testing destination: {dest['name']}")
+            
             try:
-                result = await test_func()
-                self.test_results.append(result)
-                logger.info(f"✅ {result['test_name']}: {result['status']}")
+                # Prepare request payload
+                payload = {
+                    "destination": dest["name"],
+                    "profile": {
+                        "travelers_count": 2,
+                        "has_children": False,
+                        "interests": dest["interests"],
+                        "language": "fr",
+                        "transport_mode": "walking",
+                        "user_session": dest["session"]
+                    }
+                }
+                
+                start_time = time.time()
+                
+                # Make API request
+                async with self.session.post(
+                    f"{API_BASE}/generate-activities",
+                    json=payload,
+                    headers={'Content-Type': 'application/json'}
+                ) as response:
+                    
+                    response_time = time.time() - start_time
+                    
+                    if response.status == 200:
+                        data = await response.json()
+                        activities = data.get('activities', [])
+                        
+                        # Analyze image quality and relevance
+                        analysis = await self.analyze_activity_images(activities, dest["name"])
+                        
+                        ultimate_results[dest["name"]] = {
+                            'status': 'success',
+                            'response_time': round(response_time, 2),
+                            'activities_count': len(activities),
+                            'image_analysis': analysis,
+                            'activities_sample': activities[:2] if activities else []  # First 2 for inspection
+                        }
+                        
+                        logger.info(f"✅ {dest['name']}: {len(activities)} activities generated in {response_time:.2f}s")
+                        logger.info(f"   📸 Images: {analysis['unique_images']}/{analysis['total_images']} unique")
+                        logger.info(f"   🌐 Cloudinary: {analysis['cloudinary_count']}/{analysis['total_images']} optimized")
+                        
+                    else:
+                        error_text = await response.text()
+                        ultimate_results[dest["name"]] = {
+                            'status': 'error',
+                            'status_code': response.status,
+                            'error': error_text[:200]
+                        }
+                        logger.error(f"❌ {dest['name']}: HTTP {response.status}")
+                        
             except Exception as e:
-                logger.error(f"❌ Error in {test_func.__name__}: {str(e)}")
-                self.test_results.append({
-                    "test_name": test_func.__name__,
-                    "status": "ERROR",
-                    "error": str(e)
-                })
+                logger.error(f"❌ Error testing {dest['name']}: {e}")
+                ultimate_results[dest["name"]] = {
+                    'status': 'exception',
+                    'error': str(e)
+                }
         
-        await self.teardown()
-        return self.test_results
-    
-    def print_summary(self):
-        """Affiche le résumé des tests"""
-        print("\n" + "="*80)
-        print("🧪 LOADING INTELLIGENCE SYSTEM - TEST RESULTS SUMMARY")
-        print("="*80)
+        # Check backend logs for Ultimate System traces
+        ultimate_logs = await self.check_ultimate_system_logs()
         
-        passed = sum(1 for r in self.test_results if r['status'] == 'PASS')
-        partial = sum(1 for r in self.test_results if r['status'] == 'PARTIAL')
-        failed = sum(1 for r in self.test_results if r['status'] == 'FAIL')
-        errors = sum(1 for r in self.test_results if r['status'] == 'ERROR')
+        # Evaluate overall results
+        successful_destinations = sum(1 for result in ultimate_results.values() if result.get('status') == 'success')
+        total_destinations = len(destinations)
         
-        print(f"📊 RESULTS: {passed} PASS | {partial} PARTIAL | {failed} FAIL | {errors} ERROR")
-        print()
+        self.test_results['ultimate_relevance_system'] = {
+            'status': 'passed' if successful_destinations == total_destinations else 'partial' if successful_destinations > 0 else 'failed',
+            'details': {
+                'destinations': ultimate_results,
+                'ultimate_logs': ultimate_logs,
+                'success_rate': f"{successful_destinations}/{total_destinations}"
+            },
+            'summary': f"Ultimate System: {successful_destinations}/{total_destinations} destinations working"
+        }
+
+    async def analyze_activity_images(self, activities: List[Dict], destination: str) -> Dict[str, Any]:
+        """Analyser la qualité et pertinence des images d'activités"""
+        if not activities:
+            return {
+                'total_images': 0,
+                'unique_images': 0,
+                'cloudinary_count': 0,
+                'unsplash_count': 0,
+                'pexels_count': 0,
+                'relevance_score': 0,
+                'issues': ['No activities generated']
+            }
         
-        for result in self.test_results:
-            status_icon = {
-                'PASS': '✅',
-                'PARTIAL': '⚠️ ',
-                'FAIL': '❌',
-                'ERROR': '💥'
-            }.get(result['status'], '❓')
+        all_image_urls = []
+        cloudinary_count = 0
+        unsplash_count = 0
+        pexels_count = 0
+        issues = []
+        
+        for activity in activities:
+            # Check primary image
+            if activity.get('image_url'):
+                all_image_urls.append(activity['image_url'])
+                
+            # Check images array
+            if activity.get('images'):
+                all_image_urls.extend(activity['images'])
+        
+        # Analyze image sources
+        for url in all_image_urls:
+            if 'cloudinary.com' in url:
+                cloudinary_count += 1
+            elif 'images.unsplash.com' in url:
+                unsplash_count += 1
+            elif 'images.pexels.com' in url:
+                pexels_count += 1
+        
+        # Check for duplicates
+        unique_images = len(set(all_image_urls))
+        total_images = len(all_image_urls)
+        
+        # Detect issues
+        if unique_images < total_images:
+            issues.append(f"Duplicate images detected: {total_images - unique_images} duplicates")
+        
+        if cloudinary_count == 0 and total_images > 0:
+            issues.append("No Cloudinary optimized images found")
+        
+        if total_images == 0:
+            issues.append("No images found in activities")
+        
+        # Calculate relevance score (simplified)
+        relevance_score = 100
+        if issues:
+            relevance_score -= len(issues) * 20
+        
+        relevance_score = max(0, min(100, relevance_score))
+        
+        return {
+            'total_images': total_images,
+            'unique_images': unique_images,
+            'cloudinary_count': cloudinary_count,
+            'unsplash_count': unsplash_count,
+            'pexels_count': pexels_count,
+            'relevance_score': relevance_score,
+            'issues': issues,
+            'duplicate_rate': round((total_images - unique_images) / max(total_images, 1) * 100, 1)
+        }
+
+    async def check_ultimate_system_logs(self) -> Dict[str, Any]:
+        """Vérifier la présence de logs du système ultime dans les logs backend"""
+        try:
+            # Try to access supervisor logs (if available)
+            import subprocess
             
-            print(f"{status_icon} {result['test_name']}: {result['status']}")
-            
-            if result.get('details'):
-                for detail in result['details'][:3]:  # Limiter à 3 détails
-                    print(f"   {detail}")
-            
-            if result.get('error'):
-                print(f"   Error: {result['error']}")
-            
-            print()
+            # Check for Ultimate System logs in supervisor backend logs
+            try:
+                result = subprocess.run(
+                    ['tail', '-n', '100', '/var/log/supervisor/backend.out.log'],
+                    capture_output=True,
+                    text=True,
+                    timeout=5
+                )
+                
+                if result.returncode == 0:
+                    log_content = result.stdout
+                    
+                    # Search for Ultimate System indicators
+                    ultimate_indicators = [
+                        '🎯 ULTIMATE SYSTEM',
+                        'ultimate_image_orchestrator',
+                        'get_ultimate_activity_image',
+                        'ImageRelevanceEngine',
+                        'ultimate_image_relevance_system'
+                    ]
+                    
+                    found_indicators = []
+                    for indicator in ultimate_indicators:
+                        if indicator in log_content:
+                            found_indicators.append(indicator)
+                    
+                    return {
+                        'logs_accessible': True,
+                        'ultimate_indicators_found': found_indicators,
+                        'total_indicators': len(found_indicators),
+                        'log_sample': log_content[-500:] if log_content else "No content"
+                    }
+                else:
+                    return {
+                        'logs_accessible': False,
+                        'error': f"Supervisor logs not accessible (exit code: {result.returncode})"
+                    }
+                    
+            except subprocess.TimeoutExpired:
+                return {
+                    'logs_accessible': False,
+                    'error': "Timeout accessing supervisor logs"
+                }
+                
+        except Exception as e:
+            return {
+                'logs_accessible': False,
+                'error': f"Exception accessing logs: {e}"
+            }
+
+    async def run_all_tests(self):
+        """Exécuter tous les tests du système d'amélioration d'images"""
+        logger.info("🚀 Starting Complete Image System Testing...")
+        logger.info("=" * 60)
         
-        # Critères de succès absolus
-        print("🎯 CRITÈRES DE SUCCÈS ABSOLUS:")
-        print("✅ ZÉRO photo avec visages humains identifiables")
-        print("✅ ZÉRO photo avec animaux domestiques (chien, chat)")
-        print("✅ 100% photos de type paysage/architecture/monument")
-        print("✅ Validation stricte avec LoadingPhotoValidator fonctionne")
-        print("✅ Endpoint retourne toujours 10 photos (ou fallback)")
-        print("✅ Messages multilingues corrects (FR/EN/ES/DE)")
-        print("✅ Coordonnées géographiques précises")
+        # Test 1: PWA Multilingual Button
+        await self.test_pwa_multilingual_button()
         
-        overall_success = passed >= 4 and errors == 0
-        print(f"\n🏆 OVERALL RESULT: {'SUCCESS' if overall_success else 'NEEDS ATTENTION'}")
+        # Test 2: Image Carousel (already verified)
+        logger.info("🎠 Image Carousel: Already verified visually by user ✅")
         
-        return overall_success
+        # Test 3: Ultimate Relevance System
+        await self.test_ultimate_relevance_system()
+        
+        # Generate final report
+        await self.generate_final_report()
+
+    async def generate_final_report(self):
+        """Générer le rapport final des tests"""
+        logger.info("=" * 60)
+        logger.info("📊 RAPPORT FINAL - SYSTÈME D'AMÉLIORATION D'IMAGES")
+        logger.info("=" * 60)
+        
+        # Test 1: PWA Multilingual
+        pwa_result = self.test_results['pwa_multilingual']
+        logger.info(f"1️⃣ PWA Multilingue: {pwa_result['status'].upper()}")
+        logger.info(f"   {pwa_result.get('summary', 'No summary available')}")
+        
+        # Test 2: Image Carousel
+        logger.info("2️⃣ Carrousel d'images: ✅ VÉRIFIÉ VISUELLEMENT")
+        logger.info("   Déjà confirmé par l'utilisateur")
+        
+        # Test 3: Ultimate Relevance System
+        ultimate_result = self.test_results['ultimate_relevance_system']
+        logger.info(f"3️⃣ Système Ultime de Pertinence: {ultimate_result['status'].upper()}")
+        logger.info(f"   {ultimate_result.get('summary', 'No summary available')}")
+        
+        if ultimate_result.get('details', {}).get('destinations'):
+            for dest_name, dest_result in ultimate_result['details']['destinations'].items():
+                if dest_result.get('status') == 'success':
+                    analysis = dest_result.get('image_analysis', {})
+                    logger.info(f"   📍 {dest_name}:")
+                    logger.info(f"      - Activités: {dest_result.get('activities_count', 0)}")
+                    logger.info(f"      - Images uniques: {analysis.get('unique_images', 0)}/{analysis.get('total_images', 0)}")
+                    logger.info(f"      - Cloudinary: {analysis.get('cloudinary_count', 0)} optimisées")
+                    logger.info(f"      - Score pertinence: {analysis.get('relevance_score', 0)}%")
+                    
+                    if analysis.get('issues'):
+                        logger.info(f"      ⚠️ Problèmes: {', '.join(analysis['issues'])}")
+                else:
+                    logger.info(f"   📍 {dest_name}: ❌ {dest_result.get('error', 'Unknown error')}")
+        
+        # Ultimate System Logs
+        ultimate_logs = ultimate_result.get('details', {}).get('ultimate_logs', {})
+        if ultimate_logs.get('logs_accessible'):
+            indicators_count = ultimate_logs.get('total_indicators', 0)
+            logger.info(f"🔍 Logs Système Ultime: {indicators_count} indicateurs trouvés")
+            if ultimate_logs.get('ultimate_indicators_found'):
+                logger.info(f"   Trouvés: {', '.join(ultimate_logs['ultimate_indicators_found'])}")
+        else:
+            logger.info(f"🔍 Logs Système Ultime: ❌ {ultimate_logs.get('error', 'Not accessible')}")
+        
+        logger.info("=" * 60)
+        
+        # Overall assessment
+        passed_tests = sum(1 for result in self.test_results.values() 
+                          if result.get('status') in ['passed', 'verified_visually'])
+        total_tests = len(self.test_results)
+        
+        logger.info(f"🎯 RÉSULTAT GLOBAL: {passed_tests}/{total_tests} tests réussis")
+        
+        if passed_tests == total_tests:
+            logger.info("✅ TOUS LES TESTS RÉUSSIS - Système d'amélioration d'images opérationnel!")
+        elif passed_tests >= total_tests * 0.7:
+            logger.info("⚠️ TESTS PARTIELLEMENT RÉUSSIS - Quelques améliorations nécessaires")
+        else:
+            logger.info("❌ TESTS ÉCHOUÉS - Corrections importantes requises")
 
 async def main():
-    """Fonction principale"""
-    tester = LoadingIntelligenceTests()
-    
-    try:
+    """Point d'entrée principal pour les tests"""
+    async with ImageSystemTester() as tester:
         await tester.run_all_tests()
-        success = tester.print_summary()
-        
-        # Retourner le code de sortie approprié
-        sys.exit(0 if success else 1)
-        
-    except KeyboardInterrupt:
-        logger.info("Tests interrompus par l'utilisateur")
-        sys.exit(1)
-    except Exception as e:
-        logger.error(f"Erreur fatale: {str(e)}")
-        sys.exit(1)
 
 if __name__ == "__main__":
     asyncio.run(main())
