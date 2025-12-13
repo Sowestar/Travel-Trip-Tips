@@ -447,14 +447,14 @@ const LoadingScreen = ({
     };
   }, [videoUrl, loadingState]);
   
-  // Rotation carrousel - Démarre SEULEMENT après la vidéo
+  // Rotation carrousel - Démarre IMMÉDIATEMENT pour éviter l'écran noir
   useEffect(() => {
-    if (loadingState === 'carousel' && carouselImages.length > 1) {
+    if (carouselImages.length > 1) {
       // Randomize effect on first load
       const effects = ['zoom-in', 'zoom-out', 'pan-left', 'pan-right'];
       setCarouselEffect(effects[Math.floor(Math.random() * effects.length)]);
       
-      // Démarrer le carrousel seulement quand la vidéo est terminée
+      // Démarrer le carrousel IMMÉDIATEMENT (même si vidéo en cours)
       carouselIntervalRef.current = setInterval(() => {
         setIsTransitioning(true); // Commencer la transition
         
