@@ -376,7 +376,7 @@ Image {i+1}:
 """)
     
     # 🎯 PROMPT ULTRA-STRICT pour validation d'image
-    prompt = f"""Tu es un expert en validation d'images touristiques avec TOLÉRANCE ZÉRO pour les erreurs.
+    prompt = f"""Tu es un expert en validation d'images touristiques avec TOLÉRANCE ZÉRO pour les erreurs et images abstraites.
 
 **ACTIVITÉ À ILLUSTRER :**
 - Titre : {activity_title}
@@ -397,6 +397,9 @@ Image {i+1}:
 8. Image trop générique (ciel vide, pelouse générique, paysage lambda)
 9. Texte/logo/watermark visible
 10. Environnement géographique impossible (ex: plage pour Berlin, montagne pour Amsterdam)
+11. **Images abstraites/artistiques** (ex: main avec crayon, objets du quotidien, flat lays)
+12. **Photos de stock génériques** sans lien avec le lieu (ex: café générique, intérieur anonyme)
+13. **Gros plans d'objets** qui ne montrent PAS le lieu/monument/architecture
 
 **✅ CRITÈRES DE SÉLECTION POSITIFS (l'image DOIT avoir) :**
 1. Monument/lieu IDENTIFIABLE et CORRESPONDANT à {city}
@@ -405,16 +408,24 @@ Image {i+1}:
 4. Orientation paysage (16:9 idéal)
 5. Pas de personnes OU personnes en arrière-plan seulement
 6. Correspond EXACTEMENT au type d'activité (monument = vue extérieure, musée = façade, plage = vue océan)
+7. **Architecture/paysage urbain VISIBLE** pour activités urbaines
+8. **Contexte géographique clair** : on doit comprendre OÙ c'est
 
 **🎯 RÈGLE D'OR :**
 Demande-toi : "Si je montre cette photo à un voyageur qui ne connaît pas {city}, va-t-il reconnaître immédiatement {activity_title} ?"
 - Si OUI → C'est la bonne image
 - Si NON ou DOUTE → REJETER
 
+**EXEMPLES DE REJET :**
+- "Place Royale" avec photo de main + crayon → REJET (abstrait, pas de place visible)
+- "Centre culturel" avec photo de café générique → REJET (pas spécifique au lieu)
+- "Musée" avec photo de table vide → REJET (pas le musée visible)
+
 **VALIDATION STRICTE :**
 - Si AUCUNE image ne passe tous les critères → retourne null
 - Ne choisis une image que si tu es SÛR à 90%+ qu'elle illustre parfaitement l'activité
 - En cas de doute → REJETER
+- **Privilégie TOUJOURS les photos de monuments/architecture/lieux réels**
 
 **RÉPONDS AU FORMAT JSON STRICT :**
 {{
