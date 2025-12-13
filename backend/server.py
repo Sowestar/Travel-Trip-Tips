@@ -4599,24 +4599,12 @@ JSON format:
                 logging.info(f"   ⚠️ Absolute last resort: Generic Unsplash fallback...")
                 fallback_url = f"https://source.unsplash.com/1920x1080/?{city_name},travel,landmark"
                 
-                if intelligent_result and intelligent_result.get('bestImage'):
-                    return {
-                        'index': i,
-                        'activity_data': activity_data,
-                        'image_task': intelligent_result['bestImage'],
-                        'distance': distance,
-                        'needs_cloudinary_upload': True,
-                        'from_intelligent_last_resort': True
-                    }
-                
-                # 6️⃣ ULTIME FALLBACK : Image générique mais diversifiée
-                logging.warning(f"   ⚠️ Using diversified generic fallback...")
-                # Utiliser différentes catégories pour diversifier
+                # Utiliser différentes catégories pour diversifier le fallback
                 fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
                 category_index = i % len(fallback_categories)
                 fallback_category = fallback_categories[category_index]
                 
-                image_search_task = f"https://source.unsplash.com/800x600/?{fallback_category},{request.destination.split(',')[0]}&sig={i}"
+                image_search_task = f"https://source.unsplash.com/1920x1080/?{fallback_category},{city_name}&sig={i}"
                 
                 return {
                     'index': i,
