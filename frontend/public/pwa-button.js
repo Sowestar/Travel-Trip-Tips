@@ -73,7 +73,7 @@
     
     // Créer le bouton (position en haut à droite SOUS le sélecteur de langue)
     const button = document.createElement('button');
-    button.id = 'pwa-install-btn-pure';
+    button.id = 'pwa-install-button';  // ID plus standard
     button.innerHTML = t.install;
     button.style.cssText = `
       position: fixed;
@@ -90,6 +90,9 @@
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: block;
+      visibility: visible;
+      opacity: 1;
     `;
     
     // Créer le modal
