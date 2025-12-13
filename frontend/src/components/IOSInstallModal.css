@@ -4,12 +4,14 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  display: flex !important;
   align-items: center;
   justify-content: center;
-  z-index: 10000;
+  z-index: 999999 !important;  /* Z-index maximum */
   animation: fadeIn 0.2s ease;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 @keyframes fadeIn {
