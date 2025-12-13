@@ -2,7 +2,14 @@ import React from 'react';
 import './IOSInstallModal.css';
 
 const IOSInstallModal = ({ isOpen, onClose, language = 'fr' }) => {
-  if (!isOpen) return null;
+  console.log('🪟 IOSInstallModal render - isOpen:', isOpen, 'language:', language);
+  
+  if (!isOpen) {
+    console.log('❌ Modal not open, returning null');
+    return null;
+  }
+  
+  console.log('✅ Modal IS open, rendering...');
 
   const instructions = {
     fr: {
