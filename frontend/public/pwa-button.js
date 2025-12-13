@@ -24,10 +24,57 @@
     
     console.log('📱 Device detection:', { isIOS, isSafari });
     
+    // Détecter la langue du navigateur
+    const lang = navigator.language || navigator.userLanguage || 'fr';
+    const langCode = lang.split('-')[0]; // 'fr-FR' -> 'fr'
+    
+    // Traductions
+    const translations = {
+      fr: {
+        install: '📱 Installer TTT',
+        title: 'Installer TTT',
+        subtitle: 'Ajoutez TTT à votre écran d\'accueil',
+        warning: '⚠️ Fonctionne uniquement avec Safari',
+        step1: '1. Appuyez sur le bouton <strong>Partager</strong>',
+        step2: '2. Choisissez : <strong>Ajouter à l\'écran d\'accueil</strong>',
+        close: 'Fermer'
+      },
+      en: {
+        install: '📱 Install TTT',
+        title: 'Install TTT',
+        subtitle: 'Add TTT to your home screen',
+        warning: '⚠️ Works only with Safari',
+        step1: '1. Tap the <strong>Share</strong> button',
+        step2: '2. Choose: <strong>Add to Home Screen</strong>',
+        close: 'Close'
+      },
+      es: {
+        install: '📱 Instalar TTT',
+        title: 'Instalar TTT',
+        subtitle: 'Añade TTT a tu pantalla de inicio',
+        warning: '⚠️ Funciona solo con Safari',
+        step1: '1. Pulsa el botón <strong>Compartir</strong>',
+        step2: '2. Elige: <strong>Añadir a pantalla de inicio</strong>',
+        close: 'Cerrar'
+      },
+      de: {
+        install: '📱 TTT Installieren',
+        title: 'TTT Installieren',
+        subtitle: 'Fügen Sie TTT zu Ihrem Startbildschirm hinzu',
+        warning: '⚠️ Funktioniert nur mit Safari',
+        step1: '1. Tippen Sie auf die Schaltfläche <strong>Teilen</strong>',
+        step2: '2. Wählen Sie: <strong>Zum Home-Bildschirm</strong>',
+        close: 'Schließen'
+      }
+    };
+    
+    const t = translations[langCode] || translations.fr;
+    console.log('🌐 Language detected:', langCode);
+    
     // Créer le bouton
     const button = document.createElement('button');
     button.id = 'pwa-install-btn-pure';
-    button.innerHTML = '📱 Installer TTT';
+    button.innerHTML = t.install;
     button.style.cssText = `
       position: fixed;
       top: 20px;
