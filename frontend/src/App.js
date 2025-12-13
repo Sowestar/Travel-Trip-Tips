@@ -644,8 +644,26 @@ const UniversalHeader = ({ userSession }) => {
             >
               🌍 TTT
             </button>
-            {/* PWA Install Button */}
-            <PWAInstallButton />
+            {/* PWA Install Button Simple */}
+            <button
+              onClick={() => setShowPWAInstructions(true)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                padding: '0.5rem 1rem',
+                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                color: 'white',
+                border: 'none',
+                borderRadius: '8px',
+                fontSize: '0.875rem',
+                fontWeight: '600',
+                cursor: 'pointer',
+                boxShadow: '0 2px 8px rgba(102, 126, 234, 0.3)'
+              }}
+            >
+              📱 Installer
+            </button>
           </div>
 
           {/* Right side - CTAs */}
