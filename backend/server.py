@@ -4568,32 +4568,40 @@ JSON format:
                             'confidence': image_result['confidence_total']
                         }
                 
-                # 4️⃣ ULTIMATE IMAGE ORCHESTRATOR : Tous les systèmes (Golden Set, Vision AI, etc.)
-                logging.info(f"   🎯 ULTIMATE IMAGE ORCHESTRATOR activated...")
+                # 4️⃣ IMAGE RELEVANCE ENGINE : SEULE porte d'entrée centralisée
+                logging.info(f"   🎯 IMAGE RELEVANCE ENGINE activated (centralized)...")
                 
                 city_parts = request.destination.split(",")
                 city_name = city_parts[0].strip()
                 country_name = city_parts[1].strip() if len(city_parts) > 1 else ""
                 
-                ultimate_result = await get_ultimate_activity_image(
-                    activity_title=title,
+                # Extraire les tags de l'activité
+                activity_tags = []
+                if 'tags' in activity_data:
+                    activity_tags = activity_data.get('tags', [])
+                
+                # Appel UNIQUE au moteur de pertinence
+                image_result = await ImageRelevanceEngine.select_best_image(
+                    title=title,
+                    description=activity_data.get('description', title),
                     city=city_name,
                     country=country_name,
-                    activity_category=activity_data.get('category', 'general'),
-                    diversity_index=i  # Pour diversité des images
+                    category=activity_data.get('category', 'general'),
+                    tags=activity_tags,
+                    diversity_index=i
                 )
                 
-                if ultimate_result and ultimate_result.get('url'):
-                    logging.info(f"   ✅ ULTIMATE result: {ultimate_result.get('validation_method')} (score: {ultimate_result.get('quality_score')})")
+                if image_result and image_result.get('url'):
+                    logging.info(f"   ✅ IMAGE ENGINE result: source={image_result.get('source')} score={image_result.get('relevance_score')}/100")
                     return {
                         'index': i,
                         'activity_data': activity_data,
-                        'image_task': ultimate_result['url'],
+                        'image_task': image_result['url'],
                         'distance': distance,
-                        'needs_cloudinary_upload': ultimate_result.get('source') != 'golden_set',  # Pas besoin de cache si Golden Set
-                        'from_ultimate_orchestrator': True,
-                        'validation_method': ultimate_result.get('validation_method'),
-                        'quality_score': ultimate_result.get('quality_score')
+                        'needs_cloudinary_upload': not image_result.get('is_default', False),
+                        'from_relevance_engine': True,
+                        'relevance_score': image_result.get('relevance_score'),
+                        'is_default': image_result.get('is_default', False)
                     }
                 
                 # 5️⃣ DERNIER RECOURS ABSOLU : Fallback Unsplash générique
