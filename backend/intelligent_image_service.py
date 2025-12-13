@@ -31,6 +31,9 @@ PEXELS_API_KEY = os.getenv('PEXELS_API_KEY', '')
 GROQ_API_KEY = os.getenv('GROQ_API_KEY', '')
 EMERGENT_LLM_KEY = os.getenv('EMERGENT_LLM_KEY', '')
 
+# Log des clés chargées (masquées)
+logger.info(f"🔑 API Keys loaded: UNSPLASH={'✅' if UNSPLASH_ACCESS_KEY else '❌'}, PEXELS={'✅' if PEXELS_API_KEY else '❌'}")
+
 # Mapping thématiques
 ACTIVITY_THEMES = {
     'café': ['cafe', 'coffee shop', 'interior', 'cozy', 'vintage'],
