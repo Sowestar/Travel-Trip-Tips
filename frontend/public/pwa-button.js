@@ -231,37 +231,64 @@
       }
     });
     
-    // Écouter les changements de langue et mettre à jour le bouton/modal
-    window.addEventListener('languagechange', function() {
-      updateLanguage();
-    });
-    
-    // Surveiller aussi les changements dans le localStorage (utilisé par i18n)
-    window.addEventListener('storage', function(e) {
-      if (e.key === 'i18nextLng') {
-        updateLanguage();
-      }
-    });
-    
-    // Fonction pour mettre à jour la langue
+    // Fonction pour détecter et mettre à jour la langue
     function updateLanguage() {
-      const newLang = localStorage.getItem('i18nextLng') || navigator.language || 'fr';
-      const newLangCode = newLang.split('-')[0];
+      // Essayer plusieurs sources pour détecter la langue
+      let newLang = 
+        localStorage.getItem('i18nextLng') || 
+        document.documentElement.lang || 
+        document.documentElement.getAttribute('lang') ||
+        navigator.language || 
+        'fr';
+      
+      const newLangCode = newLang.split('-')[0].toLowerCase();
       const newT = translations[newLangCode] || translations.fr;
       
-      console.log('🌐 Language changed to:', newLangCode);
+      console.log('🌐 PWA Language update:', newLangCode, 'from:', newLang);
       
       // Mettre à jour le bouton
       button.innerHTML = newT.install;
       
       // Mettre à jour le modal si ouvert
       if (modal.style.display === 'flex') {
-        modal.querySelector('h2').textContent = newT.title;
-        modal.querySelector('h2').nextElementSibling.textContent = newT.subtitle;
-        // Mettre à jour le reste du contenu du modal
         rebuildModal(newT);
       }
     }
+    
+    // Observer les changements de langue sur l'élément HTML
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.type === 'attributes' && mutation.attributeName === 'lang') {
+          console.log('🔄 HTML lang attribute changed');
+          updateLanguage();
+        }
+      });
+    });
+    
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
+    
+    // Écouter aussi les changements dans localStorage
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'i18nextLng') {
+        console.log('🔄 localStorage i18nextLng changed');
+        updateLanguage();
+      }
+    });
+    
+    // Vérifier périodiquement les changements (fallback robuste)
+    setInterval(function() {
+      const currentLang = localStorage.getItem('i18nextLng') || 'fr';
+      const currentButtonText = button.innerHTML;
+      const expectedText = (translations[currentLang.split('-')[0]] || translations.fr).install;
+      
+      if (currentButtonText !== expectedText) {
+        console.log('🔄 Periodic check detected language change');
+        updateLanguage();
+      }
+    }, 2000); // Vérifier toutes les 2 secondes
     
     // Fonction pour reconstruire le modal avec la nouvelle langue
     function rebuildModal(t) {
