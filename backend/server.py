@@ -6037,15 +6037,7 @@ JSON format:
                                     logging.warning(f"   ⚠️ No image from engine (unexpected): {title[:40]}")
                                     # Utiliser image générique en dernier recours
                                     image_url = f"https://source.unsplash.com/800x600/?{city_name},travel"
-                                        
-                                        await image_cache.set(title, request.destination, image_url)
-                                    else:
-                                        # 5️⃣ Final fallback with diversity
-                                        fallback_categories = ["travel", "city", "architecture", "culture", "tourism"]
-                                        category_index = i % len(fallback_categories)
-                                        fallback_category = fallback_categories[category_index]
-                                        image_url = f"https://source.unsplash.com/800x600/?{fallback_category},{city_name}&sig={i}"
-                                        logging.warning(f"   ⚠️ FALLBACK: {title[:40]}")
+                                    await image_cache.set(title, request.destination, image_url)
                             else:
                                 # No multi-engine, use intelligent pipeline
                                 logging.info(f"   🎯 Using intelligent pipeline: {title[:40]}")
