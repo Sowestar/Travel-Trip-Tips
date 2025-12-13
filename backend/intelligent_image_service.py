@@ -20,6 +20,10 @@ from typing import List, Dict, Optional, Tuple
 import re
 from urllib.parse import quote
 import json
+import logging
+
+# Configure logger
+logger = logging.getLogger(__name__)
 
 # Configuration APIs
 UNSPLASH_ACCESS_KEY = os.getenv('UNSPLASH_API_KEY', '') or os.getenv('UNSPLASH_ACCESS_KEY', '')
