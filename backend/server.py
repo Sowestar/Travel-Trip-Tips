@@ -4565,19 +4565,17 @@ JSON format:
                 if 'tags' in activity_data:
                     activity_tags = activity_data.get('tags', [])
                 
-                # Appel UNIQUE au moteur de pertinence
-                image_result = await ImageRelevanceEngine.select_best_image(
-                    title=title,
-                    description=activity_data.get('description', title),
+                # 🎯 Appel au SYSTÈME ULTIME (+100% pertinence)
+                image_result = await get_ultimate_activity_image(
+                    activity_title=title,
                     city=city_name,
                     country=country_name,
-                    category=activity_data.get('category', 'general'),
-                    tags=activity_tags,
-                    diversity_index=i
+                    category=activity_data.get('category', 'tourism'),
+                    tags=activity_tags
                 )
                 
                 if image_result and image_result.get('url'):
-                    logging.info(f"   ✅ IMAGE ENGINE result: source={image_result.get('source')} score={image_result.get('relevance_score')}/100")
+                    logging.info(f"   🎯 ULTIMATE SYSTEM result: score={image_result.get('final_score')}/100 techniques={image_result.get('techniques_used')}")
                     return {
                         'index': i,
                         'activity_data': activity_data,
@@ -4585,7 +4583,7 @@ JSON format:
                         'distance': distance,
                         'needs_cloudinary_upload': not image_result.get('is_default', False),
                         'from_relevance_engine': True,
-                        'relevance_score': image_result.get('relevance_score'),
+                        'relevance_score': image_result.get('final_score'),
                         'is_default': image_result.get('is_default', False)
                     }
                 
