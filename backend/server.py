@@ -8,6 +8,9 @@ import aiohttp
 import asyncio
 import os
 import logging
+
+# Charger les variables d'environnement depuis .env
+load_dotenv()
 from pathlib import Path
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
