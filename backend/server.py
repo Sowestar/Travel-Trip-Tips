@@ -455,10 +455,10 @@ class GoogleSheetsAnalytics:
     """Service to push analytics events to Google Sheets"""
     
     def __init__(self):
-        self.sheet_id = os.environ.get('GOOGLE_SHEETS_ID')
+        self.sheet_id = GOOGLE_SHEETS_ID
         self.client = None
         self.sheet = None
-        self.environment = os.environ.get('ENVIRONMENT', 'development')
+        self.environment = ENVIRONMENT
         self._initialize()
     
     def _initialize(self):
