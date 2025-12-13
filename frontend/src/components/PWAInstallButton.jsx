@@ -122,9 +122,35 @@ const PWAInstallButton = () => {
     isIOS,
     showIOSModal
   });
+  
+  // TEST: Bouton de test pour forcer l'ouverture du modal (temporaire)
+  const forceOpenModal = () => {
+    console.log('🧪 TEST: Force opening modal');
+    setShowIOSModal(true);
+  };
 
   return (
     <>
+      {/* BOUTON DE TEST TEMPORAIRE - À SUPPRIMER APRÈS DEBUG */}
+      <button
+        onClick={forceOpenModal}
+        style={{
+          position: 'fixed',
+          bottom: '20px',
+          right: '20px',
+          padding: '10px 20px',
+          background: 'red',
+          color: 'white',
+          border: '2px solid white',
+          borderRadius: '8px',
+          zIndex: 9999,
+          fontSize: '12px',
+          fontWeight: 'bold'
+        }}
+      >
+        TEST PWA
+      </button>
+      
       {showButton && (
         <button
           onClick={handleInstallClick}
