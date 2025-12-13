@@ -95,29 +95,32 @@ async def get_ultimate_activity_image(
     logger.info("\n🔍 STEP 2: Image Search (Unsplash + Pexels)")
     all_candidates = []
     
-    # Rechercher avec les 5 meilleures queries
-    for query, priority, strategy in queries[:5]:
-        logger.info(f"  Query: {query} (priority: {priority}, strategy: {strategy})")
-        
-        # Unsplash
-        try:
-            unsplash_results = await search_unsplash(None, query, per_page=5)
-            for img in unsplash_results:
-                img['query_priority'] = priority
-                img['query_strategy'] = strategy
-                all_candidates.append(img)
-        except Exception as e:
-            logger.warning(f"  Unsplash error: {e}")
-        
-        # Pexels
-        try:
-            pexels_results = await search_pexels(None, query, per_page=3)
-            for img in pexels_results:
-                img['query_priority'] = priority
-                img['query_strategy'] = strategy
-                all_candidates.append(img)
-        except Exception as e:
-            logger.warning(f"  Pexels error: {e}")
+    # Créer une session aiohttp pour les requêtes
+    import aiohttp
+    async with aiohttp.ClientSession() as session:
+        # Rechercher avec les 5 meilleures queries
+        for query, priority, strategy in queries[:5]:
+            logger.info(f"  Query: {query} (priority: {priority}, strategy: {strategy})")
+            
+            # Unsplash
+            try:
+                unsplash_results = await search_unsplash(session, query, per_page=5)
+                for img in unsplash_results:
+                    img['query_priority'] = priority
+                    img['query_strategy'] = strategy
+                    all_candidates.append(img)
+            except Exception as e:
+                logger.warning(f"  Unsplash error: {e}")
+            
+            # Pexels
+            try:
+                pexels_results = await search_pexels(session, query, per_page=3)
+                for img in pexels_results:
+                    img['query_priority'] = priority
+                    img['query_strategy'] = strategy
+                    all_candidates.append(img)
+            except Exception as e:
+                logger.warning(f"  Pexels error: {e}")
     
     logger.info(f"  Total candidates found: {len(all_candidates)}")
     
