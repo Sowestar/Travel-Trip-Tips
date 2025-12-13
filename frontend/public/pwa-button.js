@@ -234,25 +234,27 @@
     // Fonction pour détecter et mettre à jour la langue
     function updateLanguage() {
       // Essayer plusieurs sources pour détecter la langue
+      // PRIORITÉ 1: localStorage (utilisé par i18next)
+      // PRIORITÉ 2: attribut lang du html
+      // PRIORITÉ 3: langue du navigateur
       let newLang = 
         localStorage.getItem('i18nextLng') || 
         document.documentElement.lang || 
         document.documentElement.getAttribute('lang') ||
+        document.querySelector('html').getAttribute('lang') ||
         navigator.language || 
         'fr';
       
       const newLangCode = newLang.split('-')[0].toLowerCase();
       const newT = translations[newLangCode] || translations.fr;
       
-      console.log('🌐 PWA Language update:', newLangCode, 'from:', newLang);
+      console.log('🌐 PWA Language update detected:', newLangCode, 'from source:', newLang);
       
       // Mettre à jour le bouton
       button.innerHTML = newT.install;
       
-      // Mettre à jour le modal si ouvert
-      if (modal.style.display === 'flex') {
-        rebuildModal(newT);
-      }
+      // Mettre à jour le modal (recréer le contenu avec la nouvelle langue)
+      rebuildModal(newT);
     }
     
     // Observer les changements de langue sur l'élément HTML
