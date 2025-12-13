@@ -519,11 +519,11 @@ const LoadingScreen = ({
       }}
       data-testid="loading-screen-visible"
     >
-      {/* Carousel background layer - Visible SEULEMENT après la vidéo (z-0) */}
+      {/* Carousel background layer - TOUJOURS VISIBLE (sous la vidéo si elle charge) */}
       <div 
         className="absolute inset-0 z-0 overflow-hidden"
         style={{
-          opacity: loadingState === 'carousel' ? 1 : 0, // Visible seulement après la vidéo
+          opacity: 1, // TOUJOURS visible pour éviter l'écran noir
           pointerEvents: 'none',
           backgroundColor: '#000',
           transition: 'opacity 0.8s ease'
