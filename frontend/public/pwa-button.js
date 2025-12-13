@@ -133,10 +133,10 @@
         <div style="text-align: center; margin-bottom: 24px;">
           <div style="font-size: 48px; margin-bottom: 12px;">📱</div>
           <h2 style="font-size: 24px; font-weight: 600; color: #2C3E50; margin: 0 0 8px 0;">
-            Installer TTT
+            ${t.title}
           </h2>
           <p style="font-size: 14px; color: #666; margin: 0;">
-            Ajoutez TTT à votre écran d'accueil
+            ${t.subtitle}
           </p>
         </div>
         
@@ -151,7 +151,7 @@
           margin-bottom: 24px;
         ">
           <span style="color: white; font-size: 15px; font-weight: 600;">
-            ⚠️ Fonctionne uniquement avec Safari
+            ${t.warning}
           </span>
         </div>
         
@@ -166,7 +166,7 @@
           ">
             <div style="font-size: 32px; margin-right: 16px; flex-shrink: 0;">⬆️</div>
             <p style="font-size: 16px; color: #333; margin: 0; line-height: 1.5; font-weight: 500;">
-              1. Appuyez sur le bouton <strong>Partager</strong>
+              ${t.step1}
             </p>
           </div>
           
@@ -181,7 +181,7 @@
           ">
             <div style="font-size: 32px; margin-right: 16px; flex-shrink: 0;">➕</div>
             <p style="font-size: 16px; color: #333; margin: 0; line-height: 1.5; font-weight: 500;">
-              2. Choisissez : <strong>Ajouter à l'écran d'accueil</strong>
+              ${t.step2}
             </p>
           </div>
         </div>
@@ -197,7 +197,7 @@
             font-weight: 600;
             cursor: pointer;
             width: 100%;
-          ">Fermer</button>
+          ">${t.close}</button>
         </div>
       </div>
     `;
