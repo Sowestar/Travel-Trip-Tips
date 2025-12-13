@@ -11,7 +11,9 @@ Auteur: Emergent AI
 Date: Décembre 2025
 """
 
-import os
+# 🔥 IMPORTANT: Importer config EN PREMIER
+from config import GROQ_API_KEY
+
 import httpx
 import base64
 import json
@@ -23,7 +25,6 @@ from landmark_aliases import find_landmark_match, get_all_keywords_for_landmark
 logger = logging.getLogger(__name__)
 
 # Groq Vision API endpoint
-GROQ_API_KEY = os.getenv('GROQ_API_KEY', '')
 GROQ_VISION_MODEL = "llama-3.2-90b-vision-preview"  # Modèle Vision de Groq
 
 
