@@ -230,5 +230,71 @@
         modal.style.display = 'none';
       }
     });
+    
+    // Écouter les changements de langue et mettre à jour le bouton/modal
+    window.addEventListener('languagechange', function() {
+      updateLanguage();
+    });
+    
+    // Surveiller aussi les changements dans le localStorage (utilisé par i18n)
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'i18nextLng') {
+        updateLanguage();
+      }
+    });
+    
+    // Fonction pour mettre à jour la langue
+    function updateLanguage() {
+      const newLang = localStorage.getItem('i18nextLng') || navigator.language || 'fr';
+      const newLangCode = newLang.split('-')[0];
+      const newT = translations[newLangCode] || translations.fr;
+      
+      console.log('🌐 Language changed to:', newLangCode);
+      
+      // Mettre à jour le bouton
+      button.innerHTML = newT.install;
+      
+      // Mettre à jour le modal si ouvert
+      if (modal.style.display === 'flex') {
+        modal.querySelector('h2').textContent = newT.title;
+        modal.querySelector('h2').nextElementSibling.textContent = newT.subtitle;
+        // Mettre à jour le reste du contenu du modal
+        rebuildModal(newT);
+      }
+    }
+    
+    // Fonction pour reconstruire le modal avec la nouvelle langue
+    function rebuildModal(t) {
+      const modalContent = modal.querySelector('div');
+      modalContent.innerHTML = `
+        <button id="pwa-close-btn-new" style="position: absolute; top: 12px; right: 12px; background: none; border: none; font-size: 24px; cursor: pointer; padding: 4px 8px; color: #666;">✕</button>
+        <div style="text-align: center; margin-bottom: 24px;">
+          <div style="font-size: 48px; margin-bottom: 12px;">📱</div>
+          <h2 style="font-size: 24px; font-weight: 600; color: #2C3E50; margin: 0 0 8px 0;">${t.title}</h2>
+          <p style="font-size: 14px; color: #666; margin: 0;">${t.subtitle}</p>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px; background: linear-gradient(135deg, #006EE6 0%, #0055CC 100%); border-radius: 10px; margin-bottom: 24px;">
+          <span style="color: white; font-size: 15px; font-weight: 600;">${t.warning}</span>
+        </div>
+        <div style="margin-bottom: 24px;">
+          <div style="display: flex; align-items: center; padding: 16px; background: #f8f9fa; border-radius: 12px; margin-bottom: 12px;">
+            <div style="font-size: 32px; margin-right: 16px; flex-shrink: 0;">⬆️</div>
+            <p style="font-size: 16px; color: #333; margin: 0; line-height: 1.5; font-weight: 500;">${t.step1}</p>
+          </div>
+          <div style="text-align: center; font-size: 24px; color: #3498db; margin: 8px 0;">↓</div>
+          <div style="display: flex; align-items: center; padding: 16px; background: #f8f9fa; border-radius: 12px;">
+            <div style="font-size: 32px; margin-right: 16px; flex-shrink: 0;">➕</div>
+            <p style="font-size: 16px; color: #333; margin: 0; line-height: 1.5; font-weight: 500;">${t.step2}</p>
+          </div>
+        </div>
+        <div style="text-align: center;">
+          <button id="pwa-close-btn-2-new" style="background: #2C3E50; color: white; border: none; padding: 12px 32px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%;">${t.close}</button>
+        </div>
+      `;
+      
+      // Re-bind events
+      document.getElementById('pwa-close-btn-new').addEventListener('click', () => modal.style.display = 'none');
+      document.getElementById('pwa-close-btn-2-new').addEventListener('click', () => modal.style.display = 'none');
+    }
   }
 })();
