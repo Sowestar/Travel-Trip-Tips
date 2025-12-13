@@ -142,14 +142,15 @@ const PWAInstallButton = () => {
         </span>
       </button>
 
-      {/* Modal pour iOS */}
-      {isIOS && (
-        <IOSInstallModal
-          isOpen={showIOSModal}
-          onClose={() => setShowIOSModal(false)}
-          language={i18n.language}
-        />
-      )}
+      {/* Modal pour iOS - Afficher si showIOSModal est true */}
+      <IOSInstallModal
+        isOpen={showIOSModal}
+        onClose={() => {
+          console.log('🔴 Closing iOS modal');
+          setShowIOSModal(false);
+        }}
+        language={i18n.language}
+      />
     </>
   );
 };
