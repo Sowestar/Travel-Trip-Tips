@@ -280,17 +280,26 @@
       }
     });
     
+    // NOUVEAU: Écouter un événement custom depuis React
+    window.addEventListener('languageChanged', function(e) {
+      console.log('🔄 Custom languageChanged event received:', e.detail);
+      updateLanguage();
+    });
+    
     // Vérifier périodiquement les changements (fallback robuste)
+    let lastKnownLang = localStorage.getItem('i18nextLng') || 'fr';
     setInterval(function() {
       const currentLang = localStorage.getItem('i18nextLng') || 'fr';
       const currentButtonText = button.innerHTML;
       const expectedText = (translations[currentLang.split('-')[0]] || translations.fr).install;
       
-      if (currentButtonText !== expectedText) {
-        console.log('🔄 Periodic check detected language change');
+      // Vérifier si la langue a changé OU si le bouton ne correspond pas
+      if (currentLang !== lastKnownLang || currentButtonText !== expectedText) {
+        console.log('🔄 Periodic check detected language change from', lastKnownLang, 'to', currentLang);
+        lastKnownLang = currentLang;
         updateLanguage();
       }
-    }, 2000); // Vérifier toutes les 2 secondes
+    }, 1000); // Vérifier chaque seconde pour une réactivité rapide
     
     // Fonction pour reconstruire le modal avec la nouvelle langue
     function rebuildModal(t) {
