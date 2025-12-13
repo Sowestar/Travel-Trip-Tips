@@ -5643,20 +5643,7 @@ Generate {activities_needed} additional DIVERSE activities for {request.destinat
                     if cached_image:
                         image_url = cached_image
                     else:
-                        # Utiliser le système d'images complet
-                        if multi_image_engine:
-                            image_result = await multi_image_engine.search_best_image(
-                                city=city_name,
-                                country=country_name,
-                                activity_title=title,
-                                activity_category=activity_data.get('category', 'general'),
-                                diversity_index=len(activities)
-                            )
-                            if image_result and image_result.get('image_url'):
-                                image_url = image_result['image_url']
-                            else:
-                                image_url = f"https://source.unsplash.com/800x600/?{city_name},{title}&sig={len(activities)}"
-                        else:
+                        # Utiliser le moteur de pertinence centralisé
                             # Utiliser le moteur de pertinence au lieu d'URL générique
                             image_result = await ImageRelevanceEngine.select_best_image(
                                 title=title,
