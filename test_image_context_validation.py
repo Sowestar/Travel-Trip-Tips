@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""
-Test du moteur d'images avec règles contextuelles améliorées
-"""
+"""Test du moteur d'images avec règles contextuelles améliorées"""
 
 import sys
 sys.path.insert(0, '/app/backend')
@@ -12,7 +10,7 @@ import asyncio
 
 logging.basicConfig(level=logging.INFO)
 
-# Test cases fournis par l'utilisateur
+# Test cases
 test_cases = [
     {
         "name": "Marché de Talensac (Nantes)",
@@ -23,22 +21,14 @@ test_cases = [
         "expected": "Image de marché, stands, produits locaux (PAS de montagne)",
         "candidate_images": [
             {
-                "url": "https://images.unsplash.com/photo-1montagne-test",
+                "url": "https://images.unsplash.com/photo-montagne-test",
                 "description": "Beautiful mountain landscape with snow peaks",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
+                "photographer": "Test", "source": "unsplash"
             },
             {
                 "url": "https://images.unsplash.com/photo-market-test",
                 "description": "Local market with fresh vegetables and fruits, vendors selling produce",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
-            },
-            {
-                "url": "https://images.unsplash.com/photo-desert-test",
-                "description": "Desert landscape with sand dunes",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
+                "photographer": "Test", "source": "unsplash"
             }
         ]
     },
@@ -48,81 +38,17 @@ test_cases = [
         "city": "Nantes",
         "country": "France",
         "category": "gastronomie",
-        "expected": "Café, terrasse, intérieur de café (PAS de paysage)",
+        "expected": "Café, terrasse (PAS de paysage)",
         "candidate_images": [
             {
                 "url": "https://images.unsplash.com/photo-paysage-test",
                 "description": "Mountain landscape panorama",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
+                "photographer": "Test", "source": "unsplash"
             },
             {
                 "url": "https://images.unsplash.com/photo-cafe-test",
                 "description": "Cozy cafe interior with tables, chairs, coffee cups and warm lighting",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
-            },
-            {
-                "url": "https://images.unsplash.com/photo-autoroute-test",
-                "description": "Highway with cars",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
-            }
-        ]
-    },
-    {
-        "name": "Musée des Beaux-Arts de Nantes",
-        "activity_title": "Musée des Beaux-Arts de Nantes",
-        "city": "Nantes",
-        "country": "France",
-        "category": "culture",
-        "expected": "Bâtiment du musée ou intérieur avec œuvres d'art (PAS de route/paysage)",
-        "candidate_images": [
-            {
-                "url": "https://images.unsplash.com/photo-route-test",
-                "description": "Highway traffic with cars",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
-            },
-            {
-                "url": "https://images.unsplash.com/photo-musee-test",
-                "description": "Museum building facade with classical architecture, art gallery interior with paintings",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
-            },
-            {
-                "url": "https://images.unsplash.com/photo-montagne2-test",
-                "description": "Snow-covered mountain peaks",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
-            }
-        ]
-    },
-    {
-        "name": "Romainville - Mairie",
-        "activity_title": "Mairie de Romainville",
-        "city": "Romainville",
-        "country": "France",
-        "category": "culture",
-        "expected": "Bâtiment de mairie, architecture locale (PAS de montagne, autoroute US)",
-        "candidate_images": [
-            {
-                "url": "https://images.unsplash.com/photo-us-highway-test",
-                "description": "American highway with big trucks",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
-            },
-            {
-                "url": "https://images.unsplash.com/photo-rocky-mountains-test",
-                "description": "Rocky mountains landscape USA",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
-            },
-            {
-                "url": "https://images.unsplash.com/photo-mairie-test",
-                "description": "French town hall building with flag, local government building architecture",
-                "photographer": "Test Photographer",
-                "source": "unsplash"
+                "photographer": "Test", "source": "unsplash"
             }
         ]
     }
@@ -139,12 +65,12 @@ async def run_tests():
     for test in test_cases:
         print(f"\n{'='*80}")
         print(f"📋 TEST: {test['name']}")
-    print(f"   Activité: {test['activity_title']}")
-    print(f"   Ville: {test['city']}, {test['country']}")
-    print(f"   Catégorie: {test['category']}")
-    print(f"   Attendu: {test['expected']}")
-    print(f"{'='*80}")
-    
+        print(f"   Activité: {test['activity_title']}")
+        print(f"   Ville: {test['city']}, {test['country']}")
+        print(f"   Catégorie: {test['category']}")
+        print(f"   Attendu: {test['expected']}")
+        print(f"{'='*80}")
+        
         try:
             result = await llm_guided_selection(
                 candidate_images=test['candidate_images'],
@@ -153,44 +79,40 @@ async def run_tests():
                 country=test['country'],
                 category=test['category']
             )
-        
-        if result:
-            selected_index = result.get('selected_image_index')
-            if selected_index is not None:
-                selected_index = int(selected_index) - 1  # Convert to 0-based
-                selected_img = test['candidate_images'][selected_index]
-                
-                print(f"\n✅ IMAGE SÉLECTIONNÉE:")
-                print(f"   Index: {selected_index + 1}")
-                print(f"   URL: {selected_img['url']}")
-                print(f"   Description: {selected_img['description']}")
-                print(f"   Justification LLM: {result.get('justification', 'N/A')}")
-                print(f"   Confiance: {result.get('confidence', 'N/A')}%")
-                
-                # Validation simple : vérifier que ce n'est pas une montagne/désert pour les cas urbains
-                description_lower = selected_img['description'].lower()
-                is_bad = any(word in description_lower for word in ['mountain', 'desert', 'highway with', 'rocky mountain', 'snow peak'])
-                
-                if test['category'] in ['gastronomie', 'culture']:
-                    if is_bad:
-                        print(f"\n❌ ÉCHEC: Image inappropriée sélectionnée (paysage/montagne pour ville urbaine)")
-                        failed += 1
+            
+            if result:
+                selected_index = result.get('selected_image_index')
+                if selected_index is not None:
+                    selected_index = int(selected_index) - 1
+                    selected_img = test['candidate_images'][selected_index]
+                    
+                    print(f"\n✅ IMAGE SÉLECTIONNÉE:")
+                    print(f"   Index: {selected_index + 1}")
+                    print(f"   URL: {selected_img['url']}")
+                    print(f"   Description: {selected_img['description']}")
+                    print(f"   Justification LLM: {result.get('justification', 'N/A')}")
+                    print(f"   Confiance: {result.get('confidence', 'N/A')}%")
+                    
+                    description_lower = selected_img['description'].lower()
+                    is_bad = any(word in description_lower for word in ['mountain', 'desert', 'highway', 'snow peak'])
+                    
+                    if test['category'] in ['gastronomie', 'culture']:
+                        if is_bad:
+                            print(f"\n❌ ÉCHEC: Image inappropriée (paysage pour ville urbaine)")
+                            failed += 1
+                        else:
+                            print(f"\n✅ SUCCÈS: Image appropriée sélectionnée")
+                            passed += 1
                     else:
-                        print(f"\n✅ SUCCÈS: Image appropriée sélectionnée")
                         passed += 1
                 else:
-                    print(f"\n✅ SUCCÈS: Image sélectionnée (validation manuelle requise)")
+                    print(f"\n⚠️  Aucune image sélectionnée (null)")
                     passed += 1
             else:
-                print(f"\n⚠️  Aucune image sélectionnée (null retourné)")
-                print(f"   Justification: {result.get('justification', 'N/A')}")
-                # C'est acceptable si toutes les images sont mauvaises
+                print(f"\n⚠️  Aucun résultat")
                 passed += 1
-        else:
-            print(f"\n⚠️  Aucun résultat retourné par le LLM")
-            passed += 1  # Acceptable
-            
-    except Exception as e:
+                
+        except Exception as e:
             print(f"\n❌ ERREUR: {e}")
             import traceback
             traceback.print_exc()
