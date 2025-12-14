@@ -188,8 +188,47 @@ def generate_article_with_llm(prompt, language='fr'):
         return None
 
 
-def fetch_unsplash_image(query):
-    """Fetch relevant image from Unsplash"""
+def fetch_intelligent_image(query, activity_type=None):
+    """Fetch relevant image using the intelligent image system"""
+    try:
+        print(f"🧠 Using intelligent image system for: {query}")
+        
+        # Import the ultimate image relevance system
+        from ultimate_image_relevance_system import UltimateImageRelevanceSystem
+        
+        # Initialize the system
+        image_system = UltimateImageRelevanceSystem()
+        
+        # Prepare context for better image selection
+        context = {
+            'activity_name': query,
+            'activity_type': activity_type or 'cultural',
+            'destination': query,
+            'search_mode': 'blog_article'
+        }
+        
+        # Get the best image
+        result = image_system.select_best_image(
+            activity_name=query,
+            destination_context=query,
+            activity_type=activity_type or 'cultural',
+            max_results=1
+        )
+        
+        if result and 'url' in result:
+            print(f"✅ Intelligent image found: {result['url']}")
+            return result['url']
+        else:
+            print("⚠️ Intelligent system returned no result, falling back to Unsplash")
+            return fetch_unsplash_fallback(query)
+            
+    except Exception as e:
+        print(f"⚠️ Intelligent image system error: {str(e)}, using fallback")
+        return fetch_unsplash_fallback(query)
+
+
+def fetch_unsplash_fallback(query):
+    """Fallback: Fetch relevant image from Unsplash"""
     if not UNSPLASH_ACCESS_KEY:
         print("⚠️ No Unsplash key, using placeholder")
         return f"https://source.unsplash.com/800x600/?{query.replace(' ', ',')}"
