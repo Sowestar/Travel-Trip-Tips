@@ -165,7 +165,7 @@ class UltimateImageRelevanceSystem:
                     pexels_results = await search_pexels(session, query, per_page=2)
                     for img in pexels_results:
                         img['query_priority'] = priority
-                        img['query_strategy'] = strategy
+                        img['query_strategy'] = 'pexels'
                         all_candidates.append(img)
                 except Exception as e:
                     logger.warning(f"   ⚠️  Pexels error: {e}")
