@@ -5795,17 +5795,25 @@ Generate {activities_needed} additional DIVERSE activities for {request.destinat
             
             try:
                 # Créer un prompt très simple qui GARANTIT des résultats
-                ultimate_fallback_prompt = f"""Generate {missing_count + 2} popular tourist activities for {request.destination}.
+                ultimate_fallback_prompt = f"""Respond ONLY with valid JSON. No explanation.
 
-Requirements:
-- SIMPLE and POPULAR activities (museums, parks, monuments, restaurants)
-- Include main landmarks and tourist attractions
-- Expand radius to 10km if needed
-- Mix categories: culture, nature, gastronomie
-- Language: {request.profile.language}
+Generate {missing_count + 2} popular activities for {request.destination}.
+Include major landmarks, museums, parks, restaurants.
+Language: Write in {request.profile.language}
 
-JSON format:
-{{"activities": [{{"title": "landmark name", "description": "short description", "category": "culture|gastronomie|nature", "coordinates": [lat, lng], "distance_from_center": 3.0, "duration_minutes": 120}}]}}
+JSON (copy this structure):
+{{
+  "activities": [
+    {{
+      "title": "Western Wall",
+      "description": "Historic site",
+      "category": "culture",
+      "coordinates": [31.77, 35.23],
+      "distance_from_center": 2.0,
+      "duration_minutes": 60
+    }}
+  ]
+}}
 """
                 
                 ultimate_message = UserMessage(text=ultimate_fallback_prompt)
