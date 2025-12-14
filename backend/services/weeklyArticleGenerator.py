@@ -407,9 +407,9 @@ FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>."""
     content_es = await translate_article(title_fr, content_fr, 'Spanish')
     content_de = await translate_article(title_fr, content_fr, 'German')
     
-    title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"TTT Top: {activity_title}"
-    title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"Top TTT: {activity_title}"
-    title_de = re.search(r'<h2>(.*?)</h2>', content_de).group(1) if content_de and '<h2>' in content_de else f"TTT Top: {activity_title}"
+    title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"{activity_title}: my authentic experience in {destination}"
+    title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"{activity_title}: mi experiencia auténtica en {destination}"
+    title_de = re.search(r'<h2>(.*?)</h2>', content_de).group(1) if content_de and '<h2>' in content_de else f"{activity_title}: meine authentische Erfahrung in {destination}"
     
     content_en = re.sub(r'<h2>.*?</h2>', '', content_en) if content_en else ''
     content_es = re.sub(r'<h2>.*?</h2>', '', content_es) if content_es else ''
