@@ -199,14 +199,6 @@ def fetch_intelligent_image(query, activity_type=None):
         # Initialize the system
         image_system = UltimateImageRelevanceSystem()
         
-        # Prepare context for better image selection
-        context = {
-            'activity_name': query,
-            'activity_type': activity_type or 'cultural',
-            'destination': query,
-            'search_mode': 'blog_article'
-        }
-        
         # Get the best image
         result = image_system.select_best_image(
             activity_name=query,
