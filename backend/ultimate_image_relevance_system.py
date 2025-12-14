@@ -123,11 +123,11 @@ class UltimateImageRelevanceSystem:
         # Enrichir les queries avec les keywords du monument
         if enhanced_keywords:
             enriched_queries = []
-            for query, priority, strategy in queries[:5]:  # Top 5 queries
+            for query, priority in queries[:5]:  # Top 5 queries
                 # Ajouter une variante avec keyword
                 for keyword in enhanced_keywords[:2]:  # Top 2 keywords
                     enriched_query = f"{query} {keyword}"
-                    enriched_queries.append((enriched_query, priority + 5, f"{strategy}+keyword"))
+                    enriched_queries.append((enriched_query, priority + 5))
             
             # Fusionner et trier
             all_queries = queries + enriched_queries
