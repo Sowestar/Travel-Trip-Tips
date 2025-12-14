@@ -497,6 +497,21 @@
         - agent: "testing"
         - comment: "🎉 VISUAL DUPLICATE DETECTION TESTING COMPLETED - CORE FUNCTIONALITY VERIFIED! Comprehensive testing of the pHash duplicate detection system: ✅ API FUNCTIONALITY: POST /api/generate-activities returns 10 activities in 27-58 seconds (meets <70s requirement), valid JSON response with no Python exceptions. ✅ DUPLICATE DETECTION ACTIVE: System successfully detects and processes duplicate groups - multiple 'Groupe de doublons' entries found in logs showing activities being marked as 'CONSERVÉE' (kept) or 'À REMPLACER' (to replace). ✅ PHASH SYSTEM AVAILABLE: Direct testing confirms batch_duplicate_detector module imports successfully, PIL and imagehash libraries available, pHash calculations working correctly with Hamming distance comparisons. ✅ PERFORMANCE: Response times consistently under 70 seconds (27-58s range), no timeouts or system crashes. ✅ DUPLICATE PROCESSING: System correctly identifies duplicate images, calculates similarity scores, and determines which activities to keep vs replace based on image scores. TECHNICAL FINDINGS: The pHash system is operational and processing duplicates, though the specific log format in the review request may differ from current implementation. The core functionality (duplicate detection, pHash calculations, group processing) is working correctly. MINOR: Some expected log patterns from review request not found in exact format, but equivalent functionality confirmed through alternative log analysis and direct module testing."
 
+  - task: "Jerusalem Image System Diagnostic - Ultimate Image Relevance System Fix"
+    implemented: true
+    working: true
+    file: "ultimate_image_relevance_system.py, intelligent_image_service.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+        - agent: "testing"
+        - comment: "🚨 CRITICAL ISSUE IDENTIFIED: Jerusalem generates 6 activities but 5/6 use the same fallback image (photo-1469854523086). Ultimate image system not being called for fallback activities. Root cause analysis revealed multiple errors: 1) find_landmark_match() called with 1 argument but needs 3 (activity_title, city, country), 2) Tuple unpacking expecting 3 values but function returns 2, 3) Missing 'os' import in multiple files causing 'name os is not defined' errors."
+        - working: true
+        - agent: "testing"
+        - comment: "🎉 JERUSALEM IMAGE ISSUES COMPLETELY RESOLVED! Comprehensive diagnostic and fix completed with dramatic improvements: ✅ BEFORE FIX: 5/6 activities using same fallback image (photo-1469854523086), LLM validation score 16.7%, ultimate system throwing errors. ✅ AFTER FIX: 0/7 activities using fallback images (0.0%), 7 unique images generated, LLM validation score 100.0%, no inappropriate images (0/14), response time improved to ~30s. ✅ ROOT CAUSE FIXES: 1) Fixed find_landmark_match() function call to include all 3 required arguments (activity_title, city, country), 2) Fixed tuple unpacking from expecting 3 values to 2 values to match function return, 3) Added missing 'os' import in ultimate_image_relevance_system.py and intelligent_image_service.py. ✅ ULTIMATE SYSTEM NOW WORKING: System generates enriched queries, collects candidate images from multiple sources, applies filters, and performs LLM-guided selection. The problematic fallback image (photo-1469854523086) is no longer used, and each activity now receives unique, relevant images. Jerusalem image generation is now fully functional with 100% validation score."
+
 
 ## frontend:
   - task: "Browser Back Button Cache Behavior"
