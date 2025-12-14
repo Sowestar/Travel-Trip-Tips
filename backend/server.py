@@ -7424,7 +7424,7 @@ async def get_stripe_payment_status(session_id: str):
 async def stripe_webhook_handler(request: Request):
     """Handle Stripe webhooks"""
     try:
-        if not stripe_api_key:
+        if not STRIPE_API_KEY:
             raise HTTPException(status_code=500, detail="Stripe not configured")
         
         # Get request body and signature
@@ -7437,7 +7437,7 @@ async def stripe_webhook_handler(request: Request):
         # Initialize Stripe checkout
         host_url = str(request.base_url).rstrip('/')
         webhook_url = f"{host_url}/api/webhook/stripe"
-        stripe_checkout_instance = StripeCheckout(api_key=stripe_api_key, webhook_url=webhook_url)
+        stripe_checkout_instance = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
         
         # Handle webhook
         webhook_response = await stripe_checkout_instance.handle_webhook(body, signature)
