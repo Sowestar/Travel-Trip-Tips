@@ -137,8 +137,8 @@ async def run_tests():
     failed = 0
 
     for test in test_cases:
-    print(f"\n{'='*80}")
-    print(f"📋 TEST: {test['name']}")
+        print(f"\n{'='*80}")
+        print(f"📋 TEST: {test['name']}")
     print(f"   Activité: {test['activity_title']}")
     print(f"   Ville: {test['city']}, {test['country']}")
     print(f"   Catégorie: {test['category']}")
