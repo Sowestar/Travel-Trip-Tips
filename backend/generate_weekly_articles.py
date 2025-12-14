@@ -407,9 +407,9 @@ FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>."""
     
     # Extract translated titles
     import re
-    title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"TTT Top: {activity_title} is our travelers' #1 preference"
-    title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"Top TTT: {activity_title} es la preferencia n°1 de nuestros viajeros"
-    title_de = re.search(r'<h2>(.*?)</h2>', content_de).group(1) if content_de and '<h2>' in content_de else f"TTT Top: {activity_title} ist die Nr. 1 Präferenz unserer Reisenden"
+    title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"{activity_title}: my authentic experience in {destination}"
+    title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"{activity_title}: mi experiencia auténtica en {destination}"
+    title_de = re.search(r'<h2>(.*?)</h2>', content_de).group(1) if content_de and '<h2>' in content_de else f"{activity_title}: meine authentische Erfahrung in {destination}"
     
     # Remove title tags from content
     content_en = re.sub(r'<h2>.*?</h2>', '', content_en) if content_en else ''
