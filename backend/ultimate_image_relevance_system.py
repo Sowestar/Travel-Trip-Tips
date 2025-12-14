@@ -206,47 +206,15 @@ class UltimateImageRelevanceSystem:
         )[:10]  # Top 10
         
         # ========================================================================
-        # TECHNIQUE 3: Vision Recognition (+25%)
+        # TECHNIQUE 3: Vision Recognition (+25%) - TEMPORAIREMENT DÉSACTIVÉ
         # ========================================================================
-        logger.info("\n👁️  TECHNIQUE 3: Vision AI validation (top 5)...")
-        vision_validated = []
+        # NOTE: Vision AI semble laisser passer des images non pertinentes
+        # On s'appuie sur le LLM validation stricte (Technique 6) à la place
+        logger.info("\n👁️  TECHNIQUE 3: Skipping Vision AI (relying on LLM validation)...")
         
-        for i, img in enumerate(filtered_candidates[:5]):
-            logger.info(f"   [{i+1}/5] Validating: {img['url'][:60]}...")
-            
-            try:
-                accept, confidence, reason = await validate_activity_image_with_vision(
-                    image_url=img['url'],
-                    activity_title=activity_title,
-                    city=city,
-                    country=country
-                )
-                
-                img['vision_accept'] = accept
-                img['vision_confidence'] = confidence
-                img['vision_reason'] = reason
-                
-                if accept:
-                    logger.info(f"      ✅ ACCEPTED (confidence: {confidence}%)")
-                    logger.info(f"      {reason[:80]}...")
-                    vision_validated.append(img)
-                    self.stats['vision_boost'] += 1
-                else:
-                    logger.info(f"      ❌ REJECTED (confidence: {confidence}%)")
-                    logger.info(f"      {reason[:80]}...")
-                
-            except Exception as e:
-                logger.warning(f"      ⚠️  Vision AI error: {e}")
-                # En cas d'erreur, garder quand même
-                img['vision_accept'] = True
-                img['vision_confidence'] = 50
-                img['vision_reason'] = f"Vision AI unavailable: {str(e)}"
-                vision_validated.append(img)
-        
-        # Si aucune validée, prendre les 5 meilleures
-        if not vision_validated:
-            logger.warning("   ⚠️  No images validated by Vision AI, using top filtered")
-            vision_validated = filtered_candidates[:5]
+        # Utiliser directement les top 10 candidates filtrées
+        vision_validated = filtered_candidates[:10]  # Plus de candidates pour LLM
+        logger.info(f"   Using top {len(vision_validated)} filtered candidates for LLM validation")
         
         # ========================================================================
         # TECHNIQUE 6: Validation LLM stricte (+10%)
