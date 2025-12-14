@@ -426,6 +426,31 @@ Demande-toi : "Si je montre cette photo à un voyageur qui ne connaît pas {city
 - **"Mur des Lamentations" avec route/voiture → REJET** (monument ≠ véhicule)
 - **Toute activité urbaine avec paysage naturel/désert → REJET IMMÉDIAT**
 
+**RÈGLES CONTEXTUELLES SUPPLÉMENTAIRES (À APPLIQUER EN PLUS DU RESTE) :**
+
+1) Cohérence avec la ville et le type d'activité
+- Si la ville est une ville urbaine de plaine (ex : Nantes, Romainville, Paris, Lyon, etc.), tu dois REJETER :
+  - les paysages de haute montagne,
+  - les déserts,
+  - les plages tropicales,
+  - les grands canyons ou paysages extrêmes.
+- Pour ces villes, privilégie :
+  - rues, bâtiments, façades, marchés, parcs urbains, places, ponts, quais, architecture locale.
+
+2) Règles spécifiques par catégorie :
+- Catégorie "gastronomie" ou "marché" :
+  - L'image doit montrer de la nourriture, des stands, des étals, un marché, une terrasse de café ou un lieu où l'on mange.
+  - Tu dois REJETER les images de paysages naturels (montagnes, forêts, falaises, mer, etc.) si aucun élément gastronomique n'est visible.
+- Catégorie "culture" (musée, château, église, bâtiment historique) :
+  - L'image doit montrer un bâtiment, une façade, un intérieur de salle, une œuvre d'art, ou un élément architectural.
+  - Tu dois REJETER les photos de routes, bouchons, ronds-points, paysages naturels sans bâtiment identifiable.
+- Catégorie "parc", "nature", "jardin" :
+  - L'image doit montrer un parc, des arbres, des sentiers, de la verdure, éventuellement de l'eau.
+  - Évite les paysages extrêmes qui ne correspondent pas à la ville (hautes montagnes pour une ville de plaine, etc.), sauf si l'activité mentionne explicitement un massif ou une randonnée en montagne.
+
+3) Score minimal
+- Si l'image ne respecte pas les règles ci-dessus, tu dois lui donner un score de pertinence ≤ 40 et "accept": false, même si elle est esthétiquement belle.
+
 **VALIDATION STRICTE :**
 - Si AUCUNE image ne passe tous les critères → retourne null
 - Ne choisis une image que si tu es SÛR à 90%+ qu'elle illustre parfaitement l'activité
