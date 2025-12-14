@@ -359,25 +359,31 @@ def generate_activity_article(activity_id, activity_title, destination, views, a
     """Generate Article 2: Top Activity of the week"""
     print(f"\n🎢 Generating activity article for: {activity_title}")
     
-    # French article
-    title_fr = f"Top TTT : {activity_title} est la préférence n°1 de nos voyageurs"
+    # French article - expérience personnelle
+    title_fr = f"{activity_title} : mon expérience authentique à {destination}"
     
-    prompt_fr = f"""Rédige un article de blog de 400-600 mots sur l'activité: {activity_title} à {destination}
+    prompt_fr = f"""Tu es un voyageur qui a vécu l'expérience "{activity_title}" à {destination}. Rédige un article de blog personnel de 500-700 mots racontant cette expérience.
 
 TITRE: {title_fr}
 
-STRUCTURE REQUISE (en HTML propre, sans ```html):
-- Introduction sur la popularité de cette activité ({views} vues cette semaine)
-- Description détaillée de l'activité et ce qui la rend unique
-- Avis et expériences de voyageurs TTT (inventer 2-3 témoignages courts)
-- Conseils pratiques (durée, meilleur moment, réservation)
-- Catégorie de l'activité (culture, gastronomie, nature, aventure)
-- Call-to-action pour découvrir cette activité sur TTT
+STRUCTURE NARRATIVE (en HTML propre, sans ```html):
+- Introduction: Raconte pourquoi tu as choisi cette activité et tes attentes
+- Le déroulement: Décris ton expérience étape par étape (première personne "j'ai vécu", "j'ai ressenti")
+- Moments marquants: Partage 2-3 instants mémorables ou surprenants
+- Aspects pratiques: Donne des infos concrètes (durée, prix approximatif, comment réserver, meilleur moment)
+- Ce que j'aurais aimé savoir: Conseils personnels pour mieux profiter de l'activité
+- Conclusion personnelle: Explique ce que cette expérience t'a apporté
 
-STYLE: Personnel, authentique, comme un ami qui partage son expérience.
-TON: Enthousiaste et informatif, sans être commercial.
-FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>, <blockquote> pour les avis.
-"""
+RÈGLES STRICTES:
+- JAMAIS mentionner "TTT" ou toute référence à une plateforme/service
+- Écrire à la première personne ("je", "mon", "ma", "j'ai")
+- Ton authentique et enthousiaste, comme un récit d'expérience
+- Inclure des émotions et sensations vécues
+- Être honnête (mentionner un petit point négatif si pertinent)
+- PAS de témoignages inventés d'autres personnes
+- Conclure naturellement, sans appel commercial
+
+FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>."""
     
     content_fr = generate_article_with_llm(prompt_fr, 'fr')
     if not content_fr:
