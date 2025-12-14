@@ -265,25 +265,29 @@ def generate_destination_article(destination, views, author):
     """Generate Article 1: Top Destination of the week"""
     print(f"\n📍 Generating destination article for: {destination}")
     
-    # French article
-    title_fr = f"Pourquoi {destination} séduit de plus en plus les voyageurs TTT"
+    # French article - récit personnel authentique
+    title_fr = f"Mon séjour inoubliable à {destination}"
     
-    prompt_fr = f"""Rédige un article de blog de 400-600 mots sur la destination: {destination}
+    prompt_fr = f"""Tu es un voyageur passionné qui vient de rentrer d'un voyage à {destination}. Rédige un article de blog personnel de 500-700 mots racontant ton expérience.
 
 TITRE: {title_fr}
 
-STRUCTURE REQUISE (en HTML propre, sans ```html):
-- Introduction engageante sur la popularité récente ({views} vues cette semaine)
-- Section sur les activités principales à faire
-- Section sur la météo actuelle et meilleure période pour visiter
-- Section sur le coût de la vie (budget quotidien estimé)
-- Conseil culturel important à connaître
-- Conclusion avec appel à l'action
+STRUCTURE NARRATIVE (en HTML propre, sans ```html):
+- Introduction: Raconte ton arrivée et ta première impression (anecdote personnelle)
+- Expériences marquantes: Décris 2-3 moments forts de ton voyage (première personne "j'ai", "je suis allé(e)")
+- Découvertes culinaires: Parle des plats que tu as goûtés et aimés
+- Rencontres locales: Mentionne une interaction avec des habitants
+- Conseils pratiques: Partage tes astuces (meilleure période, budget réaliste ~80-100€/jour, transport)
+- Conclusion émotionnelle: Exprime ce que ce voyage t'a apporté
 
-STYLE: Personnel, authentique, comme un ami qui partage son expérience.
-TON: Chaleureux et informatif, sans être commercial.
-FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>.
-"""
+RÈGLES STRICTES:
+- JAMAIS mentionner "TTT" ou toute référence à une plateforme/service
+- Écrire à la première personne ("je", "mon", "ma")
+- Ton authentique et personnel, comme un récit de voyage
+- Inclure des détails sensoriels (couleurs, odeurs, sons, saveurs)
+- Être chaleureux et inspirant, sans être commercial
+
+FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>."""
     
     content_fr = generate_article_with_llm(prompt_fr, 'fr')
     if not content_fr:
