@@ -95,7 +95,7 @@ class UltimateImageRelevanceSystem:
         # TECHNIQUE 2: Keywords par monument (+20%)
         # ========================================================================
         logger.info("🔑 TECHNIQUE 2: Extracting landmark keywords...")
-        landmark_match = find_landmark_match(activity_title)
+        landmark_match = find_landmark_match(activity_title, city, country)
         enhanced_keywords = []
         
         if landmark_match:
