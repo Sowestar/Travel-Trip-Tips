@@ -3031,6 +3031,9 @@ const ProfilePage = () => {
     handleAuthRedirect();
     setProfile(prev => ({ ...prev, language: i18n.language }));
     
+    // Mettre à jour l'attribut lang du HTML au chargement et à chaque changement
+    document.documentElement.setAttribute('lang', i18n.language);
+    
     // Load extra information about destination
     const destination = localStorage.getItem('triptease_destination');
   }, [i18n.language]);
