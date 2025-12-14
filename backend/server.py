@@ -7296,13 +7296,13 @@ async def create_stripe_checkout(request: StripeCheckoutRequest, http_request: R
         
         package = PAYMENT_PACKAGES[package_type]
         
-        if not stripe_api_key:
+        if not STRIPE_API_KEY:
             raise HTTPException(status_code=500, detail="Stripe not configured")
         
         # Initialize Stripe checkout with webhook URL
         host_url = str(http_request.base_url).rstrip('/')
         webhook_url = f"{host_url}/api/webhook/stripe"
-        stripe_checkout_instance = StripeCheckout(api_key=stripe_api_key, webhook_url=webhook_url)
+        stripe_checkout_instance = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
         
         # Create success and cancel URLs
         success_url = f"{origin_url}/payment-success?session_id={{CHECKOUT_SESSION_ID}}"
@@ -7366,11 +7366,11 @@ async def create_stripe_checkout(request: StripeCheckoutRequest, http_request: R
 async def get_stripe_payment_status(session_id: str):
     """Get Stripe payment status and update user account"""
     try:
-        if not stripe_api_key:
+        if not STRIPE_API_KEY:
             raise HTTPException(status_code=500, detail="Stripe not configured")
         
         # Initialize Stripe checkout (webhook URL not needed for status check)
-        stripe_checkout_instance = StripeCheckout(api_key=stripe_api_key, webhook_url="https://placeholder.com")
+        stripe_checkout_instance = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url="https://placeholder.com")
         
         # Get checkout status from Stripe
         status_response = await stripe_checkout_instance.get_checkout_status(session_id)
