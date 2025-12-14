@@ -5835,16 +5835,34 @@ JSON (copy this structure):
                     
                     logging.info(f"✅ Ultimate fallback generated {len(fallback_activities)} activities")
                     
-                    # Ajouter les activités manquantes
+                    # Ajouter les activités manquantes AVEC images du système ultime
                     for fb_activity in fallback_activities[:missing_count]:
+                        fb_title = fb_activity.get("title", f"Activity in {city_name}")
+                        
+                        # 🎯 Obtenir une image pertinente via système ultime
+                        try:
+                            logging.info(f"🎯 Getting image for fallback activity: {fb_title}")
+                            fb_image_result = await get_ultimate_activity_image(
+                                activity_title=fb_title,
+                                city=city_name,
+                                country=country_name,
+                                category=fb_activity.get("category", "culture"),
+                                tags=[]
+                            )
+                            fb_image_url = fb_image_result.get('url', f"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80")
+                            logging.info(f"✅ Fallback image obtained (score: {fb_image_result.get('final_score')})")
+                        except Exception as e:
+                            logging.error(f"❌ Error getting image for fallback activity: {e}")
+                            fb_image_url = f"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80"
+                        
                         activities.append(
                             Activity(
-                                title=fb_activity.get("title", f"Activity in {city_name}"),
+                                title=fb_title,
                                 description=fb_activity.get("description", "Discover this location"),
                                 category=fb_activity.get("category", "culture"),
                                 city=city_name,
                                 country=country_name,
-                                image_url=f"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80",
+                                image_url=fb_image_url,
                                 coordinates=fb_activity.get("coordinates", destination_coords),
                                 distance_from_center=fb_activity.get("distance_from_center", 3.0),
                                 duration_minutes=fb_activity.get("duration_minutes", 120),
