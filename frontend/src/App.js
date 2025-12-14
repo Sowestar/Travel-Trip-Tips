@@ -1724,7 +1724,11 @@ const LanguageSelector = () => {
         onChange={(e) => {
           const newLang = e.target.value;
           i18n.changeLanguage(newLang);
-          // Dispatch événement pour le script PWA vanilla JS
+          
+          // SOLUTION ROBUSTE: Mettre à jour l'attribut lang du HTML
+          document.documentElement.setAttribute('lang', newLang);
+          
+          // Dispatch événement pour le script PWA vanilla JS (backup)
           window.dispatchEvent(new CustomEvent('languageChanged', { detail: { language: newLang } }));
           console.log('🌐 Language changed to:', newLang);
         }}
