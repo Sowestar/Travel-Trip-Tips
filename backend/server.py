@@ -5820,7 +5820,17 @@ JSON (copy this structure):
                 ultimate_response = await llm_chat.send_message(ultimate_message)
                 
                 try:
-                    ultimate_data = json.loads(ultimate_response.strip())
+                    # Nettoyer la réponse (enlever markdown, backticks, etc.)
+                    clean_response = ultimate_response.strip()
+                    if '```json' in clean_response:
+                        clean_response = clean_response.split('```json')[1].split('```')[0]
+                    elif '```' in clean_response:
+                        clean_response = clean_response.split('```')[1].split('```')[0]
+                    
+                    clean_response = clean_response.strip()
+                    logging.info(f"📝 Parsing fallback response: {clean_response[:200]}...")
+                    
+                    ultimate_data = json.loads(clean_response)
                     fallback_activities = ultimate_data.get("activities", [])
                     
                     logging.info(f"✅ Ultimate fallback generated {len(fallback_activities)} activities")
