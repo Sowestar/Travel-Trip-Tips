@@ -114,10 +114,9 @@ class UltimateImageRelevanceSystem:
         # ========================================================================
         logger.info("\n🔍 TECHNIQUE 1: Generating smart queries...")
         queries = generate_search_queries(
-            activity_title=activity_title,
+            title=activity_title,
             city=city,
             country=country,
-            category=category,
             tags=tags or []
         )
         
