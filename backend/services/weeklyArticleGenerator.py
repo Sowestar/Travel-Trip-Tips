@@ -282,9 +282,9 @@ FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>."""
     content_de = await translate_article(title_fr, content_fr, 'German')
     
     # Extract titles
-    title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"Why {destination} is attracting TTT travelers"
-    title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"Por qué {destination} seduce a los viajeros TTT"
-    title_de = re.search(r'<h2>(.*?)</h2>', content_de).group(1) if content_de and '<h2>' in content_de else f"Warum {destination} TTT-Reisende anzieht"
+    title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"My unforgettable stay in {destination}"
+    title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"Mi estancia inolvidable en {destination}"
+    title_de = re.search(r'<h2>(.*?)</h2>', content_de).group(1) if content_de and '<h2>' in content_de else f"Mein unvergesslicher Aufenthalt in {destination}"
     
     # Clean content
     content_en = re.sub(r'<h2>.*?</h2>', '', content_en) if content_en else ''
