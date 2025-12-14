@@ -147,7 +147,7 @@ class UltimateImageRelevanceSystem:
         
         import aiohttp
         async with aiohttp.ClientSession() as session:
-            for query, priority, strategy in all_queries[:8]:  # Top 8 queries
+            for query, priority in all_queries[:8]:  # Top 8 queries
                 logger.info(f"   Query: {query[:60]}... (priority: {priority})")
                 
                 # Unsplash
@@ -155,7 +155,7 @@ class UltimateImageRelevanceSystem:
                     unsplash_results = await search_unsplash(session, query, per_page=3)
                     for img in unsplash_results:
                         img['query_priority'] = priority
-                        img['query_strategy'] = strategy
+                        img['query_strategy'] = 'unsplash'
                         all_candidates.append(img)
                 except Exception as e:
                     logger.warning(f"   ⚠️  Unsplash error: {e}")
