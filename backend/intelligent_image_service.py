@@ -468,37 +468,13 @@ Demande-toi : "Si je montre cette photo à un voyageur qui ne connaît pas {city
 Réponds UNIQUEMENT le JSON, rien d'autre."""
 
     try:
-        # 🆕 Utiliser Litellm avec Emergent LLM Key (compatible Claude)
-        if EMERGENT_LLM_KEY:
-            import litellm
-            
-            # Configure proxy pour Emergent LLM Key
-            proxy_url = os.getenv("INTEGRATION_PROXY_URL", "https://integrations.emergentagent.com")
-            
-            completion = litellm.completion(
-                model="claude/claude-sonnet-4-20250514",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": "Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain."
-                    },
-                    {
-                        "role": "user",
-                        "content": prompt
-                    }
-                ],
-                api_key=EMERGENT_LLM_KEY,
-                api_base=proxy_url + "/llm",
-                custom_llm_provider="openai",
-                temperature=0.1,
-                max_tokens=500
-            )
-            response_text = completion.choices[0].message.content
-        else:
-            # Fallback sur Groq si Emergent LLM Key non disponible
+        # Utiliser Groq pour la validation LLM (plus simple et stable)
+        if groq_key or EMERGENT_LLM_KEY:
             from groq import Groq
             
-            client = Groq(api_key=groq_key)
+            # Utiliser EMERGENT_LLM_KEY en priorité, sinon groq_key
+            api_key = EMERGENT_LLM_KEY if EMERGENT_LLM_KEY else groq_key
+            client = Groq(api_key=api_key)
             
             completion = client.chat.completions.create(
                 model="llama-3.3-70b-versatile",
