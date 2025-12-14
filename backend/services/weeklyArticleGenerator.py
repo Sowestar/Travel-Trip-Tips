@@ -242,21 +242,28 @@ async def generate_destination_article(destination, views, author):
         print(f"⚠️ Skipping duplicate destination article for: {destination}")
         return None
     
-    title_fr = f"Pourquoi {destination} séduit de plus en plus les voyageurs TTT"
+    title_fr = f"Mon séjour inoubliable à {destination}"
     
-    prompt_fr = f"""Rédige un article de blog de 400-600 mots sur: {destination}
+    prompt_fr = f"""Tu es un voyageur passionné qui vient de rentrer d'un voyage à {destination}. Rédige un article de blog personnel de 500-700 mots racontant ton expérience.
 
 TITRE: {title_fr}
 
-STRUCTURE (HTML propre, sans ```html):
-- Introduction ({views} vues cette semaine)
-- Activités principales
-- Météo et meilleure période
-- Coût de la vie
-- Conseil culturel
-- Conclusion avec CTA
+STRUCTURE NARRATIVE (en HTML propre, sans ```html):
+- Introduction: Raconte ton arrivée et ta première impression (anecdote personnelle)
+- Expériences marquantes: Décris 2-3 moments forts de ton voyage (première personne "j'ai", "je suis allé(e)")
+- Découvertes culinaires: Parle des plats que tu as goûtés et aimés
+- Rencontres locales: Mentionne une interaction avec des habitants
+- Conseils pratiques: Partage tes astuces (meilleure période, budget réaliste ~80-100€/jour, transport)
+- Conclusion émotionnelle: Exprime ce que ce voyage t'a apporté
 
-FORMAT: HTML avec <h3>, <p>, <ul>, <strong>."""
+RÈGLES STRICTES:
+- JAMAIS mentionner "TTT" ou toute référence à une plateforme/service
+- Écrire à la première personne ("je", "mon", "ma")
+- Ton authentique et personnel, comme un récit de voyage
+- Inclure des détails sensoriels (couleurs, odeurs, sons, saveurs)
+- Être chaleureux et inspirant, sans être commercial
+
+FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>."""
     
     content_fr = await generate_with_llm(prompt_fr, 'fr')
     if not content_fr:
