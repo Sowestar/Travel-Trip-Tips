@@ -82,8 +82,8 @@
     button.innerHTML = t.install;
     button.style.cssText = `
       position: fixed !important;
-      top: 15px !important;
-      right: 15px !important;
+      top: 4.5rem !important;
+      right: 1rem !important;
       z-index: 9999999 !important;
       padding: 10px 20px !important;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
