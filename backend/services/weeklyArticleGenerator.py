@@ -397,8 +397,8 @@ FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>."""
     if not content_fr:
         return None
     
-    print("🖼️  Fetching image...")
-    image_url = fetch_unsplash_image(f"{activity_title} {destination}".replace(',', ' '))
+    print("🖼️  Fetching intelligent image...")
+    image_url = fetch_intelligent_image(f"{activity_title} {destination}".replace(',', ' '), activity_type='activity')
     
     article_id = str(uuid.uuid4())
     
