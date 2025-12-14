@@ -243,22 +243,12 @@
     
     // Fonction pour détecter et mettre à jour la langue
     function updateLanguage() {
-      // Essayer plusieurs sources pour détecter la langue
-      // PRIORITÉ 1: localStorage (utilisé par i18next)
-      // PRIORITÉ 2: attribut lang du html
-      // PRIORITÉ 3: langue du navigateur
-      let newLang = 
-        localStorage.getItem('i18nextLng') || 
-        document.documentElement.lang || 
-        document.documentElement.getAttribute('lang') ||
-        document.querySelector('html').getAttribute('lang') ||
-        navigator.language || 
-        'fr';
-      
+      // Lire directement l'attribut lang du HTML (source unique de vérité)
+      const newLang = document.documentElement.getAttribute('lang') || 'fr';
       const newLangCode = newLang.split('-')[0].toLowerCase();
       const newT = translations[newLangCode] || translations.fr;
       
-      console.log('🌐 PWA Language update detected:', newLangCode, 'from source:', newLang);
+      console.log('🌐 PWA Language update detected:', newLangCode, 'from HTML lang attribute');
       
       // Mettre à jour le bouton
       button.innerHTML = newT.install;
@@ -267,78 +257,20 @@
       rebuildModal(newT);
     }
     
-    // Observer les changements de langue sur l'élément HTML
-    const observer = new MutationObserver(function(mutations) {
+    // Observer les changements de l'attribut lang sur l'élément HTML
+    const langObserver = new MutationObserver(function(mutations) {
       mutations.forEach(function(mutation) {
         if (mutation.type === 'attributes' && mutation.attributeName === 'lang') {
-          console.log('🔄 HTML lang attribute changed');
+          console.log('🔄 HTML lang attribute changed to:', document.documentElement.getAttribute('lang'));
           updateLanguage();
         }
       });
     });
     
-    observer.observe(document.documentElement, {
+    langObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['lang']
     });
-    
-    // ROBUSTE: Écouter les changements de langue de TOUTES les manières possibles
-    
-    // 1. Écouter les changements dans localStorage (même fenêtre)
-    const checkLanguage = function() {
-      const currentLang = localStorage.getItem('i18nextLng') || 'fr';
-      const currentLangCode = currentLang.split('-')[0].toLowerCase();
-      const currentButtonText = button.textContent.trim();
-      const expectedText = (translations[currentLangCode] || translations.fr).install;
-      
-      if (currentButtonText !== expectedText) {
-        console.log('🔄 Language mismatch detected:', currentLangCode, 'Expected:', expectedText, 'Got:', currentButtonText);
-        updateLanguage();
-        return true;
-      }
-      return false;
-    };
-    
-    // 2. MutationObserver sur localStorage via attribut HTML
-    const observer = new MutationObserver(function(mutations) {
-      mutations.forEach(function(mutation) {
-        if (mutation.type === 'attributes' && mutation.attributeName === 'lang') {
-          console.log('🔄 HTML lang attribute changed');
-          updateLanguage();
-        }
-      });
-    });
-    
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['lang']
-    });
-    
-    // 3. Écouter les événements storage (autres onglets)
-    window.addEventListener('storage', function(e) {
-      if (e.key === 'i18nextLng') {
-        console.log('🔄 localStorage i18nextLng changed (storage event)');
-        updateLanguage();
-      }
-    });
-    
-    // 4. Écouter un événement custom depuis React
-    window.addEventListener('languageChanged', function(e) {
-      console.log('🔄 Custom languageChanged event received:', e.detail);
-      updateLanguage();
-    });
-    
-    // 5. Polling agressif les 3 premières secondes, puis plus lent
-    let checkCount = 0;
-    const fastPolling = setInterval(function() {
-      checkLanguage();
-      checkCount++;
-      if (checkCount >= 30) { // 30 checks * 100ms = 3 secondes
-        clearInterval(fastPolling);
-        // Passer au polling lent
-        setInterval(checkLanguage, 2000); // Vérifier toutes les 2 secondes
-      }
-    }, 100); // Vérifier toutes les 100ms pendant 3 secondes
     
     // Fonction pour reconstruire le modal avec la nouvelle langue
     function rebuildModal(t) {
