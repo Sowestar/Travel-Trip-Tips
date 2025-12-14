@@ -17,6 +17,7 @@ Date: Décembre 2025
 """
 
 import logging
+import os
 from typing import Dict, List, Optional, Tuple
 import asyncio
 
