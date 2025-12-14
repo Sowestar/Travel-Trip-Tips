@@ -8,6 +8,7 @@ sys.path.insert(0, '/app/backend')
 
 from intelligent_image_service import llm_guided_selection
 import logging
+import asyncio
 
 logging.basicConfig(level=logging.INFO)
 
@@ -127,14 +128,15 @@ test_cases = [
     }
 ]
 
-print("="*80)
-print("🧪 TEST DU MOTEUR D'IMAGES AVEC RÈGLES CONTEXTUELLES")
-print("="*80)
+async def run_tests():
+    print("="*80)
+    print("🧪 TEST DU MOTEUR D'IMAGES AVEC RÈGLES CONTEXTUELLES")
+    print("="*80)
 
-passed = 0
-failed = 0
+    passed = 0
+    failed = 0
 
-for test in test_cases:
+    for test in test_cases:
     print(f"\n{'='*80}")
     print(f"📋 TEST: {test['name']}")
     print(f"   Activité: {test['activity_title']}")
@@ -143,14 +145,14 @@ for test in test_cases:
     print(f"   Attendu: {test['expected']}")
     print(f"{'='*80}")
     
-    try:
-        result = llm_guided_selection(
-            candidate_images=test['candidate_images'],
-            activity_title=test['activity_title'],
-            city=test['city'],
-            country=test['country'],
-            category=test['category']
-        )
+        try:
+            result = await llm_guided_selection(
+                candidate_images=test['candidate_images'],
+                activity_title=test['activity_title'],
+                city=test['city'],
+                country=test['country'],
+                category=test['category']
+            )
         
         if result:
             selected_index = result.get('selected_image_index')
@@ -189,21 +191,25 @@ for test in test_cases:
             passed += 1  # Acceptable
             
     except Exception as e:
-        print(f"\n❌ ERREUR: {e}")
-        import traceback
-        traceback.print_exc()
-        failed += 1
+            print(f"\n❌ ERREUR: {e}")
+            import traceback
+            traceback.print_exc()
+            failed += 1
 
-print(f"\n{'='*80}")
-print(f"📊 RÉSULTATS FINAUX")
-print(f"{'='*80}")
-print(f"✅ Réussis: {passed}/{len(test_cases)}")
-print(f"❌ Échoués: {failed}/{len(test_cases)}")
-print(f"{'='*80}")
+    print(f"\n{'='*80}")
+    print(f"📊 RÉSULTATS FINAUX")
+    print(f"{'='*80}")
+    print(f"✅ Réussis: {passed}/{len(test_cases)}")
+    print(f"❌ Échoués: {failed}/{len(test_cases)}")
+    print(f"{'='*80}")
 
-if failed == 0:
-    print("🎉 TOUS LES TESTS SONT PASSÉS !")
-    sys.exit(0)
-else:
-    print("⚠️  Certains tests ont échoué")
-    sys.exit(1)
+    if failed == 0:
+        print("🎉 TOUS LES TESTS SONT PASSÉS !")
+        return 0
+    else:
+        print("⚠️  Certains tests ont échoué")
+        return 1
+
+if __name__ == "__main__":
+    exit_code = asyncio.run(run_tests())
+    sys.exit(exit_code)
