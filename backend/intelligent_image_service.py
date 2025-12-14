@@ -468,21 +468,33 @@ Demande-toi : "Si je montre cette photo à un voyageur qui ne connaît pas {city
 Réponds UNIQUEMENT le JSON, rien d'autre."""
 
     try:
-        # 🆕 Utiliser Emergent LLM Key au lieu de Groq direct (évite rate limits)
+        # 🆕 Utiliser Litellm avec Emergent LLM Key (compatible Claude)
         if EMERGENT_LLM_KEY:
-            from emergentintegrations.llm.anthropic import ClaudeChat
+            import litellm
+            import os
             
-            claude_chat = ClaudeChat(
+            # Configure proxy pour Emergent LLM Key
+            proxy_url = os.getenv("INTEGRATION_PROXY_URL", "https://integrations.emergentagent.com")
+            
+            completion = litellm.completion(
+                model="claude/claude-sonnet-4-20250514",
+                messages=[
+                    {
+                        "role": "system",
+                        "content": "Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain."
+                    },
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ],
                 api_key=EMERGENT_LLM_KEY,
-                model="claude-sonnet-4-20250514"
-            )
-            
-            response_text = claude_chat.chat(
-                message=prompt,
-                system_prompt="Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain.",
+                api_base=proxy_url + "/llm",
+                custom_llm_provider="openai",
                 temperature=0.1,
                 max_tokens=500
             )
+            response_text = completion.choices[0].message.content
         else:
             # Fallback sur Groq si Emergent LLM Key non disponible
             from groq import Groq
