@@ -470,16 +470,15 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
     try:
         # 🆕 Utiliser Emergent LLM Key au lieu de Groq direct (évite rate limits)
         if EMERGENT_LLM_KEY:
-            from emergentintegrations.llm.chat import LlmChat
+            from emergentintegrations.llm.anthropic import ClaudeChat
             
-            llm_chat = LlmChat(
-                provider="claude",  # Plus intelligent pour la vision
+            claude_chat = ClaudeChat(
                 api_key=EMERGENT_LLM_KEY,
                 model="claude-sonnet-4-20250514"
             )
             
-            response_text = llm_chat.chat(
-                prompt,
+            response_text = claude_chat.chat(
+                message=prompt,
                 system_prompt="Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain.",
                 temperature=0.1,
                 max_tokens=500
