@@ -333,10 +333,10 @@ FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>."""
         print("❌ Failed to generate French content")
         return None
     
-    # Fetch image
-    print(f"🖼️  Fetching image for {destination}")
+    # Fetch image using intelligent system
+    print(f"🖼️  Fetching intelligent image for {destination}")
     image_query = destination.replace(',', ' ')
-    image_url = fetch_unsplash_image(image_query)
+    image_url = fetch_intelligent_image(image_query, activity_type='destination')
     
     # Upload to Cloudinary
     article_id = str(uuid.uuid4())
