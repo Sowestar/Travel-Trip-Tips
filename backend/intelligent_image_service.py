@@ -420,6 +420,9 @@ Demande-toi : "Si je montre cette photo à un voyageur qui ne connaît pas {city
 - "Place Royale" avec photo de main + crayon → REJET (abstrait, pas de place visible)
 - "Centre culturel" avec photo de café générique → REJET (pas spécifique au lieu)
 - "Musée" avec photo de table vide → REJET (pas le musée visible)
+- **"Jerusalem" avec van dans le désert → REJET ABSOLU** (désert ≠ ville)
+- **"Mur des Lamentations" avec route/voiture → REJET** (monument ≠ véhicule)
+- **Toute activité urbaine avec paysage naturel/désert → REJET IMMÉDIAT**
 
 **VALIDATION STRICTE :**
 - Si AUCUNE image ne passe tous les critères → retourne null
