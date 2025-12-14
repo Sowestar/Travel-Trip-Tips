@@ -300,9 +300,9 @@ FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>."""
     if not content_fr:
         return None
     
-    # Fetch image
-    print("🖼️  Fetching image...")
-    image_url = fetch_unsplash_image(destination.replace(',', ' '))
+    # Fetch image using intelligent system
+    print("🖼️  Fetching intelligent image...")
+    image_url = fetch_intelligent_image(destination.replace(',', ' '), activity_type='destination')
     
     article_id = str(uuid.uuid4())
     
