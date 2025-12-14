@@ -311,9 +311,9 @@ FORMAT: HTML propre avec <h3>, <p>, <ul>/<li>, <strong>."""
     
     # Extract translated titles
     import re
-    title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"Why {destination} is increasingly attracting TTT travelers"
-    title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"Por qué {destination} seduce cada vez más a los viajeros TTT"
-    title_de = re.search(r'<h2>(.*?)</h2>', content_de).group(1) if content_de and '<h2>' in content_de else f"Warum {destination} immer mehr TTT-Reisende anzieht"
+    title_en = re.search(r'<h2>(.*?)</h2>', content_en).group(1) if content_en and '<h2>' in content_en else f"My unforgettable stay in {destination}"
+    title_es = re.search(r'<h2>(.*?)</h2>', content_es).group(1) if content_es and '<h2>' in content_es else f"Mi estancia inolvidable en {destination}"
+    title_de = re.search(r'<h2>(.*?)</h2>', content_de).group(1) if content_de and '<h2>' in content_de else f"Mein unvergesslicher Aufenthalt in {destination}"
     
     # Remove title tags from content (title is stored separately)
     content_en = re.sub(r'<h2>.*?</h2>', '', content_en) if content_en else ''
