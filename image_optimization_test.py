@@ -24,7 +24,7 @@ from typing import List, Dict, Any
 import re
 
 class ImageOptimizationTester:
-    def __init__(self, base_url="https://travelsnap-ai.preview.emergentagent.com"):
+    def __init__(self, base_url="https://aitravelpix.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0

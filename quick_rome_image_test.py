@@ -16,7 +16,7 @@ def log(message, level="INFO"):
 
 def make_request(method, endpoint, data=None, params=None):
     """Make HTTP request"""
-    base_url = "https://travelsnap-ai.preview.emergentagent.com"
+    base_url = "https://aitravelpix.preview.emergentagent.com"
     url = f"{base_url}/api/{endpoint}"
     headers = {'Content-Type': 'application/json'}
     

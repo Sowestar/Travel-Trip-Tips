@@ -19,7 +19,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 # Configuration de l'environnement de test
-BACKEND_URL = "https://travelsnap-ai.preview.emergentagent.com/api"
+BACKEND_URL = "https://aitravelpix.preview.emergentagent.com/api"
 TIMEOUT = 80.0  # Increased timeout for pHash processing
 
 class VisualDuplicateDetectionTest:

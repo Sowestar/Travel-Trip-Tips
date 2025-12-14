@@ -25,7 +25,7 @@ from typing import Dict, List, Any
 from urllib.parse import urlparse
 
 # Configuration
-BACKEND_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://travelsnap-ai.preview.emergentagent.com')
+BACKEND_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://aitravelpix.preview.emergentagent.com')
 API_BASE = f"{BACKEND_URL}/api"
 
 # Setup logging
