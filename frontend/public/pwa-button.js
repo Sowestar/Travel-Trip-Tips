@@ -24,9 +24,13 @@
     
     console.log('📱 Device detection:', { isIOS, isSafari });
     
-    // Détecter la langue du navigateur
-    const lang = navigator.language || navigator.userLanguage || 'fr';
-    const langCode = lang.split('-')[0]; // 'fr-FR' -> 'fr'
+    // Détecter la langue depuis l'attribut HTML ou le navigateur
+    const htmlLang = document.documentElement.getAttribute('lang') || 
+                     document.documentElement.lang || 
+                     navigator.language || 
+                     navigator.userLanguage || 
+                     'fr';
+    const langCode = htmlLang.split('-')[0].toLowerCase(); // 'fr-FR' -> 'fr'
     
     // Traductions
     const translations = {
