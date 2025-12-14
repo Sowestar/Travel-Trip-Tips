@@ -471,7 +471,6 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
         # 🆕 Utiliser Litellm avec Emergent LLM Key (compatible Claude)
         if EMERGENT_LLM_KEY:
             import litellm
-            import os
             
             # Configure proxy pour Emergent LLM Key
             proxy_url = os.getenv("INTEGRATION_PROXY_URL", "https://integrations.emergentagent.com")
