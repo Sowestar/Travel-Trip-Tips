@@ -71,28 +71,31 @@
     const t = translations[langCode] || translations.fr;
     console.log('🌐 Language detected:', langCode);
     
-    // Créer le bouton (position en haut à droite SOUS le sélecteur de langue)
+    // Créer le bouton (position en haut à droite VISIBLE sur TOUTES les pages)
     const button = document.createElement('button');
-    button.id = 'pwa-install-button';  // ID plus standard
+    button.id = 'pwa-install-button';
+    button.className = 'pwa-install-btn-visible';  // Classe pour debug
     button.innerHTML = t.install;
     button.style.cssText = `
-      position: fixed;
-      top: 70px;
-      right: 20px;
-      z-index: 999998;
-      padding: 12px 24px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      display: block;
-      visibility: visible;
-      opacity: 1;
+      position: fixed !important;
+      top: 15px !important;
+      right: 15px !important;
+      z-index: 9999999 !important;
+      padding: 10px 20px !important;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      color: white !important;
+      border: 2px solid white !important;
+      border-radius: 8px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      transform: translateZ(0) !important;
     `;
     
     // Créer le modal
