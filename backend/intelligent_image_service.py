@@ -391,15 +391,16 @@ Image {i+1}:
 2. Photo d'intérieur si activité extérieure (ex: intérieur pour "Sydney Opera House" = REJET)
 3. Personnes en premier plan / selfies / portraits (sauf si activité sociale)
 4. Nourriture visible (sauf si catégorie = gastronomie)
-5. Voitures/routes/parkings en premier plan
+5. **Véhicules en premier plan** : voitures/routes/parkings/vans/camions (REJET IMMÉDIAT)
 6. Image floue, pixelisée, sombre ou surexposée
 7. Illustration/dessin/AI generated (sauf musée d'art)
 8. Image trop générique (ciel vide, pelouse générique, paysage lambda)
 9. Texte/logo/watermark visible
-10. Environnement géographique impossible (ex: plage pour Berlin, montagne pour Amsterdam)
-11. **Images abstraites/artistiques** (ex: main avec crayon, objets du quotidien, flat lays)
-12. **Photos de stock génériques** sans lien avec le lieu (ex: café générique, intérieur anonyme)
+10. **Environnement géographique impossible** (désert pour ville, plage pour montagne, etc.)
+11. **Images abstraites/artistiques** (main avec crayon, objets du quotidien, flat lays)
+12. **Photos de stock génériques** sans lien avec le lieu (café générique, intérieur anonyme)
 13. **Gros plans d'objets** qui ne montrent PAS le lieu/monument/architecture
+14. **Paysages naturels pour activités urbaines** (désert/forêt pour ville = REJET)
 
 **✅ CRITÈRES DE SÉLECTION POSITIFS (l'image DOIT avoir) :**
 1. Monument/lieu IDENTIFIABLE et CORRESPONDANT à {city}
