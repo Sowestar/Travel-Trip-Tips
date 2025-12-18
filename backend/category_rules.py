@@ -6,6 +6,8 @@ Définit pour chaque catégorie :
 - Keywords visuels OBLIGATOIRES (présence vérifiée)
 - Interdictions visuelles BLOQUANTES
 - Golden Set slug (référence Cloudinary)
+- Macro-domaine (shopping, culture, food, nature, etc.)
+- Signaux de contradiction globaux
 
 Règle fondamentale : Une image est acceptée UNIQUEMENT si son contenu visuel 
 correspond explicitement à l'activité.
@@ -13,6 +15,164 @@ correspond explicitement à l'activité.
 
 from typing import Dict, List, Optional
 from dataclasses import dataclass
+
+# ============================================================================
+# MACRO-DOMAINES ET SIGNAUX DE CONTRADICTION GLOBAUX
+# ============================================================================
+
+MACRO_SIGNALS = {
+    "shopping": {
+        "forbidden_signals": [
+            "taj mahal", "pyramid", "pyramids", "cathedral interior",
+            "castle", "château", "mountain peak", "desert dunes",
+            "stage curtain", "auditorium", "theatre stage",
+            "climbing wall", "rock climbing", "via ferrata"
+        ],
+        "required_signals_any": [
+            "storefront", "shop window", "vitrine", "mall interior",
+            "shopping arcade", "retail", "boutique", "boutiques",
+            "shelves", "products display", "magasin", "galerie marchande",
+            "enseignes", "commercial signage"
+        ]
+    },
+    
+    "culture": {
+        "forbidden_signals": [
+            "gym holds", "climbing wall", "bouldering",
+            "surfboard", "kayak", "ski slope",
+            "nightclub dancefloor", "dance floor", "DJ booth",
+            "food close-up studio", "cooking closeup",
+            "shopping mall interior", "retail shelves"
+        ],
+        "required_signals_any": [
+            "museum gallery", "artwork", "exhibition", "exposition",
+            "historic building", "monument", "landmark",
+            "cathedral", "church", "temple", "mosque",
+            "architecture", "cultural building", "heritage",
+            "theatre stage", "performance", "auditorium"
+        ]
+    },
+    
+    "food": {
+        "forbidden_signals": [
+            "mountain summit", "ski slope", "snow sport",
+            "museum hall", "gallery exhibit",
+            "cathedral interior", "church altar",
+            "climbing gear close-up", "via ferrata cable",
+            "shopping mall", "retail storefront"
+        ],
+        "required_signals_any": [
+            "food", "nourriture", "plats", "dishes",
+            "market stalls", "étals", "restaurant interior",
+            "street food", "plates", "cooking", "cuisine",
+            "wine cellar", "brewery", "bistro", "café"
+        ]
+    },
+    
+    "nature": {
+        "forbidden_signals": [
+            "auditorium", "theatre seats",
+            "shopping mall", "retail interior",
+            "restaurant dining room", "tables set",
+            "nightclub neon", "bar counter",
+            "climbing gym indoor", "bouldering wall"
+        ],
+        "required_signals_any": [
+            "trees", "arbres", "path", "sentier",
+            "park", "parc", "garden", "jardin",
+            "coastline", "mountain", "montagne",
+            "trail", "lake", "lac", "forest", "forêt",
+            "botanical greenhouse", "vegetation"
+        ]
+    },
+    
+    "sport_adventure": {
+        "forbidden_signals": [
+            "museum gallery", "artwork exhibit",
+            "auditorium seats", "theatre curtains",
+            "restaurant tables", "dining setup",
+            "mall storefronts", "shopping arcade",
+            "spa pool", "thermal bath relaxing"
+        ],
+        "required_signals_any": [
+            "athlete", "sport equipment in use",
+            "activity action", "trail", "sentier",
+            "water sport", "surfboard", "kayak",
+            "snow sport", "ski", "snowboard",
+            "climbing action", "climber", "grimpeur",
+            "bicycle", "cyclist", "vélo"
+        ]
+    },
+    
+    "nightlife": {
+        "forbidden_signals": [
+            "mountain trail daytime", "hiking path",
+            "museum exhibit", "gallery artwork",
+            "grocery market stalls", "fresh produce",
+            "climbing wall holds", "via ferrata",
+            "children playground", "kids workshop"
+        ],
+        "required_signals_any": [
+            "bar counter", "comptoir", "cocktails",
+            "pub interior", "night scene", "nuit",
+            "club lights", "dance floor", "piste de danse",
+            "live music stage", "DJ booth", "rooftop bar"
+        ]
+    },
+    
+    "wellness": {
+        "forbidden_signals": [
+            "nightclub", "dance floor", "DJ",
+            "stadium", "arena", "competition",
+            "mall", "shopping center",
+            "concert crowd", "festival stage"
+        ],
+        "required_signals_any": [
+            "spa", "thermal baths", "bain thermal",
+            "massage", "treatment room",
+            "yoga pose", "meditation", "zen",
+            "relaxation setting", "wellness center"
+        ]
+    },
+    
+    "family": {
+        "forbidden_signals": [
+            "nightclub", "bar counter", "cocktails",
+            "casino", "gambling", "slot machines",
+            "adult nightlife", "concert mosh pit"
+        ],
+        "required_signals_any": [
+            "kids", "children", "enfants",
+            "playground", "play equipment",
+            "theme park", "rides", "attractions",
+            "family activity", "educational workshop",
+            "zoo", "aquarium", "animals"
+        ]
+    }
+}
+
+# ============================================================================
+# DÉTECTION "MATERIAL-ONLY" (objet seul sans contexte)
+# ============================================================================
+
+MATERIAL_ONLY_INDICATORS = [
+    # Équipement seul
+    "equipment close-up", "gear closeup", "object isolated",
+    "product shot", "studio shot", "white background",
+    
+    # Sport/aventure
+    "rope only", "corde seule", "carabiner only", "mousqueton seul",
+    "skis alone", "skis seuls", "helmet only", "casque seul",
+    "harness only", "harnais seul",
+    
+    # Divers
+    "bottle only", "bouteille seule", "phone only", "téléphone seul",
+    "shoe only", "chaussure seule", "tool close-up", "outil seul",
+    
+    # Contexte manquant
+    "no context", "sans contexte", "isolated object", "objet isolé",
+    "plain background", "fond uni"
+]
 
 @dataclass
 class CategoryRule:
