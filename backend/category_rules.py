@@ -81,9 +81,10 @@ CATEGORY_RULES: Dict[str, CategoryRule] = {
             "montagne", "mountain", "désert", "desert",
             "plage sans nourriture", "beach without food",
             "portrait isolé", "isolated portrait",
+            "portrait of person", "person in isolated", "isolated setting",
             "bâtiment administratif", "administrative building",
             "route", "road", "autoroute", "highway",
-            "parking", "empty space"
+            "parking", "empty space", "without food", "without restaurant"
         ],
         golden_set_slug="gastronomie",
         description="Images montrant de la nourriture, des restaurants réels, des marchés alimentaires, des étals, des cafés/terrasses, ou de la cuisine de rue. La nourriture ou le lieu de restauration doit être clairement visible."
