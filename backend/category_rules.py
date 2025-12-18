@@ -260,6 +260,7 @@ class CategoryRule:
     reject_dominant_subjects: bool = False  # Si True, rejeter si humains/animaux/machines dominent (>40%)
     macro: str = "general"  # Macro-domaine (shopping, culture, food, nature, sport_adventure, nightlife, wellness, family)
     subject_priority: str = "place_over_people"  # place_over_people | activity_over_people | people_allowed
+    golden_priority: bool = False  # Si True, Golden Set prioritaire (pas fallback) pour catégories à forte ambiguïté
 
 # ============================================================================
 # CATÉGORIES CRITIQUES (PHASE 1)
