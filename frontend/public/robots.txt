@@ -5,23 +5,13 @@ Allow: /results
 Allow: /conseils-exclusifs
 Allow: /profile
 
-# Disallow private or non-indexable pages
 Disallow: /api/
 Disallow: /_next/
 Disallow: /static/js/
 Disallow: /static/css/
 
-# Crawl delay (optional, adjust if needed)
-Crawl-delay: 1
-
-# Sitemaps - Index principal qui pointe vers tous les sitemaps
 Sitemap: https://traveltripntips.com/sitemap.xml
 
-# Cache policy hint
-User-agent: *
-Clean-param: utm_source&utm_medium&utm_campaign
-
-# Good bots (explicit allow)
 User-agent: Googlebot
 Allow: /
 
