@@ -452,11 +452,13 @@ Demande-toi : "Cette image a-t-elle du SENS pour {activity_title} à {city} ?"
 - Si OUI → Sélectionne
 - Si NON ou DOUTE → REJETER
 
-**EXEMPLES DE REJET CRITIQUES :**
+**EXEMPLES DE REJET CRITIQUES (À APPLIQUER STRICTEMENT) :**
+- "Centre Commercial Leclerc Romainville" avec château → REJET ABSOLU (château ≠ commerce)
+- "Centre Commercial Val d'Europe" avec rampe vide → REJET ABSOLU (pas de commerce visible)
+- "Galerie marchande" avec architecture seule → REJET ABSOLU (pas de boutiques visibles)
 - "Shopping Center à Loon op Zand" avec Taj Mahal → REJET ABSOLU (monument mondial hors contexte)
 - "Marché de Talensac à Nantes" avec montagne → REJET (Nantes = ville de plaine)
 - "Café local" avec portrait gros plan → REJET (pas le lieu visible)
-- "Centre commercial" avec scène de sport → REJET (hors catégorie)
 
 **SCORING STRICT :**
 - Si UNE règle ci-dessus est violée → score ≤ 40 et "accept": false
