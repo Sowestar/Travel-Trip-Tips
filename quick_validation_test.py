@@ -9,7 +9,7 @@ import httpx
 import json
 import time
 
-BACKEND_URL = "https://intelligent-travel.preview.emergentagent.com/api"
+BACKEND_URL = "https://smart-travel-pics.preview.emergentagent.com/api"
 
 async def test_critical_corrections():
     """Test rapide des 3 corrections critiques"""

@@ -14,7 +14,7 @@ import logging
 import os
 
 # Configuration
-BACKEND_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://intelligent-travel.preview.emergentagent.com')
+BACKEND_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://smart-travel-pics.preview.emergentagent.com')
 API_BASE = f"{BACKEND_URL}/api"
 
 # Setup logging
