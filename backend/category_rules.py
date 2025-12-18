@@ -185,6 +185,8 @@ class CategoryRule:
     description: str  # Description pour le LLM
     sub_visual_types: Optional[List[str]] = None  # Types visuels spécifiques (ex: park_walk, botanical_garden)
     reject_dominant_subjects: bool = False  # Si True, rejeter si humains/animaux/machines dominent (>40%)
+    macro: str = "general"  # Macro-domaine (shopping, culture, food, nature, sport_adventure, nightlife, wellness, family)
+    subject_priority: str = "place_over_people"  # place_over_people | activity_over_people | people_allowed
 
 # ============================================================================
 # CATÉGORIES CRITIQUES (PHASE 1)
