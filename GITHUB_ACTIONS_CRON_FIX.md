@@ -41,7 +41,7 @@ https://api.votre-domaine.com
 
 #### Option C : URL Preview (temporaire, pour test uniquement)
 ```
-https://aitravelpix.preview.emergentagent.com
+https://intelligent-travel.preview.emergentagent.com
 ```
 ⚠️ **Attention** : Les URLs preview peuvent changer après redéploiement !
 

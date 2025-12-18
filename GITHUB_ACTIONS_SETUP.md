@@ -46,7 +46,7 @@ git push -u origin main
 
 ```
 Name: BACKEND_URL
-Value: https://aitravelpix.preview.emergentagent.com
+Value: https://intelligent-travel.preview.emergentagent.com
 ```
 
 **⚠️ Important** : Pas de slash `/` à la fin de l'URL !
@@ -232,10 +232,10 @@ Après chaque exécution réussie, vérifiez que les articles sont bien créés 
 
 ```bash
 # Via curl
-curl "https://aitravelpix.preview.emergentagent.com/api/blog/published?language=fr&limit=10"
+curl "https://intelligent-travel.preview.emergentagent.com/api/blog/published?language=fr&limit=10"
 
 # Ou via navigateur
-https://aitravelpix.preview.emergentagent.com/blog
+https://intelligent-travel.preview.emergentagent.com/blog
 ```
 
 Vous devriez voir les 2 nouveaux articles (destination + activité) en tête de liste.

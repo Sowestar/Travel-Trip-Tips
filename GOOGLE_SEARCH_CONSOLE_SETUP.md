@@ -156,7 +156,7 @@ Après soumission et exploration par Google (24-48h) :
 ## 🚀 Déploiement
 
 Les changements sont déjà actifs sur :
-- **Preview** : https://aitravelpix.preview.emergentagent.com
+- **Preview** : https://intelligent-travel.preview.emergentagent.com
 - **Production** : https://www.traveltripntips.com (après déploiement)
 
 ⚠️ **Important** : Assurez-vous que la variable `PRODUCTION_DOMAIN` est bien définie dans l'environnement de production !
