@@ -1150,8 +1150,12 @@ def detect_activity_in_title(title: str) -> Optional[str]:
     """
     title_lower = title.lower()
     
+    # Trier les mots-clés par longueur décroissante pour détecter les plus spécifiques d'abord
+    # (ex: "parcours santé" avant "parcours")
+    sorted_keywords = sorted(ACTIVITY_KEYWORDS, key=len, reverse=True)
+    
     # Rechercher les mots-clés d'activité dans le titre
-    for activity_keyword in ACTIVITY_KEYWORDS:
+    for activity_keyword in sorted_keywords:
         if activity_keyword.lower() in title_lower:
             return activity_keyword
     
