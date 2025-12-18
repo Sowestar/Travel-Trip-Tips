@@ -537,8 +537,9 @@ CATEGORY_RULES: Dict[str, CategoryRule] = {
             "interior", "shelves", "rayons"
         ],
         forbidden_keywords=[
-            "mall", "centre commercial",
-            "chain store", "grande surface",
+            "shopping mall", "centre commercial",
+            "chain stores", "corporate brands",
+            "large mall", "grande surface",
             "warehouse", "entrepôt"
         ],
         golden_set_slug="local_shops",
