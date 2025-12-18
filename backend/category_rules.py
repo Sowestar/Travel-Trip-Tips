@@ -220,7 +220,9 @@ CATEGORY_RULES: Dict[str, CategoryRule] = {
             "architecture abstraite seule", "abstract architecture alone"
         ],
         golden_set_slug="shopping",
-        description="Images montrant clairement des lieux de commerce : vitrines, intérieurs de centres commerciaux avec boutiques visibles, galeries marchandes, enseignes commerciales identifiables."
+        description="Images montrant clairement des lieux de commerce : vitrines, intérieurs de centres commerciaux avec boutiques visibles, galeries marchandes, enseignes commerciales identifiables.",
+        macro="shopping",
+        subject_priority="place_over_people"
     ),
     
     # 🍽️ GASTRONOMIE (restaurants + street food + marchés)
