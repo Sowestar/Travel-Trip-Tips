@@ -461,57 +461,8 @@ Demande-toi : "Cette image a-t-elle du SENS pour {activity_title} à {city} ?"
 Réponds UNIQUEMENT le JSON, rien d'autre."""
 
     try:
-        # Utiliser EmergentIntegrations avec OpenAI en priorité, fallback sur Groq
-        if EMERGENT_LLM_KEY:
-            try:
-                from emergentintegrations.openai import OpenAIClient
-                
-                client = OpenAIClient(api_key=EMERGENT_LLM_KEY)
-                
-                response = client.chat.completions.create(
-                    model="gpt-4o-mini",
-                    messages=[
-                        {
-                            "role": "system",
-                            "content": "Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain."
-                        },
-                        {
-                            "role": "user",
-                            "content": prompt
-                        }
-                    ],
-                    temperature=0.1,
-                    max_tokens=500
-                )
-                
-                response_text = response.choices[0].message.content
-                
-            except Exception as e:
-                logging.warning(f"  ⚠️ EmergentIntegrations failed: {e}, trying Groq fallback...")
-                if groq_key:
-                    from groq import Groq
-                    client = Groq(api_key=groq_key)
-                    
-                    completion = client.chat.completions.create(
-                        model="llama-3.3-70b-versatile",
-                        messages=[
-                            {
-                                "role": "system",
-                                "content": "Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain."
-                            },
-                            {
-                                "role": "user",
-                                "content": prompt
-                            }
-                        ],
-                        temperature=0.1,
-                        max_tokens=500
-                    )
-                    
-                    response_text = completion.choices[0].message.content
-                else:
-                    raise
-        elif groq_key:
+        # Utiliser Groq pour la validation LLM avec GROQ_API_KEY
+        if groq_key:
             from groq import Groq
             client = Groq(api_key=groq_key)
             
@@ -533,7 +484,7 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
             
             response_text = completion.choices[0].message.content
         else:
-            logging.error("  ❌ No API key available for LLM")
+            logging.error("  ❌ GROQ_API_KEY not available for LLM")
             return None
         
         # Parser JSON
