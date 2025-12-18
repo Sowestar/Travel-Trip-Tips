@@ -792,6 +792,29 @@ async def search_best_image(
         print(f"  ✅ Image sélectionnée par LLM: {best['url'][:60]}...")
         print(f"  📝 {llm_selection.get('justification', '')}")
         
+        # 🏆 SOFT OVERRIDE GOLDEN SET : Si score moyen (70-80), préférer Golden Set
+        best_score = best.get('score', 0)
+        llm_confidence = llm_selection.get('confidence', 0)
+        
+        if 70 <= best_score <= 80 or 70 <= llm_confidence <= 80:
+            golden_url = get_best_golden_image(normalized_cat)
+            
+            if golden_url and has_golden_set(normalized_cat):
+                print(f"  🏆 SOFT OVERRIDE: Score moyen ({best_score}), préférence Golden Set")
+                
+                return {
+                    'bestImage': golden_url,
+                    'alternatives': [best_url],
+                    'metadata': {
+                        'source': 'golden_set',
+                        'category': normalized_cat,
+                        'override_reason': f'Medium score ({best_score}), Golden Set preferred',
+                        'original_candidate_score': best_score,
+                        'searched_queries': [q[0] for q in queries[:5]],
+                        'from_cache': False
+                    }
+                }
+        
         result_metadata = {
             'score': best.get('score', 0),
             'llm_confidence': llm_selection.get('confidence', 0),
