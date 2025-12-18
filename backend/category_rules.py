@@ -147,7 +147,9 @@ CATEGORY_RULES: Dict[str, CategoryRule] = {
             "fleur isolée sans contexte", "isolated flower without context"
         ],
         golden_set_slug="nature",
-        description="Images montrant des parcs, jardins, sentiers de randonnée, végétation, paysages naturels accessibles. La nature doit être le sujet principal. Éviter les paysages extrêmes non adaptés à la ville."
+        description="Images montrant des parcs, jardins, sentiers de randonnée, végétation, paysages naturels accessibles. La nature doit être le sujet principal. Éviter les paysages extrêmes non adaptés à la ville.",
+        sub_visual_types=["park_walk", "urban_park", "botanical_garden", "forest_trail", "nature_reserve"],
+        reject_dominant_subjects=True  # Rejeter si personnes/animaux dominent le cadre
     ),
     
     # 🏖️ PLAGES / DÉTENTE BORD DE MER
