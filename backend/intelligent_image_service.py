@@ -396,10 +396,28 @@ Ta priorité est la cohérence CONTEXTUELLE entre l'activité, la ville et l'ima
   → REJETER paysages extrêmes (montagnes, déserts, plages lointaines) si la ville ne s'y prête pas
 - Favoriser des scènes plausibles pour la ville donnée (façades, intérieurs, rues commerçantes locales)
 
-2) RÈGLES PAR CATÉGORIE (STRICT)
-- Catégorie "shopping" :
-  → DOIT montrer : vitrines, intérieur de mall, galeries marchandes, boutiques, allées commerciales
-  → REJETER : portraits, sports, monuments mondiaux, paysages naturels, scènes abstraites
+2) 🚨 RÈGLE BLOQUANTE – CATÉGORIE SHOPPING (PRIORITÉ ABSOLUE)
+Si category = "shopping", l'image DOIT montrer AU MOINS UN des éléments suivants :
+  → Vitrines de magasins avec enseignes visibles
+  → Enseignes commerciales (Leclerc, Carrefour, boutiques identifiables)
+  → Intérieur de centre commercial avec boutiques visibles
+  → Galerie marchande avec commerces ouverts
+  → Allées commerciales avec magasins
+  → Façade de centre commercial avec logo/enseigne
+
+⛔ INTERDICTIONS ABSOLUES POUR SHOPPING (score = 0-30 + accept=false) :
+  → Châteaux, monuments historiques, bâtiments patrimoniaux
+  → Bâtiments administratifs, mairies, églises
+  → Escaliers vides, rampes, parkings vides
+  → Architectures abstraites ou décoratives SANS commerce visible
+  → Images purement esthétiques (verrières, structure) SANS boutiques
+  → Façades de logements résidentiels
+  
+🔍 VÉRIFICATION OBLIGATOIRE : "Est-ce que je vois clairement un lieu de COMMERCE ?"
+  → Si NON → REJET IMMÉDIAT même si l'image est belle
+
+3) RÈGLES PAR CATÉGORIE (AUTRES)
+- Catégorie "shopping" : VOIR RÈGLE BLOQUANTE CI-DESSUS (prioritaire)
   
 - Catégorie "gastronomie" :
   → DOIT montrer : nourriture, étals, cafés/restaurants, marchés alimentaires
