@@ -23,6 +23,8 @@ class CategoryRule:
     forbidden_keywords: List[str]  # Aucun ne doit être présent
     golden_set_slug: str  # Nom du dossier Cloudinary
     description: str  # Description pour le LLM
+    sub_visual_types: Optional[List[str]] = None  # Types visuels spécifiques (ex: park_walk, botanical_garden)
+    reject_dominant_subjects: bool = False  # Si True, rejeter si humains/animaux/machines dominent (>40%)
 
 # ============================================================================
 # CATÉGORIES CRITIQUES (PHASE 1)
