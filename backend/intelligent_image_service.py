@@ -297,6 +297,73 @@ async def search_pexels(
     return []
 
 
+def universal_image_validation(
+    image: Dict,
+    category: str,
+    activity_title: str
+) -> Tuple[bool, int, str]:
+    """
+    🚨 VALIDATION UNIVERSELLE BLOQUANTE - Appliquée AVANT tout scoring
+    
+    Pipeline :
+    1. Normaliser la catégorie
+    2. Charger les règles de la catégorie
+    3. Vérifier keywords interdits (BLOQUANT)
+    4. Vérifier keywords requis (BLOQUANT)
+    
+    Args:
+        image: Dict avec 'description', 'url', etc.
+        category: Catégorie de l'activité
+        activity_title: Titre de l'activité
+    
+    Returns:
+        (is_valid: bool, penalty_score: int, reason: str)
+        - is_valid: True si l'image passe la validation
+        - penalty_score: 0 si valide, score pénalité (0-30) si invalide
+        - reason: Raison de l'acceptation/rejet
+    """
+    
+    # Normaliser la catégorie
+    normalized_category = normalize_category(category)
+    
+    # Charger les règles
+    rule = get_category_rule(normalized_category)
+    
+    if not rule:
+        # Catégorie non définie, on passe la validation
+        logger.debug(f"  ℹ️ No rules for category '{category}', accepting by default")
+        return True, 0, "No specific rules for this category"
+    
+    logger.debug(f"  🔍 Validating image for category '{normalized_category}'")
+    
+    # Récupérer la description de l'image
+    description = (image.get('description', '') or '').lower()
+    
+    if not description:
+        logger.warning(f"  ⚠️ Image has no description, cannot validate")
+        return False, 20, "No description available for validation"
+    
+    # 🚫 ÉTAPE 1 : Vérifier les keywords INTERDITS (BLOQUANT)
+    has_forbidden = not check_forbidden_keywords(description, rule.forbidden_keywords)
+    
+    if has_forbidden:
+        # Trouver quel keyword interdit a été trouvé
+        found_forbidden = [kw for kw in rule.forbidden_keywords if kw.lower() in description]
+        logger.info(f"  ❌ REJECTED: Forbidden keyword(s) found: {found_forbidden[:2]}")
+        return False, 10, f"Contains forbidden element: {found_forbidden[0]}"
+    
+    # ✅ ÉTAPE 2 : Vérifier les keywords REQUIS (BLOQUANT)
+    has_required = check_required_keywords(description, rule.required_keywords)
+    
+    if not has_required:
+        logger.info(f"  ❌ REJECTED: No required keyword found for category '{normalized_category}'")
+        return False, 15, f"Missing required visual elements for {normalized_category}"
+    
+    # ✅ Image valide !
+    logger.debug(f"  ✅ Image VALID for category '{normalized_category}'")
+    return True, 0, f"Valid image for {normalized_category}"
+
+
 def score_image(
     image: Dict,
     query: str,
