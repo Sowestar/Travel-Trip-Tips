@@ -235,6 +235,41 @@ def check_forbidden_keywords(description: str, keywords: List[str]) -> bool:
     description_lower = description.lower()
     return not any(keyword.lower() in description_lower for keyword in keywords)
 
+def check_dominant_subjects(description: str) -> bool:
+    """
+    Vérifie si des sujets non désirés (humains, animaux, machines) dominent l'image.
+    
+    Indicateurs de domination (>40% du cadre) :
+    - Personnes au premier plan
+    - Foule importante
+    - Animaux en gros plan
+    - Véhicules/machines au premier plan
+    
+    Returns:
+        True si image semble dominée par ces sujets, False sinon
+    """
+    description_lower = description.lower()
+    
+    # Indicateurs de domination humaine/animale/mécanique
+    dominant_indicators = [
+        # Humains dominants
+        "people in foreground", "crowd", "crowded", "person in foreground",
+        "group of people", "many people", "foule", "gens au premier plan",
+        "personnes au premier plan", "beaucoup de monde",
+        
+        # Animaux dominants
+        "animal in foreground", "animal close-up", "close up of animal",
+        "animaux au premier plan", "gros plan animal",
+        
+        # Machines/véhicules dominants
+        "vehicle in foreground", "car in foreground", "machine in foreground",
+        "véhicule au premier plan", "voiture au premier plan"
+    ]
+    
+    # Vérifier si au moins un indicateur de domination est présent
+    return any(indicator in description_lower for indicator in dominant_indicators)
+
+
 def validate_image_for_category(
     category: str,
     image_description: str,
@@ -259,5 +294,10 @@ def validate_image_for_category(
     # Vérifier les keywords requis
     if not check_required_keywords(image_description, rule.required_keywords):
         return False, f"Image ne contient aucun élément requis pour la catégorie '{category}'"
+    
+    # Nouvelle règle : Vérifier la domination de sujets (si activée pour la catégorie)
+    if rule.reject_dominant_subjects:
+        if check_dominant_subjects(image_description):
+            return False, f"Sujet dominant inapproprié (personnes/animaux/machines au premier plan)"
     
     return True, f"Image valide pour la catégorie '{category}'"
