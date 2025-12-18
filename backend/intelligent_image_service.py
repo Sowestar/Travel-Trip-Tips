@@ -718,18 +718,61 @@ async def search_best_image(
             'metadata': {'searched_queries': [q[0] for q in queries[:5]]}
         }
     
-    # 🎯 Quality Scoring désactivé pour l'instant (trop restrictif)
-    # TODO: Affiner les règles de scoring avant réactivation
-    # Le LLM validation est suffisant pour sélectionner les bonnes images
-    
-    # 🎯 ÉTAPE CRITIQUE : Sélection guidée par LLM avec prompt strict
-    # Prendre les 8 meilleures images selon le scoring (basique + quality)
-    top_candidates = all_images[:8]
-    
-    print(f"\n🤖 Appel LLM pour sélection stricte parmi {len(top_candidates)} candidates...")
+    # 🎯 PIPELINE UNIVERSEL DE VALIDATION (Phase 1: 5 catégories critiques)
+    print(f"\n🔍 PIPELINE UNIVERSEL DE VALIDATION")
     
     # Déterminer la catégorie à partir des tags
     category = tags[0] if tags else 'general'
+    normalized_cat = normalize_category(category)
+    
+    print(f"📂 Catégorie: {category} → {normalized_cat}")
+    
+    # 🚨 ÉTAPE 1 : VALIDATION BLOQUANTE sur toutes les images
+    print(f"🚨 ÉTAPE 1: Validation bloquante sur {len(all_images)} images...")
+    
+    validated_images = []
+    rejected_count = 0
+    
+    for img in all_images:
+        is_valid, penalty, reason = universal_image_validation(img, category, title)
+        
+        if is_valid:
+            validated_images.append(img)
+        else:
+            rejected_count += 1
+            logger.debug(f"  ❌ Rejected: {img['url'][:50]}... - {reason}")
+    
+    print(f"  ✅ {len(validated_images)} images validées | ❌ {rejected_count} rejetées")
+    
+    # 🏆 ÉTAPE 2 : Si aucune image valide → Fallback Golden Set
+    if not validated_images:
+        print(f"⚠️ AUCUNE IMAGE VALIDE → Fallback Golden Set")
+        
+        golden_url = get_best_golden_image(normalized_cat)
+        
+        if golden_url:
+            print(f"  🏆 Utilisation Golden Set: {golden_url[:60]}...")
+            
+            return {
+                'bestImage': golden_url,
+                'alternatives': [],
+                'metadata': {
+                    'source': 'golden_set',
+                    'category': normalized_cat,
+                    'fallback_reason': 'No valid candidate images',
+                    'searched_queries': [q[0] for q in queries[:5]],
+                    'from_cache': False
+                }
+            }
+        else:
+            print(f"  ❌ Pas de Golden Set disponible pour '{normalized_cat}'")
+            # Continuer avec les images non validées en dernier recours
+            validated_images = all_images[:3]
+    
+    # 🎯 ÉTAPE 3 : Sélection finale (scoring + LLM optionnel)
+    top_candidates = validated_images[:8]
+    
+    print(f"\n🤖 ÉTAPE 3: Sélection LLM parmi {len(top_candidates)} images validées...")
     
     llm_selection = await llm_guided_selection(
         activity_title=title,
