@@ -180,6 +180,660 @@ CATEGORY_RULES: Dict[str, CategoryRule] = {
         description="Images montrant clairement une plage, la mer, le sable, l'ambiance bord de mer. Doit être une vraie plage maritime, pas une piscine ou un lac.",
         sub_visual_types=["sandy_beach", "rocky_coast", "beach_panorama", "seaside_relaxation"],
         reject_dominant_subjects=True  # Préférer paysage calme sans foule dominante
+    ),
+    
+    # ============================================================================
+    # 🧘 BIEN-ÊTRE & LIFESTYLE
+    # ============================================================================
+    
+    "yoga_meditation": CategoryRule(
+        name="yoga_meditation",
+        aliases=["yoga", "meditation", "méditation", "mindfulness", "zen"],
+        required_keywords=[
+            "yoga", "meditation", "méditation",
+            "posture", "mat", "tapis de yoga", "yoga mat",
+            "zen", "peaceful", "calm", "serene",
+            "practice", "pratique", "mindfulness",
+            "studio", "outdoor yoga", "yoga extérieur"
+        ],
+        forbidden_keywords=[
+            "gym equipment", "weights", "machines",
+            "running", "cardio", "fitness intense",
+            "crowded gym", "salle bondée"
+        ],
+        golden_set_slug="yoga_meditation",
+        description="Images montrant la pratique du yoga ou de la méditation : postures, tapis, ambiance calme et sereine.",
+        sub_visual_types=["outdoor_yoga", "studio_practice", "meditation_space", "zen_atmosphere"],
+        reject_dominant_subjects=False
+    ),
+    
+    "spa_thermal": CategoryRule(
+        name="spa_thermal",
+        aliases=["spa", "thermal bath", "bain thermal", "hammam", "sauna", "wellness spa"],
+        required_keywords=[
+            "spa", "thermal", "bain", "bath",
+            "hammam", "sauna", "jacuzzi",
+            "wellness", "relaxation", "détente",
+            "water", "eau", "steam", "vapeur",
+            "massage", "treatment room", "salle de soin"
+        ],
+        forbidden_keywords=[
+            "swimming pool", "piscine publique", "pool party",
+            "beach", "plage", "ocean",
+            "gym", "fitness", "sport"
+        ],
+        golden_set_slug="spa_thermal",
+        description="Images montrant des espaces de spa, bains thermaux, hammams, saunas avec ambiance relaxante.",
+        sub_visual_types=["thermal_pool", "hammam_interior", "spa_treatment", "relaxation_area"],
+        reject_dominant_subjects=True
+    ),
+    
+    "wellness_retreat": CategoryRule(
+        name="wellness_retreat",
+        aliases=["wellness", "retreat", "retraite bien-être", "health retreat"],
+        required_keywords=[
+            "retreat", "retraite", "wellness center",
+            "peaceful", "nature", "calm",
+            "meditation space", "yoga retreat",
+            "holistic", "bien-être", "health"
+        ],
+        forbidden_keywords=[
+            "hospital", "hôpital", "medical",
+            "crowded", "foule", "urban",
+            "industrial", "factory"
+        ],
+        golden_set_slug="wellness_retreat",
+        description="Images de lieux de retraite bien-être dans des cadres naturels et paisibles.",
+        sub_visual_types=["retreat_center", "wellness_architecture", "nature_setting"],
+        reject_dominant_subjects=True
+    ),
+    
+    "fitness_outdoor": CategoryRule(
+        name="fitness_outdoor",
+        aliases=["outdoor fitness", "fitness extérieur", "calisthenics", "street workout"],
+        required_keywords=[
+            "outdoor", "extérieur", "park fitness",
+            "calisthenics", "workout", "exercise",
+            "fitness equipment", "bars", "equipment",
+            "training", "sport", "athletic"
+        ],
+        forbidden_keywords=[
+            "indoor gym", "salle de sport",
+            "machines", "treadmill",
+            "swimming pool", "piscine"
+        ],
+        golden_set_slug="fitness_outdoor",
+        description="Images d'équipements ou d'espaces fitness en extérieur.",
+        sub_visual_types=["calisthenics_park", "outdoor_equipment", "training_area"],
+        reject_dominant_subjects=False
+    ),
+    
+    # ============================================================================
+    # 🎶 CULTURE & ÉVÉNEMENTS
+    # ============================================================================
+    
+    "concerts_festivals": CategoryRule(
+        name="concerts_festivals",
+        aliases=["concert", "festival", "music festival", "festival de musique", "live concert"],
+        required_keywords=[
+            "concert", "festival", "stage", "scène",
+            "crowd", "audience", "public",
+            "lights", "lumières", "music",
+            "outdoor festival", "festival extérieur",
+            "performers", "artistes"
+        ],
+        forbidden_keywords=[
+            "empty stage", "scène vide",
+            "rehearsal", "répétition",
+            "recording studio", "studio d'enregistrement"
+        ],
+        golden_set_slug="concerts_festivals",
+        description="Images de concerts ou festivals avec public, scène, ambiance festive.",
+        sub_visual_types=["outdoor_festival", "concert_hall", "live_stage", "festival_crowd"],
+        reject_dominant_subjects=False
+    ),
+    
+    "theatre_shows": CategoryRule(
+        name="theatre_shows",
+        aliases=["theatre", "theater", "théâtre", "show", "spectacle", "performance"],
+        required_keywords=[
+            "theatre", "theater", "théâtre",
+            "stage", "scène", "performance",
+            "actors", "acteurs", "show",
+            "seats", "sièges", "auditorium",
+            "curtain", "rideau"
+        ],
+        forbidden_keywords=[
+            "cinema", "cinéma", "movie theater",
+            "empty stage", "scène vide",
+            "construction", "backstage chaos"
+        ],
+        golden_set_slug="theatre_shows",
+        description="Images de salles de théâtre, scènes, spectacles vivants.",
+        sub_visual_types=["theatre_interior", "stage_performance", "auditorium"],
+        reject_dominant_subjects=False
+    ),
+    
+    "live_music": CategoryRule(
+        name="live_music",
+        aliases=["live music", "musique live", "music venue", "jazz club", "music bar"],
+        required_keywords=[
+            "live music", "musicians", "musiciens",
+            "instruments", "band", "groupe",
+            "performance", "concert", "venue",
+            "music bar", "jazz", "acoustic"
+        ],
+        forbidden_keywords=[
+            "recording studio", "studio",
+            "DJ equipment", "nightclub lights",
+            "empty venue", "lieu vide"
+        ],
+        golden_set_slug="live_music",
+        description="Images de musique live dans des bars, clubs de jazz, petites salles.",
+        sub_visual_types=["jazz_club", "music_bar", "acoustic_performance", "small_venue"],
+        reject_dominant_subjects=False
+    ),
+    
+    "street_performance": CategoryRule(
+        name="street_performance",
+        aliases=["street art", "busker", "street performer", "artiste de rue"],
+        required_keywords=[
+            "street", "rue", "performer", "artiste",
+            "performance", "busker", "public space",
+            "urban", "outdoor", "extérieur",
+            "audience", "crowd", "passers-by"
+        ],
+        forbidden_keywords=[
+            "indoor", "intérieur", "stage",
+            "empty street", "rue vide",
+            "traffic", "trafic dense"
+        ],
+        golden_set_slug="street_performance",
+        description="Images d'artistes de rue, performances dans l'espace public.",
+        sub_visual_types=["musician_street", "artist_performance", "public_space"],
+        reject_dominant_subjects=False
+    ),
+    
+    # ============================================================================
+    # 🍸 VIE NOCTURNE
+    # ============================================================================
+    
+    "bars_pubs": CategoryRule(
+        name="bars_pubs",
+        aliases=["bar", "pub", "local bar", "beer bar", "wine bar"],
+        required_keywords=[
+            "bar", "pub", "counter", "comptoir",
+            "drinks", "boissons", "bottles", "bouteilles",
+            "interior", "intérieur", "warm lighting",
+            "ambiance", "atmosphere", "cozy"
+        ],
+        forbidden_keywords=[
+            "restaurant", "dining tables", "tables de restaurant",
+            "nightclub", "dance floor", "piste de danse",
+            "empty room", "salle vide", "daylight", "jour"
+        ],
+        golden_set_slug="bars_pubs",
+        description="Images de bars ou pubs avec comptoir, ambiance chaleureuse, éclairage tamisé.",
+        sub_visual_types=["bar_interior", "pub_atmosphere", "bar_counter", "cozy_bar"],
+        reject_dominant_subjects=False
+    ),
+    
+    "cocktail_bars": CategoryRule(
+        name="cocktail_bars",
+        aliases=["cocktail bar", "mixology", "bar à cocktails", "speakeasy bar"],
+        required_keywords=[
+            "cocktail", "mixology", "bar",
+            "drinks", "glasses", "verres",
+            "bartender", "barman", "elegant",
+            "atmosphere", "ambiance", "lighting"
+        ],
+        forbidden_keywords=[
+            "beer bar", "wine cellar",
+            "nightclub", "dance floor",
+            "restaurant", "dining"
+        ],
+        golden_set_slug="cocktail_bars",
+        description="Images de bars à cocktails élégants avec ambiance raffinée.",
+        sub_visual_types=["elegant_bar", "cocktail_preparation", "sophisticated_atmosphere"],
+        reject_dominant_subjects=False
+    ),
+    
+    "nightclubs": CategoryRule(
+        name="nightclubs",
+        aliases=["nightclub", "club", "boîte de nuit", "dance club", "disco"],
+        required_keywords=[
+            "nightclub", "club", "boîte",
+            "dance floor", "piste de danse",
+            "DJ", "music", "lights", "lumières",
+            "crowd", "foule", "dancing",
+            "night", "nuit"
+        ],
+        forbidden_keywords=[
+            "bar counter", "comptoir de bar",
+            "restaurant", "quiet", "calme",
+            "empty", "vide", "daylight"
+        ],
+        golden_set_slug="nightclubs",
+        description="Images de boîtes de nuit avec piste de danse, DJ, lumières, ambiance festive.",
+        sub_visual_types=["dance_floor", "dj_booth", "club_lights", "party_atmosphere"],
+        reject_dominant_subjects=False
+    ),
+    
+    "rooftop_bars": CategoryRule(
+        name="rooftop_bars",
+        aliases=["rooftop", "rooftop bar", "bar en terrasse", "skybar", "terrace bar"],
+        required_keywords=[
+            "rooftop", "terrace", "terrasse",
+            "skyline", "view", "vue",
+            "outdoor", "extérieur", "city view",
+            "bar", "drinks", "night", "evening"
+        ],
+        forbidden_keywords=[
+            "indoor", "intérieur",
+            "ground floor", "rez-de-chaussée",
+            "no view", "parking"
+        ],
+        golden_set_slug="rooftop_bars",
+        description="Images de bars en rooftop avec vue sur la ville.",
+        sub_visual_types=["skyline_view", "terrace_bar", "city_panorama", "evening_atmosphere"],
+        reject_dominant_subjects=False
+    ),
+    
+    # ============================================================================
+    # 🧒 FAMILLE & ENFANTS
+    # ============================================================================
+    
+    "kids_workshops": CategoryRule(
+        name="kids_workshops",
+        aliases=["kids workshop", "atelier enfants", "children activities", "creative workshop"],
+        required_keywords=[
+            "workshop", "atelier", "children", "enfants",
+            "creative", "créatif", "activity",
+            "craft", "artisanat", "learning",
+            "kids", "educational", "éducatif"
+        ],
+        forbidden_keywords=[
+            "adult only", "adultes seulement",
+            "industrial", "dangerous",
+            "empty room", "no activity"
+        ],
+        golden_set_slug="kids_workshops",
+        description="Images d'ateliers créatifs pour enfants avec activités éducatives.",
+        sub_visual_types=["craft_workshop", "educational_activity", "creative_space"],
+        reject_dominant_subjects=False
+    ),
+    
+    "playgrounds": CategoryRule(
+        name="playgrounds",
+        aliases=["playground", "aire de jeux", "play area", "children playground"],
+        required_keywords=[
+            "playground", "aire de jeux", "play",
+            "swings", "balançoires", "slide", "toboggan",
+            "equipment", "équipement", "outdoor",
+            "children", "kids", "park"
+        ],
+        forbidden_keywords=[
+            "indoor", "adult gym",
+            "construction site", "chantier",
+            "abandoned", "abandonné"
+        ],
+        golden_set_slug="playgrounds",
+        description="Images d'aires de jeux pour enfants avec équipements visibles.",
+        sub_visual_types=["outdoor_playground", "play_equipment", "park_playground"],
+        reject_dominant_subjects=False
+    ),
+    
+    "theme_parks": CategoryRule(
+        name="theme_parks",
+        aliases=["theme park", "parc d'attractions", "amusement park", "attraction park"],
+        required_keywords=[
+            "theme park", "parc d'attractions",
+            "rides", "attractions", "rollercoaster",
+            "amusement", "entertainment",
+            "park", "visitors", "fun"
+        ],
+        forbidden_keywords=[
+            "construction", "chantier",
+            "parking lot", "empty park",
+            "industrial area"
+        ],
+        golden_set_slug="theme_parks",
+        description="Images de parcs d'attractions avec manèges et attractions visibles.",
+        sub_visual_types=["rides_attractions", "theme_area", "park_atmosphere"],
+        reject_dominant_subjects=False
+    ),
+    
+    "zoos_aquariums": CategoryRule(
+        name="zoos_aquariums",
+        aliases=["zoo", "aquarium", "wildlife park", "parc animalier"],
+        required_keywords=[
+            "zoo", "aquarium", "animals", "animaux",
+            "enclosure", "enclos", "habitat",
+            "wildlife", "marine life",
+            "visitors", "educational"
+        ],
+        forbidden_keywords=[
+            "wild nature", "nature sauvage",
+            "hunting", "chasse",
+            "abandoned", "abandonné"
+        ],
+        golden_set_slug="zoos_aquariums",
+        description="Images de zoos ou aquariums avec infrastructures et espaces pour animaux.",
+        sub_visual_types=["zoo_enclosure", "aquarium_tanks", "wildlife_habitat"],
+        reject_dominant_subjects=False
+    ),
+    
+    # ============================================================================
+    # 🛍️ SHOPPING & ARTISANAT
+    # ============================================================================
+    
+    "local_shops": CategoryRule(
+        name="local_shops",
+        aliases=["local shop", "boutique locale", "independent shop", "small business"],
+        required_keywords=[
+            "shop", "boutique", "store", "magasin",
+            "local", "independent", "small",
+            "storefront", "vitrine", "products",
+            "interior", "shelves", "rayons"
+        ],
+        forbidden_keywords=[
+            "mall", "centre commercial",
+            "chain store", "grande surface",
+            "warehouse", "entrepôt"
+        ],
+        golden_set_slug="local_shops",
+        description="Images de petites boutiques locales indépendantes avec caractère unique.",
+        sub_visual_types=["storefront", "shop_interior", "local_products", "independent_store"],
+        reject_dominant_subjects=False
+    ),
+    
+    "artisan_markets": CategoryRule(
+        name="artisan_markets",
+        aliases=["artisan market", "marché artisanal", "craft market", "handmade market"],
+        required_keywords=[
+            "market", "marché", "artisan", "craft",
+            "handmade", "fait main", "stalls", "stands",
+            "products", "produits", "vendors",
+            "local", "traditional"
+        ],
+        forbidden_keywords=[
+            "supermarket", "supermarché",
+            "industrial", "factory",
+            "empty market", "marché vide"
+        ],
+        golden_set_slug="artisan_markets",
+        description="Images de marchés artisanaux avec stands et produits faits main.",
+        sub_visual_types=["craft_stalls", "handmade_products", "market_atmosphere"],
+        reject_dominant_subjects=False
+    ),
+    
+    "souvenirs_crafts": CategoryRule(
+        name="souvenirs_crafts",
+        aliases=["souvenirs", "crafts", "artisanat", "handicrafts", "gift shop"],
+        required_keywords=[
+            "souvenirs", "crafts", "artisanat",
+            "handmade", "fait main", "local",
+            "shop", "boutique", "products",
+            "traditional", "authentic"
+        ],
+        forbidden_keywords=[
+            "factory", "usine", "industrial",
+            "mass production", "production de masse",
+            "warehouse"
+        ],
+        golden_set_slug="souvenirs_crafts",
+        description="Images de boutiques d'artisanat et souvenirs avec produits locaux.",
+        sub_visual_types=["craft_shop", "souvenir_display", "handmade_items"],
+        reject_dominant_subjects=False
+    ),
+    
+    "luxury_fashion": CategoryRule(
+        name="luxury_fashion",
+        aliases=["luxury", "fashion", "haute couture", "designer", "luxury boutique"],
+        required_keywords=[
+            "luxury", "luxe", "fashion", "mode",
+            "designer", "haute couture",
+            "boutique", "elegant", "élégant",
+            "brand", "marque", "high-end"
+        ],
+        forbidden_keywords=[
+            "thrift shop", "friperie",
+            "market", "marché",
+            "warehouse", "discount"
+        ],
+        golden_set_slug="luxury_fashion",
+        description="Images de boutiques de mode de luxe avec ambiance élégante.",
+        sub_visual_types=["luxury_interior", "designer_boutique", "elegant_display"],
+        reject_dominant_subjects=False
+    ),
+    
+    "concept_stores": CategoryRule(
+        name="concept_stores",
+        aliases=["concept store", "lifestyle store", "design shop", "boutique concept"],
+        required_keywords=[
+            "concept store", "lifestyle", "design",
+            "modern", "contemporary", "unique",
+            "curated", "sélection", "products",
+            "interior", "space", "espace"
+        ],
+        forbidden_keywords=[
+            "traditional shop", "boutique traditionnelle",
+            "warehouse", "entrepôt",
+            "supermarket"
+        ],
+        golden_set_slug="concept_stores",
+        description="Images de concept stores modernes avec design soigné.",
+        sub_visual_types=["modern_interior", "curated_selection", "design_space"],
+        reject_dominant_subjects=False
+    ),
+    
+    # ============================================================================
+    # 🌍 EXPÉRIENCES & TOURISME ALTERNATIF
+    # ============================================================================
+    
+    "guided_local_tours": CategoryRule(
+        name="guided_local_tours",
+        aliases=["guided tour", "visite guidée", "local guide", "tour group"],
+        required_keywords=[
+            "tour", "visite", "guide", "group",
+            "tourists", "touristes", "walking",
+            "local", "city tour", "guided",
+            "exploration", "discovery"
+        ],
+        forbidden_keywords=[
+            "empty street", "rue vide",
+            "solo travel", "voyage solo",
+            "bus tour", "tour en bus"
+        ],
+        golden_set_slug="guided_local_tours",
+        description="Images de visites guidées avec guide et groupe de touristes.",
+        sub_visual_types=["walking_tour", "guide_explanation", "tour_group"],
+        reject_dominant_subjects=False
+    ),
+    
+    "local_classes": CategoryRule(
+        name="local_classes",
+        aliases=["cooking class", "cours de cuisine", "workshop", "atelier", "class"],
+        required_keywords=[
+            "class", "cours", "workshop", "atelier",
+            "cooking", "cuisine", "learning",
+            "instructor", "professeur", "participants",
+            "hands-on", "pratique"
+        ],
+        forbidden_keywords=[
+            "classroom", "salle de classe vide",
+            "conference", "conférence",
+            "lecture hall", "amphithéâtre"
+        ],
+        golden_set_slug="local_classes",
+        description="Images de cours locaux avec participants en activité.",
+        sub_visual_types=["cooking_class", "craft_workshop", "hands_on_activity"],
+        reject_dominant_subjects=False
+    ),
+    
+    "volunteering": CategoryRule(
+        name="volunteering",
+        aliases=["volunteering", "volontariat", "volunteer work", "community service"],
+        required_keywords=[
+            "volunteering", "volontariat", "volunteer",
+            "community", "communauté", "helping",
+            "project", "projet", "teamwork",
+            "social", "impact"
+        ],
+        forbidden_keywords=[
+            "office", "bureau",
+            "construction site", "chantier",
+            "industrial"
+        ],
+        golden_set_slug="volunteering",
+        description="Images d'activités de volontariat et projets communautaires.",
+        sub_visual_types=["community_project", "volunteer_activity", "team_work"],
+        reject_dominant_subjects=False
+    ),
+    
+    "sustainable_tourism": CategoryRule(
+        name="sustainable_tourism",
+        aliases=["sustainable", "eco-tourism", "écotourisme", "responsible travel"],
+        required_keywords=[
+            "sustainable", "durable", "eco",
+            "nature", "environment", "environnement",
+            "responsible", "responsable",
+            "local", "community", "authentic"
+        ],
+        forbidden_keywords=[
+            "mass tourism", "tourisme de masse",
+            "industrial", "pollution",
+            "overcrowded", "surpeuplé"
+        ],
+        golden_set_slug="sustainable_tourism",
+        description="Images de tourisme durable avec respect de l'environnement et communautés locales.",
+        sub_visual_types=["eco_accommodation", "nature_respect", "local_community"],
+        reject_dominant_subjects=False
+    ),
+    
+    "digital_nomads": CategoryRule(
+        name="digital_nomads",
+        aliases=["coworking", "digital nomad", "remote work", "travail à distance"],
+        required_keywords=[
+            "coworking", "workspace", "remote",
+            "laptop", "work", "travail",
+            "digital", "nomad", "flexible",
+            "coffee shop work", "workspace"
+        ],
+        forbidden_keywords=[
+            "corporate office", "bureau corporate",
+            "cubicles", "box",
+            "factory", "usine"
+        ],
+        golden_set_slug="digital_nomads",
+        description="Images d'espaces de coworking ou lieux adaptés au travail nomade.",
+        sub_visual_types=["coworking_space", "cafe_workspace", "remote_setup"],
+        reject_dominant_subjects=False
+    ),
+    
+    # ============================================================================
+    # 🚐 VOYAGE & EXPLORATION
+    # ============================================================================
+    
+    "road_trips": CategoryRule(
+        name="road_trips",
+        aliases=["road trip", "route", "scenic drive", "route panoramique"],
+        required_keywords=[
+            "road", "route", "highway", "autoroute",
+            "drive", "conduite", "scenic", "panoramique",
+            "landscape", "paysage", "journey",
+            "travel", "voyage"
+        ],
+        forbidden_keywords=[
+            "traffic jam", "embouteillage",
+            "parking lot", "parking",
+            "construction", "chantier",
+            "urban traffic", "trafic urbain"
+        ],
+        golden_set_slug="road_trips",
+        description="Images de routes panoramiques et paysages de road trip.",
+        sub_visual_types=["scenic_road", "highway_landscape", "mountain_drive", "coastal_route"],
+        reject_dominant_subjects=False
+    ),
+    
+    "van_life": CategoryRule(
+        name="van_life",
+        aliases=["van life", "camper van", "van aménagé", "vanlife", "camping car"],
+        required_keywords=[
+            "van", "camper", "camping car",
+            "van life", "mobile home",
+            "interior", "aménagement",
+            "travel", "voyage", "nomad"
+        ],
+        forbidden_keywords=[
+            "truck", "camion",
+            "delivery van", "camionnette de livraison",
+            "parking lot", "abandoned"
+        ],
+        golden_set_slug="van_life",
+        description="Images de vans aménagés pour le voyage et la vie nomade.",
+        sub_visual_types=["van_interior", "van_landscape", "mobile_living"],
+        reject_dominant_subjects=False
+    ),
+    
+    "scenic_routes": CategoryRule(
+        name="scenic_routes",
+        aliases=["scenic route", "panoramic road", "route panoramique", "beautiful drive"],
+        required_keywords=[
+            "scenic", "panoramic", "panoramique",
+            "view", "vue", "landscape", "paysage",
+            "route", "road", "drive",
+            "nature", "mountains", "coast"
+        ],
+        forbidden_keywords=[
+            "traffic", "trafic",
+            "urban", "city center",
+            "construction", "industrial"
+        ],
+        golden_set_slug="scenic_routes",
+        description="Images de routes panoramiques avec beaux paysages.",
+        sub_visual_types=["mountain_pass", "coastal_drive", "countryside_road"],
+        reject_dominant_subjects=True
+    ),
+    
+    "travel_photography": CategoryRule(
+        name="travel_photography",
+        aliases=["travel photo", "photography spot", "lieu photo", "photo location"],
+        required_keywords=[
+            "photography", "photo", "scenic",
+            "landmark", "monument", "iconic",
+            "travel", "voyage", "destination",
+            "viewpoint", "point de vue"
+        ],
+        forbidden_keywords=[
+            "studio", "indoor photo studio",
+            "construction", "chantier",
+            "private property", "propriété privée"
+        ],
+        golden_set_slug="travel_photography",
+        description="Images de lieux photogéniques et points de vue remarquables.",
+        sub_visual_types=["viewpoint", "iconic_spot", "photo_location"],
+        reject_dominant_subjects=True
+    ),
+    
+    "slow_travel": CategoryRule(
+        name="slow_travel",
+        aliases=["slow travel", "voyage lent", "mindful travel", "authentic travel"],
+        required_keywords=[
+            "slow", "lent", "peaceful", "paisible",
+            "authentic", "authentique", "local",
+            "calm", "calme", "relaxed",
+            "traditional", "nature"
+        ],
+        forbidden_keywords=[
+            "crowded", "bondé", "rush", "précipitation",
+            "mass tourism", "tourisme de masse",
+            "airport", "aéroport"
+        ],
+        golden_set_slug="slow_travel",
+        description="Images évoquant le voyage lent et authentique, ambiance paisible.",
+        sub_visual_types=["peaceful_destination", "local_experience", "calm_atmosphere"],
+        reject_dominant_subjects=True
     )
 }
 
