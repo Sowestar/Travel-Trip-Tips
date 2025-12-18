@@ -27,6 +27,20 @@ import json
 import logging
 import os
 
+# Import du système universel de validation
+from category_rules import (
+    get_category_rule,
+    normalize_category,
+    validate_image_for_category,
+    check_required_keywords,
+    check_forbidden_keywords
+)
+from golden_set_manager import (
+    get_golden_set_for_category,
+    get_best_golden_image,
+    has_golden_set
+)
+
 # Configure logger
 logger = logging.getLogger(__name__)
 
