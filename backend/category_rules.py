@@ -1138,6 +1138,65 @@ def check_material_only(description: str) -> bool:
     return any(indicator in description_lower for indicator in MATERIAL_ONLY_INDICATORS)
 
 
+def detect_activity_in_title(title: str) -> Optional[str]:
+    """
+    Détecte si une activité explicite est mentionnée dans le titre.
+    
+    Args:
+        title: Titre de l'activité
+    
+    Returns:
+        Nom de l'activité détectée ou None
+    """
+    title_lower = title.lower()
+    
+    # Rechercher les mots-clés d'activité dans le titre
+    for activity_keyword in ACTIVITY_KEYWORDS:
+        if activity_keyword.lower() in title_lower:
+            return activity_keyword
+    
+    return None
+
+
+def check_activity_visibility(activity_title: str, image_description: str) -> tuple[bool, str]:
+    """
+    Vérifie si l'activité mentionnée dans le titre est visuellement présente dans l'image.
+    
+    RÈGLE FONDAMENTALE : Si une activité est explicitement mentionnée,
+    l'image DOIT montrer cette activité (personne + action OU équipement en usage).
+    Un lieu seul n'est PAS suffisant.
+    
+    Args:
+        activity_title: Titre de l'activité
+        image_description: Description de l'image
+    
+    Returns:
+        (is_visible: bool, reason: str)
+    """
+    # Détecter l'activité dans le titre
+    detected_activity = detect_activity_in_title(activity_title)
+    
+    if not detected_activity:
+        # Pas d'activité explicite détectée, on passe la validation
+        return True, "Aucune activité explicite à valider"
+    
+    # Récupérer les preuves visuelles requises
+    if detected_activity not in ACTIVITY_VISUAL_PROOF:
+        # Activité détectée mais pas de règles définies, on passe
+        return True, f"Activité '{detected_activity}' sans règles de visibilité"
+    
+    required_proofs = ACTIVITY_VISUAL_PROOF[detected_activity]
+    description_lower = image_description.lower()
+    
+    # Vérifier si AU MOINS UNE preuve visuelle est présente
+    proof_found = any(proof.lower() in description_lower for proof in required_proofs)
+    
+    if not proof_found:
+        return False, f"❌ Activité '{detected_activity}' mentionnée mais non visible (lieu seul insuffisant)"
+    
+    return True, f"✅ Activité '{detected_activity}' visuellement présente"
+
+
 def check_macro_contradiction(description: str, macro: str) -> tuple[bool, str]:
     """
     Vérifie si l'image contient des signaux visuels contradictoires avec le macro-domaine.
