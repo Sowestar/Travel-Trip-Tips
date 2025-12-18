@@ -174,6 +174,79 @@ MATERIAL_ONLY_INDICATORS = [
     "plain background", "fond uni"
 ]
 
+# ============================================================================
+# ACTIVITY VISIBILITY - Preuves visuelles d'activité obligatoires
+# ============================================================================
+
+ACTIVITY_VISUAL_PROOF = {
+    # Escalade & Via Ferrata
+    "escalade": ["climber", "grimpeur", "climbing", "person on rock", "harness visible", "rope in use"],
+    "climbing": ["climber", "grimpeur", "climbing action", "person ascending", "holds visible with climber"],
+    "via ferrata": ["climber", "person on cable", "harness", "helmet worn", "ladder in use", "cable with person"],
+    "bouldering": ["climber", "person bouldering", "climbing action", "mat with climber"],
+    
+    # Sports nautiques
+    "kayak": ["kayaker", "person kayaking", "paddle in use", "kayak in water with person"],
+    "surf": ["surfer", "person surfing", "surfboard in water", "wave riding", "surf action"],
+    "paddle": ["paddler", "person paddling", "paddle boarding", "SUP with person"],
+    "plongée": ["diver", "diving", "person underwater", "scuba gear worn", "snorkeling"],
+    "voile": ["sailing", "sailor", "boat sailing", "sail active", "person on sailboat"],
+    
+    # Sports de neige
+    "ski": ["skier", "skiing", "person skiing", "ski action", "skis in use on slope"],
+    "snowboard": ["snowboarder", "snowboarding", "person snowboarding", "board in action"],
+    
+    # Cyclisme
+    "vélo": ["cyclist", "cycliste", "person cycling", "bicycle in use", "rider on bike"],
+    "cycling": ["cyclist", "person on bicycle", "bike ride", "cycling action"],
+    "vtt": ["mountain biker", "person biking", "cyclist on trail"],
+    
+    # Randonnée & Trekking
+    "randonnée": ["hiker", "randonneur", "person hiking", "hikers on trail", "trekking"],
+    "hiking": ["hiker", "person hiking", "hiking action", "backpack worn", "trail with hikers"],
+    "trekking": ["trekker", "person trekking", "hiking group", "expedition"],
+    
+    # Sports aériens
+    "parapente": ["paraglider", "person paragliding", "gliding", "paraglider in flight"],
+    "parachute": ["parachuting", "person skydiving", "parachute open"],
+    
+    # Yoga & Fitness
+    "yoga": ["yoga pose", "person doing yoga", "yoga practice", "yogi", "posture"],
+    "fitness": ["person exercising", "workout", "exercise", "training in action"],
+    "gym": ["person training", "workout", "exercise equipment in use"],
+    
+    # Sports collectifs & terrains
+    "football": ["players", "joueurs", "match", "playing", "game"],
+    "tennis": ["player", "joueur", "tennis match", "playing tennis"],
+    "basketball": ["players", "game", "basketball action"],
+    
+    # Activités aquatiques douces
+    "baignade": ["swimmers", "people swimming", "bathing", "swimming"],
+    "piscine": ["swimmers", "people in pool", "swimming"],
+    
+    # Running & Jogging
+    "running": ["runner", "coureur", "person running", "jogging"],
+    "jogging": ["jogger", "person jogging", "running"],
+    "course": ["runner", "running", "race"],
+    
+    # Parcours & exercices
+    "parcours santé": ["person exercising", "equipment in use", "outdoor workout", "exercice"],
+    "parcours": ["people on course", "activity visible", "exercise stations in use"],
+    "exercice": ["person exercising", "workout", "exercise action"],
+    
+    # Observation
+    "observation": ["people observing", "observers", "viewing", "binoculars in use", "people watching"],
+    "safari": ["safari vehicle with people", "tourists observing", "wildlife viewing"],
+    
+    # Ateliers & Classes
+    "atelier": ["people crafting", "workshop activity", "hands-on", "participants working"],
+    "cours": ["class in session", "instructor", "students", "learning activity"],
+    "cooking class": ["cooking", "people preparing food", "chef teaching", "kitchen activity"]
+}
+
+# Mots-clés d'activité dans les titres (détection)
+ACTIVITY_KEYWORDS = list(ACTIVITY_VISUAL_PROOF.keys())
+
 @dataclass
 class CategoryRule:
     """Règles de validation pour une catégorie"""
