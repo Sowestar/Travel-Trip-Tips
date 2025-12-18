@@ -142,6 +142,162 @@ GOLDEN_SET: Dict[str, List[Dict]] = {
             "source": "unsplash",
             "is_placeholder": True
         }
+    ],
+    
+    # ============================================================================
+    # 🧘 BIEN-ÊTRE & LIFESTYLE - Golden Sets
+    # ============================================================================
+    
+    "yoga_meditation": [
+        {"url": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b", "description": "Yoga practice outdoors with mat and peaceful atmosphere", "photographer": "Kike Vega", "source": "unsplash", "is_placeholder": True},
+        {"url": "https://images.unsplash.com/photo-1506126613408-eca07ce68773", "description": "Meditation in serene studio setting", "photographer": "Jared Rice", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "spa_thermal": [
+        {"url": "https://images.unsplash.com/photo-1540555700478-4be289fbecef", "description": "Spa thermal pool with relaxing atmosphere", "photographer": "Remi Yuan", "source": "unsplash", "is_placeholder": True},
+        {"url": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874", "description": "Wellness spa interior with treatment area", "photographer": "Toa Heftiba", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "wellness_retreat": [
+        {"url": "https://images.unsplash.com/photo-1545389336-cf090694435e", "description": "Wellness retreat center in natural setting", "photographer": "The Honest Company", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "fitness_outdoor": [
+        {"url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438", "description": "Outdoor fitness equipment in park", "photographer": "Meghan Holmes", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    # ============================================================================
+    # 🎶 CULTURE & ÉVÉNEMENTS - Golden Sets
+    # ============================================================================
+    
+    "concerts_festivals": [
+        {"url": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3", "description": "Outdoor music festival with crowd and stage", "photographer": "Hanny Naibaho", "source": "unsplash", "is_placeholder": True},
+        {"url": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea", "description": "Concert stage with lights and performers", "photographer": "Marcela Laskoski", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "theatre_shows": [
+        {"url": "https://images.unsplash.com/photo-1503095396549-807759245b35", "description": "Theatre interior with stage and seats", "photographer": "Denise Jans", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "live_music": [
+        {"url": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4", "description": "Live music performance in intimate venue", "photographer": "Alexander Popov", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "street_performance": [
+        {"url": "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae", "description": "Street performer with audience in public space", "photographer": "Yannis H", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    # ============================================================================
+    # 🍸 VIE NOCTURNE - Golden Sets
+    # ============================================================================
+    
+    "bars_pubs": [
+        {"url": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34", "description": "Bar interior with counter and warm atmosphere", "photographer": "Luca Bravo", "source": "unsplash", "is_placeholder": True},
+        {"url": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2", "description": "Cozy pub with traditional ambiance", "photographer": "Ambitious Creative", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "cocktail_bars": [
+        {"url": "https://images.unsplash.com/photo-1514933651103-005eec06c04b", "description": "Elegant cocktail bar with sophisticated drinks", "photographer": "Giovanna Gomes", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "nightclubs": [
+        {"url": "https://images.unsplash.com/photo-1566737236500-c8ac43014a67", "description": "Nightclub with dance floor and DJ booth", "photographer": "Mauricio Mascaro", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "rooftop_bars": [
+        {"url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5", "description": "Rooftop bar with city skyline view", "photographer": "Dan Gold", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    # ============================================================================
+    # 🧒 FAMILLE & ENFANTS - Golden Sets
+    # ============================================================================
+    
+    "kids_workshops": [
+        {"url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9", "description": "Children creative workshop with activities", "photographer": "Ryan Fields", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "playgrounds": [
+        {"url": "https://images.unsplash.com/photo-1580582932707-520aed937b7b", "description": "Outdoor playground with equipment and play area", "photographer": "Robert Collins", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "theme_parks": [
+        {"url": "https://images.unsplash.com/photo-1509099863731-ef4bff19e808", "description": "Theme park with rides and attractions", "photographer": "Hello I'm Nik", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "zoos_aquariums": [
+        {"url": "https://images.unsplash.com/photo-1535591273668-578e31182c4f", "description": "Aquarium with marine life and viewing area", "photographer": "David Clode", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    # ============================================================================
+    # 🛍️ SHOPPING & ARTISANAT - Golden Sets
+    # ============================================================================
+    
+    "local_shops": [
+        {"url": "https://images.unsplash.com/photo-1441986300917-64674bd600d8", "description": "Local independent shop storefront", "photographer": "Mike Petrucci", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "artisan_markets": [
+        {"url": "https://images.unsplash.com/photo-1504805572947-34fad45aed93", "description": "Artisan market with handmade crafts and stalls", "photographer": "Clark Street Mercantile", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "souvenirs_crafts": [
+        {"url": "https://images.unsplash.com/photo-1590736969955-71cc94901144", "description": "Souvenir shop with local crafts", "photographer": "Katya Austin", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "luxury_fashion": [
+        {"url": "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04", "description": "Luxury fashion boutique interior", "photographer": "Artificial Photography", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "concept_stores": [
+        {"url": "https://images.unsplash.com/photo-1555421689-d68471e189f2", "description": "Modern concept store with curated design", "photographer": "Annie Spratt", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    # ============================================================================
+    # 🌍 EXPÉRIENCES & TOURISME ALTERNATIF - Golden Sets
+    # ============================================================================
+    
+    "guided_local_tours": [
+        {"url": "https://images.unsplash.com/photo-1526772662000-3f88f10405ff", "description": "Guided walking tour with group and guide", "photographer": "Maarten van den Heuvel", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "local_classes": [
+        {"url": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136", "description": "Cooking class with participants", "photographer": "Conscious Design", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "volunteering": [
+        {"url": "https://images.unsplash.com/photo-1559027615-cd4628902d4a", "description": "Volunteer community project teamwork", "photographer": "Priscilla Du Preez", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "sustainable_tourism": [
+        {"url": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09", "description": "Sustainable eco-tourism in nature", "photographer": "Igor Son", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "digital_nomads": [
+        {"url": "https://images.unsplash.com/photo-1556761175-4b46a572b786", "description": "Coworking space for digital nomads", "photographer": "CoWomen", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    # ============================================================================
+    # 🚐 VOYAGE & EXPLORATION - Golden Sets
+    # ============================================================================
+    
+    "road_trips": [
+        {"url": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800", "description": "Scenic road through beautiful landscape", "photographer": "Galen Crout", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "van_life": [
+        {"url": "https://images.unsplash.com/photo-1527786356703-4b100091cd2c", "description": "Van life interior with cozy setup", "photographer": "S Migaj", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "scenic_routes": [
+        {"url": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86", "description": "Panoramic scenic route with mountain views", "photographer": "Dino Reichmuth", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "travel_photography": [
+        {"url": "https://images.unsplash.com/photo-1488646953014-85cb44e25828", "description": "Iconic travel photography location", "photographer": "Joseph Barrientos", "source": "unsplash", "is_placeholder": True}
+    ],
+    
+    "slow_travel": [
+        {"url": "https://images.unsplash.com/photo-1530789253388-582c481c54b0", "description": "Peaceful slow travel destination", "photographer": "Timo Stern", "source": "unsplash", "is_placeholder": True}
     ]
 }
 
