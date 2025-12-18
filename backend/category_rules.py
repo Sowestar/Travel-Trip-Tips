@@ -1052,6 +1052,52 @@ def check_forbidden_keywords(description: str, keywords: List[str]) -> bool:
     description_lower = description.lower()
     return not any(keyword.lower() in description_lower for keyword in keywords)
 
+def check_material_only(description: str) -> bool:
+    """
+    Vérifie si l'image montre uniquement du matériel/objet sans contexte d'activité.
+    
+    Returns:
+        True si material-only détecté, False sinon
+    """
+    description_lower = description.lower()
+    return any(indicator in description_lower for indicator in MATERIAL_ONLY_INDICATORS)
+
+
+def check_macro_contradiction(description: str, macro: str) -> tuple[bool, str]:
+    """
+    Vérifie si l'image contient des signaux visuels contradictoires avec le macro-domaine.
+    
+    RÈGLE FONDAMENTALE : Éviter les catégories croisées
+    - Théâtre pour escalade → REJET
+    - Château pour shopping → REJET
+    - Montagne pour marché → REJET
+    
+    Returns:
+        (has_contradiction: bool, reason: str)
+    """
+    if macro not in MACRO_SIGNALS:
+        return False, ""
+    
+    description_lower = description.lower()
+    macro_rules = MACRO_SIGNALS[macro]
+    
+    # Vérifier signaux interdits (BLOQUANT)
+    for forbidden in macro_rules["forbidden_signals"]:
+        if forbidden.lower() in description_lower:
+            return True, f"Signal contradictoire détecté: '{forbidden}' incompatible avec macro '{macro}'"
+    
+    # Vérifier qu'AU MOINS UN signal requis est présent
+    has_required = any(
+        required.lower() in description_lower 
+        for required in macro_rules["required_signals_any"]
+    )
+    
+    if not has_required:
+        return True, f"Aucun signal visuel requis pour macro '{macro}'"
+    
+    return False, ""
+
+
 def check_dominant_subjects(description: str) -> bool:
     """
     Vérifie si des sujets non désirés (humains, animaux, machines) dominent l'image.
