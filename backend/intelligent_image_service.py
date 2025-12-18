@@ -343,6 +343,15 @@ def universal_image_validation(
         logger.warning(f"  ⚠️ Image has no description, cannot validate")
         return False, 20, "No description available for validation"
     
+    # 🚨 ÉTAPE 0 : ACTIVITY VISIBILITY (si activité explicite dans titre)
+    from category_rules import check_activity_visibility
+    
+    activity_visible, activity_reason = check_activity_visibility(activity_title, description)
+    
+    if not activity_visible:
+        logger.info(f"  ❌ REJECTED: {activity_reason}")
+        return False, 25, activity_reason
+    
     # 🚫 ÉTAPE 1 : Vérifier les keywords INTERDITS (BLOQUANT)
     has_forbidden = not check_forbidden_keywords(description, rule.forbidden_keywords)
     
