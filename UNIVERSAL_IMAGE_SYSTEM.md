@@ -329,36 +329,83 @@ stats = get_golden_set_stats()
 
 ## 🔧 Configuration et maintenance
 
-### Ajouter une nouvelle catégorie
+### Ajouter une nouvelle catégorie (Méthodologie V3)
 
-1. **Éditer** `/app/backend/category_rules.py` :
+#### Étape 1 : Définir la règle dans `category_rules.py`
 
 ```python
 "nouvelle_categorie": CategoryRule(
     name="nouvelle_categorie",
-    aliases=["alias1", "alias2"],
-    required_keywords=["keyword1", "keyword2", ...],
-    forbidden_keywords=["forbidden1", "forbidden2", ...],
+    aliases=["alias1", "alias2", "alias3"],  # 3-5 aliases minimum
+    
+    required_keywords=[  # 8-15 keywords requis
+        "keyword1", "keyword2", "keyword3",
+        "english_term", "french_term",
+        # Au moins UN doit être présent dans description
+    ],
+    
+    forbidden_keywords=[  # 8-15 keywords interdits
+        "forbidden1", "forbidden2",
+        # AUCUN ne doit être présent
+    ],
+    
     golden_set_slug="nouvelle_categorie",
-    description="Description de la catégorie"
+    description="Description claire de ce qui est attendu",
+    
+    sub_visual_types=[  # Optionnel : types visuels spécifiques
+        "type1", "type2", "type3"
+    ],
+    
+    reject_dominant_subjects=False  # True pour lieux calmes
 )
 ```
 
-2. **Ajouter** Golden Set dans `/app/backend/golden_set_manager.py` :
+#### Étape 2 : Ajouter Golden Set dans `golden_set_manager.py`
 
 ```python
 "nouvelle_categorie": [
     {
         "url": "https://images.unsplash.com/photo-...",
-        "description": "...",
-        "photographer": "...",
+        "description": "Clear description matching required keywords",
+        "photographer": "Photographer Name",
         "source": "unsplash",
-        "is_placeholder": True
-    }
+        "is_placeholder": True  # Changé à False quand migré sur Cloudinary
+    },
+    # 1-3 images minimum
 ]
 ```
 
-3. **Tester** avec `/app/test_universal_image_system.py`
+#### Étape 3 : Ajouter tests de validation
+
+Dans `/app/test_extension_v3.py` ou nouveau fichier :
+
+```python
+VALIDATION_TESTS = {
+    "nouvelle_categorie": {
+        "valid": "Description with required keywords present",
+        "invalid": "Description with forbidden keywords"
+    }
+}
+```
+
+#### Étape 4 : Valider
+
+```bash
+python3 test_extension_v3.py
+```
+
+### Checklist qualité pour nouvelle catégorie
+
+- [ ] 3-5 aliases définis
+- [ ] 8-15 required_keywords (anglais + français)
+- [ ] 8-15 forbidden_keywords
+- [ ] Description claire et actionnable
+- [ ] Sub_visual_types si pertinent
+- [ ] reject_dominant_subjects configuré correctement
+- [ ] Golden Set avec 1-3 images placeholders
+- [ ] Tests cas valide + cas invalide
+- [ ] 100% tests passent
+- [ ] Documentation mise à jour
 
 ---
 
