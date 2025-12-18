@@ -230,9 +230,9 @@ ACTIVITY_VISUAL_PROOF = {
     "course": ["runner", "running", "race"],
     
     # Parcours & exercices
-    "parcours santé": ["person exercising", "equipment in use", "outdoor workout", "exercice"],
-    "parcours": ["people on course", "activity visible", "exercise stations in use"],
-    "exercice": ["person exercising", "workout", "exercise action"],
+    "parcours santé": ["person exercising", "equipment in use", "outdoor workout", "exercice", "exercising"],
+    "parcours": ["people on course", "activity visible", "exercise stations", "exercising", "person exercising", "outdoor equipment", "workout"],
+    "exercice": ["person exercising", "workout", "exercise action", "exercising"],
     
     # Observation
     "observation": ["people observing", "observers", "viewing", "binoculars in use", "people watching"],
