@@ -1141,6 +1141,13 @@ def validate_image_for_category(
     """
     Valide une image selon les règles de sa catégorie.
     
+    Pipeline de validation (ordre d'exécution) :
+    1. CONTRADICTION GUARD (macro-domaine)
+    2. MATERIAL-ONLY guard
+    3. Keywords interdits (catégorie spécifique)
+    4. Keywords requis (catégorie spécifique)
+    5. Domination de sujets (si activé)
+    
     Returns:
         (is_valid: bool, reason: str)
     """
@@ -1150,17 +1157,30 @@ def validate_image_for_category(
         # Catégorie non supportée, on accepte par défaut
         return True, "Catégorie non définie, validation passée"
     
-    # Vérifier les keywords interdits
+    # 🚨 ÉTAPE 1 : CONTRADICTION GUARD (macro-domaine)
+    has_contradiction, contradiction_reason = check_macro_contradiction(
+        image_description, 
+        rule.macro
+    )
+    
+    if has_contradiction:
+        return False, f"❌ Contradiction macro: {contradiction_reason}"
+    
+    # 🚨 ÉTAPE 2 : MATERIAL-ONLY guard
+    if check_material_only(image_description):
+        return False, f"❌ Material-only: Image montre uniquement du matériel sans contexte d'activité/lieu"
+    
+    # 🚨 ÉTAPE 3 : Vérifier les keywords interdits (catégorie spécifique)
     if not check_forbidden_keywords(image_description, rule.forbidden_keywords):
         return False, f"Image contient un élément interdit pour la catégorie '{category}'"
     
-    # Vérifier les keywords requis
+    # 🚨 ÉTAPE 4 : Vérifier les keywords requis (catégorie spécifique)
     if not check_required_keywords(image_description, rule.required_keywords):
         return False, f"Image ne contient aucun élément requis pour la catégorie '{category}'"
     
-    # Nouvelle règle : Vérifier la domination de sujets (si activée pour la catégorie)
+    # 🚨 ÉTAPE 5 : Vérifier la domination de sujets (si activée pour la catégorie)
     if rule.reject_dominant_subjects:
         if check_dominant_subjects(image_description):
             return False, f"Sujet dominant inapproprié (personnes/animaux/machines au premier plan)"
     
-    return True, f"Image valide pour la catégorie '{category}'"
+    return True, f"✅ Image valide pour la catégorie '{category}'"
