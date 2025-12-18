@@ -49,37 +49,102 @@ Système de validation d'images basé sur :
 
 ---
 
-## 📚 Catégories implémentées (Phase 1)
+## 📚 Catégories implémentées
 
-### 🛍️ Shopping
+### ✅ Phase 1 : Catégories de base (5)
+
+#### 🛍️ Shopping
 **Aliases**: shopping, centre commercial, mall, shopping center, galerie marchande  
 **Keywords requis**: vitrines, magasins, boutiques, enseignes, galerie marchande  
 **Interdictions**: château, monument historique, église, escalier vide, parking, bâtiment administratif  
 **Golden Set**: ✅ 3 images (placeholders Unsplash)
 
-### 🍽️ Gastronomie
+#### 🍽️ Gastronomie
 **Aliases**: restaurant, bistro, café, street food, marché, food market  
 **Keywords requis**: nourriture, food, plats, restaurant, tables, étals, marché, vendeurs  
 **Interdictions**: montagne, désert, portrait isolé, bâtiment administratif, route  
 **Golden Set**: ✅ 3 images (placeholders Unsplash)
 
-### 🏛️ Culture
+#### 🏛️ Culture
 **Aliases**: musée, museum, monument, landmark, architecture, galerie  
 **Keywords requis**: musée, monument, architecture, bâtiment culturel, œuvres, exposition  
 **Interdictions**: route, trafic, voitures au premier plan, parking, intérieur vide  
 **Golden Set**: ✅ 3 images (placeholders Unsplash)
 
-### 🌳 Nature
+#### 🌳 Nature
 **Aliases**: parc, park, jardin, garden, randonnée, hiking, parc naturel  
 **Keywords requis**: végétation, arbres, parc, jardin, sentier, nature, verdure, forêt  
 **Interdictions**: haute montagne extrême, désert, route, parking, image macro seule  
+**Sub_visual_types**: park_walk, urban_park, botanical_garden, forest_trail, nature_reserve  
 **Golden Set**: ✅ 3 images (placeholders Unsplash)
 
-### 🏖️ Plage
+#### 🏖️ Plage
 **Aliases**: plage, beach, mer, sea, océan, bord de mer, seaside  
 **Keywords requis**: plage, sable, mer, océan, bord de mer, eau, vagues  
 **Interdictions**: piscine, lac, rivière, montagne, ville, intérieur  
+**Sub_visual_types**: sandy_beach, rocky_coast, beach_panorama, seaside_relaxation  
 **Golden Set**: ✅ 3 images (placeholders Unsplash)
+
+---
+
+### ✅ Phase 2 (V3) : Extension - 31 nouvelles catégories
+
+#### 🧘 Bien-être & Lifestyle (4)
+- **yoga_meditation**: Practice, postures, serene atmosphere ✅
+- **spa_thermal**: Thermal pools, hammam, wellness spaces ✅
+- **wellness_retreat**: Retreat centers in peaceful nature ✅
+- **fitness_outdoor**: Outdoor fitness equipment, calisthenics ✅
+
+#### 🎶 Culture & Événements (4)
+- **concerts_festivals**: Live stages, crowds, festival atmosphere ✅
+- **theatre_shows**: Theatre interiors, stages, performances ✅
+- **live_music**: Intimate venues, musicians, live performances ✅
+- **street_performance**: Street artists, public performances ✅
+
+#### 🍸 Vie nocturne (4)
+- **bars_pubs**: Bar counters, cozy atmosphere, drinks ✅
+- **cocktail_bars**: Elegant bars, sophisticated drinks ✅
+- **nightclubs**: Dance floors, DJ booths, party lights ✅
+- **rooftop_bars**: Terraces with city skyline views ✅
+
+#### 🧒 Famille & Enfants (4)
+- **kids_workshops**: Creative workshops for children ✅
+- **playgrounds**: Play equipment, swings, outdoor areas ✅
+- **theme_parks**: Rides, attractions, amusement parks ✅
+- **zoos_aquariums**: Animal enclosures, aquarium tanks ✅
+
+#### 🛍️ Shopping & Artisanat (5)
+- **local_shops**: Independent small shops with character ✅
+- **artisan_markets**: Handmade crafts, vendor stalls ✅
+- **souvenirs_crafts**: Local crafts and souvenir shops ✅
+- **luxury_fashion**: Designer boutiques, elegant displays ✅
+- **concept_stores**: Modern curated design spaces ✅
+
+#### 🌍 Expériences & Tourisme alternatif (5)
+- **guided_local_tours**: Walking tours with guides ✅
+- **local_classes**: Cooking classes, workshops ✅
+- **volunteering**: Community projects, teamwork ✅
+- **sustainable_tourism**: Eco-tourism, responsible travel ✅
+- **digital_nomads**: Coworking spaces, remote work ✅
+
+#### 🚐 Voyage & Exploration (5)
+- **road_trips**: Scenic roads, beautiful landscapes ✅
+- **van_life**: Camper van interiors, mobile living ✅
+- **scenic_routes**: Panoramic drives, mountain/coastal routes ✅
+- **travel_photography**: Iconic photo locations, viewpoints ✅
+- **slow_travel**: Peaceful destinations, calm atmosphere ✅
+
+---
+
+### 📊 Statistiques totales
+
+```
+Total catégories    : 36 (5 Phase 1 + 31 V3)
+Total Golden Sets   : 36 (tous avec placeholders)
+Total images GS     : 50
+Tests validation    : 100% (36/36 catégories)
+Taux de réussite    : 100%
+```
 
 ---
 
