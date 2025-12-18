@@ -805,9 +805,29 @@ async def search_best_image(
             'selected_by_llm': True
         }
     else:
-        # Fallback : utiliser le meilleur selon le scoring basique
-        print("  ⚠️ LLM n'a pas trouvé d'image appropriée, fallback sur scoring basique")
-        best = all_images[0]
+        # Fallback : Golden Set puis scoring basique
+        print("  ⚠️ LLM n'a pas trouvé d'image appropriée")
+        
+        golden_url = get_best_golden_image(normalized_cat)
+        
+        if golden_url and has_golden_set(normalized_cat):
+            print(f"  🏆 Fallback Golden Set: {golden_url[:60]}...")
+            
+            return {
+                'bestImage': golden_url,
+                'alternatives': [],
+                'metadata': {
+                    'source': 'golden_set',
+                    'category': normalized_cat,
+                    'fallback_reason': 'LLM rejected all candidates',
+                    'searched_queries': [q[0] for q in queries[:5]],
+                    'from_cache': False
+                }
+            }
+        
+        # Dernier recours : meilleur score
+        print("  ⚠️ Fallback sur scoring basique (pas de Golden Set)")
+        best = validated_images[0] if validated_images else all_images[0]
         
         result_metadata = {
             'score': best['score'],
