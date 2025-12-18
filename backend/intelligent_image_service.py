@@ -376,8 +376,9 @@ Image {i+1}:
 - Source: {img.get('source', 'Unknown')}
 """)
     
-    # 🎯 PROMPT ULTRA-STRICT pour validation d'image
-    prompt = f"""Tu es un expert en validation d'images touristiques avec TOLÉRANCE ZÉRO pour les erreurs et images abstraites.
+    # 🎯 PROMPT ULTRA-STRICT pour validation d'image (VERSION SAFE - AMÉLIORATION CIBLÉE)
+    prompt = f"""Tu es un moteur de sélection d'images pour activités locales.
+Ta priorité est la cohérence CONTEXTUELLE entre l'activité, la ville et l'image.
 
 **ACTIVITÉ À ILLUSTRER :**
 - Titre : {activity_title}
@@ -387,80 +388,72 @@ Image {i+1}:
 **IMAGES CANDIDATES :**
 {''.join(images_list)}
 
-**🚫 CRITÈRES DE REJET AUTOMATIQUE (si UNE seule condition = REJETER) :**
-1. Monument/lieu ne correspond PAS à la ville (ex: Tour Eiffel pour Sydney = REJET)
-2. Photo d'intérieur si activité extérieure (ex: intérieur pour "Sydney Opera House" = REJET)
-3. Personnes en premier plan / selfies / portraits (sauf si activité sociale)
-4. Nourriture visible (sauf si catégorie = gastronomie)
-5. **Véhicules en premier plan** : voitures/routes/parkings/vans/camions (REJET IMMÉDIAT)
-6. Image floue, pixelisée, sombre ou surexposée
-7. Illustration/dessin/AI generated (sauf musée d'art)
-8. Image trop générique (ciel vide, pelouse générique, paysage lambda)
-9. Texte/logo/watermark visible
-10. **Environnement géographique impossible** (désert pour ville, plage pour montagne, etc.)
-11. **Images abstraites/artistiques** (main avec crayon, objets du quotidien, flat lays)
-12. **Photos de stock génériques** sans lien avec le lieu (café générique, intérieur anonyme)
-13. **Gros plans d'objets** qui ne montrent PAS le lieu/monument/architecture
-14. **Paysages naturels pour activités urbaines** (désert/forêt pour ville = REJET)
+**🚫 RÈGLES DE REJET AUTOMATIQUE (HARD FILTERS) :**
 
-**✅ CRITÈRES DE SÉLECTION POSITIFS (l'image DOIT avoir) :**
-1. Monument/lieu IDENTIFIABLE et CORRESPONDANT à {city}
-2. Vue emblématique que tout touriste reconnaîtrait
+1) COHÉRENCE GÉOGRAPHIQUE STRICTE
+- Si l'activité est locale/urbaine (ex: centre commercial, marché, café, galerie) :
+  → REJETER tout monument mondial célèbre NON lié à la ville (ex: Taj Mahal pour Loon op Zand = REJET IMMÉDIAT)
+  → REJETER paysages extrêmes (montagnes, déserts, plages lointaines) si la ville ne s'y prête pas
+- Favoriser des scènes plausibles pour la ville donnée (façades, intérieurs, rues commerçantes locales)
+
+2) RÈGLES PAR CATÉGORIE (STRICT)
+- Catégorie "shopping" :
+  → DOIT montrer : vitrines, intérieur de mall, galeries marchandes, boutiques, allées commerciales
+  → REJETER : portraits, sports, monuments mondiaux, paysages naturels, scènes abstraites
+  
+- Catégorie "gastronomie" :
+  → DOIT montrer : nourriture, étals, cafés/restaurants, marchés alimentaires
+  → REJETER : paysages sans nourriture, portraits isolés
+  
+- Catégorie "culture" :
+  → DOIT montrer : bâtiment culturel, façade, salle, œuvre d'art
+  → REJETER : routes, trafic, paysages naturels sans bâtiment identifiable
+  
+- Catégorie "nature/parc" :
+  → DOIT montrer : verdure, sentiers, parc urbain
+  → REJETER : haute montagne si ville de plaine
+
+3) FILTRES D'EXCLUSION UNIVERSELS
+- Portrait gros plan / selfie / sport / scène sans lien direct → REJET
+- Texte publicitaire dominant → REJET
+- Image "stock générique" sans contexte → REJET
+- Véhicules en premier plan (voitures, routes, parkings) → REJET
+- Image floue, pixelisée, sombre ou surexposée → REJET
+- Illustration/dessin/AI generated (sauf musée d'art) → REJET
+
+**✅ CRITÈRES DE SÉLECTION POSITIFS :**
+1. Scène PLAUSIBLE et IDENTIFIABLE pour {city}
+2. Correspond EXACTEMENT à la catégorie {category}
 3. Qualité professionnelle (haute résolution, bien cadrée)
 4. Orientation paysage (16:9 idéal)
 5. Pas de personnes OU personnes en arrière-plan seulement
-6. Correspond EXACTEMENT au type d'activité (monument = vue extérieure, musée = façade, plage = vue océan)
-7. **Architecture/paysage urbain VISIBLE** pour activités urbaines
-8. **Contexte géographique clair** : on doit comprendre OÙ c'est
+6. Contexte géographique cohérent avec la ville
 
 **🎯 RÈGLE D'OR :**
-Demande-toi : "Si je montre cette photo à un voyageur qui ne connaît pas {city}, va-t-il reconnaître immédiatement {activity_title} ?"
-- Si OUI → C'est la bonne image
+Demande-toi : "Cette image a-t-elle du SENS pour {activity_title} à {city} ?"
+- Si OUI → Sélectionne
 - Si NON ou DOUTE → REJETER
 
-**EXEMPLES DE REJET :**
-- "Place Royale" avec photo de main + crayon → REJET (abstrait, pas de place visible)
-- "Centre culturel" avec photo de café générique → REJET (pas spécifique au lieu)
-- "Musée" avec photo de table vide → REJET (pas le musée visible)
-- **"Jerusalem" avec van dans le désert → REJET ABSOLU** (désert ≠ ville)
-- **"Mur des Lamentations" avec route/voiture → REJET** (monument ≠ véhicule)
-- **Toute activité urbaine avec paysage naturel/désert → REJET IMMÉDIAT**
+**EXEMPLES DE REJET CRITIQUES :**
+- "Shopping Center à Loon op Zand" avec Taj Mahal → REJET ABSOLU (monument mondial hors contexte)
+- "Marché de Talensac à Nantes" avec montagne → REJET (Nantes = ville de plaine)
+- "Café local" avec portrait gros plan → REJET (pas le lieu visible)
+- "Centre commercial" avec scène de sport → REJET (hors catégorie)
 
-**RÈGLES CONTEXTUELLES SUPPLÉMENTAIRES (À APPLIQUER EN PLUS DU RESTE) :**
+**SCORING STRICT :**
+- Si UNE règle ci-dessus est violée → score ≤ 40 et "accept": false
+- Seuil d'acceptation minimum : 70/100
+- En cas de doute → score < 70 et REJET
 
-1) Cohérence avec la ville et le type d'activité
-- Si la ville est une ville urbaine de plaine (ex : Nantes, Romainville, Paris, Lyon, etc.), tu dois REJETER :
-  - les paysages de haute montagne,
-  - les déserts,
-  - les plages tropicales,
-  - les grands canyons ou paysages extrêmes.
-- Pour ces villes, privilégie :
-  - rues, bâtiments, façades, marchés, parcs urbains, places, ponts, quais, architecture locale.
-
-2) Règles spécifiques par catégorie :
-- Catégorie "gastronomie" ou "marché" :
-  - L'image doit montrer de la nourriture, des stands, des étals, un marché, une terrasse de café ou un lieu où l'on mange.
-  - Tu dois REJETER les images de paysages naturels (montagnes, forêts, falaises, mer, etc.) si aucun élément gastronomique n'est visible.
-- Catégorie "culture" (musée, château, église, bâtiment historique) :
-  - L'image doit montrer un bâtiment, une façade, un intérieur de salle, une œuvre d'art, ou un élément architectural.
-  - Tu dois REJETER les photos de routes, bouchons, ronds-points, paysages naturels sans bâtiment identifiable.
-- Catégorie "parc", "nature", "jardin" :
-  - L'image doit montrer un parc, des arbres, des sentiers, de la verdure, éventuellement de l'eau.
-  - Évite les paysages extrêmes qui ne correspondent pas à la ville (hautes montagnes pour une ville de plaine, etc.), sauf si l'activité mentionne explicitement un massif ou une randonnée en montagne.
-
-3) Score minimal
-- Si l'image ne respecte pas les règles ci-dessus, tu dois lui donner un score de pertinence ≤ 40 et "accept": false, même si elle est esthétiquement belle.
-
-**VALIDATION STRICTE :**
+**VALIDATION FINALE :**
 - Si AUCUNE image ne passe tous les critères → retourne null
-- Ne choisis une image que si tu es SÛR à 90%+ qu'elle illustre parfaitement l'activité
-- En cas de doute → REJETER
-- **Privilégie TOUJOURS les photos de monuments/architecture/lieux réels**
+- Ne choisis une image que si tu es SÛR à 85%+ qu'elle illustre parfaitement l'activité
+- Privilégie TOUJOURS la cohérence contextuelle sur l'esthétique
 
-**RÉPONDS AU FORMAT JSON STRICT :**
+**RÉPONDS AU FORMAT JSON STRICT (NE PAS MODIFIER CE FORMAT) :**
 {{
   "selected_image_index": <1-{len(images_list)} ou null si aucune appropriée>,
-  "justification": "Pourquoi cette image correspond EXACTEMENT (monument visible, ville correcte, qualité professionnelle)",
+  "justification": "Pourquoi cette image correspond au contexte de {city} et à la catégorie {category}",
   "confidence": <0-100, mets <70 si moindre doute>,
   "rejected_reasons": ["Raison du rejet des autres images"]
 }}
