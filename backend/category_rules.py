@@ -177,7 +177,9 @@ CATEGORY_RULES: Dict[str, CategoryRule] = {
             "parking", "route", "road"
         ],
         golden_set_slug="plage",
-        description="Images montrant clairement une plage, la mer, le sable, l'ambiance bord de mer. Doit être une vraie plage maritime, pas une piscine ou un lac."
+        description="Images montrant clairement une plage, la mer, le sable, l'ambiance bord de mer. Doit être une vraie plage maritime, pas une piscine ou un lac.",
+        sub_visual_types=["sandy_beach", "rocky_coast", "beach_panorama", "seaside_relaxation"],
+        reject_dominant_subjects=True  # Préférer paysage calme sans foule dominante
     )
 }
 
