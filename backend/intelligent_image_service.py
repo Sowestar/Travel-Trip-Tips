@@ -461,13 +461,59 @@ Demande-toi : "Cette image a-t-elle du SENS pour {activity_title} à {city} ?"
 Réponds UNIQUEMENT le JSON, rien d'autre."""
 
     try:
-        # Utiliser Groq pour la validation LLM (plus simple et stable)
-        if groq_key or EMERGENT_LLM_KEY:
+        # Utiliser EmergentIntegrations avec OpenAI en priorité, fallback sur Groq
+        if EMERGENT_LLM_KEY:
+            try:
+                from emergentintegrations.openai import OpenAIClient
+                
+                client = OpenAIClient(api_key=EMERGENT_LLM_KEY)
+                
+                response = client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": "Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain."
+                        },
+                        {
+                            "role": "user",
+                            "content": prompt
+                        }
+                    ],
+                    temperature=0.1,
+                    max_tokens=500
+                )
+                
+                response_text = response.choices[0].message.content
+                
+            except Exception as e:
+                logging.warning(f"  ⚠️ EmergentIntegrations failed: {e}, trying Groq fallback...")
+                if groq_key:
+                    from groq import Groq
+                    client = Groq(api_key=groq_key)
+                    
+                    completion = client.chat.completions.create(
+                        model="llama-3.3-70b-versatile",
+                        messages=[
+                            {
+                                "role": "system",
+                                "content": "Tu es un expert en sélection d'images touristiques. Tu appliques des critères stricts comme un humain."
+                            },
+                            {
+                                "role": "user",
+                                "content": prompt
+                            }
+                        ],
+                        temperature=0.1,
+                        max_tokens=500
+                    )
+                    
+                    response_text = completion.choices[0].message.content
+                else:
+                    raise
+        elif groq_key:
             from groq import Groq
-            
-            # Utiliser EMERGENT_LLM_KEY en priorité, sinon groq_key
-            api_key = EMERGENT_LLM_KEY if EMERGENT_LLM_KEY else groq_key
-            client = Groq(api_key=api_key)
+            client = Groq(api_key=groq_key)
             
             completion = client.chat.completions.create(
                 model="llama-3.3-70b-versatile",
@@ -486,6 +532,9 @@ Réponds UNIQUEMENT le JSON, rien d'autre."""
             )
             
             response_text = completion.choices[0].message.content
+        else:
+            logging.error("  ❌ No API key available for LLM")
+            return None
         
         # Parser JSON
         json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
