@@ -2889,3 +2889,49 @@ Utilisé UNIQUEMENT en fallback final quand aucun candidat valide n'existe.
 - Shop interior + commerce → ACCEPTÉ ✅
 - Artisan workshop + crafts → ACCEPTÉ ✅
 
+
+---
+
+## 🔍 SEO & GOOGLE INDEXING FIX
+**Date:** 2025-12-19 14:50
+**Status:** ✅ COMPLÉTÉ
+
+### 📋 Corrections effectuées
+
+#### 1. robots.txt ✅
+- Aucune directive non standard (Content-signal supprimée précédemment)
+- Conforme Google Search Console
+- Sitemap pointant vers le domaine canonique
+
+#### 2. Domaine canonique (www → non-www) ✅
+Tous les fichiers corrigés pour utiliser `https://traveltripntips.com` :
+- `/app/frontend/public/index.html` - canonical, og:url, twitter:url, hreflang
+- `/app/frontend/public/sitemap.xml` - URLs des sitemaps
+- `/app/frontend/public/sitemap_main.xml` - Toutes les URLs
+- `/app/frontend/src/components/SEOHead.jsx` - baseUrl
+- `/app/frontend/src/components/StructuredData.jsx` - JSON-LD schemas
+- `/app/backend/server.py` - PRODUCTION_DOMAIN
+
+#### 3. Sitemap ✅
+- sitemap.xml contient uniquement des URLs canoniques (sans www)
+- sitemap_main.xml corrigé
+- lastmod mis à jour (2025-12-19)
+
+### 📁 Fichiers modifiés
+- `/app/frontend/public/index.html`
+- `/app/frontend/public/sitemap.xml`
+- `/app/frontend/public/sitemap_main.xml`
+- `/app/frontend/src/components/SEOHead.jsx`
+- `/app/frontend/src/components/StructuredData.jsx`
+- `/app/backend/server.py`
+
+### ✅ Validation
+- robots.txt = VALID (aucune directive non standard)
+- Toutes les URLs = domaine canonique (sans www)
+- Backend + Frontend = RUNNING
+
+### ⚠️ À configurer côté infrastructure (Cloudflare/DNS)
+- Redirection 301 : `www.traveltripntips.com` → `traveltripntips.com`
+- Redirection 301 : `http://` → `https://`
+- Pas de challenge Cloudflare pour Googlebot
+
