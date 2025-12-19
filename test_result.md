@@ -2683,3 +2683,56 @@ photo-1488646953014-85cb44e25828
 ✅ TEST6: Cas réels de la capture (5/5)
 ```
 
+
+---
+
+## 🔒 SHOPPING STRICT V2 - Intégration complète dans server.py
+**Date:** 2025-12-19 10:51
+**Status:** ✅ INTÉGRÉ ET TESTÉ
+
+### 🔧 Intégration dans server.py (3 points critiques)
+
+#### 1. Import du pipeline strict V2 (ligne ~55)
+```python
+from strict_image_pipeline_v2 import (
+    route_category_v2,
+    detect_shopping_subtype,
+    validate_shopping_image_strict,
+    hard_context_filter_v2,
+    should_use_golden_set_shopping,
+    SHOPPING_FORBIDDEN_SIGNALS
+)
+```
+
+#### 2. Validation stricte à l'acceptation des images (ligne ~5222)
+- Détection catégorie/titre shopping
+- Vérification des signaux interdits dans l'URL
+- Golden Set fallback si validation échoue
+- Image shopping générique en dernier recours
+
+#### 3. Validation dans select_best_image() (ligne ~1401)
+- Rejection des images avec signaux interdits pour shopping
+- Bonus de score pour images avec preuves shopping valides
+- Log des rejets pour debugging
+
+### 🚫 Signaux interdits pour shopping
+- Monuments : castle, château, palace, cathedral, church, temple, abbey
+- Paysages : mountain, beach, forest, lake, river, waterfall, landscape
+- Sports : stadium, stade, arena, football
+- Nature : wildlife, animal, zoo, park, parc, garden
+- Vues : aerial, drone, panorama, scenic
+
+### ✅ Signaux requis pour shopping (bonus de score)
+- shop, store, boutique, retail, mall, shopping
+- storefront, vitrine, window, signage, enseigne
+- arcade, passage, gallery, corridor
+
+### 🏆 Golden Set fallback
+Si validation shopping échoue → utilisation du Golden Set par sous-type :
+- shopping_mall
+- covered_passage
+- shopping_street
+
+### 🧪 Tests : 9/9 PASS
+Backend compile et démarre correctement.
+
