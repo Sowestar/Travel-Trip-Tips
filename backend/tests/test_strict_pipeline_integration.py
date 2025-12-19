@@ -276,13 +276,16 @@ def run_integration_tests():
     
     if result.failures:
         print(f"❌ {len(result.failures)} échec(s)")
-        for test, traceback in result.failures:
-            print(f"   - {test}: {traceback.split('AssertionError: ')[-1].split('\\n')[0]}")
+        for test, traceback_text in result.failures:
+            error_msg = traceback_text.split('AssertionError: ')[-1].split('\n')[0]
+            print(f"   - {test}: {error_msg}")
     
     if result.errors:
         print(f"⚠️ {len(result.errors)} erreur(s)")
-        for test, traceback in result.errors:
-            print(f"   - {test}: {traceback.split('\\n')[-2]}")
+        for test, traceback_text in result.errors:
+            error_lines = traceback_text.split('\n')
+            error_msg = error_lines[-2] if len(error_lines) > 1 else "Unknown error"
+            print(f"   - {test}: {error_msg}")
     
     if result.wasSuccessful():
         print("🎉 TOUS LES TESTS D'INTÉGRATION PASSENT!")
