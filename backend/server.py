@@ -1409,7 +1409,30 @@ class UnsplashService:
             if found_forbidden:
                 continue  # Skip this image completely
             
+            # ============================================================
+            # 🔒 VALIDATION UNIVERSELLE - ACTIVITÉ OBSERVABLE OBLIGATOIRE
+            # Une image est valide UNIQUEMENT si l'activité est DIRECTEMENT OBSERVABLE
+            # ============================================================
+            
+            # Extraire le titre de l'activité depuis la query ou les concepts
+            activity_title = concepts.get('landmark', '') or concepts.get('activity_type', '') or query
+            
+            # Valider que l'activité est observable dans l'image
+            activity_is_visible, activity_reason = validate_activity_visibility(all_text, activity_title)
+            
+            if not activity_is_visible:
+                rejected_images.append({
+                    'reason': f'activity_not_visible',
+                    'description': description[:50],
+                    'photo_id': img.get('id'),
+                    'detail': activity_reason
+                })
+                logging.warning(f"🚫 ACTIVITY NOT VISIBLE: {activity_reason}")
+                continue  # Skip this image
+            
+            # ============================================================
             # 🔒 SHOPPING STRICT V2: Rejeter les monuments/paysages pour shopping
+            # ============================================================
             category = concepts.get('category', '').lower()
             activity_type = concepts.get('activity_type', '').lower()
             is_shopping_query = any(kw in query_lower for kw in ['shopping', 'mall', 'boutique', 'commercial', 'passage', 'galerie'])
