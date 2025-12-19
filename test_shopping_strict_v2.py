@@ -65,24 +65,27 @@ def test_required_signals_present():
 
 
 def test_required_signals_missing():
-    """Image SANS preuve shopping → REJETÉ"""
+    """Image SANS preuve commerciale → REJETÉ"""
     test_cases = [
-        ("Beautiful architecture building facade", False),
-        ("Urban street scene with people walking", False),
-        ("Modern glass building exterior", False),
-        ("City view with buildings", False),
+        ("Beautiful architecture building facade", False, "architecture sans commerce"),
+        ("Urban street scene with people walking", False, "scène urbaine sans commerce"),
+        ("Modern glass building exterior", False, "bâtiment sans commerce"),
+        ("City view with buildings", False, "vue ville sans commerce"),
+        ("Bicycle parked on street", False, "vélo pas shopping"),
+        ("Downtown plaza with fountain", False, "place publique sans commerce"),
     ]
     
     passed = 0
-    for desc, expected in test_cases:
+    for desc, expected, reason_test in test_cases:
         is_valid, reason = validate_shopping_image_strict(desc, "Centre Commercial")
         if is_valid == expected:
             passed += 1
         else:
-            print(f"    ⚠️ '{desc[:40]}...' → got {is_valid}, expected {expected}")
+            print(f"    ⚠️ '{desc[:40]}...' → got {is_valid}, expected {expected} ({reason_test})")
+            print(f"       Reason: {reason}")
     
     log_result(
-        "TEST1b: Signaux requis absents → REJETÉ",
+        "TEST1b: Architecture/urbain sans commerce → REJETÉ",
         passed == len(test_cases),
         f"{passed}/{len(test_cases)} cas correctement rejetés"
     )
