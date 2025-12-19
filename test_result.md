@@ -2606,3 +2606,63 @@ photo-1488646953014-85cb44e25828
 - [x] API health check OK
 - [x] Supervisor restart OK
 
+
+---
+
+## 🔒 STRICT SHOPPING PIPELINE V2 - Correctifs Définitifs
+**Date:** 2025-12-19
+**Status:** ✅ IMPLEMENTÉ ET TESTÉ (9/9 tests passent)
+
+### 📸 Problème constaté (capture utilisateur)
+- "Centre Commercial Les Halles" → château/parc ❌
+- "Passage du Havre" → Mont-Saint-Michel ❌
+- "Parc des Buttes-Chaumont" → stade PSG ❌
+
+### 🔧 6 Correctifs implémentés
+
+#### 1. Signaux requis obligatoires (au moins 1)
+- shopfront/storefront, shop window/vitrine, mall interior
+- shopping arcade, retail signage, shelves/products display
+- Si aucun signal → REJECT même si image belle/urbaine
+
+#### 2. Contradiction Guard (any 1 = REJECT)
+- Monuments : castle, palace, cathedral, Mont-Saint-Michel, Taj Mahal...
+- Nature : mountain, beach, desert, forest, lake...
+- Sports : stadium, football field, arena...
+- Vues aériennes : aerial view, drone shot...
+
+#### 3. Sous-types shopping avec mapping automatique
+- `shopping_mall` : "centre commercial", "mall", "galeries lafayette"
+- `covered_passage` : "passage", "galerie marchande"
+- `shopping_street` : "rue", "avenue", "zone commerçante"
+
+#### 4. Golden Set prioritaire pour shopping
+- Si score < 85 → Golden Set
+- Si pas de preuve visuelle certaine → Golden Set
+
+#### 5. Fix Parc → nature (jamais shopping)
+- Si titre contient "Parc", "Jardin", "Bois" → catégorie `nature`
+- Contradiction : Parc + shopping = INTERDIT
+
+#### 6. Tests complets
+- 9 tests couvrant tous les cas
+- Tests des cas réels de la capture
+
+### 📁 Fichiers créés/modifiés
+- **CRÉÉ** : `/app/backend/strict_image_pipeline_v2.py`
+- **CRÉÉ** : `/app/test_shopping_strict_v2.py`
+- **MODIFIÉ** : `/app/backend/intelligent_image_service.py`
+
+### 🧪 Résultats des tests : 9/9 PASS
+```
+✅ TEST1a: Signaux requis présents → ACCEPTÉ (4/4)
+✅ TEST1b: Signaux requis absents → REJETÉ (4/4)
+✅ TEST2a: Monuments/châteaux → REJETÉ (6/6)
+✅ TEST2b: Paysages naturels → REJETÉ (5/5)
+✅ TEST2c: Stades/terrains → REJETÉ (3/3)
+✅ TEST3: Détection sous-types shopping (9/9)
+✅ TEST4: Golden Set prioritaire (5/5)
+✅ TEST5: Parc → nature (5/5)
+✅ TEST6: Cas réels de la capture (5/5)
+```
+
