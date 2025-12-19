@@ -1,406 +1,311 @@
 #!/usr/bin/env python3
 """
-Test complet du système d'amélioration d'images pour vérifier les 3 corrections :
+🧪 BACKEND INTEGRATION TESTS - Strict Image Pipeline Bug Fixes v3
 
-1. Bouton PWA Multilingue
-2. Carrousel d'images sur écran de chargement (déjà vérifié visuellement ✅)
-3. Système ultime de pertinence d'images (+100%)
+Tests d'intégration pour les 3 bugs corrigés :
+1. Bug catégorisation : marchés/food incorrectement taggés "shopping"
+2. Bug filtrage : shopping montrait animaux, terrains de sport
+3. Bug requêtes : requêtes trop génériques pour shopping_mall
 
-Test des endpoints pour plusieurs destinations :
-- Romainville, France (problématique selon user)
-- Sydney, Australia (test de référence)
-- Beer Sheva, Israel (test actuel)
+Tests demandés dans la review :
+- Test route_category_from_content integration
+- Test hard_context_filter integration  
+- Test generate_strict_queries integration
+- Test import et compilation backend
 """
 
-import asyncio
-import aiohttp
-import json
-import time
-import logging
-from typing import Dict, List, Any
+import sys
 import os
-from urllib.parse import urlparse
+import asyncio
+import traceback
 
-# Configuration
-BACKEND_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://smart-travel-pics.preview.emergentagent.com')
-API_BASE = f"{BACKEND_URL}/api"
+# Ajouter le backend au path
+sys.path.insert(0, '/app/backend')
 
-# Setup logging
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-logger = logging.getLogger(__name__)
-
-class ImageSystemTester:
-    def __init__(self):
-        self.session = None
-        self.test_results = {
-            'pwa_multilingual': {'status': 'pending', 'details': {}},
-            'image_carousel': {'status': 'verified_visually', 'details': 'Already verified by user ✅'},
-            'ultimate_relevance_system': {'status': 'pending', 'details': {}}
-        }
+def test_imports():
+    """Test 5: Test import et compilation backend"""
+    print("\n🔧 TEST 5: Import et compilation backend")
+    print("-" * 50)
+    
+    try:
+        # Test imports principaux
+        from strict_image_pipeline import route_category_from_content, hard_context_filter, generate_strict_queries
+        print("✅ strict_image_pipeline imports OK")
         
-    async def __aenter__(self):
-        self.session = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=60))
-        return self
+        from intelligent_image_service import universal_image_validation
+        print("✅ intelligent_image_service imports OK")
         
-    async def __aexit__(self, exc_type, exc_val, exc_tb):
-        if self.session:
-            await self.session.close()
+        # Test imports de dépendances
+        from category_rules import normalize_category, get_category_rule
+        print("✅ category_rules imports OK")
+        
+        from config import UNSPLASH_API_KEY, PEXELS_API_KEY
+        print("✅ config imports OK")
+        
+        print("✅ PASS | Tous les imports fonctionnent")
+        return True
+        
+    except Exception as e:
+        print(f"❌ FAIL | Erreur d'import: {e}")
+        print(f"Traceback: {traceback.format_exc()}")
+        return False
 
-    async def test_pwa_multilingual_button(self):
-        """Test 1: Bouton PWA Multilingue - Vérifier que le script PWA détecte les changements de langue"""
-        logger.info("🌍 Testing PWA Multilingual Button System...")
-        
-        try:
-            # Test homepage with different languages
-            languages = ['fr', 'en', 'es']
-            pwa_results = {}
-            
-            for lang in languages:
-                logger.info(f"Testing PWA for language: {lang}")
-                
-                # Test main page request
-                async with self.session.get(f"{BACKEND_URL}/?lang={lang}") as response:
-                    if response.status == 200:
-                        content = await response.text()
-                        
-                        # Check for PWA script presence
-                        has_pwa_script = 'serviceWorker' in content or 'pwa' in content.lower()
-                        has_lang_detection = f'lang="{lang}"' in content or f"'{lang}'" in content
-                        
-                        pwa_results[lang] = {
-                            'status_code': response.status,
-                            'has_pwa_script': has_pwa_script,
-                            'has_lang_detection': has_lang_detection,
-                            'content_length': len(content)
-                        }
-                        
-                        logger.info(f"✅ {lang.upper()}: PWA script detected: {has_pwa_script}, Lang detection: {has_lang_detection}")
-                    else:
-                        pwa_results[lang] = {
-                            'status_code': response.status,
-                            'error': f'HTTP {response.status}'
-                        }
-                        logger.warning(f"❌ {lang.upper()}: HTTP {response.status}")
-            
-            # Evaluate results
-            all_languages_working = all(
-                result.get('status_code') == 200 and result.get('has_pwa_script', False)
-                for result in pwa_results.values()
-            )
-            
-            self.test_results['pwa_multilingual'] = {
-                'status': 'passed' if all_languages_working else 'failed',
-                'details': pwa_results,
-                'summary': f"PWA multilingual support: {'✅ Working' if all_languages_working else '❌ Issues detected'}"
-            }
-            
-        except Exception as e:
-            logger.error(f"❌ PWA Multilingual test failed: {e}")
-            self.test_results['pwa_multilingual'] = {
-                'status': 'error',
-                'details': {'error': str(e)},
-                'summary': f"❌ Test error: {e}"
-            }
 
-    async def test_ultimate_relevance_system(self):
-        """Test 3: Système ultime de pertinence d'images (+100%)"""
-        logger.info("🎯 Testing Ultimate Image Relevance System...")
+def test_route_category_integration():
+    """Test 1: Test d'intégration route_category_from_content"""
+    print("\n🔀 TEST 1: Intégration route_category_from_content")
+    print("-" * 50)
+    
+    try:
+        from strict_image_pipeline import route_category_from_content
         
-        destinations = [
-            {"name": "Romainville, France", "interests": ["culture"], "session": "test_romainville_001"},
-            {"name": "Sydney, Australia", "interests": ["nature"], "session": "test_sydney_002"},
-            {"name": "Beer Sheva, Israel", "interests": ["gastronomy"], "session": "test_beersheva_003"}
+        # Test case 1: Marché de Talensac avec category="shopping" → retourne "food_market"
+        result1 = route_category_from_content(
+            title="Marché de Talensac - produits locaux",
+            description="Découvrez les étals colorés avec fruits, légumes et spécialités locales",
+            original_category="shopping"
+        )
+        
+        # Test case 2: Centre Commercial Les Portes avec category="shopping" → reste "shopping"
+        result2 = route_category_from_content(
+            title="Centre Commercial Les Portes",
+            description="Parcourez de nombreuses boutiques et magasins sous un même toit",
+            original_category="shopping"
+        )
+        
+        # Vérifications
+        test1_pass = result1 == "food_market"
+        test2_pass = result2 == "shopping"
+        
+        print(f"Test 1 - Marché → food_market: {'✅ PASS' if test1_pass else '❌ FAIL'} (got: {result1})")
+        print(f"Test 2 - Shopping → shopping: {'✅ PASS' if test2_pass else '❌ FAIL'} (got: {result2})")
+        
+        if test1_pass and test2_pass:
+            print("✅ PASS | Route category integration working")
+            return True
+        else:
+            print("❌ FAIL | Route category integration failed")
+            return False
+            
+    except Exception as e:
+        print(f"❌ FAIL | Erreur route_category_from_content: {e}")
+        return False
+
+
+def test_hard_context_filter_integration():
+    """Test 2: Test d'intégration hard_context_filter"""
+    print("\n🚫 TEST 2: Intégration hard_context_filter")
+    print("-" * 50)
+    
+    try:
+        from strict_image_pipeline import hard_context_filter
+        
+        # Test case 1: Image avec "otter swimming" + category="shopping" → REJETÉ
+        passes1, reason1 = hard_context_filter(
+            image_description="otter swimming in clear water",
+            category="shopping"
+        )
+        
+        # Test case 2: Image avec "shopping mall interior" + category="shopping" → ACCEPTÉ
+        passes2, reason2 = hard_context_filter(
+            image_description="shopping mall interior with stores and boutiques",
+            category="shopping"
+        )
+        
+        # Test case 3: Image avec "sports field" + category="food_market" → REJETÉ
+        passes3, reason3 = hard_context_filter(
+            image_description="sports field with green grass and goal posts",
+            category="food_market"
+        )
+        
+        # Test case 4: Image avec "fresh produce market" + category="food_market" → ACCEPTÉ
+        passes4, reason4 = hard_context_filter(
+            image_description="fresh produce market stalls with fruits and vegetables",
+            category="food_market"
+        )
+        
+        # Vérifications
+        test1_pass = not passes1  # Doit être rejeté
+        test2_pass = passes2      # Doit être accepté
+        test3_pass = not passes3  # Doit être rejeté
+        test4_pass = passes4      # Doit être accepté
+        
+        print(f"Test 1 - Otter + shopping → REJECT: {'✅ PASS' if test1_pass else '❌ FAIL'} (got: {passes1})")
+        print(f"Test 2 - Mall interior + shopping → ACCEPT: {'✅ PASS' if test2_pass else '❌ FAIL'} (got: {passes2})")
+        print(f"Test 3 - Sports field + food_market → REJECT: {'✅ PASS' if test3_pass else '❌ FAIL'} (got: {passes3})")
+        print(f"Test 4 - Produce market + food_market → ACCEPT: {'✅ PASS' if test4_pass else '❌ FAIL'} (got: {passes4})")
+        
+        if test1_pass and test2_pass and test3_pass and test4_pass:
+            print("✅ PASS | Hard context filter integration working")
+            return True
+        else:
+            print("❌ FAIL | Hard context filter integration failed")
+            return False
+            
+    except Exception as e:
+        print(f"❌ FAIL | Erreur hard_context_filter: {e}")
+        return False
+
+
+def test_generate_strict_queries_integration():
+    """Test 3: Test d'intégration generate_strict_queries"""
+    print("\n🎯 TEST 3: Intégration generate_strict_queries")
+    print("-" * 50)
+    
+    try:
+        from strict_image_pipeline import generate_strict_queries
+        
+        # Test pour shopping_mall
+        queries = generate_strict_queries(
+            title="Centre Commercial Val d'Europe",
+            city="Paris",
+            country="France",
+            category="shopping_mall",
+            tags=["shopping_mall"]
+        )
+        
+        # Extraire les textes des requêtes
+        query_texts = [q[0].lower() for q in queries]
+        
+        # Vérifier que les requêtes contiennent les termes requis
+        required_terms = [
+            "shopping mall interior",
+            "shopping center", 
+            "storefront"
         ]
         
-        ultimate_results = {}
+        found_terms = []
+        for term in required_terms:
+            if any(term in query for query in query_texts):
+                found_terms.append(term)
         
-        for dest in destinations:
-            logger.info(f"🌍 Testing destination: {dest['name']}")
-            
-            try:
-                # Prepare request payload
-                payload = {
-                    "destination": dest["name"],
-                    "profile": {
-                        "travelers_count": 2,
-                        "has_children": False,
-                        "interests": dest["interests"],
-                        "language": "fr",
-                        "transport_mode": "walking",
-                        "user_session": dest["session"]
-                    }
-                }
-                
-                start_time = time.time()
-                
-                # Make API request
-                async with self.session.post(
-                    f"{API_BASE}/generate-activities",
-                    json=payload,
-                    headers={'Content-Type': 'application/json'}
-                ) as response:
-                    
-                    response_time = time.time() - start_time
-                    
-                    if response.status == 200:
-                        data = await response.json()
-                        activities = data.get('activities', [])
-                        
-                        # Analyze image quality and relevance
-                        analysis = await self.analyze_activity_images(activities, dest["name"])
-                        
-                        ultimate_results[dest["name"]] = {
-                            'status': 'success',
-                            'response_time': round(response_time, 2),
-                            'activities_count': len(activities),
-                            'image_analysis': analysis,
-                            'activities_sample': activities[:2] if activities else []  # First 2 for inspection
-                        }
-                        
-                        logger.info(f"✅ {dest['name']}: {len(activities)} activities generated in {response_time:.2f}s")
-                        logger.info(f"   📸 Images: {analysis['unique_images']}/{analysis['total_images']} unique")
-                        logger.info(f"   🌐 Cloudinary: {analysis['cloudinary_count']}/{analysis['total_images']} optimized")
-                        
-                    else:
-                        error_text = await response.text()
-                        ultimate_results[dest["name"]] = {
-                            'status': 'error',
-                            'status_code': response.status,
-                            'error': error_text[:200]
-                        }
-                        logger.error(f"❌ {dest['name']}: HTTP {response.status}")
-                        
-            except Exception as e:
-                logger.error(f"❌ Error testing {dest['name']}: {e}")
-                ultimate_results[dest["name"]] = {
-                    'status': 'exception',
-                    'error': str(e)
-                }
+        print(f"Requêtes générées: {len(queries)}")
+        print(f"Termes requis trouvés: {found_terms}")
+        print(f"Exemples de requêtes: {query_texts[:3]}")
         
-        # Check backend logs for Ultimate System traces
-        ultimate_logs = await self.check_ultimate_system_logs()
+        # Test réussi si au moins 2 termes requis sont présents
+        test_pass = len(found_terms) >= 2
         
-        # Evaluate overall results
-        successful_destinations = sum(1 for result in ultimate_results.values() if result.get('status') == 'success')
-        total_destinations = len(destinations)
-        
-        self.test_results['ultimate_relevance_system'] = {
-            'status': 'passed' if successful_destinations == total_destinations else 'partial' if successful_destinations > 0 else 'failed',
-            'details': {
-                'destinations': ultimate_results,
-                'ultimate_logs': ultimate_logs,
-                'success_rate': f"{successful_destinations}/{total_destinations}"
-            },
-            'summary': f"Ultimate System: {successful_destinations}/{total_destinations} destinations working"
-        }
-
-    async def analyze_activity_images(self, activities: List[Dict], destination: str) -> Dict[str, Any]:
-        """Analyser la qualité et pertinence des images d'activités"""
-        if not activities:
-            return {
-                'total_images': 0,
-                'unique_images': 0,
-                'cloudinary_count': 0,
-                'unsplash_count': 0,
-                'pexels_count': 0,
-                'relevance_score': 0,
-                'issues': ['No activities generated']
-            }
-        
-        all_image_urls = []
-        cloudinary_count = 0
-        unsplash_count = 0
-        pexels_count = 0
-        issues = []
-        
-        for activity in activities:
-            # Check primary image
-            if activity.get('image_url'):
-                all_image_urls.append(activity['image_url'])
-                
-            # Check images array
-            if activity.get('images'):
-                all_image_urls.extend(activity['images'])
-        
-        # Analyze image sources
-        for url in all_image_urls:
-            if 'cloudinary.com' in url:
-                cloudinary_count += 1
-            elif 'images.unsplash.com' in url:
-                unsplash_count += 1
-            elif 'images.pexels.com' in url:
-                pexels_count += 1
-        
-        # Check for duplicates
-        unique_images = len(set(all_image_urls))
-        total_images = len(all_image_urls)
-        
-        # Detect issues
-        if unique_images < total_images:
-            issues.append(f"Duplicate images detected: {total_images - unique_images} duplicates")
-        
-        if cloudinary_count == 0 and total_images > 0:
-            issues.append("No Cloudinary optimized images found")
-        
-        if total_images == 0:
-            issues.append("No images found in activities")
-        
-        # Calculate relevance score (simplified)
-        relevance_score = 100
-        if issues:
-            relevance_score -= len(issues) * 20
-        
-        relevance_score = max(0, min(100, relevance_score))
-        
-        return {
-            'total_images': total_images,
-            'unique_images': unique_images,
-            'cloudinary_count': cloudinary_count,
-            'unsplash_count': unsplash_count,
-            'pexels_count': pexels_count,
-            'relevance_score': relevance_score,
-            'issues': issues,
-            'duplicate_rate': round((total_images - unique_images) / max(total_images, 1) * 100, 1)
-        }
-
-    async def check_ultimate_system_logs(self) -> Dict[str, Any]:
-        """Vérifier la présence de logs du système ultime dans les logs backend"""
-        try:
-            # Try to access supervisor logs (if available)
-            import subprocess
-            
-            # Check for Ultimate System logs in supervisor backend logs
-            try:
-                result = subprocess.run(
-                    ['tail', '-n', '100', '/var/log/supervisor/backend.out.log'],
-                    capture_output=True,
-                    text=True,
-                    timeout=5
-                )
-                
-                if result.returncode == 0:
-                    log_content = result.stdout
-                    
-                    # Search for Ultimate System indicators
-                    ultimate_indicators = [
-                        '🎯 ULTIMATE SYSTEM',
-                        'ultimate_image_orchestrator',
-                        'get_ultimate_activity_image',
-                        'ImageRelevanceEngine',
-                        'ultimate_image_relevance_system'
-                    ]
-                    
-                    found_indicators = []
-                    for indicator in ultimate_indicators:
-                        if indicator in log_content:
-                            found_indicators.append(indicator)
-                    
-                    return {
-                        'logs_accessible': True,
-                        'ultimate_indicators_found': found_indicators,
-                        'total_indicators': len(found_indicators),
-                        'log_sample': log_content[-500:] if log_content else "No content"
-                    }
-                else:
-                    return {
-                        'logs_accessible': False,
-                        'error': f"Supervisor logs not accessible (exit code: {result.returncode})"
-                    }
-                    
-            except subprocess.TimeoutExpired:
-                return {
-                    'logs_accessible': False,
-                    'error': "Timeout accessing supervisor logs"
-                }
-                
-        except Exception as e:
-            return {
-                'logs_accessible': False,
-                'error': f"Exception accessing logs: {e}"
-            }
-
-    async def run_all_tests(self):
-        """Exécuter tous les tests du système d'amélioration d'images"""
-        logger.info("🚀 Starting Complete Image System Testing...")
-        logger.info("=" * 60)
-        
-        # Test 1: PWA Multilingual Button
-        await self.test_pwa_multilingual_button()
-        
-        # Test 2: Image Carousel (already verified)
-        logger.info("🎠 Image Carousel: Already verified visually by user ✅")
-        
-        # Test 3: Ultimate Relevance System
-        await self.test_ultimate_relevance_system()
-        
-        # Generate final report
-        await self.generate_final_report()
-
-    async def generate_final_report(self):
-        """Générer le rapport final des tests"""
-        logger.info("=" * 60)
-        logger.info("📊 RAPPORT FINAL - SYSTÈME D'AMÉLIORATION D'IMAGES")
-        logger.info("=" * 60)
-        
-        # Test 1: PWA Multilingual
-        pwa_result = self.test_results['pwa_multilingual']
-        logger.info(f"1️⃣ PWA Multilingue: {pwa_result['status'].upper()}")
-        logger.info(f"   {pwa_result.get('summary', 'No summary available')}")
-        
-        # Test 2: Image Carousel
-        logger.info("2️⃣ Carrousel d'images: ✅ VÉRIFIÉ VISUELLEMENT")
-        logger.info("   Déjà confirmé par l'utilisateur")
-        
-        # Test 3: Ultimate Relevance System
-        ultimate_result = self.test_results['ultimate_relevance_system']
-        logger.info(f"3️⃣ Système Ultime de Pertinence: {ultimate_result['status'].upper()}")
-        logger.info(f"   {ultimate_result.get('summary', 'No summary available')}")
-        
-        if ultimate_result.get('details', {}).get('destinations'):
-            for dest_name, dest_result in ultimate_result['details']['destinations'].items():
-                if dest_result.get('status') == 'success':
-                    analysis = dest_result.get('image_analysis', {})
-                    logger.info(f"   📍 {dest_name}:")
-                    logger.info(f"      - Activités: {dest_result.get('activities_count', 0)}")
-                    logger.info(f"      - Images uniques: {analysis.get('unique_images', 0)}/{analysis.get('total_images', 0)}")
-                    logger.info(f"      - Cloudinary: {analysis.get('cloudinary_count', 0)} optimisées")
-                    logger.info(f"      - Score pertinence: {analysis.get('relevance_score', 0)}%")
-                    
-                    if analysis.get('issues'):
-                        logger.info(f"      ⚠️ Problèmes: {', '.join(analysis['issues'])}")
-                else:
-                    logger.info(f"   📍 {dest_name}: ❌ {dest_result.get('error', 'Unknown error')}")
-        
-        # Ultimate System Logs
-        ultimate_logs = ultimate_result.get('details', {}).get('ultimate_logs', {})
-        if ultimate_logs.get('logs_accessible'):
-            indicators_count = ultimate_logs.get('total_indicators', 0)
-            logger.info(f"🔍 Logs Système Ultime: {indicators_count} indicateurs trouvés")
-            if ultimate_logs.get('ultimate_indicators_found'):
-                logger.info(f"   Trouvés: {', '.join(ultimate_logs['ultimate_indicators_found'])}")
+        if test_pass:
+            print("✅ PASS | Generate strict queries integration working")
+            return True
         else:
-            logger.info(f"🔍 Logs Système Ultime: ❌ {ultimate_logs.get('error', 'Not accessible')}")
-        
-        logger.info("=" * 60)
-        
-        # Overall assessment
-        passed_tests = sum(1 for result in self.test_results.values() 
-                          if result.get('status') in ['passed', 'verified_visually'])
-        total_tests = len(self.test_results)
-        
-        logger.info(f"🎯 RÉSULTAT GLOBAL: {passed_tests}/{total_tests} tests réussis")
-        
-        if passed_tests == total_tests:
-            logger.info("✅ TOUS LES TESTS RÉUSSIS - Système d'amélioration d'images opérationnel!")
-        elif passed_tests >= total_tests * 0.7:
-            logger.info("⚠️ TESTS PARTIELLEMENT RÉUSSIS - Quelques améliorations nécessaires")
-        else:
-            logger.info("❌ TESTS ÉCHOUÉS - Corrections importantes requises")
+            print("❌ FAIL | Generate strict queries missing required terms")
+            return False
+            
+    except Exception as e:
+        print(f"❌ FAIL | Erreur generate_strict_queries: {e}")
+        return False
 
-async def main():
-    """Point d'entrée principal pour les tests"""
-    async with ImageSystemTester() as tester:
-        await tester.run_all_tests()
+
+def test_universal_image_validation_integration():
+    """Test 4: Test d'intégration universal_image_validation"""
+    print("\n🔍 TEST 4: Intégration universal_image_validation")
+    print("-" * 50)
+    
+    try:
+        from intelligent_image_service import universal_image_validation
+        
+        # Test case 1: Image valide pour shopping
+        image1 = {
+            'description': 'shopping mall interior with stores and boutiques',
+            'url': 'https://example.com/mall.jpg',
+            'source': 'test'
+        }
+        
+        is_valid1, penalty1, reason1 = universal_image_validation(
+            image=image1,
+            category="shopping",
+            activity_title="Centre Commercial Les Portes"
+        )
+        
+        # Test case 2: Image invalide pour shopping (animal)
+        image2 = {
+            'description': 'cute otter swimming in water',
+            'url': 'https://example.com/otter.jpg',
+            'source': 'test'
+        }
+        
+        is_valid2, penalty2, reason2 = universal_image_validation(
+            image=image2,
+            category="shopping", 
+            activity_title="Centre Commercial Les Portes"
+        )
+        
+        # Test case 3: Image valide pour food_market
+        image3 = {
+            'description': 'fresh produce market stalls with fruits and vegetables',
+            'url': 'https://example.com/market.jpg',
+            'source': 'test'
+        }
+        
+        is_valid3, penalty3, reason3 = universal_image_validation(
+            image=image3,
+            category="food_market",
+            activity_title="Marché de Talensac"
+        )
+        
+        print(f"Test 1 - Mall interior + shopping: {'✅ VALID' if is_valid1 else '❌ INVALID'} ({reason1})")
+        print(f"Test 2 - Otter + shopping: {'✅ INVALID' if not is_valid2 else '❌ VALID'} ({reason2})")
+        print(f"Test 3 - Market stalls + food_market: {'✅ VALID' if is_valid3 else '❌ INVALID'} ({reason3})")
+        
+        # Tests réussis si validation correcte
+        test1_pass = is_valid1  # Doit être valide
+        test2_pass = not is_valid2  # Doit être invalide
+        test3_pass = is_valid3  # Doit être valide
+        
+        if test1_pass and test2_pass and test3_pass:
+            print("✅ PASS | Universal image validation integration working")
+            return True
+        else:
+            print("❌ FAIL | Universal image validation integration failed")
+            return False
+            
+    except Exception as e:
+        print(f"❌ FAIL | Erreur universal_image_validation: {e}")
+        print(f"Traceback: {traceback.format_exc()}")
+        return False
+
+
+def run_all_integration_tests():
+    """Exécute tous les tests d'intégration"""
+    print("\n" + "="*70)
+    print("🧪 TESTS D'INTÉGRATION - Pipeline Strict d'Images v3")
+    print("="*70)
+    
+    results = []
+    
+    # Test 1: Route category integration
+    results.append(test_route_category_integration())
+    
+    # Test 2: Hard context filter integration
+    results.append(test_hard_context_filter_integration())
+    
+    # Test 3: Generate strict queries integration
+    results.append(test_generate_strict_queries_integration())
+    
+    # Test 4: Universal image validation integration
+    results.append(test_universal_image_validation_integration())
+    
+    # Test 5: Import et compilation
+    results.append(test_imports())
+    
+    # Résumé
+    passed = sum(results)
+    total = len(results)
+    
+    print("\n" + "="*70)
+    print(f"📊 RÉSULTAT FINAL: {passed}/{total} tests d'intégration passés")
+    print("="*70)
+    
+    if passed == total:
+        print("🎉 TOUS LES TESTS D'INTÉGRATION PASSENT!")
+        return True
+    else:
+        print(f"⚠️ {total - passed} test(s) d'intégration échoué(s)")
+        return False
+
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    success = run_all_integration_tests()
+    sys.exit(0 if success else 1)
