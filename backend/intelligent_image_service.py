@@ -780,9 +780,9 @@ async def search_best_image(
     
     print(f"  ✅ {len(validated_images)} images validées | ❌ {rejected_count} rejetées")
     
-    # 🏆 ÉTAPE 2 : Si aucune image valide → Fallback Golden Set
+    # 🏆 ÉTAPE 2 : Si aucune image valide → Fallback Golden Set (APRÈS validation complète uniquement)
     if not validated_images:
-        print(f"⚠️ AUCUNE IMAGE VALIDE → Fallback Golden Set")
+        print(f"⚠️ AUCUNE IMAGE VALIDE après validation stricte → Fallback Golden Set")
         
         golden_url = get_best_golden_image(normalized_cat)
         
@@ -795,15 +795,25 @@ async def search_best_image(
                 'metadata': {
                     'source': 'golden_set',
                     'category': normalized_cat,
-                    'fallback_reason': 'No valid candidate images',
+                    'fallback_reason': 'No valid candidate after strict validation',
                     'searched_queries': [q[0] for q in queries[:5]],
-                    'from_cache': False
+                    'from_cache': False,
+                    'validation_passed': False
                 }
             }
         else:
             print(f"  ❌ Pas de Golden Set disponible pour '{normalized_cat}'")
-            # Continuer avec les images non validées en dernier recours
-            validated_images = all_images[:3]
+            # 🚫 NE PAS accepter d'images non validées - retourner None
+            print(f"  ❌ ÉCHEC: Aucune image valide trouvée")
+            return {
+                'bestImage': None,
+                'alternatives': [],
+                'metadata': {
+                    'error': 'No valid image found after strict validation',
+                    'searched_queries': [q[0] for q in queries[:5]],
+                    'validation_passed': False
+                }
+            }
     
     # 🎯 ÉTAPE 3 : Sélection finale (scoring + LLM optionnel)
     top_candidates = validated_images[:8]
