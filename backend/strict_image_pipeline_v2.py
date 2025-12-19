@@ -275,10 +275,15 @@ def validate_shopping_image_strict(
     subtype: str = None
 ) -> Tuple[bool, str]:
     """
-    🔒 VALIDATION STRICTE SHOPPING
+    🔒 VALIDATION STRICTE SHOPPING - PREUVE COMMERCIALE OBLIGATOIRE
     
-    1. Vérifier CONTRADICTION GUARD (forbidden signals)
-    2. Vérifier SIGNAUX REQUIS (au moins 1)
+    Pipeline de validation :
+    1. CONTRADICTION GUARD (forbidden signals) → REJET
+    2. ARCHITECTURE/URBAIN SANS COMMERCE → REJET
+    3. PREUVE COMMERCIALE EXPLICITE OBLIGATOIRE → REJET si absente
+    
+    Une image sans preuve d'activité commerciale (enseigne, vitrine, étal, 
+    intérieur magasin) est REJETÉE même si le contexte est urbain/architectural.
     
     Returns:
         (is_valid: bool, reason: str)
@@ -300,25 +305,100 @@ def validate_shopping_image_strict(
             logger.info(f"  {reason}")
             return False, reason
     
-    # Vérification supplémentaire pour monuments célèbres dans le titre
-    for forbidden in SHOPPING_FORBIDDEN_SIGNALS[:30]:  # Monuments principaux
+    # Vérification supplémentaire pour monuments célèbres
+    for forbidden in SHOPPING_FORBIDDEN_SIGNALS[:30]:
         if forbidden.lower() in desc_lower:
             reason = f"❌ MONUMENT INTERDIT: '{forbidden}' dans image shopping"
             logger.info(f"  {reason}")
             return False, reason
     
     # ============================================================
-    # ÉTAPE 2: SIGNAUX REQUIS (au moins 1 obligatoire)
+    # ÉTAPE 2: REJETER IMAGES ARCHITECTURE/URBAIN SANS COMMERCE
     # ============================================================
-    has_required_signal = False
-    found_signal = None
+    has_architecture_only = False
+    found_architecture_signal = None
     
-    # Vérifier signaux requis du sous-type
-    for signal in subtype_rule.required_signals:
-        if signal.lower() in desc_lower:
-            has_required_signal = True
-            found_signal = signal
+    for arch_signal in ARCHITECTURE_ONLY_SIGNALS:
+        if arch_signal.lower() in desc_lower:
+            has_architecture_only = True
+            found_architecture_signal = arch_signal
             break
+    
+    # ============================================================
+    # ÉTAPE 3: PREUVE COMMERCIALE EXPLICITE OBLIGATOIRE
+    # ============================================================
+    has_commercial_proof = False
+    found_commercial_signal = None
+    
+    # D'abord vérifier les preuves commerciales fortes
+    for proof in COMMERCIAL_PROOF_SIGNALS:
+        if proof.lower() in desc_lower:
+            has_commercial_proof = True
+            found_commercial_signal = proof
+            break
+    
+    # Si pas de preuve forte, vérifier les signaux généraux
+    if not has_commercial_proof:
+        for signal in SHOPPING_REQUIRED_SIGNALS:
+            if signal.lower() in desc_lower:
+                has_commercial_proof = True
+                found_commercial_signal = signal
+                break
+    
+    # Si pas de preuve forte, vérifier les signaux du sous-type
+    if not has_commercial_proof:
+        for signal in subtype_rule.required_signals:
+            if signal.lower() in desc_lower:
+                has_commercial_proof = True
+                found_commercial_signal = signal
+                break
+    
+    # ============================================================
+    # DÉCISION FINALE
+    # ============================================================
+    
+    # REJET si architecture/urbain SANS preuve commerciale
+    if has_architecture_only and not has_commercial_proof:
+        reason = f"❌ ARCHITECTURE SANS COMMERCE: '{found_architecture_signal}' sans preuve de vente"
+        logger.info(f"  {reason}")
+        return False, reason
+    
+    # REJET si aucune preuve commerciale
+    if not has_commercial_proof:
+        reason = f"❌ AUCUNE PREUVE COMMERCIALE: pas d'enseigne/vitrine/étal/intérieur visible"
+        logger.info(f"  {reason}")
+        return False, reason
+    
+    # ✅ Image valide avec preuve commerciale
+    logger.info(f"  ✅ VALID: Preuve commerciale trouvée: '{found_commercial_signal}'")
+    return True, f"Valid: {found_commercial_signal}"
+
+
+def has_commercial_proof(description: str) -> Tuple[bool, str]:
+    """
+    🔒 Vérifie si une description contient une preuve commerciale explicite
+    
+    Returns:
+        (has_proof: bool, proof_found: str or None)
+    """
+    desc_lower = description.lower()
+    
+    # Vérifier preuves fortes
+    for proof in COMMERCIAL_PROOF_SIGNALS:
+        if proof.lower() in desc_lower:
+            return True, proof
+    
+    # Vérifier signaux généraux
+    for signal in SHOPPING_REQUIRED_SIGNALS:
+        if signal.lower() in desc_lower:
+            return True, signal
+    
+    return False, None
+
+
+# Variable pour l'export
+has_required_signal = False
+found_signal = None
     
     # Si pas trouvé dans sous-type, vérifier signaux généraux
     if not has_required_signal:
