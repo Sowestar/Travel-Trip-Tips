@@ -1437,18 +1437,70 @@ class UnsplashService:
                 if found_shopping_forbidden:
                     continue  # Skip this image
                 
-                # ✅ SHOPPING REQUIRED: Bonus pour signaux shopping valides
-                shopping_required = [
-                    'shop', 'store', 'boutique', 'retail', 'mall', 'shopping',
-                    'storefront', 'vitrine', 'window', 'signage', 'enseigne',
-                    'arcade', 'passage', 'gallery', 'corridor'
+                # 🚫 ARCHITECTURE/URBAIN SANS COMMERCE → REJETER
+                architecture_only_signals = [
+                    'building facade', 'building exterior', 'architecture only',
+                    'architectural', 'modern building', 'historic building',
+                    'urban scene', 'city scene', 'street scene', 'cityscape',
+                    'bicycle', 'bike', 'vélo', 'car', 'voiture', 'parking',
+                    'public square', 'plaza', 'fountain', 'statue',
+                    'exterior view', 'outside view', 'outdoor', 'exterior'
                 ]
                 
-                for required in shopping_required:
-                    if required in all_text:
-                        score += 15  # Gros bonus pour preuve shopping
-                        logging.info(f"✅ SHOPPING VALID: '{required}' found")
-                        break
+                # ✅ PREUVES COMMERCIALES OBLIGATOIRES
+                commercial_proof_signals = [
+                    'store sign', 'shop sign', 'retail sign', 'brand sign', 'neon sign',
+                    'enseigne', 'signage', 'logo store', 'shop logo',
+                    'shop window', 'store window', 'display window', 'vitrine',
+                    'showcase', 'étalage', 'window shopping',
+                    'store interior', 'shop interior', 'retail interior', 'inside store',
+                    'inside shop', 'mall interior', 'shopping mall interior',
+                    'shelves with products', 'retail shelves', 'merchandise display',
+                    'products on shelves', 'goods display', 'présentoirs', 'rayons',
+                    'market stall', 'vendor stall', 'food stall', 'étal',
+                    'storefront with sign', 'shop front sign'
+                ]
+                
+                shopping_general_signals = [
+                    'shop', 'store', 'boutique', 'retail', 'mall', 'shopping',
+                    'storefront', 'vitrine', 'window', 'signage', 'enseigne',
+                    'arcade', 'passage', 'gallery', 'corridor', 'shops', 'stores'
+                ]
+                
+                # Vérifier si c'est architecture/urbain sans commerce
+                has_architecture_only = any(arch in all_text for arch in architecture_only_signals)
+                
+                # Vérifier si preuve commerciale présente
+                has_commercial_proof = any(proof in all_text for proof in commercial_proof_signals)
+                has_general_shopping = any(signal in all_text for signal in shopping_general_signals)
+                
+                # 🚫 REJETER si architecture/urbain SANS preuve commerciale
+                if has_architecture_only and not has_commercial_proof and not has_general_shopping:
+                    rejected_images.append({
+                        'reason': 'architecture_no_commerce',
+                        'description': description[:50],
+                        'photo_id': img.get('id')
+                    })
+                    logging.warning(f"🚫 SHOPPING REJECT: Architecture/urbain SANS preuve commerciale")
+                    continue
+                
+                # 🚫 REJETER si aucune preuve commerciale du tout
+                if not has_commercial_proof and not has_general_shopping:
+                    rejected_images.append({
+                        'reason': 'no_commercial_proof',
+                        'description': description[:50],
+                        'photo_id': img.get('id')
+                    })
+                    logging.warning(f"🚫 SHOPPING REJECT: Aucune preuve commerciale (enseigne/vitrine/étal)")
+                    continue
+                
+                # ✅ BONUS pour preuves commerciales fortes
+                if has_commercial_proof:
+                    score += 25  # Gros bonus pour preuve commerciale forte
+                    logging.info(f"✅ SHOPPING VALID: Preuve commerciale forte trouvée")
+                elif has_general_shopping:
+                    score += 15  # Bonus pour signal shopping général
+                    logging.info(f"✅ SHOPPING VALID: Signal shopping trouvé")
             
             # 🌍 PRIORITY 1: STRICT GEOGRAPHICAL VALIDATION (MANDATORY)
             # Image MUST mention the target city to be considered
