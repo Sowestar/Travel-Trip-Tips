@@ -345,27 +345,15 @@ def detect_activity_from_title(title: str) -> Optional[str]:
     """
     title_lower = title.lower()
     
-    # PRIORITÉ 0: Activités TRANSACTIONNELLES (produits, artisans, commerce)
-    # Ces catégories exigent des PREUVES DE VENTE VISIBLES
-    transactional_checks = [
-        ("local_products", ["produits locaux", "local products", "spécialités locales", "spécialités israéliennes", "spécialités"]),
-        ("artisans", ["artisans", "artisan", "saveurs", "fait main", "handmade", "crafts"]),
-        ("commerce", ["commerce", "commercial", " et commerce", "culture et commerce"]),
-    ]
-    
-    for activity_type, keywords in transactional_checks:
-        if any(kw in title_lower for kw in keywords):
-            return activity_type
-    
     # PRIORITÉ 1: Activités SPÉCIFIQUES (à détecter en premier)
-    # Ces mots-clés ont priorité sur "boutique", "souvenirs" etc.
+    # Ces mots-clés ont priorité sur les autres
     specific_checks = [
+        ("mall", ["centre commercial", "shopping center", "galerie marchande"]),  # Mall avant commerce
         ("port", ["port ", " port", "harbor", "marina", "quai", "dock"]),
         ("old_town", ["vieille ville", "old town", "old city", "quartier historique", "historic district"]),
         ("gallery", ["galerie d'art", "galeries d'art", "art gallery", "exhibition", "exposition d'art"]),
         ("museum", ["musée", "museum", "muséum"]),
         ("market", ["marché", "market", "étals", "stalls", "étal"]),
-        ("mall", ["centre commercial", "mall", "shopping center", "galerie marchande"]),
         ("restaurant", ["restaurant", "café", "cafe", "bistro", "pause gourmande", "brasserie"]),
     ]
     
@@ -373,8 +361,20 @@ def detect_activity_from_title(title: str) -> Optional[str]:
         if any(kw in title_lower for kw in keywords):
             return activity_type
     
-    # PRIORITÉ 2: Shopping générique (seulement si rien de spécifique détecté)
-    shopping_keywords = ["shopping", "boutique", "souvenirs", "artisanat", "magasin"]
+    # PRIORITÉ 2: Activités TRANSACTIONNELLES (produits, artisans, commerce)
+    # Ces catégories exigent des PREUVES DE VENTE VISIBLES
+    transactional_checks = [
+        ("local_products", ["produits locaux", "local products", "spécialités locales", "spécialités israéliennes"]),
+        ("artisans", [" artisans ", " artisan ", " saveurs ", "fait main", "handmade", "crafts"]),  # Espaces pour éviter "artisanales"
+        ("commerce", [" et commerce", "culture et commerce"]),  # Patterns spécifiques
+    ]
+    
+    for activity_type, keywords in transactional_checks:
+        if any(kw in title_lower for kw in keywords):
+            return activity_type
+    
+    # PRIORITÉ 3: Shopping générique (seulement si rien de spécifique détecté)
+    shopping_keywords = ["shopping", "boutique", "souvenirs", "artisanat", "artisanales", "magasin", "mall"]
     if any(kw in title_lower for kw in shopping_keywords):
         return "shopping"
     
