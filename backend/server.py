@@ -8077,7 +8077,7 @@ async def generate_main_sitemap():
     Génère le sitemap principal avec toutes les pages statiques
     """
     try:
-        production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://www.traveltripntips.com')
+        production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
         current_date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
         
         # Construction du XML
@@ -8135,7 +8135,7 @@ async def generate_sitemap_index():
     Génère le sitemap index qui pointe vers les sitemaps principaux et blog
     """
     try:
-        production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://www.traveltripntips.com')
+        production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
         current_date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
         
         xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>']
