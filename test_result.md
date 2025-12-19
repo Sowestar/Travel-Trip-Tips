@@ -2852,3 +2852,40 @@ Pour chaque type d'activité, des preuves visuelles OBLIGATOIRES sont définies 
 ### 🏆 Golden Set
 Utilisé UNIQUEMENT en fallback final quand aucun candidat valide n'existe.
 
+
+---
+
+## 🔒 PREUVES TRANSACTIONNELLES OBLIGATOIRES - Catégories Commerce
+**Date:** 2025-12-19 13:54
+**Status:** ✅ IMPLÉMENTÉ ET TESTÉ
+
+### 📸 Problème résolu (capture Haifa)
+- "Levi Eshkol - produits locaux" → jardins Bahai (paysage) ❌
+- "Wadi Nisnas - culture et commerce" → vue aérienne ❌
+- "Haifa Educators Plaza - artisans et saveurs" → mosaïque sol ❌
+
+### 🔒 Nouvelles catégories transactionnelles
+
+| Catégorie | Preuves OBLIGATOIRES | Interdictions |
+|-----------|---------------------|---------------|
+| **local_products** | products, stall, vendor, customer | aerial, garden, bahai, plaza |
+| **artisans** | artisan working, crafts, workshop | aerial, mosaic, floor pattern |
+| **commerce** | shop, products, vendor, transaction | aerial, garden, plaza, monument |
+| **shopping** (renforcé) | vitrine, products, customer | aerial, garden, plaza, cityscape |
+
+### 🚫 Vues contextuelles INTERDITES pour commerce
+- Vues aériennes (aerial, drone, bird's eye, panorama)
+- Jardins/parcs (garden, jardin, park, parc, bahai)
+- Places publiques (plaza, square, esplanade)
+- Architecture seule (building facade, monument)
+- Paysages (landscape, cityscape)
+- Mosaïques/décorations (mosaic, floor pattern, tile)
+
+### 🧪 Tests : 7/7 PASS (13/13 cas réels)
+- Jardins Bahai + produits locaux → REJETÉ ✅
+- Vue aérienne + commerce → REJETÉ ✅
+- Mosaïque + artisans → REJETÉ ✅
+- Vendor stall + produits → ACCEPTÉ ✅
+- Shop interior + commerce → ACCEPTÉ ✅
+- Artisan workshop + crafts → ACCEPTÉ ✅
+
