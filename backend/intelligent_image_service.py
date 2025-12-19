@@ -860,40 +860,36 @@ async def search_best_image(
             'selected_by_llm': True
         }
     else:
-        # Fallback : Golden Set puis scoring basique
-        print("  ⚠️ LLM n'a pas trouvé d'image appropriée")
+        # 🚫 v3: PAS de Golden Set après LLM - utiliser les images VALIDÉES uniquement
+        print("  ⚠️ LLM n'a pas trouvé d'image appropriée parmi les validées")
         
-        golden_url = get_best_golden_image(normalized_cat)
-        
-        if golden_url and has_golden_set(normalized_cat):
-            print(f"  🏆 Fallback Golden Set: {golden_url[:60]}...")
+        # Utiliser la meilleure image VALIDÉE (pas le Golden Set)
+        if validated_images:
+            best = validated_images[0]
+            print(f"  📊 Utilisation meilleure image validée: {best['url'][:60]}...")
             
+            result_metadata = {
+                'score': best['score'],
+                'source': best['source'],
+                'photographer': best['photographer'],
+                'color': best.get('color'),
+                'description': best.get('description'),
+                'searched_queries': [q[0] for q in queries[:5]],
+                'from_cache': False,
+                'selected_by_llm': False,
+                'validation_passed': True
+            }
+        else:
+            # Ce cas ne devrait pas arriver car on a déjà géré le cas "pas d'images validées"
+            print("  ❌ ERREUR: Aucune image validée disponible")
             return {
-                'bestImage': golden_url,
+                'bestImage': None,
                 'alternatives': [],
                 'metadata': {
-                    'source': 'golden_set',
-                    'category': normalized_cat,
-                    'fallback_reason': 'LLM rejected all candidates',
-                    'searched_queries': [q[0] for q in queries[:5]],
-                    'from_cache': False
+                    'error': 'No validated images available',
+                    'searched_queries': [q[0] for q in queries[:5]]
                 }
             }
-        
-        # Dernier recours : meilleur score
-        print("  ⚠️ Fallback sur scoring basique (pas de Golden Set)")
-        best = validated_images[0] if validated_images else all_images[0]
-        
-        result_metadata = {
-            'score': best['score'],
-            'source': best['source'],
-            'photographer': best['photographer'],
-            'color': best.get('color'),
-            'description': best.get('description'),
-            'searched_queries': [q[0] for q in queries[:5]],
-            'from_cache': False,
-            'selected_by_llm': False
-        }
     
     alternatives = [img['url'] for img in all_images[1:4]]
     
