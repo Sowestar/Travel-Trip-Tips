@@ -2529,3 +2529,65 @@ photo-1488646953014-85cb44e25828
 
 **VERDICT :** Race condition résolue ✅ | Problème vidéo Cloudinary à résoudre ❌
 
+
+---
+
+## 🔒 STRICT IMAGE PIPELINE - Bug Fixes v3
+**Date:** 2025-12-19
+**Status:** ✅ IMPLEMENTÉ ET TESTÉ
+
+### 📦 Correctifs implémentés
+
+#### BUG 1: Mauvaise catégorisation marché/food → shopping
+**Problème:** Marchés alimentaires incorrectement taggés "shopping"
+**Solution:** Fonction `route_category_from_content()` dans `/app/backend/strict_image_pipeline.py`
+- Si titre/desc contient: marché, produits locaux, street food, déguster, gastronomie, food, stands → catégorie `food_market`
+
+#### BUG 2: Filtre bloquant minimal manquant
+**Problème:** Shopping montrait animaux (loutre), terrains de sport, montagnes
+**Solution:** Fonction `hard_context_filter()` avec règles HARD_CONTEXT_RULES
+- Shopping interdit: animal/wildlife, stadium/sports field, mountain, beach, snow, desert, underwater
+- Food_market interdit: animal close-up, sports field, mountain aerial
+
+#### BUG 3: Requêtes Pexels/Unsplash trop génériques
+**Problème:** Centre commercial → château/parc
+**Solution:** Fonction `generate_strict_queries()` 
+- Shopping_mall: requêtes avec "shopping mall interior / shopping center / storefront / retail"
+- Exclusion: castle/chateau/palace/cathedral
+
+### 🏗️ Changements d'architecture (hiérarchie corrigée)
+
+**AVANT (permissif):**
+1. Scoring
+2. Validation
+3. Golden Set override
+
+**APRÈS (strict):**
+1. HARD CONTEXT FILTER (blocage immédiat)
+2. ACTIVITY VISIBILITY (strictement bloquant)
+3. Keywords interdits
+4. Keywords requis
+5. Scoring (uniquement si validé)
+6. Golden Set (dernier recours UNIQUEMENT)
+
+### 🧪 Tests unitaires (6/6 passent)
+```
+✅ BUG1_TEST1: Routing marché → food_market (3/3)
+✅ BUG1_TEST2: Shopping reste shopping (3/3)
+✅ BUG2_TEST1: Hard filter bloque animaux/stades/montagnes pour shopping (5/5)
+✅ BUG2_TEST2: Hard filter bloque sports/aerial pour food_market (4/4)
+✅ BUG3_TEST1: Requêtes shopping_mall incluent termes stricts
+✅ BUG3_TEST2: Requêtes food_market incluent termes alimentaires
+```
+
+### 📁 Fichiers modifiés/créés
+- **CRÉÉ:** `/app/backend/strict_image_pipeline.py` - Pipeline strict complet
+- **CRÉÉ:** `/app/test_strict_pipeline_bugs.py` - 6 tests unitaires
+- **MODIFIÉ:** `/app/backend/intelligent_image_service.py` - Intégration du pipeline strict
+
+### ✅ Vérifications effectuées
+- [x] Backend compile correctement
+- [x] 6/6 tests unitaires passent
+- [x] API health check OK
+- [x] Supervisor restart OK
+
