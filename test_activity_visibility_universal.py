@@ -39,6 +39,10 @@ def test_activity_detection():
         ("Café de Jaffa - pause gourmande", "restaurant"),
         ("Musée d'histoire locale", "museum"),
         ("Rue Yefet - boutiques artisanales", "shopping"),
+        # Nouvelles catégories transactionnelles
+        ("Levi Eshkol - produits locaux", "local_products"),
+        ("Wadi Nisnas - culture et commerce", "commerce"),
+        ("Haifa Educators Plaza - artisans et saveurs", "artisans"),
     ]
     
     passed = 0
