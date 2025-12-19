@@ -63,6 +63,14 @@ from strict_image_pipeline_v2 import (
     SHOPPING_FORBIDDEN_SIGNALS
 )
 
+# 🔒 VALIDATION UNIVERSELLE - Activité Observable OBLIGATOIRE
+from activity_visibility_validator import (
+    detect_activity_from_title,
+    validate_activity_visibility,
+    validate_image_for_activity,
+    ACTIVITY_VISUAL_REQUIREMENTS
+)
+
 # Google Sheets Analytics imports
 import gspread
 from oauth2client.service_account import ServiceAccountCredentials
