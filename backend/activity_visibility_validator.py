@@ -116,6 +116,94 @@ ACTIVITY_VISUAL_REQUIREMENTS: Dict[str, ActivityVisualRequirements] = {
     ),
     
     # ============================================================
+    # PRODUITS LOCAUX / ARTISANS / COMMERCE
+    # ============================================================
+    "local_products": ActivityVisualRequirements(
+        activity_keywords=["produits locaux", "local products", "spécialités", "specialties", "artisanat local"],
+        required_visual_proofs=[
+            # 🔒 PREUVES TRANSACTIONNELLES OBLIGATOIRES
+            # Produits visibles
+            "products", "produits", "goods", "merchandise", "items",
+            "local goods", "artisanal products", "handmade",
+            # Étals/stands
+            "stall", "stand", "étal", "booth", "kiosk",
+            "market stand", "vendor stall",
+            # Vitrines avec produits
+            "shop window", "vitrine", "display", "showcase",
+            # Vendeurs/acheteurs
+            "vendor", "vendeur", "seller", "merchant",
+            "customer", "buyer", "client", "shopper",
+            # Activité transactionnelle
+            "selling", "buying", "transaction", "commerce"
+        ],
+        forbidden_visuals=[
+            # 🚫 VUES CONTEXTUELLES INTERDITES
+            "aerial", "vue aérienne", "drone", "bird's eye", "from above",
+            "panorama", "panoramic", "cityscape", "city view",
+            "landscape", "paysage", "scenic view",
+            # Jardins/parcs (Bahai gardens!)
+            "garden", "jardin", "park", "parc", "botanical", "bahai",
+            "terraced garden", "jardins en terrasse", "green space",
+            # Places/espaces publics sans commerce
+            "plaza", "square", "place", "esplanade", "public space",
+            "fountain", "fontaine", "monument", "statue",
+            # Architecture seule
+            "building facade", "architecture", "historic building",
+            "exterior view", "street view only"
+        ],
+        description="Produits locaux DOIT montrer produits, étals ou activité transactionnelle"
+    ),
+    
+    "artisans": ActivityVisualRequirements(
+        activity_keywords=["artisans", "artisan", "artisanat", "crafts", "handmade", "fait main", "saveurs"],
+        required_visual_proofs=[
+            # 🔒 PREUVES TRANSACTIONNELLES OBLIGATOIRES
+            # Artisan au travail
+            "artisan", "craftsman", "craftsperson", "maker",
+            "working", "creating", "handmade", "fait main",
+            # Produits artisanaux
+            "crafts", "artisanat", "handcraft", "handwork",
+            "pottery", "céramique", "jewelry", "bijoux",
+            "textile", "leather", "cuir", "wood", "bois",
+            # Atelier/boutique
+            "workshop", "atelier", "craft shop", "boutique artisanale",
+            "studio", "workbench",
+            # Étals/stands
+            "stall", "stand", "étal", "booth",
+            # Vendeurs/clients
+            "vendor", "seller", "customer", "buyer"
+        ],
+        forbidden_visuals=[
+            # 🚫 VUES CONTEXTUELLES INTERDITES
+            "aerial", "drone", "panorama", "cityscape",
+            "landscape", "paysage", "garden", "jardin", "park", "parc",
+            "plaza", "square", "fountain", "monument",
+            "mosaic", "mosaïque",  # Art décoratif n'est pas artisanat en vente
+            "floor pattern", "pavement", "tile floor"
+        ],
+        description="Artisans DOIT montrer artisan au travail, produits ou atelier"
+    ),
+    
+    "commerce": ActivityVisualRequirements(
+        activity_keywords=["commerce", "commercial", "trade", "négoce"],
+        required_visual_proofs=[
+            # 🔒 PREUVES TRANSACTIONNELLES OBLIGATOIRES
+            "shop", "store", "boutique", "magasin",
+            "products", "merchandise", "goods",
+            "stall", "stand", "étal",
+            "vendor", "seller", "customer", "buyer",
+            "storefront", "vitrine", "shop window",
+            "shelves", "display", "transaction"
+        ],
+        forbidden_visuals=[
+            "aerial", "drone", "panorama", "cityscape",
+            "landscape", "garden", "park", "plaza", "square",
+            "monument", "fountain", "architecture only"
+        ],
+        description="Commerce DOIT montrer activité transactionnelle visible"
+    ),
+    
+    # ============================================================
     # ART / CULTURE
     # ============================================================
     "gallery": ActivityVisualRequirements(
