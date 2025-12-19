@@ -7,7 +7,7 @@ import { useLocation } from 'react-router-dom';
  */
 const SEOHead = ({ title, description, keywords, image, type = 'website' }) => {
   const location = useLocation();
-  const baseUrl = 'https://www.traveltripntips.com';
+  const baseUrl = 'https://traveltripntips.com';
   const currentUrl = `${baseUrl}${location.pathname}${location.search}`;
   
   useEffect(() => {
