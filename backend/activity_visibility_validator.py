@@ -64,22 +64,39 @@ ACTIVITY_VISUAL_REQUIREMENTS: Dict[str, ActivityVisualRequirements] = {
     "shopping": ActivityVisualRequirements(
         activity_keywords=["shopping", "boutique", "boutiques", "magasin", "store", "souvenirs", "artisanat"],
         required_visual_proofs=[
-            # Vitrines/enseignes
+            # 🔒 PREUVES TRANSACTIONNELLES OBLIGATOIRES
+            # Vitrines avec produits visibles
             "shop window", "vitrine", "storefront", "store front",
-            "shop sign", "enseigne", "signage", "brand",
-            # Intérieur magasin
+            "window display", "display window",
+            # Enseignes commerciales
+            "shop sign", "store sign", "enseigne", "signage", "brand sign",
+            # Intérieur magasin avec produits
             "store interior", "shop interior", "inside shop", "inside store",
-            "shelves", "rayons", "products display", "merchandise",
-            # Clients/activité
-            "customer", "shopper", "shopping bag", "sac shopping",
-            "cash register", "caisse", "buying", "selling"
+            "shelves", "rayons", "products", "merchandise", "goods",
+            # Produits visibles
+            "products display", "merchandise display", "items for sale",
+            # Activité transactionnelle
+            "customer", "shopper", "shopping bag", "buying", "selling",
+            "vendor", "seller", "vendeur", "client"
         ],
         forbidden_visuals=[
-            "landscape", "paysage", "aerial view", "vue aérienne",
-            "empty building", "bâtiment vide", "monument", "statue",
-            "beach", "plage", "mountain", "montagne", "snow", "neige"
+            # 🚫 VUES CONTEXTUELLES INTERDITES
+            "landscape", "paysage", "aerial view", "vue aérienne", "aerial",
+            "drone", "bird's eye", "from above", "panorama", "panoramic",
+            "cityscape", "city view", "urban landscape",
+            # Jardins/parcs
+            "garden", "jardin", "park", "parc", "botanical", "bahai",
+            "terraced garden", "jardins en terrasse",
+            # Places/espaces publics sans commerce
+            "plaza", "square", "place", "esplanade", "fountain", "fontaine",
+            # Architecture seule
+            "building facade", "architecture only", "monument", "statue",
+            "historic building", "old building",
+            # Nature
+            "beach", "plage", "mountain", "montagne", "snow", "neige",
+            "forest", "lake", "river"
         ],
-        description="Shopping doit montrer vitrine, enseigne ou intérieur magasin"
+        description="Shopping DOIT montrer produits, vitrines ou activité transactionnelle"
     ),
     
     "mall": ActivityVisualRequirements(
