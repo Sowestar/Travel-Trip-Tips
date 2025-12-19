@@ -41,13 +41,21 @@ from golden_set_manager import (
     has_golden_set
 )
 
-# 🔒 Import du pipeline strict (BUG FIXES v3)
-from strict_image_pipeline import (
-    route_category_from_content,
-    hard_context_filter,
-    generate_strict_queries,
-    HARD_CONTEXT_RULES
+# 🔒 Import du pipeline strict V2 (CORRECTIFS SHOPPING DÉFINITIFS)
+from strict_image_pipeline_v2 import (
+    route_category_v2,
+    detect_shopping_subtype,
+    validate_shopping_image_strict,
+    hard_context_filter_v2,
+    should_use_golden_set_shopping,
+    SHOPPING_REQUIRED_SIGNALS,
+    SHOPPING_FORBIDDEN_SIGNALS,
+    SHOPPING_SUBTYPES
 )
+
+# Compatibilité avec ancien code (alias)
+route_category_from_content = route_category_v2
+hard_context_filter = hard_context_filter_v2
 
 # Configure logger
 logger = logging.getLogger(__name__)
