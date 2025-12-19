@@ -12,8 +12,8 @@ const StructuredData = () => {
       "@type": "TravelAgency",
       "name": "Travel Trip N Tips",
       "alternateName": "TTT",
-      "url": "https://www.traveltripntips.com",
-      "logo": "https://www.traveltripntips.com/logo-ttt.png",
+      "url": "https://traveltripntips.com",
+      "logo": "https://traveltripntips.com/logo-ttt.png",
       "description": "Plateforme de génération d'itinéraires de voyage personnalisés avec intelligence artificielle. Découvrez des activités uniques adaptées à vos préférences.",
       "sameAs": [
         "https://www.facebook.com/traveltripntips",
@@ -33,12 +33,12 @@ const StructuredData = () => {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Travel Trip N Tips",
-      "url": "https://www.traveltripntips.com",
+      "url": "https://traveltripntips.com",
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://www.traveltripntips.com/?destination={search_term_string}"
+          "urlTemplate": "https://traveltripntips.com/?destination={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       }
