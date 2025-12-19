@@ -5259,6 +5259,28 @@ JSON format:
                         images = [image_url]
                         used_image_urls.add(image_result)
                         logging.info(f"✅ Image accepted for '{activity_data['title'][:40]}'")
+                    elif not shopping_validation_passed:
+                        # 🏆 GOLDEN SET FALLBACK pour shopping
+                        logging.warning(f"🚫 Shopping validation FAILED: {shopping_rejection_reason}")
+                        logging.info(f"🏆 Attempting Golden Set fallback for shopping...")
+                        
+                        # Utiliser une image shopping générique fiable
+                        from golden_set_manager import get_best_golden_image
+                        shopping_subtype = detect_shopping_subtype(activity_data.get('title', ''))
+                        golden_url = get_best_golden_image(shopping_subtype)
+                        
+                        if golden_url and golden_url not in used_image_urls:
+                            image_url = golden_url
+                            images = [golden_url]
+                            used_image_urls.add(golden_url)
+                            logging.info(f"🏆 Golden Set used for '{activity_data['title'][:40]}' ({shopping_subtype})")
+                        else:
+                            # Fallback ultime : image shopping générique Unsplash
+                            shopping_fallback = f"https://images.unsplash.com/photo-1567449303078-57ad995bd329?w=800&q=80&t={int(time.time())}"
+                            image_url = shopping_fallback
+                            images = [shopping_fallback]
+                            used_image_urls.add(shopping_fallback)
+                            logging.warning(f"⚠️ Generic shopping fallback used for '{activity_data['title'][:40]}'")
                     elif is_banned:
                         logging.warning(f"❌ BANNED image URL rejected for '{activity_data['title'][:40]}'")
                     else:
