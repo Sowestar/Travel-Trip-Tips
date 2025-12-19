@@ -2741,3 +2741,59 @@ Si validation shopping échoue → utilisation du Golden Set par sous-type :
 ### 🧪 Tests : 9/9 PASS
 Backend compile et démarre correctement.
 
+
+---
+
+## 🔒 PREUVE COMMERCIALE OBLIGATOIRE - Règle Bloquante Finale
+**Date:** 2025-12-19 11:11
+**Status:** ✅ IMPLÉMENTÉ
+
+### 📸 Problème résolu
+Les images shopping acceptaient encore des vues "architecture/urbain" sans preuve d'activité commerciale.
+
+### 🔧 Règle bloquante ajoutée
+
+**TOUTE image shopping DOIT contenir au moins 1 élément de vente visible :**
+- enseigne commerciale (store sign, brand sign, neon sign)
+- vitrine avec produits (shop window, display window, showcase)
+- intérieur magasin (store interior, mall interior)
+- rayons/produits (shelves, merchandise, products display)
+- étals de marché (market stall, vendor stall)
+
+**REJET automatique si :**
+- Image architecture/urbain sans preuve commerciale
+- Aucune preuve commerciale visible (même si contexte urbain)
+- Vélo, voiture, parking, place publique, fontaine
+
+### 🚫 Nouveaux signaux interdits (ARCHITECTURE_ONLY_SIGNALS)
+```python
+[
+    'building facade', 'building exterior', 'architecture only',
+    'modern building', 'historic building', 'urban scene', 
+    'city scene', 'street scene', 'cityscape',
+    'bicycle', 'bike', 'vélo', 'car', 'parking',
+    'public square', 'plaza', 'fountain', 'statue',
+    'exterior view', 'outside view', 'outdoor'
+]
+```
+
+### ✅ Preuves commerciales obligatoires (COMMERCIAL_PROOF_SIGNALS)
+```python
+[
+    'store sign', 'shop sign', 'enseigne',
+    'shop window', 'vitrine', 'showcase',
+    'store interior', 'mall interior',
+    'shelves', 'merchandise', 'products display',
+    'market stall', 'étal'
+]
+```
+
+### 🏆 Golden Set
+- Utilisé en fallback PRIORITAIRE pour centres commerciaux/galeries
+- UNIQUEMENT après filtrage strict
+
+### 🧪 Tests : 9/9 PASS
+- Architecture/urbain sans commerce → REJETÉ ✅
+- Vélo/parking → REJETÉ ✅
+- Mall interior avec storefront → ACCEPTÉ ✅
+
