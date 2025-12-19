@@ -41,6 +41,14 @@ from golden_set_manager import (
     has_golden_set
 )
 
+# 🔒 Import du pipeline strict (BUG FIXES v3)
+from strict_image_pipeline import (
+    route_category_from_content,
+    hard_context_filter,
+    generate_strict_queries,
+    HARD_CONTEXT_RULES
+)
+
 # Configure logger
 logger = logging.getLogger(__name__)
 
