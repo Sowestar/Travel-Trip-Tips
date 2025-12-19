@@ -319,13 +319,14 @@ def universal_image_validation(
     activity_title: str
 ) -> Tuple[bool, int, str]:
     """
-    🚨 VALIDATION UNIVERSELLE BLOQUANTE - Appliquée AVANT tout scoring
+    🚨 VALIDATION UNIVERSELLE BLOQUANTE V2 - CORRECTIFS SHOPPING DÉFINITIFS
     
-    Pipeline STRICT (hiérarchie corrigée v3) :
-    0. HARD CONTEXT FILTER (blocage immédiat - animaux, stades, montagnes)
-    1. ACTIVITY VISIBILITY (strictement bloquant)
-    2. Vérifier keywords interdits (BLOQUANT)
-    3. Vérifier keywords requis (BLOQUANT)
+    Pipeline STRICT V2 :
+    0. ROUTING CATÉGORIE (Parc → nature, marché → food)
+    1. VALIDATION STRICTE SHOPPING (signaux requis + forbidden)
+    2. HARD CONTEXT FILTER (autres catégories)
+    3. ACTIVITY VISIBILITY (strictement bloquant)
+    4. Keywords interdits/requis (catégories standards)
     
     Args:
         image: Dict avec 'description', 'url', etc.
@@ -334,9 +335,6 @@ def universal_image_validation(
     
     Returns:
         (is_valid: bool, penalty_score: int, reason: str)
-        - is_valid: True si l'image passe la validation
-        - penalty_score: 0 si valide, score pénalité (0-30) si invalide
-        - reason: Raison de l'acceptation/rejet
     """
     
     # Récupérer la description de l'image
@@ -346,34 +344,56 @@ def universal_image_validation(
         logger.warning(f"  ⚠️ Image has no description, cannot validate")
         return False, 20, "No description available for validation"
     
-    # 🔀 BUG 1 FIX: Routing catégorie (marché/food vs shopping)
-    routed_category = route_category_from_content(activity_title, description, category)
+    # ============================================================
+    # 🔀 ÉTAPE 0 : ROUTING CATÉGORIE V2
+    # Parc → nature (JAMAIS shopping), marché → food_market
+    # ============================================================
+    routed_category = route_category_v2(activity_title, description, category)
+    
+    if routed_category != category:
+        logger.info(f"  🔀 ROUTING: '{category}' → '{routed_category}'")
     
     # Normaliser la catégorie routée
     normalized_category = normalize_category(routed_category)
     
     # ============================================================
-    # 🚨 ÉTAPE 0 : HARD CONTEXT FILTER (BLOCAGE IMMÉDIAT)
-    # BUG 2 FIX: Filtre bloquant minimal
+    # 🛒 ÉTAPE 1 : VALIDATION STRICTE SHOPPING (V2)
+    # Si catégorie shopping → validation spéciale avec signaux requis
     # ============================================================
-    passes_hard, hard_reason = hard_context_filter(description, routed_category)
+    if normalized_category.lower() in ["shopping", "shopping_mall", "covered_passage", "shopping_street"]:
+        # Détecter le sous-type
+        subtype = detect_shopping_subtype(activity_title)
+        
+        # Validation stricte shopping
+        is_valid, reason = validate_shopping_image_strict(description, activity_title, subtype)
+        
+        if not is_valid:
+            logger.info(f"  ❌ SHOPPING STRICT REJECT: {reason}")
+            return False, 30, reason
+        
+        # Vérifier si Golden Set prioritaire
+        score = 75  # Score par défaut
+        has_visual_proof = "storefront" in description or "shop" in description or "mall" in description
+        
+        if should_use_golden_set_shopping(score, subtype, has_visual_proof):
+            logger.info(f"  🏆 GOLDEN SET RECOMMANDÉ pour {subtype}")
+            # On retourne valide mais avec un score bas pour forcer Golden Set
+            return True, 0, f"Valid but Golden Set recommended for {subtype}"
+        
+        logger.info(f"  ✅ SHOPPING VALID: {reason}")
+        return True, 0, f"Valid shopping image: {reason}"
+    
+    # ============================================================
+    # 🚨 ÉTAPE 2 : HARD CONTEXT FILTER V2 (autres catégories)
+    # ============================================================
+    passes_hard, hard_reason = hard_context_filter_v2(description, routed_category, activity_title)
     
     if not passes_hard:
         logger.info(f"  ❌ HARD REJECT: {hard_reason}")
         return False, 30, hard_reason
     
-    # Charger les règles
-    rule = get_category_rule(normalized_category)
-    
-    if not rule:
-        # Catégorie non supportée, on accepte par défaut
-        logger.debug(f"  ℹ️ No rules for category '{category}', accepting by default")
-        return True, 0, "No specific rules for this category"
-    
-    logger.debug(f"  🔍 Validating image for category '{normalized_category}'")
-    
     # ============================================================
-    # 🚨 ÉTAPE 1 : ACTIVITY VISIBILITY (STRICTEMENT BLOQUANT)
+    # 🚨 ÉTAPE 3 : ACTIVITY VISIBILITY (STRICTEMENT BLOQUANT)
     # ============================================================
     from category_rules import check_activity_visibility
     
@@ -384,19 +404,23 @@ def universal_image_validation(
         return False, 25, activity_reason
     
     # ============================================================
-    # 🚫 ÉTAPE 2 : Vérifier les keywords INTERDITS (BLOQUANT)
+    # 🚫 ÉTAPE 4 : VALIDATION STANDARD (autres catégories)
     # ============================================================
+    rule = get_category_rule(normalized_category)
+    
+    if not rule:
+        logger.debug(f"  ℹ️ No rules for category '{category}', accepting by default")
+        return True, 0, "No specific rules for this category"
+    
+    # Vérifier keywords interdits
     has_forbidden = not check_forbidden_keywords(description, rule.forbidden_keywords)
     
     if has_forbidden:
-        # Trouver quel keyword interdit a été trouvé
         found_forbidden = [kw for kw in rule.forbidden_keywords if kw.lower() in description]
         logger.info(f"  ❌ REJECTED: Forbidden keyword(s) found: {found_forbidden[:2]}")
         return False, 10, f"Contains forbidden element: {found_forbidden[0]}"
     
-    # ============================================================
-    # ✅ ÉTAPE 3 : Vérifier les keywords REQUIS (BLOQUANT)
-    # ============================================================
+    # Vérifier keywords requis
     has_required = check_required_keywords(description, rule.required_keywords)
     
     if not has_required:
