@@ -21,9 +21,31 @@ from dataclasses import dataclass, field
 logger = logging.getLogger(__name__)
 
 # ============================================================================
-# 1. SIGNAUX REQUIS POUR SHOPPING (au moins 1 obligatoire)
+# 1. PREUVES COMMERCIALES OBLIGATOIRES (au moins 1 REQUIS pour shopping)
 # ============================================================================
 
+# 🔒 PREUVES COMMERCIALES FORTES - Éléments de vente visibles OBLIGATOIRES
+COMMERCIAL_PROOF_SIGNALS = [
+    # Enseignes commerciales (preuve forte)
+    "store sign", "shop sign", "retail sign", "brand sign", "neon sign",
+    "enseigne", "signage", "logo store", "shop logo", "brand logo",
+    # Vitrines avec produits (preuve forte)
+    "shop window", "store window", "display window", "window display",
+    "vitrine", "showcase", "étalage", "window shopping",
+    # Intérieur magasin (preuve forte)
+    "store interior", "shop interior", "retail interior", "inside store",
+    "inside shop", "mall interior", "shopping mall interior",
+    "intérieur magasin", "intérieur boutique",
+    # Rayons / produits (preuve forte)
+    "shelves with products", "retail shelves", "merchandise display",
+    "products on shelves", "goods display", "présentoirs", "rayons",
+    # Étals de marché (preuve forte)
+    "market stall", "vendor stall", "food stall", "étal", "stand marché",
+    # Façades commerciales actives (avec enseignes visibles)
+    "storefront with sign", "shop front sign", "retail storefront"
+]
+
+# 🔒 SIGNAUX SHOPPING GÉNÉRAUX (moins stricts, utilisés en backup)
 SHOPPING_REQUIRED_SIGNALS = [
     # Façades de boutiques
     "shopfront", "storefront", "shop front", "store front",
@@ -46,6 +68,25 @@ SHOPPING_REQUIRED_SIGNALS = [
     # Autres preuves shopping
     "retail store", "clothing store", "fashion store",
     "boutiques", "shops", "stores", "magasins"
+]
+
+# 🚫 SIGNAUX ARCHITECTURE/URBAIN SANS COMMERCE (à REJETER)
+ARCHITECTURE_ONLY_SIGNALS = [
+    # Bâtiments sans activité commerciale
+    "building facade", "building exterior", "architecture only",
+    "architectural", "façade bâtiment", "modern building",
+    "historic building", "old building", "classical building",
+    # Scènes urbaines sans commerce
+    "urban scene", "city scene", "street scene", "cityscape",
+    "city view", "urban landscape", "downtown", "city center",
+    # Transport/véhicules (pas shopping)
+    "bicycle", "bike", "vélo", "car", "voiture", "bus", "tram",
+    "metro", "subway", "train", "parking",
+    # Espaces publics sans commerce
+    "public square", "plaza", "place publique", "esplanade",
+    "fountain", "fontaine", "statue", "sculpture",
+    # Vues extérieures génériques
+    "exterior view", "outside view", "outdoor", "exterior"
 ]
 
 # ============================================================================
