@@ -2797,3 +2797,58 @@ Les images shopping acceptaient encore des vues "architecture/urbain" sans preuv
 - Vélo/parking → REJETÉ ✅
 - Mall interior avec storefront → ACCEPTÉ ✅
 
+
+---
+
+## 🔒 VALIDATION UNIVERSELLE - Activité Observable OBLIGATOIRE
+**Date:** 2025-12-19 11:23
+**Status:** ✅ IMPLÉMENTÉ ET TESTÉ
+
+### 📸 Problème résolu
+Les images étaient validées sur des critères esthétiques/contextuels sans vérifier que l'ACTIVITÉ décrite était réellement OBSERVABLE dans l'image.
+
+Exemples de la capture :
+- "Marché de Jaffa - étals colorés" → neige/paysage hivernal ❌
+- "Port de Jaffa - souvenirs marins" → vue aérienne ❌
+- "Galeries d'art de Jaffa" → Pyramide du Louvre ❌
+
+### 🔒 Règle bloquante universelle
+
+**Une image est valide UNIQUEMENT si l'activité décrite est DIRECTEMENT OBSERVABLE.**
+
+Pour chaque type d'activité, des preuves visuelles OBLIGATOIRES sont définies :
+
+| Activité | Preuves visuelles requises |
+|----------|---------------------------|
+| **Marché** | stall, étal, vendor, produce, fruits, vegetables, customers shopping |
+| **Shopping** | shop window, vitrine, storefront, store interior, shelves, merchandise |
+| **Port** | boat, bateau, ship, yacht, dock, pier, marina, harbor |
+| **Galerie d'art** | artwork, painting, sculpture, exhibition, gallery interior |
+| **Vieille ville** | old buildings, cobblestone, narrow streets, historic facades |
+| **Restaurant** | restaurant interior, tables, food, menu, waiter |
+
+### 🚫 REJET automatique si :
+- Activité non observable dans l'image
+- Paysage/vue aérienne sans preuve d'activité
+- Monument externe (Louvre, pyramide) pour galerie locale
+- Neige/montagne pour marché
+
+### 📁 Fichiers créés
+- `/app/backend/activity_visibility_validator.py` - Validateur universel
+- `/app/test_activity_visibility_universal.py` - Tests (7/7 PASS)
+
+### 📁 Fichiers modifiés
+- `/app/backend/server.py` - Intégration dans `select_best_image()`
+
+### 🧪 Tests : 7/7 PASS
+- Détection d'activité ✅
+- Validation marché ✅
+- Validation port ✅
+- Validation galerie d'art ✅
+- Validation vieille ville ✅
+- Validation shopping ✅
+- Cas réels de la capture ✅
+
+### 🏆 Golden Set
+Utilisé UNIQUEMENT en fallback final quand aucun candidat valide n'existe.
+
