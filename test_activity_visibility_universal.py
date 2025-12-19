@@ -229,16 +229,24 @@ def test_shopping_validation():
 def test_real_capture_cases():
     """Test des cas réels de la capture utilisateur"""
     test_cases = [
-        # Les 4 erreurs visibles sur la capture
+        # Les 4 erreurs visibles sur la capture précédente
         ("Marché de Jaffa - étals colorés", "Snow landscape winter mountains", False),
         ("Port de Jaffa - souvenirs marins", "Aerial view of coastline sunset panorama", False),
         ("Galeries d'art de Jaffa - créativité locale", "Louvre pyramid glass architecture night", False),
         ("La vieille ville de Jaffa - boutiques uniques", "Inappropriate adult model posing", False),
         
+        # Nouvelles erreurs de la capture Haifa
+        ("Levi Eshkol - produits locaux", "Bahai gardens terraced garden landscape panorama", False),
+        ("Wadi Nisnas - culture et commerce", "Aerial view cityscape panoramic urban landscape", False),
+        ("Haifa Educators Plaza - artisans et saveurs", "Mosaic floor pattern tile decoration", False),
+        
         # Cas qui devraient être acceptés
         ("Marché de Jaffa - étals colorés", "Market stall with colorful fruits and vegetables vendor", True),
         ("Port de Jaffa - souvenirs marins", "Fishing boat at dock with souvenirs shop nearby", True),
         ("Galeries d'art de Jaffa", "Gallery interior with local artwork paintings exhibition", True),
+        ("Levi Eshkol - produits locaux", "Local products vendor stall with goods and customers", True),
+        ("Wadi Nisnas - culture et commerce", "Shop interior with merchandise and seller", True),
+        ("Haifa Educators Plaza - artisans", "Artisan craftsman working in workshop with handmade products", True),
     ]
     
     passed = 0
