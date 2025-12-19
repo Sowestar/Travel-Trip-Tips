@@ -53,6 +53,16 @@ from ultimate_image_orchestrator import get_ultimate_activity_image
 from image_relevance_engine import ImageRelevanceEngine
 from ultimate_image_relevance_system import get_ultimate_activity_image, get_system_stats
 
+# 🔒 IMPORT PIPELINE STRICT SHOPPING V2 (CORRECTIFS DÉFINITIFS)
+from strict_image_pipeline_v2 import (
+    route_category_v2,
+    detect_shopping_subtype,
+    validate_shopping_image_strict,
+    hard_context_filter_v2,
+    should_use_golden_set_shopping,
+    SHOPPING_FORBIDDEN_SIGNALS
+)
+
 # Google Sheets Analytics imports
 import gspread
 from oauth2client.service_account import ServiceAccountCredentials
