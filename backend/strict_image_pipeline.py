@@ -116,15 +116,19 @@ HARD_CONTEXT_RULES: Dict[str, HardContextRule] = {
     "food_market": HardContextRule(
         category="food_market",
         forbidden_contexts=[
-            # Animaux gros plan
+            # Animaux gros plan (variations multiples)
             "animal close-up", "animal portrait", "wildlife close", "gros plan animal",
-            "pet portrait", "portrait animal",
+            "pet portrait", "portrait animal", "close-up portrait of a cat",
+            "close-up portrait of a dog", "portrait of a cat", "portrait of a dog",
+            "cat looking", "dog looking", "animal looking",
             # Sports
             "sports field", "terrain de sport", "stadium", "stade", "athletic",
-            "football", "soccer", "tennis", "basketball", "rugby",
-            # Vues aériennes nature
+            "football", "soccer", "tennis", "basketball", "rugby", "goal posts",
+            # Vues aériennes nature (variations multiples)
             "mountain aerial", "aerial mountain", "vue aérienne montagne",
-            "drone mountain", "drone landscape", "aerial wilderness"
+            "drone mountain", "drone landscape", "aerial wilderness",
+            "aerial drone shot of mountain", "drone shot of mountain",
+            "aerial shot of mountain"
         ],
         description="Food market ne doit pas montrer animaux gros plan, terrains de sport, montagnes aériennes"
     ),
