@@ -336,13 +336,26 @@ def detect_activity_from_title(title: str) -> Optional[str]:
     🔍 Détecte l'activité principale à partir du titre
     
     ORDRE DE PRIORITÉ IMPORTANT :
-    1. Activités spécifiques en premier (port, vieille ville, galerie)
-    2. Ensuite les activités génériques (shopping)
+    1. Activités TRANSACTIONNELLES en premier (produits locaux, artisans)
+    2. Activités spécifiques (port, vieille ville, galerie)
+    3. Activités génériques (shopping)
     
     Returns:
         activity_type: str ou None
     """
     title_lower = title.lower()
+    
+    # PRIORITÉ 0: Activités TRANSACTIONNELLES (produits, artisans, commerce)
+    # Ces catégories exigent des PREUVES DE VENTE VISIBLES
+    transactional_checks = [
+        ("local_products", ["produits locaux", "local products", "spécialités locales", "spécialités israéliennes", "spécialités"]),
+        ("artisans", ["artisans", "artisan", "saveurs", "fait main", "handmade", "crafts"]),
+        ("commerce", ["commerce", "commercial", " et commerce", "culture et commerce"]),
+    ]
+    
+    for activity_type, keywords in transactional_checks:
+        if any(kw in title_lower for kw in keywords):
+            return activity_type
     
     # PRIORITÉ 1: Activités SPÉCIFIQUES (à détecter en premier)
     # Ces mots-clés ont priorité sur "boutique", "souvenirs" etc.
