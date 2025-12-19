@@ -166,17 +166,21 @@ ACTIVITY_VISUAL_REQUIREMENTS: Dict[str, ActivityVisualRequirements] = {
         required_visual_proofs=[
             # Bateaux
             "boat", "bateau", "ship", "navire", "yacht", "fishing boat",
-            "sailing", "voilier", "vessel",
+            "sailing", "voilier", "vessel", "boats",
             # Infrastructure portuaire
             "dock", "quai", "pier", "jetée", "marina",
-            "harbor", "port", "waterfront",
-            # Activité
-            "fishermen", "pêcheurs", "loading", "unloading"
+            "harbor", "port", "waterfront", "harbour",
+            # Activité portuaire
+            "fishermen", "pêcheurs", "loading", "unloading",
+            "fisherman", "sailor", "marin",
+            # Boutiques de port/souvenirs (si mentionné dans titre)
+            "souvenir", "souvenirs", "shop near", "boutique port"
         ],
         forbidden_visuals=[
             "aerial view only", "vue aérienne seule",
             "landscape only", "paysage seul",
-            "sunset only", "coucher de soleil seul"
+            "sunset only", "coucher de soleil seul",
+            "panorama", "aerial", "drone"
         ],
         description="Port doit montrer bateaux ou activité portuaire"
     ),
