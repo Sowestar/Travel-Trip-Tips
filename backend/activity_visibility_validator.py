@@ -226,26 +226,35 @@ def detect_activity_from_title(title: str) -> Optional[str]:
     """
     🔍 Détecte l'activité principale à partir du titre
     
+    ORDRE DE PRIORITÉ IMPORTANT :
+    1. Activités spécifiques en premier (port, vieille ville, galerie)
+    2. Ensuite les activités génériques (shopping)
+    
     Returns:
         activity_type: str ou None
     """
     title_lower = title.lower()
     
-    # Ordre de priorité pour la détection
-    activity_checks = [
-        ("market", ["marché", "market", "étals", "stalls"]),
-        ("mall", ["centre commercial", "mall", "shopping center", "galerie marchande"]),
-        ("shopping", ["shopping", "boutique", "souvenirs", "artisanat", "magasin"]),
-        ("gallery", ["galerie d'art", "galeries d'art", "art gallery", "gallery", "exposition"]),
+    # PRIORITÉ 1: Activités SPÉCIFIQUES (à détecter en premier)
+    # Ces mots-clés ont priorité sur "boutique", "souvenirs" etc.
+    specific_checks = [
+        ("port", ["port ", " port", "harbor", "marina", "quai", "dock"]),
+        ("old_town", ["vieille ville", "old town", "old city", "quartier historique", "historic district"]),
+        ("gallery", ["galerie d'art", "galeries d'art", "art gallery", "exhibition", "exposition d'art"]),
         ("museum", ["musée", "museum", "muséum"]),
+        ("market", ["marché", "market", "étals", "stalls", "étal"]),
+        ("mall", ["centre commercial", "mall", "shopping center", "galerie marchande"]),
         ("restaurant", ["restaurant", "café", "cafe", "bistro", "pause gourmande", "brasserie"]),
-        ("port", ["port", "harbor", "marina", "quai"]),
-        ("old_town", ["vieille ville", "old town", "old city", "quartier historique"]),
     ]
     
-    for activity_type, keywords in activity_checks:
+    for activity_type, keywords in specific_checks:
         if any(kw in title_lower for kw in keywords):
             return activity_type
+    
+    # PRIORITÉ 2: Shopping générique (seulement si rien de spécifique détecté)
+    shopping_keywords = ["shopping", "boutique", "souvenirs", "artisanat", "magasin"]
+    if any(kw in title_lower for kw in shopping_keywords):
+        return "shopping"
     
     return None
 
