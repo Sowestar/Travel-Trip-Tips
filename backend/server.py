@@ -1401,6 +1401,55 @@ class UnsplashService:
             if found_forbidden:
                 continue  # Skip this image completely
             
+            # 🔒 SHOPPING STRICT V2: Rejeter les monuments/paysages pour shopping
+            category = concepts.get('category', '').lower()
+            activity_type = concepts.get('activity_type', '').lower()
+            is_shopping_query = any(kw in query_lower for kw in ['shopping', 'mall', 'boutique', 'commercial', 'passage', 'galerie'])
+            is_shopping_category = any(kw in category for kw in ['shopping', 'mall', 'boutique', 'retail'])
+            
+            if is_shopping_query or is_shopping_category:
+                # 🚫 CONTRADICTION GUARD: Rejeter si image contient signaux interdits
+                shopping_forbidden = [
+                    'castle', 'château', 'chateau', 'palace', 'palais', 
+                    'cathedral', 'cathédrale', 'church', 'église', 'temple', 'abbey', 'abbaye',
+                    'monument', 'memorial', 'tower', 'bridge',
+                    'mountain', 'montagne', 'peak', 'summit', 'alpine',
+                    'beach', 'plage', 'ocean', 'sea', 'coast',
+                    'forest', 'forêt', 'lake', 'lac', 'river', 'rivière', 'waterfall',
+                    'stadium', 'stade', 'arena', 'football', 'sports',
+                    'wildlife', 'animal', 'zoo', 'safari',
+                    'landscape', 'paysage', 'aerial', 'drone', 'panorama', 'scenic',
+                    'park', 'parc', 'garden', 'jardin'
+                ]
+                
+                found_shopping_forbidden = False
+                for forbidden in shopping_forbidden:
+                    if forbidden in all_text:
+                        rejected_images.append({
+                            'reason': f'shopping_forbidden_{forbidden}',
+                            'description': description[:50],
+                            'photo_id': img.get('id')
+                        })
+                        found_shopping_forbidden = True
+                        logging.warning(f"🚫 SHOPPING REJECT: '{forbidden}' found in image for shopping query")
+                        break
+                
+                if found_shopping_forbidden:
+                    continue  # Skip this image
+                
+                # ✅ SHOPPING REQUIRED: Bonus pour signaux shopping valides
+                shopping_required = [
+                    'shop', 'store', 'boutique', 'retail', 'mall', 'shopping',
+                    'storefront', 'vitrine', 'window', 'signage', 'enseigne',
+                    'arcade', 'passage', 'gallery', 'corridor'
+                ]
+                
+                for required in shopping_required:
+                    if required in all_text:
+                        score += 15  # Gros bonus pour preuve shopping
+                        logging.info(f"✅ SHOPPING VALID: '{required}' found")
+                        break
+            
             # 🌍 PRIORITY 1: STRICT GEOGRAPHICAL VALIDATION (MANDATORY)
             # Image MUST mention the target city to be considered
             city_mentioned = False
