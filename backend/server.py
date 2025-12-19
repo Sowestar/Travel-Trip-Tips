@@ -5229,9 +5229,32 @@ JSON format:
                     # 🤖 AI VALIDATION: Check if image is relevant
                     is_banned = ImageValidatorAI.is_url_banned(image_result)
                     
-                    if not is_banned and image_result not in used_image_urls:
-                        # ACCEPTER l'image directement (validation IA désactivée pour éviter sur-filtrage)
-                        # La validation IA était trop stricte et rejetait des images pertinentes
+                    # 🔒 SHOPPING STRICT V2: Validation stricte pour catégories shopping
+                    category_lower = activity_data.get('category', '').lower()
+                    title_lower = activity_data.get('title', '').lower()
+                    
+                    # Vérifier si c'est une catégorie shopping
+                    is_shopping_category = any(kw in category_lower for kw in ['shopping', 'boutique', 'mall', 'centre commercial', 'lifestyle'])
+                    is_shopping_title = any(kw in title_lower for kw in ['centre commercial', 'shopping', 'passage', 'galerie', 'boutique', 'mall'])
+                    
+                    shopping_validation_passed = True
+                    shopping_rejection_reason = ""
+                    
+                    if is_shopping_category or is_shopping_title:
+                        # 🚫 CONTRADICTION GUARD: Rejeter si l'URL contient des signaux interdits
+                        url_lower = image_result.lower()
+                        for forbidden in ['castle', 'chateau', 'palace', 'cathedral', 'church', 'temple', 
+                                         'monument', 'mountain', 'beach', 'forest', 'lake', 'river',
+                                         'stadium', 'stade', 'arena', 'wildlife', 'animal', 'landscape',
+                                         'mont-saint-michel', 'eiffel', 'tower', 'bridge', 'park']:
+                            if forbidden in url_lower:
+                                shopping_validation_passed = False
+                                shopping_rejection_reason = f"URL contains '{forbidden}' - incompatible with shopping"
+                                logging.warning(f"🚫 SHOPPING STRICT REJECT: {shopping_rejection_reason}")
+                                break
+                    
+                    if not is_banned and image_result not in used_image_urls and shopping_validation_passed:
+                        # ACCEPTER l'image si elle passe toutes les validations
                         image_url = image_result
                         images = [image_url]
                         used_image_urls.add(image_result)
