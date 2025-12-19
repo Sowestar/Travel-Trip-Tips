@@ -512,6 +512,21 @@
         - agent: "testing"
         - comment: "🎉 JERUSALEM IMAGE ISSUES COMPLETELY RESOLVED! Comprehensive diagnostic and fix completed with dramatic improvements: ✅ BEFORE FIX: 5/6 activities using same fallback image (photo-1469854523086), LLM validation score 16.7%, ultimate system throwing errors. ✅ AFTER FIX: 0/7 activities using fallback images (0.0%), 7 unique images generated, LLM validation score 100.0%, no inappropriate images (0/14), response time improved to ~30s. ✅ ROOT CAUSE FIXES: 1) Fixed find_landmark_match() function call to include all 3 required arguments (activity_title, city, country), 2) Fixed tuple unpacking from expecting 3 values to 2 values to match function return, 3) Added missing 'os' import in ultimate_image_relevance_system.py and intelligent_image_service.py. ✅ ULTIMATE SYSTEM NOW WORKING: System generates enriched queries, collects candidate images from multiple sources, applies filters, and performs LLM-guided selection. The problematic fallback image (photo-1469854523086) is no longer used, and each activity now receives unique, relevant images. Jerusalem image generation is now fully functional with 100% validation score."
 
+  - task: "Strict Image Pipeline Bug Fixes v3 - Testing"
+    implemented: true
+    working: true
+    file: "backend/strict_image_pipeline.py, backend/intelligent_image_service.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Testing strict image pipeline bug fixes v3 as requested in French review. 3 bugs corrected: 1) Bug catégorisation: marchés/food incorrectement taggés 'shopping', 2) Bug filtrage: shopping montrait animaux, terrains de sport, 3) Bug requêtes: requêtes trop génériques pour shopping_mall"
+        - working: true
+        - agent: "testing"
+        - comment: "🎉 STRICT IMAGE PIPELINE BUG FIXES v3 TESTING COMPLETED - ALL TESTS PASSED! Comprehensive testing of all 3 bug fixes with 100% success rate: ✅ UNIT TESTS (6/6 PASSED): Executed python /app/test_strict_pipeline_bugs.py - all unit tests pass including BUG1 routing (marché→food_market, shopping stays shopping), BUG2 hard context filtering (blocks animals/stadiums/mountains for shopping, blocks sports/aerial for food_market), BUG3 strict queries (shopping_mall includes required terms: shopping mall interior, shopping center, storefront). ✅ INTEGRATION TESTS (11/11 PASSED): Created and executed /app/backend/tests/test_strict_pipeline_integration.py - all integration tests pass including route_category_from_content integration (Marché de Talensac→food_market, Centre Commercial→shopping), hard_context_filter integration (otter+shopping→REJECT, mall interior+shopping→ACCEPT), generate_strict_queries integration (shopping_mall contains required terms), universal_image_validation integration (proper validation with hard context filtering). ✅ IMPORT & COMPILATION: All backend imports working correctly (strict_image_pipeline, intelligent_image_service, category_rules, config). ✅ BACKEND ACCESSIBILITY: Backend running properly at https://smart-travel-pics.preview.emergentagent.com with /api/health returning healthy status. CRITICAL SUCCESS CRITERIA MET: ✅ Bug 1 (catégorisation): Marchés correctly routed to food_market instead of shopping, ✅ Bug 2 (filtrage): Hard context filter blocks inappropriate images (animals for shopping, sports for food_market), ✅ Bug 3 (requêtes): Shopping_mall queries include strict terms (shopping mall interior, shopping center, storefront), ✅ All functions integrate properly with existing intelligent_image_service, ✅ Backend compilation and imports working without errors. CONCLUSION: All 3 strict image pipeline bug fixes are working correctly and have been thoroughly tested with both unit and integration tests."
+
 
 ## frontend:
   - task: "Browser Back Button Cache Behavior"
