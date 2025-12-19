@@ -396,28 +396,6 @@ def has_commercial_proof(description: str) -> Tuple[bool, str]:
     return False, None
 
 
-# Variable pour l'export
-has_required_signal = False
-found_signal = None
-    
-    # Si pas trouvé dans sous-type, vérifier signaux généraux
-    if not has_required_signal:
-        for signal in SHOPPING_REQUIRED_SIGNALS:
-            if signal.lower() in desc_lower:
-                has_required_signal = True
-                found_signal = signal
-                break
-    
-    if not has_required_signal:
-        reason = f"❌ AUCUNE PREUVE SHOPPING: pas de vitrine/enseigne/mall visible"
-        logger.info(f"  {reason}")
-        return False, reason
-    
-    # ✅ Image valide
-    logger.info(f"  ✅ VALID: Signal shopping trouvé: '{found_signal}'")
-    return True, f"Valid: {found_signal}"
-
-
 # ============================================================================
 # 6. HARD CONTEXT FILTER ÉTENDU (toutes catégories)
 # ============================================================================
