@@ -1,0 +1,386 @@
+"""
+🔒 ACTIVITY VISIBILITY VALIDATOR - Règle Bloquante Universelle
+
+RÈGLE FONDAMENTALE :
+Une image est valide UNIQUEMENT si l'activité décrite est DIRECTEMENT OBSERVABLE dans l'image.
+
+Toute image sans preuve visuelle explicite (étal, boutique, œuvre, produit, client, 
+activité en cours) doit être REJETÉE, même si le lieu est connu ou esthétique.
+
+Pipeline :
+1. Extraire l'activité principale du titre
+2. Définir les preuves visuelles requises pour cette activité
+3. Vérifier si AU MOINS UNE preuve est présente dans la description de l'image
+4. REJETER si aucune preuve visuelle de l'activité
+"""
+
+import logging
+import re
+from typing import Tuple, List, Dict, Optional
+from dataclasses import dataclass
+
+logger = logging.getLogger(__name__)
+
+# ============================================================================
+# MAPPING ACTIVITÉ → PREUVES VISUELLES REQUISES
+# ============================================================================
+
+@dataclass
+class ActivityVisualRequirements:
+    """Preuves visuelles requises pour une activité"""
+    activity_keywords: List[str]  # Mots-clés pour détecter l'activité dans le titre
+    required_visual_proofs: List[str]  # AU MOINS 1 doit être présent
+    forbidden_visuals: List[str]  # Si présent → REJET
+    description: str
+
+
+# 🔒 DÉFINITION DES ACTIVITÉS ET LEURS PREUVES VISUELLES OBLIGATOIRES
+ACTIVITY_VISUAL_REQUIREMENTS: Dict[str, ActivityVisualRequirements] = {
+    
+    # ============================================================
+    # SHOPPING / MARCHÉS
+    # ============================================================
+    "market": ActivityVisualRequirements(
+        activity_keywords=["marché", "market", "étals", "stalls", "étal", "stand"],
+        required_visual_proofs=[
+            # Étals/stands
+            "stall", "étal", "stand", "vendor", "vendeur",
+            "booth", "kiosk", "counter", "comptoir",
+            # Produits visibles
+            "produce", "fruits", "vegetables", "légumes", "food items",
+            "merchandise", "products", "produits", "goods",
+            # Clients/activité
+            "customers", "shoppers", "buying", "selling", "acheter",
+            "crowd", "people shopping", "market scene"
+        ],
+        forbidden_visuals=[
+            "snow", "neige", "winter landscape", "paysage hivernal",
+            "mountain", "montagne", "beach", "plage", "aerial view",
+            "empty street", "rue vide", "building only", "architecture only"
+        ],
+        description="Marché doit montrer étals, produits ou vendeurs"
+    ),
+    
+    "shopping": ActivityVisualRequirements(
+        activity_keywords=["shopping", "boutique", "boutiques", "magasin", "store", "souvenirs", "artisanat"],
+        required_visual_proofs=[
+            # Vitrines/enseignes
+            "shop window", "vitrine", "storefront", "store front",
+            "shop sign", "enseigne", "signage", "brand",
+            # Intérieur magasin
+            "store interior", "shop interior", "inside shop", "inside store",
+            "shelves", "rayons", "products display", "merchandise",
+            # Clients/activité
+            "customer", "shopper", "shopping bag", "sac shopping",
+            "cash register", "caisse", "buying", "selling"
+        ],
+        forbidden_visuals=[
+            "landscape", "paysage", "aerial view", "vue aérienne",
+            "empty building", "bâtiment vide", "monument", "statue",
+            "beach", "plage", "mountain", "montagne", "snow", "neige"
+        ],
+        description="Shopping doit montrer vitrine, enseigne ou intérieur magasin"
+    ),
+    
+    "mall": ActivityVisualRequirements(
+        activity_keywords=["centre commercial", "mall", "shopping center", "galerie marchande"],
+        required_visual_proofs=[
+            "mall interior", "shopping mall", "mall corridor",
+            "stores", "boutiques", "shops", "retail",
+            "escalator", "escalier roulant", "atrium",
+            "food court", "shoppers", "shopping bags"
+        ],
+        forbidden_visuals=[
+            "castle", "château", "palace", "monument",
+            "exterior only", "building facade", "parking",
+            "landscape", "park", "garden"
+        ],
+        description="Centre commercial doit montrer intérieur avec magasins"
+    ),
+    
+    # ============================================================
+    # ART / CULTURE
+    # ============================================================
+    "gallery": ActivityVisualRequirements(
+        activity_keywords=["galerie", "gallery", "galeries d'art", "art gallery", "exposition"],
+        required_visual_proofs=[
+            # Œuvres d'art
+            "artwork", "œuvre", "painting", "tableau", "peinture",
+            "sculpture", "exhibition", "exposition", "art piece",
+            # Intérieur galerie
+            "gallery interior", "museum interior", "exhibition room",
+            "art display", "gallery wall", "mur galerie",
+            # Visiteurs
+            "visitors viewing", "looking at art", "art appreciation"
+        ],
+        forbidden_visuals=[
+            "louvre", "pyramide", "pyramid",  # Monument externe, pas galerie locale
+            "exterior", "extérieur", "building facade",
+            "landscape", "street", "rue"
+        ],
+        description="Galerie d'art doit montrer œuvres ou intérieur avec expositions"
+    ),
+    
+    "museum": ActivityVisualRequirements(
+        activity_keywords=["musée", "museum", "muséum"],
+        required_visual_proofs=[
+            "museum interior", "exhibition", "exposition",
+            "artifacts", "artefacts", "display case", "vitrine",
+            "artwork", "sculpture", "painting",
+            "visitors", "museum hall", "gallery room"
+        ],
+        forbidden_visuals=[
+            "exterior only", "building only", "facade only",
+            "parking", "street view"
+        ],
+        description="Musée doit montrer intérieur avec expositions"
+    ),
+    
+    # ============================================================
+    # FOOD / RESTAURANTS
+    # ============================================================
+    "restaurant": ActivityVisualRequirements(
+        activity_keywords=["restaurant", "café", "cafe", "bistro", "brasserie", "pause gourmande"],
+        required_visual_proofs=[
+            # Intérieur
+            "restaurant interior", "café interior", "dining room",
+            "tables", "chairs", "seating", "terrace", "terrasse",
+            # Nourriture
+            "food", "dish", "plat", "meal", "repas", "menu",
+            "coffee", "café", "drinks", "boissons",
+            # Service
+            "waiter", "serveur", "customers dining", "eating"
+        ],
+        forbidden_visuals=[
+            "empty building", "exterior only", "street view only",
+            "monument", "landscape"
+        ],
+        description="Restaurant/café doit montrer intérieur, nourriture ou service"
+    ),
+    
+    # ============================================================
+    # PORT / MARITIME
+    # ============================================================
+    "port": ActivityVisualRequirements(
+        activity_keywords=["port", "harbor", "harbour", "marina", "quai", "dock"],
+        required_visual_proofs=[
+            # Bateaux
+            "boat", "bateau", "ship", "navire", "yacht", "fishing boat",
+            "sailing", "voilier", "vessel",
+            # Infrastructure portuaire
+            "dock", "quai", "pier", "jetée", "marina",
+            "harbor", "port", "waterfront",
+            # Activité
+            "fishermen", "pêcheurs", "loading", "unloading"
+        ],
+        forbidden_visuals=[
+            "aerial view only", "vue aérienne seule",
+            "landscape only", "paysage seul",
+            "sunset only", "coucher de soleil seul"
+        ],
+        description="Port doit montrer bateaux ou activité portuaire"
+    ),
+    
+    # ============================================================
+    # VIEILLE VILLE / QUARTIER HISTORIQUE
+    # ============================================================
+    "old_town": ActivityVisualRequirements(
+        activity_keywords=["vieille ville", "old town", "old city", "quartier historique", "historic"],
+        required_visual_proofs=[
+            # Architecture historique
+            "old buildings", "historic architecture", "ancient walls",
+            "cobblestone", "pavés", "narrow streets", "ruelles",
+            "historic facades", "façades anciennes",
+            # Vie locale
+            "local shops", "boutiques locales", "cafés", "terrasses",
+            "people walking", "street life", "vie de rue",
+            # Éléments distinctifs
+            "archway", "arcade", "old door", "vieille porte"
+        ],
+        forbidden_visuals=[
+            "modern building", "bâtiment moderne",
+            "inappropriate content", "adult content"
+        ],
+        description="Vieille ville doit montrer architecture historique ou vie locale"
+    ),
+}
+
+# ============================================================================
+# SIGNAUX GÉNÉRIQUES INTERDITS (POUR TOUTES LES ACTIVITÉS)
+# ============================================================================
+
+UNIVERSAL_FORBIDDEN_VISUALS = [
+    # Images inappropriées
+    "inappropriate", "adult", "nsfw", "explicit",
+    # Contenu non pertinent
+    "random", "unrelated", "stock photo generic",
+    # Vues trop génériques
+    "blank", "empty", "white background",
+]
+
+# ============================================================================
+# FONCTION PRINCIPALE DE VALIDATION
+# ============================================================================
+
+def detect_activity_from_title(title: str) -> Optional[str]:
+    """
+    🔍 Détecte l'activité principale à partir du titre
+    
+    Returns:
+        activity_type: str ou None
+    """
+    title_lower = title.lower()
+    
+    # Ordre de priorité pour la détection
+    activity_checks = [
+        ("market", ["marché", "market", "étals", "stalls"]),
+        ("mall", ["centre commercial", "mall", "shopping center", "galerie marchande"]),
+        ("shopping", ["shopping", "boutique", "souvenirs", "artisanat", "magasin"]),
+        ("gallery", ["galerie d'art", "galeries d'art", "art gallery", "gallery", "exposition"]),
+        ("museum", ["musée", "museum", "muséum"]),
+        ("restaurant", ["restaurant", "café", "cafe", "bistro", "pause gourmande", "brasserie"]),
+        ("port", ["port", "harbor", "marina", "quai"]),
+        ("old_town", ["vieille ville", "old town", "old city", "quartier historique"]),
+    ]
+    
+    for activity_type, keywords in activity_checks:
+        if any(kw in title_lower for kw in keywords):
+            return activity_type
+    
+    return None
+
+
+def validate_activity_visibility(
+    image_description: str,
+    activity_title: str
+) -> Tuple[bool, str]:
+    """
+    🔒 VALIDATION UNIVERSELLE : L'activité est-elle OBSERVABLE dans l'image?
+    
+    Une image est valide UNIQUEMENT si l'activité décrite est DIRECTEMENT OBSERVABLE.
+    
+    Args:
+        image_description: Description de l'image (Unsplash/Pexels)
+        activity_title: Titre de l'activité
+    
+    Returns:
+        (is_valid: bool, reason: str)
+    """
+    desc_lower = image_description.lower()
+    
+    # ============================================================
+    # ÉTAPE 0: REJETER SI DESCRIPTION VIDE
+    # ============================================================
+    if not desc_lower or len(desc_lower) < 5:
+        return False, "❌ REJET: Description image vide ou trop courte"
+    
+    # ============================================================
+    # ÉTAPE 1: VÉRIFIER SIGNAUX INTERDITS UNIVERSELS
+    # ============================================================
+    for forbidden in UNIVERSAL_FORBIDDEN_VISUALS:
+        if forbidden in desc_lower:
+            return False, f"❌ REJET: Signal interdit universel '{forbidden}'"
+    
+    # ============================================================
+    # ÉTAPE 2: DÉTECTER L'ACTIVITÉ PRINCIPALE
+    # ============================================================
+    activity_type = detect_activity_from_title(activity_title)
+    
+    if not activity_type:
+        # Activité non reconnue → validation basique
+        logger.debug(f"  ℹ️ Activité non reconnue: '{activity_title}', validation basique")
+        return True, "OK (activité non catégorisée)"
+    
+    # ============================================================
+    # ÉTAPE 3: RÉCUPÉRER LES PREUVES REQUISES
+    # ============================================================
+    requirements = ACTIVITY_VISUAL_REQUIREMENTS.get(activity_type)
+    
+    if not requirements:
+        return True, "OK (pas de règles spécifiques)"
+    
+    logger.info(f"  🔍 Validation activité '{activity_type}' pour: {activity_title}")
+    
+    # ============================================================
+    # ÉTAPE 4: VÉRIFIER SIGNAUX INTERDITS POUR CETTE ACTIVITÉ
+    # ============================================================
+    for forbidden in requirements.forbidden_visuals:
+        if forbidden.lower() in desc_lower:
+            reason = f"❌ REJET: '{forbidden}' interdit pour {activity_type} ({requirements.description})"
+            logger.info(f"  {reason}")
+            return False, reason
+    
+    # ============================================================
+    # ÉTAPE 5: VÉRIFIER QU'AU MOINS 1 PREUVE VISUELLE EST PRÉSENTE
+    # ============================================================
+    found_proof = None
+    
+    for proof in requirements.required_visual_proofs:
+        if proof.lower() in desc_lower:
+            found_proof = proof
+            break
+    
+    if not found_proof:
+        reason = f"❌ REJET: Aucune preuve visuelle de '{activity_type}' ({requirements.description})"
+        logger.info(f"  {reason}")
+        return False, reason
+    
+    # ============================================================
+    # ✅ IMAGE VALIDE
+    # ============================================================
+    logger.info(f"  ✅ VALID: Preuve '{found_proof}' trouvée pour {activity_type}")
+    return True, f"Valid: {found_proof}"
+
+
+def validate_image_for_activity(
+    image: Dict,
+    activity_title: str,
+    city: str = ""
+) -> Tuple[bool, int, str]:
+    """
+    🔒 VALIDATION COMPLÈTE D'UNE IMAGE POUR UNE ACTIVITÉ
+    
+    Pipeline complet :
+    1. Validation de la visibilité de l'activité
+    2. Validation géographique (optionnelle)
+    3. Score final
+    
+    Returns:
+        (is_valid: bool, score: int, reason: str)
+    """
+    description = (image.get('description', '') or image.get('alt_description', '') or '').lower()
+    
+    # Validation de la visibilité de l'activité
+    is_valid, reason = validate_activity_visibility(description, activity_title)
+    
+    if not is_valid:
+        return False, 0, reason
+    
+    # Score de base
+    score = 70
+    
+    # Bonus si ville mentionnée
+    if city and city.lower() in description:
+        score += 15
+    
+    # Bonus résolution
+    width = image.get('width', 0)
+    if width >= 1920:
+        score += 10
+    elif width >= 1200:
+        score += 5
+    
+    return True, min(score, 100), reason
+
+
+# ============================================================================
+# EXPORTS
+# ============================================================================
+
+__all__ = [
+    'detect_activity_from_title',
+    'validate_activity_visibility',
+    'validate_image_for_activity',
+    'ACTIVITY_VISUAL_REQUIREMENTS',
+    'UNIVERSAL_FORBIDDEN_VISUALS'
+]
