@@ -315,22 +315,22 @@ const BlogDetailPage = () => {
             <h3>{t('share_article')}</h3>
             <p>{t('share_article_description')}</p>
             <div className="social-share-buttons">
-              <FacebookShareButton url={window.location.href} quote={article.title} className="social-share-btn">
+              <FacebookShareButton url={getShareUrl()} quote={article.title} className="social-share-btn">
                 <div className="share-btn-content facebook"><FacebookIcon size={32} round /><span>Facebook</span></div>
               </FacebookShareButton>
-              <TwitterShareButton url={window.location.href} title={article.title} className="social-share-btn">
+              <TwitterShareButton url={getShareUrl()} title={article.title} className="social-share-btn">
                 <div className="share-btn-content twitter"><TwitterIcon size={32} round /><span>Twitter</span></div>
               </TwitterShareButton>
-              <WhatsappShareButton url={window.location.href} title={article.title} className="social-share-btn">
+              <WhatsappShareButton url={getShareUrl()} title={article.title} className="social-share-btn">
                 <div className="share-btn-content whatsapp"><WhatsappIcon size={32} round /><span>WhatsApp</span></div>
               </WhatsappShareButton>
-              <EmailShareButton url={window.location.href} subject={article.title} body={`${t('check_out_article')}: ${article.title}`} className="social-share-btn">
+              <EmailShareButton url={getShareUrl()} subject={article.title} body={`${t('check_out_article')}: ${article.title}`} className="social-share-btn">
                 <div className="share-btn-content email"><EmailIcon size={32} round /><span>Email</span></div>
               </EmailShareButton>
-              <TelegramShareButton url={window.location.href} title={article.title} className="social-share-btn">
+              <TelegramShareButton url={getShareUrl()} title={article.title} className="social-share-btn">
                 <div className="share-btn-content telegram"><TelegramIcon size={32} round /><span>Telegram</span></div>
               </TelegramShareButton>
-              <button onClick={() => { navigator.clipboard.writeText(window.location.href); alert(t('copy_link')); }} className="social-share-btn">
+              <button onClick={() => { navigator.clipboard.writeText(getShareUrl()); alert(t('copy_link')); }} className="social-share-btn">
                 <div className="share-btn-content copy-link"><div className="icon-wrapper"><LinkIcon className="h-8 w-8" /></div><span>{t('copy_link')}</span></div>
               </button>
             </div>
