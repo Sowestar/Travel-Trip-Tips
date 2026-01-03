@@ -66,10 +66,18 @@ const BlogDetailPage = () => {
       );
       if (response.data.success) {
         const post = response.data.post;
+        
+        // 🔒 SEO: Force redirect from UUID to slug URL
+        // This uses window.location.replace() to simulate a 301 redirect
+        if (post.redirect_to_slug && post.redirect_url) {
+          window.location.replace(post.redirect_url);
+          return; // Stop execution, redirect in progress
+        }
+        
         setArticle(post);
         
-        // Redirect to slug URL if we're on UUID URL
-        if (post.slug && articleId !== post.slug && !articleId.includes('-')) {
+        // Update URL bar to slug (for any edge case)
+        if (post.slug && articleId !== post.slug) {
           window.history.replaceState(null, '', `/blog/${post.slug}`);
         }
         
