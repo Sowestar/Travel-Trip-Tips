@@ -51,7 +51,7 @@ const CommunityBlock = () => {
               <button 
                 key={article.id} 
                 className="article-miniature-apple"
-                onClick={() => navigate(`/blog/${article.id}`)}
+                onClick={() => navigate(`/blog/${article.slug || article.id}`)}
               >
                 <div className="article-thumb-apple">
                   {article.images && article.images.length > 0 ? (
