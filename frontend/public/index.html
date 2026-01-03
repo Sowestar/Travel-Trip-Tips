@@ -5,27 +5,6 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#2C3E50" />
         
-        <!-- 🔒 SEO: Immediate UUID to Slug Redirect (before React loads) -->
-        <script>
-        (function() {
-            var path = window.location.pathname;
-            // Check if this is a blog article with UUID
-            if (path.match(/^\/blog\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i) ||
-                path.match(/^\/blog\/[0-9a-f]{24,}/i)) {
-                // This is a UUID URL - fetch slug and redirect
-                var uuid = path.split('/blog/')[1].split('?')[0];
-                fetch('/api/blog/' + uuid)
-                    .then(function(r) { return r.json(); })
-                    .then(function(data) {
-                        if (data.success && data.post && data.post.slug && data.post.slug !== uuid) {
-                            window.location.replace('/blog/' + data.post.slug);
-                        }
-                    })
-                    .catch(function() {});
-            }
-        })();
-        </script>
-        
         <!-- Primary Meta Tags -->
         <title>Travel Trip N Tips - Découvrez vos activités de voyage personnalisées</title>
         <meta name="title" content="Travel Trip N Tips - Découvrez vos activités de voyage personnalisées" />
