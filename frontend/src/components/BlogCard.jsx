@@ -34,7 +34,9 @@ const BlogCard = ({ article }) => {
   };
 
   const handleReadMore = () => {
-    navigate(`/blog/${article.id}`);
+    // 🔒 SEO: Use slug for navigation (canonical URL)
+    const urlIdentifier = article.slug || article.id;
+    navigate(`/blog/${urlIdentifier}`);
   };
 
   // Generate a gradient placeholder based on category
