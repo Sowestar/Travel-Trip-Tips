@@ -8274,6 +8274,68 @@ api_router.include_router(blog_analytics_router, prefix="/blog-analytics", tags=
 # Include the router in the main app
 app.include_router(api_router)
 
+# -----------------------------
+# 🔒 SEO: Blog UUID to Slug 301 Redirect (Server-Side)
+# This route intercepts UUID blog URLs and does a true HTTP 301 redirect
+# -----------------------------
+import re
+def is_blog_uuid(s: str) -> bool:
+    """Check if string is a UUID (not a slug)"""
+    uuid_pattern = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', re.IGNORECASE)
+    hex_pattern = re.compile(r'^[0-9a-f]{24,}$', re.IGNORECASE)
+    return bool(uuid_pattern.match(s) or hex_pattern.match(s))
+
+@app.get("/blog/{article_identifier}")
+async def seo_blog_redirect(article_identifier: str):
+    """
+    🔒 SEO Route: Redirect UUID URLs to slug URLs with 301
+    - If accessing /blog/{uuid} -> 301 redirect to /blog/{slug}
+    - If accessing /blog/{slug} -> serve the page normally
+    """
+    from fastapi.responses import RedirectResponse, HTMLResponse
+    
+    # Check if this is a UUID (needs redirect) or a slug (serve page)
+    if is_blog_uuid(article_identifier):
+        # Find article by UUID
+        article = db.blog_posts.find_one({'id': article_identifier, 'status': 'published'})
+        
+        if not article:
+            raise HTTPException(status_code=404, detail="Article not found")
+        
+        slug = article.get('slug')
+        if not slug:
+            # Generate slug from title
+            title = article.get('title', '')
+            slug = title.lower()
+            accent_map = {'à': 'a', 'â': 'a', 'ä': 'a', 'á': 'a', 'è': 'e', 'ê': 'e', 'ë': 'e', 'é': 'e',
+                          'ì': 'i', 'î': 'i', 'ï': 'i', 'í': 'i', 'ò': 'o', 'ô': 'o', 'ö': 'o', 'ó': 'o',
+                          'ù': 'u', 'û': 'u', 'ü': 'u', 'ú': 'u', 'ç': 'c', 'ñ': 'n'}
+            for accent, replacement in accent_map.items():
+                slug = slug.replace(accent, replacement)
+            slug = re.sub(r'[^a-z0-9]+', '-', slug).strip('-')[:60]
+            db.blog_posts.update_one({'id': article_identifier}, {'$set': {'slug': slug}})
+        
+        production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
+        
+        logging.info(f"🔀 SEO 301 Redirect: /blog/{article_identifier} -> /blog/{slug}")
+        
+        return RedirectResponse(
+            url=f"{production_domain}/blog/{slug}",
+            status_code=301,
+            headers={"X-Robots-Tag": "noindex"}  # Tell crawlers not to index UUID URL
+        )
+    
+    # If it's a slug, redirect to frontend (React app handles it)
+    # Return HTML that loads React app
+    production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
+    
+    # For slug URLs, we want crawlers to see the SSR version
+    # Redirect to SSR endpoint for full SEO
+    return RedirectResponse(
+        url=f"{production_domain}/api/blog-seo/article/{article_identifier}",
+        status_code=302  # Temporary redirect to SSR (crawlers will index the final URL)
+    )
+
 
 @api_router.post("/blog/auto-generate-weekly")
 async def auto_generate_weekly_articles(token: str = ""):
