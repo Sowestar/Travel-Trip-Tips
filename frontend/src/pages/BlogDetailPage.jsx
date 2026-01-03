@@ -157,8 +157,15 @@ const BlogDetailPage = () => {
     });
   };
 
+  // Get canonical share URL (always use slug-based URL)
+  const getShareUrl = () => {
+    if (article?.canonical_url) return article.canonical_url;
+    const baseUrl = 'https://traveltripntips.com';
+    return `${baseUrl}/blog/${article?.slug || articleId}`;
+  };
+
   const handleNativeShare = () => {
-    const url = window.location.href;
+    const url = getShareUrl();
     if (navigator.share) {
       navigator.share({ title: article.title, text: article.title, url }).catch(() => {});
     } else {
