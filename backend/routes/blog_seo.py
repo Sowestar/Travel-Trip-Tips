@@ -36,6 +36,15 @@ PRODUCTION_DOMAIN = 'https://traveltripntips.com'
 # Utility Functions
 # -----------------------------
 
+def is_uuid(s: str) -> bool:
+    """Check if string looks like a UUID (contains only hex chars and dashes, 32+ chars)"""
+    import re
+    # UUID pattern: 8-4-4-4-12 hex chars
+    uuid_pattern = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', re.IGNORECASE)
+    # Also match simple hex IDs (32+ chars without dashes)
+    hex_pattern = re.compile(r'^[0-9a-f]{24,}$', re.IGNORECASE)
+    return bool(uuid_pattern.match(s) or hex_pattern.match(s))
+
 def generate_slug(title: str, article_id: str) -> str:
     """
     Generate SEO-friendly slug from title
