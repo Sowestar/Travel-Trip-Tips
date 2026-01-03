@@ -760,15 +760,46 @@ async def auto_generate_weekly_articles(token: str = Query(...)):
 # -----------------------------
 # Get Article by ID (with optional translation)
 # -----------------------------
+def generate_slug(title: str, article_id: str) -> str:
+    """Generate SEO-friendly slug from title"""
+    import re
+    if not title:
+        return article_id
+    slug = title.lower()
+    accent_map = {'à': 'a', 'â': 'a', 'ä': 'a', 'á': 'a', 'è': 'e', 'ê': 'e', 'ë': 'e', 'é': 'e',
+                  'ì': 'i', 'î': 'i', 'ï': 'i', 'í': 'i', 'ò': 'o', 'ô': 'o', 'ö': 'o', 'ó': 'o',
+                  'ù': 'u', 'û': 'u', 'ü': 'u', 'ú': 'u', 'ç': 'c', 'ñ': 'n'}
+    for accent, replacement in accent_map.items():
+        slug = slug.replace(accent, replacement)
+    slug = re.sub(r'[^a-z0-9]+', '-', slug).strip('-')
+    return slug[:60] if len(slug) > 60 else slug or article_id
+
+
 @router.get('/{article_id}')
 async def get_blog_post(article_id: str, language: Optional[str] = Query('fr')):
     try:
-        post = blog_posts.find_one({'id': article_id, 'status': 'published'})
+        # Try by slug first, then by id
+        post = blog_posts.find_one({'slug': article_id, 'status': 'published'})
+        if not post:
+            post = blog_posts.find_one({'id': article_id, 'status': 'published'})
         if not post:
             raise HTTPException(status_code=404, detail="Article not found")
+        
         post['_id'] = str(post['_id'])
+        
+        # Generate and store slug if missing
+        if not post.get('slug'):
+            slug = generate_slug(post.get('title', ''), post.get('id', ''))
+            blog_posts.update_one({'id': post['id']}, {'$set': {'slug': slug}})
+            post['slug'] = slug
+        
+        # Add canonical URL
+        PRODUCTION_DOMAIN = os.getenv('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
+        post['canonical_url'] = f"{PRODUCTION_DOMAIN}/blog/{post.get('slug', post.get('id'))}"
+        post['ssr_url'] = f"{PRODUCTION_DOMAIN}/api/blog-seo/article/{post.get('slug', post.get('id'))}"
+        
         if language and post.get('language') != language:
-            cached = translations_cache.find_one({'article_id': article_id, 'target_language': language})
+            cached = translations_cache.find_one({'article_id': post['id'], 'target_language': language})
             if cached:
                 post['title'] = cached['title']
                 post['content'] = cached['content']
@@ -781,7 +812,7 @@ async def get_blog_post(article_id: str, language: Optional[str] = Query('fr')):
                 post['translated'] = True
                 post['translation_cached'] = False
                 translations_cache.insert_one({
-                    'article_id': article_id,
+                    'article_id': post['id'],
                     'target_language': language,
                     'title': translation['title'],
                     'content': translation['content'],
