@@ -244,9 +244,14 @@ async def submit_blog_post(
             image_urls = [res.get('secure_url') for res in upload_results if res.get('success')]
 
         now_utc = datetime.now(timezone.utc)
+        
+        # Generate SEO slug from title
+        slug = generate_slug(title, article_id)
+        
         # Create blog post document
         blog_post = {
             'id': article_id,
+            'slug': slug,  # 🔒 SEO: slug is the canonical URL identifier
             'title': title,
             'language': language,
             'destination': destination,
