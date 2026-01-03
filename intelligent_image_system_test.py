@@ -19,7 +19,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 # Configuration de l'environnement de test
-BACKEND_URL = "https://smart-travel-pics.preview.emergentagent.com/api"
+BACKEND_URL = "https://seo-overhaul-8.preview.emergentagent.com/api"
 TIMEOUT = 90.0  # 90 secondes comme demandé dans la review
 
 class IntelligentImageSystemTests:

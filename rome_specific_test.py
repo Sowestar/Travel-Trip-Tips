@@ -12,7 +12,7 @@ import time
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-BACKEND_URL = "https://smart-travel-pics.preview.emergentagent.com/api"
+BACKEND_URL = "https://seo-overhaul-8.preview.emergentagent.com/api"
 
 async def test_rome_consistency():
     """Test Rome multiple times to check consistency"""
