@@ -791,6 +791,59 @@ def generate_slug(title: str, article_id: str) -> str:
     return slug[:60] if len(slug) > 60 else slug or article_id
 
 
+# -----------------------------
+# 🔒 SEO: Server-Side 301 Redirect for UUID to Slug
+# This is the ONLY redirect mechanism - no JavaScript fallback
+# -----------------------------
+import re
+from fastapi.responses import RedirectResponse
+
+def is_uuid_identifier(s: str) -> bool:
+    """Check if string is a UUID or hex ID (not a slug)"""
+    uuid_pattern = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', re.IGNORECASE)
+    hex_pattern = re.compile(r'^[0-9a-f]{24,}$', re.IGNORECASE)
+    return bool(uuid_pattern.match(s) or hex_pattern.match(s))
+
+
+@router.get('/seo-redirect/{article_id}')
+async def seo_redirect_uuid_to_slug(article_id: str):
+    """
+    🔒 SEO: Direct HTTP 301 Redirect from UUID to SEO slug URL
+    This endpoint is called by the frontend to get a server-side redirect
+    
+    Returns: HTTP 301 Redirect to /blog/{slug}
+    """
+    PRODUCTION_DOMAIN = os.getenv('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
+    
+    # Only process if it's a UUID
+    if not is_uuid_identifier(article_id):
+        raise HTTPException(status_code=400, detail="Not a UUID - use direct slug URL")
+    
+    # Find article by UUID
+    post = blog_posts.find_one({'id': article_id, 'status': 'published'})
+    
+    if not post:
+        raise HTTPException(status_code=404, detail="Article not found")
+    
+    # Get or generate slug
+    slug = post.get('slug')
+    if not slug:
+        slug = generate_slug(post.get('title', ''), article_id)
+        blog_posts.update_one({'id': article_id}, {'$set': {'slug': slug}})
+    
+    # Return 301 Permanent Redirect
+    redirect_url = f"{PRODUCTION_DOMAIN}/blog/{slug}"
+    
+    return RedirectResponse(
+        url=redirect_url,
+        status_code=301,
+        headers={
+            "X-Robots-Tag": "noindex",  # Don't index the UUID URL
+            "Cache-Control": "public, max-age=31536000"  # Cache the redirect for 1 year
+        }
+    )
+
+
 @router.get('/{article_id}')
 async def get_blog_post(article_id: str, language: Optional[str] = Query('fr')):
     try:
@@ -816,10 +869,11 @@ async def get_blog_post(article_id: str, language: Optional[str] = Query('fr')):
             blog_posts.update_one({'id': post['id']}, {'$set': {'slug': slug}})
             post['slug'] = slug
         
-        # 🔒 SEO: If accessed via UUID, indicate redirect is needed
+        # 🔒 SEO: If accessed via UUID, provide the redirect URL for server-side redirect
         if found_by == 'id' and post.get('slug') and post['slug'] != article_id:
             post['redirect_to_slug'] = True
             post['redirect_url'] = f"/blog/{post['slug']}"
+            post['seo_redirect_endpoint'] = f"/api/blog/seo-redirect/{article_id}"
         else:
             post['redirect_to_slug'] = False
         
