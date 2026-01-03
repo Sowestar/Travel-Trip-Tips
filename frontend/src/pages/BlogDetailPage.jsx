@@ -53,7 +53,23 @@ const BlogDetailPage = () => {
     if (userSession) loadUserStatus();
   }, [userSession]);
 
+  // 🔒 SEO: Check if identifier is a UUID (not a slug)
+  const isUuidIdentifier = (s) => {
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const hexPattern = /^[0-9a-f]{24,}$/i;
+    return uuidPattern.test(s) || hexPattern.test(s);
+  };
+
   useEffect(() => {
+    // 🔒 SEO: If URL contains a UUID, redirect via server-side 301
+    // This ensures Google sees a proper HTTP redirect, not JavaScript
+    if (isUuidIdentifier(articleId)) {
+      const API = process.env.REACT_APP_BACKEND_URL;
+      // Navigate to server endpoint that returns 301 redirect
+      window.location.href = `${API}/api/blog/seo-redirect/${articleId}`;
+      return;
+    }
+    
     loadArticle();
   }, [articleId, i18n.language]);
 
