@@ -8263,9 +8263,11 @@ async def clear_image_cache(city: Optional[str] = None, country: Optional[str] =
 
 # Import and include blog routes
 from routes.blog import router as blog_router
+from routes.blog_seo import blog_seo_router
 from routes.analytics import router as analytics_router
 from routes.blogAnalytics import router as blog_analytics_router
 api_router.include_router(blog_router, prefix="/blog", tags=["blog"])
+api_router.include_router(blog_seo_router, prefix="/blog-seo", tags=["blog-seo"])
 api_router.include_router(analytics_router, prefix="/analytics", tags=["analytics"])
 api_router.include_router(blog_analytics_router, prefix="/blog-analytics", tags=["blog-analytics"])
 
