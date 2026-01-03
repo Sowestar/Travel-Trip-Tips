@@ -778,10 +778,17 @@ def generate_slug(title: str, article_id: str) -> str:
 @router.get('/{article_id}')
 async def get_blog_post(article_id: str, language: Optional[str] = Query('fr')):
     try:
-        # Try by slug first, then by id
+        PRODUCTION_DOMAIN = os.getenv('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
+        
+        # Try by slug first
         post = blog_posts.find_one({'slug': article_id, 'status': 'published'})
+        found_by = 'slug' if post else None
+        
+        # Try by ID if not found by slug
         if not post:
             post = blog_posts.find_one({'id': article_id, 'status': 'published'})
+            found_by = 'id' if post else None
+        
         if not post:
             raise HTTPException(status_code=404, detail="Article not found")
         
@@ -793,8 +800,14 @@ async def get_blog_post(article_id: str, language: Optional[str] = Query('fr')):
             blog_posts.update_one({'id': post['id']}, {'$set': {'slug': slug}})
             post['slug'] = slug
         
-        # Add canonical URL
-        PRODUCTION_DOMAIN = os.getenv('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
+        # 🔒 SEO: If accessed via UUID, indicate redirect is needed
+        if found_by == 'id' and post.get('slug') and post['slug'] != article_id:
+            post['redirect_to_slug'] = True
+            post['redirect_url'] = f"/blog/{post['slug']}"
+        else:
+            post['redirect_to_slug'] = False
+        
+        # Canonical URL (always use slug)
         post['canonical_url'] = f"{PRODUCTION_DOMAIN}/blog/{post.get('slug', post.get('id'))}"
         post['ssr_url'] = f"{PRODUCTION_DOMAIN}/api/blog-seo/article/{post.get('slug', post.get('id'))}"
         
