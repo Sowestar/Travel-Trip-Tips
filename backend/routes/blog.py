@@ -333,8 +333,19 @@ async def get_published_posts(
         # Get paginated posts
         posts = list(blog_posts.find(query).sort('created_at', -1).skip(skip).limit(limit))
         translated_posts = []
+        production_domain = os.getenv('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
+        
         for post in posts:
             post['_id'] = str(post['_id'])
+            
+            # 🔒 SEO: Generate slug if missing and add canonical URL
+            if not post.get('slug'):
+                slug = generate_slug(post.get('title', ''), post.get('id', ''))
+                blog_posts.update_one({'id': post['id']}, {'$set': {'slug': slug}})
+                post['slug'] = slug
+            
+            post['canonical_url'] = f"{production_domain}/blog/{post['slug']}"
+            
             # TEMPORARY FIX: Disable real-time translation to fix performance bottleneck
             # Serve articles in original language for now
             if False and language and post.get('language') != language:
