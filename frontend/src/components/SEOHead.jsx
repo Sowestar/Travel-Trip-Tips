@@ -4,11 +4,28 @@ import { useLocation } from 'react-router-dom';
 /**
  * SEOHead Component
  * Dynamically updates SEO meta tags based on current route
+ * 
+ * APP PAGES: /results, /profile, /generate → noindex
+ * EDITORIAL PAGES: /blog, /conseils-exclusifs → index
  */
-const SEOHead = ({ title, description, keywords, image, type = 'website' }) => {
+
+// Pages that should be noindex (application pages, not editorial content)
+const NOINDEX_PAGES = [
+  '/results',
+  '/profile',
+  '/generate',
+  '/activity/',
+  '/share-experience',
+  '/premium'
+];
+
+const SEOHead = ({ title, description, keywords, image, type = 'website', noindex = false }) => {
   const location = useLocation();
   const baseUrl = 'https://traveltripntips.com';
   const currentUrl = `${baseUrl}${location.pathname}${location.search}`;
+  
+  // Auto-detect noindex for app pages
+  const shouldNoindex = noindex || NOINDEX_PAGES.some(page => location.pathname.startsWith(page));
   
   useEffect(() => {
     // Update document title
@@ -28,6 +45,13 @@ const SEOHead = ({ title, description, keywords, image, type = 'website' }) => {
       updateMetaTag('name', 'keywords', keywords);
     }
     
+    // Update robots meta tag (noindex for app pages)
+    if (shouldNoindex) {
+      updateMetaTag('name', 'robots', 'noindex, nofollow');
+    } else {
+      updateMetaTag('name', 'robots', 'index, follow, max-image-preview:large');
+    }
+    
     // Update canonical URL
     updateOrCreateLink('canonical', currentUrl);
     
@@ -45,7 +69,7 @@ const SEOHead = ({ title, description, keywords, image, type = 'website' }) => {
     updateMetaTag('property', 'twitter:title', title || document.title);
     updateMetaTag('property', 'twitter:url', currentUrl);
     
-  }, [title, description, keywords, image, type, currentUrl]);
+  }, [title, description, keywords, image, type, currentUrl, shouldNoindex]);
   
   return null; // This component doesn't render anything
 };
