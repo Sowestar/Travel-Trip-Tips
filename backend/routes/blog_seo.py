@@ -30,7 +30,7 @@ db = client[DB_NAME]
 blog_posts = db['blog_posts']
 
 # Production domain (canonical, no www)
-PRODUCTION_DOMAIN = os.getenv('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
+PRODUCTION_DOMAIN = 'https://traveltripntips.com'
 
 # -----------------------------
 # Utility Functions
