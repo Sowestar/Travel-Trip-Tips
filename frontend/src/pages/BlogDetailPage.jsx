@@ -65,7 +65,16 @@ const BlogDetailPage = () => {
         `${API}/api/blog/${articleId}?language=${i18n.language}`
       );
       if (response.data.success) {
-        setArticle(response.data.post);
+        const post = response.data.post;
+        setArticle(post);
+        
+        // Redirect to slug URL if we're on UUID URL
+        if (post.slug && articleId !== post.slug && !articleId.includes('-')) {
+          window.history.replaceState(null, '', `/blog/${post.slug}`);
+        }
+        
+        // Update SEO meta tags
+        updateSEOTags(post);
       } else {
         setError('Article not found');
       }
@@ -76,16 +85,67 @@ const BlogDetailPage = () => {
       setLoading(false);
     }
   };
+  
+  const updateSEOTags = (post) => {
+    const baseUrl = 'https://traveltripntips.com';
+    const canonicalUrl = post.canonical_url || `${baseUrl}/blog/${post.slug || post.id}`;
+    const mainImage = post.image_urls?.[0] || post.images?.[0] || `${baseUrl}/og-image.jpg`;
+    const description = post.meta_description || (post.content?.replace(/<[^>]+>/g, '').substring(0, 160) + '...');
+    
+    // Update title
+    document.title = `${post.title} | Travel Trip N Tips`;
+    
+    // Update canonical
+    let canonical = document.querySelector("link[rel='canonical']");
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalUrl);
+    
+    // Update meta tags
+    const metaTags = {
+      'description': description,
+      'robots': 'index, follow, max-image-preview:large'
+    };
+    const ogTags = {
+      'og:type': 'article',
+      'og:title': post.title,
+      'og:description': description,
+      'og:image': mainImage,
+      'og:url': canonicalUrl,
+      'article:published_time': post.created_at,
+      'article:author': post.author_name || 'TTT Community'
+    };
+    const twitterTags = {
+      'twitter:card': 'summary_large_image',
+      'twitter:title': post.title,
+      'twitter:description': description,
+      'twitter:image': mainImage
+    };
+    
+    Object.entries(metaTags).forEach(([name, content]) => {
+      let el = document.querySelector(`meta[name="${name}"]`);
+      if (!el) { el = document.createElement('meta'); el.setAttribute('name', name); document.head.appendChild(el); }
+      el.setAttribute('content', content);
+    });
+    
+    Object.entries(ogTags).forEach(([property, content]) => {
+      let el = document.querySelector(`meta[property="${property}"]`);
+      if (!el) { el = document.createElement('meta'); el.setAttribute('property', property); document.head.appendChild(el); }
+      el.setAttribute('content', content);
+    });
+    
+    Object.entries(twitterTags).forEach(([name, content]) => {
+      let el = document.querySelector(`meta[name="${name}"]`);
+      if (!el) { el = document.createElement('meta'); el.setAttribute('name', name); document.head.appendChild(el); }
+      el.setAttribute('content', content);
+    });
+  };
 
   useEffect(() => {
-    const canonicalHref = window.location.href;
-    let link = document.querySelector("link[rel='canonical']");
-    if (!link) {
-      link = document.createElement('link');
-      link.setAttribute('rel', 'canonical');
-      document.head.appendChild(link);
-    }
-    link.setAttribute('href', canonicalHref);
+    // Canonical is now handled in updateSEOTags
   }, [articleId]);
 
   const formatDate = (dateString) => {
