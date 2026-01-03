@@ -3001,3 +3001,50 @@ Chaque article affiche :
 - Trafic SEO démarre
 - Site compatible AdSense
 
+
+---
+
+## 🔒 SEO BLOG: UUID → Slug Redirection Forcée
+**Date:** 2025-12-19 15:30
+**Status:** ✅ COMPLÉTÉ
+
+### 📋 Changements implémentés
+
+#### 1. Redirection UUID → Slug
+- Script de redirection immédiate dans `index.html` (avant React)
+- API retourne `redirect_to_slug: true` + `redirect_url` pour les UUID
+- BlogDetailPage.jsx fait `window.location.replace()` pour les UUID
+- Route serveur `/blog/{uuid}` fait 301 vers `/blog/{slug}`
+
+#### 2. Liens et partages utilisent le slug
+- BlogCard.jsx: navigation vers `/blog/{slug}`
+- CommunityBlock.jsx: navigation vers `/blog/{slug}`
+- ShareButtons: utilisent `getShareUrl()` avec slug
+- API `/api/blog/{id}` retourne `canonical_url` avec slug
+
+#### 3. Sitemap SEO uniquement
+- `/api/blog-seo/sitemap-blog.xml` contient uniquement les slugs
+- Pas d'UUID dans le sitemap
+- URLs canoniques sans www
+
+### 📁 Fichiers modifiés
+- `/app/frontend/public/index.html` - Script de redirection pré-React
+- `/app/frontend/src/pages/BlogDetailPage.jsx` - Redirection + SEO tags
+- `/app/frontend/src/components/BlogCard.jsx` - Navigation slug
+- `/app/frontend/src/components/CommunityBlock.jsx` - Navigation slug
+- `/app/backend/routes/blog.py` - API retourne slug + redirect info
+- `/app/backend/server.py` - Route 301 UUID → slug
+
+### 🧪 Tests
+```
+✅ Sitemap: uniquement URLs avec slugs
+✅ API: retourne slug + canonical_url
+✅ Navigation: utilise slug
+✅ Partage: URL canonique avec slug
+```
+
+### Résultat
+- `/blog/{uuid}` → redirection vers `/blog/{slug}`
+- `/blog/{slug}` → URL canonique indexable
+- Tous liens/partages utilisent le slug
+
