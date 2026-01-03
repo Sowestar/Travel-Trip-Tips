@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Main Site Pages Sitemap (Dynamic) -->
+  <!-- Main Site Pages -->
   <sitemap>
-    <loc>https://traveltripntips.com/api/sitemap-main.xml</loc>
+    <loc>https://traveltripntips.com/sitemap-main.xml</loc>
     <lastmod>2025-12-19</lastmod>
   </sitemap>
   
-  <!-- Blog Articles Sitemap (Dynamic) -->
+  <!-- Blog Articles (SEO slugs only) -->
   <sitemap>
-    <loc>https://traveltripntips.com/api/blog/sitemap.xml</loc>
+    <loc>https://traveltripntips.com/api/blog-seo/sitemap-blog.xml</loc>
     <lastmod>2025-12-19</lastmod>
   </sitemap>
 </sitemapindex>
