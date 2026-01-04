@@ -67,6 +67,7 @@ import BlogDetailPage from './pages/BlogDetailPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import EditorialHomeBlock from './components/EditorialHomeBlock';
+import SEOHead from './components/SEOHead';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { FeedbackProvider } from './contexts/FeedbackContext';
 import useTheme from './hooks/useTheme';
