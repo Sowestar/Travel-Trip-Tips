@@ -38,7 +38,7 @@ const ContactPage = () => {
       <SEOHead 
         title="Contact | Travel Trip N Tips"
         description="Contactez l'équipe Travel Trip N Tips"
-        noIndex={true}
+        noindex={true}
       />
       
       {/* Header */}
