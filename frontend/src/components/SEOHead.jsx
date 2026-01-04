@@ -19,7 +19,9 @@ const NOINDEX_PAGES = [
   '/premium',
   '/payment-success',
   '/payment-cancelled',
-  '/conseils-exclusifs'
+  '/conseils-exclusifs',
+  '/contact',
+  '/app/'
 ];
 
 const SEOHead = ({ title, description, keywords, image, type = 'website', noindex = false }) => {
