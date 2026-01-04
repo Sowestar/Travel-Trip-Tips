@@ -16,16 +16,15 @@ const UUID_PATTERN = /^\/blog\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[
 const HEX_ID_PATTERN = /^\/blog\/[0-9a-f]{24}(_[a-z]{2})?$/i;
 
 module.exports = function(app) {
-  // Proxy /blog/{uuid} requests to backend for 301 redirect
-  app.use('/blog', (req, res, next) => {
+  // Custom middleware to intercept /blog/{uuid} requests
+  app.use((req, res, next) => {
     const path = req.path;
-    const fullPath = `/blog${path}`;
     
-    // Check if this is a UUID or hex ID
-    if (UUID_PATTERN.test(fullPath) || HEX_ID_PATTERN.test(fullPath)) {
-      console.log(`🔀 SEO Proxy: Intercepting UUID path ${fullPath}`);
+    // Check if this is a UUID or hex ID blog URL
+    if (UUID_PATTERN.test(path) || HEX_ID_PATTERN.test(path)) {
+      console.log(`🔀 SEO Proxy: Intercepting UUID path ${path}`);
       
-      // Proxy to backend
+      // Proxy to backend - keep the original path
       const proxy = createProxyMiddleware({
         target: 'http://localhost:8001',
         changeOrigin: true,
@@ -35,7 +34,7 @@ module.exports = function(app) {
       return proxy(req, res, next);
     }
     
-    // Not a UUID, let React handle it
+    // Not a UUID blog URL, continue to next middleware
     next();
   });
   
