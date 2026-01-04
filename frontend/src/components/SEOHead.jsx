@@ -50,9 +50,9 @@ const SEOHead = ({ title, description, keywords, image, type = 'website', noinde
       updateMetaTag('name', 'keywords', keywords);
     }
     
-    // Update robots meta tag (noindex for app pages)
+    // Update robots meta tag (noindex for app pages, but allow following links)
     if (shouldNoindex) {
-      updateMetaTag('name', 'robots', 'noindex, nofollow');
+      updateMetaTag('name', 'robots', 'noindex, follow');
     } else {
       updateMetaTag('name', 'robots', 'index, follow, max-image-preview:large');
     }

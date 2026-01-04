@@ -1,11 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import useTheme from '../hooks/useTheme';
 import { useFeedback } from '../contexts/FeedbackContext';
 import './GlobalFooter.css';
 
 const GlobalFooter = () => {
   const { theme } = useTheme();
+  const { t } = useTranslation();
   const { openFeedbackModal } = useFeedback();
   const currentYear = new Date().getFullYear();
 
@@ -16,23 +18,23 @@ const GlobalFooter = () => {
           © {currentYear} Travel Trip N Tips
         </p>
         <nav className="footer-links" aria-label="Site navigation">
-          <Link to="/about">À propos</Link>
+          <Link to="/about">{t('footer.about', 'About')}</Link>
           <span>·</span>
           <button 
             onClick={openFeedbackModal} 
             className="footer-contact-btn"
             data-testid="footer-contact-btn"
           >
-            Contact
+            {t('footer.contact', 'Contact')}
           </button>
           <span>·</span>
-          <Link to="/blog">Blog</Link>
+          <Link to="/blog">{t('footer.blog', 'Blog')}</Link>
           <span>·</span>
-          <Link to="/privacy">Confidentialité</Link>
+          <Link to="/privacy">{t('footer.privacy', 'Privacy')}</Link>
           <span>·</span>
-          <Link to="/terms">CGU</Link>
+          <Link to="/terms">{t('footer.terms', 'Terms')}</Link>
           <span>·</span>
-          <Link to="/legal">Mentions légales</Link>
+          <Link to="/legal">{t('footer.legal', 'Legal')}</Link>
         </nav>
       </div>
     </footer>
