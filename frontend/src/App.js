@@ -4100,6 +4100,12 @@ const ResultsPage = () => {
 
   return (
     <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
+      {/* SEO - noindex for app pages */}
+      <SEOHead 
+        title="Résultats"
+        description="Découvrez les activités personnalisées pour votre voyage"
+        noindex={true}
+      />
       {/* BackButton supprimé - redondant avec barre navigation du bas */}  
       {/* <BackButton onClick={backToProfile} /> */}
       <LanguageSelector />
