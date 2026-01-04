@@ -381,6 +381,14 @@ const translations = {
 
     "share_feedback": "Partager votre avis",
     
+    // === FOOTER TRANSLATIONS ===
+    "footer.about": "À propos",
+    "footer.contact": "Contact",
+    "footer.blog": "Blog",
+    "footer.privacy": "Confidentialité",
+    "footer.terms": "CGU",
+    "footer.legal": "Mentions légales",
+    
     // === SUPPORT & SESSION INFO ===
     "support_info_title": "Support & Informations",
     "session_id_label": "ID de Session",
@@ -888,6 +896,14 @@ const translations = {
     "pwa.installed": "App installed",
 
     "share_feedback": "Share your feedback",
+    
+    // === FOOTER TRANSLATIONS ===
+    "footer.about": "About",
+    "footer.contact": "Contact",
+    "footer.blog": "Blog",
+    "footer.privacy": "Privacy",
+    "footer.terms": "Terms",
+    "footer.legal": "Legal",
     
     // === SUPPORT & SESSION INFO ===
     "support_info_title": "Support & Information",
@@ -1426,6 +1442,14 @@ const translations = {
     "feedback_simple": "Feedback",
     "feedback_form": "Formulario de feedback",
     "share_feedback": "Compartir su opinión",
+    
+    // === FOOTER TRANSLATIONS ===
+    "footer.about": "Acerca de",
+    "footer.contact": "Contacto",
+    "footer.blog": "Blog",
+    "footer.privacy": "Privacidad",
+    "footer.terms": "Términos",
+    "footer.legal": "Legal",
     
     // === CONSENTIMIENTO RGPD (ADSENSE) ===
     "consent.title": "Gestión de cookies y datos personales",
@@ -1992,6 +2016,14 @@ const translations = {
     "pwa.installed": "App installiert",
 
     "share_feedback": "Ihr Feedback teilen",
+    
+    // === FOOTER TRANSLATIONS ===
+    "footer.about": "Über uns",
+    "footer.contact": "Kontakt",
+    "footer.blog": "Blog",
+    "footer.privacy": "Datenschutz",
+    "footer.terms": "AGB",
+    "footer.legal": "Impressum",
     
     // === SUPPORT & SITZUNGSINFORMATIONEN ===
     "support_info_title": "Support & Informationen",
