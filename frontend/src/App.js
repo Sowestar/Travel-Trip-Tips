@@ -3171,6 +3171,12 @@ const ProfilePage = () => {
 
   return (
     <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
+      {/* SEO - noindex for app pages */}
+      <SEOHead 
+        title="Profil"
+        description="Personnalisez votre expérience de voyage"
+        noindex={true}
+      />
       {/* AdMob Mobile Top - Removed */}
       
       {/* BackButton supprimé - redondant avec barre navigation du bas */}
