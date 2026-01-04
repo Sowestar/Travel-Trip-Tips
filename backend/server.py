@@ -8276,6 +8276,69 @@ api_router.include_router(blog_seo_router, prefix="/blog-seo", tags=["blog-seo"]
 api_router.include_router(analytics_router, prefix="/analytics", tags=["analytics"])
 api_router.include_router(blog_analytics_router, prefix="/blog-analytics", tags=["blog-analytics"])
 
+# -----------------------------
+# 🔍 OG Debug Endpoint - MUST be before include_router
+# -----------------------------
+@api_router.get("/debug/og")
+async def debug_og_tags(url: str = ""):
+    """
+    Debug endpoint for OG meta tags.
+    Fetches the given URL as a social bot and extracts meta tags.
+    """
+    import httpx
+    import re
+    from urllib.parse import unquote
+    
+    if not url:
+        return {"error": "Missing 'url' parameter", "usage": "/api/debug/og?url=<encoded_url>"}
+    
+    url = unquote(url)
+    
+    try:
+        async with httpx.AsyncClient(follow_redirects=True, timeout=15.0) as client:
+            response = await client.get(url, headers={
+                'User-Agent': 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
+                'Accept': 'text/html,application/xhtml+xml',
+            })
+            
+            html = response.text
+            
+            def extract_meta(name, prop_type='property'):
+                for pattern in [
+                    rf'<meta\s+{prop_type}="{name}"\s+content="([^"]*)"',
+                    rf'<meta\s+content="([^"]*)"\s+{prop_type}="{name}"',
+                ]:
+                    match = re.search(pattern, html, re.IGNORECASE)
+                    if match:
+                        return match.group(1)
+                return None
+            
+            title_match = re.search(r'<title>([^<]*)</title>', html, re.IGNORECASE)
+            canonical_match = re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]*)"', html, re.IGNORECASE)
+            
+            return {
+                "url_requested": url,
+                "final_url": str(response.url),
+                "status_code": response.status_code,
+                "content_type": response.headers.get('content-type', ''),
+                "meta_tags": {
+                    "title": title_match.group(1) if title_match else None,
+                    "og:title": extract_meta('og:title'),
+                    "og:description": extract_meta('og:description'),
+                    "og:image": extract_meta('og:image'),
+                    "og:image:width": extract_meta('og:image:width'),
+                    "og:image:height": extract_meta('og:image:height'),
+                    "og:url": extract_meta('og:url'),
+                    "og:type": extract_meta('og:type'),
+                    "twitter:card": extract_meta('twitter:card', 'name'),
+                    "twitter:image": extract_meta('twitter:image', 'name'),
+                    "canonical": canonical_match.group(1) if canonical_match else None,
+                },
+                "is_article_page": extract_meta('og:type') == 'article',
+            }
+    except Exception as e:
+        return {"error": str(e), "url_requested": url}
+
 # Include the router in the main app
 app.include_router(api_router)
 
