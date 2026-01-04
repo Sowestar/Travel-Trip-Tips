@@ -16,7 +16,10 @@ const NOINDEX_PAGES = [
   '/generate',
   '/activity/',
   '/share-experience',
-  '/premium'
+  '/premium',
+  '/payment-success',
+  '/payment-cancelled',
+  '/conseils-exclusifs'
 ];
 
 const SEOHead = ({ title, description, keywords, image, type = 'website', noindex = false }) => {
