@@ -20,63 +20,65 @@ Build a sophisticated "Intelligent Image System" to ensure all images in a trave
 ### 3. HTTP 301 Redirects - ASGI Middleware (Completed - Jan 4, 2026)
 - **Server-side-only 301 redirect** via ASGI middleware (`seo_redirect_middleware.py`)
 - Intercepts `/blog/{uuid}` BEFORE any route handler
-- Pattern matched: `^/blog/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(_[a-z]{2})?$`
 - Single redirect chain: `/blog/{uuid}` → 301 → `/blog/{slug}` → 200
-- Headers: `Cache-Control: public, max-age=86400`, `X-Robots-Tag: noindex`, empty body
-- Frontend proxy configured via `setupProxy.js` to route ALL `/blog/*` to backend
 
-### 4. Social Sharing Previews - FIXED (Jan 4, 2026)
-**Problem**: WhatsApp/Facebook showed generic homepage card instead of article preview.
-**Root Cause**: `/blog/{slug}` was served by React SPA (generic index.html), not backend SSR.
+### 4. Social Sharing Previews - PRODUCTION FIX (Jan 4, 2026)
 
-**Solution Implemented**:
-- `setupProxy.js` now routes ALL `/blog/*` to backend (not just UUIDs)
-- Backend serves SSR HTML **directly** at `/blog/{slug}` - NO REDIRECTS
-- Meta tags rendered server-side in initial HTML response
-- Host-aware: works on both production and preview domains
+**Problem**: En production, `/blog/{slug}` retourne le HTML SPA générique (index.html).
+Les bots Telegram/Facebook ne rendent pas JavaScript → ils voient les meta tags homepage.
 
-**Features**:
-- Open Graph tags: og:type, og:site_name, og:title, og:description, og:url, og:image (1200x630), og:locale
-- Twitter Card: summary_large_image with all required tags
-- JSON-LD structured data
-- 404 response (not homepage) for non-existent slugs
-- Debug endpoint: `/api/debug/og?url=<encoded_url>`
+**Solution Backend (Implémentée)**:
+- Route `/blog/{slug}` dans `server.py` retourne du SSR HTML complet
+- Meta tags OG incluent maintenant:
+  - `og:image:secure_url` 
+  - `og:image:type="image/jpeg"` (compatibilité Telegram)
+- Images forcées en JPEG via Cloudinary (`f_jpg`)
 
-## What's Been Implemented
+**Configuration Production Requise** ⚠️:
+- Fichier `nginx.conf.production` créé
+- DOIT être déployé sur le serveur pour router `/blog/*` vers le backend
+- Sans cette config, les requêtes `/blog/*` vont au frontend SPA
 
-### January 4, 2026
-- [x] Fixed social sharing: `/blog/{slug}` now serves SSR directly (no redirect)
-- [x] Updated `setupProxy.js` to route ALL /blog/* to backend
-- [x] Added `/api/debug/og` endpoint for testing social bot fetches
-- [x] Host-aware SSR (works on preview and production domains)
-- [x] 404 response for non-existent articles (not homepage fallback)
+## Fichiers Clés
 
-### Previous Sessions
-- [x] Created `seo_redirect_middleware.py` for UUID 301 redirects
-- [x] Intelligent Image System V5-Final
-- [x] SEO Canonical Domain Fix (non-www)
+### SSR & Social Sharing
+- `/app/backend/server.py` - Route SSR `/blog/{slug}` + debug endpoint
+- `/app/backend/routes/blog_seo.py` - Templates SSR + JPEG images
+- `/app/nginx.conf.production` - Config nginx à déployer
+- `/app/DEPLOY_SSR.md` - Guide de déploiement
 
-## GO/NO-GO Tests Passed
+### Middleware & Redirects
+- `/app/backend/seo_redirect_middleware.py` - ASGI middleware 301
+- `/app/frontend/src/setupProxy.js` - Proxy dev (ne fonctionne pas en prod)
+
+## Tests GO/NO-GO Passés (Preview)
+
 ```
-✅ TEST A: /blog/{slug} → HTTP 200 + text/html (no redirect)
-✅ TEST B: og:type=article, og:title=article title (not homepage)
-✅ TEST C: Social bot (facebookexternalhit) → HTTP 200
-✅ TEST D: og:image → HTTP 200 + image/jpeg
-✅ TEST E: /api/debug/og → returns article meta tags
+✅ /blog/{slug} → HTTP 200 + text/html
+✅ og:type="article" (pas "website")
+✅ og:image:type="image/jpeg"
+✅ og:image → HTTP 200 + Content-Type: image/jpeg
+✅ /api/debug/og → retourne meta tags article
 ```
 
-## Key Files Modified
-- `/app/frontend/src/setupProxy.js` - Routes ALL /blog/* to backend
-- `/app/backend/server.py` - Added direct SSR route + debug endpoint
-- `/app/backend/routes/blog_seo.py` - SSR template with all meta tags
+## Action Requise pour Production
 
-## Prioritized Backlog
+**Pour que les previews fonctionnent sur traveltripntips.com** :
+
+1. Déployer `nginx.conf.production` sur le serveur
+2. La section critique route `/blog/*` vers le backend :
+```nginx
+location ~ ^/blog/(.+)$ {
+    proxy_pass http://backend;
+}
+```
+3. Tester avec : `curl -A "TelegramBot" https://traveltripntips.com/blog/{slug}`
+
+## Backlog
 
 ### P1 - High Priority
-- [ ] Populate Golden Set with validated Cloudinary URLs
+- [ ] **Déployer nginx.conf.production** (bloque les previews Telegram)
+- [ ] Populate Golden Set avec URLs Cloudinary validées
 
 ### P2 - Medium Priority
-- [ ] Refactor `server.py` into smaller modules
-
-### P3 - Low Priority
-- [ ] Add multi-language support for blog articles
+- [ ] Refactoriser `server.py` en modules plus petits
