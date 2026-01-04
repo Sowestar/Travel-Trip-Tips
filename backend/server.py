@@ -563,6 +563,11 @@ analytics_service = GoogleSheetsAnalytics()
 # Create the main app without a prefix
 app = FastAPI()
 
+# 🔒 SEO: Add UUID to Slug 301 Redirect Middleware FIRST
+# This intercepts /blog/{uuid} requests before any other processing
+from seo_redirect_middleware import SEORedirectMiddleware
+app.add_middleware(SEORedirectMiddleware)
+
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
