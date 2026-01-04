@@ -17,19 +17,22 @@ Build a sophisticated "Intelligent Image System" to ensure all images in a trave
 - **Dedicated blog sitemap** at `/api/blog/sitemap-seo.xml`
 - **Canonical URL enforcement** (non-www domain)
 
-### 3. HTTP 301 Redirects (Completed - Jan 4, 2026)
-- **Server-side-only 301 redirect** from UUID URLs to slug URLs
-- New endpoint: `/api/blog/seo-redirect/{uuid}` returns HTTP 301
-- Frontend detects UUID and navigates to server endpoint for proper HTTP redirect
-- Headers: `X-Robots-Tag: noindex`, `Cache-Control: public, max-age=31536000`
+### 3. HTTP 301 Redirects - ASGI Middleware (Completed - Jan 4, 2026)
+- **Server-side-only 301 redirect** via ASGI middleware (`seo_redirect_middleware.py`)
+- Intercepts `/blog/{uuid}` BEFORE any route handler
+- Pattern matched: `^/blog/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(_[a-z]{2})?$`
+- Single redirect chain: `/blog/{uuid}` → 301 → `/blog/{slug}` → 200
+- Headers: `Cache-Control: public, max-age=86400`, `X-Robots-Tag: noindex`, empty body
+- Frontend proxy configured via `setupProxy.js` to route UUID URLs to backend
 
 ## What's Been Implemented
 
 ### January 4, 2026
-- [x] Removed JavaScript-based redirect from `BlogDetailPage.jsx`
-- [x] Created `/api/blog/seo-redirect/{uuid}` endpoint for HTTP 301 redirects
-- [x] Added UUID detection in frontend to trigger server-side redirect
-- [x] Verified 301 redirect works correctly with curl tests
+- [x] Created `seo_redirect_middleware.py` - ASGI middleware for 301 redirects
+- [x] Integrated middleware into FastAPI app before CORS
+- [x] Created `setupProxy.js` for frontend to proxy UUID URLs to backend
+- [x] Removed all JavaScript-based redirects from `BlogDetailPage.jsx`
+- [x] Verified single redirect chain with curl tests
 
 ### Previous Sessions
 - [x] Intelligent Image System V5-Final
@@ -40,16 +43,23 @@ Build a sophisticated "Intelligent Image System" to ensure all images in a trave
 
 ## Technical Architecture
 
+### Middleware Stack
+1. `SEORedirectMiddleware` - Intercepts `/blog/{uuid}` → 301 redirect
+2. `CORSMiddleware` - CORS handling
+3. FastAPI routes
+
 ### Backend Routes
-- `/api/blog/seo-redirect/{uuid}` - Returns HTTP 301 redirect
-- `/api/blog/{article_id}` - Returns JSON with article data
+- `/blog/{uuid}` - Handled by middleware → 301 to slug
+- `/blog/{slug}` - Redirects to SSR endpoint
 - `/api/blog-seo/article/{slug}` - Returns SSR HTML
 - `/api/blog/sitemap-seo.xml` - Blog sitemap
 
 ### Key Files
-- `/app/backend/routes/blog.py` - Blog API with redirect endpoint
+- `/app/backend/seo_redirect_middleware.py` - ASGI middleware for 301 redirects
+- `/app/backend/routes/blog.py` - Blog API
 - `/app/backend/routes/blog_seo.py` - SSR and sitemap
-- `/app/frontend/src/pages/BlogDetailPage.jsx` - Blog article page
+- `/app/frontend/src/setupProxy.js` - Frontend proxy config
+- `/app/frontend/src/pages/BlogDetailPage.jsx` - Blog article page (no JS redirects)
 
 ## Prioritized Backlog
 
@@ -66,5 +76,6 @@ Build a sophisticated "Intelligent Image System" to ensure all images in a trave
 - [ ] Implement article recommendations
 
 ## Testing Status
-- Backend: Tested with curl - 301 redirects working
-- Frontend: Screenshot verification - pages loading correctly
+- Backend middleware: Tested with curl - 301 redirects working
+- Single redirect chain verified: `/blog/{uuid}` → 301 → `/blog/{slug}` → 200
+- No JavaScript redirects in frontend
