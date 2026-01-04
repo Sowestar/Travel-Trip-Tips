@@ -8280,27 +8280,319 @@ api_router.include_router(blog_analytics_router, prefix="/blog-analytics", tags=
 app.include_router(api_router)
 
 # -----------------------------
-# 🔒 SEO: Blog Slug -> SSR HTML Route
-# UUIDs are handled by SEORedirectMiddleware before reaching this point
-# This route serves SSR HTML for slug-based URLs
+# 🔒 SEO: Blog Slug -> DIRECT SSR HTML (No Redirect!)
+# Social crawlers (WhatsApp, Facebook, Twitter) MUST receive
+# SSR HTML directly at /blog/{slug} - NO REDIRECTS
 # -----------------------------
 @app.get("/blog/{slug}")
-async def serve_blog_ssr(slug: str):
+async def serve_blog_ssr_direct(slug: str, request: Request):
     """
-    🔒 SEO Route: Serve SSR HTML for /blog/{slug}
+    🔒 SEO Route: Serve SSR HTML DIRECTLY for /blog/{slug}
     
-    Note: UUID URLs are intercepted by SEORedirectMiddleware and never reach here.
-    This route only handles slug-based URLs and redirects to SSR endpoint.
+    CRITICAL: This returns full HTML with og:* meta tags inline.
+    NO REDIRECTS - social crawlers need 200 + HTML at this exact URL.
+    
+    UUID URLs are intercepted by SEORedirectMiddleware before reaching here.
     """
-    from fastapi.responses import RedirectResponse
+    from fastapi.responses import HTMLResponse
+    from routes.blog_seo import get_article_by_slug_or_id, generate_excerpt, get_og_image_url, escape_for_meta, format_date, format_iso_date, generate_slug
     
-    production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
+    # Get article from database
+    article, found_by = get_article_by_slug_or_id(slug)
     
-    # Redirect to SSR endpoint for full SEO-optimized HTML
-    return RedirectResponse(
-        url=f"{production_domain}/api/blog-seo/article/{slug}",
-        status_code=302  # Temporary redirect (crawlers index the final content)
+    if not article:
+        # Return 404 with noindex - NOT homepage fallback
+        return HTMLResponse(
+            content="""<!DOCTYPE html>
+<html><head>
+<title>Article non trouvé - Travel Trip N Tips</title>
+<meta name="robots" content="noindex, nofollow">
+</head><body>
+<h1>404 - Article non trouvé</h1>
+<p>L'article demandé n'existe pas.</p>
+<a href="/">Retour à l'accueil</a>
+</body></html>""",
+            status_code=404,
+            headers={'X-Robots-Tag': 'noindex, nofollow'}
+        )
+    
+    # If found by ID but has slug, 301 redirect to slug URL
+    article_slug = article.get('slug')
+    if found_by == 'id' and article_slug and article_slug != slug:
+        from fastapi.responses import RedirectResponse
+        # Determine host for redirect
+        host = request.headers.get('host', '')
+        if 'preview.emergentagent.com' in host:
+            redirect_base = f"https://{host}"
+        else:
+            redirect_base = 'https://traveltripntips.com'
+        return RedirectResponse(
+            url=f"{redirect_base}/blog/{article_slug}",
+            status_code=301
+        )
+    
+    # Determine canonical and current domain based on Host header
+    host = request.headers.get('host', '')
+    if 'preview.emergentagent.com' in host:
+        current_domain = f"https://{host}"
+    else:
+        current_domain = 'https://traveltripntips.com'
+    
+    # Canonical is always production
+    canonical_domain = 'https://traveltripntips.com'
+    
+    # Extract article data
+    raw_title = article.get('title', 'Article')
+    title = escape_for_meta(raw_title)
+    content = article.get('content', '')
+    author_name = escape_for_meta(article.get('author_name', 'TTT Community'))
+    category = escape_for_meta(article.get('category', 'voyage'))
+    destination = escape_for_meta(article.get('destination', ''))
+    created_at = article.get('created_at')
+    updated_at = article.get('updated_at', created_at)
+    language = article.get('language', 'fr')
+    
+    # Get images
+    images = article.get('image_urls', []) or article.get('images', [])
+    
+    # Generate excerpt
+    existing_excerpt = article.get('excerpt') or article.get('meta_description')
+    excerpt = generate_excerpt(content, existing_excerpt, max_length=180)
+    excerpt_escaped = escape_for_meta(excerpt)
+    
+    # Get OG image with dimensions
+    og_image_url, og_image_width, og_image_height = get_og_image_url(images, raw_title)
+    
+    # URLs
+    canonical_slug = article_slug or slug
+    canonical_url = f"{canonical_domain}/blog/{canonical_slug}"
+    current_url = f"{current_domain}/blog/{canonical_slug}"
+    
+    # Format dates
+    display_date = format_date(created_at)
+    iso_date = format_iso_date(created_at)
+    iso_modified = format_iso_date(updated_at)
+    
+    # Locale
+    locale_map = {'fr': 'fr_FR', 'en': 'en_US', 'es': 'es_ES', 'de': 'de_DE'}
+    og_locale = locale_map.get(language, 'fr_FR')
+    
+    seo_title = f"{title} – Travel Trip N Tips"
+    
+    # Build full SSR HTML with all meta tags
+    html = f"""<!DOCTYPE html>
+<html lang="{language}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- PRIMARY SEO TAGS -->
+    <title>{seo_title}</title>
+    <meta name="description" content="{excerpt_escaped}">
+    <meta name="author" content="{author_name}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{canonical_url}">
+    
+    <!-- OPEN GRAPH (Facebook, WhatsApp, LinkedIn, iMessage) -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Travel Trip N Tips">
+    <meta property="og:title" content="{title}">
+    <meta property="og:description" content="{excerpt_escaped}">
+    <meta property="og:url" content="{canonical_url}">
+    <meta property="og:image" content="{og_image_url}">
+    <meta property="og:image:width" content="{og_image_width}">
+    <meta property="og:image:height" content="{og_image_height}">
+    <meta property="og:image:alt" content="{title}">
+    <meta property="og:locale" content="{og_locale}">
+    <meta property="article:published_time" content="{iso_date}T00:00:00Z">
+    <meta property="article:modified_time" content="{iso_modified}T00:00:00Z">
+    <meta property="article:author" content="{author_name}">
+    <meta property="article:section" content="{category}">
+    
+    <!-- TWITTER CARD -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{title}">
+    <meta name="twitter:description" content="{excerpt_escaped}">
+    <meta name="twitter:image" content="{og_image_url}">
+    <meta name="twitter:image:alt" content="{title}">
+    
+    <!-- FAVICON -->
+    <link rel="icon" href="{canonical_domain}/favicon.ico">
+    <link rel="apple-touch-icon" href="{canonical_domain}/logo192.png">
+    
+    <!-- JSON-LD STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {{
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "{title}",
+        "description": "{excerpt_escaped}",
+        "image": {{
+            "@type": "ImageObject",
+            "url": "{og_image_url}",
+            "width": {og_image_width},
+            "height": {og_image_height}
+        }},
+        "author": {{"@type": "Person", "name": "{author_name}"}},
+        "publisher": {{
+            "@type": "Organization",
+            "name": "Travel Trip N Tips",
+            "logo": {{"@type": "ImageObject", "url": "{canonical_domain}/logo-ttt.png"}}
+        }},
+        "datePublished": "{iso_date}",
+        "dateModified": "{iso_modified}",
+        "mainEntityOfPage": {{"@type": "WebPage", "@id": "{canonical_url}"}},
+        "inLanguage": "{language}"
+    }}
+    </script>
+    
+    <style>
+        * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+        body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; line-height: 1.7; color: #1a1a2e; background: #f8f9fa; }}
+        .header {{ background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; text-align: center; }}
+        .header a {{ color: white; text-decoration: none; font-weight: 700; font-size: 1.5rem; }}
+        .container {{ max-width: 800px; margin: 0 auto; padding: 20px; }}
+        article {{ background: white; border-radius: 12px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-top: -60px; position: relative; }}
+        .hero-image {{ width: 100%; height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 24px; }}
+        h1 {{ font-size: 2rem; margin-bottom: 16px; color: #1a1a2e; }}
+        .meta {{ display: flex; flex-wrap: wrap; gap: 16px; color: #666; font-size: 0.9rem; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #eee; }}
+        .category {{ background: #667eea; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; }}
+        .content {{ font-size: 1.1rem; }}
+        .content p {{ margin-bottom: 1.5em; }}
+        .content h2 {{ font-size: 1.5rem; margin: 2em 0 1em; }}
+        .content img {{ max-width: 100%; height: auto; border-radius: 8px; margin: 1em 0; }}
+        .footer {{ text-align: center; padding: 40px 20px; color: #666; font-size: 0.9rem; }}
+        .footer a {{ color: #667eea; text-decoration: none; }}
+        .back-link {{ display: inline-block; margin-top: 30px; padding: 12px 24px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; }}
+        @media (max-width: 600px) {{ article {{ padding: 24px; margin-top: -40px; }} h1 {{ font-size: 1.5rem; }} }}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="{canonical_domain}/">Travel Trip N Tips</a>
+    </header>
+    <div class="container">
+        <article>
+            <img src="{og_image_url}" alt="{title}" class="hero-image" loading="eager">
+            <h1>{raw_title}</h1>
+            <div class="meta">
+                <span class="category">{category}</span>
+                <span>📍 {destination}</span>
+                <span>✍️ {author_name}</span>
+                <span>📅 {display_date}</span>
+            </div>
+            <div class="content">{content}</div>
+            <a href="{canonical_domain}/blog" class="back-link">← Retour au blog</a>
+        </article>
+    </div>
+    <footer class="footer">
+        <p>© 2025 <a href="{canonical_domain}/">Travel Trip N Tips</a></p>
+    </footer>
+</body>
+</html>"""
+    
+    return HTMLResponse(
+        content=html,
+        status_code=200,
+        headers={
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+            'X-Robots-Tag': 'index, follow',
+            'Vary': 'Accept-Encoding, User-Agent'
+        }
     )
+
+
+# -----------------------------
+# 🔍 OG Debug Endpoint
+# Fetches a URL as a social bot and returns extracted meta tags
+# -----------------------------
+@api_router.get("/debug/og")
+async def debug_og_tags(url: str = ""):
+    """
+    Debug endpoint for OG meta tags.
+    Fetches the given URL as a social bot and extracts meta tags.
+    
+    Usage: /api/debug/og?url=https://example.com/blog/some-article
+    """
+    import httpx
+    import re
+    from urllib.parse import unquote
+    
+    if not url:
+        return {
+            "error": "Missing 'url' parameter",
+            "usage": "/api/debug/og?url=<encoded_url>"
+        }
+    
+    url = unquote(url)
+    
+    try:
+        async with httpx.AsyncClient(follow_redirects=True, timeout=10.0) as client:
+            response = await client.get(
+                url,
+                headers={
+                    'User-Agent': 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
+                    'Accept': 'text/html,application/xhtml+xml',
+                }
+            )
+            
+            html = response.text
+            
+            # Extract meta tags
+            def extract_meta(name, prop_type='property'):
+                # Try property="name" content="value"
+                pattern1 = rf'<meta\s+{prop_type}="{name}"\s+content="([^"]*)"'
+                match = re.search(pattern1, html, re.IGNORECASE)
+                if match:
+                    return match.group(1)
+                # Try content="value" property="name"
+                pattern2 = rf'<meta\s+content="([^"]*)"\s+{prop_type}="{name}"'
+                match = re.search(pattern2, html, re.IGNORECASE)
+                if match:
+                    return match.group(1)
+                return None
+            
+            # Extract title
+            title_match = re.search(r'<title>([^<]*)</title>', html, re.IGNORECASE)
+            page_title = title_match.group(1) if title_match else None
+            
+            # Extract canonical
+            canonical_match = re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]*)"', html, re.IGNORECASE)
+            if not canonical_match:
+                canonical_match = re.search(r'<link[^>]*href="([^"]*)"[^>]*rel="canonical"', html, re.IGNORECASE)
+            canonical = canonical_match.group(1) if canonical_match else None
+            
+            return {
+                "url_requested": url,
+                "final_url": str(response.url),
+                "status_code": response.status_code,
+                "content_type": response.headers.get('content-type', ''),
+                "meta_tags": {
+                    "title": page_title,
+                    "og:title": extract_meta('og:title'),
+                    "og:description": extract_meta('og:description'),
+                    "og:image": extract_meta('og:image'),
+                    "og:image:width": extract_meta('og:image:width'),
+                    "og:image:height": extract_meta('og:image:height'),
+                    "og:url": extract_meta('og:url'),
+                    "og:type": extract_meta('og:type'),
+                    "og:site_name": extract_meta('og:site_name'),
+                    "twitter:card": extract_meta('twitter:card', 'name'),
+                    "twitter:title": extract_meta('twitter:title', 'name'),
+                    "twitter:description": extract_meta('twitter:description', 'name'),
+                    "twitter:image": extract_meta('twitter:image', 'name'),
+                    "canonical": canonical,
+                },
+                "is_article_page": extract_meta('og:type') == 'article',
+                "has_valid_og_image": bool(extract_meta('og:image') and extract_meta('og:image').startswith('http')),
+            }
+            
+    except Exception as e:
+        return {
+            "error": str(e),
+            "url_requested": url
+        }
 
 
 @api_router.post("/blog/auto-generate-weekly")
