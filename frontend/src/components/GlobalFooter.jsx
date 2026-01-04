@@ -11,14 +11,20 @@ const GlobalFooter = () => {
     <footer className={`global-footer ${theme}`}>
       <div className="footer-content">
         <p className="footer-copyright">
-          © {currentYear} TravelTripNTips
+          © {currentYear} Travel Trip N Tips
         </p>
-        <nav className="footer-links" aria-label="Legal navigation">
+        <nav className="footer-links" aria-label="Site navigation">
+          <Link to="/about">À propos</Link>
+          <span>·</span>
+          <Link to="/contact">Contact</Link>
+          <span>·</span>
+          <Link to="/blog">Blog</Link>
+          <span>·</span>
+          <Link to="/privacy">Confidentialité</Link>
+          <span>·</span>
+          <Link to="/terms">CGU</Link>
+          <span>·</span>
           <Link to="/legal">Mentions légales</Link>
-          <span>·</span>
-          <Link to="/terms">Conditions d'utilisation</Link>
-          <span>·</span>
-          <Link to="/privacy">Politique de confidentialité</Link>
         </nav>
       </div>
     </footer>
