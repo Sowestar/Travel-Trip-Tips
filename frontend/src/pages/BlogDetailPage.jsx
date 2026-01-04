@@ -153,8 +153,19 @@ const BlogDetailPage = () => {
     });
   };
 
-  // Get canonical share URL (always use slug-based URL)
+  // Get share URL for social media
+  // WORKAROUND: Use SSR endpoint until Emergent enables /blog/* -> backend routing
+  // This ensures social bots (Telegram, Facebook, WhatsApp) see proper OG meta tags
+  // TODO: Revert to /blog/{slug} once production routing is fixed
   const getShareUrl = () => {
+    const baseUrl = 'https://traveltripntips.com';
+    const slug = article?.slug || articleId;
+    // Use SSR API endpoint for social sharing (returns full HTML with OG tags)
+    return `${baseUrl}/api/blog-seo/article/${slug}`;
+  };
+  
+  // Canonical URL for SEO (always use clean /blog/{slug} format)
+  const getCanonicalUrl = () => {
     if (article?.canonical_url) return article.canonical_url;
     const baseUrl = 'https://traveltripntips.com';
     return `${baseUrl}/blog/${article?.slug || articleId}`;
