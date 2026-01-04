@@ -5442,6 +5442,8 @@ function App() {
           
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/results" element={<ResultsPage />} />
             <Route path="/conseils-exclusifs" element={<ConseilsExclusifsPage />} />
