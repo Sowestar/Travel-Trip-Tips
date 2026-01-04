@@ -219,7 +219,7 @@ const BlogDetailPage = () => {
             inLanguage: article.language || i18n.language,
             datePublished: article.created_at,
             dateModified: article.updated_at || article.created_at,
-            mainEntityOfPage: getShareUrl(),
+            mainEntityOfPage: getCanonicalUrl(),
             image: (article.images && article.images.length > 0) ? article.images : (article.image_url ? [article.image_url] : undefined),
             author: { '@type': 'Person', name: article.author_name || 'TTT Community' },
             publisher: { '@type': 'Organization', name: 'Travel Trip N Tips', logo: { '@type': 'ImageObject', url: 'https://traveltripntips.com/logo-ttt.png' } },
