@@ -32,6 +32,9 @@ const SEOHead = ({ title, description, keywords, image, type = 'website', noinde
   // Auto-detect noindex for app pages
   const shouldNoindex = noindex || NOINDEX_PAGES.some(page => location.pathname.startsWith(page));
   
+  // Debug log
+  console.log('SEOHead:', { path: location.pathname, noindex, shouldNoindex, NOINDEX_PAGES });
+  
   useEffect(() => {
     // Update document title
     if (title) {
