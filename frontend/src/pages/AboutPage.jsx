@@ -2,12 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Users, Globe, Heart, MapPin, Mail, ArrowLeft } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { useFeedback } from '../contexts/FeedbackContext';
 
 /**
  * AboutPage - Company and editorial mission page
- * Required for AdSense compliance
+ * Required for AdSense compliance - INDEXABLE
  */
 const AboutPage = () => {
+  const { openFeedbackModal } = useFeedback();
+
   return (
     <div className="min-h-screen bg-gray-50">
       <SEOHead 
@@ -152,19 +155,20 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* Contact CTA */}
+        {/* Contact CTA - Opens Feedback Modal */}
         <section className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-8 rounded-2xl text-center">
           <h2 className="text-2xl font-bold mb-4">Une question ? Un partenariat ?</h2>
           <p className="mb-6 text-blue-100">
             Nous serions ravis d'échanger avec vous. N'hésitez pas à nous contacter.
           </p>
-          <Link 
-            to="/contact" 
+          <button 
+            onClick={openFeedbackModal}
             className="inline-flex items-center gap-2 bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+            data-testid="about-contact-btn"
           >
             <Mail className="h-5 w-5" />
             Nous contacter
-          </Link>
+          </button>
         </section>
 
       </main>
@@ -174,7 +178,7 @@ const AboutPage = () => {
         <div className="max-w-4xl mx-auto px-4 flex flex-wrap justify-center gap-6 text-sm text-gray-600">
           <Link to="/" className="hover:text-blue-600">Accueil</Link>
           <Link to="/blog" className="hover:text-blue-600">Blog</Link>
-          <Link to="/contact" className="hover:text-blue-600">Contact</Link>
+          <button onClick={openFeedbackModal} className="hover:text-blue-600">Contact</button>
           <Link to="/privacy" className="hover:text-blue-600">Confidentialité</Link>
           <Link to="/terms" className="hover:text-blue-600">CGU</Link>
         </div>
