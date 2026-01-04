@@ -8277,6 +8277,44 @@ api_router.include_router(analytics_router, prefix="/analytics", tags=["analytic
 api_router.include_router(blog_analytics_router, prefix="/blog-analytics", tags=["blog-analytics"])
 
 # -----------------------------
+# 📧 Contact Form Endpoint
+# -----------------------------
+from pydantic import BaseModel, EmailStr
+from typing import Optional
+
+class ContactFormRequest(BaseModel):
+    name: str
+    email: str
+    subject: Optional[str] = ""
+    message: str
+
+@api_router.post("/contact")
+async def submit_contact_form(form: ContactFormRequest):
+    """
+    Contact form submission endpoint.
+    Stores contact requests in database for review.
+    """
+    try:
+        contact_data = {
+            "name": form.name,
+            "email": form.email,
+            "subject": form.subject or "Contact Form",
+            "message": form.message,
+            "created_at": datetime.now(timezone.utc),
+            "status": "new"
+        }
+        
+        # Store in database
+        db.contact_requests.insert_one(contact_data)
+        
+        logging.info(f"📧 Contact form received from {form.email}")
+        
+        return {"success": True, "message": "Contact form submitted successfully"}
+    except Exception as e:
+        logging.error(f"Error processing contact form: {e}")
+        raise HTTPException(status_code=500, detail="Error submitting contact form")
+
+# -----------------------------
 # 🔍 OG Debug Endpoint - MUST be before include_router
 # -----------------------------
 @api_router.get("/debug/og")
