@@ -193,6 +193,7 @@ def get_og_image_url(images: list, title: str = '') -> Tuple[str, int, int]:
     - Must be publicly accessible
     - Ideal: 1200x630 (1.91:1 ratio)
     - Minimum: 600x315
+    - MUST be JPEG format for Telegram compatibility (no webp)
     """
     # Default fallback
     default_url = DEFAULT_OG_IMAGE
@@ -209,30 +210,28 @@ def get_og_image_url(images: list, title: str = '') -> Tuple[str, int, int]:
         image_url = f"{PRODUCTION_DOMAIN}{image_url}" if image_url.startswith('/') else f"{PRODUCTION_DOMAIN}/{image_url}"
     
     # If it's a Cloudinary URL, apply OG-optimized transformation
+    # IMPORTANT: Use f_jpg (not f_auto) for Telegram compatibility
     if 'cloudinary.com' in image_url or 'res.cloudinary.com' in image_url:
-        # Transform to 1200x630 with smart crop
-        # Pattern: /upload/... -> /upload/c_fill,w_1200,h_630,g_auto/...
         if '/upload/' in image_url:
+            # Remove any existing transformations first
+            image_url = re.sub(r'/upload/[^/]+/', '/upload/', image_url)
+            # Add Telegram-compatible transformation: JPEG format, 1200x630, good quality
             image_url = re.sub(
                 r'/upload/',
-                '/upload/c_fill,w_1200,h_630,g_auto,f_auto,q_auto/',
+                '/upload/c_fill,w_1200,h_630,g_auto,f_jpg,q_auto:good/',
                 image_url
             )
         return (image_url, 1200, 630)
     
-    # If it's an Unsplash URL, add size parameters
+    # If it's an Unsplash URL, add size parameters and force JPEG
     if 'unsplash.com' in image_url or 'images.unsplash.com' in image_url:
-        # Add width parameter if not present
-        if '?' in image_url:
-            if 'w=' not in image_url:
-                image_url += '&w=1200'
-        else:
-            image_url += '?w=1200'
+        # Remove existing params and add optimized ones
+        base_url = image_url.split('?')[0]
+        image_url = f"{base_url}?w=1200&h=630&fit=crop&fm=jpg&q=80"
         return (image_url, 1200, 630)
     
     # If it's a Pexels URL, use their resize API
     if 'pexels.com' in image_url:
-        # Pexels auto-resizes, assume standard dimensions
         return (image_url, 1200, 630)
     
     # For other URLs, return as-is with assumed dimensions
