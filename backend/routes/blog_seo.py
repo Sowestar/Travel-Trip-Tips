@@ -1,23 +1,24 @@
 """
 🔍 BLOG SEO ROUTES - Server-Side Rendered Blog Articles
 
-This module provides:
-1. SEO-friendly slug URLs for blog articles
-2. Server-Side Rendered HTML for crawlers
-3. 301 redirects from UUID to slugs
-4. Proper meta tags for SEO and social sharing
-5. Sitemap generation with canonical URLs
+SOCIAL SHARING REQUIREMENTS:
+- All meta tags rendered server-side (no JS injection)
+- Open Graph tags for Facebook/WhatsApp/LinkedIn/iMessage
+- Twitter Card tags for Twitter/X
+- og:image must be absolute URL, accessible, 1200x630 preferred
+- Single instance of each meta tag (no duplicates)
 """
 
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
-from typing import Optional
+from typing import Optional, Tuple
 from datetime import datetime, timezone
 import re
 import os
 from pymongo import MongoClient
 from dotenv import load_dotenv
 from html import escape
+import urllib.parse
 
 load_dotenv()
 router = APIRouter()
@@ -32,28 +33,29 @@ blog_posts = db['blog_posts']
 # Production domain (canonical, no www)
 PRODUCTION_DOMAIN = 'https://traveltripntips.com'
 
+# Default OG image (must be 1200x630, publicly accessible)
+DEFAULT_OG_IMAGE = f"{PRODUCTION_DOMAIN}/og-default-blog.jpg"
+
+# Cloudinary cloud name for image transforms
+CLOUDINARY_CLOUD = os.getenv('CLOUDINARY_CLOUD_NAME', 'dtzdckq9h')
+
+
 # -----------------------------
 # Utility Functions
 # -----------------------------
 
 def is_uuid(s: str) -> bool:
-    """Check if string looks like a UUID (contains only hex chars and dashes, 32+ chars)"""
-    import re
-    # UUID pattern: 8-4-4-4-12 hex chars
+    """Check if string looks like a UUID"""
     uuid_pattern = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', re.IGNORECASE)
-    # Also match simple hex IDs (32+ chars without dashes)
     hex_pattern = re.compile(r'^[0-9a-f]{24,}$', re.IGNORECASE)
     return bool(uuid_pattern.match(s) or hex_pattern.match(s))
 
+
 def generate_slug(title: str, article_id: str) -> str:
-    """
-    Generate SEO-friendly slug from title
-    Example: "Guide Voyage Paris 2024" -> "guide-voyage-paris-2024"
-    """
+    """Generate SEO-friendly slug from title"""
     if not title:
         return article_id
     
-    # Normalize: lowercase, remove accents, replace spaces
     slug = title.lower()
     
     # Remove accents
@@ -68,13 +70,8 @@ def generate_slug(title: str, article_id: str) -> str:
     for accent, replacement in accent_map.items():
         slug = slug.replace(accent, replacement)
     
-    # Replace special chars with hyphens
-    slug = re.sub(r'[^a-z0-9]+', '-', slug)
+    slug = re.sub(r'[^a-z0-9]+', '-', slug).strip('-')
     
-    # Remove leading/trailing hyphens
-    slug = slug.strip('-')
-    
-    # Limit length
     if len(slug) > 60:
         slug = slug[:60].rsplit('-', 1)[0]
     
@@ -82,15 +79,11 @@ def generate_slug(title: str, article_id: str) -> str:
 
 
 def get_article_by_slug_or_id(identifier: str):
-    """
-    Find article by slug (preferred) or by UUID (legacy)
-    """
-    # Try by slug first
+    """Find article by slug (preferred) or by UUID (legacy)"""
     article = blog_posts.find_one({'slug': identifier, 'status': 'published'})
     if article:
         return article, 'slug'
     
-    # Try by ID
     article = blog_posts.find_one({'id': identifier, 'status': 'published'})
     if article:
         return article, 'id'
@@ -120,16 +113,150 @@ def format_iso_date(dt) -> str:
     return datetime.now().strftime('%Y-%m-%d')
 
 
-def clean_html_for_description(content: str, max_length: int = 160) -> str:
-    """Strip HTML tags and create clean description"""
-    # Remove HTML tags
-    clean = re.sub(r'<[^>]+>', '', content)
-    # Remove extra whitespace
+def generate_excerpt(content: str, existing_excerpt: Optional[str] = None, max_length: int = 180) -> str:
+    """
+    Generate clean excerpt for social sharing.
+    
+    Rules:
+    1. Use existing excerpt if available
+    2. Strip all HTML tags
+    3. Collapse whitespace/newlines
+    4. Avoid boilerplate phrases
+    5. Return 160-200 characters ending at word boundary
+    """
+    # Use existing excerpt if available and clean
+    if existing_excerpt and len(existing_excerpt.strip()) > 50:
+        excerpt = existing_excerpt.strip()
+        if len(excerpt) <= max_length:
+            return excerpt
+        # Truncate at word boundary
+        excerpt = excerpt[:max_length]
+        if ' ' in excerpt:
+            excerpt = excerpt.rsplit(' ', 1)[0]
+        return excerpt + '...'
+    
+    if not content:
+        return "Découvrez cet article sur Travel Trip N Tips."
+    
+    # Strip HTML tags
+    clean = re.sub(r'<[^>]+>', ' ', content)
+    
+    # Decode HTML entities
+    clean = clean.replace('&nbsp;', ' ')
+    clean = clean.replace('&amp;', '&')
+    clean = clean.replace('&lt;', '<')
+    clean = clean.replace('&gt;', '>')
+    clean = clean.replace('&quot;', '"')
+    clean = clean.replace('&#39;', "'")
+    
+    # Collapse whitespace
     clean = ' '.join(clean.split())
-    # Truncate
-    if len(clean) > max_length:
-        clean = clean[:max_length-3] + '...'
-    return clean
+    
+    # Remove boilerplate phrases
+    boilerplate_patterns = [
+        r'^Travel Trip N Tips[:\s]*',
+        r'^TTT[:\s]*',
+        r'^Bienvenue[:\s]*',
+        r'^Dans cet article[,:\s]*',
+        r'^Introduction[:\s]*',
+    ]
+    for pattern in boilerplate_patterns:
+        clean = re.sub(pattern, '', clean, flags=re.IGNORECASE)
+    
+    clean = clean.strip()
+    
+    if not clean:
+        return "Découvrez cet article sur Travel Trip N Tips."
+    
+    # Truncate to max_length at word boundary
+    if len(clean) <= max_length:
+        return clean
+    
+    excerpt = clean[:max_length]
+    if ' ' in excerpt:
+        excerpt = excerpt.rsplit(' ', 1)[0]
+    
+    # Remove trailing punctuation before adding ellipsis
+    excerpt = excerpt.rstrip('.,;:!?-')
+    
+    return excerpt + '...'
+
+
+def get_og_image_url(images: list, title: str = '') -> Tuple[str, int, int]:
+    """
+    Get optimized OG image URL with dimensions.
+    
+    Returns: (image_url, width, height)
+    
+    Requirements:
+    - Must be absolute URL (https://...)
+    - Must be publicly accessible
+    - Ideal: 1200x630 (1.91:1 ratio)
+    - Minimum: 600x315
+    """
+    # Default fallback
+    default_url = DEFAULT_OG_IMAGE
+    default_width = 1200
+    default_height = 630
+    
+    if not images or len(images) == 0:
+        return (default_url, default_width, default_height)
+    
+    image_url = images[0]
+    
+    # Ensure absolute URL
+    if not image_url.startswith('http'):
+        image_url = f"{PRODUCTION_DOMAIN}{image_url}" if image_url.startswith('/') else f"{PRODUCTION_DOMAIN}/{image_url}"
+    
+    # If it's a Cloudinary URL, apply OG-optimized transformation
+    if 'cloudinary.com' in image_url or 'res.cloudinary.com' in image_url:
+        # Transform to 1200x630 with smart crop
+        # Pattern: /upload/... -> /upload/c_fill,w_1200,h_630,g_auto/...
+        if '/upload/' in image_url:
+            image_url = re.sub(
+                r'/upload/',
+                '/upload/c_fill,w_1200,h_630,g_auto,f_auto,q_auto/',
+                image_url
+            )
+        return (image_url, 1200, 630)
+    
+    # If it's an Unsplash URL, add size parameters
+    if 'unsplash.com' in image_url or 'images.unsplash.com' in image_url:
+        # Add width parameter if not present
+        if '?' in image_url:
+            if 'w=' not in image_url:
+                image_url += '&w=1200'
+        else:
+            image_url += '?w=1200'
+        return (image_url, 1200, 630)
+    
+    # If it's a Pexels URL, use their resize API
+    if 'pexels.com' in image_url:
+        # Pexels auto-resizes, assume standard dimensions
+        return (image_url, 1200, 630)
+    
+    # For other URLs, return as-is with assumed dimensions
+    return (image_url, 1200, 630)
+
+
+def escape_for_meta(text: str) -> str:
+    """
+    Escape text for use in HTML meta tag attributes.
+    More aggressive than html.escape() to handle edge cases.
+    """
+    if not text:
+        return ''
+    
+    # Basic HTML escape
+    text = escape(text)
+    
+    # Remove any remaining newlines/tabs
+    text = ' '.join(text.split())
+    
+    # Escape quotes for attribute safety
+    text = text.replace('"', '&quot;')
+    
+    return text
 
 
 # -----------------------------
@@ -139,8 +266,15 @@ def clean_html_for_description(content: str, max_length: int = 160) -> str:
 @router.get('/article/{slug}')
 async def ssr_blog_article(slug: str, request: Request):
     """
-    Server-Side Rendered blog article page
-    Returns full HTML with all SEO metadata
+    Server-Side Rendered blog article page.
+    
+    Returns full HTML with:
+    - All Open Graph meta tags
+    - All Twitter Card meta tags
+    - Canonical URL
+    - JSON-LD structured data
+    
+    NO client-side injection - all tags in initial HTML response.
     """
     article, found_by = get_article_by_slug_or_id(slug)
     
@@ -156,19 +290,26 @@ async def ssr_blog_article(slug: str, request: Request):
         )
     
     # Extract article data
-    title = escape(article.get('title', 'Article'))
+    raw_title = article.get('title', 'Article')
+    title = escape_for_meta(raw_title)
     content = article.get('content', '')
-    author_name = escape(article.get('author_name', 'TTT Community'))
-    category = escape(article.get('category', 'voyage'))
-    destination = escape(article.get('destination', ''))
+    author_name = escape_for_meta(article.get('author_name', 'TTT Community'))
+    category = escape_for_meta(article.get('category', 'voyage'))
+    destination = escape_for_meta(article.get('destination', ''))
     created_at = article.get('created_at')
     updated_at = article.get('updated_at', created_at)
-    images = article.get('image_urls', []) or article.get('images', [])
-    main_image = images[0] if images else f"{PRODUCTION_DOMAIN}/og-image.jpg"
-    meta_description = article.get('meta_description', '')
+    language = article.get('language', 'fr')
     
-    if not meta_description:
-        meta_description = clean_html_for_description(content)
+    # Get images
+    images = article.get('image_urls', []) or article.get('images', [])
+    
+    # Generate excerpt (for og:description, twitter:description, meta description)
+    existing_excerpt = article.get('excerpt') or article.get('meta_description')
+    excerpt = generate_excerpt(content, existing_excerpt, max_length=180)
+    excerpt_escaped = escape_for_meta(excerpt)
+    
+    # Get OG image with dimensions
+    og_image_url, og_image_width, og_image_height = get_og_image_url(images, raw_title)
     
     # Build canonical URL
     canonical_slug = article_slug or slug
@@ -179,53 +320,67 @@ async def ssr_blog_article(slug: str, request: Request):
     iso_date = format_iso_date(created_at)
     iso_modified = format_iso_date(updated_at)
     
-    # Build HTML with full SEO
+    # Locale mapping
+    locale_map = {'fr': 'fr_FR', 'en': 'en_US', 'es': 'es_ES', 'de': 'de_DE', 'it': 'it_IT'}
+    og_locale = locale_map.get(language, 'fr_FR')
+    
+    # SEO title (with site name)
+    seo_title = f"{title} – Travel Trip N Tips"
+    
+    # Build HTML with ALL social sharing meta tags
     html = f"""<!DOCTYPE html>
-<html lang="{article.get('language', 'fr')}">
+<html lang="{language}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- Primary Meta Tags -->
-    <title>{title} | Travel Trip N Tips</title>
-    <meta name="title" content="{title} | Travel Trip N Tips">
-    <meta name="description" content="{escape(meta_description)}">
+    <!-- ====== PRIMARY SEO TAGS ====== -->
+    <title>{seo_title}</title>
+    <meta name="description" content="{excerpt_escaped}">
     <meta name="author" content="{author_name}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="{canonical_url}">
     
-    <!-- Open Graph / Facebook -->
+    <!-- ====== OPEN GRAPH (Facebook, WhatsApp, LinkedIn, iMessage) ====== -->
     <meta property="og:type" content="article">
-    <meta property="og:url" content="{canonical_url}">
-    <meta property="og:title" content="{title}">
-    <meta property="og:description" content="{escape(meta_description)}">
-    <meta property="og:image" content="{main_image}">
     <meta property="og:site_name" content="Travel Trip N Tips">
-    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="{title}">
+    <meta property="og:description" content="{excerpt_escaped}">
+    <meta property="og:url" content="{canonical_url}">
+    <meta property="og:image" content="{og_image_url}">
+    <meta property="og:image:width" content="{og_image_width}">
+    <meta property="og:image:height" content="{og_image_height}">
+    <meta property="og:image:alt" content="{title}">
+    <meta property="og:locale" content="{og_locale}">
     <meta property="article:published_time" content="{iso_date}T00:00:00Z">
     <meta property="article:modified_time" content="{iso_modified}T00:00:00Z">
     <meta property="article:author" content="{author_name}">
     <meta property="article:section" content="{category}">
     
-    <!-- Twitter -->
+    <!-- ====== TWITTER CARD ====== -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="{canonical_url}">
     <meta name="twitter:title" content="{title}">
-    <meta name="twitter:description" content="{escape(meta_description)}">
-    <meta name="twitter:image" content="{main_image}">
+    <meta name="twitter:description" content="{excerpt_escaped}">
+    <meta name="twitter:image" content="{og_image_url}">
+    <meta name="twitter:image:alt" content="{title}">
     
-    <!-- Favicon -->
+    <!-- ====== FAVICON ====== -->
     <link rel="icon" href="{PRODUCTION_DOMAIN}/favicon.ico">
     <link rel="apple-touch-icon" href="{PRODUCTION_DOMAIN}/logo192.png">
     
-    <!-- JSON-LD Structured Data -->
+    <!-- ====== JSON-LD STRUCTURED DATA ====== -->
     <script type="application/ld+json">
     {{
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "{title}",
-        "description": "{escape(meta_description)}",
-        "image": "{main_image}",
+        "description": "{excerpt_escaped}",
+        "image": {{
+            "@type": "ImageObject",
+            "url": "{og_image_url}",
+            "width": {og_image_width},
+            "height": {og_image_height}
+        }},
         "author": {{
             "@type": "Person",
             "name": "{author_name}"
@@ -243,7 +398,8 @@ async def ssr_blog_article(slug: str, request: Request):
         "mainEntityOfPage": {{
             "@type": "WebPage",
             "@id": "{canonical_url}"
-        }}
+        }},
+        "inLanguage": "{language}"
     }}
     </script>
     
@@ -380,9 +536,9 @@ async def ssr_blog_article(slug: str, request: Request):
     
     <div class="container">
         <article>
-            {"<img src='" + main_image + "' alt='" + title + "' class='hero-image'>" if images else ""}
+            <img src="{og_image_url}" alt="{title}" class="hero-image" loading="eager">
             
-            <h1>{title}</h1>
+            <h1>{raw_title}</h1>
             
             <div class="meta">
                 <span class="category">{category}</span>
@@ -406,9 +562,11 @@ async def ssr_blog_article(slug: str, request: Request):
 </body>
 </html>"""
     
+    # Return with cache headers that allow crawlers to fetch fresh meta
     return HTMLResponse(content=html, headers={
-        'Cache-Control': 'public, max-age=3600',
-        'X-Robots-Tag': 'index, follow'
+        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+        'X-Robots-Tag': 'index, follow',
+        'Vary': 'Accept-Encoding'
     })
 
 
@@ -418,10 +576,7 @@ async def ssr_blog_article(slug: str, request: Request):
 
 @router.get('/sitemap-blog.xml')
 async def blog_sitemap_seo():
-    """
-    SEO Blog Sitemap
-    Returns ONLY canonical URLs with SEO slugs (no UUIDs, no www)
-    """
+    """SEO Blog Sitemap - canonical URLs only"""
     try:
         posts = list(blog_posts.find(
             {'status': 'published'},
@@ -434,11 +589,9 @@ async def blog_sitemap_seo():
         ]
         
         for post in posts:
-            # Generate slug if not exists
             slug = post.get('slug')
             if not slug:
                 slug = generate_slug(post.get('title', ''), post.get('id', ''))
-                # Update article with generated slug
                 blog_posts.update_one(
                     {'id': post.get('id')},
                     {'$set': {'slug': slug}}
@@ -473,10 +626,7 @@ async def blog_sitemap_seo():
 
 @router.post('/generate-slugs')
 async def generate_all_slugs(token: str = Query(...)):
-    """
-    Generate SEO slugs for all existing articles
-    Admin endpoint - requires moderation token
-    """
+    """Generate SEO slugs for all existing articles"""
     MODERATION_TOKEN = os.getenv('MODERATION_TOKEN')
     if token != MODERATION_TOKEN:
         raise HTTPException(status_code=403, detail="Invalid token")
@@ -511,9 +661,7 @@ async def generate_all_slugs(token: str = Query(...)):
 
 @router.get('/redirect/{article_id}')
 async def redirect_uuid_to_slug(article_id: str):
-    """
-    301 Redirect from UUID URL to SEO slug URL
-    """
+    """301 Redirect from UUID URL to SEO slug URL"""
     article = blog_posts.find_one({'id': article_id, 'status': 'published'})
     
     if not article:
@@ -521,7 +669,6 @@ async def redirect_uuid_to_slug(article_id: str):
     
     slug = article.get('slug')
     if not slug:
-        # Generate and save slug
         slug = generate_slug(article.get('title', ''), article_id)
         blog_posts.update_one({'id': article_id}, {'$set': {'slug': slug}})
     
