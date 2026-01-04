@@ -1,41 +1,64 @@
 /**
- * 🔒 SEO Proxy Configuration
+ * 🔒 SEO Proxy Configuration for Social Sharing
  * 
- * This setupProxy.js configures the Create React App development server
- * to intercept /blog/{uuid} requests and proxy them to the backend.
+ * CRITICAL: ALL /blog/* requests must be proxied to the backend
+ * so that social crawlers (WhatsApp, Facebook, Twitter, LinkedIn)
+ * receive the SSR HTML with proper og:* meta tags.
  * 
- * This allows the SEORedirectMiddleware in the backend to handle
- * UUID-to-slug 301 redirects before the React SPA catches them.
+ * Without this, React SPA serves generic index.html with homepage tags.
  */
 
 const { createProxyMiddleware } = require('http-proxy-middleware');
 
-// UUID pattern: 8-4-4-4-12 hex chars with optional language suffix
-const UUID_PATTERN = /^\/blog\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(_[a-z]{2})?$/i;
-// MongoDB ObjectId pattern: 24 hex chars
-const HEX_ID_PATTERN = /^\/blog\/[0-9a-f]{24}(_[a-z]{2})?$/i;
+// Social bot user agents that MUST receive SSR content
+const SOCIAL_BOT_UAS = [
+  'facebookexternalhit',
+  'Facebot',
+  'Twitterbot',
+  'WhatsApp',
+  'LinkedInBot',
+  'Slackbot',
+  'TelegramBot',
+  'Discordbot',
+  'Pinterest',
+  'Googlebot',
+  'bingbot',
+];
+
+// Check if request is from a social bot or crawler
+function isSocialBot(userAgent) {
+  if (!userAgent) return false;
+  const ua = userAgent.toLowerCase();
+  return SOCIAL_BOT_UAS.some(bot => ua.includes(bot.toLowerCase()));
+}
 
 module.exports = function(app) {
-  // Custom middleware to intercept /blog/{uuid} requests
-  app.use((req, res, next) => {
-    const path = req.path;
+  // CRITICAL: Proxy ALL /blog/* requests to backend for SSR
+  // This ensures social crawlers get proper meta tags
+  app.use('/blog', (req, res, next) => {
+    const userAgent = req.headers['user-agent'] || '';
+    const path = req.path; // e.g., "/top-ttt-visite-guidee..."
+    const fullPath = `/blog${path}`;
     
-    // Check if this is a UUID or hex ID blog URL
-    if (UUID_PATTERN.test(path) || HEX_ID_PATTERN.test(path)) {
-      console.log(`🔀 SEO Proxy: Intercepting UUID path ${path}`);
-      
-      // Proxy to backend - keep the original path
-      const proxy = createProxyMiddleware({
-        target: 'http://localhost:8001',
-        changeOrigin: true,
-        logLevel: 'debug',
-      });
-      
-      return proxy(req, res, next);
+    // Log for debugging
+    const isBot = isSocialBot(userAgent);
+    if (isBot) {
+      console.log(`🤖 Social Bot detected: ${userAgent.substring(0, 50)}...`);
     }
+    console.log(`🔀 SEO Proxy: Routing ${fullPath} to backend SSR`);
     
-    // Not a UUID blog URL, continue to next middleware
-    next();
+    // Proxy ALL /blog/* to backend for SSR
+    const proxy = createProxyMiddleware({
+      target: 'http://localhost:8001',
+      changeOrigin: true,
+      logLevel: 'warn',
+      // Preserve the full path
+      pathRewrite: (pathReq, reqObj) => {
+        return `/blog${pathReq}`;
+      },
+    });
+    
+    return proxy(req, res, next);
   });
   
   // Standard /api proxy
