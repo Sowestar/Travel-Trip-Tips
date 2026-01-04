@@ -98,7 +98,7 @@ class SEORedirectMiddleware:
         Returns None if article not found.
         """
         db = self._get_db()
-        if not db:
+        if db is None:
             return None
         
         try:
