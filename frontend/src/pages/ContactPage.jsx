@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, MessageCircle, ExternalLink, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { ArrowLeft, MessageCircle, ExternalLink } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 
 /**
@@ -8,6 +9,7 @@ import SEOHead from '../components/SEOHead';
  * noindex, follow - Not an SEO page, just provides access to feedback form
  */
 const ContactPage = () => {
+  const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(true);
   const [iframeError, setIframeError] = useState(false);
 
@@ -36,8 +38,8 @@ const ContactPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <SEOHead 
-        title="Contact | Travel Trip N Tips"
-        description="Contactez l'équipe Travel Trip N Tips"
+        title={t('contact.page_title', 'Contact | Travel Trip N Tips')}
+        description={t('contact.meta_description', 'Contact the Travel Trip N Tips team')}
         noindex={true}
       />
       
@@ -46,11 +48,11 @@ const ContactPage = () => {
         <div className="max-w-4xl mx-auto px-4">
           <Link to="/" className="inline-flex items-center gap-2 text-blue-100 hover:text-white mb-6 transition-colors">
             <ArrowLeft className="h-4 w-4" />
-            Retour à l'accueil
+            {t('contact.back_home', 'Back to home')}
           </Link>
-          <h1 className="text-3xl md:text-4xl font-bold mb-3">Contactez-nous</h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-3">{t('contact.title', 'Contact us')}</h1>
           <p className="text-lg text-blue-100">
-            Une question ? Une suggestion ? Nous sommes à votre écoute.
+            {t('contact.subtitle', 'A question? A suggestion? We are here to help.')}
           </p>
         </div>
       </header>
@@ -65,8 +67,8 @@ const ContactPage = () => {
                 <MessageCircle className="h-5 w-5 text-blue-600" />
               </div>
               <div>
-                <h2 className="font-semibold text-gray-900">Envoyez-nous un message</h2>
-                <p className="text-sm text-gray-600">Nous répondons généralement sous 24-48h</p>
+                <h2 className="font-semibold text-gray-900">{t('contact.form_title', 'Send us a message')}</h2>
+                <p className="text-sm text-gray-600">{t('contact.response_time', 'We typically respond within 24-48h')}</p>
               </div>
             </div>
           </div>
@@ -77,7 +79,7 @@ const ContactPage = () => {
               <div className="absolute inset-0 flex items-center justify-center bg-white">
                 <div className="text-center">
                   <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600 mx-auto mb-4"></div>
-                  <p className="text-gray-600">Chargement du formulaire...</p>
+                  <p className="text-gray-600">{t('contact.loading_form', 'Loading form...')}</p>
                 </div>
               </div>
             )}
@@ -89,7 +91,7 @@ const ContactPage = () => {
                 style={{ height: '600px' }}
                 onLoad={handleIframeLoad}
                 onError={handleIframeError}
-                title="Formulaire de contact"
+                title={t('contact.form_title', 'Contact form')}
                 sandbox="allow-scripts allow-forms allow-same-origin"
               />
             ) : (
@@ -97,17 +99,17 @@ const ContactPage = () => {
                 <div className="text-center">
                   <MessageCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                    Impossible de charger le formulaire
+                    {t('contact.form_error_title', 'Unable to load the form')}
                   </h3>
                   <p className="text-gray-600 mb-6">
-                    Cliquez ci-dessous pour ouvrir le formulaire dans un nouvel onglet
+                    {t('contact.form_error_text', 'Click below to open the form in a new tab')}
                   </p>
                   <button 
                     onClick={openInNewTab}
                     className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
                   >
                     <ExternalLink className="h-4 w-4" />
-                    Ouvrir le formulaire
+                    {t('contact.open_form', 'Open form')}
                   </button>
                 </div>
               </div>
@@ -118,14 +120,14 @@ const ContactPage = () => {
           <div className="bg-gray-50 px-6 py-4 border-t border-gray-100">
             <div className="flex items-center justify-between flex-wrap gap-4">
               <p className="text-sm text-gray-600">
-                💡 Votre feedback nous aide à améliorer Travel Trip N Tips
+                {t('contact.feedback_helps', 'Your feedback helps us improve Travel Trip N Tips')}
               </p>
               <button 
                 onClick={openInNewTab}
                 className="inline-flex items-center gap-1 text-sm text-blue-600 hover:text-blue-700"
               >
                 <ExternalLink className="h-3 w-3" />
-                Ouvrir dans un nouvel onglet
+                {t('contact.open_new_tab', 'Open in new tab')}
               </button>
             </div>
           </div>
@@ -135,11 +137,11 @@ const ContactPage = () => {
       {/* Footer Links */}
       <footer className="bg-white border-t border-gray-200 py-8 mt-8">
         <div className="max-w-4xl mx-auto px-4 flex flex-wrap justify-center gap-6 text-sm text-gray-600">
-          <Link to="/" className="hover:text-blue-600">Accueil</Link>
-          <Link to="/about" className="hover:text-blue-600">À propos</Link>
-          <Link to="/blog" className="hover:text-blue-600">Blog</Link>
-          <Link to="/privacy" className="hover:text-blue-600">Confidentialité</Link>
-          <Link to="/terms" className="hover:text-blue-600">CGU</Link>
+          <Link to="/" className="hover:text-blue-600">{t('footer.home', 'Home')}</Link>
+          <Link to="/about" className="hover:text-blue-600">{t('footer.about', 'About')}</Link>
+          <Link to="/blog" className="hover:text-blue-600">{t('footer.blog', 'Blog')}</Link>
+          <Link to="/privacy" className="hover:text-blue-600">{t('footer.privacy', 'Privacy')}</Link>
+          <Link to="/terms" className="hover:text-blue-600">{t('footer.terms', 'Terms')}</Link>
         </div>
       </footer>
     </div>
