@@ -23,58 +23,52 @@ Build a sophisticated "Intelligent Image System" to ensure all images in a trave
 - Pattern matched: `^/blog/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(_[a-z]{2})?$`
 - Single redirect chain: `/blog/{uuid}` → 301 → `/blog/{slug}` → 200
 - Headers: `Cache-Control: public, max-age=86400`, `X-Robots-Tag: noindex`, empty body
-- Frontend proxy configured via `setupProxy.js` to route UUID URLs to backend
+- Frontend proxy configured via `setupProxy.js` to route ALL `/blog/*` to backend
 
-### 4. Social Sharing Previews (Completed - Jan 4, 2026)
-- **Server-side meta tags ONLY** - no JavaScript injection
-- **Open Graph tags** for Facebook/WhatsApp/LinkedIn/iMessage:
-  - og:type, og:site_name, og:title, og:description, og:url
-  - og:image, og:image:width (1200), og:image:height (630), og:image:alt
-  - og:locale, article:published_time, article:author
-- **Twitter Card tags**:
-  - twitter:card (summary_large_image), twitter:title, twitter:description
-  - twitter:image, twitter:image:alt
-- **Excerpt generation**: strips HTML, removes boilerplate, 160-180 chars
-- **OG image optimization**: Cloudinary transforms to 1200x630, fallback default
-- **No duplicate meta tags** in final HTML
+### 4. Social Sharing Previews - FIXED (Jan 4, 2026)
+**Problem**: WhatsApp/Facebook showed generic homepage card instead of article preview.
+**Root Cause**: `/blog/{slug}` was served by React SPA (generic index.html), not backend SSR.
+
+**Solution Implemented**:
+- `setupProxy.js` now routes ALL `/blog/*` to backend (not just UUIDs)
+- Backend serves SSR HTML **directly** at `/blog/{slug}` - NO REDIRECTS
+- Meta tags rendered server-side in initial HTML response
+- Host-aware: works on both production and preview domains
+
+**Features**:
+- Open Graph tags: og:type, og:site_name, og:title, og:description, og:url, og:image (1200x630), og:locale
+- Twitter Card: summary_large_image with all required tags
+- JSON-LD structured data
+- 404 response (not homepage) for non-existent slugs
+- Debug endpoint: `/api/debug/og?url=<encoded_url>`
 
 ## What's Been Implemented
 
 ### January 4, 2026
-- [x] Created `seo_redirect_middleware.py` - ASGI middleware for 301 redirects
-- [x] Created `setupProxy.js` for frontend proxy
-- [x] Rewrote `blog_seo.py` with complete social sharing meta tags
-- [x] Added og:image:width and og:image:height tags
-- [x] Added excerpt generation with HTML stripping
-- [x] Added Cloudinary image transformation for OG images
-- [x] Created default OG image (1200x630): `/public/og-default-blog.jpg`
-- [x] Verified all validation tests pass
+- [x] Fixed social sharing: `/blog/{slug}` now serves SSR directly (no redirect)
+- [x] Updated `setupProxy.js` to route ALL /blog/* to backend
+- [x] Added `/api/debug/og` endpoint for testing social bot fetches
+- [x] Host-aware SSR (works on preview and production domains)
+- [x] 404 response for non-existent articles (not homepage fallback)
 
 ### Previous Sessions
+- [x] Created `seo_redirect_middleware.py` for UUID 301 redirects
 - [x] Intelligent Image System V5-Final
 - [x] SEO Canonical Domain Fix (non-www)
-- [x] Blog SSR Implementation
-- [x] Slug-based URLs for all blog articles
 
-## Technical Architecture
+## GO/NO-GO Tests Passed
+```
+✅ TEST A: /blog/{slug} → HTTP 200 + text/html (no redirect)
+✅ TEST B: og:type=article, og:title=article title (not homepage)
+✅ TEST C: Social bot (facebookexternalhit) → HTTP 200
+✅ TEST D: og:image → HTTP 200 + image/jpeg
+✅ TEST E: /api/debug/og → returns article meta tags
+```
 
-### Middleware Stack
-1. `SEORedirectMiddleware` - Intercepts `/blog/{uuid}` → 301 redirect
-2. `CORSMiddleware` - CORS handling
-3. FastAPI routes
-
-### Key Files
-- `/app/backend/seo_redirect_middleware.py` - ASGI middleware for 301 redirects
-- `/app/backend/routes/blog_seo.py` - SSR with full social meta tags
-- `/app/frontend/src/setupProxy.js` - Frontend proxy config
-- `/app/frontend/public/og-default-blog.jpg` - Default OG image (1200x630)
-
-## Validation Tests Passed
-- ✅ Page fetchable: HTTP 200
-- ✅ OG Image fetchable: HTTP 200
-- ✅ Meta tags in source HTML (no JS injection)
-- ✅ No duplicate meta tags
-- ✅ og:image:width = 1200, og:image:height = 630
+## Key Files Modified
+- `/app/frontend/src/setupProxy.js` - Routes ALL /blog/* to backend
+- `/app/backend/server.py` - Added direct SSR route + debug endpoint
+- `/app/backend/routes/blog_seo.py` - SSR template with all meta tags
 
 ## Prioritized Backlog
 
@@ -83,7 +77,6 @@ Build a sophisticated "Intelligent Image System" to ensure all images in a trave
 
 ### P2 - Medium Priority
 - [ ] Refactor `server.py` into smaller modules
-- [ ] Re-enable React StrictMode
 
 ### P3 - Low Priority
 - [ ] Add multi-language support for blog articles
