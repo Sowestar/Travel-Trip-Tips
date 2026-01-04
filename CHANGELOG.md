@@ -15,7 +15,7 @@
 
 **Test** :
 ```bash
-curl "https://seo-overhaul-8.preview.emergentagent.com/api/places/autocomplete?query=paris&language=es"
+curl "https://blog-preview-fix.preview.emergentagent.com/api/places/autocomplete?query=paris&language=es"
 # Résultat attendu : "París, Francia" (pas "Paris, France")
 ```
 

@@ -121,7 +121,7 @@ async def test_backend_health():
     """Test 4: Vérifier que le backend démarre sans erreur"""
     try:
         async with httpx.AsyncClient(timeout=10.0) as client:
-            response = await client.get("https://seo-overhaul-8.preview.emergentagent.com/api/health")
+            response = await client.get("https://blog-preview-fix.preview.emergentagent.com/api/health")
             
             if response.status_code == 200:
                 data = response.json()
@@ -170,7 +170,7 @@ async def test_shopping_activities_generation():
         
         async with httpx.AsyncClient(timeout=90.0) as client:
             response = await client.post(
-                "https://seo-overhaul-8.preview.emergentagent.com/api/generate-activities",
+                "https://blog-preview-fix.preview.emergentagent.com/api/generate-activities",
                 json=payload
             )
             
