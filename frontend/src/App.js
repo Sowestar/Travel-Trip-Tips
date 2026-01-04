@@ -68,6 +68,7 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import EditorialHomeBlock from './components/EditorialHomeBlock';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { FeedbackProvider } from './contexts/FeedbackContext';
 import useTheme from './hooks/useTheme';
 import PowerButton from './components/PowerButton';
 import './i18n.js';
@@ -5440,27 +5441,30 @@ function App() {
         <ConsentBanner />
         
         <BrowserRouter>
-          {/* AdSense Route Handler - CRITIQUE pour SPA React */}
-          <AdSenseRouteHandler />
-          
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/results" element={<ResultsPage />} />
-            <Route path="/conseils-exclusifs" element={<ConseilsExclusifsPage />} />
-            <Route path="/payment-success" element={<PaymentSuccessPage />} />
-            <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
-            <Route path="/legal" element={<LegalNoticePage />} />
-            <Route path="/terms" element={<TermsOfUsePage />} />
-            <Route path="/privacy" element={<PrivacyPolicyPage />} />
-            <Route path="/share-experience" element={<ShareExperiencePage />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:articleId" element={<BlogDetailPage />} />
-            <Route path="/activity/:id" element={<ActivityDetailPagePremium />} />
+          {/* Global Feedback Modal Provider */}
+          <FeedbackProvider>
+            {/* AdSense Route Handler - CRITIQUE pour SPA React */}
+            <AdSenseRouteHandler />
+            
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/results" element={<ResultsPage />} />
+              <Route path="/conseils-exclusifs" element={<ConseilsExclusifsPage />} />
+              <Route path="/payment-success" element={<PaymentSuccessPage />} />
+              <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
+              <Route path="/legal" element={<LegalNoticePage />} />
+              <Route path="/terms" element={<TermsOfUsePage />} />
+              <Route path="/privacy" element={<PrivacyPolicyPage />} />
+              <Route path="/share-experience" element={<ShareExperiencePage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:articleId" element={<BlogDetailPage />} />
+              <Route path="/activity/:id" element={<ActivityDetailPagePremium />} />
 
-          </Routes>
+            </Routes>
+          </FeedbackProvider>
         </BrowserRouter>
       </div>
     </ThemeProvider>
