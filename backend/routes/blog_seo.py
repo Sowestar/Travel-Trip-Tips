@@ -340,13 +340,15 @@ async def ssr_blog_article(slug: str, request: Request):
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="{canonical_url}">
     
-    <!-- ====== OPEN GRAPH (Facebook, WhatsApp, LinkedIn, iMessage) ====== -->
+    <!-- ====== OPEN GRAPH (Facebook, WhatsApp, LinkedIn, iMessage, Telegram) ====== -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Travel Trip N Tips">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{excerpt_escaped}">
     <meta property="og:url" content="{canonical_url}">
     <meta property="og:image" content="{og_image_url}">
+    <meta property="og:image:secure_url" content="{og_image_url}">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="{og_image_width}">
     <meta property="og:image:height" content="{og_image_height}">
     <meta property="og:image:alt" content="{title}">
