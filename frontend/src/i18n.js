@@ -388,6 +388,22 @@ const translations = {
     "footer.privacy": "Confidentialité",
     "footer.terms": "CGU",
     "footer.legal": "Mentions légales",
+    "footer.home": "Accueil",
+    
+    // === CONTACT PAGE TRANSLATIONS ===
+    "contact.page_title": "Contact | Travel Trip N Tips",
+    "contact.meta_description": "Contactez l'équipe Travel Trip N Tips",
+    "contact.back_home": "Retour à l'accueil",
+    "contact.title": "Contactez-nous",
+    "contact.subtitle": "Une question ? Une suggestion ? Nous sommes à votre écoute.",
+    "contact.form_title": "Envoyez-nous un message",
+    "contact.response_time": "Nous répondons généralement sous 24-48h",
+    "contact.loading_form": "Chargement du formulaire...",
+    "contact.form_error_title": "Impossible de charger le formulaire",
+    "contact.form_error_text": "Cliquez ci-dessous pour ouvrir le formulaire dans un nouvel onglet",
+    "contact.open_form": "Ouvrir le formulaire",
+    "contact.feedback_helps": "Votre feedback nous aide à améliorer Travel Trip N Tips",
+    "contact.open_new_tab": "Ouvrir dans un nouvel onglet",
     
     // === SUPPORT & SESSION INFO ===
     "support_info_title": "Support & Informations",
@@ -904,6 +920,22 @@ const translations = {
     "footer.privacy": "Privacy",
     "footer.terms": "Terms",
     "footer.legal": "Legal",
+    "footer.home": "Home",
+    
+    // === CONTACT PAGE TRANSLATIONS ===
+    "contact.page_title": "Contact | Travel Trip N Tips",
+    "contact.meta_description": "Contact the Travel Trip N Tips team",
+    "contact.back_home": "Back to home",
+    "contact.title": "Contact us",
+    "contact.subtitle": "A question? A suggestion? We are here to help.",
+    "contact.form_title": "Send us a message",
+    "contact.response_time": "We typically respond within 24-48h",
+    "contact.loading_form": "Loading form...",
+    "contact.form_error_title": "Unable to load the form",
+    "contact.form_error_text": "Click below to open the form in a new tab",
+    "contact.open_form": "Open form",
+    "contact.feedback_helps": "Your feedback helps us improve Travel Trip N Tips",
+    "contact.open_new_tab": "Open in new tab",
     
     // === SUPPORT & SESSION INFO ===
     "support_info_title": "Support & Information",
@@ -1450,6 +1482,22 @@ const translations = {
     "footer.privacy": "Privacidad",
     "footer.terms": "Términos",
     "footer.legal": "Legal",
+    "footer.home": "Inicio",
+    
+    // === CONTACT PAGE TRANSLATIONS ===
+    "contact.page_title": "Contacto | Travel Trip N Tips",
+    "contact.meta_description": "Contacta al equipo de Travel Trip N Tips",
+    "contact.back_home": "Volver al inicio",
+    "contact.title": "Contáctenos",
+    "contact.subtitle": "¿Una pregunta? ¿Una sugerencia? Estamos aquí para ayudarte.",
+    "contact.form_title": "Envíenos un mensaje",
+    "contact.response_time": "Generalmente respondemos en 24-48h",
+    "contact.loading_form": "Cargando formulario...",
+    "contact.form_error_title": "No se puede cargar el formulario",
+    "contact.form_error_text": "Haga clic abajo para abrir el formulario en una nueva pestaña",
+    "contact.open_form": "Abrir formulario",
+    "contact.feedback_helps": "Sus comentarios nos ayudan a mejorar Travel Trip N Tips",
+    "contact.open_new_tab": "Abrir en nueva pestaña",
     
     // === CONSENTIMIENTO RGPD (ADSENSE) ===
     "consent.title": "Gestión de cookies y datos personales",
@@ -2024,6 +2072,22 @@ const translations = {
     "footer.privacy": "Datenschutz",
     "footer.terms": "AGB",
     "footer.legal": "Impressum",
+    "footer.home": "Startseite",
+    
+    // === CONTACT PAGE TRANSLATIONS ===
+    "contact.page_title": "Kontakt | Travel Trip N Tips",
+    "contact.meta_description": "Kontaktieren Sie das Travel Trip N Tips Team",
+    "contact.back_home": "Zurück zur Startseite",
+    "contact.title": "Kontaktieren Sie uns",
+    "contact.subtitle": "Eine Frage? Ein Vorschlag? Wir sind für Sie da.",
+    "contact.form_title": "Senden Sie uns eine Nachricht",
+    "contact.response_time": "Wir antworten normalerweise innerhalb von 24-48h",
+    "contact.loading_form": "Formular wird geladen...",
+    "contact.form_error_title": "Formular konnte nicht geladen werden",
+    "contact.form_error_text": "Klicken Sie unten, um das Formular in einem neuen Tab zu öffnen",
+    "contact.open_form": "Formular öffnen",
+    "contact.feedback_helps": "Ihr Feedback hilft uns, Travel Trip N Tips zu verbessern",
+    "contact.open_new_tab": "In neuem Tab öffnen",
     
     // === SUPPORT & SITZUNGSINFORMATIONEN ===
     "support_info_title": "Support & Informationen",
