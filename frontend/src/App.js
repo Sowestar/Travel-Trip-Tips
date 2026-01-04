@@ -2584,6 +2584,9 @@ const HomePage = () => {
       {/* Editorial Section - SEO & AdSense Ready */}
       <EditorialSection />
 
+      {/* EDITORIAL HOME BLOCK - AdSense Compliant */}
+      <EditorialHomeBlock />
+
       {/* Community Block */}
       <CommunityBlock />
 
