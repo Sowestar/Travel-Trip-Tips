@@ -17,75 +17,85 @@ Build a sophisticated "Intelligent Image System" to ensure all images in a trave
 - **Dedicated blog sitemap** at `/api/blog/sitemap-seo.xml`
 - **Canonical URL enforcement** (non-www domain)
 
-### 3. HTTP 301 Redirects - ASGI Middleware (Completed - Jan 4, 2026)
-- **Server-side-only 301 redirect** via ASGI middleware (`seo_redirect_middleware.py`)
-- Intercepts `/blog/{uuid}` BEFORE any route handler
+### 3. HTTP 301 Redirects - ASGI Middleware (Completed)
+- **Server-side-only 301 redirect** via ASGI middleware
 - Single redirect chain: `/blog/{uuid}` → 301 → `/blog/{slug}` → 200
 
-### 4. Social Sharing Previews - PRODUCTION FIX (Jan 4, 2026)
+### 4. Social Sharing Previews (Completed)
+- SSR endpoint at `/api/blog-seo/article/{slug}`
+- Workaround: `getShareUrl()` uses SSR endpoint for sharing
+- Waiting for Emergent support to route `/blog/*` → backend
 
-**Problem**: En production, `/blog/{slug}` retourne le HTML SPA générique (index.html).
-Les bots Telegram/Facebook ne rendent pas JavaScript → ils voient les meta tags homepage.
+### 5. AdSense Compliance (Completed - Jan 4, 2026)
 
-**Solution Backend (Implémentée)**:
-- Route `/blog/{slug}` dans `server.py` retourne du SSR HTML complet
-- Meta tags OG incluent maintenant:
-  - `og:image:secure_url` 
-  - `og:image:type="image/jpeg"` (compatibilité Telegram)
-- Images forcées en JPEG via Cloudinary (`f_jpg`)
+#### 5.1 Homepage Editorial Content
+- ✅ New component `EditorialHomeBlock.jsx`
+- ✅ Clear H1 explaining what Travel Trip N Tips is
+- ✅ 500+ words of original editorial content
+- ✅ "Latest Travel Articles" section with 12 articles
 
-**Configuration Production Requise** ⚠️:
-- Fichier `nginx.conf.production` créé
-- DOIT être déployé sur le serveur pour router `/blog/*` vers le backend
-- Sans cette config, les requêtes `/blog/*` vont au frontend SPA
+#### 5.2 Legal & Trust Pages
+- ✅ `/about` page - Company mission, team, values
+- ✅ `/contact` page - Email, location, contact form
+- ✅ Footer links: About, Contact, Blog, Privacy, Terms, Legal
 
-## Fichiers Clés
+#### 5.3 noindex App Pages
+- ✅ `/results` - noindex
+- ✅ `/profile` - noindex
+- ✅ `/generate` - noindex
+- ✅ `/activity/*` - noindex
+- ✅ `/share-experience` - noindex
+- ✅ `/payment-success` - noindex
+- ✅ `/payment-cancelled` - noindex
+- ✅ `/conseils-exclusifs` - noindex
 
-### SSR & Social Sharing
-- `/app/backend/server.py` - Route SSR `/blog/{slug}` + debug endpoint
-- `/app/backend/routes/blog_seo.py` - Templates SSR + JPEG images
-- `/app/nginx.conf.production` - Config nginx à déployer
-- `/app/DEPLOY_SSR.md` - Guide de déploiement
+#### 5.4 Blog Quality Boost (15 Priority Articles)
+All enhanced to 900+ words with:
+- ✅ Multiple H2/H3 headings
+- ✅ Practical tips section
+- ✅ FAQ section (3-5 questions)
+- ✅ Local insights content
 
-### Middleware & Redirects
-- `/app/backend/seo_redirect_middleware.py` - ASGI middleware 301
-- `/app/frontend/src/setupProxy.js` - Proxy dev (ne fonctionne pas en prod)
+**Improved Articles:**
+1. 10-destinations-de-reve-a-decouvrir-avant-2026 (954 words)
+2. voyager-seule-10-pays-surs-et-inspirants-pour-femmes-solo (971 words)
+3. thailande-hors-des-sentiers-battus (966 words)
+4. les-meilleurs-itineraires-velo-d-europe (918 words)
+5. comment-trouver-les-restaurants-authentiques (952 words)
+6. voyager-eco-responsable (953 words)
+7. yoga-spa-et-detente-les-meilleurs-retraites (977 words)
+8. islande-comment-explorer-les-merveilles (930 words)
+9. les-traditions-culinaires-de-noel (996 words)
+10. les-plus-belles-villes-d-europe (916 words)
+11. lisbonne-ou-porto-guide (945 words)
+12. 7-destinations-parfaites-voyage-photo (980 words)
+13. croatie-cuisine-mediterraneenne (907 words)
+14. vin-tapas-flamenco-seville (982 words)
+15. itineraire-sur-mesure-ttt (994 words)
 
-## Tests GO/NO-GO Passés (Preview)
+## Files Created/Modified
 
-```
-✅ /blog/{slug} → HTTP 200 + text/html
-✅ og:type="article" (pas "website")
-✅ og:image:type="image/jpeg"
-✅ og:image → HTTP 200 + Content-Type: image/jpeg
-✅ /api/debug/og → retourne meta tags article
-```
+### New Components
+- `/app/frontend/src/components/EditorialHomeBlock.jsx`
+- `/app/frontend/src/pages/AboutPage.jsx`
+- `/app/frontend/src/pages/ContactPage.jsx`
 
-## Action Requise pour Production
-
-### ✅ Workaround Temporaire (Implémenté)
-- `getShareUrl()` dans `BlogDetailPage.jsx` utilise maintenant `/api/blog-seo/article/{slug}`
-- Les boutons de partage (Facebook, Twitter, WhatsApp, Telegram, Email) utilisent l'URL SSR
-- **Les previews sociaux fonctionnent** via cette URL
-
-### ⏳ Fix Final (En attente du support Emergent)
-Message préparé dans `/app/SUPPORT_REQUEST_ROUTING.md` pour demander :
-- Routage `/blog/*` → backend au lieu du frontend
-- Critères GO/NO-GO inclus
-
-**Une fois le routage activé** :
-1. Modifier `getShareUrl()` pour revenir à `/blog/{slug}`
-2. Les URLs seront plus propres et le SEO sera optimal
+### Modified Files
+- `/app/frontend/src/App.js` - Added routes for About, Contact
+- `/app/frontend/src/components/GlobalFooter.jsx` - Added About, Contact links
+- `/app/frontend/src/components/SEOHead.jsx` - Extended noindex pages
+- `/app/backend/server.py` - Added /api/contact endpoint
+- `/app/backend/enhance_articles.py` - Article enhancement script
 
 ## Backlog
 
-### P0 - BLOQUANT
-- [ ] **Envoyer le message au support Emergent** (fichier `/app/SUPPORT_REQUEST_ROUTING.md`)
-- [ ] Attendre confirmation du routage `/blog/*` → backend
+### P0 - Waiting
+- [ ] Send message to Emergent support for `/blog/*` routing
 
 ### P1 - High Priority
-- [ ] Après réponse support : revert `getShareUrl()` à `/blog/{slug}`
-- [ ] Populate Golden Set avec URLs Cloudinary validées
+- [ ] Deploy to production
+- [ ] Verify AdSense compliance
 
 ### P2 - Medium Priority
-- [ ] Refactoriser `server.py` en modules plus petits
+- [ ] Refactor `server.py` into smaller modules
+- [ ] Populate Golden Set with Cloudinary URLs
