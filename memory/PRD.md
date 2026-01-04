@@ -63,21 +63,28 @@ Les bots Telegram/Facebook ne rendent pas JavaScript → ils voient les meta tag
 
 ## Action Requise pour Production
 
-**Pour que les previews fonctionnent sur traveltripntips.com** :
+### ✅ Workaround Temporaire (Implémenté)
+- `getShareUrl()` dans `BlogDetailPage.jsx` utilise maintenant `/api/blog-seo/article/{slug}`
+- Les boutons de partage (Facebook, Twitter, WhatsApp, Telegram, Email) utilisent l'URL SSR
+- **Les previews sociaux fonctionnent** via cette URL
 
-1. Déployer `nginx.conf.production` sur le serveur
-2. La section critique route `/blog/*` vers le backend :
-```nginx
-location ~ ^/blog/(.+)$ {
-    proxy_pass http://backend;
-}
-```
-3. Tester avec : `curl -A "TelegramBot" https://traveltripntips.com/blog/{slug}`
+### ⏳ Fix Final (En attente du support Emergent)
+Message préparé dans `/app/SUPPORT_REQUEST_ROUTING.md` pour demander :
+- Routage `/blog/*` → backend au lieu du frontend
+- Critères GO/NO-GO inclus
+
+**Une fois le routage activé** :
+1. Modifier `getShareUrl()` pour revenir à `/blog/{slug}`
+2. Les URLs seront plus propres et le SEO sera optimal
 
 ## Backlog
 
+### P0 - BLOQUANT
+- [ ] **Envoyer le message au support Emergent** (fichier `/app/SUPPORT_REQUEST_ROUTING.md`)
+- [ ] Attendre confirmation du routage `/blog/*` → backend
+
 ### P1 - High Priority
-- [ ] **Déployer nginx.conf.production** (bloque les previews Telegram)
+- [ ] Après réponse support : revert `getShareUrl()` à `/blog/{slug}`
 - [ ] Populate Golden Set avec URLs Cloudinary validées
 
 ### P2 - Medium Priority
