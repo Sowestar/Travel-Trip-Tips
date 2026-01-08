@@ -1,0 +1,96 @@
+# ============================================
+# TRAVEL TRIP N TIPS - ENVIRONMENT VARIABLES
+# Generated: January 4, 2026
+# ============================================
+
+# ==========================================
+# BACKEND (.env) - /app/backend/.env
+# ==========================================
+
+# --- Database ---
+MONGO_URL=<déjà configuré dans l'environnement Emergent>
+DB_NAME=<déjà configuré dans l'environnement Emergent>
+
+# --- Production Domain ---
+PRODUCTION_DOMAIN=https://traveltripntips.com
+
+# --- Google APIs ---
+GOOGLE_MAPS_API_KEY=AIzaSyAJYvrdqtT7ymoPlb0PejrWaq3hXEKCt3g
+GOOGLE_CLOUD_API_KEY=AIzaSyBGPIUZfk4TMr-y87bex_MFPkhG6_4hljc
+GOOGLE_PLACES_API_KEY=AIzaSyBGPIUZfk4TMr-y87bex_MFPkhG6_4hljc
+WEATHER_API_KEY=AIzaSyAJYvrdqtT7ymoPlb0PejrWaq3hXEKCt3g
+
+# --- Image APIs ---
+UNSPLASH_API_KEY=vXUgRK_aBwljn2WHSbll0MM2K8ya2rOo97FYhE6xbOg
+PEXELS_API_KEY=j6JklPGEMcSyDGQBRBJnQHm65acFuDuXJAbcCtopX733ndPm20mDV8od
+
+# --- Cloudinary (Image CDN) ---
+CLOUDINARY_CLOUD_NAME=dtzdckq9h
+CLOUDINARY_API_KEY=351834271255338
+CLOUDINARY_API_SECRET=w01H6lMtVVj5bWoZ52d80r2hHiQ
+
+# --- AI / LLM ---
+EMERGENT_LLM_KEY=sk-emergent-29a76A577569686443
+GROQ_API_KEY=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
+
+# --- Stripe (Paiements) ---
+STRIPE_API_KEY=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
+STRIPE_PUBLISHABLE_KEY=pk_live_51S4mCTCDLY35iVAvYcxlnCVjXB6oYto7FjvZgqfiMyVu5bcCecEGd5uGUhMZSH9D24RUghxNsxkKe2W4wQ2RqqKD00Jc1DgYoW
+STRIPE_WEBHOOK_SECRET=whsec_PLACEHOLDER_TO_CONFIGURE
+
+# --- Other Services ---
+GEONAMES_USERNAME=traveltipspro
+WEEKLY_GENERATION_TOKEN=TaeE17F1M9GyIEMucBvhpnnEEKua7ROCQNabbfldg6icsYYtoCRXzljytj07veBh
+
+# --- Configuration ---
+CORS_ORIGINS=*
+ADSENSE_TEST_MODE=true
+
+# --- Google Sheets (Optional - disabled) ---
+GOOGLE_SHEETS_ID=
+GOOGLE_SERVICE_ACCOUNT_FILE=
+
+
+# ==========================================
+# FRONTEND (.env) - /app/frontend/.env
+# ==========================================
+
+# --- API Backend ---
+REACT_APP_BACKEND_URL=https://blog-preview-fix.preview.emergentagent.com
+# Note: En production, remplacer par https://traveltripntips.com
+
+# --- Stripe (Public Key) ---
+REACT_APP_STRIPE_PUBLIC_KEY=pk_live_51S4mCTCDLY35iVAvYcxlnCVjXB6oYto7FjvZgqfiMyVu5bcCecEGd5uGUhMZSH9D24RUghxNsxkKe2W4wQ2RqqKD00Jc1DgYoW
+
+# --- WebSocket ---
+WDS_SOCKET_PORT=443
+
+# --- Affiliate URLs ---
+REACT_APP_GETYOURGUIDE_URL=https://www.getyourguide.com/?partner_id=DRMNRGK&utm_medium=online_publisher&cmp=TTT
+REACT_APP_VIATOR_URL=https://www.viator.com/?pid=P00268279&mcid=42383&medium=link&medium_version=selector&campaign=TTT
+REACT_APP_KLOOK_URL=https://affiliate.klook.com/redirect?aid=98536&aff_adid=1123169&k_site=https%3A%2F%2Fwww.klook.com%2F
+
+# --- Forms & Legal ---
+REACT_APP_FEEDBACK_FORM_URL=https://forms.gle/3XiaNQ3kGbZHSEJ76
+REACT_APP_LEGAL_NOTICE_URL=https://docs.google.com/document/d/1-YLR2G8FQ6pg9XsIXCVJ5OTa16NhVOQmUkQmEQpcymc/preview
+REACT_APP_TERMS_URL=https://docs.google.com/document/d/1-_7G9qS2mT5sKlobPtbX85rHyU6mWrF5jxLgdL9nLm0/preview
+
+# --- APIs ---
+REACT_APP_NOMINATIM_URL=https://nominatim.openstreetmap.org
+
+
+# ==========================================
+# NOTES IMPORTANTES
+# ==========================================
+# 
+# 1. MONGO_URL et DB_NAME sont gérés par Emergent (ne pas modifier)
+# 
+# 2. Les clés Stripe sont en mode LIVE (sk_live_, pk_live_)
+#    Pour les tests, utilisez des clés de test (sk_test_, pk_test_)
+# 
+# 3. EMERGENT_LLM_KEY est une clé universelle Emergent pour OpenAI/Anthropic/Gemini
+# 
+# 4. Pour la production, changez REACT_APP_BACKEND_URL vers votre domaine
+#
+# ⚠️ SÉCURITÉ: Ne partagez jamais ce fichier publiquement !
+# ============================================
