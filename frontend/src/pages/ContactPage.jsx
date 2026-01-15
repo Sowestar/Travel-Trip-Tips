@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, MessageCircle, ExternalLink } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { getBlogUrl } from '../components/BlogRedirect';
 
 /**
  * ContactPage - Lightweight contact page with embedded feedback form
@@ -139,7 +140,7 @@ const ContactPage = () => {
         <div className="max-w-4xl mx-auto px-4 flex flex-wrap justify-center gap-6 text-sm text-gray-600">
           <Link to="/" className="hover:text-blue-600">{t('footer.home', 'Home')}</Link>
           <Link to="/about" className="hover:text-blue-600">{t('footer.about', 'About')}</Link>
-          <Link to="/blog" className="hover:text-blue-600">{t('footer.blog', 'Blog')}</Link>
+          <a href={getBlogUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">{t('footer.blog', 'Blog')}</a>
           <Link to="/privacy" className="hover:text-blue-600">{t('footer.privacy', 'Privacy')}</Link>
           <Link to="/terms" className="hover:text-blue-600">{t('footer.terms', 'Terms')}</Link>
         </div>

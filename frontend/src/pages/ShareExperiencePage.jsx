@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { ArrowLeft, Upload, Loader, MapPin } from 'lucide-react';
 import NavigationBar from '../components/NavigationBar';
+import { getBlogUrl } from '../components/BlogRedirect';
 import useTheme from '../hooks/useTheme';
 import './ShareExperiencePage.css';
 
@@ -95,7 +96,7 @@ const tKey = (t, i18n, key, fallbacks) => {
       Object.keys(formData).forEach(key => { formDataToSend.append(key, formData[key]); });
       images.forEach((image) => { formDataToSend.append('images', image); });
       const response = await axios.post(`${API}/api/blog/submit`, formDataToSend, { headers: { 'Content-Type': 'multipart/form-data' } });
-      if (response.data.success) { setSubmitted(true); setTimeout(() => navigate('/blog'), 3000); }
+      if (response.data.success) { setSubmitted(true); setTimeout(() => window.location.href = getBlogUrl(), 3000); }
     } catch (error) {
       console.error('Error submitting article:', error);
       const backendMsg = error.response?.data?.detail || error.response?.data?.message;
