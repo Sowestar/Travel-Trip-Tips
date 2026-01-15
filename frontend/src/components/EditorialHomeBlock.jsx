@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
-import { MapPin, Globe, Sparkles, Users, BookOpen, ChevronRight } from 'lucide-react';
+import { MapPin, Globe, Sparkles, Users, BookOpen, ChevronRight, ExternalLink } from 'lucide-react';
+import { getBlogUrl, BLOG_API_URL } from './BlogRedirect';
 
-const API = process.env.REACT_APP_BACKEND_URL;
+const LOCAL_API = process.env.REACT_APP_BACKEND_URL;
 
 /**
  * EditorialHomeBlock - Editorial content block for SEO & AdSense compliance
@@ -12,26 +12,65 @@ const API = process.env.REACT_APP_BACKEND_URL;
  * This component provides:
  * - Clear H1 explaining what Travel Trip N Tips is
  * - 400-600 words of original editorial content
- * - Latest Travel Articles section (8-12 articles)
- * - Static HTML for search engine crawlers
+ * - Latest Travel Articles section fetched from external blog subdomain
+ * - Fallback to local API if external API is unavailable
  */
 const EditorialHomeBlock = () => {
   const { t, i18n } = useTranslation();
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [apiSource, setApiSource] = useState(null); // 'external' or 'local'
 
   useEffect(() => {
     loadLatestArticles();
   }, [i18n.language]);
 
   const loadLatestArticles = async () => {
+    setLoading(true);
+    
+    // Try external blog API first (with CORS)
     try {
-      const response = await axios.get(`${API}/api/blog/published?limit=12&language=${i18n.language}`);
+      const externalUrl = `${BLOG_API_URL}?limit=6`;
+      const response = await axios.get(externalUrl, {
+        timeout: 5000, // 5 second timeout
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+      
+      if (response.data && Array.isArray(response.data)) {
+        // Transform external API response format
+        const transformedArticles = response.data.map(article => ({
+          id: article.slug || article.id,
+          slug: article.slug,
+          title: article.title,
+          content: article.excerpt || '',
+          excerpt: article.excerpt,
+          image_urls: article.image ? [article.image] : [],
+          images: article.image ? [article.image] : [],
+          category: article.category || 'Voyage',
+          publishedAt: article.publishedAt,
+          created_at: article.publishedAt
+        }));
+        setArticles(transformedArticles);
+        setApiSource('external');
+        setLoading(false);
+        return;
+      }
+    } catch (externalError) {
+      console.log('External blog API unavailable, falling back to local:', externalError.message);
+    }
+
+    // Fallback to local API
+    try {
+      const response = await axios.get(`${LOCAL_API}/api/blog/published?limit=12&language=${i18n.language}`);
       if (response.data.success) {
         setArticles(response.data.posts || []);
+        setApiSource('local');
       }
-    } catch (error) {
-      console.error('Error loading articles:', error);
+    } catch (localError) {
+      console.error('Error loading articles from local API:', localError);
+      setArticles([]);
     } finally {
       setLoading(false);
     }
@@ -42,6 +81,12 @@ const EditorialHomeBlock = () => {
     const stripped = content.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     if (stripped.length <= maxLength) return stripped;
     return stripped.substring(0, maxLength).replace(/\s+\S*$/, '') + '...';
+  };
+
+  // Get article URL based on source
+  const getArticleUrl = (article) => {
+    const slug = article.slug || article.id;
+    return getBlogUrl(slug);
   };
 
   return (
@@ -159,17 +204,20 @@ const EditorialHomeBlock = () => {
               <BookOpen className="h-7 w-7 text-blue-600" />
               Derniers Articles de Voyage
             </h2>
-            <Link 
-              to="/blog" 
+            <a 
+              href={getBlogUrl()} 
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1"
+              data-testid="view-all-articles-link"
             >
-              Voir tous les articles <ChevronRight className="h-4 w-4" />
-            </Link>
+              Voir tous les articles <ExternalLink className="h-4 w-4" />
+            </a>
           </div>
 
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {[...Array(8)].map((_, i) => (
+              {[...Array(6)].map((_, i) => (
                 <div key={i} className="bg-white rounded-xl p-4 animate-pulse">
                   <div className="bg-gray-200 h-40 rounded-lg mb-4"></div>
                   <div className="bg-gray-200 h-4 rounded w-3/4 mb-2"></div>
@@ -179,10 +227,12 @@ const EditorialHomeBlock = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {articles.slice(0, 12).map((article) => (
-                <Link
+              {articles.slice(0, 6).map((article) => (
+                <a
                   key={article.id || article.slug}
-                  to={`/blog/${article.slug || article.id}`}
+                  href={getArticleUrl(article)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100"
                   data-testid={`article-card-${article.slug || article.id}`}
                 >
@@ -193,6 +243,9 @@ const EditorialHomeBlock = () => {
                       alt={article.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
+                      onError={(e) => {
+                        e.target.src = '/og-default-blog.jpg';
+                      }}
                     />
                   </div>
                   
@@ -208,14 +261,31 @@ const EditorialHomeBlock = () => {
                       {getExcerpt(article.content || article.excerpt)}
                     </p>
                   </div>
-                </Link>
+                </a>
               ))}
             </div>
           )}
 
           {articles.length === 0 && !loading && (
-            <p className="text-center text-gray-500 py-8">
-              Aucun article disponible pour le moment. Revenez bientôt !
+            <div className="text-center py-8">
+              <p className="text-gray-500 mb-4">
+                Les articles du blog seront bientôt disponibles !
+              </p>
+              <a 
+                href={getBlogUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                Visiter le blog <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
+          )}
+
+          {/* Source indicator for debugging (hidden in production) */}
+          {apiSource && process.env.NODE_ENV === 'development' && (
+            <p className="text-xs text-gray-400 text-center mt-4">
+              Source: {apiSource === 'external' ? 'blog.traveltripntips.com' : 'local API'}
             </p>
           )}
         </div>
