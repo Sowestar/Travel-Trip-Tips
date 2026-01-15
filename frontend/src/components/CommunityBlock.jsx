@@ -1,33 +1,48 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Globe, ArrowRight } from 'lucide-react';
+import { Globe, ArrowRight, ExternalLink } from 'lucide-react';
 import axios from 'axios';
 import useTheme from '../hooks/useTheme';
-import { getBlogUrl } from './BlogRedirect';
+import { getBlogUrl, BLOG_API_URL } from './BlogRedirect';
 import './CommunityBlock.css';
 
 const CommunityBlock = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { theme } = useTheme();
   const [latest, setLatest] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const loadLatest = async () => {
-      try {
-        const API = process.env.REACT_APP_BACKEND_URL;
-        const res = await axios.get(`${API}/api/blog/published?limit=2&language=${i18n.language}`);
-        if (res.data && res.data.success) {
-          setLatest(res.data.posts || []);
-        }
-      } catch (e) {
+  const loadLatest = useCallback(async () => {
+    try {
+      // Fetch from new external blog API only
+      const res = await axios.get(`${BLOG_API_URL}?limit=2`, {
+        timeout: 5000,
+        headers: { 'Accept': 'application/json' }
+      });
+      
+      if (res.data && Array.isArray(res.data)) {
+        const transformedArticles = res.data.map(article => ({
+          id: article.slug || article.id,
+          slug: article.slug,
+          title: article.title,
+          image: article.image,
+          category: article.category || 'Voyage'
+        }));
+        setLatest(transformedArticles);
+      } else {
         setLatest([]);
-      } finally {
-        setLoading(false);
       }
-    };
+    } catch (e) {
+      console.log('Blog API for CommunityBlock:', e.message);
+      setLatest([]);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
     loadLatest();
-  }, [i18n.language]);
+  }, [loadLatest]);
 
   return (
     <div className={`community-block-apple ${theme}`}>
@@ -46,17 +61,17 @@ const CommunityBlock = () => {
           </div>
         ) : latest && latest.length > 0 ? (
           <div className="community-articles-apple">
-            {latest.map((article, index) => (
+            {latest.map((article) => (
               <a 
                 key={article.id} 
                 className="article-miniature-apple"
-                href={getBlogUrl(article.slug || article.id)}
+                href={getBlogUrl(article.slug)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <div className="article-thumb-apple">
-                  {article.images && article.images.length > 0 ? (
-                    <img src={article.images[0]} alt={article.title} loading="lazy" />
+                  {article.image ? (
+                    <img src={article.image} alt={article.title} loading="lazy" />
                   ) : (
                     <div className="thumb-placeholder-apple">📰</div>
                   )}
@@ -64,7 +79,7 @@ const CommunityBlock = () => {
                 <div className="article-content-apple">
                   <div className="article-title-apple">{article.title}</div>
                   <div className="article-meta-apple">
-                    {article.destination || article.category}
+                    {article.category}
                   </div>
                 </div>
                 <ArrowRight className="article-arrow" />
@@ -72,7 +87,9 @@ const CommunityBlock = () => {
             ))}
           </div>
         ) : (
-          <div className="community-empty-apple">{t('no_articles_yet')}</div>
+          <div className="community-empty-apple">
+            <p style={{ marginBottom: '12px' }}>{t('discover_new_blog', 'Découvrez notre nouveau blog voyage !')}</p>
+          </div>
         )}
 
         <a 
@@ -82,7 +99,7 @@ const CommunityBlock = () => {
           rel="noopener noreferrer"
         >
           {t('discover_blog')}
-          <ArrowRight className="btn-icon" />
+          <ExternalLink className="btn-icon" style={{ width: '16px', height: '16px' }} />
         </a>
       </div>
     </div>
