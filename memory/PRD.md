@@ -2,27 +2,25 @@
 
 ## Session Update: January 15, 2026
 
-### Split Architecture Implementation (COMPLETED ✅)
+### Split Architecture Blog - COMPLETED ✅
 
 **Problem Statement:**
 Implement a split architecture where:
 - Main React SPA stays on `https://traveltripntips.com`
 - Blog moves to a separate Next.js app on `https://blog.traveltripntips.com`
 
-**Implementation:**
+**Implementation Completed:**
 
 #### 1. Route-Level Redirects (COMPLETED ✅)
 - Created `/app/frontend/src/components/BlogRedirect.jsx` with:
-  - `BlogListRedirect` component for `/blog` → `https://blog.traveltripntips.com/blog`
-  - `BlogArticleRedirect` component for `/blog/:slug` → `https://blog.traveltripntips.com/blog/:slug`
-  - `getBlogUrl(slug?)` utility function for external links
-  - `BLOG_API_URL` constant for the latest articles API
+  - `BlogListRedirect`: `/blog` → `https://blog.traveltripntips.com/` (root, NOT /blog)
+  - `BlogArticleRedirect`: `/blog/:slug` → `https://blog.traveltripntips.com/blog/:slug`
 - Uses `window.location.replace()` for clean redirects
 
 #### 2. Navigation Links Updated (COMPLETED ✅)
-All blog links now point to external subdomain:
-- `GlobalFooter.jsx` - Blog link opens in new tab
-- `NavigationBar.jsx` - Blog button opens external URL
+All blog links now point to external subdomain ROOT:
+- `GlobalFooter.jsx` - Blog link: `https://blog.traveltripntips.com`
+- `NavigationBar.jsx` - Blog button opens external URL in new tab
 - `BlogCard.jsx` - Article click opens external URL
 - `CommunityBlock.jsx` - All article links and "Discover Blog" button
 - `AboutPage.jsx` - Footer blog link
@@ -30,33 +28,42 @@ All blog links now point to external subdomain:
 - `ShareExperiencePage.jsx` - Post-submission redirect
 
 #### 3. Landing Page Articles Section (COMPLETED ✅)
-Updated `EditorialHomeBlock.jsx`:
-- Primary: Fetches from `https://blog.traveltripntips.com/api/articles/latest?limit=6`
-- Fallback: Falls back to local API if external unavailable
-- Graceful loading states and error handling
-- All article cards link to external blog subdomain
+Updated `EditorialHomeBlock.jsx` and `CommunityBlock.jsx`:
+- Fetch from `https://blog.traveltripntips.com/api/articles/latest?limit=6`
+- **NO fallback to old local API** - only uses new external blog
+- Graceful error handling with "Visit blog" CTA when API unavailable
+- All article cards link to: `https://blog.traveltripntips.com/blog/{slug}`
 
 ---
 
 ## GO/NO-GO Checklist
 
-### ✅ GO Criteria Met
+### ✅ SPA-Side Implementation COMPLETE
 
 | Criteria | Status | Evidence |
 |----------|--------|----------|
-| `/blog` redirects to blog subdomain | ✅ PASS | Tested: `https://seo-enhancer-5.preview.emergentagent.com/blog` → `https://blog.traveltripntips.com/blog` |
-| `/blog/:slug` redirects correctly | ✅ PASS | Tested: `/blog/test-article-slug` → `https://blog.traveltripntips.com/blog/test-article-slug` |
-| Footer blog link correct | ✅ PASS | `href="https://blog.traveltripntips.com/blog" target="_blank"` |
-| Navigation bar blog opens external | ✅ PASS | Uses `window.open(getBlogUrl(), '_blank')` |
-| Latest articles section with fallback | ✅ PASS | Tries external API first, falls back to local |
+| `/blog` redirects to blog subdomain ROOT | ✅ PASS | `window.location.replace('https://blog.traveltripntips.com')` |
+| `/blog/:slug` redirects to article | ✅ PASS | `window.location.replace('https://blog.traveltripntips.com/blog/[slug]')` |
+| Footer blog link correct | ✅ PASS | `href="https://blog.traveltripntips.com" target="_blank"` |
+| Navigation bar blog button | ✅ PASS | Opens external URL in new tab |
+| Latest articles fetches from new API | ✅ PASS | Uses `BLOG_API_URL` only, no local fallback |
+| Article cards link to subdomain | ✅ PASS | `https://blog.traveltripntips.com/blog/{slug}` |
 | No secrets in code | ✅ PASS | All URLs are hardcoded public endpoints |
 
-### 🟡 Pending (External Dependencies)
+### 🔴 Next.js Blog-Side CORS Issue
 
 | Item | Status | Notes |
 |------|--------|-------|
-| External API CORS | 🟡 PENDING | `GET https://blog.traveltripntips.com/api/articles/latest` returns 404 (endpoint not configured yet) |
-| Blog content | 🟡 PENDING | Next.js blog needs content to display |
+| `/api/articles/latest` CORS | 🔴 ERROR | Returns multiple `Access-Control-Allow-Origin` values - see `/app/CORS_FIX_INSTRUCTIONS.md` |
+
+**Error observed:**
+```
+Access-Control-Allow-Origin header contains multiple values 
+'https://seo-enhancer-5.preview.emergentagent.com, https://traveltripntips.com'
+but only one is allowed.
+```
+
+**Fix required on Next.js blog:** Return only ONE origin dynamically based on request.
 
 ---
 
@@ -64,16 +71,10 @@ Updated `EditorialHomeBlock.jsx`:
 
 | File | Changes |
 |------|---------|
-| `/app/frontend/src/components/BlogRedirect.jsx` | NEW - Redirect components and utilities |
-| `/app/frontend/src/components/EditorialHomeBlock.jsx` | Updated to fetch from external API with fallback |
-| `/app/frontend/src/components/GlobalFooter.jsx` | Blog link now external |
-| `/app/frontend/src/components/NavigationBar.jsx` | Blog button opens external URL |
-| `/app/frontend/src/components/BlogCard.jsx` | Article click opens external URL |
-| `/app/frontend/src/components/CommunityBlock.jsx` | All blog links external |
-| `/app/frontend/src/pages/AboutPage.jsx` | Footer blog link external |
-| `/app/frontend/src/pages/ContactPage.jsx` | Footer blog link external |
-| `/app/frontend/src/pages/ShareExperiencePage.jsx` | Post-submission redirect to external |
-| `/app/frontend/src/App.js` | Routes use redirect components |
+| `/app/frontend/src/components/BlogRedirect.jsx` | Fixed: `/blog` → root, not `/blog` path |
+| `/app/frontend/src/components/EditorialHomeBlock.jsx` | Removed local API fallback |
+| `/app/frontend/src/components/CommunityBlock.jsx` | Removed local API fallback |
+| `/app/CORS_FIX_INSTRUCTIONS.md` | NEW - Instructions for Next.js CORS fix |
 
 ---
 
