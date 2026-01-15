@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Globe, ArrowRight } from 'lucide-react';
 import axios from 'axios';
 import useTheme from '../hooks/useTheme';
+import { getBlogUrl } from './BlogRedirect';
 import './CommunityBlock.css';
 
 const CommunityBlock = () => {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
   const { theme } = useTheme();
   const [latest, setLatest] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -48,10 +47,12 @@ const CommunityBlock = () => {
         ) : latest && latest.length > 0 ? (
           <div className="community-articles-apple">
             {latest.map((article, index) => (
-              <button 
+              <a 
                 key={article.id} 
                 className="article-miniature-apple"
-                onClick={() => navigate(`/blog/${article.slug || article.id}`)}
+                href={getBlogUrl(article.slug || article.id)}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <div className="article-thumb-apple">
                   {article.images && article.images.length > 0 ? (
@@ -67,20 +68,22 @@ const CommunityBlock = () => {
                   </div>
                 </div>
                 <ArrowRight className="article-arrow" />
-              </button>
+              </a>
             ))}
           </div>
         ) : (
           <div className="community-empty-apple">{t('no_articles_yet')}</div>
         )}
 
-        <button 
+        <a 
           className="discover-blog-btn-apple"
-          onClick={() => navigate('/blog')}
+          href={getBlogUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           {t('discover_blog')}
           <ArrowRight className="btn-icon" />
-        </button>
+        </a>
       </div>
     </div>
   );

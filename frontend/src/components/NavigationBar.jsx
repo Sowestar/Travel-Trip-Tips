@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import haptics from '../utils/haptics';
+import { getBlogUrl } from './BlogRedirect';
 import './NavigationBar.css';
 
 const NavigationBar = ({ 
@@ -68,8 +69,7 @@ const NavigationBar = ({
       id: 'blog',
       icon: '📰',
       label: t('blog'),
-      path: '/blog',
-      onClick: () => navigate('/blog'),
+      onClick: () => window.open(getBlogUrl(), '_blank'),
       className: 'nav-item-blog'
     },
     {

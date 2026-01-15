@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import useTheme from '../hooks/useTheme';
 import { useFeedback } from '../contexts/FeedbackContext';
+import { getBlogUrl } from './BlogRedirect';
 import './GlobalFooter.css';
 
 const GlobalFooter = () => {
@@ -28,7 +29,14 @@ const GlobalFooter = () => {
             {t('footer.contact', 'Contact')}
           </button>
           <span>·</span>
-          <Link to="/blog">{t('footer.blog', 'Blog')}</Link>
+          <a 
+            href={getBlogUrl()} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            data-testid="footer-blog-link"
+          >
+            {t('footer.blog', 'Blog')}
+          </a>
           <span>·</span>
           <Link to="/privacy">{t('footer.privacy', 'Privacy')}</Link>
           <span>·</span>

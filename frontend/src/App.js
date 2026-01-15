@@ -62,8 +62,8 @@ import LegalNoticePage from './pages/LegalNoticePage';
 import TermsOfUsePage from './pages/TermsOfUsePage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import ShareExperiencePage from './pages/ShareExperiencePage';
-import BlogPage from './pages/BlogPage';
-import BlogDetailPage from './pages/BlogDetailPage';
+// Blog pages removed - now redirects to external blog subdomain
+import { BlogListRedirect, BlogArticleRedirect } from './components/BlogRedirect';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import EditorialHomeBlock from './components/EditorialHomeBlock';
@@ -5472,8 +5472,9 @@ function App() {
               <Route path="/terms" element={<TermsOfUsePage />} />
               <Route path="/privacy" element={<PrivacyPolicyPage />} />
               <Route path="/share-experience" element={<ShareExperiencePage />} />
-              <Route path="/blog" element={<BlogPage />} />
-              <Route path="/blog/:articleId" element={<BlogDetailPage />} />
+              {/* Blog routes - redirect to external blog subdomain */}
+              <Route path="/blog" element={<BlogListRedirect />} />
+              <Route path="/blog/:articleId" element={<BlogArticleRedirect />} />
               <Route path="/activity/:id" element={<ActivityDetailPagePremium />} />
 
             </Routes>

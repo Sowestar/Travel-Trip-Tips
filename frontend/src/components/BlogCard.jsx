@@ -1,12 +1,11 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import useTheme from '../hooks/useTheme';
+import { getBlogUrl } from './BlogRedirect';
 import './BlogCard.css';
 
 const BlogCard = ({ article }) => {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
   const { theme } = useTheme();
 
   const getExcerpt = (content, maxLength = 150) => {
@@ -34,9 +33,9 @@ const BlogCard = ({ article }) => {
   };
 
   const handleReadMore = () => {
-    // 🔒 SEO: Use slug for navigation (canonical URL)
+    // Redirect to external blog subdomain
     const urlIdentifier = article.slug || article.id;
-    navigate(`/blog/${urlIdentifier}`);
+    window.open(getBlogUrl(urlIdentifier), '_blank');
   };
 
   // Generate a gradient placeholder based on category
