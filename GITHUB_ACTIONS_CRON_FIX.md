@@ -41,7 +41,7 @@ https://api.votre-domaine.com
 
 #### Option C : URL Preview (temporaire, pour test uniquement)
 ```
-https://blog-preview-fix.preview.emergentagent.com
+https://seo-enhancer-5.preview.emergentagent.com
 ```
 ⚠️ **Attention** : Les URLs preview peuvent changer après redéploiement !
 

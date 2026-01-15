@@ -217,7 +217,7 @@ class TestShoppingStrictIntegration:
         """Test 5: Vérifier que le backend démarre sans erreur"""
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
-                response = await client.get("https://blog-preview-fix.preview.emergentagent.com/api/health")
+                response = await client.get("https://seo-enhancer-5.preview.emergentagent.com/api/health")
                 
                 if response.status_code == 200:
                     data = response.json()
@@ -266,7 +266,7 @@ class TestShoppingStrictIntegration:
             
             async with httpx.AsyncClient(timeout=60.0) as client:
                 response = await client.post(
-                    "https://blog-preview-fix.preview.emergentagent.com/api/generate-activities",
+                    "https://seo-enhancer-5.preview.emergentagent.com/api/generate-activities",
                     json=payload
                 )
                 

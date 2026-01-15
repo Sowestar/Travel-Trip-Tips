@@ -10,7 +10,7 @@ import time
 from datetime import datetime
 
 class UnsplashRateLimitTester:
-    def __init__(self, base_url="https://blog-preview-fix.preview.emergentagent.com"):
+    def __init__(self, base_url="https://seo-enhancer-5.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.user_session = f"rate_limit_test_{datetime.now().strftime('%H%M%S')}"

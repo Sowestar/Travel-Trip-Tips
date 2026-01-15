@@ -17,7 +17,7 @@ import sys
 import os
 
 class ActivitySaveRetrieveTest:
-    def __init__(self, base_url="https://blog-preview-fix.preview.emergentagent.com"):
+    def __init__(self, base_url="https://seo-enhancer-5.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
