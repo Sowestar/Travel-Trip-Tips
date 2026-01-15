@@ -8,13 +8,15 @@ const BLOG_SUBDOMAIN_URL = 'https://blog.traveltripntips.com';
  * 
  * This component handles the split architecture where:
  * - Main SPA: https://traveltripntips.com
- * - Blog: https://blog.traveltripntips.com
+ * - Blog Homepage: https://blog.traveltripntips.com/
+ * - Blog Articles: https://blog.traveltripntips.com/blog/[slug]
  */
 
-// Redirect for /blog (list page)
+// Redirect for /blog (list page) -> Blog homepage (root)
 export const BlogListRedirect = () => {
   useEffect(() => {
-    window.location.replace(`${BLOG_SUBDOMAIN_URL}/blog`);
+    // Redirect to blog subdomain root (not /blog)
+    window.location.replace(BLOG_SUBDOMAIN_URL);
   }, []);
 
   return (
@@ -33,9 +35,11 @@ export const BlogArticleRedirect = () => {
 
   useEffect(() => {
     if (articleId) {
+      // Redirect to blog article: https://blog.traveltripntips.com/blog/[slug]
       window.location.replace(`${BLOG_SUBDOMAIN_URL}/blog/${articleId}`);
     } else {
-      window.location.replace(`${BLOG_SUBDOMAIN_URL}/blog`);
+      // Fallback to blog homepage
+      window.location.replace(BLOG_SUBDOMAIN_URL);
     }
   }, [articleId]);
 
@@ -49,14 +53,27 @@ export const BlogArticleRedirect = () => {
   );
 };
 
-// Utility function for external links
+/**
+ * Get the URL for the blog or a specific article
+ * @param {string|null} slug - Article slug (optional)
+ * @returns {string} Full URL to blog homepage or article
+ * 
+ * Examples:
+ * - getBlogUrl() -> https://blog.traveltripntips.com/
+ * - getBlogUrl('my-article') -> https://blog.traveltripntips.com/blog/my-article
+ */
 export const getBlogUrl = (slug = null) => {
   if (slug) {
     return `${BLOG_SUBDOMAIN_URL}/blog/${slug}`;
   }
-  return `${BLOG_SUBDOMAIN_URL}/blog`;
+  // Blog homepage is at the root of the subdomain
+  return BLOG_SUBDOMAIN_URL;
 };
 
+// API endpoint for fetching latest articles from the new blog
 export const BLOG_API_URL = `${BLOG_SUBDOMAIN_URL}/api/articles/latest`;
 
-export default { BlogListRedirect, BlogArticleRedirect, getBlogUrl, BLOG_API_URL };
+// Export the subdomain URL for direct access if needed
+export const BLOG_BASE_URL = BLOG_SUBDOMAIN_URL;
+
+export default { BlogListRedirect, BlogArticleRedirect, getBlogUrl, BLOG_API_URL, BLOG_BASE_URL };
