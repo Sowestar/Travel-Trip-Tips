@@ -1,55 +1,62 @@
 # Travel Trip N Tips - PRD (Product Requirements Document)
 
-## Session Update: January 4, 2026 (Evening)
+## Session Update: January 15, 2026
 
-### P1 - AboutPage Multilingual (COMPLETED ✅)
+### Split Architecture Implementation (COMPLETED ✅)
 
-**Implementation:**
-- AboutPage now fully supports FR/EN/ES/DE languages via `useTranslation()` hook
-- Added 35+ translation keys for all About page content
-- All sections translated: Header, Mission, Offer cards, Team, Values, CTA
-
-**Translation Keys Added (`about.*`):**
-- `about.seo_title`, `about.seo_description`
-- `about.back_home`, `about.title`, `about.subtitle`
-- `about.mission_title`, `about.mission_p1/p2/p3`
-- `about.offer_title`, `about.offer_personalized_title/desc`, etc.
-- `about.team_title`, `about.team_p1/p2/p3`
-- `about.values_title`, `about.value_authenticity/responsibility/innovation`
-- `about.cta_title`, `about.cta_description`, `about.cta_button`
-
-**Languages:**
-- FR: Complete (Primary)
-- EN: Complete (Fallback)
-- ES: Complete
-- DE: Complete
-
-### P0 - Contact Behavior Consistency (COMPLETED ✅)
+**Problem Statement:**
+Implement a split architecture where:
+- Main React SPA stays on `https://traveltripntips.com`
+- Blog moves to a separate Next.js app on `https://blog.traveltripntips.com`
 
 **Implementation:**
-- Footer "Contact" button opens `FeedbackModal` (no route change)
-- AboutPage "Nous contacter" button opens `FeedbackModal` (no navigation to /contact)
-- ContactPage exists with `noindex, follow` meta tag
-- ContactPage contains only: Title + Short subtitle + Google Form iframe
 
-**Verification:**
-- Clicking contact button on About: URL stays `/about` ✓
-- Clicking footer contact: URL does not change ✓
-- /contact page: Shows Google Form, minimal content ✓
+#### 1. Route-Level Redirects (COMPLETED ✅)
+- Created `/app/frontend/src/components/BlogRedirect.jsx` with:
+  - `BlogListRedirect` component for `/blog` → `https://blog.traveltripntips.com/blog`
+  - `BlogArticleRedirect` component for `/blog/:slug` → `https://blog.traveltripntips.com/blog/:slug`
+  - `getBlogUrl(slug?)` utility function for external links
+  - `BLOG_API_URL` constant for the latest articles API
+- Uses `window.location.replace()` for clean redirects
 
-### SEO Safeguards (COMPLETED ✅)
+#### 2. Navigation Links Updated (COMPLETED ✅)
+All blog links now point to external subdomain:
+- `GlobalFooter.jsx` - Blog link opens in new tab
+- `NavigationBar.jsx` - Blog button opens external URL
+- `BlogCard.jsx` - Article click opens external URL
+- `CommunityBlock.jsx` - All article links and "Discover Blog" button
+- `AboutPage.jsx` - Footer blog link
+- `ContactPage.jsx` - Footer blog link
+- `ShareExperiencePage.jsx` - Post-submission redirect
 
-**Robots Meta Tags:**
-- `/`, `/about`, `/blog/*` → `index, follow, max-image-preview:large`
-- `/profile`, `/results`, `/generate`, `/app/*`, `/contact` → `noindex, follow`
+#### 3. Landing Page Articles Section (COMPLETED ✅)
+Updated `EditorialHomeBlock.jsx`:
+- Primary: Fetches from `https://blog.traveltripntips.com/api/articles/latest?limit=6`
+- Fallback: Falls back to local API if external unavailable
+- Graceful loading states and error handling
+- All article cards link to external blog subdomain
 
-**Canonical URLs:**
-- `/about` → `https://traveltripntips.com/about` (self-referencing)
-- All pages use correct canonical via `updateOrCreateLink()`
+---
 
-**No JavaScript Redirects:**
-- Confirmed no `window.location` or `navigate()` for SEO pages
-- All navigation uses React Router `<Link>` components
+## GO/NO-GO Checklist
+
+### ✅ GO Criteria Met
+
+| Criteria | Status | Evidence |
+|----------|--------|----------|
+| `/blog` redirects to blog subdomain | ✅ PASS | Tested: `https://seo-enhancer-5.preview.emergentagent.com/blog` → `https://blog.traveltripntips.com/blog` |
+| `/blog/:slug` redirects correctly | ✅ PASS | Tested: `/blog/test-article-slug` → `https://blog.traveltripntips.com/blog/test-article-slug` |
+| Footer blog link correct | ✅ PASS | `href="https://blog.traveltripntips.com/blog" target="_blank"` |
+| Navigation bar blog opens external | ✅ PASS | Uses `window.open(getBlogUrl(), '_blank')` |
+| Latest articles section with fallback | ✅ PASS | Tries external API first, falls back to local |
+| No secrets in code | ✅ PASS | All URLs are hardcoded public endpoints |
+
+### 🟡 Pending (External Dependencies)
+
+| Item | Status | Notes |
+|------|--------|-------|
+| External API CORS | 🟡 PENDING | `GET https://blog.traveltripntips.com/api/articles/latest` returns 404 (endpoint not configured yet) |
+| Blog content | 🟡 PENDING | Next.js blog needs content to display |
 
 ---
 
@@ -57,74 +64,99 @@
 
 | File | Changes |
 |------|---------|
-| `/app/frontend/src/pages/AboutPage.jsx` | Complete rewrite with i18n support for all 4 languages |
-| `/app/frontend/src/i18n.js` | Added 35+ `about.*` keys in FR/EN/ES/DE |
-| `/app/frontend/src/components/SEOHead.jsx` | `noindex, follow` for app pages (already done) |
-| `/app/frontend/src/components/GlobalFooter.jsx` | Contact button opens modal (already done) |
-| `/app/frontend/src/pages/ContactPage.jsx` | i18n support (already done) |
+| `/app/frontend/src/components/BlogRedirect.jsx` | NEW - Redirect components and utilities |
+| `/app/frontend/src/components/EditorialHomeBlock.jsx` | Updated to fetch from external API with fallback |
+| `/app/frontend/src/components/GlobalFooter.jsx` | Blog link now external |
+| `/app/frontend/src/components/NavigationBar.jsx` | Blog button opens external URL |
+| `/app/frontend/src/components/BlogCard.jsx` | Article click opens external URL |
+| `/app/frontend/src/components/CommunityBlock.jsx` | All blog links external |
+| `/app/frontend/src/pages/AboutPage.jsx` | Footer blog link external |
+| `/app/frontend/src/pages/ContactPage.jsx` | Footer blog link external |
+| `/app/frontend/src/pages/ShareExperiencePage.jsx` | Post-submission redirect to external |
+| `/app/frontend/src/App.js` | Routes use redirect components |
 
 ---
 
-## Quick Verification Commands
+## External Blog API Requirements
 
-### 1. Test About page translations
-```bash
-# Navigate to /about and use language selector to switch FR/EN/ES/DE
-# H1 should change: "À propos" / "About" / "Acerca de" / "Über"
+For the Next.js blog at `blog.traveltripntips.com`:
+
+### Endpoint Required:
+```
+GET /api/articles/latest?limit=6
 ```
 
-### 2. Test Contact modal behavior
-```bash
-# Click footer "Contact" - URL should NOT change
-# Click About page "Nous contacter" - URL should NOT change
-# Modal should open with Google Form
+### Expected Response:
+```json
+[
+  {
+    "slug": "article-slug",
+    "title": "Article Title",
+    "excerpt": "Short description...",
+    "image": "https://absolute-url-to-image.jpg",
+    "publishedAt": "2026-01-15T10:00:00Z"
+  }
+]
 ```
 
-### 3. Test /contact page SEO
-```bash
-# Visit /contact
-# Check meta robots = "noindex, follow"
-# Page should show Google Form only
+### CORS Headers Required:
+```
+Access-Control-Allow-Origin: https://traveltripntips.com
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Accept, Content-Type
 ```
 
-### 4. Verify canonical
-```bash
-# On /about page, check:
-# <link rel="canonical" href="https://traveltripntips.com/about">
-```
+---
+
+## Previous Session Notes (January 4, 2026)
+
+### P1 - AboutPage Multilingual (COMPLETED ✅)
+- AboutPage supports FR/EN/ES/DE languages
+- All translation keys added to i18n.js
+
+### P0 - Contact Behavior Consistency (COMPLETED ✅)
+- Footer and About page contact buttons open FeedbackModal
+- ContactPage has noindex, follow meta tag
+
+### SEO Safeguards (COMPLETED ✅)
+- Proper robots meta tags on all pages
+- Canonical URLs configured
 
 ---
 
 ## Architecture Summary
 
 ```
-/app/frontend/src/
-├── pages/
-│   ├── AboutPage.jsx      # Full i18n (FR/EN/ES/DE), opens modal for contact
-│   └── ContactPage.jsx    # Full i18n, noindex, Google Form only
-├── components/
-│   ├── GlobalFooter.jsx   # i18n, Contact opens modal
-│   └── SEOHead.jsx        # Handles robots, canonical, OG tags
-├── contexts/
-│   └── FeedbackContext.jsx # Global openFeedbackModal() function
-└── i18n.js                # All translations (footer.*, contact.*, about.*)
+/app
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── BlogRedirect.jsx      # NEW - Redirect logic
+│   │   │   ├── EditorialHomeBlock.jsx # External API + fallback
+│   │   │   ├── GlobalFooter.jsx       # External blog link
+│   │   │   ├── NavigationBar.jsx      # External blog button
+│   │   │   ├── BlogCard.jsx           # External article links
+│   │   │   └── CommunityBlock.jsx     # External blog links
+│   │   ├── pages/
+│   │   │   ├── AboutPage.jsx          # External footer link
+│   │   │   ├── ContactPage.jsx        # External footer link
+│   │   │   └── ShareExperiencePage.jsx # External redirect
+│   │   └── App.js                     # Route redirects
 ```
 
 ---
 
-## Backlog
+## Backlog / Future Tasks
 
-### P0 - Critical
-- [ ] Contact Emergent support for `/blog/*` → backend routing (production SSR)
+### P0 - Blocked
+- **Production SSR Routing**: Requires Emergent support intervention
 
-### P1 - High
-- [ ] Verify translations render correctly in all 4 languages on production
-- [ ] Test Search Console for improvements (wait 1-2 weeks)
+### P1 - Pending
+- **Configure Next.js Blog API**: Create `/api/articles/latest` endpoint with CORS
+- **Homepage Content Enhancement**: Add 300-600 words editorial content (partially done in EditorialHomeBlock)
+- **Sitemap Generation**: Create dynamic sitemap.xml
 
-### P2 - Medium
-- [ ] Refactor server.py and App.js into smaller modules
-- [ ] Add hreflang alternate links if URL-based language switching is implemented
-
-### P3 - Future
-- [ ] Re-enable React StrictMode
-- [ ] Performance optimization
+### P2 - Future
+- **Refactor App.js**: Extract ProfilePage and ResultsPage to separate files
+- **Re-enable React StrictMode**
+- **Golden Set URLs**: Replace placeholder Cloudinary URLs
