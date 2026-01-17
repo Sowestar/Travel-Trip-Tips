@@ -49,7 +49,7 @@ const NOINDEX_PATHS = [
  * @param {string} pathname - Current pathname
  * @returns {{ lang: string, basePath: string }}
  */
-export function extractLanguageFromPath(pathname) {
+function extractLanguageFromPath(pathname) {
   const segments = pathname.split('/').filter(Boolean);
   const firstSegment = segments[0];
   
