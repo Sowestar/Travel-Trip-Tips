@@ -2,106 +2,75 @@
 
 ## Session Update: January 17, 2026
 
-### Multi-Language SEO Implementation - COMPLETED ✅
+### Multi-Language Content Translation - COMPLETED ✅
 
 **Problem Statement:**
-Enable correct multi-language SEO without over-indexing SPA routes.
+Pages /en, /es, /de and /en/about, /es/about, /de/about displayed French-only content despite correct hreflang/canonical tags.
 
-**Implementation Completed:**
+**Root Cause:**
+i18n was initialized with hardcoded `lng: 'fr'` without detecting language from URL path.
 
-#### 1. URL-Based Language Structure (COMPLETED ✅)
-- Routes added: `/`, `/en`, `/es`, `/de` (homepages)
-- Routes added: `/about`, `/en/about`, `/es/about`, `/de/about`
-- Language detection from URL path with automatic i18n sync
-- No query params (`?lang=`) used
+**Solution Implemented:**
+1. Modified `/app/frontend/src/i18n.js` to detect language from URL on initialization
+2. Updated `/app/frontend/public/index.html` hreflang tags to use URL-based format (not `?lang=`)
 
-#### 2. Indexable Pages Control (COMPLETED ✅)
-**Indexable (index, follow):**
-- `/`, `/en`, `/es`, `/de` (homepages)
-- `/about`, `/en/about`, `/es/about`, `/de/about`
-- `/legal`, `/terms`, `/privacy`
+**Verification Results:**
 
-**Noindex (noindex, follow):**
-- `/results`, `/profile`, `/activity/*`
-- `/conseils-exclusifs`, `/contact`
-- `/payment-success`, `/payment-cancelled`
-- `/share-experience`, `/blog` (redirects)
+| Page | Language | Content | Status |
+|------|----------|---------|--------|
+| `/en` | English | "Discover unique experiences..." | ✅ |
+| `/es` | Spanish | "Descubre experiencias únicas..." | ✅ |
+| `/de` | German | "Entdecken Sie einzigartige..." | ✅ |
+| `/en/about` | English | "About Travel Trip N Tips" | ✅ |
+| `/es/about` | Spanish | "Acerca de Travel Trip N Tips" | ✅ |
+| `/de/about` | German | "Über Travel Trip N Tips" | ✅ |
 
-#### 3. Hreflang Implementation (COMPLETED ✅)
-On all indexable pages, 5 hreflang tags are injected:
-```html
-<link rel="alternate" hreflang="fr" href="https://traveltripntips.com/" />
-<link rel="alternate" hreflang="en" href="https://traveltripntips.com/en" />
-<link rel="alternate" hreflang="es" href="https://traveltripntips.com/es" />
-<link rel="alternate" hreflang="de" href="https://traveltripntips.com/de" />
-<link rel="alternate" hreflang="x-default" href="https://traveltripntips.com/" />
-```
-
-#### 4. Canonical URLs (COMPLETED ✅)
-- Self-referencing canonicals for each language
-- Example: `/en` → `https://traveltripntips.com/en`
-
-#### 5. Sitemap with Hreflang (COMPLETED ✅)
-- Endpoint: `/api/sitemap-main.xml`
-- Contains ONLY indexable pages
-- Full hreflang support for multi-language pages
-- Excluded: `/results`, `/profile`, `/blog`, etc.
-
-#### 6. HTML Lang Attribute (COMPLETED ✅)
-- Dynamically set based on URL path
-- Example: `/en` → `<html lang="en">`
+**SEO Tags Unchanged:**
+- ✅ hreflang: 5 tags (fr, en, es, de, x-default)
+- ✅ Canonical: Self-referencing per language
+- ✅ Sitemap: Only indexable pages with hreflang
 
 ---
 
-## Files Modified
+### Previous: Multi-Language SEO Implementation (January 17, 2026)
+
+**Completed:**
+- URL-based language structure: `/`, `/en`, `/es`, `/de`
+- Indexable pages control (noindex for app routes)
+- hreflang implementation with 5 tags
+- Sitemap with only indexable pages + hreflang
+
+---
+
+### Previous: Split Blog Architecture (January 15, 2026)
+
+**Completed:**
+- `/blog` → `https://blog.traveltripntips.com/`
+- `/blog/:slug` → `https://blog.traveltripntips.com/blog/:slug`
+- Latest articles from external API
+
+**Pending:**
+- 🔴 CORS on blog.traveltripntips.com (duplicate headers)
+
+---
+
+## Files Modified This Session
 
 | File | Changes |
 |------|---------|
-| `/app/frontend/src/components/SEOHead.jsx` | Complete rewrite with hreflang, language detection |
-| `/app/frontend/src/components/LanguageRoute.jsx` | NEW - Language switching utilities |
-| `/app/frontend/src/App.js` | Added language-prefixed routes, language sync |
-| `/app/frontend/src/pages/AboutPage.jsx` | Added language sync from URL |
-| `/app/backend/server.py` | Updated sitemap with only indexable pages + hreflang |
-
----
-
-## Verification Results
-
-| Feature | Status | Evidence |
-|---------|--------|----------|
-| `/en` sets lang="en" | ✅ PASS | HTML lang attribute = "en" |
-| 5 hreflang tags on indexable pages | ✅ PASS | fr, en, es, de, x-default |
-| Canonical URL correct | ✅ PASS | `https://traveltripntips.com/en` |
-| Robots index, follow on homepage | ✅ PASS | meta content verified |
-| Sitemap only indexable pages | ✅ PASS | No /results, /profile in XML |
-
----
-
-## Previous Session: Split Blog Architecture (January 15, 2026)
-
-### Completed ✅
-- `/blog` redirects to `https://blog.traveltripntips.com/`
-- `/blog/:slug` redirects to `https://blog.traveltripntips.com/blog/:slug`
-- All navigation links point to external blog subdomain
-- Latest articles section fetches from external API (when CORS configured)
-
-### Pending
-- 🔴 CORS on blog.traveltripntips.com needs to return single origin
+| `/app/frontend/src/i18n.js` | Added `detectLanguageFromURL()` for URL-based language detection |
+| `/app/frontend/public/index.html` | Updated hreflang to URL format (removed `?lang=`) |
 
 ---
 
 ## Backlog
 
 ### P0 - Critical
-- Fix CORS headers on blog.traveltripntips.com (returns duplicate origins)
-
-### P1 - High
-- Complete translations for About page (EN/ES/DE content)
-- Add translations for homepage editorial content
+- Fix CORS headers on blog.traveltripntips.com
 
 ### P2 - Future
-- Refactor App.js (extract ProfilePage, ResultsPage to separate files)
-- Legal pages translation (legal, terms, privacy)
+- Translate legal pages (legal, terms, privacy) to EN/ES/DE
+- Refactor App.js (extract page components)
 
 ---
 
