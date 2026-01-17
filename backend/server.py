@@ -8079,49 +8079,101 @@ async def get_country_carousel(country: str):
 @api_router.get("/sitemap-main.xml")
 async def generate_main_sitemap():
     """
-    Génère le sitemap principal avec toutes les pages statiques
+    Génère le sitemap principal avec UNIQUEMENT les pages indexables
+    Multi-language SEO avec hreflang
+    
+    INDEXABLE PAGES:
+    - / (homepage - all languages)
+    - /fr, /en, /es, /de (language homepages)
+    - /about (all languages)
+    - /legal, /terms, /privacy (legal pages)
+    
+    EXCLUDED (noindex):
+    - /results, /profile, /activity/*, /conseils-exclusifs, /contact, /blog (redirects)
     """
     try:
-        production_domain = os.environ.get('PRODUCTION_DOMAIN', 'https://traveltripntips.com')
+        production_domain = 'https://traveltripntips.com'
         current_date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+        languages = ['fr', 'en', 'es', 'de']
         
-        # Construction du XML
         xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>']
         xml_lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')
-        xml_lines.append('        xmlns:xhtml="http://www.w3.org/1999/xhtml"')
-        xml_lines.append('        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">')
+        xml_lines.append('        xmlns:xhtml="http://www.w3.org/1999/xhtml">')
         
-        # Pages principales avec leurs priorités
-        pages = [
-            {'url': '/', 'priority': '1.0', 'changefreq': 'daily'},
-            {'url': '/profile', 'priority': '0.8', 'changefreq': 'weekly'},
-            {'url': '/results', 'priority': '0.9', 'changefreq': 'daily'},
-            {'url': '/conseils-exclusifs', 'priority': '0.7', 'changefreq': 'weekly'},
-            {'url': '/blog', 'priority': '0.8', 'changefreq': 'daily'},
-            {'url': '/legal', 'priority': '0.3', 'changefreq': 'monthly'},
-            {'url': '/terms', 'priority': '0.3', 'changefreq': 'monthly'},
-            {'url': '/privacy', 'priority': '0.3', 'changefreq': 'monthly'},
+        # === HOMEPAGE (all languages) ===
+        # Default homepage (fr)
+        xml_lines.append('  <url>')
+        xml_lines.append(f'    <loc>{production_domain}/</loc>')
+        xml_lines.append(f'    <lastmod>{current_date}</lastmod>')
+        xml_lines.append('    <changefreq>daily</changefreq>')
+        xml_lines.append('    <priority>1.0</priority>')
+        xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{production_domain}/"/>')
+        xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="fr" href="{production_domain}/"/>')
+        xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{production_domain}/en"/>')
+        xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="es" href="{production_domain}/es"/>')
+        xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="de" href="{production_domain}/de"/>')
+        xml_lines.append('  </url>')
+        
+        # Language-specific homepages
+        for lang in ['en', 'es', 'de']:
+            xml_lines.append('  <url>')
+            xml_lines.append(f'    <loc>{production_domain}/{lang}</loc>')
+            xml_lines.append(f'    <lastmod>{current_date}</lastmod>')
+            xml_lines.append('    <changefreq>daily</changefreq>')
+            xml_lines.append('    <priority>0.9</priority>')
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{production_domain}/"/>')
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="fr" href="{production_domain}/"/>')
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{production_domain}/en"/>')
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="es" href="{production_domain}/es"/>')
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="de" href="{production_domain}/de"/>')
+            xml_lines.append('  </url>')
+        
+        # === ABOUT PAGE (all languages) ===
+        xml_lines.append('  <url>')
+        xml_lines.append(f'    <loc>{production_domain}/about</loc>')
+        xml_lines.append(f'    <lastmod>{current_date}</lastmod>')
+        xml_lines.append('    <changefreq>weekly</changefreq>')
+        xml_lines.append('    <priority>0.8</priority>')
+        xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{production_domain}/about"/>')
+        xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="fr" href="{production_domain}/about"/>')
+        xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{production_domain}/en/about"/>')
+        xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="es" href="{production_domain}/es/about"/>')
+        xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="de" href="{production_domain}/de/about"/>')
+        xml_lines.append('  </url>')
+        
+        for lang in ['en', 'es', 'de']:
+            xml_lines.append('  <url>')
+            xml_lines.append(f'    <loc>{production_domain}/{lang}/about</loc>')
+            xml_lines.append(f'    <lastmod>{current_date}</lastmod>')
+            xml_lines.append('    <changefreq>weekly</changefreq>')
+            xml_lines.append('    <priority>0.7</priority>')
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{production_domain}/about"/>')
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="fr" href="{production_domain}/about"/>')
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{production_domain}/en/about"/>')
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="es" href="{production_domain}/es/about"/>')
+            xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="de" href="{production_domain}/de/about"/>')
+            xml_lines.append('  </url>')
+        
+        # === LEGAL PAGES (single language, no hreflang needed) ===
+        legal_pages = [
+            {'url': '/legal', 'priority': '0.3'},
+            {'url': '/terms', 'priority': '0.3'},
+            {'url': '/privacy', 'priority': '0.3'},
         ]
         
-        for page in pages:
+        for page in legal_pages:
             xml_lines.append('  <url>')
             xml_lines.append(f'    <loc>{production_domain}{page["url"]}</loc>')
             xml_lines.append(f'    <lastmod>{current_date}</lastmod>')
-            xml_lines.append(f'    <changefreq>{page["changefreq"]}</changefreq>')
+            xml_lines.append('    <changefreq>monthly</changefreq>')
             xml_lines.append(f'    <priority>{page["priority"]}</priority>')
-            
-            # Ajouter hreflang pour les pages principales
-            if page['url'] in ['/', '/conseils-exclusifs']:
-                for lang in ['fr', 'en', 'es', 'de']:
-                    xml_lines.append(f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{production_domain}{page["url"]}?lang={lang}"/>')
-            
             xml_lines.append('  </url>')
         
         xml_lines.append('</urlset>')
         
         xml_content = '\n'.join(xml_lines)
         
-        logging.info(f"✅ Generated main sitemap with {len(pages)} pages")
+        logging.info(f"✅ Generated multilingual sitemap")
         
         return Response(
             content=xml_content,
