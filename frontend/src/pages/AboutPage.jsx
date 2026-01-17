@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Users, Globe, Heart, MapPin, Mail, ArrowLeft } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
@@ -10,10 +10,23 @@ import { getBlogUrl } from '../components/BlogRedirect';
  * AboutPage - Company and editorial mission page
  * Required for AdSense compliance - INDEXABLE
  * Fully multilingual: FR/EN/ES/DE
+ * URL-based language: /about, /en/about, /es/about, /de/about
  */
 const AboutPage = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { openFeedbackModal } = useFeedback();
+  const location = useLocation();
+
+  // Sync language from URL path (e.g., /en/about, /es/about, /de/about)
+  useEffect(() => {
+    const SUPPORTED_LANGUAGES = ['fr', 'en', 'es', 'de'];
+    const pathSegments = location.pathname.split('/').filter(Boolean);
+    const urlLang = pathSegments[0];
+    
+    if (SUPPORTED_LANGUAGES.includes(urlLang) && i18n.language !== urlLang) {
+      i18n.changeLanguage(urlLang);
+    }
+  }, [location.pathname, i18n]);
 
   return (
     <div className="min-h-screen bg-gray-50">
