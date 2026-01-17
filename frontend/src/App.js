@@ -2439,6 +2439,14 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen font-primary" style={{ backgroundColor: 'var(--background-primary)' }}>
+      {/* SEO Head with multi-language hreflang support */}
+      <SEOHead 
+        title={t('app.name', 'Travel Trip N Tips')}
+        description={t('home.title', 'Découvrez des expériences uniques adaptées à vos envies de voyage')}
+        keywords="voyage, travel, trip, tips, destinations, activités, experiences"
+        image="https://traveltripntips.com/og-image.jpg"
+      />
+      
       {/* Universal Header - SUPPRIMÉ SELON LES DEMANDES D'AMÉLIORATION */}
       {/* <UniversalHeader userSession={userSession} /> */}
       
