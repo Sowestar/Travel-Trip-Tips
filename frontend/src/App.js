@@ -2224,6 +2224,17 @@ const HomePage = () => {
   const location = useLocation();
   const userSession = getUserSession();
 
+  // Sync language from URL path (e.g., /en, /es, /de)
+  useEffect(() => {
+    const SUPPORTED_LANGUAGES = ['fr', 'en', 'es', 'de'];
+    const pathSegments = location.pathname.split('/').filter(Boolean);
+    const urlLang = pathSegments[0];
+    
+    if (SUPPORTED_LANGUAGES.includes(urlLang) && i18n.language !== urlLang) {
+      i18n.changeLanguage(urlLang);
+    }
+  }, [location.pathname, i18n]);
+
   const loadUserStatus = async () => {
     try {
       const response = await axios.get(`${API}/credits/balance/${userSession}`);
