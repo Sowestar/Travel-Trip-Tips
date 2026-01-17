@@ -1,80 +1,107 @@
 # Travel Trip N Tips - PRD (Product Requirements Document)
 
-## Session Update: January 15, 2026
+## Session Update: January 17, 2026
 
-### Split Architecture Blog - COMPLETED ✅
+### Multi-Language SEO Implementation - COMPLETED ✅
 
 **Problem Statement:**
-Implement a split architecture where:
-- Main React SPA stays on `https://traveltripntips.com`
-- Blog moves to a separate Next.js app on `https://blog.traveltripntips.com`
+Enable correct multi-language SEO without over-indexing SPA routes.
 
 **Implementation Completed:**
 
-#### 1. Route-Level Redirects (COMPLETED ✅)
-- Created `/app/frontend/src/components/BlogRedirect.jsx` with:
-  - `BlogListRedirect`: `/blog` → `https://blog.traveltripntips.com/` (root, NOT /blog)
-  - `BlogArticleRedirect`: `/blog/:slug` → `https://blog.traveltripntips.com/blog/:slug`
-- Uses `window.location.replace()` for clean redirects
+#### 1. URL-Based Language Structure (COMPLETED ✅)
+- Routes added: `/`, `/en`, `/es`, `/de` (homepages)
+- Routes added: `/about`, `/en/about`, `/es/about`, `/de/about`
+- Language detection from URL path with automatic i18n sync
+- No query params (`?lang=`) used
 
-#### 2. Navigation Links Updated (COMPLETED ✅)
-All blog links now point to external subdomain ROOT:
-- `GlobalFooter.jsx` - Blog link: `https://blog.traveltripntips.com`
-- `NavigationBar.jsx` - Blog button opens external URL in new tab
-- `BlogCard.jsx` - Article click opens external URL
-- `CommunityBlock.jsx` - All article links and "Discover Blog" button
-- `AboutPage.jsx` - Footer blog link
-- `ContactPage.jsx` - Footer blog link
-- `ShareExperiencePage.jsx` - Post-submission redirect
+#### 2. Indexable Pages Control (COMPLETED ✅)
+**Indexable (index, follow):**
+- `/`, `/en`, `/es`, `/de` (homepages)
+- `/about`, `/en/about`, `/es/about`, `/de/about`
+- `/legal`, `/terms`, `/privacy`
 
-#### 3. Landing Page Articles Section (COMPLETED ✅)
-Updated `EditorialHomeBlock.jsx` and `CommunityBlock.jsx`:
-- Fetch from `https://blog.traveltripntips.com/api/articles/latest?limit=6`
-- **NO fallback to old local API** - only uses new external blog
-- Graceful error handling with "Visit blog" CTA when API unavailable
-- All article cards link to: `https://blog.traveltripntips.com/blog/{slug}`
+**Noindex (noindex, follow):**
+- `/results`, `/profile`, `/activity/*`
+- `/conseils-exclusifs`, `/contact`
+- `/payment-success`, `/payment-cancelled`
+- `/share-experience`, `/blog` (redirects)
+
+#### 3. Hreflang Implementation (COMPLETED ✅)
+On all indexable pages, 5 hreflang tags are injected:
+```html
+<link rel="alternate" hreflang="fr" href="https://traveltripntips.com/" />
+<link rel="alternate" hreflang="en" href="https://traveltripntips.com/en" />
+<link rel="alternate" hreflang="es" href="https://traveltripntips.com/es" />
+<link rel="alternate" hreflang="de" href="https://traveltripntips.com/de" />
+<link rel="alternate" hreflang="x-default" href="https://traveltripntips.com/" />
+```
+
+#### 4. Canonical URLs (COMPLETED ✅)
+- Self-referencing canonicals for each language
+- Example: `/en` → `https://traveltripntips.com/en`
+
+#### 5. Sitemap with Hreflang (COMPLETED ✅)
+- Endpoint: `/api/sitemap-main.xml`
+- Contains ONLY indexable pages
+- Full hreflang support for multi-language pages
+- Excluded: `/results`, `/profile`, `/blog`, etc.
+
+#### 6. HTML Lang Attribute (COMPLETED ✅)
+- Dynamically set based on URL path
+- Example: `/en` → `<html lang="en">`
 
 ---
 
-## GO/NO-GO Checklist
-
-### ✅ SPA-Side Implementation COMPLETE
-
-| Criteria | Status | Evidence |
-|----------|--------|----------|
-| `/blog` redirects to blog subdomain ROOT | ✅ PASS | `window.location.replace('https://blog.traveltripntips.com')` |
-| `/blog/:slug` redirects to article | ✅ PASS | `window.location.replace('https://blog.traveltripntips.com/blog/[slug]')` |
-| Footer blog link correct | ✅ PASS | `href="https://blog.traveltripntips.com" target="_blank"` |
-| Navigation bar blog button | ✅ PASS | Opens external URL in new tab |
-| Latest articles fetches from new API | ✅ PASS | Uses `BLOG_API_URL` only, no local fallback |
-| Article cards link to subdomain | ✅ PASS | `https://blog.traveltripntips.com/blog/{slug}` |
-| No secrets in code | ✅ PASS | All URLs are hardcoded public endpoints |
-
-### 🔴 Next.js Blog-Side CORS Issue
-
-| Item | Status | Notes |
-|------|--------|-------|
-| `/api/articles/latest` CORS | 🔴 ERROR | Returns multiple `Access-Control-Allow-Origin` values - see `/app/CORS_FIX_INSTRUCTIONS.md` |
-
-**Error observed:**
-```
-Access-Control-Allow-Origin header contains multiple values 
-'https://seo-enhancer-5.preview.emergentagent.com, https://traveltripntips.com'
-but only one is allowed.
-```
-
-**Fix required on Next.js blog:** Return only ONE origin dynamically based on request.
-
----
-
-## Files Modified This Session
+## Files Modified
 
 | File | Changes |
 |------|---------|
-| `/app/frontend/src/components/BlogRedirect.jsx` | Fixed: `/blog` → root, not `/blog` path |
-| `/app/frontend/src/components/EditorialHomeBlock.jsx` | Removed local API fallback |
-| `/app/frontend/src/components/CommunityBlock.jsx` | Removed local API fallback |
-| `/app/CORS_FIX_INSTRUCTIONS.md` | NEW - Instructions for Next.js CORS fix |
+| `/app/frontend/src/components/SEOHead.jsx` | Complete rewrite with hreflang, language detection |
+| `/app/frontend/src/components/LanguageRoute.jsx` | NEW - Language switching utilities |
+| `/app/frontend/src/App.js` | Added language-prefixed routes, language sync |
+| `/app/frontend/src/pages/AboutPage.jsx` | Added language sync from URL |
+| `/app/backend/server.py` | Updated sitemap with only indexable pages + hreflang |
+
+---
+
+## Verification Results
+
+| Feature | Status | Evidence |
+|---------|--------|----------|
+| `/en` sets lang="en" | ✅ PASS | HTML lang attribute = "en" |
+| 5 hreflang tags on indexable pages | ✅ PASS | fr, en, es, de, x-default |
+| Canonical URL correct | ✅ PASS | `https://traveltripntips.com/en` |
+| Robots index, follow on homepage | ✅ PASS | meta content verified |
+| Sitemap only indexable pages | ✅ PASS | No /results, /profile in XML |
+
+---
+
+## Previous Session: Split Blog Architecture (January 15, 2026)
+
+### Completed ✅
+- `/blog` redirects to `https://blog.traveltripntips.com/`
+- `/blog/:slug` redirects to `https://blog.traveltripntips.com/blog/:slug`
+- All navigation links point to external blog subdomain
+- Latest articles section fetches from external API (when CORS configured)
+
+### Pending
+- 🔴 CORS on blog.traveltripntips.com needs to return single origin
+
+---
+
+## Backlog
+
+### P0 - Critical
+- Fix CORS headers on blog.traveltripntips.com (returns duplicate origins)
+
+### P1 - High
+- Complete translations for About page (EN/ES/DE content)
+- Add translations for homepage editorial content
+
+### P2 - Future
+- Refactor App.js (extract ProfilePage, ResultsPage to separate files)
+- Legal pages translation (legal, terms, privacy)
 
 ---
 
