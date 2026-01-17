@@ -5460,22 +5460,45 @@ function App() {
             <AdSenseRouteHandler />
             
             <Routes>
+              {/* === INDEXABLE PAGES (with multi-language support) === */}
+              {/* Homepage - default (fr) */}
               <Route path="/" element={<HomePage />} />
+              {/* Homepage - other languages */}
+              <Route path="/en" element={<HomePage />} />
+              <Route path="/es" element={<HomePage />} />
+              <Route path="/de" element={<HomePage />} />
+              
+              {/* About page - default (fr) */}
               <Route path="/about" element={<AboutPage />} />
+              {/* About page - other languages */}
+              <Route path="/en/about" element={<AboutPage />} />
+              <Route path="/es/about" element={<AboutPage />} />
+              <Route path="/de/about" element={<AboutPage />} />
+              
+              {/* Legal pages */}
+              <Route path="/legal" element={<LegalNoticePage />} />
+              <Route path="/terms" element={<TermsOfUsePage />} />
+              <Route path="/privacy" element={<PrivacyPolicyPage />} />
+              
+              {/* === NOINDEX PAGES (app routes) === */}
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/results" element={<ResultsPage />} />
               <Route path="/conseils-exclusifs" element={<ConseilsExclusifsPage />} />
               <Route path="/payment-success" element={<PaymentSuccessPage />} />
               <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
-              <Route path="/legal" element={<LegalNoticePage />} />
-              <Route path="/terms" element={<TermsOfUsePage />} />
-              <Route path="/privacy" element={<PrivacyPolicyPage />} />
               <Route path="/share-experience" element={<ShareExperiencePage />} />
+              <Route path="/activity/:id" element={<ActivityDetailPagePremium />} />
+              
               {/* Blog routes - redirect to external blog subdomain */}
               <Route path="/blog" element={<BlogListRedirect />} />
               <Route path="/blog/:articleId" element={<BlogArticleRedirect />} />
-              <Route path="/activity/:id" element={<ActivityDetailPagePremium />} />
+              
+              {/* Language-prefixed app routes (noindex) */}
+              <Route path="/:lang/profile" element={<ProfilePage />} />
+              <Route path="/:lang/results" element={<ResultsPage />} />
+              <Route path="/:lang/contact" element={<ContactPage />} />
+              <Route path="/:lang/activity/:id" element={<ActivityDetailPagePremium />} />
 
             </Routes>
           </FeedbackProvider>
