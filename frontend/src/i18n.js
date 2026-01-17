@@ -2498,11 +2498,24 @@ const resources = {
   }
 };
 
+// Function to detect language from URL path
+const detectLanguageFromURL = () => {
+  const SUPPORTED_LANGUAGES = ['fr', 'en', 'es', 'de'];
+  const pathname = window.location.pathname;
+  const segments = pathname.split('/').filter(Boolean);
+  const urlLang = segments[0];
+  
+  if (SUPPORTED_LANGUAGES.includes(urlLang)) {
+    return urlLang;
+  }
+  return 'fr'; // Default to French
+};
+
 i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: 'fr', // Default to French for TTT
+    lng: detectLanguageFromURL(), // Detect from URL, default to French
     fallbackLng: 'en', // Fallback to English
     debug: false,
 
