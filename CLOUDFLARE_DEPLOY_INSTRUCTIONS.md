@@ -9,110 +9,201 @@
 4. Paste the code from `/app/CLOUDFLARE_WORKER_SEO.js`
 5. Click "Save and Deploy"
 
-### Add Route:
-1. Go to Workers & Pages > ttt-seo-rewriter > Settings > Triggers
-2. Add route: `traveltripntips.com/*`
-3. Add route: `www.traveltripntips.com/*`
+---
+
+## 2. Add Worker Routes (CRITICAL - DO NOT USE /*)
+
+⚠️ **DO NOT use `traveltripntips.com/*`** - This impacts static assets (JS/CSS/API).
+
+### Required Routes (add ALL of these):
+
+| Route | Purpose |
+|-------|---------|
+| `traveltripntips.com/` | Homepage FR (default) |
+| `traveltripntips.com/en*` | Homepage EN + subpages |
+| `traveltripntips.com/es*` | Homepage ES + subpages |
+| `traveltripntips.com/de*` | Homepage DE + subpages |
+| `traveltripntips.com/about*` | About page FR |
+| `traveltripntips.com/en/about*` | About page EN |
+| `traveltripntips.com/es/about*` | About page ES |
+| `traveltripntips.com/de/about*` | About page DE |
+
+### If Route Limit Applies, Prioritize:
+1. `traveltripntips.com/en*`
+2. `traveltripntips.com/es*`
+3. `traveltripntips.com/de*`
+4. `traveltripntips.com/about*`
+
+### How to Add Routes:
+1. Go to Workers & Pages > `ttt-seo-rewriter` > Settings > Triggers
+2. Under "Routes", click "Add route"
+3. Add each route above one by one
+4. Zone: `traveltripntips.com`
 
 ---
 
-## 2. WAF Rule - Bypass JS Challenge for Verified Bots
+## 3. WAF Rule - Bypass Challenges for Verified Bots
 
 ### Create Rule:
-1. Go to Cloudflare Dashboard > Security > WAF
+1. Go to Cloudflare Dashboard > Security > WAF > Custom rules
 2. Click "Create rule"
-3. Rule name: `Allow Verified Bots`
 
-### Expression:
+### Rule Configuration:
+
+**Rule name:** `Allow Verified Bots - Skip Challenges`
+
+**Expression (copy exactly):**
 ```
-(cf.client.bot) or (cf.verified_bot_category in {"Search Engine Crawler" "Search Engine Optimization" "Accessibility" "Feed Fetcher"})
+(http.host eq "traveltripntips.com" and cf.verified_bot_category in {"Search Engine Crawler" "Search Engine Optimization"}) or (http.host eq "www.traveltripntips.com" and cf.verified_bot_category in {"Search Engine Crawler" "Search Engine Optimization"})
 ```
 
-### Action: `Skip` with options:
-- ✅ Skip all remaining custom rules
-- ✅ Skip rate limiting
-- ✅ Skip JS Challenge
+**Or simplified:**
+```
+(cf.verified_bot_category in {"Search Engine Crawler" "Search Engine Optimization"})
+```
 
-### Or use Expression Builder:
-- Field: `Verified Bot Category`
-- Operator: `is in`
-- Value: Select all search engine categories
+**Action:** `Skip`
+
+**Skip options (check ALL):**
+- ✅ All remaining custom rules
+- ✅ Rate limiting
+- ✅ Super Bot Fight Mode
+- ✅ Managed rules (WAF)
+- ✅ All managed rules
+
+### Alternative - Using Expression Builder:
+1. Field: `Verified Bot Category`
+2. Operator: `is in`
+3. Value: `Search Engine Crawler`, `Search Engine Optimization`
+4. Action: Skip > Check all bypass options
+
+**Goal:** Remove `/cdn-cgi/challenge-platform` scripts from bot-accessed HTML.
 
 ---
 
-## 3. Validation Commands
+## 4. Validation Commands (Windows Compatible)
 
-After deploying, run these curl commands to validate:
+### Test /en (English):
+```cmd
+curl -sL https://traveltripntips.com/en | findstr /i "html lang canonical og:url og:locale"
+```
+
+**Expected output contains:**
+- `lang="en"`
+- `canonical` with `/en`
+- `og:url` with `/en`
+- `og:locale` = `en_US`
+
+### Test /es (Spanish):
+```cmd
+curl -sL https://traveltripntips.com/es | findstr /i "html lang canonical og:url og:locale"
+```
+
+**Expected:**
+- `lang="es"`
+- `canonical` with `/es`
+- `og:locale` = `es_ES`
+
+### Test /de (German):
+```cmd
+curl -sL https://traveltripntips.com/de | findstr /i "html lang canonical og:url og:locale"
+```
+
+**Expected:**
+- `lang="de"`
+- `canonical` with `/de`
+- `og:locale` = `de_DE`
+
+### Test /de/about:
+```cmd
+curl -sL https://traveltripntips.com/de/about | findstr /i "html lang canonical og:url"
+```
+
+**Expected:**
+- `lang="de"`
+- `canonical` with `/de/about`
+
+### Test Default Homepage (/):
+```cmd
+curl -sL https://traveltripntips.com/ | findstr /i "html lang canonical"
+```
+
+**Expected:**
+- `lang="fr"`
+- `canonical` = `https://traveltripntips.com/`
+
+---
+
+## 5. Bot Challenge Bypass Validation
+
+### Simulate Googlebot:
+```cmd
+curl -A "Googlebot/2.1 (+http://www.google.com/bot.html)" -sL https://traveltripntips.com/en | findstr /i "challenge-platform"
+```
+
+**Expected:** No output (no challenge script)
+
+### Simulate Bingbot:
+```cmd
+curl -A "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" -sL https://traveltripntips.com/en | findstr /i "challenge-platform"
+```
+
+**Expected:** No output (no challenge script)
+
+---
+
+## 6. Linux/Mac Validation (Alternative)
 
 ```bash
-# Test /en - should return lang="en" and canonical ending with /en
-curl -s "https://traveltripntips.com/en" | grep -E 'html.*lang=|link.*canonical'
-
-# Expected output:
-# <html lang="en">
-# <link rel="canonical" href="https://traveltripntips.com/en" />
+# Test /en
+curl -sL "https://traveltripntips.com/en" | grep -E 'html.*lang=|canonical|og:url|og:locale'
 
 # Test /es
-curl -s "https://traveltripntips.com/es" | grep -E 'html.*lang=|link.*canonical'
+curl -sL "https://traveltripntips.com/es" | grep -E 'html.*lang=|canonical|og:url|og:locale'
 
-# Expected:
-# <html lang="es">
-# <link rel="canonical" href="https://traveltripntips.com/es" />
+# Test /de
+curl -sL "https://traveltripntips.com/de" | grep -E 'html.*lang=|canonical|og:url|og:locale'
 
-# Test /de/about
-curl -s "https://traveltripntips.com/de/about" | grep -E 'html.*lang=|link.*canonical'
-
-# Expected:
-# <html lang="de">
-# <link rel="canonical" href="https://traveltripntips.com/de/about" />
-
-# Test OG tags
-curl -s "https://traveltripntips.com/en" | grep -E 'og:url|og:locale'
-
-# Expected:
-# <meta property="og:url" content="https://traveltripntips.com/en" />
-# <meta property="og:locale" content="en_US" />
+# Test bot bypass
+curl -A "Googlebot/2.1" -sL "https://traveltripntips.com/en" | grep -i "challenge-platform"
 ```
 
 ---
 
-## 4. Bot Verification Test
+## Summary Checklist
 
-```bash
-# Simulate Googlebot (should not get JS challenge)
-curl -A "Googlebot/2.1 (+http://www.google.com/bot.html)" \
-     -s -o /dev/null -w "%{http_code}" \
-     "https://traveltripntips.com/en"
-
-# Should return 200, not 503 (JS challenge)
-```
-
----
-
-## Summary
-
-| Component | Action |
-|-----------|--------|
-| Worker | Deploy `CLOUDFLARE_WORKER_SEO.js` |
-| Route | `traveltripntips.com/*` |
-| WAF Rule | Skip challenges for verified bots |
-| Validation | `curl` commands above |
+| Task | Status |
+|------|--------|
+| Deploy Worker `ttt-seo-rewriter` | ⬜ |
+| Add route `traveltripntips.com/` | ⬜ |
+| Add route `traveltripntips.com/en*` | ⬜ |
+| Add route `traveltripntips.com/es*` | ⬜ |
+| Add route `traveltripntips.com/de*` | ⬜ |
+| Add route `traveltripntips.com/about*` | ⬜ |
+| Add route `traveltripntips.com/en/about*` | ⬜ |
+| Add route `traveltripntips.com/es/about*` | ⬜ |
+| Add route `traveltripntips.com/de/about*` | ⬜ |
+| Create WAF rule for verified bots | ⬜ |
+| Validate /en returns lang="en" | ⬜ |
+| Validate bot bypass (no challenge) | ⬜ |
+| Purge Cloudflare cache | ⬜ |
 
 ---
 
 ## Troubleshooting
 
-### Worker not applying:
-1. Check route is correct (no typos)
-2. Verify worker is deployed (green status)
-3. Clear Cloudflare cache: Caching > Purge Everything
+### Worker not applying on /en:
+1. Verify route `traveltripntips.com/en*` exists (with asterisk)
+2. Check Worker is deployed (green status)
+3. Purge cache: Caching > Configuration > Purge Everything
 
-### Still getting lang="fr":
-1. Check Worker logs in Cloudflare Dashboard
-2. Verify the route pattern matches
-3. Try with `?nocache=1` to bypass CDN cache
+### Still getting lang="fr" on /en:
+1. Check Worker logs: Workers > ttt-seo-rewriter > Logs
+2. Verify route matches (en* not /en/)
+3. Add `?nocache=1` to URL to bypass CDN
 
-### Bot still getting JS challenge:
-1. Verify WAF rule is enabled (green toggle)
-2. Check rule order (bot rule should be first)
-3. Test with different bot user-agents
+### Bots still getting JS challenge:
+1. Verify WAF rule is FIRST in rule order
+2. Check rule is enabled (green toggle)
+3. Verify expression includes both host variants
+4. Test with exact Googlebot user-agent string
