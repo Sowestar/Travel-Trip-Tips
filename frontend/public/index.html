@@ -5,130 +5,90 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#2C3E50" />
         
-        <!-- Primary Meta Tags -->
-        <title>Travel Trip N Tips - Découvrez vos activités de voyage personnalisées</title>
-        <meta name="title" content="Travel Trip N Tips - Découvrez vos activités de voyage personnalisées" />
-        <meta name="description" content="TTT génère des itinéraires de voyage personnalisés basés sur vos préférences. Découvrez des activités uniques, hors des sentiers battus, adaptées à vos envies de voyage." />
-        <meta name="keywords" content="voyage, activités, itinéraire, destination, vacances, tourisme, guide voyage, activités locales, expériences authentiques" />
+        <!-- ============================================
+             SEO META TAGS - SINGLE SOURCE OF TRUTH
+             These are static defaults for the homepage.
+             React SEOHead component updates dynamically for SPA routes.
+             ============================================ -->
+        
+        <!-- Primary Meta Tags (EXACTLY ONE of each) -->
+        <title>Travel Trip N Tips - Votre guide de voyage personnalisé</title>
+        <meta name="description" content="Travel Trip N Tips génère des itinéraires de voyage personnalisés basés sur vos préférences. Découvrez des activités uniques adaptées à vos envies de voyage." />
+        <meta name="keywords" content="voyage, travel, activités, itinéraire, destination, vacances, tourisme, guide voyage, expériences authentiques" />
         <meta name="author" content="Travel Trip N Tips" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        
+        <!-- Canonical URL (EXACTLY ONE) -->
         <link rel="canonical" href="https://traveltripntips.com/" />
         
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://traveltripntips.com/" />
-        <meta property="og:title" content="Travel Trip N Tips - Découvrez vos activités de voyage personnalisées" />
-        <meta property="og:description" content="TTT génère des itinéraires de voyage personnalisés basés sur vos préférences. Découvrez des activités uniques adaptées à vos envies." />
-        <meta property="og:image" content="https://traveltripntips.com/og-image.jpg" />
         <meta property="og:site_name" content="Travel Trip N Tips" />
+        <meta property="og:url" content="https://traveltripntips.com/" />
+        <meta property="og:title" content="Travel Trip N Tips - Votre guide de voyage personnalisé" />
+        <meta property="og:description" content="Découvrez des activités de voyage personnalisées adaptées à vos envies. Itinéraires uniques et conseils d'experts." />
+        <meta property="og:image" content="https://traveltripntips.com/og-image.jpg" />
         <meta property="og:locale" content="fr_FR" />
+        <meta property="og:locale:alternate" content="en_US" />
+        <meta property="og:locale:alternate" content="es_ES" />
+        <meta property="og:locale:alternate" content="de_DE" />
         
-        <!-- Twitter -->
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://traveltripntips.com/" />
-        <meta property="twitter:title" content="Travel Trip N Tips - Découvrez vos activités de voyage personnalisées" />
-        <meta property="twitter:description" content="TTT génère des itinéraires de voyage personnalisés basés sur vos préférences." />
-        <meta property="twitter:image" content="https://traveltripntips.com/og-image.jpg" />
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@traveltripntips" />
+        <meta name="twitter:url" content="https://traveltripntips.com/" />
+        <meta name="twitter:title" content="Travel Trip N Tips - Votre guide de voyage personnalisé" />
+        <meta name="twitter:description" content="Découvrez des activités de voyage personnalisées adaptées à vos envies." />
+        <meta name="twitter:image" content="https://traveltripntips.com/og-image.jpg" />
         
-        <!-- Alternate Languages (URL-based, updated dynamically by React) -->
+        <!-- Hreflang - Multilingual SEO (URL-based structure) -->
         <link rel="alternate" hreflang="fr" href="https://traveltripntips.com/" />
         <link rel="alternate" hreflang="en" href="https://traveltripntips.com/en" />
         <link rel="alternate" hreflang="es" href="https://traveltripntips.com/es" />
         <link rel="alternate" hreflang="de" href="https://traveltripntips.com/de" />
         <link rel="alternate" hreflang="x-default" href="https://traveltripntips.com/" />
         
-        <!-- Favicon -->
+        <!-- ============================================
+             END SEO META TAGS
+             ============================================ -->
+        
+        <!-- Favicon & Icons -->
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/logo512.png" />
         
         <!-- PWA Manifest -->
         <link rel="manifest" href="/manifest.json" />
-        
-        <!-- Apple Touch Icon -->
-        <link rel="apple-touch-icon" href="/logo512.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="TTT" />
         
-        <!-- Permissions Policy pour autoriser l'API Clipboard -->
+        <!-- Permissions Policy -->
         <meta http-equiv="Permissions-Policy" content="clipboard-read=*, clipboard-write=*" />
         
         <!-- Leaflet CSS -->
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-         crossorigin=""/>
+              integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+              crossorigin="" />
         
-        <!-- Google AdSense Script -->
+        <!-- Google AdSense -->
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9482993566608598"
                 crossorigin="anonymous"></script>
-        
-        <title>TTT - Votre guide de voyage personnalisé</title>
     </head>
     <body>
         <noscript>Vous devez activer JavaScript pour utiliser cette application.</noscript>
         <div id="root"></div>
         <div id="toaster"></div>
-        <a
-            id="emergent-badge"
-            target="_blank"
-            href="https://app.emergent.sh/?utm_source=emergent-badge"
-            style="
-                display: flex !important;
-                align-items: center !important;
-                position: fixed !important;
-                bottom: 20px;
-                right: 20px;
-                text-decoration: none;
-                padding: 6px 10px;
-                font-family: -apple-system, BlinkMacSystemFont,
-                    &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell,
-                    &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;,
-                    sans-serif !important;
-                font-size: 12px !important;
-                z-index: 9999 !important;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
-                border-radius: 8px !important;
-                background-color: #ffffff !important;
-                border: 1px solid rgba(255, 255, 255, 0.25) !important;
-            "
-        >
-            <div
-                style="display: flex; flex-direction: row; align-items: center"
-            >
-                <img
-                    style="width: 20px; height: 20px; margin-right: 8px"
-                    src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4"
-                />
-                <p
-                    style="
-                        color: #000000;
-                        font-family: -apple-system, BlinkMacSystemFont,
-                            &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu,
-                            Cantarell, &quot;Open Sans&quot;,
-                            &quot;Helvetica Neue&quot;, sans-serif !important;
-                        font-size: 12px !important;
-                        align-items: center;
-                        margin-bottom: 0;
-                    "
-                >
-                    Made with Emergent
-                </p>
+        
+        <!-- Emergent Badge -->
+        <a id="emergent-badge" target="_blank" href="https://app.emergent.sh/?utm_source=emergent-badge"
+           style="display:flex!important;align-items:center!important;position:fixed!important;bottom:20px;right:20px;text-decoration:none;padding:6px 10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important;font-size:12px!important;z-index:9999!important;box-shadow:0 2px 8px rgba(0,0,0,0.15)!important;border-radius:8px!important;background-color:#fff!important;border:1px solid rgba(255,255,255,0.25)!important;">
+            <div style="display:flex;flex-direction:row;align-items:center">
+                <img style="width:20px;height:20px;margin-right:8px" src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" alt="Emergent" />
+                <p style="color:#000;font-size:12px!important;margin:0">Made with Emergent</p>
             </div>
         </a>
-        <!-- PostHog Analytics - Temporairement désactivé pour éviter les erreurs CORS -->
-        <script>
-            // PostHog désactivé temporairement
-            console.log("PostHog analytics désactivé pour éviter les erreurs cross-origin");
-            
-            // Stub PostHog pour éviter les erreurs de référence
-            window.posthog = {
-                init: function() { console.log("PostHog init (stubbed)"); },
-                capture: function() { console.log("PostHog capture (stubbed)"); },
-                identify: function() { console.log("PostHog identify (stubbed)"); }
-            };
-        </script>
         
-        <!-- PWA Button en pur JavaScript -->
+        <!-- PWA Button -->
         <script src="/pwa-button.js"></script>
     </body>
 </html>
