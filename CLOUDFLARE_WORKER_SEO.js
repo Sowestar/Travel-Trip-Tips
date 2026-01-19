@@ -1,140 +1,127 @@
 /**
  * Cloudflare Worker - SEO HTMLRewriter for traveltripntips.com
  * 
- * Fixes multilingual SEO by rewriting HTML attributes for language routes.
- * Uses HTMLRewriter API (not regex) for reliable HTML manipulation.
+ * CRITICAL: This Worker fixes the fundamental SPA SEO problem where
+ * all routes return the same static HTML (index.html).
  * 
- * DEPLOY: Cloudflare Dashboard > Workers & Pages > Create > Paste this code
- * ROUTE: traveltripntips.com/*
+ * Without this Worker, Google sees:
+ * - /en with canonical="/" and lang="fr" → WRONG
+ * - /es with canonical="/" and lang="fr" → WRONG
+ * 
+ * With this Worker, Google sees:
+ * - /en with canonical="/en" and lang="en" → CORRECT
+ * - /es with canonical="/es" and lang="es" → CORRECT
+ * 
+ * DEPLOY: Cloudflare Dashboard > Workers & Pages
+ * ROUTES (targeted, not /*):
+ *   - traveltripntips.com/
+ *   - traveltripntips.com/en*
+ *   - traveltripntips.com/es*
+ *   - traveltripntips.com/de*
+ *   - traveltripntips.com/about*
  */
 
-// Supported languages and their configurations
+const BASE_URL = 'https://traveltripntips.com';
+
+// Language configurations
 const LANGUAGES = {
-  'fr': { locale: 'fr_FR', path: '' },      // Default (no prefix)
-  'en': { locale: 'en_US', path: '/en' },
-  'es': { locale: 'es_ES', path: '/es' },
-  'de': { locale: 'de_DE', path: '/de' }
+  'fr': { 
+    locale: 'fr_FR', 
+    title: 'Travel Trip N Tips - Votre guide de voyage personnalisé',
+    description: 'Découvrez des activités de voyage personnalisées adaptées à vos envies.'
+  },
+  'en': { 
+    locale: 'en_US', 
+    title: 'Travel Trip N Tips - Your Personalized Travel Guide',
+    description: 'Discover personalized travel activities tailored to your desires.'
+  },
+  'es': { 
+    locale: 'es_ES', 
+    title: 'Travel Trip N Tips - Tu guía de viaje personalizada',
+    description: 'Descubre actividades de viaje personalizadas adaptadas a tus deseos.'
+  },
+  'de': { 
+    locale: 'de_DE', 
+    title: 'Travel Trip N Tips - Ihr personalisierter Reiseführer',
+    description: 'Entdecken Sie personalisierte Reiseaktivitäten nach Ihren Wünschen.'
+  }
 };
 
-// SEO routes that need rewriting (exact match or prefix match)
-const SEO_ROUTES = [
-  '/',
-  '/en',
-  '/es', 
-  '/de',
-  '/about',
-  '/en/about',
-  '/es/about',
-  '/de/about'
-];
-
-// Base URL for canonical/hreflang
-const BASE_URL = 'https://traveltripntips.com';
+// Routes that need SEO rewriting
+const SEO_ROUTES = ['/', '/en', '/es', '/de', '/about', '/en/about', '/es/about', '/de/about'];
 
 /**
  * Extract language from URL path
  */
 function getLanguageFromPath(pathname) {
   const segments = pathname.split('/').filter(Boolean);
-  const firstSegment = segments[0];
-  
-  if (['en', 'es', 'de'].includes(firstSegment)) {
-    return firstSegment;
+  if (['en', 'es', 'de'].includes(segments[0])) {
+    return segments[0];
   }
-  return 'fr'; // Default
+  return 'fr';
 }
 
 /**
- * Check if path is an SEO route that needs rewriting
+ * Check if path needs SEO rewriting
  */
 function isSEORoute(pathname) {
-  const normalizedPath = pathname.replace(/\/$/, '') || '/';
-  return SEO_ROUTES.includes(normalizedPath);
+  const normalized = pathname.replace(/\/$/, '') || '/';
+  return SEO_ROUTES.some(route => normalized === route || normalized.startsWith(route + '/'));
 }
 
 /**
- * Build canonical URL for a given path
+ * Build canonical URL
  */
 function buildCanonicalUrl(pathname) {
-  const normalizedPath = pathname.replace(/\/$/, '') || '/';
-  if (normalizedPath === '/') {
-    return BASE_URL + '/';
-  }
-  return BASE_URL + normalizedPath;
+  const normalized = pathname.replace(/\/$/, '') || '/';
+  return normalized === '/' ? BASE_URL + '/' : BASE_URL + normalized;
 }
 
 // ============ HTMLRewriter Handlers ============
 
-/**
- * Rewrite <html lang="..."> attribute
- */
 class HtmlLangHandler {
-  constructor(lang) {
-    this.lang = lang;
-  }
-  
-  element(element) {
-    element.setAttribute('lang', this.lang);
+  constructor(lang) { this.lang = lang; }
+  element(element) { element.setAttribute('lang', this.lang); }
+}
+
+class TitleHandler {
+  constructor(title) { this.title = title; }
+  text(text) {
+    if (text.text.trim()) {
+      text.replace(this.title);
+    }
   }
 }
 
-/**
- * Rewrite <link rel="canonical" href="...">
- */
 class CanonicalHandler {
-  constructor(canonicalUrl) {
-    this.canonicalUrl = canonicalUrl;
-  }
-  
+  constructor(url) { this.url = url; }
   element(element) {
     if (element.getAttribute('rel') === 'canonical') {
-      element.setAttribute('href', this.canonicalUrl);
+      element.setAttribute('href', this.url);
     }
   }
 }
 
-/**
- * Rewrite <meta property="og:url" content="...">
- */
-class OgUrlHandler {
-  constructor(url) {
-    this.url = url;
+class MetaPropertyHandler {
+  constructor(property, content) {
+    this.property = property;
+    this.content = content;
   }
-  
   element(element) {
-    if (element.getAttribute('property') === 'og:url') {
-      element.setAttribute('content', this.url);
+    if (element.getAttribute('property') === this.property) {
+      element.setAttribute('content', this.content);
     }
   }
 }
 
-/**
- * Rewrite <meta property="og:locale" content="...">
- */
-class OgLocaleHandler {
-  constructor(locale) {
-    this.locale = locale;
+class MetaNameHandler {
+  constructor(name, content) {
+    this.name = name;
+    this.content = content;
   }
-  
   element(element) {
-    if (element.getAttribute('property') === 'og:locale') {
-      element.setAttribute('content', this.locale);
-    }
-  }
-}
-
-/**
- * Rewrite <meta name="twitter:url" content="...">
- */
-class TwitterUrlHandler {
-  constructor(url) {
-    this.url = url;
-  }
-  
-  element(element) {
-    if (element.getAttribute('name') === 'twitter:url' || 
-        element.getAttribute('property') === 'twitter:url') {
-      element.setAttribute('content', this.url);
+    if (element.getAttribute('name') === this.name) {
+      element.setAttribute('content', this.content);
     }
   }
 }
@@ -146,12 +133,12 @@ export default {
     const url = new URL(request.url);
     const pathname = url.pathname;
     
-    // Only process SEO routes
+    // Skip non-SEO routes (let them pass through unchanged)
     if (!isSEORoute(pathname)) {
       return fetch(request);
     }
     
-    // Fetch original response
+    // Fetch original response from origin
     const response = await fetch(request);
     
     // Only rewrite HTML responses
@@ -160,21 +147,34 @@ export default {
       return response;
     }
     
-    // Extract language and build URLs
+    // Get language config
     const lang = getLanguageFromPath(pathname);
-    const langConfig = LANGUAGES[lang];
+    const config = LANGUAGES[lang];
     const canonicalUrl = buildCanonicalUrl(pathname);
     
-    // Apply HTMLRewriter transformations
+    // Apply all HTMLRewriter transformations
     const rewriter = new HTMLRewriter()
+      // <html lang="...">
       .on('html', new HtmlLangHandler(lang))
+      // <title>...</title>
+      .on('title', new TitleHandler(config.title))
+      // <link rel="canonical" href="...">
       .on('link[rel="canonical"]', new CanonicalHandler(canonicalUrl))
-      .on('meta[property="og:url"]', new OgUrlHandler(canonicalUrl))
-      .on('meta[property="og:locale"]', new OgLocaleHandler(langConfig.locale))
-      .on('meta[name="twitter:url"]', new TwitterUrlHandler(canonicalUrl))
-      .on('meta[property="twitter:url"]', new TwitterUrlHandler(canonicalUrl));
+      // <meta property="og:url">
+      .on('meta[property="og:url"]', new MetaPropertyHandler('og:url', canonicalUrl))
+      // <meta property="og:title">
+      .on('meta[property="og:title"]', new MetaPropertyHandler('og:title', config.title))
+      // <meta property="og:description">
+      .on('meta[property="og:description"]', new MetaPropertyHandler('og:description', config.description))
+      // <meta property="og:locale">
+      .on('meta[property="og:locale"]', new MetaPropertyHandler('og:locale', config.locale))
+      // <meta name="twitter:url">
+      .on('meta[name="twitter:url"]', new MetaNameHandler('twitter:url', canonicalUrl))
+      // <meta name="twitter:title">
+      .on('meta[name="twitter:title"]', new MetaNameHandler('twitter:title', config.title))
+      // <meta name="twitter:description">
+      .on('meta[name="twitter:description"]', new MetaNameHandler('twitter:description', config.description));
     
-    // Return transformed response
     return rewriter.transform(response);
   }
 };
