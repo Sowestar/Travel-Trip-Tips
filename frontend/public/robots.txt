@@ -1,39 +1,18 @@
 # robots.txt - Travel Trip N Tips
+# https://traveltripntips.com
 # Last updated: January 2026
 
 User-agent: *
-# Editorial pages (indexable)
 Allow: /
-Allow: /blog/
-Allow: /about
 
-# App pages (noindex via meta, but crawlable for link discovery)
-Allow: /results
-Allow: /profile
-Allow: /contact
-Allow: /generate
-
-# Block non-content paths
+# Block technical paths only
 Disallow: /api/
-Disallow: /_next/
 Disallow: /static/js/
 Disallow: /static/css/
-Disallow: /payment-success
-Disallow: /payment-cancelled
-Disallow: /conseils-exclusifs
-Disallow: /premium
-Disallow: /share-experience
+Disallow: /static/media/
 
-# Sitemaps
+# Sitemap location
 Sitemap: https://traveltripntips.com/sitemap.xml
-Sitemap: https://traveltripntips.com/api/blog/sitemap-seo.xml
 
-# Major crawlers
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /
+# Note: App routes (/results, /profile, etc.) use meta noindex
+# and are allowed for link discovery but not indexed.
