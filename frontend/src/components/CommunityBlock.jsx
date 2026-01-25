@@ -7,15 +7,16 @@ import { getBlogUrl, BLOG_API_URL } from './BlogRedirect';
 import './CommunityBlock.css';
 
 const CommunityBlock = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useTheme();
   const [latest, setLatest] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const loadLatest = useCallback(async () => {
     try {
-      // Fetch from new external blog API only
-      const res = await axios.get(`${BLOG_API_URL}?limit=2`, {
+      // Fetch from external blog API with language parameter
+      const lang = i18n.language || 'fr';
+      const res = await axios.get(`${BLOG_API_URL}?limit=2&lang=${lang}`, {
         timeout: 5000,
         headers: { 'Accept': 'application/json' }
       });
@@ -26,7 +27,7 @@ const CommunityBlock = () => {
           slug: article.slug,
           title: article.title,
           image: article.image,
-          category: article.category || 'Voyage'
+          category: article.category || t('category_travel', 'Travel')
         }));
         setLatest(transformedArticles);
       } else {
@@ -38,8 +39,9 @@ const CommunityBlock = () => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [i18n.language, t]);
 
+  // Reload when language changes
   useEffect(() => {
     loadLatest();
   }, [loadLatest]);
