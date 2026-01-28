@@ -10,29 +10,130 @@ Excessive API calls to Unsplash/Pexels for image search, causing rate limits and
 **Solution Implemented:**
 A 3-tier image caching system with Cloudinary storage:
 
-1. **Tier 1 (DB_EXACT)**: Exact match by SHA256 cacheKey
-2. **Tier 2 (DB_FUZZY)**: Fuzzy match by city/category with scoring algorithm
-3. **Tier 3 (PROVIDERS)**: External API call → auto-persist to Cloudinary + MongoDB
+---
 
-**Files Created/Modified:**
-- `image_cache_store.py` (NEW): Main cache module with all tier logic
-- `intelligent_image_service.py`: Integrated cache lookup before providers, persist after selection
-- `config.py`: Added cache configuration variables
-- `server.py`: Added index initialization and stats endpoint
+#### Resolution Tiers
 
-**MongoDB Collection:** `image_cache_v2`
-- Indexes: cacheKey (unique), city+category, placeId, text(placeName+keywords)
+| Tier | Name | Description | Cloudinary API? |
+|------|------|-------------|-----------------|
+| 1 | DB_EXACT | SHA256 cacheKey match | NO (MongoDB only) |
+| 2 | DB_FUZZY | city/category + scoring | NO (MongoDB only) |
+| 3 | PROVIDERS | Unsplash/Pexels → persist | YES (upload only) |
 
-**Configuration:**
-```env
-ENABLE_CLOUDINARY_CACHE=true
-IMAGE_ANTI_REPEAT_HOURS=1  
-IMAGE_FUZZY_THRESHOLD=3
+**IMPORTANT:** Tiers 1 & 2 never call Cloudinary API - only MongoDB reads.
+
+---
+
+#### Cache Key Spec
+
+```
+normalize(text): lowercase → remove accents → remove punctuation → collapse spaces
+cacheKey = SHA256(city | place_identifier | category | sorted_keywords)
 ```
 
-**Results:**
-- First request: PEXELS provider → Cloudinary upload → MongoDB cache
-- Second similar request: DB_FUZZY → Cloudinary URL (zero API calls)
+---
+
+#### Fuzzy Scoring Algorithm
+
+| Signal | Points | Notes |
+|--------|--------|-------|
+| placeId exact match | +10 | Most reliable |
+| Rare token match (sagrada, colosseum, etc.) | +6 | High confidence |
+| placeName token overlap | +3/word | Excludes generic tokens |
+| Keyword overlap | +1/keyword | Max +5 |
+| Anti-repeat penalty | -5 | If used in last N hours |
+
+**Guard Rails:**
+- Without placeId: requires 2+ overlaps OR rare token match
+- Generic tokens excluded: "cathedral", "church", "old", "town", etc.
+
+---
+
+#### Dedup Rules
+
+1. **Primary:** `cacheKey` (unique index)
+2. **Secondary:** `source.provider + source.photoId` (partial unique index)
+3. **Alias:** Same image can have multiple `aliasKeys` for variant searches
+
+---
+
+#### Anti-Repeat Spec
+
+- **Type:** Soft penalty (NOT hard reject)
+- **Penalty:** -5 points in fuzzy scoring
+- **Window:** Configurable via `IMAGE_ANTI_REPEAT_HOURS`
+- **Fallback:** If penalized, next best candidate is used
+
+---
+
+#### Failure Modes
+
+| Failure | Behavior |
+|---------|----------|
+| MongoDB down | Skip cache, use providers directly |
+| Cloudinary upload fails | Return external URL, log error, don't crash |
+| LLM fails | Use validation-based scoring fallback |
+| All providers fail | Return Golden Set or null |
+
+---
+
+#### Observability
+
+- **Logs:** `source_tier` on every image response
+- **Stats endpoint:** `/api/image-cache/stats`
+- **Metrics:** hit-rate, provider_calls_avoided, storage_mb, by_city, by_category
+- **Daily counters:** uploads, bytes uploaded
+
+---
+
+#### Configuration (ENV vars)
+
+```env
+ENABLE_CLOUDINARY_CACHE=true
+IMAGE_ANTI_REPEAT_HOURS=6
+IMAGE_ANTI_REPEAT_PENALTY=5
+IMAGE_FUZZY_THRESHOLD=5
+CLOUDINARY_MAX_WIDTH=1200
+CLOUDINARY_MAX_HEIGHT=800
+```
+
+---
+
+#### MongoDB Collection: `image_cache_v2`
+
+**Schema:**
+```javascript
+{
+  cacheKey: String (unique),
+  aliasKeys: [String],
+  city: String,
+  country: String,
+  category: String,
+  placeId: String,
+  placeName: String,
+  keywords: [String],
+  cloudinary: { publicId, url, width, height, format, bytes },
+  source: { provider, photoId, sourceUrl, photographer, license },
+  quality: { llmConfidence, llmJustification, validationScore },
+  usage: { usedCount, lastUsedAt, firstSeenAt }
+}
+```
+
+**Indexes:**
+- `cacheKey` (unique)
+- `city + category` (compound)
+- `placeId` (sparse)
+- `source.provider + source.photoId` (partial unique)
+- `usage.lastUsedAt`
+- `aliasKeys` (sparse)
+
+---
+
+#### Migration Notes
+
+- **v1 → v2:** Legacy cache (`image_cache`) coexists with v2 (`image_cache_v2`)
+- **Backward compat:** Legacy cache still used as fallback
+- **Future:** Batch migration script to move 2442 legacy images to Cloudinary
 
 ---
 
