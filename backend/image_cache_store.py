@@ -1,16 +1,15 @@
 """
-🗄️ IMAGE CACHE STORE - Système de cache 3 tiers pour les images
-================================================================
+🗄️ IMAGE CACHE STORE V2 - Système de cache 3 tiers pour les images
+===================================================================
 
 Tier 1: Cache exact (MongoDB) - correspondance exacte par cacheKey
 Tier 2: Cache fuzzy (MongoDB) - correspondance par city/category avec scoring
 Tier 3: Providers externes (Unsplash/Pexels) puis persistance Cloudinary
 
-Fonctionnalités:
-- Réduction drastique des appels API externes
-- Stockage permanent dans Cloudinary avec attribution
-- Anti-répétition (évite de servir la même image trop souvent)
-- Logs détaillés avec source_tier
+IMPORTANT: 
+- Aucun appel Cloudinary API dans Tier 1/2 (lecture MongoDB uniquement)
+- Cloudinary utilisé UNIQUEMENT pour persistance (Tier 3)
+- Anti-repeat = soft penalty (pas hard reject)
 
 Auteur: Emergent AI
 Date: Décembre 2025
@@ -26,7 +25,6 @@ from typing import Optional, Dict, List, Tuple, Any
 from motor.motor_asyncio import AsyncIOMotorClient
 import cloudinary
 import cloudinary.uploader
-import cloudinary.api
 
 # Configuration
 from config import (
@@ -45,15 +43,33 @@ logger = logging.getLogger(__name__)
 # Feature flag pour activer/désactiver le cache Cloudinary
 ENABLE_CLOUDINARY_CACHE = os.getenv('ENABLE_CLOUDINARY_CACHE', 'true').lower() == 'true'
 
-# Anti-repeat: éviter de servir la même image dans les N heures
+# Anti-repeat: pénalité de score (soft, pas hard reject)
 ANTI_REPEAT_HOURS = int(os.getenv('IMAGE_ANTI_REPEAT_HOURS', '24'))
+ANTI_REPEAT_PENALTY = int(os.getenv('IMAGE_ANTI_REPEAT_PENALTY', '5'))  # Points de pénalité
 
 # Seuil minimum pour le fuzzy matching
 FUZZY_SCORE_THRESHOLD = int(os.getenv('IMAGE_FUZZY_THRESHOLD', '5'))
 
+# Cloudinary limits
+CLOUDINARY_MAX_WIDTH = int(os.getenv('CLOUDINARY_MAX_WIDTH', '1200'))
+CLOUDINARY_MAX_HEIGHT = int(os.getenv('CLOUDINARY_MAX_HEIGHT', '800'))
+
+# Tokens rares qui augmentent la confiance du fuzzy matching
+RARE_TOKENS = {
+    'sagrada', 'colosseum', 'coliseum', 'eiffel', 'louvre', 'vatican',
+    'pyramids', 'sphinx', 'acropolis', 'parthenon', 'machu', 'picchu',
+    'taj', 'mahal', 'angkor', 'petra', 'kremlin', 'buckingham',
+    'guggenheim', 'prado', 'uffizi', 'sistine', 'michelangelo'
+}
+
 # MongoDB connection
 _mongo_client = None
 _db = None
+
+# Upload counter for observability
+_upload_count_today = 0
+_upload_bytes_today = 0
+_last_reset_date = None
 
 def get_db():
     """Get MongoDB database connection (lazy init)"""
@@ -63,19 +79,30 @@ def get_db():
         _db = _mongo_client.triptease
     return _db
 
+
+def reset_daily_counters():
+    """Reset upload counters daily"""
+    global _upload_count_today, _upload_bytes_today, _last_reset_date
+    today = datetime.now(timezone.utc).date()
+    if _last_reset_date != today:
+        _upload_count_today = 0
+        _upload_bytes_today = 0
+        _last_reset_date = today
+
+
 # ============================================================================
 # SOURCE TIER ENUM
 # ============================================================================
 
 class SourceTier:
     """Enumération des sources d'images"""
-    DB_EXACT = "DB_EXACT"       # Cache exact match
-    DB_FUZZY = "DB_FUZZY"       # Cache fuzzy match
-    CLOUDINARY = "CLOUDINARY"   # Cloudinary search (fallback Tier 2)
+    DB_EXACT = "DB_EXACT"       # Cache exact match (MongoDB only, NO Cloudinary API)
+    DB_FUZZY = "DB_FUZZY"       # Cache fuzzy match (MongoDB only, NO Cloudinary API)
     UNSPLASH = "UNSPLASH"       # Provider externe
     PEXELS = "PEXELS"           # Provider externe
     GOLDEN_SET = "GOLDEN_SET"   # Fallback Golden Set
     FALLBACK = "FALLBACK"       # Fallback générique
+
 
 # ============================================================================
 # CACHE KEY GENERATION
@@ -167,8 +194,14 @@ def extract_keywords_from_title(title: str) -> List[str]:
     return keywords[:5]  # Max 5 keywords
 
 
+def has_rare_token(text: str) -> bool:
+    """Vérifie si le texte contient un token rare (landmark connu)"""
+    text_norm = normalize_text(text)
+    return any(token in text_norm for token in RARE_TOKENS)
+
+
 # ============================================================================
-# TIER 1: EXACT CACHE LOOKUP
+# TIER 1: EXACT CACHE LOOKUP (MongoDB ONLY - NO Cloudinary API)
 # ============================================================================
 
 async def resolve_from_cache_exact(
@@ -176,14 +209,16 @@ async def resolve_from_cache_exact(
     category: str,
     place_id: Optional[str] = None,
     place_name: Optional[str] = None,
-    keywords: Optional[List[str]] = None,
-    anti_repeat_hours: int = ANTI_REPEAT_HOURS
+    keywords: Optional[List[str]] = None
 ) -> Optional[Dict]:
     """
     Tier 1: Recherche exacte par cacheKey.
     
+    IMPORTANT: Lecture MongoDB uniquement, AUCUN appel Cloudinary API.
+    Anti-repeat: soft penalty dans le scoring, pas de hard reject.
+    
     Returns:
-        Dict with image data if found and not in anti-repeat window, None otherwise
+        Dict with image data if found, None otherwise
     """
     if not ENABLE_CLOUDINARY_CACHE:
         return None
@@ -194,19 +229,8 @@ async def resolve_from_cache_exact(
         db = get_db()
         doc = await db.image_cache_v2.find_one({'cacheKey': cache_key})
         
-        if doc:
-            # Anti-repeat check
-            last_used = doc.get('usage', {}).get('lastUsedAt')
-            if last_used and anti_repeat_hours > 0:
-                # Handle timezone-naive dates from MongoDB
-                if last_used.tzinfo is None:
-                    last_used = last_used.replace(tzinfo=timezone.utc)
-                threshold = datetime.now(timezone.utc) - timedelta(hours=anti_repeat_hours)
-                if last_used > threshold:
-                    logger.info(f"  ⏳ ANTI-REPEAT: Image used {(datetime.now(timezone.utc) - last_used).seconds // 3600}h ago, skipping")
-                    return None
-            
-            # Update usage stats
+        if doc and doc.get('cloudinary', {}).get('url'):
+            # Update usage stats (pas de hard reject pour anti-repeat)
             await db.image_cache_v2.update_one(
                 {'_id': doc['_id']},
                 {
@@ -215,7 +239,7 @@ async def resolve_from_cache_exact(
                 }
             )
             
-            logger.info(f"  ✅ TIER 1 HIT (DB_EXACT): {doc.get('cloudinary', {}).get('url', '')[:60]}...")
+            logger.info(f"  ✅ TIER 1 HIT (DB_EXACT): {doc['cloudinary']['url'][:60]}...")
             
             return {
                 'url': doc['cloudinary']['url'],
@@ -240,7 +264,7 @@ async def resolve_from_cache_exact(
 
 
 # ============================================================================
-# TIER 2: FUZZY CACHE LOOKUP
+# TIER 2: FUZZY CACHE LOOKUP (MongoDB ONLY - NO Cloudinary API)
 # ============================================================================
 
 def compute_fuzzy_score(
@@ -249,37 +273,71 @@ def compute_fuzzy_score(
     target_place_name: Optional[str],
     target_keywords: List[str],
     anti_repeat_hours: int
-) -> int:
+) -> Tuple[int, str]:
     """
     Calcule un score de similarité pour un candidat.
     
     Scoring:
-    +5: placeId match
-    +3: placeName token overlap (par mot)
-    +1: keyword overlap (max +5)
-    -2: si utilisé récemment (anti-repeat)
+    +10: placeId exact match (très fiable)
+    +6:  rare token match (sagrada, colosseum, etc.)
+    +3:  placeName token overlap (par mot commun)
+    +1:  keyword overlap (max +5)
+    -PENALTY: si utilisé récemment (anti-repeat SOFT)
+    
+    Garde-fou: Sans placeId, exige au moins 2 overlaps OU un rare token
+    
+    Returns:
+        (score, reason)
     """
     score = 0
+    reasons = []
     
-    # Place ID match
+    candidate_place_name = candidate.get('placeName', '')
+    
+    # Place ID match (très fiable)
     if target_place_id and candidate.get('placeId') == target_place_id:
-        score += 5
+        score += 10
+        reasons.append("placeId_match")
+    
+    # Rare token match (landmarks connus)
+    target_has_rare = has_rare_token(target_place_name or '')
+    candidate_has_rare = has_rare_token(candidate_place_name)
+    
+    if target_has_rare and candidate_has_rare:
+        # Vérifier si c'est le MÊME rare token
+        target_norm = normalize_text(target_place_name or '')
+        candidate_norm = normalize_text(candidate_place_name)
+        for token in RARE_TOKENS:
+            if token in target_norm and token in candidate_norm:
+                score += 6
+                reasons.append(f"rare_token:{token}")
+                break
     
     # Place name token overlap
+    overlap_count = 0
     if target_place_name:
         target_tokens = set(normalize_text(target_place_name).split())
-        candidate_tokens = set(normalize_text(candidate.get('placeName', '')).split())
-        overlap = len(target_tokens & candidate_tokens)
-        score += min(overlap * 3, 9)  # Max +9
+        candidate_tokens = set(normalize_text(candidate_place_name).split())
+        # Exclure les tokens génériques
+        generic_tokens = {'the', 'of', 'de', 'la', 'el', 'cathedral', 'church', 'museum', 'park', 'old', 'town', 'square'}
+        meaningful_overlap = (target_tokens & candidate_tokens) - generic_tokens
+        overlap_count = len(meaningful_overlap)
+        score += min(overlap_count * 3, 9)  # Max +9
+        if meaningful_overlap:
+            reasons.append(f"name_overlap:{','.join(list(meaningful_overlap)[:3])}")
     
     # Keyword overlap
+    kw_overlap_count = 0
     if target_keywords:
         target_kw_set = set([normalize_text(k) for k in target_keywords])
         candidate_kw_set = set([normalize_text(k) for k in candidate.get('keywords', [])])
-        kw_overlap = len(target_kw_set & candidate_kw_set)
-        score += min(kw_overlap, 5)  # Max +5
+        kw_overlap = target_kw_set & candidate_kw_set
+        kw_overlap_count = len(kw_overlap)
+        score += min(kw_overlap_count, 5)  # Max +5
+        if kw_overlap:
+            reasons.append(f"kw_overlap:{','.join(list(kw_overlap)[:2])}")
     
-    # Anti-repeat penalty
+    # Anti-repeat SOFT penalty (pas hard reject)
     last_used = candidate.get('usage', {}).get('lastUsedAt')
     if last_used and anti_repeat_hours > 0:
         # Handle timezone-naive dates from MongoDB
@@ -287,9 +345,19 @@ def compute_fuzzy_score(
             last_used = last_used.replace(tzinfo=timezone.utc)
         threshold = datetime.now(timezone.utc) - timedelta(hours=anti_repeat_hours)
         if last_used > threshold:
-            score -= 2
+            score -= ANTI_REPEAT_PENALTY
+            reasons.append("anti_repeat_penalty")
     
-    return score
+    # GARDE-FOU: Sans placeId, exiger un minimum de confiance
+    if not target_place_id:
+        has_rare_match = any('rare_token' in r for r in reasons)
+        total_overlaps = overlap_count + kw_overlap_count
+        
+        if not has_rare_match and total_overlaps < 2:
+            # Pas assez de confiance pour un fuzzy match
+            return (0, "insufficient_overlap")
+    
+    return (score, '+'.join(reasons) if reasons else 'base_match')
 
 
 async def resolve_from_cache_fuzzy(
@@ -304,6 +372,9 @@ async def resolve_from_cache_fuzzy(
 ) -> Optional[Dict]:
     """
     Tier 2: Recherche fuzzy par city/category avec scoring.
+    
+    IMPORTANT: Lecture MongoDB uniquement, AUCUN appel Cloudinary API.
+    Retourne le meilleur candidat si score >= threshold.
     
     Returns:
         Dict with best matching image if score >= threshold, None otherwise
@@ -332,19 +403,27 @@ async def resolve_from_cache_fuzzy(
         # Score each candidate
         scored_candidates = []
         for candidate in candidates:
-            score = compute_fuzzy_score(
+            if not candidate.get('cloudinary', {}).get('url'):
+                continue  # Skip candidates without valid Cloudinary URL
+                
+            score, reason = compute_fuzzy_score(
                 candidate,
                 place_id,
                 place_name,
                 keywords or [],
                 anti_repeat_hours
             )
-            scored_candidates.append((score, candidate))
+            if score > 0:  # Only consider positive scores
+                scored_candidates.append((score, reason, candidate))
+        
+        if not scored_candidates:
+            logger.debug(f"  ❌ TIER 2 MISS: No valid candidates after scoring")
+            return None
         
         # Sort by score descending
         scored_candidates.sort(key=lambda x: x[0], reverse=True)
         
-        best_score, best_candidate = scored_candidates[0]
+        best_score, best_reason, best_candidate = scored_candidates[0]
         
         if best_score >= score_threshold:
             # Update usage stats
@@ -356,12 +435,14 @@ async def resolve_from_cache_fuzzy(
                 }
             )
             
-            logger.info(f"  ✅ TIER 2 HIT (DB_FUZZY): score={best_score}, {best_candidate.get('cloudinary', {}).get('url', '')[:50]}...")
+            logger.info(f"  ✅ TIER 2 HIT (DB_FUZZY): score={best_score} ({best_reason})")
+            logger.info(f"     URL: {best_candidate['cloudinary']['url'][:50]}...")
             
             return {
                 'url': best_candidate['cloudinary']['url'],
                 'source_tier': SourceTier.DB_FUZZY,
                 'fuzzy_score': best_score,
+                'fuzzy_reason': best_reason,
                 'metadata': {
                     'cloudinary_public_id': best_candidate['cloudinary'].get('publicId'),
                     'original_provider': best_candidate['source']['provider'],
@@ -417,12 +498,15 @@ async def persist_chosen_image_to_cloudinary_and_cache(
     """
     Persiste une image choisie vers Cloudinary et MongoDB.
     
-    1. Upload vers Cloudinary avec métadonnées
-    2. Stocke dans MongoDB avec index pour recherche future
+    1. Vérifie si déjà présent (dedup par provider+photoId)
+    2. Upload vers Cloudinary avec métadonnées
+    3. Stocke dans MongoDB avec index pour recherche future
     
     Returns:
         Dict with cloudinary URL and metadata, or None on failure
     """
+    global _upload_count_today, _upload_bytes_today
+    
     if not ENABLE_CLOUDINARY_CACHE:
         logger.info("  ⏭️ Cloudinary cache disabled, skipping persist")
         return None
@@ -431,16 +515,45 @@ async def persist_chosen_image_to_cloudinary_and_cache(
         logger.warning("  ⚠️ Cloudinary not configured, skipping persist")
         return None
     
+    reset_daily_counters()
+    
     cache_key = generate_cache_key(city, category, place_id, place_name, keywords)
     city_norm = normalize_text(city)
     category_norm = normalize_text(category)
     
     try:
-        # 1. Upload to Cloudinary
+        db = get_db()
+        
+        # ============================================================
+        # DEDUP CHECK: Vérifier si déjà présent par provider+photoId
+        # ============================================================
+        if source_provider and photo_id:
+            existing = await db.image_cache_v2.find_one({
+                'source.provider': source_provider,
+                'source.photoId': photo_id
+            })
+            if existing:
+                logger.info(f"  ⏭️ DEDUP: Image déjà en cache (provider={source_provider}, photoId={photo_id})")
+                # Mettre à jour les alias (cacheKey différent mais même image)
+                if existing['cacheKey'] != cache_key:
+                    await db.image_cache_v2.update_one(
+                        {'_id': existing['_id']},
+                        {'$addToSet': {'aliasKeys': cache_key}}
+                    )
+                return {
+                    'cloudinary_url': existing['cloudinary']['url'],
+                    'cloudinary_public_id': existing['cloudinary']['publicId'],
+                    'cache_key': existing['cacheKey'],
+                    'was_duplicate': True
+                }
+        
+        # ============================================================
+        # CLOUDINARY UPLOAD
+        # ============================================================
         folder = f"ttt-cache/{city_norm}/{category_norm}"
         public_id = f"{folder}/{cache_key[:16]}"
         
-        # Tags for Cloudinary search
+        # Tags for potential future search
         tags = [
             f"city:{city_norm}",
             f"category:{category_norm}",
@@ -449,7 +562,7 @@ async def persist_chosen_image_to_cloudinary_and_cache(
         if keywords:
             tags.extend([f"kw:{normalize_text(k)}" for k in keywords[:3]])
         
-        # Context for attribution
+        # Context for attribution (stored in Cloudinary metadata)
         context = {
             'photographer': photographer or 'Unknown',
             'source_provider': source_provider,
@@ -468,22 +581,30 @@ async def persist_chosen_image_to_cloudinary_and_cache(
             tags=tags,
             context=context,
             transformation=[
-                {'width': 1200, 'height': 800, 'crop': 'fill', 'gravity': 'auto'},
+                {'width': CLOUDINARY_MAX_WIDTH, 'height': CLOUDINARY_MAX_HEIGHT, 'crop': 'fill', 'gravity': 'auto'},
                 {'quality': 'auto:good', 'fetch_format': 'auto'}
             ]
         )
         
         cloudinary_url = result.get('secure_url')
         cloudinary_public_id = result.get('public_id')
+        upload_bytes = result.get('bytes', 0)
         
-        logger.info(f"  ✅ Cloudinary upload success: {cloudinary_url[:60]}...")
+        # Update counters for observability
+        _upload_count_today += 1
+        _upload_bytes_today += upload_bytes
         
-        # 2. Store in MongoDB
-        db = get_db()
+        logger.info(f"  ✅ Cloudinary upload: {cloudinary_url[:60]}... ({upload_bytes} bytes)")
+        logger.info(f"  📊 Daily uploads: {_upload_count_today}, bytes: {_upload_bytes_today}")
+        
+        # ============================================================
+        # MONGODB STORE
+        # ============================================================
         now = datetime.now(timezone.utc)
         
         doc = {
             'cacheKey': cache_key,
+            'aliasKeys': [],  # Pour les variantes de cacheKey pointant vers la même image
             'city': city_norm,
             'country': normalize_text(country) if country else None,
             'category': category_norm,
@@ -495,7 +616,8 @@ async def persist_chosen_image_to_cloudinary_and_cache(
                 'url': cloudinary_url,
                 'width': result.get('width'),
                 'height': result.get('height'),
-                'format': result.get('format')
+                'format': result.get('format'),
+                'bytes': upload_bytes
             },
             'source': {
                 'provider': source_provider,
@@ -527,11 +649,14 @@ async def persist_chosen_image_to_cloudinary_and_cache(
         return {
             'cloudinary_url': cloudinary_url,
             'cloudinary_public_id': cloudinary_public_id,
-            'cache_key': cache_key
+            'cache_key': cache_key,
+            'bytes': upload_bytes,
+            'was_duplicate': False
         }
         
     except Exception as e:
         logger.error(f"  ❌ PERSIST ERROR: {e}")
+        # Ne pas bloquer le flux principal si Cloudinary échoue
         return None
 
 
@@ -551,6 +676,7 @@ async def resolve_image_from_cache(
     Fonction unifiée de résolution d'image depuis le cache.
     
     Essaie Tier 1 (exact) puis Tier 2 (fuzzy) si activé.
+    AUCUN appel Cloudinary API - lecture MongoDB uniquement.
     
     Returns:
         Dict with 'url', 'source_tier', 'metadata' or None
@@ -608,10 +734,13 @@ async def ensure_indexes():
         # Index for place lookup
         await collection.create_index('placeId', background=True, sparse=True)
         
-        # Text index for place name and keywords
+        # DEDUP INDEX: provider + photoId (évite les doublons Cloudinary)
         await collection.create_index(
-            [('placeName', 'text'), ('keywords', 'text')],
-            background=True
+            [('source.provider', 1), ('source.photoId', 1)],
+            background=True,
+            sparse=True,
+            unique=True,
+            partialFilterExpression={'source.photoId': {'$exists': True, '$ne': None}}
         )
         
         # Index for anti-repeat queries
@@ -619,6 +748,9 @@ async def ensure_indexes():
             'usage.lastUsedAt',
             background=True
         )
+        
+        # Index for alias keys lookup
+        await collection.create_index('aliasKeys', background=True, sparse=True)
         
         logger.info("✅ MongoDB indexes created for image_cache_v2")
         return True
@@ -629,11 +761,11 @@ async def ensure_indexes():
 
 
 # ============================================================================
-# CACHE STATS
+# CACHE STATS & OBSERVABILITY
 # ============================================================================
 
 async def get_cache_stats() -> Dict:
-    """Retourne les statistiques du cache"""
+    """Retourne les statistiques du cache avec métriques détaillées"""
     try:
         db = get_db()
         
@@ -645,13 +777,21 @@ async def get_cache_stats() -> Dict:
         ]
         by_provider = {doc['_id']: doc['count'] async for doc in db.image_cache_v2.aggregate(pipeline)}
         
-        # By category
+        # By category (top 10)
         pipeline = [
             {'$group': {'_id': '$category', 'count': {'$sum': 1}}},
             {'$sort': {'count': -1}},
             {'$limit': 10}
         ]
         by_category = {doc['_id']: doc['count'] async for doc in db.image_cache_v2.aggregate(pipeline)}
+        
+        # By city (top 10)
+        pipeline = [
+            {'$group': {'_id': '$city', 'count': {'$sum': 1}}},
+            {'$sort': {'count': -1}},
+            {'$limit': 10}
+        ]
+        by_city = {doc['_id']: doc['count'] async for doc in db.image_cache_v2.aggregate(pipeline)}
         
         # Total usage
         pipeline = [
@@ -660,14 +800,37 @@ async def get_cache_stats() -> Dict:
         usage_doc = await db.image_cache_v2.aggregate(pipeline).to_list(1)
         total_uses = usage_doc[0]['total_uses'] if usage_doc else 0
         
+        # Total Cloudinary bytes
+        pipeline = [
+            {'$group': {'_id': None, 'total_bytes': {'$sum': '$cloudinary.bytes'}}}
+        ]
+        bytes_doc = await db.image_cache_v2.aggregate(pipeline).to_list(1)
+        total_bytes = bytes_doc[0]['total_bytes'] if bytes_doc else 0
+        
+        # Estimated savings (each cache hit = 1 provider call avoided)
+        provider_calls_avoided = max(0, total_uses - total_count)
+        
         return {
             'total_cached_images': total_count,
             'total_cache_uses': total_uses,
+            'provider_calls_avoided': provider_calls_avoided,
+            'cloudinary_storage_bytes': total_bytes,
+            'cloudinary_storage_mb': round(total_bytes / (1024 * 1024), 2),
             'by_provider': by_provider,
             'by_category': by_category,
-            'cloudinary_cache_enabled': ENABLE_CLOUDINARY_CACHE,
-            'anti_repeat_hours': ANTI_REPEAT_HOURS,
-            'fuzzy_threshold': FUZZY_SCORE_THRESHOLD
+            'by_city': by_city,
+            'config': {
+                'enabled': ENABLE_CLOUDINARY_CACHE,
+                'anti_repeat_hours': ANTI_REPEAT_HOURS,
+                'anti_repeat_penalty': ANTI_REPEAT_PENALTY,
+                'fuzzy_threshold': FUZZY_SCORE_THRESHOLD,
+                'max_width': CLOUDINARY_MAX_WIDTH,
+                'max_height': CLOUDINARY_MAX_HEIGHT
+            },
+            'today': {
+                'uploads': _upload_count_today,
+                'bytes': _upload_bytes_today
+            }
         }
         
     except Exception as e:
@@ -709,49 +872,70 @@ def test_cache_key_generation():
 
 
 def test_fuzzy_scoring():
-    """Unit tests for fuzzy scoring"""
-    candidate = {
-        'placeId': 'place123',
-        'placeName': 'Tour Eiffel Paris',
-        'keywords': ['monument', 'culture', 'historic'],
+    """Unit tests for fuzzy scoring with guard rails"""
+    # Test with rare token (should match)
+    candidate_sagrada = {
+        'placeId': None,
+        'placeName': 'La Sagrada Familia Barcelona',
+        'keywords': ['monument', 'architecture'],
         'usage': {'lastUsedAt': None}
     }
     
-    # Perfect match
-    score1 = compute_fuzzy_score(
-        candidate,
-        target_place_id='place123',
-        target_place_name='Tour Eiffel',
-        target_keywords=['monument', 'culture'],
-        anti_repeat_hours=0
-    )
-    assert score1 >= 10, f"Expected high score, got {score1}"
-    
-    # Partial match
-    score2 = compute_fuzzy_score(
-        candidate,
+    score1, reason1 = compute_fuzzy_score(
+        candidate_sagrada,
         target_place_id=None,
-        target_place_name='Musée du Louvre',
-        target_keywords=['art'],
+        target_place_name='Sagrada Familia Church',
+        target_keywords=['monument'],
         anti_repeat_hours=0
     )
-    assert score2 < score1, "Partial match should score lower"
+    assert score1 >= 6, f"Rare token should give high score, got {score1}"
+    assert 'rare_token:sagrada' in reason1, f"Should match rare token, got {reason1}"
     
-    # Anti-repeat penalty
-    candidate_recent = {
-        **candidate,
-        'usage': {'lastUsedAt': datetime.now(timezone.utc) - timedelta(hours=1)}
+    # Test false positive prevention (generic tokens only)
+    candidate_notre_dame = {
+        'placeId': None,
+        'placeName': 'Notre Dame Cathedral Paris',
+        'keywords': ['church', 'historic'],
+        'usage': {'lastUsedAt': None}
     }
-    score3 = compute_fuzzy_score(
-        candidate_recent,
-        target_place_id='place123',
-        target_place_name='Tour Eiffel',
-        target_keywords=['monument'],
-        anti_repeat_hours=24
-    )
-    assert score3 < score1, "Recent usage should reduce score"
     
-    print("✅ fuzzy_scoring tests passed")
+    score2, reason2 = compute_fuzzy_score(
+        candidate_notre_dame,
+        target_place_id=None,
+        target_place_name='Sagrada Familia',  # Different landmark
+        target_keywords=['church'],
+        anti_repeat_hours=0
+    )
+    # Should NOT match because no common rare token or significant overlap
+    assert score2 < 5, f"Should not match different landmarks, got {score2} ({reason2})"
+    
+    # Test with placeId (should bypass guard rails)
+    candidate_with_id = {
+        'placeId': 'place123',
+        'placeName': 'Some Generic Place',
+        'keywords': [],
+        'usage': {'lastUsedAt': None}
+    }
+    
+    score3, reason3 = compute_fuzzy_score(
+        candidate_with_id,
+        target_place_id='place123',
+        target_place_name='Different Name',
+        target_keywords=[],
+        anti_repeat_hours=0
+    )
+    assert score3 >= 10, f"PlaceId match should give high score, got {score3}"
+    
+    print("✅ fuzzy_scoring tests passed (with guard rails)")
+
+
+def test_rare_tokens():
+    """Test rare token detection"""
+    assert has_rare_token("Sagrada Familia") == True
+    assert has_rare_token("Colosseum Rome") == True
+    assert has_rare_token("Generic Park") == False
+    assert has_rare_token("Old Town Square") == False
+    print("✅ rare_token tests passed")
 
 
 if __name__ == '__main__':
@@ -759,4 +943,5 @@ if __name__ == '__main__':
     test_normalize_text()
     test_cache_key_generation()
     test_fuzzy_scoring()
+    test_rare_tokens()
     print("\n🎉 All unit tests passed!")
