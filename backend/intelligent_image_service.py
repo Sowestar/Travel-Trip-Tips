@@ -735,14 +735,21 @@ async def search_best_image(
     country: str,
     tags: List[str],
     exclude_urls: List[str] = [],
-    use_cache: bool = True
+    use_cache: bool = True,
+    debug: bool = False
 ) -> Dict:
     """
-    Fonction principale : recherche la meilleure image
+    Fonction principale : recherche la meilleure image avec cache 3 tiers
+    
+    Tiers:
+    1. DB_EXACT: Correspondance exacte par cacheKey
+    2. DB_FUZZY: Correspondance par city/category avec scoring
+    3. PROVIDERS: Unsplash/Pexels puis persistance Cloudinary
     
     Args:
         exclude_urls: Liste d'URLs à exclure (pour éviter doublons)
         use_cache: Si True, utilise le cache (défaut: True)
+        debug: Si True, inclut les infos de debug dans la réponse
     
     Returns: {
         'bestImage': str,
@@ -755,21 +762,81 @@ async def search_best_image(
     if exclude_urls:
         print(f"🚫 {len(exclude_urls)} URL(s) à exclure")
     
-    # 💾 VÉRIFIER CACHE D'ABORD
+    # Extraire category et keywords
+    category = tags[0] if tags else 'general'
+    keywords = tags[1:] if len(tags) > 1 else []
+    
+    # ============================================================
+    # 🗄️ TIER 1 & 2: CACHE CLOUDINARY/MONGO (Nouveau système)
+    # ============================================================
     if use_cache:
         try:
-            from image_cache_service import get_cached_image, set_cached_image
+            from image_cache_store import (
+                resolve_image_from_cache,
+                extract_keywords_from_title,
+                SourceTier
+            )
+            
+            # Enrichir keywords avec ceux extraits du titre
+            all_keywords = list(set(keywords + extract_keywords_from_title(title)))
+            
+            cached_result = await resolve_image_from_cache(
+                city=city,
+                category=category,
+                place_name=title,
+                keywords=all_keywords,
+                try_fuzzy=True
+            )
+            
+            if cached_result and cached_result['url'] not in exclude_urls:
+                source_tier = cached_result.get('source_tier', 'CACHE')
+                print(f"  ✅ Image depuis {source_tier}: {cached_result['url'][:60]}...")
+                
+                metadata = {
+                    'source': 'cloudinary_cache',
+                    'source_tier': source_tier,
+                    'from_cache': True,
+                    **cached_result.get('metadata', {})
+                }
+                
+                if debug:
+                    metadata['cache_hit_type'] = source_tier
+                    metadata['fuzzy_score'] = cached_result.get('fuzzy_score')
+                
+                return {
+                    'bestImage': cached_result['url'],
+                    'alternatives': [],
+                    'metadata': metadata
+                }
+            
+            print(f"  ⏭️ Cache miss, passage aux providers externes...")
+            
+        except ImportError as e:
+            print(f"  ⚠️ image_cache_store non disponible: {e}")
+        except Exception as e:
+            print(f"  ⚠️ Erreur cache Cloudinary (ignorée): {e}")
+    
+    # ============================================================
+    # 📦 FALLBACK: Ancien cache (image_cache_service)
+    # ============================================================
+    if use_cache:
+        try:
+            from image_cache_service import get_cached_image
             
             cached = await get_cached_image(title, city, country, tags)
             if cached and cached['image_url'] not in exclude_urls:
-                print(f"  ✅ Image depuis cache ({cached['source']})")
+                print(f"  ✅ Image depuis cache legacy ({cached['source']})")
                 return {
                     'bestImage': cached['image_url'],
                     'alternatives': [],
-                    'metadata': {**cached['metadata'], 'from_cache': True}
+                    'metadata': {
+                        **cached['metadata'],
+                        'from_cache': True,
+                        'source_tier': 'LEGACY_CACHE'
+                    }
                 }
         except Exception as e:
-            print(f"  ⚠️ Erreur cache (ignorée): {e}")
+            print(f"  ⚠️ Erreur cache legacy (ignorée): {e}")
     
     # Générer requêtes
     queries = generate_search_queries(title, city, country, tags)
