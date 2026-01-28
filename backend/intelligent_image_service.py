@@ -306,7 +306,7 @@ async def search_pexels(
     query: str,
     per_page: int = 5
 ) -> List[Dict]:
-    """Recherche sur Pexels"""
+    """Recherche sur Pexels - source principale de fallback"""
     if not PEXELS_API_KEY:
         print("⚠️ Pexels API key missing")
         return []
@@ -338,6 +338,12 @@ async def search_pexels(
                         'photographer': photo['photographer']
                     })
                 return results
+            elif resp.status == 429:
+                print(f"🚫 Pexels rate limited for '{query}'")
+            else:
+                print(f"⚠️ Pexels returned status {resp.status} for '{query}'")
+    except asyncio.TimeoutError:
+        print(f"⏱️ Pexels timeout for '{query}'")
     except Exception as e:
         print(f"❌ Pexels error for '{query}': {e}")
     
