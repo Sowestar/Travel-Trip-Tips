@@ -49,7 +49,17 @@ MACRO_SIGNALS = {
             "historic building", "monument", "landmark",
             "cathedral", "church", "temple", "mosque",
             "architecture", "cultural building", "heritage",
-            "theatre stage", "performance", "auditorium"
+            "theatre stage", "performance", "auditorium",
+            # Common landmark names (Pexels/Unsplash descriptions)
+            "eiffel tower", "tour eiffel", "tower", "colosseum", "coliseum",
+            "pyramid", "pyramids", "sphinx", "louvre", "notre dame", "notre-dame",
+            "big ben", "statue of liberty", "taj mahal", "machu picchu",
+            "acropolis", "parthenon", "sagrada familia", "palace", "palais",
+            "castle", "château", "chateau", "fortress", "citadel",
+            "statue", "sculpture", "fountain", "fontaine",
+            "bridge", "pont", "scenic view", "view of", "famous",
+            "iconic", "historical", "historic", "ancient", "old town",
+            "city skyline", "skyline", "panoramic", "panorama"
         ]
     },
     
