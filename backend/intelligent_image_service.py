@@ -1052,13 +1052,53 @@ async def search_best_image(
     print(f"  ✅ Meilleure image finale: {best['url'][:60]}...")
     print(f"  📸 Source: {best['source']}, par {best['photographer']}")
     
-    # 💾 SAUVEGARDER EN CACHE
+    # Ajouter source_tier aux metadata
+    result_metadata['source_tier'] = 'UNSPLASH' if best['source'] == 'unsplash' else 'PEXELS'
+    
+    # ============================================================
+    # ☁️ PERSISTANCE CLOUDINARY (Tier 3 - après sélection)
+    # ============================================================
+    if use_cache:
+        try:
+            from image_cache_store import (
+                persist_chosen_image_to_cloudinary_and_cache,
+                extract_keywords_from_title
+            )
+            
+            all_keywords = list(set(tags[1:] if len(tags) > 1 else []) | set(extract_keywords_from_title(title)))
+            
+            persist_result = await persist_chosen_image_to_cloudinary_and_cache(
+                image_url=best['url'],
+                city=city,
+                country=country,
+                category=category,
+                place_name=title,
+                keywords=all_keywords,
+                source_provider=best['source'],
+                photographer=best.get('photographer'),
+                source_url=best['url'],
+                llm_confidence=result_metadata.get('llm_confidence'),
+                llm_justification=result_metadata.get('llm_justification'),
+                validation_score=best.get('score')
+            )
+            
+            if persist_result:
+                print(f"  ☁️ Persisté vers Cloudinary: {persist_result.get('cloudinary_url', '')[:50]}...")
+                # Remplacer l'URL par celle de Cloudinary pour les prochains appels
+                result_metadata['cloudinary_url'] = persist_result.get('cloudinary_url')
+                result_metadata['cloudinary_public_id'] = persist_result.get('cloudinary_public_id')
+        except ImportError:
+            print(f"  ⚠️ image_cache_store non disponible pour persistance")
+        except Exception as e:
+            print(f"  ⚠️ Erreur persistance Cloudinary (ignorée): {e}")
+    
+    # 💾 SAUVEGARDER EN CACHE LEGACY (backup)
     if use_cache:
         try:
             from image_cache_service import set_cached_image
             await set_cached_image(title, city, country, tags, best['url'], result_metadata)
         except Exception as e:
-            print(f"  ⚠️ Erreur sauvegarde cache (ignorée): {e}")
+            print(f"  ⚠️ Erreur sauvegarde cache legacy (ignorée): {e}")
     
     return {
         'bestImage': best['url'],
