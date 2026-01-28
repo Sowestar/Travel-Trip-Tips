@@ -227,12 +227,23 @@ def generate_search_queries(
     return unique_queries[:15]  # Max 15 requêtes
 
 
+# 🚨 FLAG GLOBAL : Désactiver Unsplash si rate limit atteint
+UNSPLASH_DISABLED = False
+UNSPLASH_DISABLE_REASON = ""
+
 async def search_unsplash(
     session: aiohttp.ClientSession,
     query: str,
     per_page: int = 5
 ) -> List[Dict]:
-    """Recherche sur Unsplash"""
+    """Recherche sur Unsplash - avec gestion du rate limit"""
+    global UNSPLASH_DISABLED, UNSPLASH_DISABLE_REASON
+    
+    # Si Unsplash est désactivé (rate limit), skip immédiatement
+    if UNSPLASH_DISABLED:
+        logger.debug(f"⏭️ Unsplash skipped (disabled): {UNSPLASH_DISABLE_REASON}")
+        return []
+    
     if not UNSPLASH_ACCESS_KEY:
         print("⚠️ Unsplash API key missing")
         return []
@@ -249,6 +260,22 @@ async def search_unsplash(
     
     try:
         async with session.get(url, params=params, headers=headers, timeout=10) as resp:
+            # 🚨 Gérer le rate limit (429)
+            if resp.status == 429:
+                UNSPLASH_DISABLED = True
+                UNSPLASH_DISABLE_REASON = "Rate limit exceeded (429)"
+                print(f"🚫 UNSPLASH RATE LIMITED - Switching to Pexels only")
+                logger.warning("Unsplash API rate limit exceeded - disabled for this session")
+                return []
+            
+            # Gérer les erreurs d'authentification (401, 403)
+            if resp.status in [401, 403]:
+                UNSPLASH_DISABLED = True
+                UNSPLASH_DISABLE_REASON = f"Auth error ({resp.status})"
+                print(f"🚫 UNSPLASH AUTH ERROR ({resp.status}) - Switching to Pexels only")
+                logger.warning(f"Unsplash API auth error {resp.status} - disabled for this session")
+                return []
+            
             if resp.status == 200:
                 data = await resp.json()
                 results = []
@@ -264,6 +291,10 @@ async def search_unsplash(
                         'photographer': photo['user']['name']
                     })
                 return results
+            else:
+                print(f"⚠️ Unsplash returned status {resp.status} for '{query}'")
+    except asyncio.TimeoutError:
+        print(f"⏱️ Unsplash timeout for '{query}'")
     except Exception as e:
         print(f"❌ Unsplash error for '{query}': {e}")
     
