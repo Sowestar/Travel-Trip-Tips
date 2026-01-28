@@ -9,7 +9,7 @@ import httpx
 import json
 import time
 
-BACKEND_URL = "https://seo-enhancer-5.preview.emergentagent.com/api"
+BACKEND_URL = "https://blog-split.preview.emergentagent.com/api"
 
 async def test_critical_corrections():
     """Test rapide des 3 corrections critiques"""

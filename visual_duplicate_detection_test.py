@@ -19,7 +19,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 # Configuration de l'environnement de test
-BACKEND_URL = "https://seo-enhancer-5.preview.emergentagent.com/api"
+BACKEND_URL = "https://blog-split.preview.emergentagent.com/api"
 TIMEOUT = 80.0  # Increased timeout for pHash processing
 
 class VisualDuplicateDetectionTest:

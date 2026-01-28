@@ -16,7 +16,7 @@ import re
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-BACKEND_URL = "https://seo-enhancer-5.preview.emergentagent.com/api"
+BACKEND_URL = "https://blog-split.preview.emergentagent.com/api"
 
 async def test_with_log_capture():
     """Test avec capture ciblée des logs pHash"""

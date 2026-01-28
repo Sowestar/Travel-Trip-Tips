@@ -16,7 +16,7 @@ from datetime import datetime
 import sys
 
 class RomeActivitiesReviewTester:
-    def __init__(self, base_url="https://seo-enhancer-5.preview.emergentagent.com"):
+    def __init__(self, base_url="https://blog-split.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.test_session = f"rome_review_test_{int(time.time())}"
