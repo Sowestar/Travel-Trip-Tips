@@ -2,6 +2,40 @@
 
 ## Session Update: December 2025
 
+### Image Cache 3-Tier System - COMPLETED ✅
+
+**Problem:**
+Excessive API calls to Unsplash/Pexels for image search, causing rate limits and costs.
+
+**Solution Implemented:**
+A 3-tier image caching system with Cloudinary storage:
+
+1. **Tier 1 (DB_EXACT)**: Exact match by SHA256 cacheKey
+2. **Tier 2 (DB_FUZZY)**: Fuzzy match by city/category with scoring algorithm
+3. **Tier 3 (PROVIDERS)**: External API call → auto-persist to Cloudinary + MongoDB
+
+**Files Created/Modified:**
+- `image_cache_store.py` (NEW): Main cache module with all tier logic
+- `intelligent_image_service.py`: Integrated cache lookup before providers, persist after selection
+- `config.py`: Added cache configuration variables
+- `server.py`: Added index initialization and stats endpoint
+
+**MongoDB Collection:** `image_cache_v2`
+- Indexes: cacheKey (unique), city+category, placeId, text(placeName+keywords)
+
+**Configuration:**
+```env
+ENABLE_CLOUDINARY_CACHE=true
+IMAGE_ANTI_REPEAT_HOURS=1  
+IMAGE_FUZZY_THRESHOLD=3
+```
+
+**Results:**
+- First request: PEXELS provider → Cloudinary upload → MongoDB cache
+- Second similar request: DB_FUZZY → Cloudinary URL (zero API calls)
+
+---
+
 ### Image Service Fix - COMPLETED ✅
 
 **Problem:**
