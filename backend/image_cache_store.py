@@ -735,12 +735,14 @@ async def ensure_indexes():
         await collection.create_index('placeId', background=True, sparse=True)
         
         # DEDUP INDEX: provider + photoId (évite les doublons Cloudinary)
+        # Note: partialFilterExpression remplace sparse pour les index uniques conditionnels
         await collection.create_index(
             [('source.provider', 1), ('source.photoId', 1)],
             background=True,
-            sparse=True,
             unique=True,
-            partialFilterExpression={'source.photoId': {'$exists': True, '$ne': None}}
+            partialFilterExpression={
+                'source.photoId': {'$exists': True, '$type': 'string'}
+            }
         )
         
         # Index for anti-repeat queries
