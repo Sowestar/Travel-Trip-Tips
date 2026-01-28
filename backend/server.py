@@ -322,6 +322,27 @@ def translate_weather_data(weather_data, lang="fr"):
 # Load cities on startup
 load_world_cities()
 
+# Initialize image cache indexes
+async def init_image_cache_indexes():
+    """Initialize MongoDB indexes for image cache on startup"""
+    try:
+        from image_cache_store import ensure_indexes
+        await ensure_indexes()
+    except Exception as e:
+        logging.warning(f"⚠️ Could not initialize image cache indexes: {e}")
+
+# Schedule index creation (will run when event loop starts)
+import asyncio
+try:
+    loop = asyncio.get_event_loop()
+    if loop.is_running():
+        asyncio.create_task(init_image_cache_indexes())
+    else:
+        loop.run_until_complete(init_image_cache_indexes())
+except RuntimeError:
+    # No event loop yet, will be initialized later
+    pass
+
 # Country code to country name mapping (partial)
 # Country names in English (base)
 COUNTRY_NAMES_EN = {
