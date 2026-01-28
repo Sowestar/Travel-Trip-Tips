@@ -355,7 +355,18 @@ CATEGORY_RULES: Dict[str, CategoryRule] = {
             "bâtiment culturel", "cultural building",
             "œuvres", "artworks", "exposition", "exhibition",
             "patrimoine", "heritage", "historique", "historic",
-            "structure iconique", "iconic structure"
+            "structure iconique", "iconic structure",
+            # Common landmark names and descriptions (for Pexels/Unsplash)
+            "tower", "tour", "eiffel", "colosseum", "coliseum",
+            "pyramid", "pyramids", "sphinx", "louvre", "notre dame", "notre-dame",
+            "big ben", "statue of liberty", "taj mahal", "machu picchu",
+            "acropolis", "parthenon", "sagrada familia", "palace", "palais",
+            "castle", "château", "chateau", "fortress", "citadel",
+            "statue", "sculpture", "fountain", "fontaine",
+            "bridge", "pont", "view of", "famous", "iconic",
+            "historical", "ancient", "old town", "skyline",
+            "panoramic", "panorama", "city view", "cathedral", "church",
+            "temple", "mosque", "basilica", "capitol", "capitol building"
         ],
         forbidden_keywords=[
             "route", "road", "trafic", "traffic",
