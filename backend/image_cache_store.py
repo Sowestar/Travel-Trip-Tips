@@ -198,6 +198,9 @@ async def resolve_from_cache_exact(
             # Anti-repeat check
             last_used = doc.get('usage', {}).get('lastUsedAt')
             if last_used and anti_repeat_hours > 0:
+                # Handle timezone-naive dates from MongoDB
+                if last_used.tzinfo is None:
+                    last_used = last_used.replace(tzinfo=timezone.utc)
                 threshold = datetime.now(timezone.utc) - timedelta(hours=anti_repeat_hours)
                 if last_used > threshold:
                     logger.info(f"  ⏳ ANTI-REPEAT: Image used {(datetime.now(timezone.utc) - last_used).seconds // 3600}h ago, skipping")
