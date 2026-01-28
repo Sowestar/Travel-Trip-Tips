@@ -279,6 +279,9 @@ def compute_fuzzy_score(
     # Anti-repeat penalty
     last_used = candidate.get('usage', {}).get('lastUsedAt')
     if last_used and anti_repeat_hours > 0:
+        # Handle timezone-naive dates from MongoDB
+        if last_used.tzinfo is None:
+            last_used = last_used.replace(tzinfo=timezone.utc)
         threshold = datetime.now(timezone.utc) - timedelta(hours=anti_repeat_hours)
         if last_used > threshold:
             score -= 2
