@@ -86,6 +86,13 @@ ADSENSE_TEST_MODE = os.getenv('ADSENSE_TEST_MODE', 'true')
 UNSPLASH_API_URL = os.getenv('UNSPLASH_API_URL', 'https://api.unsplash.com')
 
 # ============================================================================
+# 🗄️ IMAGE CACHE CONFIGURATION
+# ============================================================================
+ENABLE_CLOUDINARY_CACHE = os.getenv('ENABLE_CLOUDINARY_CACHE', 'true').lower() == 'true'
+IMAGE_ANTI_REPEAT_HOURS = int(os.getenv('IMAGE_ANTI_REPEAT_HOURS', '24'))
+IMAGE_FUZZY_THRESHOLD = int(os.getenv('IMAGE_FUZZY_THRESHOLD', '5'))
+
+# ============================================================================
 # 📊 VALIDATION & LOGGING
 # ============================================================================
 def validate_config():
