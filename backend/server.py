@@ -2067,11 +2067,21 @@ async def health_check():
 
 @api_router.get("/image-cache/stats")
 async def get_cache_stats():
-    """Statistiques du cache d'images"""
-    stats = await image_cache.get_stats()
+    """Statistiques du cache d'images (legacy + nouveau)"""
+    # Legacy cache stats
+    legacy_stats = await image_cache.get_stats()
+    
+    # New Cloudinary cache stats
+    try:
+        from image_cache_store import get_cache_stats as get_cloudinary_cache_stats
+        cloudinary_stats = await get_cloudinary_cache_stats()
+    except Exception as e:
+        cloudinary_stats = {"error": str(e)}
+    
     return {
         "status": "success",
-        "cache_stats": stats
+        "legacy_cache": legacy_stats,
+        "cloudinary_cache": cloudinary_stats
     }
 
 
