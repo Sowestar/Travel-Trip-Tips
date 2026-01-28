@@ -783,8 +783,9 @@ async def search_best_image(
             print(f"  🔎 '{query}' (priorité: {priority})")
             
             # Recherche parallèle Unsplash + Pexels
+            # Note: Si Unsplash est rate-limited, il retournera [] immédiatement
             unsplash_task = search_unsplash(session, query, per_page=3)
-            pexels_task = search_pexels(session, query, per_page=3)
+            pexels_task = search_pexels(session, query, per_page=5)  # Plus de résultats Pexels comme compensation
             
             unsplash_results, pexels_results = await asyncio.gather(
                 unsplash_task, pexels_task, return_exceptions=True
@@ -792,12 +793,21 @@ async def search_best_image(
             
             # Gérer exceptions
             if isinstance(unsplash_results, Exception):
+                print(f"  ⚠️ Unsplash exception: {unsplash_results}")
                 unsplash_results = []
             if isinstance(pexels_results, Exception):
+                print(f"  ⚠️ Pexels exception: {pexels_results}")
                 pexels_results = []
             
-            # Combiner et scorer
-            for img in unsplash_results + pexels_results:
+            # Log des résultats
+            unsplash_count = len(unsplash_results) if unsplash_results else 0
+            pexels_count = len(pexels_results) if pexels_results else 0
+            print(f"    📊 Résultats: Unsplash={unsplash_count}, Pexels={pexels_count}")
+            
+            # Combiner et scorer - Pexels en premier si Unsplash échoue
+            combined_results = list(pexels_results) + list(unsplash_results)
+            
+            for img in combined_results:
                 # Exclure les URLs déjà utilisées
                 if img['url'] in exclude_urls:
                     print(f"    🚫 Image exclue (doublon): {img['url'][:60]}...")
@@ -811,6 +821,16 @@ async def search_best_image(
             if any(img['score'] >= 80 for img in all_images):
                 print("  ✅ Bonne image trouvée (score >= 80)")
                 break
+        
+        # 🚨 FALLBACK SUPPLÉMENTAIRE : Si pas assez de résultats, élargir la recherche Pexels
+        if len(all_images) < 3 and not UNSPLASH_DISABLED:
+            print(f"  ⚠️ Peu de résultats ({len(all_images)}), recherche élargie sur Pexels...")
+            for query, priority in queries[5:8]:  # Requêtes suivantes
+                pexels_results = await search_pexels(session, query, per_page=5)
+                for img in pexels_results:
+                    if img['url'] not in exclude_urls:
+                        img['score'] = score_image(img, query, priority, city, country)
+                        all_images.append(img)
     
     # Trier par score basique
     all_images.sort(key=lambda x: x['score'], reverse=True)
