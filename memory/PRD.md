@@ -1,5 +1,31 @@
 # Travel Trip N Tips - PRD (Product Requirements Document)
 
+## Session Update: December 2025
+
+### Image Service Fix - COMPLETED ✅
+
+**Problem:**
+Image selection engine showing generic fallback images instead of relevant ones.
+
+**Root Cause:**
+The strict validation rules in `category_rules.py` required specific keywords (e.g., "monument", "landmark") but Pexels/Unsplash descriptions use common terms like "Eiffel Tower", "view of", etc.
+
+**Solution Implemented:**
+1. **`intelligent_image_service.py`**: Enhanced Pexels fallback
+   - Added `UNSPLASH_DISABLED` flag (auto-activates on 429/401/403)
+   - Increased Pexels results from 3 to 5
+   - Added extended Pexels search if low results
+   
+2. **`category_rules.py`**: Extended "culture" validation
+   - Added 30+ landmark terms (tower, eiffel, colosseum, pyramid, cathedral, etc.)
+   - Images now validate correctly with Pexels/Unsplash descriptions
+
+**Verification:**
+- `POST /api/intelligent-image-search` → Returns valid Pexels images ✅
+- Tour Eiffel, Notre-Dame, parks all return appropriate images
+
+---
+
 ## Session Update: January 17, 2026
 
 ### Multi-Language Content Translation - COMPLETED ✅
