@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X, Sun, Moon, Monitor } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
+import SocialFollowLinks from './SocialFollowLinks';
 
 const SettingsModal = ({ isOpen, onClose, userSession, isPremium }) => {
   const { t } = useTranslation();
