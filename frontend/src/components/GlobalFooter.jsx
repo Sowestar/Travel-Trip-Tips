@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import useTheme from '../hooks/useTheme';
 import { useFeedback } from '../contexts/FeedbackContext';
 import { getBlogUrl } from './BlogRedirect';
+import SocialFollowLinks from './SocialFollowLinks';
 import './GlobalFooter.css';
 
 const GlobalFooter = () => {
@@ -13,8 +14,13 @@ const GlobalFooter = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className={`global-footer ${theme}`}>
+    <footer className={`global-footer ${theme}`} data-testid="global-footer">
       <div className="footer-content">
+        {/* Social Follow Links */}
+        <div className="footer-social">
+          <SocialFollowLinks variant="footer" showLabels={false} />
+        </div>
+        
         <p className="footer-copyright">
           © {currentYear} Travel Trip N Tips
         </p>
