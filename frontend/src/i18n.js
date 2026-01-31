@@ -1002,6 +1002,15 @@ const translations = {
     "footer.legal": "Legal",
     "footer.home": "Home",
     
+    // === SOCIAL FOLLOW TRANSLATIONS (EN) ===
+    "socialFollow.title": "Follow TTT",
+    "socialFollow.description": "Get updates and new itineraries on our social channels.",
+    "socialFollow.openOn.whatsapp": "Open our WhatsApp community",
+    "socialFollow.openOn.telegram": "Open our Telegram channel",
+    "socialFollow.openOn.facebook": "Open our Facebook page",
+    "socialFollow.openOn.instagram": "Open our Instagram account",
+    "socialFollow.openOn.x": "Open our account on X",
+    
     // === CONTACT PAGE TRANSLATIONS ===
     "contact.page_title": "Contact | Travel Trip N Tips",
     "contact.meta_description": "Contact the Travel Trip N Tips team",
