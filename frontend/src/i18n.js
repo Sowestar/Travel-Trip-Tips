@@ -1644,6 +1644,15 @@ const translations = {
     "footer.legal": "Legal",
     "footer.home": "Inicio",
     
+    // === SOCIAL FOLLOW TRANSLATIONS (ES) ===
+    "socialFollow.title": "Seguir TTT",
+    "socialFollow.description": "Encuentra nuestras novedades y nuevos itinerarios en nuestras redes.",
+    "socialFollow.openOn.whatsapp": "Abrir nuestra comunidad en WhatsApp",
+    "socialFollow.openOn.telegram": "Abrir nuestro canal en Telegram",
+    "socialFollow.openOn.facebook": "Abrir nuestra página de Facebook",
+    "socialFollow.openOn.instagram": "Abrir nuestra cuenta de Instagram",
+    "socialFollow.openOn.x": "Abrir nuestra cuenta en X",
+    
     // === CONTACT PAGE TRANSLATIONS ===
     "contact.page_title": "Contacto | Travel Trip N Tips",
     "contact.meta_description": "Contacta al equipo de Travel Trip N Tips",
