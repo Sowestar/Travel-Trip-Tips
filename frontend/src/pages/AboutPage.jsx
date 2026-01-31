@@ -132,7 +132,7 @@ const AboutPage = () => {
         </section>
 
         {/* Contact CTA - Opens Feedback Modal (NO NAVIGATION) */}
-        <section className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-8 rounded-2xl text-center">
+        <section className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-8 rounded-2xl text-center mb-12">
           <h2 className="text-2xl font-bold mb-4">{t('about.cta_title', 'Have a question? Partnership inquiry?')}</h2>
           <p className="mb-6 text-blue-100">{t('about.cta_description', 'We would be happy to chat with you. Don\'t hesitate to contact us.')}</p>
           <button 
@@ -143,6 +143,11 @@ const AboutPage = () => {
             <Mail className="h-5 w-5" />
             {t('about.cta_button', 'Contact us')}
           </button>
+        </section>
+
+        {/* Social Follow Links Card */}
+        <section className="mb-12" data-testid="about-social-section">
+          <SocialFollowLinks variant="card" showLabels={true} />
         </section>
 
       </main>
