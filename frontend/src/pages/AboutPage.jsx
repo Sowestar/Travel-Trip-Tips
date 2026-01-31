@@ -5,6 +5,7 @@ import { Users, Globe, Heart, MapPin, Mail, ArrowLeft } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { useFeedback } from '../contexts/FeedbackContext';
 import { getBlogUrl } from '../components/BlogRedirect';
+import SocialFollowLinks from '../components/SocialFollowLinks';
 
 /**
  * AboutPage - Company and editorial mission page
