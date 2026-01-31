@@ -205,6 +205,11 @@ const SettingsModal = ({ isOpen, onClose, userSession, isPremium }) => {
               </p>
             )}
           </div>
+          
+          {/* Social Follow Links Section */}
+          <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700" data-testid="settings-social-section">
+            <SocialFollowLinks variant="menu" showLabels={true} />
+          </div>
         </div>
       </div>
 
