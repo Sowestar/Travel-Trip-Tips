@@ -224,13 +224,15 @@ const EditorialHomeBlock = () => {
               ))}
             </div>
           ) : error ? (
-            <div className="text-center py-12 bg-white rounded-xl border border-gray-200">
+            /* ERROR STATE: Blog API failed - show retry button */
+            <div className="text-center py-12 bg-white rounded-xl border border-gray-200" data-testid="blog-error-state">
               <BookOpen className="h-12 w-12 text-gray-300 mx-auto mb-4" />
               <p className="text-gray-500 mb-4">{error}</p>
               <div className="flex gap-4 justify-center">
                 <button 
                   onClick={loadLatestArticles}
                   className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+                  data-testid="blog-retry-btn"
                 >
                   <RefreshCw className="h-4 w-4" /> {t('editorial.retry', 'Retry')}
                 </button>
@@ -245,7 +247,8 @@ const EditorialHomeBlock = () => {
               </div>
             </div>
           ) : articles.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            /* SUCCESS STATE: Show articles grid */
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="blog-articles-grid">
               {articles.map((article) => (
                 <a
                   key={article.id || article.slug}
@@ -280,7 +283,24 @@ const EditorialHomeBlock = () => {
                 </a>
               ))}
             </div>
+          ) : isEmpty ? (
+            /* EMPTY STATE: No articles yet - not an error */
+            <div className="text-center py-12 bg-white rounded-xl border border-gray-200" data-testid="blog-empty-state">
+              <BookOpen className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+              <p className="text-gray-500 mb-4">
+                {t('editorial.no_articles_yet', 'No articles available at the moment')}
+              </p>
+              <a 
+                href={getBlogUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+              >
+                {t('editorial.visit_blog', 'Visit blog')} <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
           ) : (
+            /* FALLBACK: Discover blog CTA */
             <div className="text-center py-12 bg-white rounded-xl border border-gray-200">
               <BookOpen className="h-12 w-12 text-gray-300 mx-auto mb-4" />
               <p className="text-gray-500 mb-4">
