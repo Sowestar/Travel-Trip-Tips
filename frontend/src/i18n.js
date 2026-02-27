@@ -2498,6 +2498,8 @@ const translations = {
     "editorial.retry": "Erneut versuchen",
     "editorial.visit_blog": "Blog besuchen",
     "editorial.discover_blog_cta": "Entdecke unsere Reiseartikel auf dem neuen Blog!",
+    "editorial.no_articles_yet": "Momentan keine Artikel verfügbar",
+    "editorial.blog_unavailable": "Blog vorübergehend nicht verfügbar",
     "editorial.category_travel": "Reise",
     
     // === ERWEITERTES PREMIUM-SYSTEM ===
