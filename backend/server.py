@@ -2067,28 +2067,73 @@ async def health_check():
 
 
 # ============================================================================
-# 📰 BLOG PREVIEW PROXY - Évite les problèmes CORS
+# 📰 BLOG PREVIEW PROXY - Évite les problèmes CORS + Cache mémoire
 # ============================================================================
 BLOG_API_BASE_URL = "https://blog.traveltripntips.com/api"
+
+# Cache mémoire simple avec TTL
+_blog_cache = {}
+_BLOG_CACHE_TTL_SECONDS = 60  # 60 secondes
+
+def _get_cached_blog_posts(cache_key: str):
+    """Récupère les posts du cache si encore valide"""
+    if cache_key in _blog_cache:
+        cached_data, cached_at = _blog_cache[cache_key]
+        age = time.time() - cached_at
+        if age < _BLOG_CACHE_TTL_SECONDS:
+            return cached_data, age
+    return None, None
+
+def _set_blog_cache(cache_key: str, data: dict):
+    """Stocke les posts dans le cache"""
+    _blog_cache[cache_key] = (data, time.time())
+
 
 @api_router.get("/blog-preview")
 async def get_blog_preview(
     lang: str = "fr",
-    limit: int = 6
+    limit: int = 6,
+    response: Response = None
 ):
     """
     Proxy server-side pour récupérer les articles du blog.
-    Évite les problèmes CORS en faisant l'appel depuis le serveur.
     
-    Args:
-        lang: Code langue (fr, en, es, de)
-        limit: Nombre d'articles à récupérer (défaut: 6)
+    Features:
+    - Évite les problèmes CORS (appel server-side)
+    - Cache mémoire 60s pour réduire la charge
+    - Contrat JSON standardisé et stable
     
-    Returns:
-        - 200 + articles[] si succès
-        - 200 + articles=[] + empty=true si aucun article
-        - 503 + error si le blog est indisponible
+    Response schema (TOUJOURS):
+    {
+        "ok": bool,          // true si l'appel blog a réussi
+        "empty": bool,       // true si ok=true mais posts.length==0
+        "posts": [],         // toujours présent (même vide)
+        "source": "blog-api",
+        "error": string|null,
+        "cached": bool,      // true si servi depuis le cache
+        "cacheAge": number   // âge du cache en secondes (si cached)
+    }
     """
+    cache_key = f"{lang}:{limit}"
+    
+    # Check cache first
+    cached_data, cache_age = _get_cached_blog_posts(cache_key)
+    if cached_data:
+        logging.debug(f"Blog cache HIT: {cache_key} (age: {cache_age:.1f}s)")
+        return Response(
+            content=json.dumps({
+                **cached_data,
+                "cached": True,
+                "cacheAge": round(cache_age, 1)
+            }),
+            media_type="application/json",
+            headers={
+                "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+                "X-Cache": "HIT"
+            }
+        )
+    
+    # Fetch from blog API
     try:
         blog_url = f"{BLOG_API_BASE_URL}/articles/latest?lang={lang}&limit={limit}"
         
@@ -2100,60 +2145,89 @@ async def get_blog_preview(
                     'Accept': 'application/json',
                     'User-Agent': 'TTT-Main-Site/1.0'
                 }
-            ) as response:
-                if response.status == 200:
-                    data = await response.json()
+            ) as resp:
+                if resp.status == 200:
+                    data = await resp.json()
                     
-                    # Vérifier si on a des articles
+                    # Normalize posts array
                     if isinstance(data, list):
-                        articles = data
+                        posts = data
+                    elif isinstance(data, dict) and 'posts' in data:
+                        posts = data['posts']
                     elif isinstance(data, dict) and 'articles' in data:
-                        articles = data['articles']
+                        posts = data['articles']
                     else:
-                        articles = []
+                        posts = []
                     
-                    return {
-                        "status": "success",
-                        "articles": articles,
-                        "count": len(articles),
-                        "empty": len(articles) == 0,
-                        "lang": lang,
-                        "source": "blog.traveltripntips.com"
+                    result = {
+                        "ok": True,
+                        "empty": len(posts) == 0,
+                        "posts": posts,
+                        "source": "blog-api",
+                        "error": None
                     }
-                else:
-                    # Log erreur côté serveur
-                    logging.warning(f"Blog API returned status {response.status}")
-                    return JSONResponse(
-                        status_code=503,
-                        content={
-                            "status": "error",
-                            "error": "Blog temporarily unavailable",
-                            "articles": [],
-                            "empty": True
+                    
+                    # Store in cache
+                    _set_blog_cache(cache_key, result)
+                    
+                    return Response(
+                        content=json.dumps({
+                            **result,
+                            "cached": False,
+                            "cacheAge": 0
+                        }),
+                        media_type="application/json",
+                        headers={
+                            "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+                            "X-Cache": "MISS"
                         }
+                    )
+                else:
+                    logging.warning(f"Blog API returned status {resp.status}")
+                    return Response(
+                        content=json.dumps({
+                            "ok": False,
+                            "empty": True,
+                            "posts": [],
+                            "source": "blog-api",
+                            "error": f"Blog returned HTTP {resp.status}",
+                            "cached": False,
+                            "cacheAge": 0
+                        }),
+                        status_code=200,  # Return 200 to frontend, error is in payload
+                        media_type="application/json",
+                        headers={"X-Cache": "MISS"}
                     )
                     
     except asyncio.TimeoutError:
         logging.error("Blog API timeout")
-        return JSONResponse(
-            status_code=503,
-            content={
-                "status": "error",
+        return Response(
+            content=json.dumps({
+                "ok": False,
+                "empty": True,
+                "posts": [],
+                "source": "blog-api",
                 "error": "Blog API timeout",
-                "articles": [],
-                "empty": True
-            }
+                "cached": False,
+                "cacheAge": 0
+            }),
+            status_code=200,
+            media_type="application/json"
         )
     except Exception as e:
         logging.error(f"Blog API error: {str(e)}")
-        return JSONResponse(
-            status_code=503,
-            content={
-                "status": "error",
+        return Response(
+            content=json.dumps({
+                "ok": False,
+                "empty": True,
+                "posts": [],
+                "source": "blog-api",
                 "error": "Blog temporarily unavailable",
-                "articles": [],
-                "empty": True
-            }
+                "cached": False,
+                "cacheAge": 0
+            }),
+            status_code=200,
+            media_type="application/json"
         )
 
 
