@@ -2,14 +2,18 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { MapPin, Globe, Sparkles, Users, BookOpen, ExternalLink, RefreshCw } from 'lucide-react';
-import { getBlogUrl, BLOG_API_URL } from './BlogRedirect';
+import { getBlogUrl } from './BlogRedirect';
+
+// Use internal proxy to avoid CORS issues (server-side fetch)
+const BLOG_PROXY_URL = `${process.env.REACT_APP_BACKEND_URL}/api/blog-preview`;
 
 /**
  * EditorialHomeBlock - Multilingual editorial content block
  * 
  * Features:
  * - Fully translated H1 and editorial content (FR/EN/ES/DE)
- * - Latest articles fetched with language parameter
+ * - Latest articles fetched via server-side proxy (no CORS)
+ * - Proper handling: empty vs error states
  * - SEO & AdSense compliance
  */
 const EditorialHomeBlock = () => {
@@ -17,36 +21,55 @@ const EditorialHomeBlock = () => {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isEmpty, setIsEmpty] = useState(false);
 
   const loadLatestArticles = useCallback(async () => {
     setLoading(true);
     setError(null);
+    setIsEmpty(false);
     
     try {
-      // Pass language parameter to get localized articles
+      // Use internal proxy to avoid CORS issues
       const lang = i18n.language || 'fr';
-      const externalUrl = `${BLOG_API_URL}?limit=6&lang=${lang}`;
-      const response = await axios.get(externalUrl, {
-        timeout: 8000,
+      const proxyUrl = `${BLOG_PROXY_URL}?limit=6&lang=${lang}`;
+      
+      const response = await axios.get(proxyUrl, {
+        timeout: 12000,
         headers: { 'Accept': 'application/json' }
       });
       
-      if (response.data && Array.isArray(response.data)) {
-        const transformedArticles = response.data.map(article => ({
-          id: article.slug || article.id,
-          slug: article.slug,
-          title: article.title,
-          excerpt: article.excerpt || '',
-          image: article.image || '/og-default-blog.jpg',
-          category: article.category || t('editorial.category_travel', 'Travel'),
-          publishedAt: article.publishedAt
-        }));
-        setArticles(transformedArticles);
-      } else {
+      // Handle response from proxy
+      if (response.data && response.data.status === 'success') {
+        const articlesData = response.data.articles || [];
+        
+        if (articlesData.length === 0) {
+          // Empty but not an error
+          setIsEmpty(true);
+          setArticles([]);
+        } else {
+          const transformedArticles = articlesData.map(article => ({
+            id: article.slug || article.id,
+            slug: article.slug,
+            title: article.title,
+            excerpt: article.excerpt || '',
+            image: article.image || '/og-default-blog.jpg',
+            category: article.category || t('editorial.category_travel', 'Travel'),
+            publishedAt: article.publishedAt
+          }));
+          setArticles(transformedArticles);
+        }
+      } else if (response.data && response.data.status === 'error') {
+        // API returned error
+        setError(t('editorial.blog_unavailable', 'Blog temporarily unavailable'));
         setArticles([]);
+      } else {
+        // Unexpected response format
+        setArticles([]);
+        setIsEmpty(true);
       }
     } catch (err) {
-      console.log('Blog API status:', err.message);
+      // Network error or timeout
+      console.error('Blog proxy error:', err.message);
       setError(t('editorial.blog_unavailable', 'Blog temporarily unavailable'));
       setArticles([]);
     } finally {
