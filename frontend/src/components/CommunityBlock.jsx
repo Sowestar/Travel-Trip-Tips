@@ -24,8 +24,11 @@ const CommunityBlock = () => {
         headers: { 'Accept': 'application/json' }
       });
       
-      if (res.data && res.data.status === 'success' && res.data.articles) {
-        const transformedArticles = res.data.articles.map(article => ({
+      // Standardized JSON contract: { ok, empty, posts, error }
+      const { ok, posts } = res.data;
+      
+      if (ok && posts && posts.length > 0) {
+        const transformedArticles = posts.map(article => ({
           id: article.slug || article.id,
           slug: article.slug,
           title: article.title,
