@@ -1182,6 +1182,8 @@ const translations = {
     "editorial.retry": "Retry",
     "editorial.visit_blog": "Visit blog",
     "editorial.discover_blog_cta": "Discover our travel articles on the new blog!",
+    "editorial.no_articles_yet": "No articles available at the moment",
+    "editorial.blog_unavailable": "Blog temporarily unavailable",
     "editorial.category_travel": "Travel",
     
     // === ENHANCED PREMIUM SYSTEM ===
