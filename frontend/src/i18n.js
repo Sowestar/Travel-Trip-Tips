@@ -524,6 +524,8 @@ const translations = {
     "editorial.retry": "Réessayer",
     "editorial.visit_blog": "Visiter le blog",
     "editorial.discover_blog_cta": "Découvrez nos articles de voyage sur le nouveau blog !",
+    "editorial.no_articles_yet": "Aucun article disponible pour le moment",
+    "editorial.blog_unavailable": "Blog temporairement indisponible",
     "editorial.category_travel": "Voyage",
     
     // === ENHANCED PREMIUM SYSTEM ===
