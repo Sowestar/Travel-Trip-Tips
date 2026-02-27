@@ -3,8 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Globe, ArrowRight, ExternalLink } from 'lucide-react';
 import axios from 'axios';
 import useTheme from '../hooks/useTheme';
-import { getBlogUrl, BLOG_API_URL } from './BlogRedirect';
+import { getBlogUrl } from './BlogRedirect';
 import './CommunityBlock.css';
+
+// Use internal proxy to avoid CORS issues
+const BLOG_PROXY_URL = `${process.env.REACT_APP_BACKEND_URL}/api/blog-preview`;
 
 const CommunityBlock = () => {
   const { t, i18n } = useTranslation();
@@ -14,15 +17,15 @@ const CommunityBlock = () => {
 
   const loadLatest = useCallback(async () => {
     try {
-      // Fetch from external blog API with language parameter
+      // Use internal proxy to avoid CORS issues
       const lang = i18n.language || 'fr';
-      const res = await axios.get(`${BLOG_API_URL}?limit=2&lang=${lang}`, {
-        timeout: 5000,
+      const res = await axios.get(`${BLOG_PROXY_URL}?limit=2&lang=${lang}`, {
+        timeout: 10000,
         headers: { 'Accept': 'application/json' }
       });
       
-      if (res.data && Array.isArray(res.data)) {
-        const transformedArticles = res.data.map(article => ({
+      if (res.data && res.data.status === 'success' && res.data.articles) {
+        const transformedArticles = res.data.articles.map(article => ({
           id: article.slug || article.id,
           slug: article.slug,
           title: article.title,
@@ -34,7 +37,7 @@ const CommunityBlock = () => {
         setLatest([]);
       }
     } catch (e) {
-      console.log('Blog API for CommunityBlock:', e.message);
+      console.log('Blog proxy error:', e.message);
       setLatest([]);
     } finally {
       setLoading(false);
