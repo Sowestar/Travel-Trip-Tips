@@ -2065,6 +2065,98 @@ async def health_check():
     """Health check endpoint"""
     return {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
 
+
+# ============================================================================
+# 📰 BLOG PREVIEW PROXY - Évite les problèmes CORS
+# ============================================================================
+BLOG_API_BASE_URL = "https://blog.traveltripntips.com/api"
+
+@api_router.get("/blog-preview")
+async def get_blog_preview(
+    lang: str = "fr",
+    limit: int = 6
+):
+    """
+    Proxy server-side pour récupérer les articles du blog.
+    Évite les problèmes CORS en faisant l'appel depuis le serveur.
+    
+    Args:
+        lang: Code langue (fr, en, es, de)
+        limit: Nombre d'articles à récupérer (défaut: 6)
+    
+    Returns:
+        - 200 + articles[] si succès
+        - 200 + articles=[] + empty=true si aucun article
+        - 503 + error si le blog est indisponible
+    """
+    try:
+        blog_url = f"{BLOG_API_BASE_URL}/articles/latest?lang={lang}&limit={limit}"
+        
+        async with aiohttp.ClientSession() as session:
+            async with session.get(
+                blog_url,
+                timeout=aiohttp.ClientTimeout(total=10),
+                headers={
+                    'Accept': 'application/json',
+                    'User-Agent': 'TTT-Main-Site/1.0'
+                }
+            ) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    
+                    # Vérifier si on a des articles
+                    if isinstance(data, list):
+                        articles = data
+                    elif isinstance(data, dict) and 'articles' in data:
+                        articles = data['articles']
+                    else:
+                        articles = []
+                    
+                    return {
+                        "status": "success",
+                        "articles": articles,
+                        "count": len(articles),
+                        "empty": len(articles) == 0,
+                        "lang": lang,
+                        "source": "blog.traveltripntips.com"
+                    }
+                else:
+                    # Log erreur côté serveur
+                    logging.warning(f"Blog API returned status {response.status}")
+                    return JSONResponse(
+                        status_code=503,
+                        content={
+                            "status": "error",
+                            "error": "Blog temporarily unavailable",
+                            "articles": [],
+                            "empty": True
+                        }
+                    )
+                    
+    except asyncio.TimeoutError:
+        logging.error("Blog API timeout")
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "error",
+                "error": "Blog API timeout",
+                "articles": [],
+                "empty": True
+            }
+        )
+    except Exception as e:
+        logging.error(f"Blog API error: {str(e)}")
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "error",
+                "error": "Blog temporarily unavailable",
+                "articles": [],
+                "empty": True
+            }
+        )
+
+
 @api_router.get("/image-cache/stats")
 async def get_cache_stats():
     """Statistiques du cache d'images (legacy + nouveau)"""
