@@ -38,16 +38,17 @@ const EditorialHomeBlock = () => {
         headers: { 'Accept': 'application/json' }
       });
       
-      // Handle response from proxy
-      if (response.data && response.data.status === 'success') {
-        const articlesData = response.data.articles || [];
-        
-        if (articlesData.length === 0) {
-          // Empty but not an error
+      // Standardized JSON contract: { ok, empty, posts, error }
+      const { ok, empty, posts, error: apiError } = response.data;
+      
+      if (ok) {
+        if (empty || !posts || posts.length === 0) {
+          // API success but no articles
           setIsEmpty(true);
           setArticles([]);
         } else {
-          const transformedArticles = articlesData.map(article => ({
+          // Transform and display articles
+          const transformedArticles = posts.map(article => ({
             id: article.slug || article.id,
             slug: article.slug,
             title: article.title,
@@ -58,14 +59,11 @@ const EditorialHomeBlock = () => {
           }));
           setArticles(transformedArticles);
         }
-      } else if (response.data && response.data.status === 'error') {
-        // API returned error
+      } else {
+        // API call failed
+        console.error('Blog API error:', apiError);
         setError(t('editorial.blog_unavailable', 'Blog temporarily unavailable'));
         setArticles([]);
-      } else {
-        // Unexpected response format
-        setArticles([]);
-        setIsEmpty(true);
       }
     } catch (err) {
       // Network error or timeout
