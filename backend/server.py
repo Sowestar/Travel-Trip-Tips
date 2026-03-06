@@ -2231,6 +2231,86 @@ async def get_blog_preview(
         )
 
 
+# ============================================================================
+# 📰 SEO MIGRATION ENDPOINTS
+# ============================================================================
+
+@api_router.get("/seo/redirect-map")
+async def get_seo_redirect_map():
+    """
+    Retourne la map complète des redirections SEO.
+    Utile pour validation et debugging.
+    """
+    try:
+        from seo_redirect_mapping import get_all_redirects, NEW_BLOG_BASE_URL
+        
+        redirects = get_all_redirects()
+        
+        return {
+            "ok": True,
+            "new_blog_url": NEW_BLOG_BASE_URL,
+            "redirects": redirects,
+            "count": len(redirects),
+            "summary": {
+                "301": len([r for r in redirects if r["action"] == "301"]),
+                "410": len([r for r in redirects if r["action"] == "410"])
+            }
+        }
+    except Exception as e:
+        return {
+            "ok": False,
+            "error": str(e),
+            "redirects": []
+        }
+
+
+@api_router.get("/seo/validate-url")
+async def validate_seo_url(url: str):
+    """
+    Valide une URL et retourne l'action SEO correspondante.
+    
+    Args:
+        url: Chemin de l'URL à valider (ex: /blog/mon-article)
+    
+    Returns:
+        action, new_url, canonical_url
+    """
+    try:
+        from seo_redirect_mapping import get_redirect_for_legacy_url, get_canonical_url, RedirectAction
+        from urllib.parse import urlparse
+        
+        # Extraire le path
+        parsed = urlparse(url)
+        path = parsed.path or url
+        
+        action, new_url = get_redirect_for_legacy_url(path)
+        
+        result = {
+            "ok": True,
+            "input_url": url,
+            "path": path,
+            "action": action.value,
+            "redirect_url": new_url,
+            "http_status": int(action.value) if action.value.isdigit() else None
+        }
+        
+        # Si c'est une redirection 301, ajouter la canonical
+        if action == RedirectAction.REDIRECT_301 and new_url:
+            # Extraire le slug de la new_url
+            slug_match = re.search(r'/blog/([^/]+)/?$', new_url)
+            if slug_match:
+                result["canonical_url"] = get_canonical_url(slug_match.group(1))
+        
+        return result
+        
+    except Exception as e:
+        return {
+            "ok": False,
+            "error": str(e),
+            "input_url": url
+        }
+
+
 @api_router.get("/image-cache/stats")
 async def get_cache_stats():
     """Statistiques du cache d'images (legacy + nouveau)"""
