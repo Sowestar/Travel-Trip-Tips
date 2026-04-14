@@ -5,15 +5,14 @@ Création des index MongoDB pour le cache d'images
 import asyncio
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
-
-MONGO_URL = os.getenv('MONGO_URL', 'mongodb://localhost:27017')
+from config import MONGO_URL
 
 
 async def setup_indexes():
-    print("🔧 Configuration des index pour le cache d'images...")
+    print("Configuration des index pour le cache d'images...")
     
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.triptease
+    db = client[os.getenv('DB_NAME', 'triptease')]
     
     try:
         # Index sur cache_key (recherche rapide)

@@ -332,17 +332,9 @@ async def init_image_cache_indexes():
     except Exception as e:
         logging.warning(f"⚠️ Could not initialize image cache indexes: {e}")
 
-# Schedule index creation (will run when event loop starts)
-import asyncio
-try:
-    loop = asyncio.get_event_loop()
-    if loop.is_running():
-        asyncio.create_task(init_image_cache_indexes())
-    else:
-        loop.run_until_complete(init_image_cache_indexes())
-except RuntimeError:
-    # No event loop yet, will be initialized later
-    pass
+# Schedule index creation via FastAPI startup event (non-blocking)
+# NOTE: Do NOT use loop.run_until_complete() here as it blocks startup
+# and can hang if MongoDB is unreachable in production
 
 # Country code to country name mapping (partial)
 # Country names in English (base)
@@ -584,6 +576,15 @@ analytics_service = GoogleSheetsAnalytics()
 
 # Create the main app without a prefix
 app = FastAPI()
+
+# Startup event: run deferred init tasks (e.g., MongoDB index creation)
+@app.on_event("startup")
+async def startup_event():
+    """Run deferred initialization after the event loop is available"""
+    try:
+        await init_image_cache_indexes()
+    except Exception as e:
+        logging.warning(f"⚠️ Deferred startup task failed (non-fatal): {e}")
 
 # 🔒 SEO: Add UUID to Slug 301 Redirect Middleware FIRST
 # This intercepts /blog/{uuid} requests before any other processing
@@ -8706,6 +8707,11 @@ async def debug_og_tags(url: str = ""):
             }
     except Exception as e:
         return {"error": str(e), "url_requested": url}
+
+# Root-level health check (required by deployment health checks at /health)
+@app.get("/health")
+async def root_health_check():
+    return {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
 
 # Include the router in the main app
 app.include_router(api_router)

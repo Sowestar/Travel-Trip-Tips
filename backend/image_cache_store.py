@@ -72,11 +72,11 @@ _upload_bytes_today = 0
 _last_reset_date = None
 
 def get_db():
-    """Get MongoDB database connection (lazy init)"""
+    """Get MongoDB database connection (lazy init) - uses triptease DB for image cache"""
     global _mongo_client, _db
     if _db is None:
         _mongo_client = AsyncIOMotorClient(MONGO_URL)
-        _db = _mongo_client.triptease
+        _db = _mongo_client[os.getenv('DB_NAME', 'triptease')]
     return _db
 
 

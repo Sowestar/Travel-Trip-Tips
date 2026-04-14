@@ -34,6 +34,8 @@ function isSocialBot(userAgent) {
 }
 
 module.exports = function(app) {
+  const backendTarget = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+  
   // Route ONLY social bots to backend SSR for /blog/*
   // Normal users see React SPA
   app.use('/blog', (req, res, next) => {
@@ -42,11 +44,11 @@ module.exports = function(app) {
     
     // Only proxy social bots to backend SSR
     if (isBot) {
-      console.log(`🤖 Social Bot detected: ${userAgent.substring(0, 50)}...`);
-      console.log(`🔀 Routing to backend SSR for OG tags`);
+      console.log(`[Bot] Social Bot detected: ${userAgent.substring(0, 50)}...`);
+      console.log(`[Bot] Routing to backend SSR for OG tags`);
       
       const proxy = createProxyMiddleware({
-        target: 'http://localhost:8001',
+        target: backendTarget,
         changeOrigin: true,
         logLevel: 'warn',
         pathRewrite: (pathReq) => `/blog${pathReq}`,
@@ -61,7 +63,7 @@ module.exports = function(app) {
   
   // Standard /api proxy
   app.use('/api', createProxyMiddleware({
-    target: 'http://localhost:8001',
+    target: backendTarget,
     changeOrigin: true,
   }));
 };

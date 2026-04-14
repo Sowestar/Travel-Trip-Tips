@@ -15,11 +15,11 @@ import hashlib
 from typing import Optional, Dict
 from datetime import datetime, timedelta
 from motor.motor_asyncio import AsyncIOMotorClient
+from config import MONGO_URL
 
-# MongoDB connection
-MONGO_URL = os.getenv('MONGO_URL', 'mongodb://localhost:27017')
+# MongoDB connection - image cache lives in triptease DB
 mongo_client = AsyncIOMotorClient(MONGO_URL)
-db = mongo_client.triptease
+db = mongo_client[os.getenv('DB_NAME', 'triptease')]
 
 # Cache en mémoire (pour les requêtes fréquentes)
 _memory_cache = {}
