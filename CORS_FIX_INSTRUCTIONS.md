@@ -5,7 +5,7 @@
 L'API `/api/articles/latest` retourne des headers CORS invalides :
 
 ```
-Access-Control-Allow-Origin: https://blog-split.preview.emergentagent.com, https://traveltripntips.com
+Access-Control-Allow-Origin: https://seo-blog-deploy.preview.emergentagent.com, https://traveltripntips.com
 ```
 
 **Le problème** : Le navigateur n'accepte qu'**une seule origine** dans ce header, pas plusieurs.
@@ -19,7 +19,7 @@ Dans votre middleware ou route handler Next.js, vous devez vérifier dynamiqueme
 
 const ALLOWED_ORIGINS = [
   'https://traveltripntips.com',
-  'https://blog-split.preview.emergentagent.com', // Pour dev
+  'https://seo-blog-deploy.preview.emergentagent.com', // Pour dev
 ];
 
 export async function GET(request: Request) {

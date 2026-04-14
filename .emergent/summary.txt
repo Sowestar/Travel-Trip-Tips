@@ -1,182 +1,152 @@
 <analysis>**original_problem_statement:**
-The initial goal was a multi-phase SEO and architecture refactor. This evolved into a complete architectural split of the blog functionality.
+The user's goal was a complete SEO migration to transition the blog from the main site () to a new Next.js subdomain (). This includes 301/410 redirects for old URLs, absolute self-referencing canonicals, sitemap generation, and proxying blog API calls through the main backend to resolve CORS issues. Prior to this, the user requested a robust 3-tier image caching system (MongoDB Exact -> MongoDB Fuzzy -> Cloudinary -> External Unsplash/Pexels) to reduce API usage, and the addition of multilingual Follow TTT social links across the UI. 
 
-**New Architecture (Split Blog):**
-*   **Main App (React SPA)**: Stays on . It is now responsible for handling the core product features but no longer serves blog content directly.
-*   **Blog (Next.js)**: Lives on a separate subdomain  and handles all blog-related content and APIs.
+**PRODUCT REQUIREMENTS:**
+- Create a 3-tier image cache avoiding Unsplash/Pexels rate limits by storing/fetching via MongoDB and Cloudinary.
+- Add multilingual Follow TTT UI components to the Footer, Mobile Menu, and About page.
+- Create a server-side proxy  on the FastAPI backend to fetch posts for the React frontend, avoiding CORS.
+- Implement permanent 301 redirects for old  URLs to the new Next.js blog.
+- Ensure the external Next.js blog has correct canonical URLs, , and a valid sitemap.xml pointing to .
 
-**Key Tasks for the React SPA:**
-1.  **Redirects**: Implement client-side redirects for  to  and  to .
-2.  **Link Updates**: Update all internal navigation links (header, footer, etc.) that previously pointed to the internal blog to now point to the new external blog subdomain.
-3.  **Homepage Content**: The Latest Articles section on the homepage must fetch data from the new external blog API () and display the articles with correct links to the blog subdomain.
-4.  **Multilingual SEO**: Implement a robust multilingual SEO strategy for the main SPA, including URL-based language detection (, , ), correct  and  tags, and a dynamic .
-5.  **Content Translation**: Translate key pages (Homepage, About) into English, Spanish, and German to ensure content matches the language specified in the URL.
-6.  **Badge Removal**: Remove the Made with Emergent badge.
-7.  **Image Service Bug**: Diagnose and fix why the image selection engine is providing irrelevant fallback images instead of context-specific ones.
-
-**User's preferred language**: French
+**User's preferred language**: French (fr)
+**IMPORTANT INSTRUCTION FOR NEXT AGENT:** You MUST respond to the user exclusively in French.
 
 **what currently exists?**
-The application architecture has been successfully split. The React SPA now correctly redirects old blog URLs to the new blog subdomain (). All navigation links have been updated. The homepage's Latest Articles section successfully fetches and displays content from the external blog's API, though this was recently affected by a CORS issue that the user and agent worked to resolve.
-
-A full multilingual SEO implementation is in place for the SPA. This includes URL-based routing (, , ), dynamic generation of  and  tags, and a sitemap endpoint. The main landing page and about page content have been translated into all supported languages (EN, ES, DE, FR) via the  system. The agent also provided the user with a complete Cloudflare Worker script and deployment instructions to rewrite HTML headers (, ) at the edge, ensuring Googlebot sees the correct metadata for each language version. The Made with Emergent badge has been removed from the codebase.
+The main application (React + FastAPI) successfully implements a 3-tier image caching system, reducing external API calls. Multilingual social links are active across the UI. The FastAPI backend now acts as a proxy for blog posts () to fix CORS issues, utilizing proper caching and JSON contracts. A FastAPI middleware () is live, successfully mapping and redirecting old  URLs to the new Next.js subdomain with 301/410 statuses. However, the external Next.js blog itself has critical SEO misconfigurations.
 
 **Last working item**:
-The agent was diagnosing why the image generation service was failing and showing generic fallback images.
-
--   **Last item agent was working**: Investigating the image service failure. The agent used  to test the Unsplash and Pexels APIs.
--   **Status**: IN PROGRESS
--   **Agent Testing Done**: Y
--   **Which testing method agent to use?**: manual testing by curl
--   **User Testing Done**: N
+- **Last item agent was working**: Analyzing the live Next.js blog () HTTP responses and sitemap via . The agent realized the Next.js codebase is NOT hosted in the current  container and was preparing to generate the necessary code fixes and an updated validation script for the user to apply on their separate Next.js repository.
+- **Status**: IN PROGRESS
+- **Agent Testing Done**: Y
+- **Which testing method agent to use?**: manual testing by curl / python -c
+- **User Testing Done**: N
 
 **All Pending/In progress Issue list**:
--   **Issue 1: Unsplash API Rate Limit Exceeded (P0)**
--   **Issue 2: Persistent Made with Emergent Badge (P1)**
+Issue 1: Next.js Blog SEO Misconfiguration (P0)
+Issue 2: Blog API returning 0 posts (P1)
 
-**Issues Detail**:
--   **Issue 1: Unsplash API Rate Limit Exceeded**
-    -   **Description**: The image selection engine is failing and returning generic fallback images. The agent diagnosed that the  is hitting its rate limit, causing API calls to fail with a Rate Limit Exceeded error. The Pexels API key is still valid and working.
-    -   **Attempted fixes**: The agent confirmed the Pexels API works, but the application logic seems to be failing completely when Unsplash is down, instead of gracefully falling back to Pexels.
-    -   **Next debug checklist**:
-        1.  Review  to understand the fallback logic.
-        2.  Modify the service to prioritize Pexels or handle the Unsplash API failure gracefully without breaking the image search.
-        3.  Alternatively, instruct the user to provide a new Unsplash API key and update it in .
-    -   **Why fix this issue and what will be achieved with the fix?**: This is a critical bug impacting the core user experience. Fixing it will restore the intended functionality of displaying relevant, high-quality images for travel activities.
-    -   **Status**: IN PROGRESS
-    -   **Is recurring issue?**: N
-    -   **Should Test frontend/backend/both after fix?**: Backend.
-    -   **Blocked on other issue**: None.
+Issues Detail:
+- **Issue 1: Next.js Blog SEO Misconfiguration**
+  - **Attempted fixes**: The agent identified the issue via curl: the live Next.js blog's canonicals, , , and sitemaps are incorrectly pointing to  instead of . The agent cannot directly edit the files because they are not in the current repo.
+  - **Next debug checklist**: Provide the user with the exact Next.js code modifications required to fix canonicals, sitemap, and robots.txt. Update  to enforce strict domain matching (), valid XML parsing, and 200 status codes for sitemap URLs. Give the user 3 tested URL examples as requested.
+  - **Why fix this issue and what will be achieved with the fix?**: Resolves a critical SEO block that is harming indexing and confusing Googlebot during the domain migration.
+  - **Status**: IN PROGRESS
+  - **Is recurring issue?**: N
+  - **Should Test frontend/backend/both after fix?**: backend (Validation script)
+  - **Blocked on other issue**: Blocked on the user manually applying the provided Next.js code fixes to their external repo.
 
--   **Issue 2: Persistent Made with Emergent Badge**
-    -   **Description**: The user reported that the Made with Emergent badge is still visible in production despite the agent removing it from the codebase ().
-    -   **Attempted fixes**: The agent removed the badge from , rebuilt the project, and verified it was gone from the build artifacts.
-    -   **Next debug checklist**: The agent concluded this is likely due to (1) Cloudflare caching, or (2) the badge being injected by the Emergent platform at the infrastructure level. The next step is to guide the user to purge their Cloudflare cache. If that fails, they must contact Emergent support as it's outside the application's code.
-    -   **Why fix this issue and what will be achieved with the fix?**: Fulfills the user's request for a clean, white-labeled production appearance.
-    -   **Status**: BLOCKED (on user action/platform support)
-    -   **Is recurring issue?**: N
-    -   **Should Test frontend/backend/both after fix?**: Frontend.
-    -   **Blocked on other issue**: None.
+- **Issue 2: Blog API returning 0 posts**
+  - **Attempted fixes**: The agent diagnosed that the external blog API is pointing to a test database () instead of the production one (), returning .
+  - **Next debug checklist**: Remind the user to change the environment variable  on their external blog service deployment.
+  - **Why fix this issue and what will be achieved with the fix?**: The main React site's homepage currently shows Aucun article disponible because the proxy is returning 0 posts. Fixing this will restore the blog previews.
+  - **Status**: USER VERIFICATION PENDING
+  - **Is recurring issue?**: N
+  - **Should Test frontend/backend/both after fix?**: manual verification
+  - **Blocked on other issue**: Blocked on user action.
 
 **In progress Task List**:
--   None.
+Task 1: Generate Next.js Code Fixes and Update SEO Validation Script (P0)
+Task Detail:
+- **Task 1: Generate Next.js Code Fixes and Update SEO Validation Script**
+  - **Where to resume**: The agent just finished analyzing the external blog's curl responses. Resume by generating the requested deliverables: the Next.js code fixes (for the user to apply), the updated , and the summary with 3 URL test examples.
+  - **What will be achieved with this?**: Fulfills the user's specific prompt to fix the Next.js canonicals and sitemap logic.
+  - **Status**: IN PROGRESS
+  - **Should Test frontend/backend/both after fix?**: backend (via python validation script)
+  - **Blocked on something**: None.
 
 **Upcoming and Future Tasks**
--   **Future Tasks**:
-    -   (P1) **Populate Golden Set**: Replace placeholder URLs in  with actual Cloudinary URLs (from a previous handoff).
-    -   (P2) **Refactor Core Files**: Break down the large  and  files into smaller, more manageable modules.
-    -   (P2) **Re-enable React StrictMode**: Uncomment  in  and fix any resulting issues.
-    -   (P2) **Translate Legal Pages**: The content for , , and  is currently only in French and needs to be translated.
+- (P1) **Populate Golden Set**: Replace placeholder URLs in  with actual Cloudinary URLs.
+- (P2) **Refactor Core Files**: Break down the extremely large  (>9000 lines) and  files into smaller, more manageable modules.
+- (P2) **Re-enable React StrictMode**: Uncomment  in  and fix any resulting issues.
+- (P2) **Translate Legal Pages**: The content for , , and  is currently only in French and needs to be translated.
 
 **Completed work in this session**
--   **Blog Architecture Split (DONE)**:
-    -   Implemented client-side redirects for  and  using a new  component.
-    -   Updated all navigation links (, , etc.) to point to the external blog subdomain.
-    -   Refactored  and  to fetch articles from , passing the current language as a query parameter.
--   **Multilingual SEO Implementation (DONE)**:
-    -   Refactored  to dynamically generate  and  tags.
-    -   Implemented URL-based language detection (, , ) in , , and .
-    -   Updated the backend to generate a compliant multilingual  at .
-    -   Corrected the static  tags in .
-    -   Created  to rewrite HTML at the edge for perfect SEO.
--   **Content Translation (DONE)**:
-    -   Added comprehensive EN, ES, and DE translations to  for the  and other homepage sections, ensuring no French text remains on non-French pages.
--   **Code Cleanup (DONE)**:
-    -   Removed the Made with Emergent badge from .
-    -   Cleaned up  and consolidated sitemaps into a single .
+- Image Service Fallback Logic: Prioritized Pexels when Unsplash fails, fixed Groq LLM integration, and relaxed strict keyword validation for specific categories (DONE)
+- 3-Tier Image Cache: Implemented  using MongoDB Exact matching, Fuzzy matching (with anti-repeat logic and guardrails), and Cloudinary persistence (DONE)
+- Multilingual Social Links: Created  and integrated across Footer, Mobile Menu, and About page with tracking and i18n (DONE)
+- Blog Proxy API: Created  on FastAPI to fetch posts server-side, fixing browser CORS issues on  (DONE)
+- FastAPI SEO Redirects: Created  and updated  to 301/410 redirect old  traffic (DONE)
 
 **Earlier issues found/mentioned but not fixed**
--   **Issue 1:  Logic**
-    -   An old requirement to force the Golden Set of images if an image score was  was never implemented. This is mentioned in .
+- Issue 1:  Logic
+  - Debug checklist: Implement logic in  to force the Golden Set of images if an image score is  (as per previous handoff notes).
+  - Why to solve this issue and what will be achieved with this?: Ensures high-quality images are always served when external APIs return mediocre results.
+  - Should Test frontend/backend/both after fix: backend
+  - Is recurring issue?: N
 
 **Known issue recurrence from previous fork**
--   **Issue**: The external blog API () has repeatedly had CORS issues due to duplicated headers being sent from the Next.js server.
--   **Recurrence count**: 3+
--   **Status**: RESOLVED (by user, but monitor). The agent provided a detailed prompt for the user to fix the Next.js backend by ensuring CORS headers are defined in only one place (either middleware or the API route, not both). The latest tests show the API is working, but the agent noted duplicated headers still exist, which could cause issues in some browsers.
+- Issue recurrence in previous fork: The external blog API CORS issues.
+- Recurrence count: 3+
+- Status: RESOLVED. The agent successfully implemented the  proxy on the FastAPI backend, removing the need for the browser to call the external blog API directly.
 
 **Code Architecture**
 
 
 **Key Technical Concepts**
--   **Split Architecture**: Decoupling the main React SPA from the blog (Next.js).
--   **Client-Side SEO**: Using React ( via ) to manage meta tags, combined with a **Cloudflare Worker** () to modify the initial HTML response at the edge. This is a critical workaround to ensure bots see correct, language-specific  and  attributes without full SSR.
--   **Internationalization (i18n)**: Using  with URL-based language detection to serve a fully translated UI.
--   **API Consumption**: Fetching data from an external, third-party API () with error handling () and loading states.
+- FastAPI server-side proxying (with  caching) to bypass frontend CORS restrictions.
+- Advanced MongoDB features: text indexes, partial filter expressions, fuzzy scoring algorithms.
+- Middleware-based HTTP redirection (301 Moved Permanently / 410 Gone) based on hardcoded SEO mapping.
+- Next.js SSR SEO metadata logic (canonicals, sitemap generation) mapping to subdomains.
 
 **key DB schema**
--   No changes made to the database schema.
+- : 
 
 **changes in tech stack**
--   No changes, but a heavy reliance on an external Cloudflare Worker was introduced for SEO.
+- Introduced a backend-for-frontend (BFF) proxy pattern for blog API consumption.
 
 **All files of reference**
--   : Handles all blog-related redirects.
--   : Contains the translated homepage content.
--   : Contains all translations.
--   : Manages dynamic SEO tags.
--   : Core of the failing image service.
--   : The essential Cloudflare Worker code for production SEO.
--   : Contains the API keys for Unsplash and Pexels.
+- : Core of the new 3-tier image caching system.
+- : Contains the new proxy and modified SEO middleware.
+- : The mapping dictionary for legacy SEO URLs.
+- : The script used to test SEO rules. 
 
 **Areas that need refactoring**:
--    remains a monolithic file containing multiple page components (, , , etc.).
--    needs improved error handling and fallback logic for when one of its underlying APIs (like Unsplash) fails.
+-  is over 9000 lines long. Endpoint routers and middlewares should be broken out into separate files.
+-  remains a monolithic file containing multiple page components.
 
 **key api endpoints**
--   **External**:  (Used by the frontend to fetch blog posts).
--   **Internal**:  (Generates the sitemap for the SPA pages).
+- : Server-side proxy fetching blog articles with internal caching.
+- : Core image generation endpoint, now utilizing the 3-tier cache.
 
 **Critical Info for New Agent**
--   **Vous devez répondre en français.**
--   The immediate priority is to fix the image service (Issue #1). The Unsplash API key has exceeded its rate limit. You need to either guide the user to provide a new key or improve the fallback logic in  to rely solely on Pexels when Unsplash is unavailable.
--   The SEO for multilingual content depends **critically** on the **Cloudflare Worker** defined in . The React app alone cannot provide correct canonical URLs to Googlebot for different language pages. Do not try to solve this inside the React code; the edge worker is the designated solution.
--   If the user mentions the Made with Emergent badge again, advise them to purge their Cloudflare cache first. If that doesn't work, explain that it's an infrastructure-level injection and they must contact platform support.
+- **CRITICAL:** The Next.js blog codebase is **NOT** located in the  container. Do not attempt to use  or  to fix Next.js files in this environment. You must write out the code fixes in your response or in a Markdown file so the user can copy-paste them into their separate Next.js repository.
+- **CRITICAL:** Always respond in French.
+- **CRITICAL:** The blog currently shows 0 articles because the external backend is pointing to the wrong MongoDB database (). Remind the user to change  to  on their blog environment.
 
 **documents and test reports created in this job**
--   
--   
--   
--   
--   
--    (updated)
+- 
 
 **Last 10 User Messages and any pending HUMAN messages**
-1.  **User (Msg 377):** Reports that some text on the landing page is still in French and that blog thumbnails should adapt to the selected language. (Status: COMPLETED)
-2.  **User (Msg 422):** Asks to remove the Made with Emergent popup for production. (Status: COMPLETED in code)
-3.  **User (Msg 430):** Reports the badge is still there after redeployment. (Status: IN PROGRESS, likely a cache/platform issue)
-4.  **User (Msg 439):** Reports that the image selection engine seems broken and is using fallback images. (Status: IN PROGRESS)
-5.  **User (Msg 363):** Requests a full SEO validation and correction for sitemap, robots.txt, and canonicals. (Status: COMPLETED)
-6.  **User (Msg 334):** Provides a detailed plan for cleaning up SEO for the React SPA, including , , and . (Status: COMPLETED)
-7.  **User (Msg 329):** Requests corrections to the Cloudflare Worker deployment plan, specifying exact routes and Windows-compatible validation commands. (Status: COMPLETED)
-8.  **User (Msg 322):** Asks for a fix to the Cloudflare Worker SEO rewrite logic. (Status: COMPLETED)
-9.  **User (Msg 253):** Asks for translations to be added to EN/ES/DE pages as they show French content. (Status: COMPLETED)
-10. **User (Msg 251):** Asks which sitemaps to index. (Status: COMPLETED)
+1. **User (Msg 408):** PENDING - Demands the agent fix the 2 critical blockers on the Next.js side: canonical URLs pointing to the main domain instead of the subdomain, and an invalid . Requests the agent to provide the code, update the validation script to test for strict subdomain matching, and output 3 tested examples.
+2. **User (Msg 359):** Requests a complete SEO migration script, 301 mapping, and Next.js SEO verifications. (Status: PARTIALLY COMPLETED - FastAPI side done, Next.js side pending).
+3. **User (Msg 351):** Shares an AdSense screenshot reporting ads.txt not found and low value content. (Status: COMPLETED - Diagnosed).
+4. **User (Msg 330):** Points out 4 issues with the blog proxy implementation: wrong domain deployment check, blog returning 0 posts due to wrong DB, inconsistent JSON contract, and naive caching. (Status: COMPLETED).
+5. **User (Msg 254):** Requests a server-side proxy  on the FastAPI backend to fetch articles without CORS. (Status: COMPLETED).
+6. **User (Msg 180):** Requests the creation of a multilingual Suivre TTT (Follow TTT) component in the footer, mobile menu, and about page. (Status: COMPLETED).
+7. **User (Msg 144):** Provides a detailed code review of the 3-tier image cache, pointing out P0 issues with fuzzy matching, anti-repeat logic, Cloudinary quotas, and deduping. (Status: COMPLETED).
+8. **User (Msg 74):** Requests the creation of a 3-tier image caching system (Mongo Exact, Mongo Fuzzy, Cloudinary, Providers) to reduce API calls. (Status: COMPLETED).
+9. **User (Msg 58):** Provides a new Groq LLM API key. (Status: COMPLETED).
+10. **User (Msg 5):** Confirms purging Cloudflare cache for the badge issue and asks to prioritize the Pexels fallback logic. (Status: COMPLETED).
 
 **Project Health Check:**
--   **Broken**:
-    -   The core image selection service is broken due to the Unsplash API key being rate-limited. This is a critical functionality regression.
--   **Needs Refactoring**:
-    -    is a monolith.
-    -    lacks robust error handling for API failures.
+- Broken: Next.js blog canonicals and sitemaps are severely misconfigured for the subdomain.
+- Broken: Blog API is tied to the wrong database locally, returning 0 posts.
 
 **3rd Party Integrations**
--   **Unsplash/Pexels**: Image sources (Unsplash is currently failing).
--   **Cloudinary**: Image caching and delivery.
--   **Groq/OpenAI**: Used for AI features.
--   **Google Forms**: Embedded in the feedback modal.
--   **Cloudflare Workers**: Used for critical SEO HTML rewriting at the edge.
+- Unsplash (Images) — User API Key
+- Pexels (Images) — User API Key
+- Cloudinary (Image Cache/Storage) — User API Key
+- Groq (LLM Image Selection) — User API Key
+- Google AdSense (Monetization) — External verification
 
 **Testing status**
--   **Testing agent used after significant changes**: NO
--   **Troubleshoot agent used after agent stuck in loop**: NO
--   **Test files created**: None.
--   **Known regressions**:
-    -   Image selection for activities is broken.
+- Testing agent used after significant changes: NO (Tested extensively via curl, python unit tests, and screenshots manually).
+- Troubleshoot agent used after agent stuck in loop: NO
+- Test files created: , 
+- Known regressions: External blog SEO is currently damaging indexability.
 
 **Credentials to test flow:**
--   The Unsplash API key in  is rate-limited. The Pexels key is working.
-    -   :  (INVALID/RATE-LIMITED)
-    -   : (Available in )
+- All image and DB credentials are in . The Groq API key was successfully updated.
 
 **What agent forgot to execute**
--   The task to populate placeholder URLs in , mentioned in the initial handoff summary, has not been addressed.</analysis>
+- The task to populate placeholder URLs in  with Cloudinary URLs was skipped in favor of the larger image caching and SEO rewrite tasks.</analysis>

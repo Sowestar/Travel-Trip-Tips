@@ -14,7 +14,7 @@ from typing import Dict, List, Any, Optional
 from urllib.parse import urlparse
 
 # Backend URL from environment
-BACKEND_URL = "https://blog-split.preview.emergentagent.com/api"
+BACKEND_URL = "https://seo-blog-deploy.preview.emergentagent.com/api"
 
 class BackendTester:
     def __init__(self):
