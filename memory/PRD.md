@@ -318,3 +318,23 @@ Access-Control-Allow-Headers: Accept, Content-Type
 - **Refactor App.js**: Extract ProfilePage and ResultsPage to separate files
 - **Re-enable React StrictMode**
 - **Golden Set URLs**: Replace placeholder Cloudinary URLs
+
+
+---
+
+## Deployment Fixes - April 2026
+
+### Issues Fixed
+1. **Missing root `/health` endpoint** - Deployment health check expects `/health` but endpoint was only at `/api/health`. Added `@app.get("/health")` at app level.
+2. **Blocking asyncio startup code** - `loop.run_until_complete(init_image_cache_indexes())` could hang if MongoDB unreachable. Moved to `@app.on_event("startup")`.
+3. **setupProxy.js hardcoded localhost** - Replaced `http://localhost:8001` with `process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001'`.
+4. **MONGO_URL/DB_NAME missing from .env** - Added explicitly to backend/.env for deployment secret management.
+5. **Hardcoded DB name in image_cache_store.py** - Changed from `_mongo_client.triptease` to `_mongo_client[os.getenv('DB_NAME', 'triptease')]`.
+6. **Hardcoded DB name in image_cache_service.py** - Same fix as above.
+
+### Database Architecture Note
+The app uses multiple MongoDB databases:
+- `test_database` (DB_NAME default): sessions, users, favorites, search_history, user_credits, etc.
+- `triptease`: blog_posts, blog_authors, image_cache_v2, monuments_db
+- `travel_app`: activities (6143), search_history, user_credits
+Image cache modules (image_cache_store, image_cache_service) default to 'triptease' DB independently.
