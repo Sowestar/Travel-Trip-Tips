@@ -1,152 +1,153 @@
 <analysis>**original_problem_statement:**
-The user's goal was a complete SEO migration to transition the blog from the main site () to a new Next.js subdomain (). This includes 301/410 redirects for old URLs, absolute self-referencing canonicals, sitemap generation, and proxying blog API calls through the main backend to resolve CORS issues. Prior to this, the user requested a robust 3-tier image caching system (MongoDB Exact -> MongoDB Fuzzy -> Cloudinary -> External Unsplash/Pexels) to reduce API usage, and the addition of multilingual Follow TTT social links across the UI. 
+The user initially requested a complete SEO migration to transition the blog from the main site to a new Next.js subdomain, including 301/410 redirects, canonicals, sitemap generation, and a proxy for the blog API to resolve CORS. Additionally, the user requested a 3-tier image caching system and multilingual social links. 
+*New Issue in this session:* The user attempted to deploy the application to production, but it failed with Kubernetes health check errors (520) and MongoDB migration failures. After fixing the deployment blockers, the user reported a P0 issue where the deployed frontend application fails to load blog articles (API proxy returns 520), requiring a factual diagnosis of the production environment's API calls and cache/Service Worker status.
 
 **PRODUCT REQUIREMENTS:**
-- Create a 3-tier image cache avoiding Unsplash/Pexels rate limits by storing/fetching via MongoDB and Cloudinary.
-- Add multilingual Follow TTT UI components to the Footer, Mobile Menu, and About page.
-- Create a server-side proxy  on the FastAPI backend to fetch posts for the React frontend, avoiding CORS.
-- Implement permanent 301 redirects for old  URLs to the new Next.js blog.
-- Ensure the external Next.js blog has correct canonical URLs, , and a valid sitemap.xml pointing to .
+- Create a 3-tier image cache avoiding Unsplash/Pexels rate limits.
+- Add multilingual Follow TTT UI components.
+- Create a server-side proxy  on the FastAPI backend.
+- Implement permanent 301 redirects for old  URLs.
+- Fix Next.js blog canonical URLs, , and sitemap.xml.
+- Ensure successful container deployment by fixing backend health checks and startup blockers.
 
 **User's preferred language**: French (fr)
-**IMPORTANT INSTRUCTION FOR NEXT AGENT:** You MUST respond to the user exclusively in French.
+**INSTRUCTION FOR NEXT AGENT**: You MUST automatically respond to the user in French (fr) ONLY. 
 
 **what currently exists?**
-The main application (React + FastAPI) successfully implements a 3-tier image caching system, reducing external API calls. Multilingual social links are active across the UI. The FastAPI backend now acts as a proxy for blog posts () to fix CORS issues, utilizing proper caching and JSON contracts. A FastAPI middleware () is live, successfully mapping and redirecting old  URLs to the new Next.js subdomain with 301/410 statuses. However, the external Next.js blog itself has critical SEO misconfigurations.
+The main application features a 3-tier image cache, social links, and an SEO redirect middleware. In this session, critical backend deployment blockers were fixed: a missing root  endpoint was added, blocking  code during startup was moved to an event hook,  and  were properly parameterized, and a hardcoded localhost proxy was corrected. The sandbox backend is fully healthy. However, the user's *production* frontend is currently broken (Error 520) because it is still pointing to a dead backend deployment, pending a fresh redeployment of the fixed codebase.
 
 **Last working item**:
-- **Last item agent was working**: Analyzing the live Next.js blog () HTTP responses and sitemap via . The agent realized the Next.js codebase is NOT hosted in the current  container and was preparing to generate the necessary code fixes and an updated validation script for the user to apply on their separate Next.js repository.
-- **Status**: IN PROGRESS
+- **Last item agent was working**: Diagnosing why the deployed production application's blog API returns an error while the preview works. The agent performed a deep dive into the deployed frontend bundle, Service Worker, and API proxy routing, concluding that the production app is calling an old deployment URL that no longer exists, and the Cloudflare proxy is hitting a dead backend.
+- **Status**: USER VERIFICATION PENDING (Blocked on the user performing a redeployment from the Emergent platform).
 - **Agent Testing Done**: Y
-- **Which testing method agent to use?**: manual testing by curl / python -c
+- **Which testing method agent to use?**: manual testing by curl / python -c / bash 
 - **User Testing Done**: N
 
 **All Pending/In progress Issue list**:
-Issue 1: Next.js Blog SEO Misconfiguration (P0)
-Issue 2: Blog API returning 0 posts (P1)
+Issue 1: Deployed App Blog API Failure (P0)
+Issue 2: Next.js Blog SEO Misconfiguration (P1)
 
 Issues Detail:
-- **Issue 1: Next.js Blog SEO Misconfiguration**
-  - **Attempted fixes**: The agent identified the issue via curl: the live Next.js blog's canonicals, , , and sitemaps are incorrectly pointing to  instead of . The agent cannot directly edit the files because they are not in the current repo.
-  - **Next debug checklist**: Provide the user with the exact Next.js code modifications required to fix canonicals, sitemap, and robots.txt. Update  to enforce strict domain matching (), valid XML parsing, and 200 status codes for sitemap URLs. Give the user 3 tested URL examples as requested.
-  - **Why fix this issue and what will be achieved with the fix?**: Resolves a critical SEO block that is harming indexing and confusing Googlebot during the domain migration.
-  - **Status**: IN PROGRESS
-  - **Is recurring issue?**: N
-  - **Should Test frontend/backend/both after fix?**: backend (Validation script)
-  - **Blocked on other issue**: Blocked on the user manually applying the provided Next.js code fixes to their external repo.
+- **Issue 1: Deployed App Blog API Failure**
+   - **Attempted fixes**: Diagnosed the issue thoroughly via curl and bash. Verified the frontend bundle uses an outdated API URL and the Cloudflare proxy returns a 520 because the backend container is dead. 
+   - **Next debug checklist**: Await user confirmation that they have clicked Deploy on the Emergent platform to push the fixed sandbox code to production. Once deployed, verify  responds with 200 OK.
+   - **Why fix this issue and what will be achieved with the fix?**: The production application is currently unable to load blog previews. Redeploying will restore full functionality.
+   - **Status**: USER VERIFICATION PENDING
+   - **Is recurring issue?**: Y (Deployment configuration regressions)
+   - **Should Test frontend/backend/both after fix?**: both
+   - **Blocked on other issue**: None
 
-- **Issue 2: Blog API returning 0 posts**
-  - **Attempted fixes**: The agent diagnosed that the external blog API is pointing to a test database () instead of the production one (), returning .
-  - **Next debug checklist**: Remind the user to change the environment variable  on their external blog service deployment.
-  - **Why fix this issue and what will be achieved with the fix?**: The main React site's homepage currently shows Aucun article disponible because the proxy is returning 0 posts. Fixing this will restore the blog previews.
-  - **Status**: USER VERIFICATION PENDING
-  - **Is recurring issue?**: N
-  - **Should Test frontend/backend/both after fix?**: manual verification
-  - **Blocked on other issue**: Blocked on user action.
+- **Issue 2: Next.js Blog SEO Misconfiguration**
+   - **Attempted fixes**: Analyzed the Next.js sitemap and canonicals in the previous fork. The agent was supposed to provide the user with copy-pasteable code fixes for their external repo but was interrupted by the deployment crash.
+   - **Next debug checklist**: Provide the Next.js code snippets (for sitemap.xml and canonical tags) and update  to enforce strict domain matching ().
+   - **Why fix this issue and what will be achieved with the fix?**: Resolves a critical SEO block harming indexing.
+   - **Status**: IN PROGRESS
+   - **Is recurring issue?**: N
+   - **Should Test frontend/backend/both after fix?**: backend (Validation script)
+   - **Blocked on other issue**: None
 
 **In progress Task List**:
-Task 1: Generate Next.js Code Fixes and Update SEO Validation Script (P0)
-Task Detail:
-- **Task 1: Generate Next.js Code Fixes and Update SEO Validation Script**
-  - **Where to resume**: The agent just finished analyzing the external blog's curl responses. Resume by generating the requested deliverables: the Next.js code fixes (for the user to apply), the updated , and the summary with 3 URL test examples.
-  - **What will be achieved with this?**: Fulfills the user's specific prompt to fix the Next.js canonicals and sitemap logic.
-  - **Status**: IN PROGRESS
-  - **Should Test frontend/backend/both after fix?**: backend (via python validation script)
-  - **Blocked on something**: None.
+Task 1: Provide Next.js Code Fixes and Update SEO Validation Script (P1)
+ Task Detail:
+  - **Task 1:** 
+     - **Where to resume**: Resume generating the requested Next.js fixes (to be copy-pasted by the user) and the updated validation script once the P0 deployment issue is confirmed resolved by the user.
+     - **What will be achieved with this?**: Completes the SEO migration requirement.
+     - **Status**: IN PROGRESS
+     - **Should Test frontend/backend/both after fix?**: backend
+     - **Blocked on something**: Awaiting user resolution of the higher priority prod deployment issue.
 
 **Upcoming and Future Tasks**
 - (P1) **Populate Golden Set**: Replace placeholder URLs in  with actual Cloudinary URLs.
 - (P2) **Refactor Core Files**: Break down the extremely large  (>9000 lines) and  files into smaller, more manageable modules.
-- (P2) **Re-enable React StrictMode**: Uncomment  in  and fix any resulting issues.
-- (P2) **Translate Legal Pages**: The content for , , and  is currently only in French and needs to be translated.
+- (P2) **Re-enable React StrictMode**: Uncomment  in  and fix resulting issues.
+- (P2) **Translate Legal Pages**: Translate , , and  to multiple languages.
 
 **Completed work in this session**
-- Image Service Fallback Logic: Prioritized Pexels when Unsplash fails, fixed Groq LLM integration, and relaxed strict keyword validation for specific categories (DONE)
-- 3-Tier Image Cache: Implemented  using MongoDB Exact matching, Fuzzy matching (with anti-repeat logic and guardrails), and Cloudinary persistence (DONE)
-- Multilingual Social Links: Created  and integrated across Footer, Mobile Menu, and About page with tracking and i18n (DONE)
-- Blog Proxy API: Created  on FastAPI to fetch posts server-side, fixing browser CORS issues on  (DONE)
-- FastAPI SEO Redirects: Created  and updated  to 301/410 redirect old  traffic (DONE)
+- Added root  endpoint to  for Kubernetes deployment checks (DONE)
+- Refactored  startup to avoid blocking  (DONE)
+- Corrected  to rely on environment variables instead of hardcoded localhost (DONE)
+- Parameterized  correctly to  across cache services and config files (DONE)
+- Diagnosed production frontend API failure due to outdated deployment targets (DONE)
 
 **Earlier issues found/mentioned but not fixed**
 - Issue 1:  Logic
-  - Debug checklist: Implement logic in  to force the Golden Set of images if an image score is  (as per previous handoff notes).
-  - Why to solve this issue and what will be achieved with this?: Ensures high-quality images are always served when external APIs return mediocre results.
-  - Should Test frontend/backend/both after fix: backend
-  - Is recurring issue?: N
+   - Debug checklist: Implement logic in  to force the Golden Set of images if an image score is .
+   - Why to solve this issue and what will be achieved with this?: Ensures high-quality images are always served.
+   - Should Test frontend/backend/both after fix: backend
+   - Is recurring issue?: N
 
 **Known issue recurrence from previous fork**
-- Issue recurrence in previous fork: The external blog API CORS issues.
-- Recurrence count: 3+
-- Status: RESOLVED. The agent successfully implemented the  proxy on the FastAPI backend, removing the need for the browser to call the external blog API directly.
+  - Issue recurrence in previous fork: API routing/CORS issues with the blog API
+  - Recurrence count: 4
+  - Status: RESOLVED (Code fixed in sandbox, awaiting deployment). Ensure to never hardcode localhost in proxy setups.
 
 **Code Architecture**
 
 
 **Key Technical Concepts**
-- FastAPI server-side proxying (with  caching) to bypass frontend CORS restrictions.
-- Advanced MongoDB features: text indexes, partial filter expressions, fuzzy scoring algorithms.
-- Middleware-based HTTP redirection (301 Moved Permanently / 410 Gone) based on hardcoded SEO mapping.
-- Next.js SSR SEO metadata logic (canonicals, sitemap generation) mapping to subdomains.
+- FastAPI deployment configuration (Health checks, async startup lifecycle events)
+- Kubernetes/Emergent deployment environment overrides
+- Service Workers (network-first strategies) and Cloudflare proxying
+- Frontend build-time variable injection vs Runtime variables
 
 **key DB schema**
-- : 
+  - : 
 
 **changes in tech stack**
-- Introduced a backend-for-frontend (BFF) proxy pattern for blog API consumption.
+  - None
 
-**All files of reference**
-- : Core of the new 3-tier image caching system.
-- : Contains the new proxy and modified SEO middleware.
-- : The mapping dictionary for legacy SEO URLs.
-- : The script used to test SEO rules. 
+**All files of reference** 
+-  (Fixed blocking startup, added )
+-  (Fixed DB hardcoding)
+-  (Fixed proxy URL)
+-  (Explicitly added )
+-  (Updated session logs)
 
-**Areas that need refactoring**:
--  is over 9000 lines long. Endpoint routers and middlewares should be broken out into separate files.
--  remains a monolithic file containing multiple page components.
+**Areas that need refactoring**: 
+-  is over 9000 lines long and handles routing, models, schemas, and dependencies simultaneously. Must be modularized.
+-  is highly monolithic.
 
 **key api endpoints**
-- : Server-side proxy fetching blog articles with internal caching.
-- : Core image generation endpoint, now utilizing the 3-tier cache.
+-  (Root health check required by deployment orchestrator)
+-  (API specific health check)
+-  (Proxy to bypass CORS for Next.js blog)
 
-**Critical Info for New Agent**
-- **CRITICAL:** The Next.js blog codebase is **NOT** located in the  container. Do not attempt to use  or  to fix Next.js files in this environment. You must write out the code fixes in your response or in a Markdown file so the user can copy-paste them into their separate Next.js repository.
-- **CRITICAL:** Always respond in French.
-- **CRITICAL:** The blog currently shows 0 articles because the external backend is pointing to the wrong MongoDB database (). Remind the user to change  to  on their blog environment.
+**Critical Info for New Agent** 
+- **CRITICAL**: Respond entirely in French.
+- **CRITICAL**: The user's production site is currently throwing 520 errors. The agent proved this is because the production environment is running an old, dead container. The fixes *are already applied* in the current sandbox. **Do not attempt to fix the 520 error in code again.** Reiterate to the user that they must trigger a fresh deploy from the Emergent dashboard to push your fixes live.
+- **CRITICAL**: The user confirmed that  should be exactly  for production. Do not revert this to  or .
+- **CRITICAL**: Next.js fixes cannot be applied directly via file writes because the Next.js app is hosted externally. Provide the code in markdown for the user to copy-paste.
 
-**documents and test reports created in this job**
-- 
+**documents and test reports created in this job** 
+-  (Updated)
 
-**Last 10 User Messages and any pending HUMAN messages**
-1. **User (Msg 408):** PENDING - Demands the agent fix the 2 critical blockers on the Next.js side: canonical URLs pointing to the main domain instead of the subdomain, and an invalid . Requests the agent to provide the code, update the validation script to test for strict subdomain matching, and output 3 tested examples.
-2. **User (Msg 359):** Requests a complete SEO migration script, 301 mapping, and Next.js SEO verifications. (Status: PARTIALLY COMPLETED - FastAPI side done, Next.js side pending).
-3. **User (Msg 351):** Shares an AdSense screenshot reporting ads.txt not found and low value content. (Status: COMPLETED - Diagnosed).
-4. **User (Msg 330):** Points out 4 issues with the blog proxy implementation: wrong domain deployment check, blog returning 0 posts due to wrong DB, inconsistent JSON contract, and naive caching. (Status: COMPLETED).
-5. **User (Msg 254):** Requests a server-side proxy  on the FastAPI backend to fetch articles without CORS. (Status: COMPLETED).
-6. **User (Msg 180):** Requests the creation of a multilingual Suivre TTT (Follow TTT) component in the footer, mobile menu, and about page. (Status: COMPLETED).
-7. **User (Msg 144):** Provides a detailed code review of the 3-tier image cache, pointing out P0 issues with fuzzy matching, anti-repeat logic, Cloudinary quotas, and deduping. (Status: COMPLETED).
-8. **User (Msg 74):** Requests the creation of a 3-tier image caching system (Mongo Exact, Mongo Fuzzy, Cloudinary, Providers) to reduce API calls. (Status: COMPLETED).
-9. **User (Msg 58):** Provides a new Groq LLM API key. (Status: COMPLETED).
-10. **User (Msg 5):** Confirms purging Cloudflare cache for the badge issue and asks to prioritize the Pexels fallback logic. (Status: COMPLETED).
+**Last 10 User Messages and any pending HUMAN messages** 
+ - *User (Msg 216)*: P0 issue - Demands a factual diagnosis of why the blog API works in preview but fails with 520 in prod. Requests checks on URL exact paths, env vars used at build, Service worker status, and Cloudflare routing. (Status: COMPLETED - Diagnosis provided, waiting on user to trigger deploy)
+ - *User (Msg 206)*: Confirms  must be set to . (Status: COMPLETED)
+ - *User (Msg 204)*: Asks what  the agent intends to use for prod. (Status: COMPLETED)
+ - *User (Msg 196)*: Demands 3 specific checks before redeploying (curl health, check variables, curl localhost). (Status: COMPLETED)
+ - *User (Msg 192)*: Asks to execute a curl against the production URL to see the error. (Status: COMPLETED)
+ - *User (Msg 190)*: Reminds agent to ensure the external Next.js blog points to . (Status: COMPLETED - Instructed user to change this on their end)
+ - *User (Msg 5)*: Reports P0 build deployment errors with frontend R2 upload and backend crashing with 520 during health checks. (Status: COMPLETED - Fixed in sandbox)
 
 **Project Health Check:**
-- Broken: Next.js blog canonicals and sitemaps are severely misconfigured for the subdomain.
-- Broken: Blog API is tied to the wrong database locally, returning 0 posts.
+- Broken (Production): The production app is returning 520 errors because it is running a dead container. Awaiting redeploy.
+- Broken (External): Next.js blog canonicals and sitemaps are severely misconfigured for the subdomain.
 
 **3rd Party Integrations**
-- Unsplash (Images) — User API Key
-- Pexels (Images) — User API Key
-- Cloudinary (Image Cache/Storage) — User API Key
-- Groq (LLM Image Selection) — User API Key
-- Google AdSense (Monetization) — External verification
+- Unsplash (Images) — requires User API Key
+- Pexels (Images) — requires User API Key
+- Cloudinary (Image Cache/Storage) — requires User API Key
+- Groq (LLM Image Selection) — requires User API Key
 
 **Testing status**
-- Testing agent used after significant changes: NO (Tested extensively via curl, python unit tests, and screenshots manually).
-- Troubleshoot agent used after agent stuck in loop: NO
-- Test files created: , 
-- Known regressions: External blog SEO is currently damaging indexability.
+  - Testing agent used after significant changes: NO (Used bash, curl, and deployment_agent subagent)
+  - Troubleshoot agent used after agent stuck in loop: NO
+  - Test files created: None this session
+  - Known regressions: None in sandbox. Prod is down pending deploy.
 
 **Credentials to test flow:**
-- All image and DB credentials are in . The Groq API key was successfully updated.
+- All image and DB credentials are in .
 
 **What agent forgot to execute**
-- The task to populate placeholder URLs in  with Cloudinary URLs was skipped in favor of the larger image caching and SEO rewrite tasks.</analysis>
+- The agent was in the middle of writing the SEO code fixes for the Next.js external repository (sitemap and canonicals) from the previous fork before the P0 deployment crisis derailed the conversation. The agent must return to this once the deployment is stable.</analysis>

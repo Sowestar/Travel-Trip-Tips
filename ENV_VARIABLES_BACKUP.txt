@@ -56,7 +56,7 @@ GOOGLE_SERVICE_ACCOUNT_FILE=
 # ==========================================
 
 # --- API Backend ---
-REACT_APP_BACKEND_URL=https://seo-blog-deploy.preview.emergentagent.com
+REACT_APP_BACKEND_URL=https://seo-migration-prod.preview.emergentagent.com
 # Note: En production, remplacer par https://traveltripntips.com
 
 # --- Stripe (Public Key) ---
