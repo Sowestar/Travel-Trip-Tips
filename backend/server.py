@@ -603,27 +603,36 @@ analytics_service = GoogleSheetsAnalytics()
 # Create the main app without a prefix
 app = FastAPI()
 
-# Startup event: run deferred init tasks (e.g., MongoDB index creation)
+# Startup event: initialize with timeout to prevent health check failures
 @app.on_event("startup")
 async def startup_event():
-    """Run deferred initialization - keep this fast so health check responds quickly"""
+    """Initialize services with timeout to ensure health check passes"""
     global country_photo_cache, image_cache
     
-    # Load world cities database (local file, ~0.5s)
-    load_world_cities()
-    
-    # Initialize MongoDB and dependent services
-    # This triggers SRV DNS resolution for Atlas, but we're already
-    # past the import phase and the server is about to start listening
+    # Load world cities (local file read, always fast)
     try:
-        _ensure_mongo()
+        load_world_cities()
+    except Exception as e:
+        logging.warning(f"World cities load failed (non-fatal): {e}")
+    
+    # Initialize MongoDB with timeout (SRV DNS resolution can be slow)
+    try:
+        loop = asyncio.get_event_loop()
+        await asyncio.wait_for(
+            loop.run_in_executor(None, _ensure_mongo),
+            timeout=15.0
+        )
         country_photo_cache = CountryPhotoCache(db)
         image_cache = ImageCache(db)
+    except asyncio.TimeoutError:
+        logging.error("MongoDB initialization timed out (15s) - routes requiring DB will fail")
     except Exception as e:
-        logging.warning(f"MongoDB init in startup failed (will retry lazily): {e}")
+        logging.warning(f"MongoDB init failed: {e} - will retry lazily on first request")
     
+    # Index creation (non-blocking, non-critical)
     try:
-        await init_image_cache_indexes()
+        if db is not None:
+            await init_image_cache_indexes()
     except Exception as e:
         logging.warning(f"Index creation failed (non-fatal): {e}")
 
