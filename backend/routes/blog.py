@@ -12,16 +12,38 @@ from services.contentModeration import content_moderation_service
 from services.moderationMailer import moderation_mailer
 from services.translationService import translation_service
 
-load_dotenv()
 router = APIRouter()
 
-# MongoDB connection
-MONGO_URL = os.getenv('MONGO_URL', 'mongodb://localhost:27017')
-DB_NAME = os.getenv('DB_NAME', 'triptease')
-client = MongoClient(MONGO_URL)
-db = client[DB_NAME]
-blog_posts = db['blog_posts']
-translations_cache = db['blog_translations']  # Cache for translations
+# MongoDB connection - lazy initialized to avoid blocking SRV DNS at import
+_client = None
+_db = None
+
+def _get_db():
+    global _client, _db
+    if _db is None:
+        MONGO_URL = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
+        DB_NAME = os.environ.get('DB_NAME', 'triptease')
+        _client = MongoClient(MONGO_URL, serverSelectionTimeoutMS=5000, connectTimeoutMS=5000)
+        _db = _client[DB_NAME]
+    return _db
+
+def _get_blog_posts():
+    return _get_db()['blog_posts']
+
+def _get_translations_cache():
+    return _get_db()['blog_translations']
+
+# Keep module-level references for backward compatibility
+# These are lazy proxies that initialize on first attribute access
+class _LazyCollection:
+    def __init__(self, getter):
+        self._getter = getter
+    def __getattr__(self, name):
+        return getattr(self._getter(), name)
+
+blog_posts = _LazyCollection(_get_blog_posts)
+translations_cache = _LazyCollection(_get_translations_cache)
+db = _LazyCollection(_get_db)
 
 # -----------------------------
 # Blog Sitemap (XML)

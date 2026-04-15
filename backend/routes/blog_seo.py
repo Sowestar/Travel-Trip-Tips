@@ -20,15 +20,29 @@ from dotenv import load_dotenv
 from html import escape
 import urllib.parse
 
-load_dotenv()
 router = APIRouter()
 
-# MongoDB connection
-MONGO_URL = os.getenv('MONGO_URL', 'mongodb://localhost:27017')
-DB_NAME = os.getenv('DB_NAME', 'triptease')
-client = MongoClient(MONGO_URL)
-db = client[DB_NAME]
-blog_posts = db['blog_posts']
+# MongoDB connection - lazy initialized
+_client = None
+_db = None
+
+def _get_db():
+    global _client, _db
+    if _db is None:
+        MONGO_URL = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
+        DB_NAME = os.environ.get('DB_NAME', 'triptease')
+        _client = MongoClient(MONGO_URL, serverSelectionTimeoutMS=5000, connectTimeoutMS=5000)
+        _db = _client[DB_NAME]
+    return _db
+
+class _LazyCollection:
+    def __init__(self, getter):
+        self._getter = getter
+    def __getattr__(self, name):
+        return getattr(self._getter(), name)
+
+blog_posts = _LazyCollection(lambda: _get_db()['blog_posts'])
+db = _LazyCollection(_get_db)
 
 # Production domain (canonical, no www)
 PRODUCTION_DOMAIN = 'https://traveltripntips.com'
