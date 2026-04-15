@@ -72,9 +72,14 @@ class SEORedirectMiddleware:
         if not self._db_initialized:
             try:
                 MONGO_URL = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
-                DB_NAME = os.environ.get('DB_NAME', 'triptease')
-                client = MongoClient(MONGO_URL, serverSelectionTimeoutMS=2000)
-                self._db = client[DB_NAME]
+                # Blog posts live in the 'triptease' database
+                client = MongoClient(
+                    MONGO_URL,
+                    serverSelectionTimeoutMS=2000,
+                    connectTimeoutMS=2000,
+                    socketTimeoutMS=2000
+                )
+                self._db = client['triptease']
                 self._db_initialized = True
             except Exception as e:
                 logger.error(f"SEO Middleware: MongoDB connection failed: {e}")

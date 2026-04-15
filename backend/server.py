@@ -77,17 +77,23 @@ import gspread
 from oauth2client.service_account import ServiceAccountCredentials
 from google.oauth2 import service_account
 
-# Load world cities database at startup
+# World cities database - lazy loaded at startup to reduce import-time memory
 WORLD_CITIES = []
+WORLD_CITIES_LOOKUP = {}  # city_name_lower -> country_code (efficient lookup)
 world_cities_file = Path(__file__).parent / "world_cities.json"
 
 def load_world_cities():
-    """Load world cities database from JSON file"""
-    global WORLD_CITIES
+    """Load world cities database from JSON file (called during startup event, not import)"""
+    global WORLD_CITIES, WORLD_CITIES_LOOKUP
     try:
         if world_cities_file.exists():
             with open(world_cities_file, 'r', encoding='utf-8') as f:
                 WORLD_CITIES = json.load(f)
+            # Build efficient lookup dict
+            WORLD_CITIES_LOOKUP = {
+                city.get('name', '').lower(): city.get('country', '')
+                for city in WORLD_CITIES if city.get('name')
+            }
             logging.info(f"Loaded {len(WORLD_CITIES)} cities from world database")
         else:
             logging.warning("World cities database not found")
@@ -101,13 +107,7 @@ def get_country_from_city(city_name: str) -> Optional[str]:
     
     city_key = city_name.split(",")[0].strip().lower()
     
-    # First try exact match in world cities database
-    if WORLD_CITIES:
-        for world_city in WORLD_CITIES:
-            if world_city.get('name', '').lower() == city_key:
-                return world_city.get('country', '')
-    
-    # Fallback with common city-country mappings
+    # Curated map for major cities (always correct, checked first)
     city_country_map = {
         # Major Italian cities
         'naples': 'IT', 'napoli': 'IT', 'milan': 'IT', 'milano': 'IT', 'florence': 'IT', 
@@ -155,7 +155,18 @@ def get_country_from_city(city_name: str) -> Optional[str]:
         'dubai': 'AE', 'abu dhabi': 'AE', 'doha': 'QA', 'riyadh': 'SA', 'kuwait city': 'KW'
     }
     
-    return city_country_map.get(city_key)
+    # Check curated map first (always correct for major cities)
+    result = city_country_map.get(city_key)
+    if result:
+        return result
+    
+    # Fallback to world cities database for lesser-known cities
+    if WORLD_CITIES_LOOKUP:
+        result = WORLD_CITIES_LOOKUP.get(city_key)
+        if result:
+            return result
+    
+    return None
 
 async def get_real_weather_data(city_name: str, lat: float = None, lng: float = None, lang: str = "fr"):
     """Get real weather data from OpenWeatherMap API using coordinates"""
@@ -320,8 +331,7 @@ def translate_weather_data(weather_data, lang="fr"):
     
     return weather_data
 
-# Load cities on startup
-load_world_cities()
+# Cities are loaded during startup event, not here (to reduce import memory)
 
 # Initialize image cache indexes
 async def init_image_cache_indexes():
@@ -472,14 +482,30 @@ from enhanced_image_search import EnhancedImageSearch
 
 ROOT_DIR = Path(__file__).parent
 
-# MongoDB connection
-client = AsyncIOMotorClient(MONGO_URL)
-db = client[DB_NAME]
+# MongoDB connection - lazy initialized to avoid blocking SRV DNS resolution
+# during import or startup. This allows the health check to respond immediately.
+_mongo_initialized = False
+client = None
+db = None
 
-# ======================================
-# Country Photo Cache - Système auto-alimenté
-# ======================================
-country_photo_cache = CountryPhotoCache(db)
+def _ensure_mongo():
+    """Lazy-init MongoDB client on first use. Thread-safe via GIL."""
+    global _mongo_initialized, client, db
+    if not _mongo_initialized:
+        client = AsyncIOMotorClient(MONGO_URL)
+        db = client[DB_NAME]
+        _mongo_initialized = True
+        logging.info(f"MongoDB client initialized: {DB_NAME}")
+    return db
+
+def get_db():
+    """Get the database reference, initializing if needed."""
+    if db is None:
+        _ensure_mongo()
+    return db
+
+# Country Photo Cache - initialized during startup
+country_photo_cache = None
 
 # ======================================
 # Google Sheets Analytics Service
@@ -580,11 +606,26 @@ app = FastAPI()
 # Startup event: run deferred init tasks (e.g., MongoDB index creation)
 @app.on_event("startup")
 async def startup_event():
-    """Run deferred initialization after the event loop is available"""
+    """Run deferred initialization - keep this fast so health check responds quickly"""
+    global country_photo_cache, image_cache
+    
+    # Load world cities database (local file, ~0.5s)
+    load_world_cities()
+    
+    # Initialize MongoDB and dependent services
+    # This triggers SRV DNS resolution for Atlas, but we're already
+    # past the import phase and the server is about to start listening
+    try:
+        _ensure_mongo()
+        country_photo_cache = CountryPhotoCache(db)
+        image_cache = ImageCache(db)
+    except Exception as e:
+        logging.warning(f"MongoDB init in startup failed (will retry lazily): {e}")
+    
     try:
         await init_image_cache_indexes()
     except Exception as e:
-        logging.warning(f"⚠️ Deferred startup task failed (non-fatal): {e}")
+        logging.warning(f"Index creation failed (non-fatal): {e}")
 
 # 🔒 SEO: Add UUID to Slug 301 Redirect Middleware FIRST
 # This intercepts /blog/{uuid} requests before any other processing
@@ -1857,8 +1898,8 @@ PEXELS_API_KEY = os.environ.get('PEXELS_API_KEY', '')
 unsplash_service = UnsplashService(UNSPLASH_API_KEY)
 direct_unsplash = DirectUnsplash(UNSPLASH_API_KEY) if UNSPLASH_API_KEY else None
 
-# 🗄️ Cache d'images pour économiser les appels API
-image_cache = ImageCache(db)
+# Cache d'images - initialized during startup when db is available
+image_cache = None
 enhanced_image_search = EnhancedImageSearch(unsplash_service)
 
 # ☁️ Cloudinary service pour stockage permanent des images
@@ -9007,4 +9048,5 @@ logger = logging.getLogger(__name__)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    client.close()
+    if client:
+        client.close()
